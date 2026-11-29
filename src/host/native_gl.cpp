@@ -1,7 +1,10 @@
 // The host's tagged draws on the GL renderer (native_quads.hpp): called by src/gl's renderer
 // in the frame where the tag was, into the frame's render target. Premultiplied pictures,
 // tinted and faded as HdSprite draws them; a model-space quad goes through the triangles'
-// own transform; the game's depth test is kept (its second, depth-writing pass is not yet).
+// own transform; the game's depth test is kept, and where the game's draw also writes depth
+// (a unit in a battle) a second pass writes the picture's depth, its opaque pixels only, and
+// no colour, as HdSprite's does: drawn later, a model behind the unit (the night shore's
+// embankment over Giant Robo, player report 2026-11-29) stays behind it.
 #include "../native/presentation/frame_cost.hpp"
 #include "native_quads.hpp"
 #include "native_gl.hpp"
@@ -29,6 +32,9 @@ struct Texture { GLuint id = 0; std::shared_ptr<const std::vector<uint8_t>> pixe
 std::unordered_map<const void*, Texture> textures;
 GLuint program = 0;
 GLint color_uniform = -1, texture_uniform = -1, fill_uniform = -1;
+// The depth-writing pass: the texels whose faded alpha is under a half are discarded.
+GLuint depth_program = 0;
+GLint depth_alpha = -1;
 // A tactical map's (HdMapPS): the base, its palette indices (nearest) and the live palette's
 // shift per index, a 256 x 1 picture kept per palette (never rewritten while drawn).
 GLuint map_program = 0;
@@ -68,6 +74,17 @@ void make_program() {
     glUniform1i(glGetUniformLocation(map_program, "u_texture"), 0);
     glUniform1i(glGetUniformLocation(map_program, "u_index"), 1);
     glUniform1i(glGetUniformLocation(map_program, "u_shift"), 2);
+    depth_program = n64gl::link_program(std::string(kPreamble) +
+        "attribute vec4 a_position;\nattribute vec2 a_uv;\nvarying vec2 v_uv;\n"
+        "void main() {\n  gl_Position = a_position;\n  v_uv = a_uv;\n}\n", std::string(kPreamble) +
+        "uniform sampler2D u_texture;\nuniform float u_alpha;\nvarying vec2 v_uv;\n"
+        "void main() {\n  if (texture2D(u_texture, v_uv).a * u_alpha < 0.5) discard;\n"
+        "  gl_FragColor = vec4(0.0);\n}\n",
+        {{0, "a_position"}, {1, "a_uv"}}, error);
+    if (!depth_program) throw std::runtime_error("Native GL depth " + error);
+    depth_alpha = glGetUniformLocation(depth_program, "u_alpha");
+    glUseProgram(depth_program);
+    glUniform1i(glGetUniformLocation(depth_program, "u_texture"), 0);
 }
 
 // One byte per texel, nearest: the palette indices that pick each texel's shift.
@@ -220,6 +237,20 @@ void draw(const n64gl::Command& command, int width, int height) {
         glVertexAttribPointer(0, 4, GL_FLOAT, GL_FALSE, 0, position);
         glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 0, uv);
         glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
+        // The picture's depth where the game's draw writes it (texture 0 is still bound). A
+        // write without the test is the game's "always" (gl_renderer.cpp), and GL writes
+        // depth only with the test on.
+        if (q.model && command.model && (command.depth & 2)) {
+            glUseProgram(depth_program);
+            glUniform1f(depth_alpha, q.color[3]);
+            if (!(command.depth & 1)) { glEnable(GL_DEPTH_TEST); glDepthFunc(GL_ALWAYS); }
+            glColorMask(GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE);
+            glDepthMask(GL_TRUE);
+            glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
+            glDepthMask(GL_FALSE);
+            glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+            if (!(command.depth & 1)) glDisable(GL_DEPTH_TEST);
+        }
     }
     glDisableVertexAttribArray(0);
     glDisableVertexAttribArray(1);
