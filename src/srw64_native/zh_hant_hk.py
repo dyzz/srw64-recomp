@@ -30,6 +30,15 @@ NAMES = "content/translation/zh-Hant-HK/names.json"
 REGIONAL = "content/translation/zh-Hant-HK/regional.json"
 
 
+def fires(rule: dict, source: str | None) -> bool:
+    """Whether a regional.json rule applies where the Japanese is SOURCE (None: not known): it
+    needs one of its "jp" words there, if it has any, and none of its "jp_not" words. The
+    import (tools/translation/import_srwz_hk.py) derives names by the same test."""
+    if "jp" in rule and not (source and any(word in source for word in rule["jp"])):
+        return False
+    return not (source and any(word in source for word in rule.get("jp_not", [])))
+
+
 class HongKong:
     def __init__(self, root: Path = ROOT):
         document = json.loads((root / NAMES).read_text())
@@ -73,9 +82,7 @@ class HongKong:
         return taiwan_characters(text).translate(self.map)
 
     def _fires(self, rule: dict, source: str | None) -> bool:
-        if "jp" in rule and not (source and any(word in source for word in rule["jp"])):
-            return False
-        return not (source and any(word in source for word in rule.get("jp_not", [])))
+        return fires(rule, source)
 
     def term(self, section: str, ja: str, hans: str) -> str:
         """One string of a term table, its leading and trailing spaces kept."""

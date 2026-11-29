@@ -49,7 +49,22 @@
 
 **工具**：
 
-- `tools/translation/import_srwz_hk.py --srwz <srwz-zh 目录>`：从机战 Z 重新导入，记下提交号和文件哈希。`srwz/derived/tw` 行会重算；调研过、用户定过的行保留；`srw64` 用语保留。
+- `tools/translation/import_srwz_hk.py --srwz <srwz-zh 目录>`：从机战 Z 重新导入（2026-11-29 改）。
+  - **默认只读预览**，加 `--write` 才写入；`--report <文件>` 把完整差异写成 JSON。
+  - **读的是提交**：用 `--rev`（默认 HEAD）指定的提交里的三个表文件，不读工作区。记下的提交号、提交时间和文件哈希都对应读到的内容；srwz-zh 工作区有未提交修改时，预览会提示一句。
+  - **重算范围**：`srwz/derived/tw` 行重算；调研过、用户定过的行（其他 basis）保留；`srw64` 用语保留。
+  - **预览分四类**：
+    - 不变（unchanged）：名字没变，`checked/alt/note` 原样保留。
+    - 自动派生（derived）：没人看过的行换了新名字，直接写入。
+    - 需要重审（review）：看过的行（有 `checked/alt/note`）要换新名字。写入时去掉顶层的 `checked`，把旧名和当时的 `checked/alt/note` 收进 `review`，所以新名字不会顶着旧审核日期。人工看过后补 `checked`、删掉 `review`；再导入时如果名字回到 `review.was`，审核记录自动恢复。
+    - 上游冲突（conflict）：保留行在机战 Z 里叫法不同，或我们的 `srw64` 规则和机战 Z 的规则管同一个词。一律保留我们的。
+  - **拒绝写入**：会丢掉保留行或看过的行（它的日文不再是台版专名）时拒绝写入，`--allow-lost` 才写。
+  - **派生规则**：派生专名套用地区用语时，和转换器用同一个判断 `zh_hant_hk.fires`：要有 `jp` 里的词，不能有 `jp_not` 里的词。原来派生不看 `jp_not`，franchise 规则也跳过 `jp`。
+  - **典型流程**：
+    1. 预览：`PYTHONPATH=src:tools .venv/bin/python tools/translation/import_srwz_hk.py --srwz ~/Super-Robot-Wars-Z/srwz-zh --report /tmp/hk-import.json`
+    2. 看 review/conflict；确认后同一条命令加 `--write`。
+    3. 运行 `make_zh_hant.py` 和 `make_zh_hant.py --check`。
+    4. 运行测试 `tests/test_import_srwz_hk.py`（不需要 ROM）。
 - `tools/translation/make_zh_hant.py`：同时写出台版和港版（港版只写差异），并更新 `library-names.json` 与 `src/host/library_names_table.hpp`。改简中或译名表后重跑。
 
 ## 5. 字体覆盖

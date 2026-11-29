@@ -85,6 +85,10 @@ class GeneratedFileTests(unittest.TestCase):
         for row in names["entries"]:
             self.assertTrue(row["zh_hant_hk"], row["ja"])
             self.assertIn(row["basis"], {"srwz", "derived", "tw", "hk_dub", "hk_release", "hk_common", "official_tc", "keep_tw", "decided"})
+            # A row an import renamed after it was checked waits for a look, without the old check.
+            if "review" in row:
+                self.assertNotIn("checked", row, row["ja"])
+                self.assertNotEqual(row["review"]["was"], row["zh_hant_hk"], row["ja"])
         for rule in regional["terms"]:
             self.assertTrue(rule["sc"] and rule["hk"], rule)
         for taiwan_form, hong_kong_form in regional["characters"].items():
