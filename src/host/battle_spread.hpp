@@ -213,9 +213,14 @@ inline void apply(uint8_t* ram, std::vector<Saved>& saved) {
                     for (uint32_t i = 0; i < 3; ++i) host[i] = real(ram, unit + 4 + 4 * i);
                     // Only while it is by the unit: a shot keeps the unit that fired it after
                     // the camera has gone to the other side, with that unit far off the screen.
+                    // The unit is never moved, so by it the actor keeps its own place: the
+                    // correction is what the warp did to the actor. (It was what the warp would
+                    // have done to the unit, as if the unit had been moved too: with a unit out
+                    // past kInner, a muzzle flash in the middle went half the difference
+                    // towards the centre and came off the gun.)
                     const float h = across(host), apart = std::abs(d - h) / half;
                     const float nearness = std::clamp(2 - 2 * apart, 0.f, 1.f);   // all within half a screen's half width, none at one
-                    if (std::isfinite(h)) moved += (h - placed(h)) * nearness * nearness * (3 - 2 * nearness);
+                    if (std::isfinite(h)) moved += (d - moved) * nearness * nearness * (3 - 2 * nearness);
                 }
                 float low, high, now_low, now_high;
                 if (mode != 0xE && listed(kBeamScenes, scene) && scene_reach(ram, sub, low, high, false) &&
