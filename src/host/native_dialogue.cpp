@@ -6,6 +6,7 @@
 #include "mod_data.hpp"
 #include "librecomp/game.hpp"
 #include "dialogue_data.hpp"
+#include "dialogue_pages.hpp"
 #include "run_files.hpp"
 #include "battle_hud.hpp"
 #include "native_name_entry.hpp"
@@ -509,7 +510,8 @@ std::pair<std::map<std::string,size_t>,size_t> load_text() {
         const auto fallback=localization::style(locale);
         const bool package=localization::is_package(locale);
         localization::Snapshot base=package?next.at(fallback)->as_locale(locale):update?update->apply(shipped):shipped;
-        if(fallback!=locale)pages[locale]=pages[fallback];
+        // Prepared data has no files to read Hong Kong's own pages again (text_bundled empty).
+        if(fallback!=locale)stand_on(pages,prepared_pages,locale,fallback);
         const auto layers=mod_languages::layers(locale);
         std::vector<std::filesystem::path> roots;
         if(!package) {
