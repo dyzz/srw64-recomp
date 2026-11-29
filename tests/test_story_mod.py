@@ -155,6 +155,15 @@ class StoryTests(unittest.TestCase):
         with self.assertRaises(story.StoryError):
             story.compile_story(source(event(do=[{"say": 361, "text": {"ja": "x"}}])))
 
+    def test_hong_kong_lines(self):
+        # Every built-in language, Hong Kong's included, through the web compiler (2026-11-29 review).
+        quote = {"id": "probe", "scene": 129, "who": 4, "when": "attack",
+                 "text": {"ja": "いくぞ！", "zh-Hant": "上吧！", "zh-Hant-HK": "衝呀！"}}
+        image = story.compile_story({**source(event(do=[{"say": 4, "text": {"ja": "よし", "zh-Hant-HK": "好"}}])), "battle_lines": [quote]})
+        self.assertEqual(image["texts"][0]["lines"], {"ja": "よし", "zh-Hant-HK": "好"})
+        self.assertEqual(image["texts"][image["quotes"][0]["text"]]["lines"]["zh-Hant-HK"], "衝呀！")
+        self.assertEqual(set(story.LOCALES) - {"zh-Hans", "en", "ko"}, {"ja", "zh-Hant", "zh-Hant-HK"})
+
     def test_if_else_as_the_original(self):
         image = story.compile_story(source(event(do=[{"if": {"var": 128, "is": 2}, "then": [{"deploy": 12}], "else": [{"deploy": 11}]}])))
         self.assertEqual(image["events"][0]["words"],
@@ -207,15 +216,18 @@ class StoryTests(unittest.TestCase):
             src = Path(tmp) / "src"
             (src / "story/ja").mkdir(parents=True)
             (src / "story/zh-Hans").mkdir(parents=True)
+            (src / "story/zh-Hant-HK").mkdir(parents=True)
             (src / "mod.json").write_text(json.dumps({"schema": "srw64.mod.v1", "id": "test.lines", "version": "1.0.0", "game": "*",
                                                       "authors": ["test"], "license": "CC0-1.0", "name": {"en": "Lines"}}), encoding="utf-8")
             (src / "story/s.json").write_text(json.dumps(source(event(do=[{"say": 4, "text": "@shout"}]))
                                               | {"stage_info": [{"scene": 129, "title": "@info", "text": {"ja": "本文"}}]}), encoding="utf-8")
             (src / "story/ja/lines.txt").write_text("# 第129話\n@shout ドモン\n「師匠！」\n\n@info\n隠し要素\n", encoding="utf-8")
             (src / "story/zh-Hans/lines.txt").write_text("@shout 多蒙\n\\# “师父！”\n", encoding="utf-8")
+            # Hong Kong's own lines, which the web compiler once refused (2026-11-29 review).
+            (src / "story/zh-Hant-HK/lines.txt").write_text("@shout 杜文\n「師父！」\n", encoding="utf-8")
             folder, _, _ = pack.build_package(src, Path(tmp) / "out", archive=False)
             image = json.loads((folder / "story/s.json").read_text(encoding="utf-8"))
-            self.assertEqual(image["texts"][0]["lines"], {"ja": "「師匠！」", "zh-Hans": "# “师父！”"})
+            self.assertEqual(image["texts"][0]["lines"], {"ja": "「師匠！」", "zh-Hans": "# “师父！”", "zh-Hant-HK": "「師父！」"})
             self.assertEqual(image["stage_info"][0]["title"], {"ja": "隠し要素"})
             self.assertFalse((folder / "story/ja").exists())
             for text, why in [("@shout\n一\n二\n", "一行"), ("「師匠！」\n", "@名字"), ("@shout\n一\n@shout\n二\n", "两次"),

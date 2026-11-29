@@ -15,7 +15,7 @@ const TURN_SIDES = { player: 1, enemy: 2, third: 3 } as const;
 export const DEPLOY_SIDES = { player: 0, enemy: 1, third: 2, third_hostile: 4 } as const;
 
 export type Ref = number | string;
-export type Texts = Partial<Record<'ja' | 'zh-Hans' | 'zh-Hant' | 'en' | 'ko', string>>;
+export type Texts = Partial<Record<'ja' | 'zh-Hans' | 'zh-Hant' | 'zh-Hant-HK' | 'en' | 'ko', string>>;
 // A character and unit joining us when a stage opens or ends; optionally a hidden element on the
 // stage information page, given again in a later playthrough (inherit).
 export interface Join {

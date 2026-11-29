@@ -10,7 +10,7 @@ export const CHECK = 0xFFFC;      // a step's condition the host decides: 0 or 1
 const NAME = /^([a-z0-9][a-z0-9._-]*)?@[a-z0-9._-]{1,40}$/;
 const SIDES: Record<string, number> = { player: 1, enemy: 2, third: 3, any: 4 };
 const LONGEST = 200;
-const LOCALES = new Set(['ja', 'zh-Hans', 'zh-Hant', 'en', 'ko']);
+const LOCALES = new Set(['ja', 'zh-Hans', 'zh-Hant', 'zh-Hant-HK', 'en', 'ko']);   // tools/mods/story.py LOCALES, mod_languages.hpp built_in
 export const FLAG = /^[a-z0-9_-]{1,32}$/;
 export const KEY = /^[a-z0-9][a-z0-9_.-]*$/;
 // A deployment record's side (+0x14, 8020ABB4): 0 ours, 1 the enemy, 2 the third party, 4 a

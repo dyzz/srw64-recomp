@@ -7,7 +7,7 @@ export const DESCRIPTION_LIMIT = 250, NAME_LIMIT = 128, ICON_SIZE = 256;
 export const NAME_RE = /^[A-Za-z0-9_]+$/;
 // The game's HD pack, a dependency the game resolves itself.
 const VIRTUAL = new Set(['srw64.hd']);
-const LANGUAGE_NAMES: Record<string, string> = { en: 'English', ja: '日本語', 'zh-Hans': '简体中文', 'zh-Hant': '繁體中文', ko: '한국어' };
+const LANGUAGE_NAMES: Record<string, string> = { en: 'English', ja: '日本語', 'zh-Hans': '简体中文', 'zh-Hant': '繁體中文', 'zh-Hant-HK': '繁體中文（香港）', ko: '한국어' };
 
 type Manifest = Record<string, any>;
 
