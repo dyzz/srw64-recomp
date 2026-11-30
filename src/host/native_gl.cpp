@@ -280,6 +280,7 @@ void shutdown() {
     textures.clear(); index_textures.clear(); shift_textures.clear();
     if (program) glDeleteProgram(program);
     if (map_program) glDeleteProgram(map_program);
-    program = map_program = 0;
+    if (depth_program) glDeleteProgram(depth_program);
+    program = map_program = depth_program = 0;
 }
 }  // namespace srw64::native_gl
