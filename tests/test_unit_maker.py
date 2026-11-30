@@ -46,6 +46,135 @@ def call(function: str, *args):
 
 @unittest.skipUnless(NODE, "node is not installed")
 class UnitMakerTests(unittest.TestCase):
+    def six_files(self):
+        folder = ROOT / "tests/mods/unit-maker-six-locales"
+        return {str(p.relative_to(folder)): json.loads(p.read_text(encoding="utf-8"))
+                for p in folder.rglob("*.json") if p.name != "mod.json"}
+
+    def six_edit(self, edit=""):
+        return run(f"import * as m from {json.dumps(MODULE.as_uri())};"
+                   f"const f = {json.dumps(self.six_files())}; const r = m.fromFiles(f);"
+                   f"{edit}; console.log(JSON.stringify(m.toFiles(r.model, r.kept)));")
+
+    def test_six_locale_contract_matches_python(self):
+        locales = run(f"import * as m from {json.dumps(MODULE.as_uri())}; console.log(JSON.stringify(m.LOCALES));")
+        self.assertEqual(set(locales), set(validate.NAME_LOCALES))
+        files = self.six_files()
+        model = call("fromFiles", files)["model"]
+        self.assertEqual(call("problems", model), [])
+        self.assertEqual(validate.new_units_problem(files["data/new_units.json"]), "")
+        self.assertEqual(validate.names_problem(files["dialogue/names.json"]), "")
+        self.assertEqual(validate.battle_quotes_problem(files["dialogue/battle_quotes.json"]), ("", set()))
+
+    def test_six_noop_and_unrelated_edit_preserve_all_translations(self):
+        self.assertEqual(self.six_edit(), self.six_files())
+        files = self.six_edit("r.model.units[0].data.hp = 6100; r.model.pilots[0].names.en.name = 'Edited'")
+        expected = self.six_files()
+        expected["dialogue/names.json"]["pilots"]["@six-pilot"]["en"]["name"] = "Edited"
+        expected["data/units.json"] = {"@six-unit": {"hp": 6100}}
+        self.assertEqual(files, expected)
+
+    def test_six_regional_edits_are_independent(self):
+        for loc, other in [("zh-Hant", "zh-Hant-HK"), ("zh-Hant-HK", "zh-Hant")]:
+            files = self.six_edit(f"""
+                const loc = {json.dumps(loc)};
+                r.model.pilots[0].names[loc] = {{name:'New-P',full:'New-F'}};
+                r.model.units[0].names[loc] = 'New-U'; r.model.units[0].models[loc] = 'New-M';
+                r.model.weapons[0].names[loc] = 'New-W';
+                const q = r.model.pilots[0].quotes;
+                for (const line of [q.attack[0], ...q.special.flatMap(c => c.lines)]) line[loc] = 'New-Q';
+            """)
+            original = self.six_files()
+            for kind in ["pilots", "units", "models", "weapons"]:
+                row = next(iter(files["dialogue/names.json"][kind].values()))
+                old = next(iter(original["dialogue/names.json"][kind].values()))
+                self.assertEqual(row[other], old[other])
+                self.assertNotEqual(row[loc], old[loc])
+                self.assertEqual({k: v for k, v in row.items() if k != loc}, {k: v for k, v in old.items() if k != loc})
+            q = files["dialogue/battle_quotes.json"]["pilots"]["@six-pilot"]
+            old_q = original["dialogue/battle_quotes.json"]["pilots"]["@six-pilot"]
+            old_lines = [old_q["attack"][0]] + [c["lines"][0] for c in old_q["special"]]
+            for line, old_line in zip([q["attack"][0]] + [c["lines"][0] for c in q["special"]], old_lines):
+                self.assertEqual(line[loc], "New-Q")
+                self.assertEqual({k: v for k, v in line.items() if k != loc}, {k: v for k, v in old_line.items() if k != loc})
+            self.assertEqual(validate.names_problem(files["dialogue/names.json"]), "")
+            self.assertEqual(validate.battle_quotes_problem(files["dialogue/battle_quotes.json"]), ("", set()))
+
+    def test_six_blank_overrides_stay_absent(self):
+        files = self.six_edit("""
+            for (const loc of ['zh-Hant', 'zh-Hant-HK']) {
+                r.model.pilots[0].names[loc] = {name:''};
+                r.model.units[0].names[loc] = ''; r.model.units[0].models[loc] = '';
+                r.model.weapons[0].names[loc] = '';
+                const q = r.model.pilots[0].quotes;
+                for (const l of [q.attack[0], ...q.special.flatMap(c => c.lines)]) delete l[loc];
+            }
+        """)
+        for part in files["dialogue/names.json"].values():
+            if isinstance(part, dict):
+                for row in part.values():
+                    self.assertNotIn("zh-Hant", row)
+                    self.assertNotIn("zh-Hant-HK", row)
+        self.assertEqual(validate.names_problem(files["dialogue/names.json"]), "")
+        self.assertEqual(self.six_roundtrip(files), files)
+
+    def six_roundtrip(self, files):
+        return run(f"import * as m from {json.dumps(MODULE.as_uri())}; const r = m.fromFiles({json.dumps(files)});"
+                   "console.log(JSON.stringify(m.toFiles(r.model, r.kept)));")
+
+    def test_regional_only_names_are_valid_optional_overrides(self):
+        for loc in ["zh-Hant", "zh-Hant-HK"]:
+            model = call("fromFiles", self.six_files())["model"]
+            for kind in ["pilots", "units", "weapons"]:
+                for entry in model[kind]:
+                    entry["names"] = {loc: entry["names"][loc]}
+            self.assertEqual(call("problems", model), [])
+            self.assertEqual(validate.names_problem(call("toFiles", model)["dialogue/names.json"]), "")
+
+    def test_regional_limits_are_checked(self):
+        for loc in ["zh-Hant", "zh-Hant-HK"]:
+            model = call("fromFiles", self.six_files())["model"]
+            model["pilots"][0]["names"][loc]["name"] = "字" * 25
+            model["units"][0]["models"][loc] = "型" * 49
+            model["weapons"][0]["names"][loc] = "<bad>"
+            model["pilots"][0]["quotes"]["special"][0]["lines"][0][loc] = "字" * 201
+            codes = {p["code"] for p in call("problems", model)}
+            self.assertTrue({"name_long", "name_chars", "quote_long"} <= codes)
+            files = call("toFiles", model)
+            self.assertTrue(validate.names_problem(files["dialogue/names.json"]))
+            self.assertTrue(validate.battle_quotes_problem(files["dialogue/battle_quotes.json"])[0])
+
+    def test_name_locale_validation_and_custom_quotes(self):
+        model = call("fromFiles", self.six_files())["model"]
+        model["units"][0]["names"]["zh-Hant-TW"] = "Typo"
+        self.assertIn("name_locale", {p["code"] for p in call("problems", model)})
+        self.assertTrue(validate.names_problem(call("toFiles", model)["dialogue/names.json"]))
+        result = run(f"import * as m from {json.dumps(MODULE.as_uri())}; const model = {json.dumps(model)};"
+                     "console.log(JSON.stringify(m.problems(model, new Set(), ['zh-Hant-TW'])));")
+        self.assertEqual(result, [])  # an explicitly supplied package language remains valid
+        model["units"][0]["names"].pop("zh-Hant-TW")
+        model["pilots"][0]["quotes"]["attack"][0]["custom-locale"] = "Custom"
+        self.assertEqual(call("problems", model), [])
+        self.assertEqual(validate.battle_quotes_problem(call("toFiles", model)["dialogue/battle_quotes.json"]), ("", set()))
+        self.assertEqual(call("packageLocales", ["dialogue/custom-locale/language.json", "dialogue/names.json"]), ["custom-locale"])
+
+    def test_name_maker_preserves_uneditable_new_entries(self):
+        doc = self.six_files()["dialogue/names.json"]
+        doc["pilots"]["166"] = {"zh-Hant-HK": {"name": "Original"}}
+        doc["unit"] = {"zh-Hant-HK": "Team"}
+        result = call("otherNameRows", doc, [], {"pilots": [166], "units": [48], "weapons": [196]})
+        self.assertNotIn("166", result["pilots"])
+        self.assertNotIn("unit", result)
+        for kind in ["pilots", "units", "models", "weapons"]:
+            key = next(k for k in doc[kind] if k.startswith("@"))
+            self.assertEqual(result[kind][key], doc[kind][key])
+
+    def test_preview_labels_follow_regional_fallback_without_filling_fields(self):
+        names = {"ja": "JA", "zh-Hans": "CN", "zh-Hant": "TW", "zh-Hant-HK": "HK"}
+        for loc in ["zh-Hant-HK", "zh-Hant", "zh-Hans", "ja"]:
+            self.assertEqual(call("displayName", names, "zh-Hant-HK"), names.pop(loc))
+        self.assertEqual(call("displayName", {"en": "EN", "ja": "JA"}, "ko"), "EN")
+
     def test_files_pass_the_validator(self):
         files = call("toFiles", MODEL)
         self.assertEqual(set(files), {"data/new_units.json", "data/pilots.json", "data/units.json", "data/weapons.json", "dialogue/names.json"})

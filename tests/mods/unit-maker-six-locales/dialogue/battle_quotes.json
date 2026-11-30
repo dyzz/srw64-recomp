@@ -1,0 +1,46 @@
+{
+  "schema": "srw64.battle-quotes.v1",
+  "pilots": {
+    "@six-pilot": {
+      "attack": [
+        {
+          "ja": "試験-A",
+          "zh-Hans": "简测-A",
+          "zh-Hant": "臺測-A",
+          "zh-Hant-HK": "港測-A",
+          "en": "Test-A",
+          "ko": "시험-A"
+        }
+      ],
+      "special": [
+        {
+          "weapon": "@six-beam",
+          "lines": [
+            {
+              "ja": "試験-S",
+              "zh-Hans": "简测-S",
+              "zh-Hant": "臺測-S",
+              "zh-Hant-HK": "港測-S",
+              "en": "Test-S",
+              "ko": "시험-S"
+            }
+          ]
+        },
+        {
+          "opponent": 1,
+          "situation": "evade",
+          "lines": [
+            {
+              "ja": "試験-O",
+              "zh-Hans": "简测-O",
+              "zh-Hant": "臺測-O",
+              "zh-Hant-HK": "港測-O",
+              "en": "Test-O",
+              "ko": "시험-O"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

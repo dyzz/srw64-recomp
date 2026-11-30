@@ -9,7 +9,7 @@ import { GameLink, PORT } from '../lib/game-link';
 import * as ts from '../lib/thunderstore';
 import { picker, type Pickable } from './picker';
 import { dataUrl, encodeIcon, frame, framer, loadIcon, type Picture } from './framer';
-import { LOCALES, KINDS, SLUG, QUOTE_SITUATIONS, emptyModel, fromFiles, placeSprite, voicesOf, problems, rename, renameSprite, spriteFiles, toFiles, type Changes, type Locale, type Model, type Pilot, type Problem, type Ref, type Unit, type Weapon, type Line, type Quotes, type Special } from '../lib/unit-package';
+import { LOCALES, LOCALE_LABEL, displayName, packageLocales, KINDS, SLUG, QUOTE_SITUATIONS, emptyModel, fromFiles, placeSprite, voicesOf, problems, rename, renameSprite, spriteFiles, toFiles, type Changes, type Model, type Pilot, type Problem, type Ref, type Unit, type Weapon, type Line, type Quotes, type Special } from '../lib/unit-package';
 import { audioKit, newClip, recordOfFile, FIRST_RECORD, LAST_RECORD, type Clip, type ClipText } from './audio-clip';
 import * as storyImage from '../lib/story-image';
 import * as anim from '../lib/weapon-animation';
@@ -48,7 +48,6 @@ const PORTRAIT = 96, PORTRAIT_COLORS = 63, PORTRAIT_HD = 768;
 // Battle pictures: 127 colours, at most 1024 a side (mod_sprites.hpp); new ones fit 128 (the
 // original's poses are about 130×96).
 const SPRITE_COLORS = 127, SPRITE_LARGEST = 1024, SPRITE_FIT = 128, SPRITE_VIEW = 3;
-const LOCALE_LABEL: Record<Locale, string> = { ja: '日本語', 'zh-Hans': '中文', en: 'English', ko: '한국어' };
 // New units need 0.5.4; a recoloured original scene (scenes {"recolor"}) 0.5.4.1.
 const GAME = '0.5.4', GAME_RECOLOR = '0.5.4.1';
 
@@ -92,10 +91,7 @@ export function initUnitMaker() {
   const find = (k: Kind, slug: string | null) => entries(k).find((e) => e.slug === slug) ?? null;
   // A new entry's shown name: the page language's, else any, else its slug.
   const shownName = (e: AnyNew) => {
-    const names = e.names as Record<string, string | { name: string } | undefined>;
-    const pickName = (l: string) => { const v = names[l]; return typeof v === 'string' ? v : v?.name; };
-    const page = lang === 'zh' ? 'zh-Hans' : lang;
-    return pickName(page) || LOCALES.map(pickName).find(Boolean) || e.slug;
+    return displayName(e.names, locale) || e.slug;
   };
   const refName = (k: Kind, v: Ref) => {
     if (typeof v === 'number') { const e = byId[k].get(v); return e ? `${v} ${nameOf(e)}` : String(v); }
@@ -595,9 +591,9 @@ export function initUnitMaker() {
 
   // --- Battle quotes (dialogue/battle_quotes.json) ------------------------------------------------
   const freeVoice = (slug: string) => { let n = 1; while (voices.has(`${slug}-${n}.ogg`) || voicesOf(model).includes(`${slug}-${n}.ogg`)) n++; return `${slug}-${n}.ogg`; };
-  const QUOTE_LOCALES = ['ja', 'zh-Hans', 'en', 'ko'] as const;
   function lineRow(p: Pilot, line: Line, list: Line[], i: number): Node {
-    const cells = QUOTE_LOCALES.map((loc) => textInput(line[loc] ?? '', (v) => { if (v) line[loc] = v; else delete line[loc]; changed(false); }, LOCALE_LABEL[loc]));
+    const cells = LOCALES.map((loc) => el('label', { class: 'quote-locale' }, LOCALE_LABEL[loc],
+      textInput(line[loc] ?? '', (v) => { if (v) line[loc] = v; else delete line[loc]; changed(false); }, LOCALE_LABEL[loc])));
     const pick = fileButton(line.voice ? '♪' : T('voicePick'), false, async ([f]) => {
       const name = line.voice ?? freeVoice(p.slug);
       const clip = newClip(`voice:${name}`, 'voice', f, f.name);
@@ -648,7 +644,7 @@ export function initUnitMaker() {
       head.push(el('button', { type: 'button', class: 'mini', onclick: () => { q.special!.splice(n, 1); changed(); } }, text.remove));
       return el('div', { class: 'special' }, el('div', { class: 'list-row' }, ...head), ...linesEditor(p, c.lines));
     });
-    return el('div', {}, el('div', { class: 'sub' }, T('quotes')), el('p', { class: 'hint' }, T('quotesHint')), ...situations,
+    return el('div', {}, el('div', { class: 'sub' }, T('quotes')), el('p', { class: 'hint' }, T('quotesHint')), el('p', { class: 'hint' }, T('regionalHint')), ...situations,
       el('div', { class: 'sub' }, T('specials')), el('p', { class: 'hint' }, T('specialsHint')), ...specials,
       el('button', { type: 'button', class: 'mini', onclick: () => { q.special!.push({ weapon: 0, lines: [{}] }); changed(); } }, T('specialAdd')));
   }
@@ -667,7 +663,7 @@ export function initUnitMaker() {
       if (k === 'units') cells.push(textInput((e as Unit).models[loc] ?? '', (v) => { (e as Unit).models[loc] = v; changed(false); }, T('model')));
       return el('div', { class: 'name-row' }, ...cells);
     });
-    return el('div', {}, el('div', { class: 'sub' }, T('names')), el('p', { class: 'hint' }, T(k === 'pilots' ? 'namesPilotHint' : 'namesHint')), ...rows);
+    return el('div', {}, el('div', { class: 'sub' }, T('names')), el('p', { class: 'hint' }, T(k === 'pilots' ? 'namesPilotHint' : 'namesHint')), el('p', { class: 'hint' }, T('regionalHint')), ...rows);
   }
   function slugEditor(e: AnyNew, k: Kind): Node {
     const box = textInput(e.slug, (v) => {
@@ -1603,7 +1599,7 @@ export function initUnitMaker() {
     return `${kind === k ? '' : kindTitle[k] + ' · '}${e ? shownName(e) : picture ? `@${slug}` : slug}：${T(`p_${p.code}`, p.detail ?? {})}`;
   };
   function allProblems(): string[] {
-    const out = problems(model).map(PROBLEM_TEXT);
+    const out = problems(model, new Set(), packageLocales(Object.keys(keptFiles))).map(PROBLEM_TEXT);
     for (const k of KINDS) for (const e of entries(k)) {
       const base = baseOf(k, e);
       for (const [key, v] of Object.entries(e.data)) {

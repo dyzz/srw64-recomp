@@ -158,7 +158,7 @@
 .maker .new-entry.on { border-color: var(--gold); }
 .maker .new-entry.add { color: var(--muted); border-style: dashed; }
 .maker .name-row, .maker .list-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; }
-.maker .name-row .loc { width: 72px; color: var(--muted); font-size: 13px; }
+.maker .name-row .loc { width: 126px; color: var(--muted); font-size: 13px; }
 .maker .name-row input { flex: 1 1 180px; min-width: 0; }
 .maker .ref-field { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .maker .ref-field input.ref { width: 140px; }
@@ -222,3 +222,7 @@
 .maker .swatch.changed { border-color: var(--gold); }
 .maker .swatch input[type=color] { width: 28px; height: 22px; padding: 0; border: none; background: none; cursor: pointer; }
 .maker .hue { width: 160px; vertical-align: middle; }
+
+/* Six quote locales keep their labels after typing and wrap on narrow screens. */
+.maker .quote-locale { display: flex; flex-direction: column; gap: 3px; flex: 1 1 180px; min-width: 0; color: var(--muted); font-size: 13px; }
+.maker .quote-locale input { flex: none; width: 100%; box-sizing: border-box; }
