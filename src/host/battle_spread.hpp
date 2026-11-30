@@ -205,19 +205,17 @@ inline void apply(uint8_t* ram, std::vector<Saved>& saved) {
             if (mode != 0xE && listed(kBackdropScenes, scene)) {
                 moved = d * edge; wide = tall = edge; rise = (p[1] - at[1]) * (edge - 1);
             } else {
-                // Where it stands; one that follows its unit, as far from the unit as it was.
+                // Where it stands: placed() across the picture, except that by its unit, for
+                // an actor that follows one, it keeps its own place, the unit being where the
+                // original has it. Only while it is by the unit: a shot keeps the unit that
+                // fired it after the camera has gone to the other side, with that unit far off
+                // the screen. (A correction by what the warp would have done to the unit, as if
+                // the unit had been moved too, took a muzzle flash off the gun.)
                 const uint32_t placing = guest::read(ram, actor + 0x38, 2);
                 moved = placed(d);
                 if (placing != 1 && placing != 3 && guest::read(ram, unit + 1, 1)) {
                     float host[3];
                     for (uint32_t i = 0; i < 3; ++i) host[i] = real(ram, unit + 4 + 4 * i);
-                    // Only while it is by the unit: a shot keeps the unit that fired it after
-                    // the camera has gone to the other side, with that unit far off the screen.
-                    // The unit is never moved, so by it the actor keeps its own place: the
-                    // correction is what the warp did to the actor. (It was what the warp would
-                    // have done to the unit, as if the unit had been moved too: with a unit out
-                    // past kInner, a muzzle flash in the middle went half the difference
-                    // towards the centre and came off the gun.)
                     const float h = across(host), apart = std::abs(d - h) / half;
                     const float nearness = std::clamp(2 - 2 * apart, 0.f, 1.f);   // all within half a screen's half width, none at one
                     if (std::isfinite(h)) moved += (d - moved) * nearness * nearness * (3 - 2 * nearness);
@@ -227,9 +225,12 @@ inline void apply(uint8_t* ram, std::vector<Saved>& saved) {
                     scene_reach(ram, sub, now_low, now_high, true)) {
                     // Its far end, on the side it reaches further to over all its frames (a side
                     // that changes from frame to frame would leave the other unstretched), goes
-                    // where the shown frame's end on that side goes.
+                    // where placed() takes the shown frame's end on that side, whatever moved
+                    // where it stands: the two ends are each placed, and the beam is stretched
+                    // between them. (Carried by the correction of where it stands, a beam that
+                    // passes a unit out past kInner fell short of the picture's edge.)
                     const float reach = (high > -low ? std::max(now_high, 0.f) : std::min(now_low, 0.f)) * scale[0];
-                    if (std::abs(reach) > 1) wide = std::clamp((placed(d + reach) + (moved - placed(d)) - moved) / reach, 1.f, 2.f);
+                    if (std::abs(reach) > 1) wide = std::clamp((placed(d + reach) - moved) / reach, 1.f, 2.f);
                 }
             }
             if (std::abs(moved - d) < 0.01f && std::abs(wide - 1) < 1e-4f) continue;
