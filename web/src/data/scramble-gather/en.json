@@ -53,7 +53,7 @@
     ]
   },
   "U-52": {
-    "name": "Nols-Rei",
+    "name": "NOLS RAY",
     "rule": "Tap two Spirit cards to declare an attack. Counts as a Masouki.",
     "weapons": [
       "Repair Device",
@@ -72,14 +72,14 @@
     ]
   },
   "U-64": {
-    "name": "Picdoron",
+    "name": "PICDORON",
     "rule": "Tap three Spirit cards to declare an attack.",
     "weapons": [
       "Lightning Arrow"
     ]
   },
   "U-83": {
-    "name": "Bandock",
+    "name": "Bandok",
     "rule": "While this unit is in play, enemy attacks cannot hit you directly.",
     "weapons": [
       "Space Missile",
@@ -87,7 +87,7 @@
     ]
   },
   "U-93": {
-    "name": "A-Taul",
+    "name": "A TAUL",
     "rule": "In the inner field, this unit costs 1 more to maintain.",
     "tag": "Heavy Metal",
     "weapons": [
@@ -97,7 +97,7 @@
     ]
   },
   "U-111": {
-    "name": "Liege Geios",
+    "name": "Lige Geios",
     "rule": "All units in play with upkeep 0 have upkeep ①.",
     "weapons": [
       "Mega Beam Launcher",
@@ -319,7 +319,7 @@
     ]
   },
   "U-180": {
-    "name": "Contio",
+    "name": "CONTIO",
     "rule": "② Destroy a unit without the Space attribute.",
     "weapons": [
       "Beam Saber",
@@ -329,7 +329,7 @@
     ]
   },
   "U-201": {
-    "name": "Drome",
+    "name": "DROWMEY",
     "rule": "③ Destroy one Item card.",
     "weapons": [
       "Magma Round"
@@ -420,7 +420,7 @@
     ]
   },
   "U-239": {
-    "name": "Evangelion Unit-00",
+    "name": "EVA-00",
     "rule": "Guaranteed hit. At upkeep, destroy this unit if it is in your inner field without a battleship there. ① Gain 1 range.",
     "weapons": [
       "Melee",
@@ -479,7 +479,7 @@
     ]
   },
   "U-249": {
-    "name": "Cybird",
+    "name": "CYBIRD",
     "rule": "① Attacks hit automatically against enemies without Air.",
     "tag": "Masoukishin",
     "weapons": [
@@ -489,7 +489,7 @@
     ]
   },
   "U-250": {
-    "name": "Gespenst",
+    "name": "GESPENST",
     "rule": "① Ready one tapped Spirit card.",
     "weapons": [
       "Plasma Cutter",
@@ -554,7 +554,7 @@
     ]
   },
   "U-270": {
-    "name": "Auge",
+    "name": "AUGE",
     "rule": "This unit takes no combat damage from Gundam-type units.",
     "weapons": [
       "Saber",
@@ -615,7 +615,7 @@
     ]
   },
   "U-294": {
-    "name": "Galluss-J",
+    "name": "GALLUSS J",
     "rule": "② Destroy a battleship unit.",
     "weapons": [
       "Missile Pod",
@@ -624,7 +624,7 @@
     ]
   },
   "U-299": {
-    "name": "Gerbera Tetra",
+    "name": "GERBERA TETRA",
     "rule": "Whenever a unit moves, destroy it immediately.",
     "weapons": [
       "110 mm Autocannon",
@@ -642,7 +642,7 @@
     ]
   },
   "U-306": {
-    "name": "Zai",
+    "name": "ZAI",
     "rule": "Whenever this unit destroys an enemy unit, recover 1 deck life.",
     "weapons": [
       "Ram",
@@ -668,14 +668,14 @@
     ]
   },
   "U-312": {
-    "name": "Medea",
+    "name": "MIDIA",
     "rule": "Sacrifice this unit to deal 3 damage to every battleship unit.",
     "weapons": [
       "30 mm Machine Gun"
     ]
   },
   "U-320": {
-    "name": "Gyre Garing",
+    "name": "GYRE GARING",
     "rule": "This unit cannot attack Sea units.",
     "tag": "Battleship type",
     "weapons": [
@@ -752,7 +752,7 @@
     ]
   },
   "U-332": {
-    "name": "Core Booster",
+    "name": "CORE BOOSTER",
     "rule": "Set all Gundam-type units’ Move to 2.",
     "weapons": [
       "Mega Particle Cannon"
@@ -882,7 +882,7 @@
     ]
   },
   "U-363": {
-    "name": "Wing Gust",
+    "name": "WINGUST",
     "rule": "When attacked by an enemy with Move 1, this unit gets +1 ATK and +1 HP.",
     "weapons": [
       "Double Omega Laser",
@@ -919,7 +919,7 @@
     ]
   },
   "U-379": {
-    "name": "Gundam Heavens Sword",
+    "name": "Gundam Heaven’s Sword",
     "rule": "Tap one Spirit card to attack on this unit’s deployment turn. This is not a Gundam type.",
     "weapons": [
       "Heaven’s Strike",
@@ -937,7 +937,7 @@
     ]
   },
   "U-381": {
-    "name": "Walter Gundam",
+    "name": "WALTER GUNDAM",
     "rule": "Whenever a new unit deploys, each player chooses and discards a card. This is not a Gundam type.",
     "weapons": [
       "Walter Tentacle",
@@ -978,7 +978,7 @@
     ]
   },
   "U-398": {
-    "name": "Rogg Mack",
+    "name": "LOG-MAC",
     "rule": "② Destroy one battleship-type unit.",
     "tag": "Heavy Mobile Mecha",
     "weapons": [
@@ -988,7 +988,7 @@
     ]
   },
   "U-399": {
-    "name": "Dogg Mack",
+    "name": "DOUG-MAC",
     "rule": "Neither player can use short-term Items.",
     "tag": "Heavy Mobile Mecha",
     "weapons": [
@@ -999,7 +999,7 @@
     ]
   },
   "U-407": {
-    "name": "Kaleitsed",
+    "name": "KALEITSED",
     "rule": "① Until end of turn, enemy unit attacks cannot hit your player directly.",
     "weapons": [
       "Laser Vulcan",
@@ -1009,7 +1009,7 @@
     ]
   },
   "U-412": {
-    "name": "Zeidram",
+    "name": "ZEIDRAM",
     "rule": "Guaranteed hits against enemy units with current ATK 5 or more.",
     "weapons": [
       "Twin Missile",
@@ -1019,7 +1019,7 @@
     ]
   },
   "U-415": {
-    "name": "Whale",
+    "name": "WHELE",
     "rule": "This unit gains 1 HP while carrying a unit.",
     "tag": "Battleship type",
     "weapons": [
@@ -1027,7 +1027,7 @@
     ]
   },
   "U-418": {
-    "name": "Dolos",
+    "name": "DOLOS",
     "rule": "Both players skip the special effects phase on turns when a unit deploys.",
     "tag": "Battleship type",
     "weapons": [
@@ -1048,7 +1048,7 @@
     ]
   },
   "P-70": {
-    "name": "Seabook Arno",
+    "name": "SEABOOK ARNO",
     "rule": "F91 gets +1 ATK and +1 HP.",
     "spirits": [
       "Valor",
@@ -1061,7 +1061,7 @@
     "quote": "Seabook: “That’s what you get for strolling in here!”"
   },
   "P-77": {
-    "name": "Kasha Imhof",
+    "name": "IMPHOFF KARCHA",
     "rule": "Sacrifice this card to prevent a Pilot card’s destruction. Use when a Pilot would be destroyed.",
     "spirits": [
       "Vigor",
@@ -1074,7 +1074,7 @@
     "quote": "Kasha: “Turn into stars, all of you!”"
   },
   "P-87": {
-    "name": "Count Brocken",
+    "name": "COUNT BROCKEN",
     "rule": "Ghoul and Mechanical Beasts get +1 ATK and +1 HP. This card and Baron Ashura each prevent the other from deploying.",
     "spirits": [
       "Guts",
@@ -1120,7 +1120,7 @@
     ]
   },
   "U-433": {
-    "name": "Proto Getter 1",
+    "name": "PROTO GETTER1",
     "rule": "Prototype Getter 2 and Prototype Getter 3 get +1 ATK and +1 HP.",
     "tag": "Getter family",
     "weapons": [
@@ -1151,7 +1151,7 @@
     ]
   },
   "U-446": {
-    "name": "Mass Production Type Nu Gundam (Fin Funnels)",
+    "name": "Mass Production Nu Gundam (Fin Funnels)",
     "rule": "Tap two Spirit cards. This unit gets +3 ATK and +3 HP.",
     "tag": "Gundam type",
     "weapons": [
@@ -1216,7 +1216,7 @@
     ]
   },
   "U-463": {
-    "name": "Evangelion Unit-00",
+    "name": "EVA-00",
     "rule": "Guaranteed hit. At upkeep, destroy this unit if it is in your inner field without a battleship there.",
     "weapons": [
       "Positron Rifle",
@@ -1226,7 +1226,7 @@
     ]
   },
   "U-466": {
-    "name": "Bluegar",
+    "name": "BULLGER",
     "rule": "① One unit gains 3 HP.",
     "weapons": [
       "Resupply Device",
@@ -1236,7 +1236,7 @@
     ]
   },
   "U-468": {
-    "name": "Gargantua",
+    "name": "GARGANTUA",
     "rule": "When attacked by an enemy unit, this unit may counter twice.",
     "weapons": [
       "Multi-Warhead Missile",
@@ -1246,7 +1246,7 @@
     ]
   },
   "U-480": {
-    "name": "Ideo-Nova",
+    "name": "IDEO NOVA",
     "rule": "Ideon gains 1 range while you control Ideo Buster. Counts as Sol-Vanier.",
     "weapons": [
       "Six-Tube Missile Launcher",
@@ -1254,7 +1254,7 @@
     ]
   },
   "U-484": {
-    "name": "Diablo",
+    "name": "DIABRO",
     "rule": "① One unit gains guaranteed hits.",
     "tag": "Masouki",
     "weapons": [
@@ -1265,7 +1265,7 @@
     ]
   },
   "U-485": {
-    "name": "Nols",
+    "name": "NOLS",
     "rule": "① One unit gets +1 ATK and +1 HP. Counts as a Masouki and as Nols-Rei.",
     "weapons": [
       "Ripper Claw",
@@ -1275,7 +1275,7 @@
     ]
   },
   "U-493": {
-    "name": "Hadias",
+    "name": "HARDIAS",
     "rule": "① All Warrior Beasts get +2 ATK and +2 HP. Counts as a Warrior Beast.",
     "weapons": [
       "Evil Scythe",
@@ -1304,7 +1304,7 @@
     ]
   },
   "U-514": {
-    "name": "Virunvee",
+    "name": "VIRUNVEE",
     "rule": "During the special effects phase on this unit’s deployment turn, each player may use only one effect.",
     "tag": "Aura Battler",
     "weapons": [
@@ -1315,7 +1315,7 @@
     ]
   },
   "U-518": {
-    "name": "Zanza Lubu",
+    "name": "Zanza Rubu",
     "rule": "① This unit gains 1 range.",
     "tag": "Heavy Mobile Mecha",
     "weapons": [
@@ -1335,7 +1335,7 @@
     ]
   },
   "U-520": {
-    "name": "Galgau",
+    "name": "GALGAW",
     "rule": "Whenever this unit destroys an enemy unit, recover 1 deck life.",
     "weapons": [
       "Iron Claw",
@@ -1345,7 +1345,7 @@
     ]
   },
   "U-522": {
-    "name": "Druekin",
+    "name": "DRUKIN",
     "rule": "If this unit takes damage and survives, recover 1 deck life at end of turn.",
     "weapons": [
       "Mini Missile",
@@ -1355,7 +1355,7 @@
     ]
   },
   "U-523": {
-    "name": "Silberwind",
+    "name": "SILVERVINT",
     "rule": "This unit gets +1 ATK and +1 HP while another ally is in the same field.",
     "weapons": [
       "Mega Particle Cannon",
@@ -1365,7 +1365,7 @@
     ]
   },
   "U-524": {
-    "name": "Dikastes",
+    "name": "DIKASTISS",
     "rule": "When this unit is destroyed, both players lose 1 deck life.",
     "weapons": [
       "Micro Missile",
@@ -1375,7 +1375,7 @@
     ]
   },
   "U-526": {
-    "name": "Wizoll",
+    "name": "WEEZOL",
     "rule": "When this unit is destroyed, lose 2 deck life.",
     "weapons": [
       "Rose Cutter",
@@ -1409,7 +1409,7 @@
     "quote": "Kyoshiro: “Heh, your aim is off!”"
   },
   "P-116": {
-    "name": "Mekibos",
+    "name": "MEKIBOSS",
     "rule": "Graterkin and Graterkin II cost ① less to maintain.",
     "spirits": [
       "Guts",
@@ -1443,7 +1443,7 @@
     ]
   },
   "U-544": {
-    "name": "Rick Dias",
+    "name": "RICK DIAS",
     "rule": "On its deployment turn, this unit gets +1 ATK and +1 HP.",
     "tag": "Gundam type",
     "weapons": [
@@ -1502,7 +1502,7 @@
     ]
   },
   "U-615": {
-    "name": "Fake Dancouga",
+    "name": "GHOST-DANCOUGA",
     "rule": "① Swap this unit’s field with that of one allied unit.",
     "tag": "Muge Zorbados mecha",
     "weapons": [
@@ -1512,7 +1512,7 @@
     ]
   },
   "U-616": {
-    "name": "Guzard",
+    "name": "GOUZARD",
     "rule": "① Swap one unit’s ATK and HP.",
     "tag": "Muge Zorbados mecha",
     "weapons": [
@@ -1565,23 +1565,23 @@
     "lore": "Originally a flight machine built to accompany Simurgh, it sided with the Empire and fought its former partner repeatedly."
   },
   "U-699": {
-    "name": "Janus",
+    "name": "JANUS",
     "rule": "② Destroy a Character card. Counts as a Warrior Beast.",
     "lore": "An officer of the Mycenae Empire’s intelligence corps. Her true face appears on her left breast. She fights with claws and strange rays."
   },
   "U-700": {
-    "name": "Gosgos",
+    "name": "GOSGOS",
     "rule": "Both players’ units cost ① less to deploy.",
     "tag": "Saucer Beast",
     "lore": "A crescent-shaped Saucer Beast armed with a harpoon. It can disguise itself as a meteorite."
   },
   "U-706": {
-    "name": "Dom",
+    "name": "DOM",
     "rule": "In the outer field, this unit gets +1 ATK and +1 HP.",
     "lore": "A mass-produced heavy MS deployed across many regions. Jets in its legs and waist let it skim the ground."
   },
   "U-708": {
-    "name": "Zakrello",
+    "name": "ZAKRELLO",
     "rule": "Guaranteed hits against units with Move 2.",
     "lore": "A huge, oddly shaped MA. The fangs are decorative. Its mouth conceals a scattering beam cannon."
   },
@@ -1602,12 +1602,12 @@
     "lore": "An MF piloted by the four-metre giant Mikelot. Its Thunder Hammer delivers its signature thunderbolt of judgment."
   },
   "U-720": {
-    "name": "Leo",
+    "name": "LEO",
     "rule": "② Destroy one Spirit card.",
     "lore": "A standard MS used widely on land and adapted for space operations as well."
   },
   "U-727": {
-    "name": "Gilbauer",
+    "name": "GILL BOURE",
     "rule": "② Destroy one Spirit card.",
     "tag": "Muge Zorbados mecha",
     "lore": "General Gildorom’s personal machine in the Muge Zorbados Empire. A beam from its abdominal eye causes hallucinations."
@@ -1631,7 +1631,7 @@
     "lore": "A Gishin combat machine for psychic soldiers. It retracts its limbs to ram its target."
   },
   "U-737": {
-    "name": "Graph Drone Kai",
+    "name": "Graf Drone Kai",
     "rule": "③ Destroy one permanent Item card.",
     "lore": "A Shutedonias weapon run by an improved AI. Its blue predecessor received new colours with the performance upgrade."
   },
@@ -1641,7 +1641,7 @@
     "lore": "Jay Ren of Al-E-Quis pilots it. Its Meteor Strike has tremendous destructive power."
   },
   "U-744": {
-    "name": "Musaka",
+    "name": "MUSAKA",
     "rule": "Gundam-type units must pay an extra ① to attack.",
     "tag": "Battleship type",
     "lore": "Neo Zeon’s standard light cruiser in space. Several ships of this highly mobile class saw service."
@@ -1652,12 +1652,12 @@
     "tag": "Short-term"
   },
   "LU-2": {
-    "name": "Raideen",
+    "name": "REIDEEN",
     "rule": "Discard two Item cards from your hand to deal 4 damage to any target.",
     "lore": "A giant guardian of justice built by an ancient civilization. Its right-arm shield becomes the God Boomerang to strike distant enemies."
   },
   "U-756": {
-    "name": "Kaiser Pilder",
+    "name": "KAISERPILEDER",
     "rule": "Mazinkaiser gains 1 range.",
     "lore": "A small craft that serves as Mazinkaiser’s cockpit. Docking with the main body activates Kaiser."
   },
@@ -1684,13 +1684,13 @@
     "lore": "Neo France’s Mobile Fighter launches a swarm of Rose Bits from the cape on its left shoulder."
   },
   "U-775": {
-    "name": "Volt Panzer",
+    "name": "VOLT PANZER",
     "rule": "Discard one card, then draw one.",
     "tag": "Voltes type",
     "lore": "Volt Machine No. 3 resembles a heavy tank but can fly. It forms the torso of the combined robot."
   },
   "U-776": {
-    "name": "Volt Frigate",
+    "name": "VOLT FRIGATE",
     "rule": "② Destroy one Spirit card.",
     "tag": "Voltes type",
     "lore": "Volt Machine No. 4 was built for underwater combat. It forms Voltes V’s legs."
@@ -1713,7 +1713,7 @@
     "lore": "A three-mode transforming fighter developed for the Macross. It can fight both within and outside the atmosphere."
   },
   "U-791": {
-    "name": "Kurojishi",
+    "name": "KUROJISHI",
     "rule": "Tap one Spirit card for guaranteed hits against enemy units with HP 2 or less.",
     "tag": "Ninja type",
     "lore": "A robot that the legendary ninja can pilot. It fights with the Gatling launcher left aboard the mothership."
@@ -1740,7 +1740,7 @@
     "lore": "A transformable underwater MS used by special forces. Its manipulators also function as propellers."
   },
   "U-814": {
-    "name": "Combined Kyoretsujuu Gardon",
+    "name": "Combined Gekiretsu Beast Gardon",
     "rule": "② Sacrifice this unit to destroy two units. Requires two targets.",
     "tag": "Kyoretsujuu",
     "lore": "A new combined Kyoretsujuu created by Barao. It carries weapons all over its body, including a sword hidden in its abdomen."
@@ -1764,7 +1764,7 @@
     "lore": "A living transport for its own kind. It pierces the target with its tip and releases soldier monsters from within."
   },
   "U-835": {
-    "name": "Banks",
+    "name": "BANKS",
     "rule": "③ Destroy one unit.",
     "tag": "Zaboom Army",
     "lore": "A Zaboom soldier robot alongside the Shaman. More than twice as tall, it fires missiles from its fingertips."
@@ -1788,13 +1788,13 @@
     "lore": "A mysterious giant spacecraft that crashed on South Ataria Island in the North Pacific. It was once a Supervision Army warship."
   },
   "U-847": {
-    "name": "Elshank",
+    "name": "ELL SHANK",
     "rule": "Tobikage’s deployment cost becomes ⓪.",
     "tag": "Battleship type",
     "lore": "An interstellar ship from Planet Ladorio. Inside lies a secret space unknown even to its crew."
   },
   "U-851": {
-    "name": "Science Fortress Laboratory",
+    "name": "SCIENCE FORTRESS LABORATORY",
     "rule": "Great Mazinger gets +1 ATK and +1 HP. This unit cannot return to hand.",
     "tag": "Base type",
     "lore": "Great Mazinger was built at this facility near Sagami Bay. In an emergency it can take refuge under the sea."
@@ -1805,7 +1805,7 @@
     "tag": "Permanent"
   },
   "U-PS3": {
-    "name": "Granveil",
+    "name": "GRANVALE",
     "rule": "Sacrifice one Spirit card to deal 2 damage to each unit in either inner field.",
     "tag": "Masoukishin",
     "weapons": [
@@ -1816,7 +1816,7 @@
     ]
   },
   "U-PS4": {
-    "name": "Gaddess",
+    "name": "GADDEATH",
     "rule": "Tap two Spirit cards to deal 1 damage to each unit in either outer field.",
     "tag": "Masoukishin",
     "weapons": [
@@ -1899,7 +1899,7 @@
     ]
   },
   "I-43": {
-    "name": "Shorai Tenryu Mametsujin",
+    "name": "Summon Thunder: Heavenly Dragon Demon-Slaying Formation",
     "rule": "Earthgain and Virose each gain +5/+5 and 1 range. Play only when both units are on your field.",
     "tag": "Short battle"
   },
@@ -1909,7 +1909,7 @@
     "lore": "Fearsome DG cells have infested asteroid Axis. Devil Gundam lurks at its core."
   },
   "U-S01": {
-    "name": "Simurgh S",
+    "name": "Sweemurg S",
     "rule": "② Deal 5 damage each to two enemy units in the infield. Use only with at least two enemies there. Treat as Simurgh.",
     "lore": "Elbulls’s wings join Simurgh’s back, giving it a more dazzling form and the ability to fly."
   },
