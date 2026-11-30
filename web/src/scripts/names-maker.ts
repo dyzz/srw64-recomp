@@ -37,7 +37,6 @@ export function initNamesMaker() {
     locale: string; lang: 'zh' | 'en' | 'ja' | 'ko';
   };
   const form = packageForm(root, text, locale, text.game);
-  root.prepend(el('p', { class: 'hint' }, text.regionalHint));
   const lists: Record<Kind, Named[]> = { pilots: people, units, weapons };
   const byId = Object.fromEntries((Object.keys(lists) as Kind[]).map((k) => [k, new Map(lists[k].map((e) => [e.id, e]))])) as Record<Kind, Map<number, Named>>;
   const nameOf = (n: Names3) => n[lang] || (lang === 'ko' ? n.en : '') || n.ja;
