@@ -32,6 +32,8 @@ public:
     void load(const nlohmann::json& data,const nlohmann::json& row,std::shared_ptr<const Table> source_records,
               std::shared_ptr<const Table> translations=nullptr);
     const std::string* resolve(const TextKey& key) const;
+    // Explicit translations, without Japanese source fallback (legacy prepared dialogue).
+    Table translations() const;
     // The original record, whatever this catalog translates it to.
     const std::string* source_text(const TextKey& key) const;
     // This catalog with `entries` replacing or adding translations (dialogue text files).

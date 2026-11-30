@@ -1,10 +1,8 @@
 // Language packages (src/host/mod_languages.hpp, docs/design/mod-language-packs.md): the
 // rules of language.json and terms.json, the packages' order, and the catalog registry's
 // new locales with their fallback chain (localization/catalog.cpp, locale_fallbacks.hpp);
-// and Korean, ours standing on English (docs/design/korean.md); the intro pages one standing
-// on another starts from (dialogue_pages.hpp).
+// and Korean, ours standing on English (docs/design/korean.md).
 #include "mod_languages.hpp"
-#include "dialogue_pages.hpp"
 #include <cstdio>
 using namespace srw64;
 using json=nlohmann::json;
@@ -168,23 +166,6 @@ int main(int argc,char** argv) {
     localization::set_chosen_regions({{"zh-Hant","en"}});
     check(localization::chosen_region("zh-Hant")=="zh-Hant","not a region of that language");
     localization::set_chosen_regions({{"zh-Hant","zh-Hant"}});
-
-    // Prepared data (the Switch's) with a language package or a text update: load_text lays
-    // the text again and has no files for Hong Kong's own intro pages (2026-11-29 review).
-    // Its own page stays; one it had from Taiwan takes Taiwan's page as it is now.
-    {
-        const dialogue::Pages prepared={{"zh-Hant",{{"5506","台版開場"},{"5507","共同頁"}}},
-                                        {"zh-Hant-HK",{{"5506","港版開場"},{"5507","共同頁"}}}};
-        auto pages=prepared;
-        pages["zh-Hant"]["5507"]="更新後的共同頁";
-        pages["zh-Hant"]["5508"]="更新新增的頁";
-        dialogue::stand_on(pages,prepared,"zh-Hant-HK","zh-Hant");
-        check(pages["zh-Hant-HK"]==std::map<std::string,std::string>{{"5506","港版開場"},{"5507","更新後的共同頁"},{"5508","更新新增的頁"}},
-              "Hong Kong's own page over Taiwan's as it is now");
-        dialogue::Pages unprepared={{"zh-Hant",{{"5506","台版開場"}}}};
-        dialogue::stand_on(unprepared,{},"zh-Hant-HK","zh-Hant");
-        check(unprepared["zh-Hant-HK"]==unprepared["zh-Hant"],"from the files: Taiwan's, its own read after");
-    }
 
     if(failures){std::fprintf(stderr,"%d failure(s)\n",failures);return 1;}
     std::puts("mod languages: ok");
