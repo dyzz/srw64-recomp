@@ -45,6 +45,10 @@ const sitemap = {
 
 export default defineConfig({
   site: 'https://srw64.dreamquest.club',
+  redirects: {
+    '/zh/blog/scramble-gather': '/zh/library/scramble-gather/',
+    '/tw/blog/scramble-gather': '/tw/library/scramble-gather/',
+  },
   // 'always' for the built site; the dev server must let /api/* through to its proxy.
   trailingSlash: process.argv.includes('dev') ? 'ignore' : 'always',
   build: { format: 'directory' },

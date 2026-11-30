@@ -1,0 +1,18 @@
+---
+import ScrambleCardFace from './ScrambleCardFace.astro';
+import { dictionaries, type Card } from '../lib/scramble-gather';
+import { langInfo, type Lang } from '../i18n';
+interface Props {card: Card; lang: Lang;}
+const {card,lang}=Astro.props;
+const mode=lang;
+---
+<li><a class="card" href={`/${lang}/library/scramble-gather/${card.number}/`} data-card
+  data-number={card.number} data-source={card.source} data-scan={card.scan}>
+  <ScrambleCardFace {card} language={mode} />
+  <small>{card.number}</small><strong data-caption lang={langInfo(lang).tag}>{dictionaries[mode][card.number].name}</strong>
+</a></li>
+<style>
+  .card{display:grid;gap:.22rem;text-decoration:none;color:var(--text)}
+  .card:hover strong{color:var(--gold)}
+  small{color:var(--muted);font-family:var(--mono,monospace);margin-top:.3rem}
+</style>

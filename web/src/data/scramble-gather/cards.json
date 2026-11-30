@@ -1,0 +1,4360 @@
+{
+  "U-693": {
+    "header": "SVANHELD",
+    "terrain": [
+      "地",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "1",
+      "1",
+      "3",
+      "4",
+      "2"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "U-691": {
+    "header": "SOLDIFAR",
+    "terrain": [
+      "地",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "2",
+      "3",
+      "2",
+      "2"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "U-695": {
+    "header": "EARTHGAIN",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "2",
+      "5",
+      "5"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "U-697": {
+    "header": "SWEEMURG",
+    "terrain": [
+      "地",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "2",
+      "6",
+      "6"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "U-12": {
+    "header": "GETTER DRAGON",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "1",
+      "1",
+      "1",
+      "4",
+      "4"
+    ],
+    "series": "SRW1 · SRW2 · SRW3 · SRW4-S",
+    "edition": "RV2版",
+    "credit": "©ダイナミック企画（永井豪CBキャラワールドを使用しています。）"
+  },
+  "U-15": {
+    "header": "SHIN-GETTER 1",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "1",
+      "1",
+      "2",
+      "5",
+      "4"
+    ],
+    "series": "SRW1 · SRW2 · SRW3 · SRW4-S",
+    "edition": "RV2版",
+    "credit": "©ダイナミック企画（永井豪CBキャラワールドを使用しています。）"
+  },
+  "U-22": {
+    "header": "ZZ GUNDAM",
+    "terrain": [
+      "地",
+      "宇"
+    ],
+    "stats": [
+      "1",
+      "0",
+      "1",
+      "3",
+      "2",
+      "2"
+    ],
+    "series": "SRW1 · SRW2 · SRW3 · SRW4-S",
+    "edition": "RV2版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-52": {
+    "header": "NOLS RAY",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "2",
+      "5"
+    ],
+    "series": "SRW1 · SRW2 · SRW3 · SRW4-S",
+    "edition": "RV2版",
+    "credit": "©BANPRESTO"
+  },
+  "U-62": {
+    "header": "OBERIUSE",
+    "terrain": [
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "1",
+      "1",
+      "1",
+      "7",
+      "5"
+    ],
+    "series": "SRW1 · SRW2 · SRW3 · SRW4-S",
+    "edition": "RV2版",
+    "credit": "©ダイナミック企画（永井豪CBキャラワールドを使用しています。）"
+  },
+  "U-64": {
+    "header": "PICDORON",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "4",
+      "2",
+      "1",
+      "2",
+      "10",
+      "4"
+    ],
+    "series": "SRW1 · SRW2 · SRW3 · SRW4-S",
+    "edition": "RV2版",
+    "credit": "©ダイナミック企画（永井豪CBキャラワールドを使用しています。）"
+  },
+  "U-83": {
+    "header": "VANDOCK",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "5",
+      "2",
+      "1",
+      "2",
+      "4",
+      "8"
+    ],
+    "series": "SRW1 · SRW2 · SRW3 · SRW4-S",
+    "edition": "RV2版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-93": {
+    "header": "A TAUL",
+    "terrain": [
+      "地",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "3",
+      "2",
+      "1"
+    ],
+    "series": "SRW1 · SRW2 · SRW3 · SRW4-S",
+    "edition": "RV",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-111": {
+    "header": "LIGE GEIOS",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "4",
+      "3",
+      "1",
+      "3",
+      "7",
+      "5"
+    ],
+    "series": "SRW1 · SRW2 · SRW3 · SRW4-S",
+    "edition": "RV2版",
+    "credit": "©BANPRESTO"
+  },
+  "S-1": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "0",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "N-SRW",
+    "edition": "第2版",
+    "credit": "©BANPRESTO"
+  },
+  "S-2": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "0",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©BANPRESTO"
+  },
+  "S-4": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "0",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©BANPRESTO"
+  },
+  "S-5": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "0",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©BANPRESTO"
+  },
+  "S-6": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "0",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "S-8": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "0",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW1 · SRW2 · SRW3 · SRW4-S",
+    "edition": "RV2版",
+    "credit": "©BANPRESTO"
+  },
+  "S-9": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "0",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©BANPRESTO"
+  },
+  "S-10": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "0",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "S-11": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "0",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©BANPRESTO"
+  },
+  "S-12": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "0",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "S-13": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "0",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©BANPRESTO"
+  },
+  "S-14": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "0",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©BANPRESTO"
+  },
+  "S-16": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "0",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©BANPRESTO"
+  },
+  "S-17": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "0",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "S-19": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "0",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©BANPRESTO"
+  },
+  "S-20": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "0",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©BANPRESTO"
+  },
+  "S-22": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "0",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW1 · SRW2 · SRW3 · SRW4-S",
+    "edition": "RV2版",
+    "credit": "©BANPRESTO"
+  },
+  "S-23": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "0",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©BANPRESTO"
+  },
+  "S-30": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "0",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©BANPRESTO"
+  },
+  "I-1": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "1",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-F",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "I-2": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "1",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©BANPRESTO"
+  },
+  "I-4": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "1+X",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-F",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "I-5": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "2",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "I-6": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "2",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-F",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "I-7": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "2",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©BANPRESTO"
+  },
+  "I-8": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "0",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "I-10": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "3",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "I-11": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "3",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©BANPRESTO"
+  },
+  "I-12": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "1",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©BANPRESTO"
+  },
+  "I-13": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "3",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "I-14": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "3",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "I-15": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "2",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©BANPRESTO"
+  },
+  "I-16": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "1",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-F",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "I-17": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "X≤5",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "I-19": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "3",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW1 · SRW2 · SRW3 · SRW4-S",
+    "edition": "RV2版",
+    "credit": "©BANPRESTO"
+  },
+  "I-20": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "4",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©BANPRESTO"
+  },
+  "U-115": {
+    "header": "SHIN-GETTER 1",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "2",
+      "2",
+      "4",
+      "3"
+    ],
+    "series": "N-SRW",
+    "edition": "第2版",
+    "credit": "©ダイナミック企画（永井豪CBキャラワールドを使用しています。）"
+  },
+  "U-126": {
+    "header": "V2 BUSTER GUNDAM",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "3",
+      "2",
+      "1"
+    ],
+    "series": "N-SRW",
+    "edition": "第2版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-130": {
+    "header": "ZOLOAT",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "1",
+      "0",
+      "1",
+      "2",
+      "1",
+      "1"
+    ],
+    "series": "N-SRW",
+    "edition": "第2版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-153": {
+    "header": "NESSER",
+    "terrain": [
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "4",
+      "2"
+    ],
+    "series": "N-SRW",
+    "edition": "第2版",
+    "credit": "©フジテレビ・東北新社"
+  },
+  "U-176": {
+    "header": "SHOKEW",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "1",
+      "0",
+      "1",
+      "3",
+      "1",
+      "1"
+    ],
+    "series": "N-SRW",
+    "edition": "第2版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-180": {
+    "header": "CONTIO",
+    "terrain": [
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "1",
+      "0",
+      "1",
+      "2",
+      "1",
+      "1"
+    ],
+    "series": "N-SRW",
+    "edition": "第2版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-201": {
+    "header": "DROWMEY",
+    "terrain": [
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "1",
+      "0",
+      "1",
+      "2",
+      "1",
+      "1"
+    ],
+    "series": "S-SRW",
+    "edition": "第2版",
+    "credit": "©東北新社"
+  },
+  "U-203": {
+    "header": "GRIMEKAISAR",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "1",
+      "1",
+      "3",
+      "4",
+      "1"
+    ],
+    "series": "S-SRW",
+    "edition": "第2版",
+    "credit": "©サンライズ・NTV"
+  },
+  "P-21": {
+    "header": "RYOMA NAGARE",
+    "terrain": [],
+    "stats": [
+      "1",
+      "0",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "S-SRW",
+    "edition": "第2版",
+    "credit": "©ダイナミック企画（永井豪CBキャラワールドを使用しています。）"
+  },
+  "I-21": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "3",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "N-SRW",
+    "edition": "第2版",
+    "credit": "©BANPRESTO"
+  },
+  "I-24": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "3",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "I-25": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "3",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "I-29": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "1",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "N-SRW",
+    "edition": "第2版",
+    "credit": "©BANPRESTO"
+  },
+  "U-220": {
+    "header": "VENUS A",
+    "terrain": [
+      "地",
+      "海",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "1",
+      "3"
+    ],
+    "series": "SRW-F",
+    "edition": "初版",
+    "credit": "©ダイナミック企画（永井豪CBキャラワールドを使用しています。）"
+  },
+  "U-226": {
+    "header": "GETTER POSEIDON",
+    "terrain": [
+      "地",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "2",
+      "4",
+      "5"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©ダイナミック企画（永井豪CBキャラワールドを使用しています。）"
+  },
+  "U-235": {
+    "header": "LAND COUGA H",
+    "terrain": [
+      "地",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "2",
+      "2"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©葦プロ"
+  },
+  "U-237": {
+    "header": "BIG MOTH H",
+    "terrain": [
+      "地",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "3",
+      "2",
+      "1"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©葦プロ"
+  },
+  "U-239": {
+    "header": "EVA-00",
+    "terrain": [
+      "地",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "1",
+      "3",
+      "5"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©GAINAX/Project Eva.・テレビ東京"
+  },
+  "U-241": {
+    "header": "GOSHOGUN",
+    "terrain": [
+      "地",
+      "海",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "2",
+      "1",
+      "3",
+      "7",
+      "3"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©葦プロ"
+  },
+  "U-243": {
+    "header": "BATTLE-JET",
+    "terrain": [
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "2",
+      "3",
+      "2",
+      "1"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©東映"
+  },
+  "U-244": {
+    "header": "BATTLE-CRASHER",
+    "terrain": [
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "3",
+      "2",
+      "1"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©東映"
+  },
+  "U-245": {
+    "header": "BATTLE-TANK",
+    "terrain": [
+      "地",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "2",
+      "3",
+      "2"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©東映"
+  },
+  "U-247": {
+    "header": "BATTLE-CRAFT",
+    "terrain": [
+      "地",
+      "海",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "3",
+      "3",
+      "1"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©東映"
+  },
+  "U-249": {
+    "header": "CYBIRD",
+    "terrain": [
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "2",
+      "2",
+      "2",
+      "3"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©BANPRESTO"
+  },
+  "U-250": {
+    "header": "GESPENST",
+    "terrain": [
+      "地",
+      "海",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "2",
+      "1",
+      "3",
+      "7",
+      "2"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©BANPRESTO"
+  },
+  "U-258": {
+    "header": "GUNDAM DEATHSCYTHE",
+    "terrain": [
+      "地",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "1",
+      "0",
+      "2",
+      "1",
+      "3",
+      "3"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-261": {
+    "header": "SHENLONG GUNDAM",
+    "terrain": [
+      "地",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-263": {
+    "header": "BILLBINE",
+    "terrain": [
+      "地",
+      "海",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "2",
+      "3",
+      "2",
+      "2"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-266": {
+    "header": "BUSTAUL",
+    "terrain": [
+      "地",
+      "海",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "1",
+      "0",
+      "2",
+      "3",
+      "1",
+      "1"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-267": {
+    "header": "VIERRES",
+    "terrain": [
+      "地",
+      "海",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "3",
+      "2"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-270": {
+    "header": "AUGE",
+    "terrain": [
+      "地",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "2",
+      "1",
+      "4",
+      "3"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-283": {
+    "header": "RE-GZ",
+    "terrain": [
+      "地",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "3",
+      "1",
+      "1"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-284": {
+    "header": "G DEFENSER",
+    "terrain": [
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "1",
+      "0",
+      "2",
+      "3",
+      "1",
+      "1"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-285": {
+    "header": "ARIES",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "1",
+      "0",
+      "1",
+      "3",
+      "1",
+      "1"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-289": {
+    "header": "ASSHIMAR",
+    "terrain": [
+      "地",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "3",
+      "3",
+      "1"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-290": {
+    "header": "BYALANT",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "3",
+      "2",
+      "1"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-291": {
+    "header": "GABTHLEY",
+    "terrain": [
+      "地",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "1",
+      "1",
+      "3",
+      "4",
+      "2"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-294": {
+    "header": "GALLUSS J",
+    "terrain": [
+      "地",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "1",
+      "0",
+      "1",
+      "3",
+      "1",
+      "2"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-299": {
+    "header": "GERBERA TETRA",
+    "terrain": [
+      "地",
+      "宇"
+    ],
+    "stats": [
+      "1",
+      "0",
+      "2",
+      "3",
+      "1",
+      "1"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-300": {
+    "header": "BARZAM",
+    "terrain": [
+      "地",
+      "宇"
+    ],
+    "stats": [
+      "1",
+      "0",
+      "1",
+      "3",
+      "1",
+      "2"
+    ],
+    "series": "SRW-F",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-306": {
+    "header": "ZAI",
+    "terrain": [
+      "地",
+      "海"
+    ],
+    "stats": [
+      "2",
+      "1",
+      "1",
+      "3",
+      "4",
+      "1"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©ダイナミック企画（永井豪CBキャラワールドを使用しています。）"
+  },
+  "U-307": {
+    "header": "BIG-GARUDA",
+    "terrain": [
+      "地",
+      "海",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©東映"
+  },
+  "U-308": {
+    "header": "THIRD ANGEL SACHIEL",
+    "terrain": [
+      "地",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "2",
+      "4",
+      "3"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©GAINAX/Project Eva.・テレビ東京"
+  },
+  "U-312": {
+    "header": "MIDIA",
+    "terrain": [
+      "空"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "1",
+      "4"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-320": {
+    "header": "GYRE GARING",
+    "terrain": [
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "1",
+      "1",
+      "3",
+      "3",
+      "4"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "S-33": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "0",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©BANPRESTO"
+  },
+  "S-34": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "0",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©BANPRESTO"
+  },
+  "U-326": {
+    "header": "SHIN-GETTER 1",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "2",
+      "2",
+      "4",
+      "3"
+    ],
+    "series": "SRW-F",
+    "edition": "初版",
+    "credit": "©ダイナミック企画（永井豪CBキャラワールドを使用しています。）"
+  },
+  "U-327": {
+    "header": "SHIN-GETTER 2",
+    "terrain": [
+      "地",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "2",
+      "2",
+      "3",
+      "4"
+    ],
+    "series": "SRW-F",
+    "edition": "初版",
+    "credit": "©ダイナミック企画（永井豪CBキャラワールドを使用しています。）"
+  },
+  "U-328": {
+    "header": "SHIN-GETTER 3",
+    "terrain": [
+      "地",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "2",
+      "2"
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©ダイナミック企画（永井豪CBキャラワールドを使用しています。）"
+  },
+  "U-329": {
+    "header": "EAGLE",
+    "terrain": [
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "1",
+      "0",
+      "1",
+      "2",
+      "2",
+      "1"
+    ],
+    "series": "SRW-F",
+    "edition": "初版",
+    "credit": "©ダイナミック企画（永井豪CBキャラワールドを使用しています。）"
+  },
+  "U-330": {
+    "header": "JAGUAR",
+    "terrain": [
+      "宇"
+    ],
+    "stats": [
+      "1",
+      "0",
+      "2",
+      "2",
+      "2",
+      "1"
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©ダイナミック企画（永井豪CBキャラワールドを使用しています。）"
+  },
+  "U-331": {
+    "header": "BEAR",
+    "terrain": [
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "1",
+      "0",
+      "1",
+      "2",
+      "1",
+      "1"
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©ダイナミック企画（永井豪CBキャラワールドを使用しています。）"
+  },
+  "U-332": {
+    "header": "CORE BOOSTER",
+    "terrain": [
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "1",
+      "0",
+      "1",
+      "2",
+      "1",
+      "2"
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-333": {
+    "header": "FULL ARMOR TYPE 100 CUSTOM",
+    "terrain": [
+      "地",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "2",
+      "1"
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-334": {
+    "header": "ZZ GUNDAM",
+    "terrain": [
+      "地",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "3",
+      "2",
+      "2"
+    ],
+    "series": "SRW-F",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-336": {
+    "header": "F91",
+    "terrain": [
+      "地",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "2",
+      "1"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-338": {
+    "header": "GP03S",
+    "terrain": [
+      "地",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "3",
+      "1",
+      "2"
+    ],
+    "series": "SRW-F",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-340": {
+    "header": "RISING GUNDAM",
+    "terrain": [
+      "地",
+      "宇"
+    ],
+    "stats": [
+      "1",
+      "0",
+      "1",
+      "3",
+      "2",
+      "1"
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-343": {
+    "header": "WING GUNDAM 0 BIRD MODE",
+    "terrain": [
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "2",
+      "3",
+      "1",
+      "1"
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-350": {
+    "header": "EAGLE FIGHTER A",
+    "terrain": [
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "3",
+      "1"
+    ],
+    "series": "SRW-F",
+    "edition": "初版",
+    "credit": "©葦プロ"
+  },
+  "U-351": {
+    "header": "BIG MOTH A",
+    "terrain": [
+      "地",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "3",
+      "2",
+      "1"
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©葦プロ"
+  },
+  "U-352": {
+    "header": "LAND COUGAR A",
+    "terrain": [
+      "地",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "2",
+      "2"
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©葦プロ"
+  },
+  "U-353": {
+    "header": "LAND LIGAR A",
+    "terrain": [
+      "地",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "3",
+      "2"
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©葦プロ"
+  },
+  "U-361": {
+    "header": "HUCKEBEIN",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "1",
+      "2",
+      "3",
+      "4",
+      "1"
+    ],
+    "series": "SRW-F",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "U-362": {
+    "header": "GRUNGUST",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "2",
+      "5",
+      "5"
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©BANPRESTO"
+  },
+  "U-363": {
+    "header": "WINGUST",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "2",
+      "2",
+      "4",
+      "5"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©BANPRESTO"
+  },
+  "U-367": {
+    "header": "ZAMZEED",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "3",
+      "2",
+      "1"
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©BANPRESTO"
+  },
+  "U-371": {
+    "header": "MECHA GILGILGUN",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "1",
+      "7",
+      "6"
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©ダイナミック企画（永井豪CBキャラワールドを使用しています。）"
+  },
+  "U-373": {
+    "header": "ZEONG",
+    "terrain": [
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "1",
+      "2",
+      "3",
+      "3",
+      "3"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-379": {
+    "header": "GUNDAM HEAVENSSWORD",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "2",
+      "1",
+      "3",
+      "8",
+      "2"
+    ],
+    "series": "SRW-F",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-380": {
+    "header": "GRAND GUNDAM",
+    "terrain": [
+      "地",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "2",
+      "1",
+      "3",
+      "7",
+      "3"
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-381": {
+    "header": "WALTER GUNDAM",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "1",
+      "1",
+      "3",
+      "4",
+      "2"
+    ],
+    "series": "SRW-F",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-385": {
+    "header": "TAURUS",
+    "terrain": [
+      "地",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "3",
+      "1",
+      "1"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-388": {
+    "header": "GUNDAM EPYON",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "1",
+      "1",
+      "3",
+      "4",
+      "2"
+    ],
+    "series": "SRW-F",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-389": {
+    "header": "GUNDAM EPYON",
+    "terrain": [
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "1",
+      "2",
+      "3",
+      "4",
+      "1"
+    ],
+    "series": "SRW-F",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-390": {
+    "header": "TALLGEESE II",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "2",
+      "1",
+      "3",
+      "7",
+      "2"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-398": {
+    "header": "LOG-MAC",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "2",
+      "4",
+      "6"
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©サンライズ・東急エージェンシー・テレビ東京"
+  },
+  "U-399": {
+    "header": "DOUG-MAC",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "2",
+      "4",
+      "4"
+    ],
+    "series": "SRW-F",
+    "edition": "初版",
+    "credit": "©サンライズ・東急エージェンシー・テレビ東京"
+  },
+  "U-407": {
+    "header": "KALEITSED",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "1",
+      "0",
+      "1",
+      "2",
+      "2",
+      "2"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©BANPRESTO"
+  },
+  "U-412": {
+    "header": "ZEIDRAM",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "2",
+      "4",
+      "4"
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©BANPRESTO"
+  },
+  "U-415": {
+    "header": "WHELE",
+    "terrain": [
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "2",
+      "1",
+      "3"
+    ],
+    "series": "SRW-F",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-418": {
+    "header": "DOLOS",
+    "terrain": [
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "1",
+      "1",
+      "2",
+      "2",
+      "3"
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-419": {
+    "header": "DOGOSSE-GIAR",
+    "terrain": [
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "1",
+      "1",
+      "2",
+      "2",
+      "4"
+    ],
+    "series": "SRW-F",
+    "edition": "第2版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "P-70": {
+    "header": "SEABOOK ARNO",
+    "terrain": [],
+    "stats": [
+      "2",
+      "0",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-F",
+    "edition": "第3版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "P-77": {
+    "header": "IMPHOFF KARCHA",
+    "terrain": [],
+    "stats": [
+      "2",
+      "0",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-F",
+    "edition": "初版",
+    "credit": "©サンライズ・東急エージェンシー・テレビ東京"
+  },
+  "P-87": {
+    "header": "COUNT BROCKEN",
+    "terrain": [],
+    "stats": [
+      "2",
+      "0",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-F",
+    "edition": "初版",
+    "credit": "©ダイナミック企画（永井豪CBキャラワールドを使用しています。）"
+  },
+  "P-93": {
+    "header": "SHU SHIRAKAWA",
+    "terrain": [],
+    "stats": [
+      "2",
+      "0",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-F",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "U-430": {
+    "header": "GREAT MAZINGER",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "2",
+      "1",
+      "4",
+      "3"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©ダイナミック企画（永井豪CBキャラワールドを使用しています。）"
+  },
+  "U-432": {
+    "header": "GRENDIZER",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "3",
+      "2"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©ダイナミック企画（永井豪CBキャラワールドを使用しています。）"
+  },
+  "U-433": {
+    "header": "PROTO GETTER1",
+    "terrain": [
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "1",
+      "0",
+      "1",
+      "2",
+      "2",
+      "2"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©ダイナミック企画（永井豪CBキャラワールドを使用しています。）"
+  },
+  "U-440": {
+    "header": "POSEIDON",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "1",
+      "0",
+      "1",
+      "2",
+      "1",
+      "2"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©ダイナミック企画（永井豪CBキャラワールドを使用しています。）"
+  },
+  "U-443": {
+    "header": "GUNDAM MARK II",
+    "terrain": [
+      "地",
+      "宇"
+    ],
+    "stats": [
+      "1",
+      "0",
+      "1",
+      "3",
+      "1",
+      "2"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-446": {
+    "header": "MASS-PRO TYPE ν GUNDAM",
+    "terrain": [
+      "地",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "3",
+      "2",
+      "1"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-450": {
+    "header": "GUNDAM HEAVYARMS CUSTOM",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "1",
+      "1",
+      "3",
+      "4",
+      "2"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-451": {
+    "header": "GUNDAM SANDROCK CUSTOM",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "2",
+      "3"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-452": {
+    "header": "ALTRON GUNDAM",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "3",
+      "3",
+      "1"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-455": {
+    "header": "TALLGESSE III",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "1",
+      "1",
+      "3",
+      "5",
+      "2"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-457": {
+    "header": "BILLBINE",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "3",
+      "2"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-463": {
+    "header": "EVA-00",
+    "terrain": [
+      "地",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "1",
+      "1",
+      "2",
+      "3",
+      "5"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©GAINAX/Project Eva.・テレビ東京"
+  },
+  "U-466": {
+    "header": "BULLGER",
+    "terrain": [
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "2",
+      "2",
+      "2",
+      "3"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©東北新社"
+  },
+  "U-468": {
+    "header": "GARGANTUA",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "2",
+      "5",
+      "5"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©東映"
+  },
+  "U-480": {
+    "header": "IDEO NOVA",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "2",
+      "3",
+      "2",
+      "2"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©サンライズ・東急エージェンシー・テレビ東京"
+  },
+  "U-484": {
+    "header": "DIABRO",
+    "terrain": [
+      "地",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "3",
+      "1",
+      "1"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "U-485": {
+    "header": "NOLS",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "2",
+      "3",
+      "1",
+      "2"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "U-493": {
+    "header": "HARDIAS",
+    "terrain": [
+      "地",
+      "空",
+      "海"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "2",
+      "1",
+      "6",
+      "6"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©ダイナミック企画（永井豪CBキャラワールドを使用しています。）"
+  },
+  "U-508": {
+    "header": "GELGOOG MARINE",
+    "terrain": [
+      "地",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "2",
+      "3",
+      "2",
+      "1"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-510": {
+    "header": "MASTER GUNDAM",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "1",
+      "2",
+      "2",
+      "5",
+      "5"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-514": {
+    "header": "VIRUNVEE",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "1",
+      "2",
+      "3",
+      "4",
+      "2"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-518": {
+    "header": "ZANZA-RWB",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "1",
+      "6",
+      "8"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©サンライズ・東急エージェンシー・テレビ東京"
+  },
+  "U-519": {
+    "header": "VALSION",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "2",
+      "1",
+      "3",
+      "7",
+      "3"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "U-520": {
+    "header": "GALGAW",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "1",
+      "1",
+      "2",
+      "7",
+      "6"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "U-522": {
+    "header": "DRUKIN",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "4",
+      "1",
+      "2",
+      "2",
+      "7",
+      "8"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "U-523": {
+    "header": "SILVERVINT",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "2",
+      "1",
+      "7",
+      "6"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "U-524": {
+    "header": "DIKASTISS",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "1",
+      "2",
+      "2",
+      "9",
+      "5"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "U-526": {
+    "header": "WEEZOL",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "1",
+      "0",
+      "2",
+      "2",
+      "3",
+      "3"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "U-530": {
+    "header": "ANDRUN",
+    "terrain": [
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "2",
+      "1",
+      "3"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "P-102": {
+    "header": "KYOSHIRO YUZUKI",
+    "terrain": [],
+    "stats": [
+      "2",
+      "0",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©東映"
+  },
+  "P-116": {
+    "header": "MEKIBOSS",
+    "terrain": [],
+    "stats": [
+      "2",
+      "0",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "U-540": {
+    "header": "GRENDIZER",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "2",
+      "1",
+      "4",
+      "5"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©ダイナミック企画"
+  },
+  "U-541": {
+    "header": "SHIN-GETTER 1",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "2",
+      "2",
+      "4",
+      "3"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©ダイナミック企画"
+  },
+  "U-544": {
+    "header": "RICK DIAS",
+    "terrain": [
+      "地",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "3",
+      "2",
+      "1"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-555": {
+    "header": "GUNDAM SANDROCK CUSTOM",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "1",
+      "0",
+      "1",
+      "2",
+      "2",
+      "3"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-556": {
+    "header": "GUNDAM NATAKU",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "3",
+      "2"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-581": {
+    "header": "IMIT-GRENDIZER",
+    "terrain": [
+      "地",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "1",
+      "1",
+      "2",
+      "X",
+      "X"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©ダイナミック企画"
+  },
+  "U-589": {
+    "header": "BYG-ZAM",
+    "terrain": [
+      "地",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "4",
+      "2",
+      "1",
+      "3",
+      "7",
+      "3"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-598": {
+    "header": "DEN'AN ZON",
+    "terrain": [
+      "地",
+      "宇"
+    ],
+    "stats": [
+      "1",
+      "0",
+      "1",
+      "3",
+      "2",
+      "1"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-615": {
+    "header": "GHOST-DANCOUGA",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "2",
+      "4",
+      "4"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©葦プロ"
+  },
+  "U-616": {
+    "header": "GOUZARD",
+    "terrain": [
+      "空",
+      "海"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "2",
+      "3",
+      "2"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©葦プロ"
+  },
+  "U-640": {
+    "header": "PHOTON POWER LABORATORY",
+    "terrain": [
+      "地"
+    ],
+    "stats": [
+      "2",
+      "1",
+      "",
+      "1",
+      "0",
+      "2"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©ダイナミック企画"
+  },
+  "I-34": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "3",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "I-36": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "2",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO",
+    "artWord": "JUSTICE"
+  },
+  "U-665": {
+    "header": "GUNDAM MAXTER",
+    "terrain": [
+      "地",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "3",
+      "2"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-669": {
+    "header": "BOTUNE",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "2",
+      "2"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-694": {
+    "header": "RAZGREEZ",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "1",
+      "1",
+      "3",
+      "5",
+      "2"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "U-698": {
+    "header": "ELBULLS",
+    "terrain": [
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "3",
+      "3"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "U-699": {
+    "header": "JANUS",
+    "terrain": [
+      "地",
+      "空",
+      "海"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "2",
+      "5",
+      "4"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©ダイナミック企画"
+  },
+  "U-700": {
+    "header": "GOSGOS",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "2",
+      "2",
+      "2",
+      "2"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©ダイナミック企画"
+  },
+  "U-706": {
+    "header": "DOM",
+    "terrain": [
+      "地",
+      "宇"
+    ],
+    "stats": [
+      "1",
+      "0",
+      "1",
+      "3",
+      "2",
+      "1"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-708": {
+    "header": "ZAKRELLO",
+    "terrain": [
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "1",
+      "1",
+      "3",
+      "4",
+      "1"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-713": {
+    "header": "GA-ZOWHN",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "2",
+      "1",
+      "3",
+      "7",
+      "3"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-714": {
+    "header": "QUBELEY",
+    "terrain": [
+      "地",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "1",
+      "1",
+      "3",
+      "4",
+      "2"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-717": {
+    "header": "ZEUS GUNDAM",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "1",
+      "1",
+      "3",
+      "3",
+      "3"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-720": {
+    "header": "LEO",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "1",
+      "1",
+      "3",
+      "4",
+      "2"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-727": {
+    "header": "GILL BOURE",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "3",
+      "2"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©葦プロダクション"
+  },
+  "U-731": {
+    "header": "TERMINATOR POLICE",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "3",
+      "3"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©サンライズ・NTV"
+  },
+  "U-732": {
+    "header": "DTOL",
+    "terrain": [
+      "地",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "2",
+      "3"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©サンライズ・NTV"
+  },
+  "U-736": {
+    "header": "GULDER",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "2",
+      "4",
+      "4"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©光プロダクション"
+  },
+  "U-737": {
+    "header": "GRAFDRONE EX.",
+    "terrain": [
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "3",
+      "2"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "U-740": {
+    "header": "JCLAPS",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "1",
+      "6",
+      "7"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "U-744": {
+    "header": "MUSAKA",
+    "terrain": [
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "2",
+      "2",
+      "1",
+      "3"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "I-39": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "2",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO",
+    "artWord": "BRAVE"
+  },
+  "LU-2": {
+    "header": "REIDEEN",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "2",
+      "4",
+      "4"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "upgrade": {
+      "upkeep": 0,
+      "move": 1,
+      "range": 3,
+      "attack": 4,
+      "hp": 4
+    },
+    "credit": "©東北新社"
+  },
+  "U-756": {
+    "header": "KAISERPILEDER",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "1",
+      "0",
+      "2",
+      "2",
+      "2",
+      "2"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©ダイナミック企画"
+  },
+  "U-757": {
+    "header": "GRENDIZER",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "3",
+      "3"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©ダイナミック企画"
+  },
+  "U-758": {
+    "header": "DRILL SPAIZER",
+    "terrain": [
+      "地",
+      "底",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "2",
+      "2",
+      "3",
+      "2"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©ダイナミック企画"
+  },
+  "U-761": {
+    "header": "SHIN-JAGUAR",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "2",
+      "2",
+      "3",
+      "2"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©ダイナミック企画"
+  },
+  "U-768": {
+    "header": "GUNDAM ROSE",
+    "terrain": [
+      "地",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "3",
+      "1",
+      "1"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-775": {
+    "header": "VOLT PANZER",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "2",
+      "3"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©東映"
+  },
+  "U-776": {
+    "header": "VOLT FRIGATE",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "3",
+      "2"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©東映"
+  },
+  "U-781": {
+    "header": "DOLL",
+    "terrain": [
+      "地"
+    ],
+    "stats": [
+      "1",
+      "0",
+      "1",
+      "2",
+      "2",
+      "2"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©サンライズ・NTV"
+  },
+  "U-784": {
+    "header": "GIN-REI ROBO TYPE-2",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "2",
+      "4",
+      "6"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©光プロ／フェニックス・エンタテインメント／PLEX／アトランティス"
+  },
+  "U-787": {
+    "header": "VF-1J FIGHTER",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "2",
+      "3",
+      "2",
+      "1"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©1982 ビックウエスト"
+  },
+  "U-791": {
+    "header": "KUROJISHI",
+    "terrain": [
+      "地",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "2",
+      "3",
+      "3"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©スタジオぴえろ"
+  },
+  "U-798": {
+    "header": "HÜCKEBEIN Mk-II",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "1",
+      "1",
+      "3",
+      "5",
+      "1"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "U-801": {
+    "header": "SUPER EARTHGAIN",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "2",
+      "4",
+      "4"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "U-802": {
+    "header": "SRX",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "2",
+      "4",
+      "4"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "U-809": {
+    "header": "PISCES",
+    "terrain": [
+      "海"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "3",
+      "2",
+      "1"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-814": {
+    "header": "GARDON",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "2",
+      "3"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©東北新社"
+  },
+  "U-821": {
+    "header": "7TH ANGEL ISRAFEL",
+    "terrain": [
+      "地",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "2",
+      "3",
+      "3"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©GAINAX/Project Eva.・テレビ東京"
+  },
+  "U-823": {
+    "header": "13TH ANGEL BARDIEL",
+    "terrain": [
+      "地",
+      "空",
+      "海"
+    ],
+    "stats": [
+      "*",
+      "0",
+      "2",
+      "3",
+      "3",
+      "3"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©GAINAX/Project Eva.・テレビ東京"
+  },
+  "U-826": {
+    "header": "JORIKUTEI",
+    "terrain": [
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "3",
+      "3"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANDAI・VICTOR・GAINAX"
+  },
+  "U-835": {
+    "header": "BANKS",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "2",
+      "3",
+      "3"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©スタジオぴえろ"
+  },
+  "U-836": {
+    "header": "BLOODY I",
+    "terrain": [
+      "地",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "2",
+      "5",
+      "4"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©AIC・EMOTION"
+  },
+  "U-837": {
+    "header": "BLOODY II",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "2",
+      "1",
+      "4",
+      "4"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©AIC・EMOTION"
+  },
+  "U-846": {
+    "header": "MACROSS",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "1",
+      "1",
+      "2",
+      "2",
+      "4"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©1984 ビックウエスト"
+  },
+  "U-847": {
+    "header": "ELL SHANK",
+    "terrain": [
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "1",
+      "3"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©スタジオぴえろ"
+  },
+  "U-851": {
+    "header": "SCIENCE FORTRESS LABORATORY",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "1",
+      "1",
+      "2"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©ダイナミック企画"
+  },
+  "I-53": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "0",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "U-PS3": {
+    "header": "GRANVALE",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "1",
+      "2",
+      "3",
+      "2"
+    ],
+    "series": "SRW-F",
+    "edition": "特典",
+    "credit": "©BANPRESTO"
+  },
+  "U-PS4": {
+    "header": "GADDEATH",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "2",
+      "0",
+      "2",
+      "1",
+      "3",
+      "2"
+    ],
+    "series": "SRW-F",
+    "edition": "特典",
+    "credit": "©BANPRESTO"
+  },
+  "U-692": {
+    "header": "ASHCLEEF",
+    "terrain": [
+      "地",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "3",
+      "2",
+      "2"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "U-696": {
+    "header": "VIROSE",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "2",
+      "4",
+      "4"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "U-739": {
+    "header": "AVIESLELM",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "2",
+      "4",
+      "3"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "U-741": {
+    "header": "VALDISCUSE",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "0",
+      "1",
+      "2",
+      "8",
+      "8"
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "P-152": {
+    "header": "BRAD SKYWIND",
+    "terrain": [],
+    "stats": [
+      "2",
+      "0",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "P-153": {
+    "header": "MANAMI HAMILL",
+    "terrain": [],
+    "stats": [
+      "2",
+      "0",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "P-154": {
+    "header": "ARKLIGHT BLUE",
+    "terrain": [],
+    "stats": [
+      "2",
+      "0",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "P-155": {
+    "header": "SELAIN MENETH",
+    "terrain": [],
+    "stats": [
+      "2",
+      "0",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "I-43": {
+    "header": "",
+    "terrain": [],
+    "stats": [
+      "0",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "series": "SRW-SG",
+    "edition": "初版",
+    "credit": "©BANPRESTO"
+  },
+  "U-839": {
+    "header": "DEVIL AXIS",
+    "terrain": [
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "1",
+      "1",
+      "2",
+      "9",
+      "6"
+    ],
+    "series": "",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  },
+  "U-S01": {
+    "header": "SWEEMURG S",
+    "terrain": [
+      "地",
+      "空",
+      "海",
+      "宇"
+    ],
+    "stats": [
+      "3",
+      "1",
+      "1",
+      "2",
+      "7",
+      "7"
+    ],
+    "series": "",
+    "edition": "特典",
+    "credit": "©BANPRESTO"
+  },
+  "U-34": {
+    "header": "ZAMBOT-3",
+    "terrain": [
+      "地",
+      "空",
+      "宇"
+    ],
+    "stats": [
+      "4",
+      "1",
+      "1",
+      "3",
+      "3",
+      "3"
+    ],
+    "series": "SRW1 · SRW2 · SRW3 · SRW4-S",
+    "edition": "初版",
+    "credit": "©創通エージェンシー・サンライズ"
+  }
+}

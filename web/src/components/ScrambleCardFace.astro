@@ -1,0 +1,59 @@
+---
+import {langInfo} from '../i18n';
+import type { Card, FaceLanguage } from '../lib/scramble-gather';
+import { dictionaries, faceLanguages } from '../lib/scramble-gather';
+import { fit, regions } from '../lib/scramble-gather-layout';
+interface Props { card: Card; language: FaceLanguage; eager?: boolean; }
+const { card, language, eager = false } = Astro.props;
+const frame='/media/scramble-gather/frames/'+card.category+'.webp';
+const revision = '?v=descreen-1';
+const label=dictionaries[language][card.number].name;
+---
+<div class="face" data-composed-card data-category={card.category} data-language={language} aria-label={label}>
+  <img class="frame" src={frame+revision} alt="" width="1050" height="1500" loading={eager?'eager':'lazy'} />
+  <img class="art" src={card.art+revision} alt="" width="1024" height={card.category==='P'?1038:678} loading={eager?'eager':'lazy'} />
+  <div class="rulings" aria-hidden="true"></div>
+  {(card.category==='U' || card.category==='LU') && <div class="numbers" aria-hidden="true"><i></i><i></i></div>}
+  {card.category==='LU' && <div class="side-numbers" aria-hidden="true"><i></i><i></i></div>}
+  {faceLanguages.map(locale=><div class="copy" data-copy={locale} hidden={locale!==language} data-name={dictionaries[locale][card.number].name} lang={langInfo(locale).tag}>
+    {regions(card,locale).map(r=><span class={'field '+r.name} style={`left:${r.x/3.5}%;top:${r.y/5}%;width:${r.w/3.5}%;height:${r.h/5}%;font-size:${fit(r)/3.5}cqw`}>{r.text}</span>)}
+  </div>)}
+</div>
+<style>
+  .face { position:relative; width:100%; aspect-ratio:7/10; container-type:inline-size; overflow:hidden; isolation:isolate; background:#10111b; color:white; font-family:Arial,"PingFang SC","Hiragino Kaku Gothic ProN","Microsoft YaHei",sans-serif; text-align:left; }
+  .frame,.art,.copy { position:absolute; display:block; }
+  .frame,.copy { inset:0; width:100%; height:100%; }
+  .art { left:4.2%; top:12.8%; width:91.6%; height:42.6%; object-fit:fill; }
+  [data-category="P"] .art { left:8.8%; top:18.8%; width:42.2%; height:29.1%; }
+  .copy[hidden] { display:none; }
+  .rulings { position:absolute;left:13%;width:74%;top:66.4%;border-top:.32cqw solid #d6d6d6; }
+  .rulings::after {content:"";position:absolute;top:14.7cqw;left:0;width:63%;border-top:.22cqw solid #c0bec2;}
+  [data-category="P"] .rulings::after {top:23.1cqw;width:99%}
+  [data-category="S"] .rulings::after {top:4.9cqw;width:99%}
+  [data-category="I"] .rulings::after {top:9.3cqw;width:99%}
+  [data-category="LU"] .rulings {top:60.7%;left:25%;width:69%}
+  [data-category="LU"] .rulings::after {top:19.1cqw;width:60%}
+  .numbers {position:absolute;display:flex;gap:1.1%;justify-content:space-between;left:61.1%;top:80.7%;width:25.2%;height:8.6%}
+  .numbers i,.side-numbers i{width:48%;background:linear-gradient(125deg,#f8eab1,#f79776 45%,#f5dcb4 80%,#bc4f42);border:.27cqw solid #dfb197}
+  .numbers i+i,.side-numbers i+i{background:linear-gradient(125deg,#e2f6f9,#8cc3de 50%,#dbedfa 80%,#4382a3);border-color:#a3d1e4}
+  [data-category="LU"] .numbers{left:68%;width:25.7%}
+  .side-numbers{position:absolute;left:6.7%;top:75.4%;width:14%;height:18.2%;display:flex;flex-direction:column;gap:3%}
+  .side-numbers i{width:100%;height:48%}
+  .field { display:block; position:absolute; box-sizing:border-box; color:#fff; font-weight:650; line-height:1.08; white-space:pre-wrap; overflow-wrap:anywhere; line-break:auto; letter-spacing:0; }
+  .header,.name,.series,.stat-label,.stat-value,.box-value,.category-mark { white-space:nowrap; }
+  .header { font-weight:800; display:flex; align-items:center; }
+  .terrain,.serial,.edition,.box-label,.box-value,.category-mark,.spirit-name,.series { display:flex;align-items:center;justify-content:center; }
+  .terrain { color:#202d43; border:1px solid #788497; background:linear-gradient(135deg,#eef5fa,#829bb9 58%,#d6e4ec); }
+  .series { color:#c3c4cb; font-family:Georgia,serif; font-weight:800; }
+  .serial,.edition { color:#161618;background:#eae8dd; }
+  .box-label,.box-value { color:#121217; }
+  .box-value,.category-mark { font-weight:900; }
+  .credit,.maker { color:#fff; text-shadow:0 0 .35cqw #161621,0 0 .35cqw #161621; }
+  .category-mark { color:#dcbc86;font-family:Impact,"Arial Narrow",sans-serif; }
+  [data-category="S"] .credit,.maker { color:#fff; text-shadow:0 0 .35cqw #161621,0 0 .35cqw #161621; }
+  .category-mark { color:#c6d59f; }
+  .art-word,.pedestal-word { display:flex; align-items:center; justify-content:center; color:#ffe17f; font-family:Georgia,serif; font-style:italic; font-weight:800; text-shadow:.35cqw .3cqw #7d5426,0 0 .6cqw #fff3b7; }
+  .spirit-name { font-weight:900; white-space:nowrap; }
+  .side-stats,.side-attack,.side-hp { transform-origin:top left;transform:rotate(90deg); }
+  .side-attack,.side-hp { text-align:center;color:#151515;font-weight:800; }
+</style>

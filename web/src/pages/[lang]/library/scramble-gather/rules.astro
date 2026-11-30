@@ -1,0 +1,21 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import {langPaths, tl, type Lang} from '../../../../i18n';
+import * as zh from '../../../../copy/scramble-gather/zh.md';
+import * as ja from '../../../../copy/scramble-gather/ja.md';
+import * as en from '../../../../copy/scramble-gather/en.md';
+import * as ko from '../../../../copy/scramble-gather/ko.md';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const { Content, frontmatter } = {zh, ja, en, ko}[tl(lang)];
+---
+<Base {lang} title={'Scramble Gather · '+frontmatter.title} description={frontmatter.lead}>
+  <div class="wrap">
+    <header class="page-head">
+      <a href={`/${lang}/library/scramble-gather/`}>← Scramble Gather</a>
+      <h1>{frontmatter.title}</h1><p>{frontmatter.lead}</p>
+    </header>
+    <article class="prose"><Content /></article>
+  </div>
+</Base>

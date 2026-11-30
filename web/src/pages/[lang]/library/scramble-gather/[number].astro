@@ -1,0 +1,39 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import ScrambleCardFace from '../../../../components/ScrambleCardFace.astro';
+import {cards,dictionaries,faceLabels,faceLanguages} from '../../../../lib/scramble-gather';
+import {langPaths, langInfo, type Lang, pick} from '../../../../i18n';
+export const getStaticPaths=()=>langPaths().flatMap(({params:{lang}})=>cards.map(card=>({params:{lang,number:card.number},props:{card}})));
+const {card}=Astro.props;
+const lang=Astro.params.lang as Lang;
+const language=lang;
+const name=dictionaries[language][card.number].name;
+---
+<Base {lang} title={card.number+' · '+name}>
+  <article class="wrap">
+    <header class="page-head"><a href={`/${lang}/library/scramble-gather/`}>← Scramble Gather</a><h1>{card.number} · <span data-title>{name}</span></h1></header>
+    <div class="languages" aria-label={pick(lang,{zh:'卡面语言',en:'Card language',ja:'カードの言語',ko:'카드 언어'})} role="group">{faceLanguages.map(mode=><button lang={langInfo(mode).tag} data-lang={mode} aria-pressed={language===mode}>{faceLabels[mode]}</button>)}</div>
+    <div class="single"><ScrambleCardFace {card} {language} eager /></div>
+    <p><a href={card.scan}>{pick(lang,{zh:'日文原扫描',ja:'日本語版の原画像',en:'Original Japanese scan',ko:'일본어 원본 스캔'})}</a> · <a href={card.source}>{pick(lang,{zh:'实卡来源',ja:'出典',en:'Source',ko:'출처'})}</a></p>
+  </article>
+</Base>
+<script>
+  import { showCardLanguage } from '../../../../scripts/scramble-card-language';
+  const face=document.querySelector<HTMLElement>('[data-composed-card]')!;
+  const title=document.querySelector<HTMLElement>('[data-title]')!;
+  const controls=[...document.querySelectorAll<HTMLButtonElement>('button[data-lang]')];
+  function select(mode:string) {
+    const selected=showCardLanguage(face,mode);
+    if(!selected)return;
+    title.textContent=selected.name;
+    controls.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===mode)));
+  }
+  select(new URLSearchParams(location.search).get('face')??face.dataset.language!);
+  controls.forEach(b=>b.addEventListener('click',()=>select(b.dataset.lang!)));
+</script>
+<style>
+  .single{width:min(100%,520px);margin:1rem 0}
+  .languages{display:flex;flex-wrap:wrap;gap:.4rem}
+  button{font:inherit;padding:.4rem .85rem;cursor:pointer;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:4px}
+  button[aria-pressed=true]{background:var(--gold);color:#142033} article{padding-bottom:2rem}
+</style>

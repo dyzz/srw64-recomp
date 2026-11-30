@@ -1,0 +1,153 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ScrambleCard from '../../../components/ScrambleCard.astro';
+import { cards, dictionaries, featured, groups, faceLabels, faceLanguages } from '../../../lib/scramble-gather';
+import { langPaths, langInfo, pick, type Lang } from '../../../i18n';
+
+import steelChecklist from '../../../data/scramble-gather/steel-checklist.json';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const japanese = lang === 'ja';
+const title = pick(lang, {zh:'超级机器人大战 Scramble Gather',ja:'スーパーロボット大戦 スクランブルギャザー',en:'Super Robot Wars Scramble Gather',ko:'슈퍼로봇대전 스크램블 개더'});
+const history = pick(lang, {
+  zh:'1996年11月，万代推出机战系列的实体卡牌游戏 Scramble Gather。1999年10月1日，Game Boy 上的《Link Battler》发售；能与它联动的《机战64》于10月29日登陆 Nintendo 64。同年12月，第7弹「钢铁之拳篇」将《机战64》的四位主角和座机收进了卡包。',
+  ja:'1996年11月、バンダイが対戦カードゲーム『スーパーロボット大戦 スクランブルギャザー』を発売。1999年10月1日にゲームボーイ用『リンクバトラー』、同月29日に連動対応のNINTENDO 64用『スーパーロボット大戦64』が発売された。同年12月の第7弾「鋼鉄の拳編」には、『64』の主人公4人とその機体が登場した。',
+  en:'Bandai launched Scramble Gather, a Super Robot Wars trading card game, in November 1996. Link Battler arrived on Game Boy on October 1, 1999. Its Nintendo 64 counterpart, Super Robot Wars 64, followed on October 29. That December, Set 7, Fists of Steel, brought the four protagonists of SRW64 and their machines to the card game.',
+  ko:'1996년 11월, 반다이가 슈퍼로봇대전의 대전 카드 게임 스크램블 개더를 발매했다. 1999년 10월 1일에는 게임보이용 링크 배틀러가, 10월 29일에는 이와 연동되는 닌텐도 64용 슈퍼로봇대전64가 나왔다. 같은 해 12월 제7탄 「강철의 주먹 편」에 슈퍼로봇대전64의 주인공 네 명과 전용기가 수록됐다.',
+});
+const labels = japanese ? {
+  intro:`この図鑑では Scramble Gather のカード画像を一部収録しています。現在の収録数は全セット合わせて${cards.length}枚です。`,
+  featured:'スーパーロボット大戦64の主人公機', sets:'カードセット', language:'カードの言語', close:'閉じる', source:'出典',
+ } : lang === 'en' ? {
+  intro:`This gallery covers a selection of Scramble Gather cards, with ${cards.length} card images across the sets shown below.`,
+  featured:'The four starting units of Super Robot Wars 64', sets:'Browse by set', language:'Card language', close:'Close', source:'Original card',
+} : lang === 'ko' ? {
+  intro:`이 도감에는 스크램블 개더 카드 이미지 중 일부를 수록했습니다. 현재 여러 세트에 걸쳐 총 ${cards.length}장을 볼 수 있습니다.`,
+  featured:'슈퍼로봇대전64의 주인공 기체', sets:'세트별 카드', language:'카드 언어', close:'닫기', source:'원본 카드',
+} : {
+  intro:`本图鉴收录了 Scramble Gather 的部分卡图，目前共整理了${cards.length}张。`,
+  featured:'机战64的四台主角机', sets:'按卡包查阅', language:'卡面语言', close:'关闭', source:'实卡来源',
+};
+const cnSets: Record<string,string> = {'鋼鉄の拳編':'钢铁之拳篇','超弩級の激突編':'超弩级激突篇','プロモーションカード':'推广卡'};
+const initial = lang;
+function setLabel(set:string) {
+  if(lang==='ja') return set;
+  if(lang==='zh'||lang==='tw') return cnSets[set] ?? set.replace('弾','弹');
+  const n=set.match(/^第(\d+)弾$/)?.[1];
+  if(n) return lang==='ko' ? '제'+n+'탄' : 'Set '+n;
+  return ({'鋼鉄の拳編':['Fists of Steel','강철의 주먹 편'],'超弩級の激突編':['Super-Dreadnought Clash','초노급 격돌 편'],'プロモーションカード':['Promotional cards','프로모션 카드']} as Record<string,string[]>)[set]?.[lang==='ko'?1:0] ?? set;
+}
+---
+<Base lang={lang} title={title} description={labels.intro}>
+  <div class="wrap" data-archive data-initial={initial}>
+    <header class="page-head"><a href={`/${lang}/library/`}>← {pick(lang,{zh:'图鉴',ja:'図鑑',en:'Library',ko:'도감'})}</a><h1>{title}</h1><p>{history}</p><p>{labels.intro}</p><p><a href={`/${lang}/library/scramble-gather/rules/`}>{pick(lang,{zh:'对战规则',ja:'遊び方',en:'How to play',ko:'대전 규칙'})}</a></p></header>
+    <div class="toolbar" role="group" aria-label={labels.language}><b>{labels.language}</b>
+      {faceLanguages.map(mode=><button lang={langInfo(mode).tag} data-mode={mode} aria-pressed={mode===initial}>{faceLabels[mode]}</button>)}
+    </div>
+    <section id="steel-fist">
+      <h2>{pick(lang,{zh:'第7弹「钢铁之拳篇」与《机战64》',ja:'第7弾「鋼鉄の拳編」と『スーパーロボット大戦64』',en:'Set 7 · Fists of Steel and Super Robot Wars 64',ko:'제7탄 「강철의 주먹 편」과 슈퍼로봇대전64'})}</h2>
+      <p>{pick(lang,{zh:'「钢铁之拳篇」共206种，同包还能抽到魔神、高达与盖塔。夺地者与斩空者的合体技也占了一张独立的卡。',ja:'1999年12月発売の全206種。『64』の主人公4人とその機体が、マジンガーやガンダム、ゲッターと同じセットに登場。アースゲインとヴァイローズの合体技も独立したカードになった。',en:'Released in December 1999, this 206-card set brings the four SRW64 protagonists and their machines into the same release as Mazinger, Gundam and Getter Robo. Earthgain and Vairose even share a dedicated combination attack card.',ko:'1999년 12월 발매된 전 206종 세트. 슈퍼로봇대전64의 주인공 네 명과 전용기가 마징가, 건담, 겟타와 함께 등장한다. 어스게인과 바이로즈의 합체기도 별도 카드로 수록됐다.'})}</p>
+      <ul class="heroes">{featured.map(card => <ScrambleCard {card} {lang} />)}</ul>
+      <details><summary>{pick(lang,{zh:'第7弹完整卡号表',ja:'第7弾 全カードリスト',en:'Complete Set 7 checklist',ko:'제7탄 전체 카드 목록'})} <small>{Object.keys(steelChecklist).length}</small></summary>
+      <ol class="checklist">{Object.entries(steelChecklist).map(([id,name])=><li><small>{id}</small> {dictionaries[lang][id] ? <a href={`/${lang}/library/scramble-gather/${id}/`}>{dictionaries[lang][id].name}</a> : <span lang="ja">{name}</span>}</li>)}</ol>
+      <a href="https://kunio929292kunio.blog.jp/archives/1056948839.html">{pick(lang,{zh:'日文收藏目录',ja:'コレクターの収録リスト',en:'Japanese collector’s checklist',ko:'일본어 수록 목록'})}</a></details>
+      <p>{pick(lang,{zh:'2000年7月发行的第8弹「超弩级激突篇」另收超级夺地者（U-801）和恶魔阿克西斯（U-839）。灵鸟-炫华（U-S01）则是 Winter Festa 2000 等活动的赠卡。',ja:'2000年7月発売の第8弾「超弩級の激突編」にはスーパーアースゲイン（U-801）とデビルアクシズ（U-839）を収録。スイームルグＳ（U-S01）はプロモーションカード。',en:'In July 2000, Set 8, Super-Dreadnought Clash, added Super Earthgain (U-801) and Devil Axis (U-839). Simurgh S (U-S01) was issued as a promotional card.',ko:'2000년 7월 발매된 제8탄 「초노급 격돌 편」에는 슈퍼 어스게인(U-801)과 데빌 액시즈(U-839)가 수록됐다. 스윔르그 S(U-S01)는 프로모션 카드로 나왔다.'})}</p>
+      <p><a href={`/${lang}/library/scramble-gather/U-801/`}>U-801</a> · <a href={`/${lang}/library/scramble-gather/U-839/`}>U-839</a> · <a href={`/${lang}/library/scramble-gather/U-S01/`}>U-S01</a> · <a href={`/${lang}/blog/scramble-gather-cards/`}>{pick(lang,{zh:'卡图整理文章',ja:'カード紹介記事',en:'Read the article',ko:'카드 소개 글'})}</a></p>
+    </section>
+    <section id="all-cards"><h2>{pick(lang,{zh:'已收录卡图（按卡包）',ja:'収録カード画像一覧',en:'Collected card images by set',ko:'세트별 수록 카드 이미지'})}</h2><p>{cards.length} · {labels.language} · {faceLanguages.map(mode=>faceLabels[mode]).join(' / ')}</p>
+      {groups.map(({set,cards},i) => <details open={i===0}>
+        <summary>{setLabel(set)} <small>{cards.length}</small></summary>
+        <ul>{cards.map(card => <ScrambleCard {card} {lang} />)}</ul>
+      </details>)}
+    </section>
+    <footer><a href="https://tcg-db.nikita.jp/explist/scg/">Nikita TCG-DB</a> · <a href="https://kunio929292kunio.blog.jp/archives/1079125059.html">{pick(lang,{zh:'实卡收藏目录',ja:'ユニットカード一覧',en:'Collector’s unit card index',ko:'기체 카드 목록'})}</a> · <a href="/media/scramble-gather/catalog.json">JSON</a></footer>
+    <dialog aria-labelledby="card-title">
+      <header><b id="card-title"></b><button data-close>{labels.close}</button></header>
+      <div class="large" data-large></div>
+      <div class="actions"><button data-prev aria-label="上一张 / 前へ">←</button>
+        <div role="group" aria-label={labels.language}>{faceLanguages.map(mode=><button lang={langInfo(mode).tag} data-mode={mode} aria-pressed={mode===initial}>{faceLabels[mode]}</button>)}</div>
+        <button data-next aria-label="下一张 / 次へ">→</button></div>
+      <a data-scan-link>{pick(lang,{zh:'日文原扫描',ja:'日本語版の原画像',en:'Original Japanese scan',ko:'일본어 원본 스캔'})}</a> · <a data-source-link>{labels.source}</a>
+    </dialog>
+  </div>
+</Base>
+<script>
+  import { showCardLanguage } from '../../../scripts/scramble-card-language';
+  const archive = document.querySelector<HTMLElement>('[data-archive]')!;
+  const dialog = archive.querySelector('dialog')!;
+  const cards = [...archive.querySelectorAll<HTMLAnchorElement>('[data-card]')];
+  const buttons = [...archive.querySelectorAll<HTMLButtonElement>('[data-mode]')];
+  const large = dialog.querySelector<HTMLElement>('[data-large]')!;
+  let mode = archive.dataset.initial!;
+  let active: HTMLAnchorElement | undefined;
+  function label(card: HTMLAnchorElement) {
+    return card.querySelector<HTMLElement>('[data-caption]')!.textContent!;
+  }
+  function show(card: HTMLAnchorElement) {
+    active = card;
+    large.replaceChildren(card.querySelector('[data-composed-card]')!.cloneNode(true));
+    large.querySelectorAll('img').forEach(img => img.loading = 'eager');
+    dialog.querySelector('#card-title')!.textContent = card.dataset.number + '　' + label(card);
+    dialog.querySelector<HTMLAnchorElement>('[data-scan-link]')!.href = card.dataset.scan!;
+    dialog.querySelector<HTMLAnchorElement>('[data-source-link]')!.href = card.dataset.source!;
+  }
+  function select(value: string) {
+    mode = value;
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+    for (const card of cards) {
+      const url = new URL(card.href);
+      url.searchParams.set('face',mode);
+      card.href = url.href;
+      const face = card.querySelector<HTMLElement>('[data-composed-card]')!;
+      const selected = showCardLanguage(face,mode);
+      if (!selected) continue;
+      const name = card.querySelector<HTMLElement>('[data-caption]')!;
+      name.textContent = selected.name;
+      name.lang = selected.tag;
+    }
+    if (active) show(active);
+  }
+  buttons.forEach(button => button.addEventListener('click', () => select(button.dataset.mode!)));
+  cards.forEach(card => card.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault(); show(card); dialog.showModal();
+  }));
+  function step(delta: number) {
+    if (!active) return;
+    const group = [...active.closest('ul')!.querySelectorAll<HTMLAnchorElement>('[data-card]')];
+    show(group[(group.indexOf(active) + delta + group.length) % group.length]);
+  }
+  dialog.querySelector('[data-prev]')!.addEventListener('click', () => step(-1));
+  dialog.querySelector('[data-next]')!.addEventListener('click', () => step(1));
+  dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); step(event.key === 'ArrowLeft' ? -1 : 1); }
+  });
+  dialog.addEventListener('close', () => { active = undefined; });
+</script>
+<style>
+  section { margin:2rem 0; }
+  h2 { margin-bottom:1rem; }
+  .toolbar,.actions,dialog header { display:flex; align-items:center; gap:.5rem; }
+  .toolbar, .actions [role=group] { display:flex;flex-wrap:wrap;gap:.3rem }
+  .toolbar b { margin-right:.65rem; }
+  button { cursor:pointer; font:inherit; border:1px solid var(--line); background:var(--panel); color:var(--text); padding:.4rem .85rem; border-radius:4px; }
+  button[aria-pressed=true] { color:#142033; background:var(--gold); border-color:var(--gold); }
+  details { border-top:1px solid var(--line); }
+  summary { padding:1rem 0; cursor:pointer; font-size:1.2rem; }
+  small,p { color:var(--muted); }
+  section p { margin-bottom:1rem; }
+  ul { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(150px,44%),1fr)); gap:1.2rem .85rem; list-style:none; padding:0 0 1rem; }
+  .checklist {list-style:none;padding:0;columns: 17rem;column-gap:1.5rem;}
+  .checklist li {padding:.28rem 0;break-inside:avoid;}
+  #steel-fist details + p {margin-top:1rem;}
+  .heroes { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  footer { margin:2rem 0; }
+  dialog { margin:auto; padding:.8rem; max-width:96vw; max-height:97dvh; overflow:auto; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:8px; }
+  dialog::backdrop { background:#020813e6; }
+  dialog header,.actions { justify-content:space-between; }
+  dialog .large { width:min(81vw,calc((100dvh - 180px)*.703),720px); height:auto; aspect-ratio:900/1280; object-fit:contain; margin:.55rem auto; }
+  dialog a { display:inline-block; margin-top:.4rem; }
+  @media(max-width:640px){.heroes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>

@@ -82,6 +82,10 @@ CMakeCache.txt
 /tools/release/linux/build_remote.py
 # The website's screenshots, comparisons and brand images (web/README.md).
 !/web/public/media/*.webp
+!/web/public/media/scramble-gather/art/*.webp
+!/web/public/media/scramble-gather/frames/*.webp
+!/web/public/media/scramble-gather/article/*.webp
+!/web/public/media/scramble-gather/**/*.jpg
 !/web/public/brand/*.png
 !/web/public/brand/*.webp
 

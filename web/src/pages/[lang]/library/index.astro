@@ -28,7 +28,6 @@ const t = {
     ja: `ゲーム内図鑑のウェブ版です。ユニット ${lib.units.length} 体、キャラクター ${lib.people.length} 人を作品別に掲載しています。数値はすべてゲームから直接取得した基本値です。`,
     ko: `게임 속 도감의 웹판입니다. 기체 ${lib.units.length}기와 인물 ${lib.people.length}명을 작품별로 실었습니다. 모든 수치는 게임에서 직접 가져온 기본값입니다.`,
   },
-  units: { zh: '机体', en: 'Units', ja: 'ユニット', ko: '기체' },
   changed: {
     zh: (n: number, v: string) => `自 ${v} 发布以来，有 ${n} 个条目的译名有改动（卡片上带「更新」标记）。`,
     en: (n: number, v: string) => `Since ${v}, the names in ${n} entries have changed (marked “changed” on their cards).`,
@@ -36,7 +35,6 @@ const t = {
     ko: (_n: number, _v: string) => '',
   },
   mark: { zh: '更新', en: 'changed', ja: '', ko: '' },
-  people: { zh: '人物', en: 'Characters', ja: 'キャラクター', ko: '인물' },
 };
 ---
 <Base lang={lang} title={UI.nav.library[tl(lang)]} description={t.lead[tl(lang)]}>
@@ -46,14 +44,15 @@ const t = {
       <h1>{UI.nav.library[tl(lang)]}</h1>
       <p>{t.lead[tl(lang)]}</p>
       {cl && changedEntries > 0 && lib.baseline && <p class="changed-total">{t.changed[tl(lang)](changedEntries, lib.baseline)}</p>}
+      <p><a href={`/${lang}/library/scramble-gather/`}>{({zh: '实体卡图录 · Scramble Gather', en: 'Scramble Gather card gallery', ja: 'スクランブルギャザー カード図鑑', ko: '스크램블 개더 카드 도감'})[tl(lang)]}</a></p>
       <div class="seg" role="tablist">
-        <a href="#units" role="tab">{t.units[tl(lang)]} {lib.units.length}</a>
-        <a href="#people" role="tab">{t.people[tl(lang)]} {lib.people.length}</a>
+        <a href="#units" role="tab">{UI.nav.units[tl(lang)]} {lib.units.length}</a>
+        <a href="#people" role="tab">{UI.nav.people[tl(lang)]} {lib.people.length}</a>
       </div>
     </header>
 
     <section id="units">
-      <h2 class="kind">{t.units[tl(lang)]}</h2>
+      <h2 class="kind">{UI.nav.units[tl(lang)]}</h2>
       {units.map((g) => (
         <div class="group">
           <h3>{seriesName(g.series)}</h3>
@@ -72,7 +71,7 @@ const t = {
     </section>
 
     <section id="people">
-      <h2 class="kind">{t.people[tl(lang)]}</h2>
+      <h2 class="kind">{UI.nav.people[tl(lang)]}</h2>
       {people.map((g) => (
         <div class="group">
           <h3>{seriesName(g.series)}</h3>
