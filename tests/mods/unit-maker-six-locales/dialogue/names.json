@@ -1,0 +1,61 @@
+{
+  "schema": "srw64.mod-names.v1",
+  "pilots": {
+    "@six-pilot": {
+      "ja": {
+        "name": "試験-P",
+        "full": "試験-P-Full"
+      },
+      "zh-Hans": {
+        "name": "简测-P",
+        "full": "简测-P-Full"
+      },
+      "zh-Hant": {
+        "name": "臺測-P",
+        "full": "臺測-P-Full"
+      },
+      "zh-Hant-HK": {
+        "name": "港測-P",
+        "full": "港測-P-Full"
+      },
+      "en": {
+        "name": "Test-P",
+        "full": "Test-P-Full"
+      },
+      "ko": {
+        "name": "시험-P",
+        "full": "시험-P-Full"
+      }
+    }
+  },
+  "units": {
+    "@six-unit": {
+      "ja": "試験-U",
+      "zh-Hans": "简测-U",
+      "zh-Hant": "臺測-U",
+      "zh-Hant-HK": "港測-U",
+      "en": "Test-U",
+      "ko": "시험-U"
+    }
+  },
+  "models": {
+    "@six-unit": {
+      "ja": "試験-M",
+      "zh-Hans": "简测-M",
+      "zh-Hant": "臺測-M",
+      "zh-Hant-HK": "港測-M",
+      "en": "Test-M",
+      "ko": "시험-M"
+    }
+  },
+  "weapons": {
+    "@six-beam": {
+      "ja": "試験-W",
+      "zh-Hans": "简测-W",
+      "zh-Hant": "臺測-W",
+      "zh-Hant-HK": "港測-W",
+      "en": "Test-W",
+      "ko": "시험-W"
+    }
+  }
+}

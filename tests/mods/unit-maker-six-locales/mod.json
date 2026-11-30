@@ -1,0 +1,21 @@
+{
+  "schema": "srw64.mod.v1",
+  "id": "test.six-locales",
+  "version": "1.0.0",
+  "name": {
+    "ja": "試験-MOD",
+    "zh-Hans": "简测-MOD",
+    "zh-Hant": "臺測-MOD",
+    "zh-Hant-HK": "港測-MOD",
+    "en": "Test-MOD",
+    "ko": "시험-MOD"
+  },
+  "description": {
+    "en": "Artificial six-language editor regression fixture."
+  },
+  "authors": [
+    "Regression fixture"
+  ],
+  "license": "CC0-1.0",
+  "game": ">=0.5.4"
+}

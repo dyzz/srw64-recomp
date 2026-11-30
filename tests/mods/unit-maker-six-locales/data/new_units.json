@@ -1,0 +1,21 @@
+{
+  "schema": "srw64.new-units.v2",
+  "pilots": {
+    "six-pilot": {
+      "copy": 166
+    }
+  },
+  "units": {
+    "six-unit": {
+      "copy": 48,
+      "weapons": [
+        "@six-beam"
+      ]
+    }
+  },
+  "weapons": {
+    "six-beam": {
+      "copy": 196
+    }
+  }
+}

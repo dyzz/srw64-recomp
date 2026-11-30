@@ -9,8 +9,39 @@ const RECIPE_PARTS = new Set([197, 198, 199, 200, 201, 202, 203, 204, 205, 219, 
 
 export const NEW_UNITS_SCHEMA = 'srw64.new-units.v2';
 export const NAMES_SCHEMA = 'srw64.mod-names.v1';
-export const LOCALES = ['ja', 'zh-Hans', 'en', 'ko'] as const;
+export const LOCALES = ['ja', 'zh-Hans', 'zh-Hant', 'zh-Hant-HK', 'en', 'ko'] as const;
 export type Locale = (typeof LOCALES)[number];
+export const LOCALE_LABEL: Record<Locale, string> = {
+  ja: '日本語', 'zh-Hans': '简体中文', 'zh-Hant': '繁體中文（台灣）',
+  'zh-Hant-HK': '繁體中文（香港）', en: 'English', ko: '한국어',
+};
+// names.json permits the six built-ins and languages supplied by this package.
+// Battle quotes deliberately accept arbitrary language keys, as the host does.
+export const packageLocales = (paths: Iterable<string>): string[] => Array.from(paths)
+  .flatMap((path) => /^dialogue\/([^/]+)\/language\.json$/.exec(path)?.slice(1) ?? []);
+export const isNameLocale = (locale: string, languages: readonly string[] = []) =>
+  (LOCALES as readonly string[]).includes(locale) || languages.includes(locale);
+// A list/card label only, never copied into an empty editor or serialized. The game's
+// renderer still owns conversion and fallback to the copied original's name.
+export function displayName(names: Record<string, string | { name: string } | undefined>, locale: string): string {
+  const chain = locale === 'zh-Hant-HK' ? [locale, 'zh-Hant', 'zh-Hans', 'ja']
+    : locale === 'zh-Hant' ? [locale, 'zh-Hans', 'ja'] : locale === 'ko' ? [locale, 'en', 'ja'] : [locale, 'ja'];
+  const pick = (loc: string) => { const v = names[loc]; return typeof v === 'string' ? v : v?.name; };
+  return [...chain, ...Object.keys(names)].map(pick).find(Boolean) ?? '';
+}
+// The name maker edits only original rows. Preserve a unit maker's @entries and any
+// other rows it cannot show when rebuilding the editable part of names.json.
+export function otherNameRows(document: Record<string, any>, heroes: { route: string; role: string }[],
+  ids: Record<'pilots' | 'units' | 'weapons', Iterable<number>>): Record<string, any> {
+  const doc: Record<string, any> = { ...structuredClone(document), schema: NAMES_SCHEMA };
+  for (const h of heroes) if (doc.heroes?.[h.route]) {
+    delete doc.heroes[h.route][h.role];
+    if (!Object.keys(doc.heroes[h.route]).length) delete doc.heroes[h.route];
+  }
+  delete doc.unit;
+  for (const k of KINDS) if (doc[k]) for (const id of ids[k]) delete doc[k][String(id)];
+  return doc;
+}
 // A new entry's name (validate.py NAME) and a reference to one ("@name", "package@name").
 export const SLUG = /^[a-z0-9._-]{1,40}$/;
 export const REFERENCE = /^([a-z0-9][a-z0-9._-]*)?@[a-z0-9._-]{1,40}$/;
@@ -27,7 +58,7 @@ export type Texts = Partial<Record<Locale, string>>;
 // A line by locale (ja required) and the Ogg it may play (audio/voice/battle/<voice>).
 export const QUOTE_SITUATIONS = ['attack', 'shot_down', 'heavy', 'medium', 'light', 'evade', 'no_damage', 'no_ammo', 'out_of_range'] as const;
 export type Situation = (typeof QUOTE_SITUATIONS)[number];
-export type Line = Partial<Record<'ja' | 'zh-Hans' | 'zh-Hant' | 'en' | 'ko', string>> & { voice?: string };
+export type Line = Partial<Record<Locale, string>> & { voice?: string };
 // A line for a weapon (always attacking; `sometimes` lets the general lines win now and then)
 // or against an original character in a situation.
 export type Special = { weapon?: Ref; opponent?: number; situation?: Situation; sometimes?: boolean; lines: Line[] };
@@ -215,7 +246,7 @@ export type Problem = { where: string; code: string; detail?: Record<string, str
 const nameProblem = (v: string, longest: number) =>
   v !== v.replace(/^ +| +$/g, '') ? 'name_spaces' : /[\u0000-\u001f\u007f<>{}　]/.test(v) ? 'name_chars' : [...v].length > longest ? 'name_long' : '';
 
-export function problems(model: Model, packages: Set<string> = new Set()): Problem[] {
+export function problems(model: Model, packages: Set<string> = new Set(), languages: readonly string[] = []): Problem[] {
   const out: Problem[] = [];
   const add = (where: string, code: string, detail?: Problem['detail']) => out.push({ where, code, ...(detail ? { detail } : {}) });
   const slugs: Record<Kind, Set<string>> = { pilots: new Set(), units: new Set(), weapons: new Set() };
@@ -250,6 +281,11 @@ export function problems(model: Model, packages: Set<string> = new Set()): Probl
     }
     for (const l of p.love ?? []) if (!(typeof l.with === 'number' ? l.with >= 0 && l.with <= 360 : isReference(l.with) && known('pilots', l.with))) add(where, 'love_bad');
   }
+  // Keep unknown fields on import/export, but report invalid name locales before export.
+  // Do not apply this check to quotes: both Python and C++ accept arbitrary quote keys.
+  for (const kind of KINDS) for (const e of model[kind])
+    for (const by of [e.names, ...(kind === 'units' ? [(e as Unit).models] : [])])
+      for (const loc of Object.keys(by)) if (!isNameLocale(loc, languages)) add(`${kind}.${e.slug}`, 'name_locale', { locale: loc });
   const formOwners = new Map<string, string>();
   for (const u of model.units) {
     const where = `units.${u.slug}`;

@@ -6,6 +6,8 @@ import { dataUrl, frame, framer, type Picture } from './framer';
 import { el, fill, jsonBytes, openPackage, packageForm, readJson, say, writePackage, type Text } from './mod-package';
 import { picker, type Pickable } from './picker';
 
+import { LOCALES as BUILTIN_LOCALES, LOCALE_LABEL, isNameLocale, packageLocales, otherNameRows } from '../lib/unit-package';
+
 type Names3 = { ja: string; zh: string; en: string; ko?: string };
 type Hero = { route: string; role: 'hero' | 'partner'; ja: string[]; zh: string[]; en: string[]; ko?: string[]; face: string | null };
 type Person = { id: number; name: Names3; full: Names3; portrait: string | null; image: number | null };
@@ -14,7 +16,9 @@ type Named = { id: number; name: Names3 };
 type Kind = 'pilots' | 'units' | 'weapons';
 
 // The package's languages and the page language's column of the data.
-const LOCALES = [['zh-Hans', 'zh', '中文'], ['en', 'en', 'English'], ['ja', 'ja', '日本語']] as const;
+// The source data has no regional columns: use its Chinese column as a hint only.
+const LOCALES = BUILTIN_LOCALES.map((loc) => [loc,
+  loc.startsWith('zh-') ? 'zh' : loc as 'ja' | 'en' | 'ko', LOCALE_LABEL[loc]] as const);
 const HERO_FIELDS = ['name', 'surname', 'nickname'] as const;
 const LONGEST = 16, LONGEST_RECORD = 24;
 // The original's cells, as half cells (mod_names.hpp width): name and surname 7, nickname 5, unit 10.
@@ -70,14 +74,14 @@ export function initNamesMaker() {
         const warn = el('span', { class: 'warn' });
         const check = () => { warn.textContent = HERO_FIELDS.map((f) => warning(heroNames[p][loc]?.[f] ?? '', f)).find(Boolean) ?? ''; };
         // Without a nickname of its own the package's name is the nickname: the box says so.
-        const boxes = HERO_FIELDS.map((f, n) => input(now[f] ?? '', h[col][n], (v) => {
+        const boxes = HERO_FIELDS.map((f, n) => input(now[f] ?? '', (h[col] ?? h.en)[n], (v) => {
           const e = { ...(heroNames[p][loc] ?? {}) };
           if (v) e[f] = v; else delete e[f];
           if (Object.keys(e).length) heroNames[p][loc] = e; else delete heroNames[p][loc];
-          boxes[2].placeholder = heroNames[p][loc]?.name || h[col][2];
+          boxes[2].placeholder = heroNames[p][loc]?.name || (h[col] ?? h.en)[2];
           check();
         }));
-        boxes[2].placeholder = now.name || h[col][2];
+        boxes[2].placeholder = now.name || (h[col] ?? h.en)[2];
         rows.push(el('span', { class: 'lang' }, label), ...boxes, warn);
         check();
       }
@@ -91,7 +95,7 @@ export function initNamesMaker() {
     const warn = el('span', { class: 'warn' });
     const check = () => { warn.textContent = LOCALES.map(([loc]) => warning(unitName[loc] ?? '', 'unit')).find(Boolean) ?? ''; };
     unitBox.replaceChildren(el('div', { class: 'card' }, el('div', { class: 'langs' },
-      ...LOCALES.flatMap(([loc, col, label]) => [el('span', { class: 'lang' }, label), input(unitName[loc] ?? '', unitDefault[col], (v) => {
+      ...LOCALES.flatMap(([loc, col, label]) => [el('span', { class: 'lang' }, label), input(unitName[loc] ?? '', unitDefault[col] ?? unitDefault.en, (v) => {
         if (v) unitName[loc] = v; else delete unitName[loc];
         check();
       }), el('span', {}), el('span', {})]), warn)));
@@ -149,8 +153,8 @@ export function initNamesMaker() {
             const next = { ...(byLocale[loc] ?? { name: '', full: '' }), [field]: v };
             if (next.name || next.full) byLocale[loc] = next; else delete byLocale[loc];
           };
-          rows.push(el('span', { class: 'lang' }, label), input(now.name, e.name[col], (v) => update('name', v)));
-          if (full) rows.push(input(now.full, full[col], (v) => update('full', v)));
+          rows.push(el('span', { class: 'lang' }, label), input(now.name, e.name[col] ?? e.name.en, (v) => update('name', v)));
+          if (full) rows.push(input(now.full, full[col] ?? full.en, (v) => update('full', v)));
         }
         cards.push(el('div', { class: 'card' },
           el('h3', {}, icon(k, id), `${kindLabel[k]} `, el('span', { class: 'num' }, String(id)), nameOf(e.name),
@@ -219,10 +223,13 @@ export function initNamesMaker() {
       if (badChars(v)) problems.push(fill(text.errChars, { what }));
       if ([...v].length > longest) problems.push(fill(text.errLong, { what, n: longest }));
     };
-    const doc: Record<string, any> = { ...keptNames, schema: 'srw64.mod-names.v1' };
-    delete doc.heroes; delete doc.unit; delete doc.pilots; delete doc.units; delete doc.weapons;
+    const checkLocale = (loc: string) => {
+      if (!isNameLocale(loc, packageLocales(Object.keys(kept)))) problems.push(fill(text.errLocale, { locale: loc }));
+    };
+    const doc = otherNameRows(keptNames, heroes, { pilots: byId.pilots.keys(), units: byId.units.keys(), weapons: byId.weapons.keys() });
     heroes.forEach((h, p) => {
       for (const [loc, fields] of Object.entries(heroNames[p])) {
+        checkLocale(loc);
         const what = `${routes[h.route]} ${text[h.role]} ${loc}`;
         if (!fields.name) { problems.push(fill(text.errNeedName, { what })); continue; }
         for (const [f, v] of Object.entries(fields)) checkText(v, `${what} ${text[f === 'name' ? 'given' : f]}`, LONGEST);
@@ -230,17 +237,19 @@ export function initNamesMaker() {
         doc.heroes[h.route][h.role][loc] = fields;
       }
     });
-    for (const [loc, v] of Object.entries(unitName)) { checkText(v, `${text.unitName} ${loc}`, LONGEST_RECORD); (doc.unit ??= {})[loc] = v; }
+    for (const [loc, v] of Object.entries(unitName)) { checkLocale(loc); checkText(v, `${text.unitName} ${loc}`, LONGEST_RECORD); (doc.unit ??= {})[loc] = v; }
     for (const k of ['pilots', 'units', 'weapons'] as Kind[])
       for (const [id, byLocale] of records[k])
         for (const [loc, { name, full }] of Object.entries(byLocale)) {
+          checkLocale(loc);
           const what = `${kindLabel[k]} ${id} ${loc}`;
           if (!name) { if (full) problems.push(fill(text.errNeedName, { what })); continue; }
           checkText(name, what, LONGEST_RECORD);
           if (full) checkText(full, what, LONGEST_RECORD);
           ((doc[k] ??= {})[String(id)] ??= {})[loc] = k === 'pilots' ? (full ? { name, full } : { name }) : name;
         }
-    const any = ['heroes', 'unit', 'pilots', 'units', 'weapons'].some((k) => k in doc);
+    for (const k of ['heroes', 'pilots', 'units', 'weapons']) if (doc[k] && !Object.keys(doc[k]).length) delete doc[k];
+    const any = ['models', 'heroes', 'unit', 'pilots', 'units', 'weapons'].some((k) => k in doc);
     return { doc: any ? doc : null, problems };
   }
 
