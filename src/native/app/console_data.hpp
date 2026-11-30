@@ -13,7 +13,8 @@ namespace srw64::app {
 //                         images named where the console finds them (FOLDER/game/art.pack)
 //   game/dialogue.bin     those tables (string_tables.hpp): the original records, and each
 //                         locale's translations with the shipped dialogue text laid over them
-//                         and its intro pages
+//                         and its intro pages; optional unmerged dialogue-own tables
+//                         preserve each locale's explicit translations before inheritance
 //   game/prepared.json    what run_prepared reads first: the format, the ROM, the locales;
 //                         written last, so an import cut short is made again
 //   game/blank.sram       a card of zeros, what the game starts from before it has saved
