@@ -135,6 +135,9 @@ NATIVE_HOOKS = {
     # withdrew, Erlich persuaded in S56) is no unit (game_hooks.cpp).
     "load_000AB160_func_801C2BFC": "srw64_original_unit_under_cursor",
     "load_000AB160_func_801F9238": "srw64_original_list_2d_input",
+    # B backing out of a map menu (801D2A10; the 攻撃 weapon list among them): the weapon
+    # page's combination line goes with the list (map_combo.hpp).
+    "load_000AB160_func_801D2A10": "srw64_original_map_back_out",
     "resident_func_8008F5C8": "srw64_original_dialogue_reset",
     "resident_func_8009EFDC": "srw64_original_script_step",
     # The short skip (script_skip.hpp): a skipped dialogue page reads as finished, and

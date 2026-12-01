@@ -1166,6 +1166,13 @@ void load_000AB160_func_801F9238(uint8_t* rdram, recomp_context* ctx) {
     srw64_original_list_2d_input(rdram, ctx);
     if (ctx->r2 != 0 || cancel) srw64::map_combo::reset();
 }
+// 801D2A10(mode): B on a map menu, answered 1 when it backed out. The 攻撃 weapon list
+// (state 0x17, 801D2FB8) asks it before its list input, so B there never reaches
+// 801F9238: the combination line goes here too.
+void load_000AB160_func_801D2A10(uint8_t* rdram, recomp_context* ctx) {
+    srw64_original_map_back_out(rdram, ctx);
+    if (ctx->r2 != 0) srw64::map_combo::reset();
+}
 // 80221ACC(table, code, base): code when a combination attack's pair says it, else -1
 // (docs/data/battle-quotes.md). The original gathers the pair from the map's participant
 // slot (8018B6E8 + D_8025020A x 0x5C, +0x48: unit instances, +0x38 the pilot, +2 the
