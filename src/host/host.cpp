@@ -102,6 +102,7 @@
 #include "quick_load.hpp"
 #include "enemy_pilot_page.hpp"
 #include "map_combo.hpp"
+#include "battle_spread.hpp"
 #include "legacy.hpp"
 #include "music.hpp"
 #include "voice_wait.hpp"
@@ -225,6 +226,14 @@ void on_init(uint8_t* rdram, recomp_context*) {
             for(const auto& [own,rom]:s.palette_sources)sources[uint16_t(own)]=uint16_t(rom);
         }
         srw64::sprites::set_palette_sources(std::move(sources));
+        // Their beams and backdrops for the wide battle spread, as the ROM's are.
+        srw64::battle_spread::Extra extra;
+        for(const auto& [_,sprite]:sprites)
+            for(unsigned scene=unsigned(sprite.scene)-sprite.before;scene<=unsigned(sprite.scene)+sprite.after;++scene) {
+                if(sprite.spread==1)extra.beams.push_back(uint16_t(scene));
+                else if(sprite.spread==2)extra.backdrops.push_back(uint16_t(scene));
+            }
+        srw64::battle_spread::set_extra(std::move(extra));
         static std::set<std::string> registered;
         for(const auto& [_,sprite]:sprites)
             for(unsigned scene=unsigned(sprite.scene)-sprite.before;scene<=unsigned(sprite.scene)+sprite.after;++scene)

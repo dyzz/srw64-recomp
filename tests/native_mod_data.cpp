@@ -649,6 +649,18 @@ int main(int argc,char** argv) {
         check(around.scene==tw::rom_resources+1 && around.atlas==tw::rom_resources+4 && around.palette==tw::rom_resources+5 && t2.resources.size()==6,"four scenes, then the atlas and palette");
         check(t2.resources.at(tw::rom_resources)==t2.resources.at(around.scene) && t2.resources.at(tw::rom_resources+3)==t2.resources.at(around.scene),"the copies are its scene");
         check(w16(b2,tw::row(tw::scenes,tw::rom_scenes))==around.scene,"the scene row names its own");
+        check(around.spread==0 && sprite.spread==0,"a 40x40 picture is moved only in a wide battle");
+        {
+            // A wide picture drawn to one side of its origin is a beam for the wide spread.
+            std::vector<uint8_t> px(200*40*4,0);
+            for(size_t i=0;i<px.size();i+=4){px[i]=255;px[i+3]=255;}
+            stbi_write_png((pack/"art"/"long.png").string().c_str(),200,40,4,px.data(),200*4);
+            const json d=json::parse(R"({"schema":"srw64.new-units.v2","sprites":{"long":{"image":"art/long.png","origin":[0,20]},
+                "round":{"image":"art/long.png","origin":[100,20]}}})");
+            mod_units::Taken tl;mod_units::Bytes bl;
+            check(mod_units::parse(d,"pkg",numbers,rom,{},bl,tl,pack).empty() && tl.sprites.at("pkg@long").spread==1 && tl.sprites.at("pkg@round").spread==0,
+                  "a package's beam, by the ROM scenes' rule");
+        }
         // An actor of the beam's routine (118: +1, +2) on a picture without them is refused.
         const auto beam_on=[&](const char* reach){
             json d=json::parse(R"({"schema":"srw64.new-units.v2","sprites":{"beam":{"image":"art/stand.png","origin":[20,40]}},"scenes":{"beam":"@beam"},

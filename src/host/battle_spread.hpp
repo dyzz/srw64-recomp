@@ -29,6 +29,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <cstring>
+#include <mutex>
 #include <vector>
 
 #include "game_frame.hpp"
@@ -154,6 +155,27 @@ inline bool draws_scene(const uint8_t* ram, uint32_t sub) {
 template <size_t N> inline bool listed(const uint16_t (&scenes)[N], uint32_t scene) {
     return std::binary_search(std::begin(scenes), std::end(scenes), uint16_t(scene));
 }
+// Package sprites' scenes (mod_units.hpp Sprite::spread), past the ROM's resource numbers:
+// set when the packages are taken (host.cpp), read for each actor drawn.
+struct Extra { std::vector<uint16_t> beams, backdrops; };
+inline std::mutex extra_mutex;
+inline Extra extra;
+inline void set_extra(Extra next) {
+    std::sort(next.beams.begin(), next.beams.end());
+    std::sort(next.backdrops.begin(), next.backdrops.end());
+    std::lock_guard lock(extra_mutex);
+    extra = std::move(next);
+}
+inline bool beam(uint32_t scene) {
+    if (listed(kBeamScenes, scene)) return true;
+    std::lock_guard lock(extra_mutex);
+    return std::binary_search(extra.beams.begin(), extra.beams.end(), uint16_t(scene));
+}
+inline bool backdrop(uint32_t scene) {
+    if (listed(kBackdropScenes, scene)) return true;
+    std::lock_guard lock(extra_mutex);
+    return std::binary_search(extra.backdrops.begin(), extra.backdrops.end(), uint16_t(scene));
+}
 
 // Moves the battle's actors for the matrices about to be computed; `saved` takes what
 // restore() puts back.
@@ -202,7 +224,7 @@ inline void apply(uint8_t* ram, std::vector<Saved>& saved) {
             const float d = across(p);
             const uint32_t scene = guest::read(ram, sub + 0xC, 2);
             float moved = d, wide = 1, tall = 1, rise = 0;
-            if (mode != 0xE && listed(kBackdropScenes, scene)) {
+            if (mode != 0xE && backdrop(scene)) {
                 moved = d * edge; wide = tall = edge; rise = (p[1] - at[1]) * (edge - 1);
             } else {
                 // Where it stands: placed() across the picture, except that by its unit, for
@@ -221,7 +243,7 @@ inline void apply(uint8_t* ram, std::vector<Saved>& saved) {
                     if (std::isfinite(h)) moved += (d - moved) * nearness * nearness * (3 - 2 * nearness);
                 }
                 float low, high, now_low, now_high;
-                if (mode != 0xE && listed(kBeamScenes, scene) && scene_reach(ram, sub, low, high, false) &&
+                if (mode != 0xE && beam(scene) && scene_reach(ram, sub, low, high, false) &&
                     scene_reach(ram, sub, now_low, now_high, true)) {
                     // Its far end, on the side it reaches further to over all its frames (a side
                     // that changes from frame to frame would leave the other unstretched), goes

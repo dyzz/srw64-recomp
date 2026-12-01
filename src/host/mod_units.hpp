@@ -222,6 +222,9 @@ struct Sprite {
     unsigned frames=0, width=0, height=0;  // the first frame's size
     std::filesystem::path picture;         // the first frame's PNG
     std::vector<std::filesystem::path> hd; // per frame, empty when none
+    // What the wide battle spread does with it (battle_spread.hpp), by the rule its ROM scenes
+    // are sorted with (battle_spread_scenes.py): 1 a beam, 2 a backdrop, 0 moved only.
+    uint8_t spread=0;
 };
 // A sprite as the host's pages show a unit's pose (battle_assets.py's entries): the first
 // frame's PNG at its own size, and the HD one when there is.
@@ -345,6 +348,19 @@ inline std::string sprites(const json& part,const std::string& package,const std
         if(auto why=mod_sprites::build(frames,origin[0].get<int>(),origin[1].get<int>(),mirror,steps,loop.get<unsigned>(),built,
                                        hd_frames.size()==frames.size()?&hd_frames:nullptr);!why.empty())
             return where+"："+why;
+        {
+            // The scene's extent over all frames, from its origin, as battle_spread_scenes.py
+            // measures the ROM's: a package's beam reached only the original's edge in a wide
+            // picture, not being in the ROM's list (2026-12-01, a player's ship).
+            int x0=0,x1=0,y0=0,y1=0;bool any=false;
+            for(const auto& f:frames) {
+                const int l=-origin[0].get<int>(),r=int(f.width)-origin[0].get<int>(),t=-origin[1].get<int>(),b=int(f.height)-origin[1].get<int>();
+                if(!any){x0=l;x1=r;y0=t;y1=b;any=true;}else{x0=std::min(x0,l);x1=std::max(x1,r);y0=std::min(y0,t);y1=std::max(y1,b);}
+            }
+            const double left=std::max(0,-x0),right=std::max(0,x1),width=x1-x0,height=y1-y0;
+            if(std::min(left,right)>=120 && height>=170)sprite.spread=2;
+            else if(width>=96 && std::min(left,right)<=0.25*std::max(left,right) && (width>=2*height || width>=160))sprite.spread=1;
+        }
         const json around=entry.value("around",json::array({0,0}));
         if(!around.is_array() || around.size()!=2 || !integer(around[0],0,max_around) || !integer(around[1],0,max_around))
             return where+".around：要写 [前, 后]：自己的场景前后还要几份（0–"+std::to_string(max_around)+"）";
