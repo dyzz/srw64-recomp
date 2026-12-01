@@ -12,7 +12,7 @@ bool replacement_enabled();
 // Render-hook init, after gpu::init (native_gpu.hpp).
 void gpu_init();
 void shutdown();
-#ifdef SRW64_GL_ONLY
+#ifdef SRW64_GL_RENDERER
 // The GL renderer's (src/gl): the interpreter's model hook, and the draw of a model in place.
 n64gl::MeshTag classify_gl(const uint8_t* rdram, uint32_t address, uint32_t segment4);
 // True when the command is a model's (drawn, or a part of one that draws nothing).

@@ -1456,15 +1456,15 @@ public:
                 // draws the pack's picture in their place.
                 srw64::hd_replace::configure(hd_art);
                 timed("rt64");
-#ifdef SRW64_GL_ONLY
                 // The world map's models and marker, the battle's baked scenery and water
                 // (native_marker.cpp), recognised by the interpreter as RT64 recognises them.
+                // Beside RT64 (Windows' fallback) too: there the launcher's SRW64_NATIVE_MARKER
+                // and SRW64_NATIVE_MODELS name the packs.
                 srw64::marker::configure(capture_directory, hd_art.parent_path() / "native-marker", hd_art.parent_path() / "native-models");
                 timed("models");
                 interpreter->classify_meshes([](const uint8_t* rdram, uint32_t address, uint32_t segment4) {
                     return srw64::marker::classify_gl(rdram, address, segment4);
                 });
-#endif
                 interpreter->replacements([](uint64_t key) { return srw64::hd_replace::has(key); });
                 renderer->replacement_hook([](uint64_t key, uint8_t wrap_s, uint8_t wrap_t, bool linear, uint16_t& w, uint16_t& h) {
                     return GLuint(srw64::hd_replace::texture(key, wrap_s, wrap_t, linear, w, h));
@@ -1490,9 +1490,7 @@ public:
         fprintf(stderr, "SRW64_BOOT_HD maps %.0f ms sprites %.0f ms\n", std::chrono::duration<double, std::milli>(maps_done - sprites_start).count(),
                 std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - maps_done).count());
         renderer->native_hook([](const srw64::n64gl::Command& command, int width, int height) {
-#ifdef SRW64_GL_ONLY
             if (srw64::marker::draw_gl(command, width, height)) return;
-#endif
             srw64::native_gl::draw(command, width, height);
         });
     }

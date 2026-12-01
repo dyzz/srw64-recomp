@@ -10,12 +10,14 @@
 #include "hle/rt64_workload.h"
 #include "rhi/rt64_render_hooks.h"
 #include "native_gpu.hpp"
-#else
+#endif
+#ifdef SRW64_GL_RENDERER   // the GL renderer: the GL-only host, and beside RT64 (Windows' fallback)
 #include "../gl/gl_api.hpp"
 #include "../gl/program_cache.hpp"
 #include "../gl/display_list.hpp"
 #include "hd_texture.hpp"
 #endif
+#include "renderer_mode.hpp"
 #include "json/json.hpp"
 #include "stb/stb_image.h"
 #include "app/rom_import_codec.hpp"
@@ -100,7 +102,8 @@ struct Model {
     int atlasWidth = 0, atlasHeight = 0;
 #ifndef SRW64_GL_ONLY
     std::unique_ptr<gpu::Texture> atlas;
-#else
+#endif
+#ifdef SRW64_GL_RENDERER
     hd_texture::Compressed atlasPrepared;   // the Switch's BC7 copy of the atlas (hd_texture.hpp)
     uint32_t glAtlas = 0, glVertices = 0, glIndices = 0;   // made on first draw (native_marker GL)
     std::array<uint32_t, 8> glPlates{};
@@ -611,8 +614,8 @@ bool render(plume::RenderCommandList *list, plume::RenderFramebuffer *framebuffe
 
 #endif  // RT64's draws
 
-#ifdef SRW64_GL_ONLY
-// The same draws on the GL renderer (src/gl, the Switch): the Hd{Marker,Ring,Model,Trail,
+#ifdef SRW64_GL_RENDERER
+// The same draws on the GL renderer (src/gl: the Switch, and Windows' fallback): the Hd{Marker,Ring,Model,Trail,
 // Plate,Baked,Water} shaders in GLSL. The interpreter hands a model's place over as a native
 // command (n64gl::Command, from classify_gl) with the game's transform to the picture's clip
 // space and its model-view; draw_gl paints it there with the game's depth test.
@@ -975,7 +978,7 @@ bool gl_marker_draw(const n64gl::Command& command) {
     ++rendered;
     return true;
 }
-#endif  // SRW64_GL_ONLY
+#endif  // SRW64_GL_RENDERER
 
 void load_plate(Model& m, const std::filesystem::path& pack, const json& plate) {
     m.plateCommands = plate.at("triangle_commands").get<std::vector<uint32_t>>();
@@ -1040,8 +1043,8 @@ void load_models(const std::filesystem::path& pack) {
         if (entry.value("vertex_stride", size_t(kModelStride)) != m->stride) throw std::runtime_error("Native model stride differs from its shading");
         if (m->shading == Shading::baked) {
             const auto file = pack / entry.at("texture").get<std::string>();
-#ifdef SRW64_GL_ONLY
-            if (hd_texture::load(file, m->atlasPrepared)) {
+#ifdef SRW64_GL_RENDERER
+            if (renderer_mode::gl() && hd_texture::load(file, m->atlasPrepared)) {
                 m->atlasWidth = int(m->atlasPrepared.width); m->atlasHeight = int(m->atlasPrepared.height);
             } else
 #endif
@@ -1102,8 +1105,10 @@ bool replacement_enabled() {
 }
 
 namespace {
+#ifdef SRW64_GL_RENDERER
+std::atomic<bool> packs_loaded{false};   // the packs, for classify_gl (the GL-only host loads them on a thread)
+#endif
 #ifdef SRW64_GL_ONLY
-std::atomic<bool> packs_loaded{false};   // the loader thread's packs, for classify_gl
 std::thread pack_loader;
 #endif
 void configure_now(const std::filesystem::path& directory, const std::filesystem::path& marker_pack, const std::filesystem::path& models_pack) {
@@ -1150,7 +1155,7 @@ void configure_now(const std::filesystem::path& directory, const std::filesystem
     if (!markerPack && models.empty() && !trail.enabled) return;
     if (!output.empty()) draws.open(output / "native-model-draws.jsonl");
 #ifndef SRW64_GL_ONLY
-    RT64::SetNativeMeshHooks(classify, render);
+    if (!renderer_mode::gl()) RT64::SetNativeMeshHooks(classify, render);
 #endif
 }
 }  // namespace
@@ -1176,11 +1181,17 @@ void configure(const std::filesystem::path& directory, const std::filesystem::pa
     pack_loader.detach();
 #else
     configure_now(directory, marker_pack, models_pack);
+#ifdef SRW64_GL_RENDERER
+    // The originals come from the ROM at the first classification, as on RT64 (the ROM is
+    // not loaded yet here).
+    if (renderer_mode::gl()) packs_loaded = true;
+#endif
 #endif
 }
 
 void gpu_init() {
 #ifndef SRW64_GL_ONLY
+    if (renderer_mode::gl()) return;   // the GL renderer makes its own on first draw (draw_gl)
     if (!markerPack && models.empty() && !trail.enabled) return;
     if (markerPack) {
         markerProgram = std::make_unique<gpu::Program>("HdMarker", std::vector<gpu::Slot>{{gpu::Slot::buffer}, {gpu::Slot::buffer}});
@@ -1264,7 +1275,7 @@ void shutdown() {
 #endif
 }
 
-#ifdef SRW64_GL_ONLY
+#ifdef SRW64_GL_RENDERER
 n64gl::MeshTag classify_gl(const uint8_t *rdram, uint32_t address, uint32_t segment4) {
     if (!packs_loaded.load(std::memory_order_acquire) || (!markerPack && models.empty() && !trail.enabled)) return {};
     const uint32_t id = classify_at(rdram, reinterpret_cast<const Words *>(rdram + (address & 0x7FFFFF)), segment4 & 0x7FFFFF);

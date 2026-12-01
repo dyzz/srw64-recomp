@@ -475,7 +475,27 @@ bool gl_quads(uint32_t id, std::vector<native_quads::Quad>& out) {
     std::copy(draw.uv, draw.uv + 4, q.uv);
     q.left = draw.view_left;   // the widened view's x = 0, as render() sets HdMapPS's frame edge
     q.label = "map";
+    const float left = q.left;
+    const auto map_shift = q.shift;
     out.push_back(std::move(q));
+    // The rotating colonies over it, as render() draws them: the HD base has them painted out.
+    for (const auto& xy : asset.colonies) {
+        const Asset& frame = colony_frames[draw.colony_frame];
+        if (!frame.gl_base || !frame.gl_index) break;
+        native_quads::Quad c;
+        if (!project_overlay(draw.rect, draw.uv, asset.width, asset.height, xy[0], xy[1], 64, 48, c.rect, c.uv)) continue;
+        c.pixels = frame.gl_base;
+        c.format = frame.gl_format; c.levels = frame.gl_levels;
+        c.index = frame.gl_index;
+        c.shift = map_shift;   // the colony frames share the map's reference palette (checked at load)
+        c.width = uint32_t(frame.width * frame.scale);
+        c.height = uint32_t(frame.height * frame.scale);
+        c.left = left;
+        c.label = "colony";
+        out.push_back(std::move(c));
+        ++colony_draws;
+        colony_frames_seen.fetch_or(1u << draw.colony_frame);
+    }
     if (asset.lazy && ++gl_draws % 64 == 0) gl_evict(size_t(draw.asset));
     return true;
 }
@@ -576,9 +596,18 @@ void configure(const std::filesystem::path& directory) {
                 for (const auto& map : assets)
                     if (!map.colonies.empty() && frame.reference != map.reference)
                         throw std::runtime_error("Colony and map reference palettes differ");
-                if (!renderer_mode::gl()) {   // the GL renderer draws no colony overlay yet: nothing to decode at start
+                if (!renderer_mode::gl()) {
                     decode(frame);
                     frame.state = Asset::State::decoded;
+                } else {
+                    // The GL renderer has no texture step (gpu_init): its copies are made here.
+                    // A pack without the frames prepared for it draws no colonies, the map stays.
+                    try {
+                        decode(frame);
+                        make_textures(frame);
+                    } catch (const std::exception& error) {
+                        fprintf(stderr, "SRW64_HD_MAPS colony frame %zu: %s\n", i, error.what());
+                    }
                 }
             }
             colony_events.open(output / "hd-colony-events.jsonl");
