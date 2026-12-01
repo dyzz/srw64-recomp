@@ -1,15 +1,27 @@
 ---
 // War in the Earth: a reader for the 2002–2008 play-by-web serial set in the world of
 // Super Robot Wars 64. Simplified Chinese and Japanese only. The text is not in the
-// repository: the chapter files under public/gen/wie/ are made on the machine that deploys
-// (local/wie/work/merge.py --site), and src/scripts/wie-reader.ts draws them.
+// repository: the files under public/gen/wie/<version>/ (a section and a language each, the
+// pictures, the EPUB editions) are made on the machine that deploys (local/wie/work/merge.py
+// --site), and src/scripts/wie-reader.ts draws them. The version is a digest of the content:
+// browsers keep /gen/ for a month, so new text needs a new address.
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
 import Base from '../../../layouts/Base.astro';
 import type { Lang } from '../../../i18n';
+
+const GEN = join(process.cwd(), 'public/gen/wie');
+const version = existsSync(join(GEN, 'version.txt')) ? readFileSync(join(GEN, 'version.txt'), 'utf8').trim() : '';
+const epub = (file: string, label: string) => {
+  const path = join(GEN, version, file);
+  return version && existsSync(path) ? [{ href: `/gen/wie/${version}/${file}`, label, size: `${(statSync(path).size / 1e6).toFixed(1)} MB` }] : [];
+};
 
 const ONLY: Lang[] = ['zh', 'ja'];
 export const getStaticPaths = () => (['zh', 'ja'] as const).map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
 const ja = lang === 'ja';
+const books = ja ? epub('wie-ja.epub', '日本語') : [...epub('wie-zh.epub', '中文'), ...epub('wie-zh-ja.epub', '日中对照')];
 const t = ja ? {
   title: 'War in the Earth',
   sub: '全章リーダー',
@@ -29,7 +41,7 @@ const t = ja ? {
 };
 ---
 <Base lang={lang} title={`${t.title} · ${t.sub}`} description={t.lead} only={ONLY}>
-  <div class="wrap wie" data-wie data-lang={lang} data-title={`${t.title} · ${t.sub}`}>
+  <div class="wrap wie" data-wie data-lang={lang} data-v={version} data-title={`${t.title} · ${t.sub}`}>
     <div data-wie-home>
       <header class="page-head wie-head">
         <a href={`/${lang}/library/`}>← {t.back}</a>
@@ -37,6 +49,7 @@ const t = ja ? {
         <h1><span class="latin">{t.title}</span><small>{t.sub}</small></h1>
         <p>{t.lead}</p>
         <p class="go"><a class="btn" href="#00">{t.start}</a></p>
+        {books.length > 0 && <p class="wie-epub"><b>EPUB</b>{books.map((b) => <a href={b.href} download>{b.label}<small>{b.size}</small></a>)}</p>}
       </header>
       <p class="wie-status" data-wie-status>…</p>
       <div class="wie-find"><label for="wie-q" data-wie-find-label>{ja ? '全文検索' : '全文搜索'}</label><input id="wie-q" type="search" autocomplete="off" data-wie-q /></div>
@@ -60,7 +73,10 @@ const t = ja ? {
     <div data-wie-read hidden>
       <header class="wie-chead" data-wie-head></header>
       <div class="wie-bar"><nav class="wie-tabs" data-wie-tabs aria-label={ja ? 'この章の内容' : '本章内容'}></nav><button type="button" class="wie-both" data-wie-both aria-pressed="false"></button></div>
-      <article class="wie-reader" data-wie-reader></article>
+      <div class="wie-body">
+        <aside class="wie-parts" data-wie-parts hidden></aside>
+        <article class="wie-reader" data-wie-reader></article>
+      </div>
     </div>
   </div>
   <script>
@@ -129,12 +145,22 @@ const t = ja ? {
   .wie-tabs .cnt { margin-left: 6px; font: 11px/1 var(--mono); opacity: 0.7; }
   .wie-both { flex: none; padding: 4px 12px; color: var(--text); font: inherit; font-size: 14px; background: var(--cyan-soft); border: 1px solid var(--line-soft); border-radius: var(--radius); cursor: pointer; }
   .wie-both[aria-pressed='true'] { color: var(--ink); background: var(--cyan); border-color: var(--cyan); }
-  .wie-reader { max-width: 720px; margin: 0 auto; }
+  .wie-epub { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 14px; }
+  .wie-epub b { font: 700 12px/1 var(--display); letter-spacing: 0.14em; color: var(--dim); }
+  .wie-epub a { display: inline-flex; align-items: baseline; gap: 8px; padding: 4px 12px; color: var(--text); text-decoration: none; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+  .wie-epub a:hover { border-color: var(--gold); color: var(--gold); }
+  .wie-epub small { font: 11px/1 var(--mono); color: var(--dim); }
+  /* The section's headings stay to the left of the text. */
+  .wie-body { display: grid; grid-template-columns: 250px minmax(0, 720px); gap: 0 36px; justify-content: center; align-items: start; }
+  .no-parts .wie-body { grid-template-columns: minmax(0, 720px); }
+  .wie-parts { position: sticky; top: 124px; margin-top: 18px; font-size: 13.5px; }
+  .wie-parts summary { cursor: pointer; padding: 0 0 8px; font-size: 12px; letter-spacing: 0.1em; color: var(--dim); border-bottom: 1px solid var(--line); }
+  .wie-parts ol { list-style: none; margin: 0; padding: 6px 0; max-height: calc(100vh - 190px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .wie-parts a { display: block; padding: 4px 10px; color: var(--muted); line-height: 1.45; text-decoration: none; border-left: 2px solid var(--line-soft); }
+  .wie-parts a:hover { color: var(--text); border-left-color: var(--cyan); }
+  .wie-parts a[aria-current] { color: var(--gold); border-left-color: var(--gold); background: rgba(255, 215, 94, 0.07); }
+  .wie-reader { min-width: 0; }
   .wie-reader .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 18px 0 6px; font-size: 14px; color: var(--dim); }
-  .wie-reader .parts { margin: 10px 0 18px; background: var(--panel); border: 1px solid var(--line-soft); }
-  .wie-reader .parts summary { cursor: pointer; padding: 8px 14px; font-size: 14px; }
-  .wie-reader .parts ol { margin: 0; padding: 4px 14px 12px 38px; columns: 2; column-gap: 32px; font-size: 14px; }
-  .wie-reader .parts li { break-inside: avoid; padding: 2px 0; }
   .wie-reader .row { margin: 14px 0; font-size: 17px; line-height: 1.95; overflow-wrap: anywhere; scroll-margin-top: 130px; }
   .wie-reader .row .alt { display: none; }
   .wie-reader.both .row .alt { display: block; margin: 2px 0; padding-left: 12px; border-left: 2px solid var(--line); color: var(--dim); font-size: 14.5px; line-height: 1.8; }
@@ -149,9 +175,16 @@ const t = ja ? {
   .wie-reader .tail { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); font-weight: 700; }
   @media (max-width: 620px) {
     .wie-toc a { grid-template-columns: 56px minmax(0, 1fr); } .wie-toc .m { display: none; }
-    .wie-reader .parts ol { columns: 1; }
   }
   /* Below this width the site header wraps to more than one row: the bar scrolls away. */
+  /* Too narrow for two columns: the headings fold into a list above the text. */
+  @media (max-width: 999px) {
+    .wie-body { grid-template-columns: minmax(0, 720px); }
+    .wie-parts { position: static; padding: 8px 14px; background: var(--panel); border: 1px solid var(--line-soft); }
+    .wie-parts summary { padding: 0; border: 0; }
+    .wie-parts details[open] summary { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .wie-parts ol { max-height: 50vh; }
+  }
   @media (max-width: 720px) {
     .wie-bar { position: static; }
     .wie-reader .row { scroll-margin-top: 90px; }
