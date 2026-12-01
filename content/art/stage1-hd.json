@@ -14985,6 +14985,10 @@
     "path": "assets/hd-ai/title/whole-v1",
     "manifest_sha256": "c3cae3c013e2d7a0ebd60849db1b9a723b95777c071be9a0afdee99100e44213"
   },
+  "host_images": {
+    "path": "assets/hd-ai/host-images/v1",
+    "manifest_sha256": "cd70a11af022e7d49a75213e3c0ccf3d6cd2690a3fff07d06378a5665a44aad0"
+  },
   "backgrounds": {
     "path": "assets/hd-ai/backgrounds/whole-v8",
     "manifest_sha256": "d59954feb6d256a1bc7fab2465c4e8caafca38451f083eff86729439a95156a6"

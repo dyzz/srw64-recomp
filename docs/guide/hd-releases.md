@@ -2,6 +2,14 @@
 
 HD 包有自己的版本号，内容变了才发新版（构建与安装见 [发布构建](release.md)）。这里按版本记下每一版相对上一版改了什么，写发布说明、博文和更新视频时照这里取。数字都是拿两版的美术清单 `content/art/stage1-hd.json` 绑定的包逐行比出来的，不是估算。
 
+## 下一版（未锁定）
+
+| 清单项 | HD 1.4 | 下一版 |
+| --- | --- | --- |
+| `host_images`（宿主自带的新图，新增） | 无 | `host-images/v1`，1 张 |
+
+- 沙漠高达特装型光束机枪的射击姿势（2026-12-01）：难度规则「EW 保留武器」让特装型保留 TV 版的光束机枪，开火时换成手臂伸直握枪的姿势（[规则修正](../gameplay/rule-fixes.md) §2.8）。HD 图 768×768 由 Codex 绘制，进包后位于 `art/ew/sandrock-custom-bmg.png`；Switch 版原样复制 PNG。原版画面用的 96×96 像素图由程序从 ROM 站姿加手臂补丁生成，不依赖 HD 包。没有这张 HD 图时，HD 模式显示的是像素版。0.5.4.1 及更早的程序不读这张图。
+
 ## HD 1.4（2026-11-24 锁定，未发布）
 
 `build_release --commit 95186dd1 --version 0.5.4 --switch-hd` → `build/release/0.5.4-95186dd`：`Marchwind64-HD-1.4.zip` 667 MB（content_sha256 `8861aa4d…`，zip sha256 `bd91e846…`），Switch 版 1641 MB（同一 content_sha256）。2026-11-25 为超级夺地者的新立绘和图标重打，取代 11-24 从 `392b759d` 打的那份（`7dda94ba…`，旧图）。基准是 HD 1.3 发布时的 `cc96d943`。

@@ -194,6 +194,12 @@ def compile_art(root: Path, manifest: dict, output: Path, maps_in_place: bool = 
             if sha(path.read_bytes()) != row["sha256"]:
                 raise ValueError(f"Scene image pixels changed: {row['file']}")
             scene_files.append((path, row))
+    # Pictures of the host's own (the rule ew-keep-weapons' firing pose, ew_weapons_sprite.hpp),
+    # each at its own path in the pack, where the host looks for it.
+    host_files = []
+    if "host_images" in manifest:
+        _, host_files = whole_images(root, manifest["host_images"], "host-images.json",
+                                     "srw64.host-images.v1", "Host image")
     maps_folder, maps_index, map_files = None, None, []
     if "tactical_maps" in manifest:
         maps_folder, maps_index, map_files = tactical_maps(root, manifest["tactical_maps"])
@@ -217,6 +223,14 @@ def compile_art(root: Path, manifest: dict, output: Path, maps_in_place: bool = 
             place(path, output / "scene-images" / row["file"], maps_in_place)
         runtime = {**scene_index, "images": [{**row, "file": f"scene-images/{row['file']}"} for _, row in scene_files]}
         (output / "srw64-scene-images.json").write_text(json.dumps(runtime, indent=2) + "\n")
+    if host_files:
+        for path, row in host_files:
+            target = inside(output, row["file"])
+            target.parent.mkdir(parents=True, exist_ok=True)
+            place(path, target, maps_in_place)
+        # Their list, for the Switch pack's converter (prepare-hd copies them as they are).
+        (output / "srw64-host-images.json").write_text(json.dumps(
+            {"schema": "srw64.host-images.v1", "images": [row for _, row in host_files]}, indent=2) + "\n")
     (output / "rt64.json").write_text(json.dumps({"configuration": database["configuration"], "textures": textures}, indent=2) + "\n")
     if "worldmap" in manifest:
         spec = manifest["worldmap"]
@@ -234,6 +248,6 @@ def compile_art(root: Path, manifest: dict, output: Path, maps_in_place: bool = 
         (output / "srw64-tactical-maps.json").write_text(json.dumps(
             {"schema": "srw64.tactical-maps-runtime.v1", "root": root_name, "maps": len(maps_index["maps"]),
              "colony_frames": len(maps_index["colony_frames"])}, indent=2) + "\n")
-    return {"path": str(output), "count": len(textures), "portraits": len(portrait_files), "units": len(unit_files), "unit_extras": len(extra_files), "battle_sprites": len(sprite_files), "backgrounds": len(background_files), "scene_images": len(scene_files),
+    return {"path": str(output), "count": len(textures), "portraits": len(portrait_files), "units": len(unit_files), "unit_extras": len(extra_files), "battle_sprites": len(sprite_files), "backgrounds": len(background_files), "scene_images": len(scene_files), "host_images": len(host_files),
             "tactical_maps": len(maps_index["maps"]) if maps_index else 0,
             "manifest_sha256": sha((output / "rt64.json").read_bytes())}

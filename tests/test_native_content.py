@@ -140,6 +140,28 @@ class NativeArtTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Background pixels changed"):
                 compile_art(root, manifest, root / "failed")
 
+    def test_host_images_land_at_their_own_paths(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "input").mkdir()
+            (root / "input/rt64.json").write_text(json.dumps({"configuration": {}, "textures": []}))
+            folder = root / "host"
+            (folder / "ew").mkdir(parents=True)
+            (folder / "ew/pose.png").write_bytes(b"pose")
+            index = {"schema": "srw64.host-images.v1", "images": [{"file": "ew/pose.png", "sha256": sha(b"pose")}]}
+            (folder / "host-images.json").write_text(json.dumps(index))
+            manifest = {"schema": "srw64.art-pack.v1", "locale": "neutral", "textures": [],
+                        "source": {"path": "input", "manifest_sha256": sha((root / "input/rt64.json").read_bytes())},
+                        "host_images": {"path": "host", "manifest_sha256": sha((folder / "host-images.json").read_bytes())}}
+            self.assertEqual(compile_art(root, manifest, root / "out")["host_images"], 1)
+            self.assertEqual((root / "out/ew/pose.png").read_bytes(), b"pose")
+            runtime = json.loads((root / "out/srw64-host-images.json").read_text())
+            self.assertEqual([row["file"] for row in runtime["images"]], ["ew/pose.png"])
+            (folder / "ew/pose.png").write_bytes(b"edited")
+            with self.assertRaisesRegex(ValueError, "Host image pixels changed"):
+                compile_art(root, manifest, root / "failed")
+            self.assertFalse((root / "failed").exists())
+
     def test_page_portraits_pick_base_or_silhouette(self):
         from PIL import Image
         with tempfile.TemporaryDirectory() as tmp:

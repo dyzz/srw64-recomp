@@ -70,7 +70,7 @@ def prepare(output: Path, art_manifest: Path = ART, marker: Path = MARKER, model
     shutil.copytree(models, output / "native-models")
     report = {"schema": "srw64.hd-bundle.v1", "distribution": "public: AI-generated art (Alibaba Cloud Qwen and Wanx image models; world map, tactical maps, map unit icons, some battle cut-ins and extra unit images, and touch-ups to some unit poses and portraits: OpenAI image model via Codex) and images redrawn from the original graphics (unit poses, battle cut-ins, props, ground textures and skies, the tactical maps' palette-index maps); see NOTICE.txt",
               "art_source_sha256": sha(art_manifest.read_bytes()),
-              "art": {key: art[key] for key in ("count", "portraits", "units", "unit_extras", "battle_sprites", "backgrounds", "scene_images", "tactical_maps")},
+              "art": {key: art[key] for key in ("count", "portraits", "units", "unit_extras", "battle_sprites", "backgrounds", "scene_images", "host_images", "tactical_maps")},
               "page_portraits": len(pages), "compressed": compressed,
               "native_marker": marker_check["manifest_sha256"], "native_models": models_check["manifest_sha256"],
               "content_sha256": content_sha256(output)}

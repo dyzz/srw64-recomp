@@ -368,6 +368,14 @@ fn main() {
                         copy_picture(&art.join(file), &out_art.join(file));
                     }
                 }
+                // The host's own pictures (ew_weapons_sprite.hpp): the host reads them as PNG.
+                let host = art.join("srw64-host-images.json");
+                if host.exists() {
+                    for row in json(&host)["images"].as_array().unwrap_or(&Vec::new()) {
+                        let file = row["file"].as_str().unwrap_or_else(|| fail("a host image without a file"));
+                        copy_picture(&art.join(file), &out_art.join(file));
+                    }
+                }
             }
             "rt64" => {
                 for row in json(&art.join("rt64.json"))["textures"].as_array().unwrap_or(&Vec::new()) {
