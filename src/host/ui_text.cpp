@@ -791,6 +791,28 @@ void drawn(uint8_t* ram, uint32_t begin, uint32_t end, bool front) {
             break;
         }
     }
+    // A translation whose original is centred alone on its line in its frame (the 機体データ
+    // page's unit name under the picture, ガイヤー at 224-256 in 176-302) is centred there too
+    // and may take the frame's inner width: a MOD's longer name (クロスボーンガンダムX1) kept
+    // the original's 32 and ran out of the frame (2026-12-01).
+    std::vector<std::optional<float>> centre_room(found.size());
+    for (size_t i = 0; i < found.size(); ++i) {
+        if (centre[i] || !found[i].translated || found[i].printed || found[i].consumed || !composed[i].empty()) continue;
+        const auto pa = parts_of(found[i]);
+        if (pa.size() != 1) continue;
+        const auto f = frame_of(pa.front().x, pa.front().y);
+        if (!f) continue;
+        const float ca = pa.front().x + pa.front().width / 2.f, cf = (f->x0 + f->x1) / 2.f;
+        if (std::abs(ca - cf) > 2) continue;
+        bool alone = true;
+        for (const auto& start : starts) {
+            if (start.owner >= 0 && (size_t(start.owner) == i || found[size_t(start.owner)].consumed)) continue;
+            if (std::abs(start.y - pa.front().y) <= 6 && start.x >= f->x0 && start.x < f->x1) { alone = false; break; }
+        }
+        if (!alone) continue;
+        centre[i] = cf;
+        centre_room[i] = float(f->x1 - f->x0 - 2 * kFrameInset - 4);
+    }
     // 3. Draw.
     for (size_t i = 0; i < found.size(); ++i) {
         Label& l = found[i];
@@ -912,7 +934,8 @@ void drawn(uint8_t* ram, uint32_t begin, uint32_t end, bool front) {
                 // text on its left or the frame's inner edge (圣战士L3 moves towards 必要技能).
                 // Everything else is condensed in place, as list columns and headers must keep
                 // their alignment.
-                if (l.translated && one_line) {
+                if (centre_room[i] && one_line) width = *centre_room[i];
+                else if (l.translated && one_line) {
                     const int x = parts.front().x, y = parts.front().y;
                     const auto f = frame_of(x, y);
                     const double natural = image_width(locale, catalog_form(text));
