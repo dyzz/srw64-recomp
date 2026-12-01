@@ -1143,9 +1143,17 @@ void load_000AB160_func_801C2BFC(uint8_t* rdram, recomp_context* ctx) {
 // (docs/gameplay/original-controls.md). Nothing to list for a unit without one, nor for
 // no handle: 801D2FB8 hands it 801C2BFC's answer unchecked, -1 included (801E510C then
 // decodes -1 as the third side's slot -127 and the record pointer is read off the roster).
+// The list closes on a weapon taken (1) or on B, which answers 2 or, with no flag, closes
+// it itself (801CDC9C frees the menu's handles and answers 0); B counts only when neither
+// up/down (801612E0 & 0xC00) nor a page turn (80178A08 & 0x300) came first. The weapon
+// page's combination line goes with it: the page draws it (801E6410) but only a redraw
+// on another weapon or a page reset took it away, so it stayed over the unit menu.
 void load_000AB160_func_801F9238(uint8_t* rdram, recomp_context* ctx) {
     if (srw64_roster_unit_gone(rdram, int16_t(ctx->r4))) { ctx->r2 = 0; return; }
+    const unsigned held = srw64::guest::read(rdram, 0x801612E0, 2), pressed = srw64::guest::read(rdram, 0x80178A08, 2);
+    const bool cancel = !(held & 0xC00) && !(pressed & 0x300) && (pressed & 0x4000);
     srw64_original_list_2d_input(rdram, ctx);
+    if (ctx->r2 != 0 || cancel) srw64::map_combo::reset();
 }
 // 80221ACC(table, code, base): code when a combination attack's pair says it, else -1
 // (docs/data/battle-quotes.md). The original gathers the pair from the map's participant
