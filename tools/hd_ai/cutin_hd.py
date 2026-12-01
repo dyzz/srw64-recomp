@@ -193,12 +193,17 @@ SETS = ('cutin', 'prop', 'shield', 'defence', 'reaction', 'brush', 'movie', 'exp
 # registered scene before it (within this many ids, over scenes only) whose atlas, as it is or
 # moved on by up to FOLLOW_ON_SHIFT with its palette, holds every part of it.
 FOLLOW_ON_REACH, FOLLOW_ON_SHIFT = 40, 3
-# Props whose actors step on to scenes in no triplet, in the prop's own atlas and palette:
+# Registered scenes whose actors step on to scenes in no triplet, in the same atlas and palette:
 # registry -> those scenes. The fit above leaves the poses' atlases alone, and these live in one.
-# 維新竜・暁's 戦闘員汎用ヘリ (weapon 839, registry 704 = scene 2847, the helicopters leaving it):
-# 2848 the helicopters over the target and 2849 a missile, both drawn in the battle viewer;
-# 2850 the same missile at another angle.
-PROP_FOLLOW_ONS = {704: (2848, 2849, 2850)}
+# All but 2850 were drawn in the battle viewer (Windows, 2026-12-01) with no HD picture:
+# 704 = 2847 維新竜・暁's 戦闘員汎用ヘリ: 2848 the helicopters over the target, 2849 a missile
+#   (2850 the same missile at another angle);
+# 747 = 2909 ドラゴンクロー: 2910-2913 the claw reaching out; 827 = 2935 ヴァルディスキューズ's
+# デュアルフィスト: 2936-2945 a fist in ten headings; 829 = 2930 スラッシュネイル: 2931;
+# the beam sabres thrown, 972 = 2562 ウイングゼロカスタム: 2563, 442 = 2676 コブラガンダム's
+# ピーポソード: 2677, 948 = 2999 ノイエ・ジール: 3000, 958 = 3002 GP03デンドロビウム: 3003.
+PROP_FOLLOW_ONS = {704: (2848, 2849, 2850), 747: (2910, 2911, 2912, 2913), 827: tuple(range(2936, 2946)),
+                   829: (2931,), 972: (2563,), 442: (2677,), 948: (3000,), 958: (3003,)}
 # On a miss, these actions replace the scene on the actor's existing atlas. The nearby
 # explosion (4966) also fits the parts, so the size heuristic picks the wrong atlas.
 HUMAN_EVADE_WRONG_ATLAS = (4964, 4965)
