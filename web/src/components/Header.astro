@@ -19,7 +19,7 @@ const libraryGroups = [
     { href: lib + 'scramble-gather/', label: 'Scramble Gather', active: path.startsWith(lib + 'scramble-gather/') },
   ] },
   // War in the Earth is read in Simplified Chinese and Japanese only.
-  ...(lang === 'zh' || lang === 'ja' ? [{ label: UI.nav.fanSerial[tl(lang)], items: [
+  ...(lang === 'zh' || lang === 'ja' ? [{ label: UI.nav.webGame[tl(lang)], items: [
     { href: lib + 'wie/', label: 'War in the Earth', active: path.startsWith(lib + 'wie/') },
   ] }] : []),
 ];
@@ -67,7 +67,7 @@ const here = (p: string) => (it: { href: string; exact?: boolean }) =>
     <nav class="nav" aria-label="Main">
       {items.map((it) => <a href={it.href} aria-current={it.match(path) ? 'page' : undefined}>{it.label}</a>)}
       <details class="menu" data-menu>
-        <summary aria-current={path.startsWith(lib) ? 'page' : undefined}>{UI.nav.library[tl(lang)]}<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path fill="currentColor" d="M2 4l4 4 4-4z"/></svg></summary>
+        <summary aria-current={path.startsWith(lib) ? 'page' : undefined}>{UI.nav.reference[tl(lang)]}<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path fill="currentColor" d="M2 4l4 4 4-4z"/></svg></summary>
         <div class="panel">
           {libraryGroups.map((g) => (
             <section>

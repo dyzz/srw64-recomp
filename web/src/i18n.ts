@@ -48,6 +48,8 @@ export const UI = {
     guide: { zh: '攻略', en: 'Guide', ja: '攻略', ko: '공략' },
     story: { zh: '剧情', en: 'Story', ja: 'シナリオ', ko: '시나리오' },
     library: { zh: '图鉴', en: 'Library', ja: '図鑑', ko: '도감' },
+    // The header's menu holds more than the game's Library (the card gallery, War in the Earth).
+    reference: { zh: '资料', en: 'Library', ja: '資料', ko: '도감' },
     reviews: { zh: '意见', en: 'Suggestions', ja: '意見', ko: '의견' },
     mods: { zh: 'MOD', en: 'Mods', ja: 'MOD', ko: '모드' },
     // The header's MOD menu; the group names say "MOD", maker and guide, so the items do not.
@@ -57,7 +59,7 @@ export const UI = {
     units: { zh: '机体', en: 'Units', ja: 'ユニット', ko: '기체' },
     people: { zh: '人物', en: 'Characters', ja: 'キャラクター', ko: '인물' },
     cardLibrary: { zh: '实体卡牌', en: 'Trading cards', ja: 'カード図鑑', ko: '카드 도감' },
-    fanSerial: { zh: '同人连载', en: 'Fan serial', ja: '読者参加企画', ko: '팬 연재' },
+    webGame: { zh: '衍生网页游戏', en: 'Fan web game', ja: '派生Webゲーム', ko: '파생 웹 게임' },
     modGroupDownloads: { zh: 'MOD 下载', en: 'Download', ja: 'ダウンロード', ko: '다운로드' },
     modGroupDocs: { zh: 'MOD 文档', en: 'Guides', ja: 'ドキュメント', ko: '가이드' },
     modGroupTools: { zh: 'MOD 制作工具', en: 'Mod makers', ja: 'MOD 制作ツール', ko: '모드 제작 도구' },
