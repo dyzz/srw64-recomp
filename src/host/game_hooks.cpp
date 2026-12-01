@@ -30,6 +30,7 @@
 #include "battle_animation_probe.hpp"
 #include "base_fixes.hpp"
 #include "upgrade_rules.hpp"
+#include "ew_weapons.hpp"
 #include "mod_data.hpp"
 #include "native_intro.hpp"
 #include "upgrade_refund.hpp"
@@ -93,6 +94,13 @@ static void repair_legacy_combine(uint8_t* ram,recomp_context* ctx) {
     if(srw64::mod_combine::rebuild_legacy(ram,ctx,*old,calls))return;
     failed=old->at;
     std::fprintf(stderr,"SRW64_MOD_COMBINE {\"action\":\"legacy_rebuild\",\"unit\":%u,\"done\":false}\n",old->unit);
+}
+// An EW machine without the TV weapons the rule ew-keep-weapons gives it (a save from before,
+// or the rule turned on later): a new weapon block from its longer list (ew_weapons.hpp), then
+// the unified weapon levels, which only run on entering the intermission, for the added ones.
+static void repair_ew_weapons(uint8_t* ram,recomp_context* ctx) {
+    const srw64::ew_weapons::Calls calls{resident_func_800A68BC,resident_func_800A674C,resident_func_800A5254};
+    if(srw64::ew_weapons::rebuild(ram,ctx,calls))srw64::upgrade_page::entered(ram,ctx);
 }
 // Story MODs (story_mod.hpp): what their triggers read, and the original routines they call
 // (on a stack frame below the caller's, as repair_daitarn does).
@@ -297,6 +305,7 @@ static void pan_voice_terrain(uint8_t* ram) {
     }
 }
 void load_00121560_func_801C9710(uint8_t* ram,recomp_context* ctx) {
+    srw64::ew_weapons::retarget(ram);   // an EW machine's TV weapon: its moved copy (ew_weapons.hpp)
     // X ends the presentation early; the settled result lives in the map
     // overlay's participant table and is applied when the map is back.
     srw64::battle_animation_probe::step(ram,ctx);
@@ -714,6 +723,7 @@ void resident_func_800927A4(uint8_t* ram,recomp_context* ctx) {
     const auto moved=srw64::mod_saves::remap(ram,story::Record::slot);
     srw64_original_intermission_restore(ram,ctx);
     srw64::mod_saves::undo(ram,moved);
+    srw64::ew_weapons::restored(ram);
     srw64::state_probe::capture(ram,"intermission-restored");
     story::restored(ram,true,story::Record::slot);
     srw64::mod_saves::restored(ram,story::Record::slot);
@@ -730,6 +740,7 @@ void resident_func_800936A0(uint8_t* ram,recomp_context* ctx) {
         ctx->r4=0;
         srw64_original_tactical_restore(ram,ctx);
         srw64::mod_saves::undo(ram,moved);
+        srw64::ew_weapons::restored(ram);
     } else ctx->r2=0;
     srw64::state_probe::capture(ram,"tactical-restored");
     story::restored(ram,from_sram);
@@ -1516,6 +1527,7 @@ void resident_func_800AA8F4(uint8_t* rdram, recomp_context* ctx) {
         for (const auto& [to, from] : srw64::mod_data::carries(uint16_t(srw64::guest::read(rdram, unit + 2, 2))))
             if (const int level = rules::saved_weapon_level(rdram, saved, count, uint16_t(from)); level >= 0)
                 rules::write_weapon_level(rdram, unit, uint16_t(to), uint8_t(level));
+    srw64::ew_weapons::inherit(rdram, unit, saved, count);   // an EW machine's TV weapons (ew_weapons.hpp)
     srw64::upgrade_page::inherited(rdram, unit, saved, count);   // unified weapon levels (upgrade_page.hpp)
 }
 // 800AA814(new unit): its row in the predecessor table D_800CA3A0, -1 when none; the swap
@@ -1905,6 +1917,7 @@ void load_0008F4B0_func_801CE19C(uint8_t* rdram, recomp_context* ctx) {
     quiet_latch(rdram);
     repair_daitarn(rdram,ctx,srw64::base_fixes::daitarn_old_save(rdram));
     repair_legacy_combine(rdram,ctx);
+    repair_ew_weapons(rdram,ctx);
     if (srw64_game_hooks.cheats_intermission) srw64_game_hooks.cheats_intermission(rdram, ctx);
     if (srw64_game_hooks.legacy_intermission) srw64_game_hooks.legacy_intermission(rdram, ctx);
     // A on the row of ours asks for the title instead (intermission_row.hpp).

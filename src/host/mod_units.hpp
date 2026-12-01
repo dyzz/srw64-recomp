@@ -338,7 +338,7 @@ inline std::string sprites(const json& part,const std::string& package,const std
             return where+".around：要写 [前, 后]：自己的场景前后还要几份（0–"+std::to_string(max_around)+"）";
         sprite.before=around[0].get<uint8_t>();sprite.after=around[1].get<uint8_t>();
         const unsigned scenes=1u+sprite.before+sprite.after;
-        if(t.resource_next+scenes+2>tw::resource_limit)return where+"：资源号用完了";
+        if(t.resource_next+scenes+2>tw::host_resources)return where+"：资源号用完了";
         sprite.scene=uint16_t(t.resource_next+sprite.before);
         sprite.atlas=uint16_t(t.resource_next+scenes);sprite.palette=uint16_t(t.resource_next+scenes+1);
         sprite.frames=built.frames;
@@ -393,7 +393,7 @@ inline std::string recolor(const json& value,const std::string& where,std::span<
         const unsigned v=((rgb>>19&31)<<11)|((rgb>>11&31)<<6)|((rgb>>3&31)<<1)|(old[1]&1u);
         bytes[8+2*index]=uint8_t(v>>8);bytes[9+2*index]=uint8_t(v);
     }
-    if(t.resource_next+1>tw::resource_limit)return where+"：资源号用完了";
+    if(t.resource_next+1>tw::host_resources)return where+"：资源号用完了";
     const unsigned own=t.resource_next++;
     t.resources[own]=std::move(bytes);
     t.palette_sources[own]=palette;
@@ -481,7 +481,7 @@ inline std::string parse(const json& source,const std::string& package,const Num
             if(auto why=recolor(value,where,rom,at,t,picture);!why.empty())return why;
         }
         if(!picture)return where+"：要是 [场景, 图集, 调色板] 三个资源号、@图片名（sprites 里的），或 {\"recolor\": 场景号, \"colors\": {…}}";
-        if(t.scene_next>=tw::new_scene_limit)return where+"：战斗场景总表的空位用完了";
+        if(t.scene_next>=tw::host_scenes)return where+"：战斗场景总表的空位用完了";
         const unsigned n=t.scene_next++;
         t.scenes[own(name)]=n;
         if(value.is_string()) {
@@ -633,7 +633,7 @@ inline std::string parse(const json& source,const std::string& package,const Num
         push16(-1);
         if(data.size()>animation_window)return where+".animation：记录太长";
         // The game reads 0x3C0 bytes from the record's start: keep each a window apart.
-        if(t.animation_next+animation_window>tw::base(tw::anim_records)+tw::block)return where+".animation：动画记录的空位用完了";
+        if(t.animation_next+animation_window>tw::base(tw::anim_records)+tw::host_animations)return where+".animation：动画记录的空位用完了";
         for(size_t i=0;i<data.size();++i)put8(t.animation_next+uint32_t(i),data[i]);
         put32(tw::row(tw::anim_offsets,n),t.animation_next-tw::animation_bank);
         t.animation_next+=animation_window;
@@ -695,7 +695,7 @@ inline std::string parse(const json& source,const std::string& package,const Num
         }
         const uint32_t lists=tw::base(tw::weapon_lists);
         const uint32_t size=uint32_t(weapons.size()+1)*list_row;
-        if(t.list_next+size>lists+tw::block)return where+".weapons：武器表的空位用完了";
+        if(t.list_next+size>lists+tw::host_lists)return where+".weapons：武器表的空位用完了";
         put32(tw::row(tw::weapon_lists,n),t.list_next-lists);
         for(size_t k=0;k<weapons.size();++k) {
             const uint32_t row=t.list_next+uint32_t(k)*list_row;
@@ -783,7 +783,7 @@ inline std::string parse(const json& source,const std::string& package,const Num
         if(shared.size()>63)return where+".forms：各形态的武器合起来最多 63 件";
         const uint32_t lists=tw::base(tw::weapon_lists);
         const uint32_t size=uint32_t(shared.size()+1)*list_row;
-        if(t.list_next+size>lists+tw::block)return where+".forms：武器表的空位用完了";
+        if(t.list_next+size>lists+tw::host_lists)return where+".forms：武器表的空位用完了";
         for(size_t k=0;k<shared.size();++k) {
             const uint32_t row=t.list_next+uint32_t(k)*list_row;
             put16(row,shared[k]);
@@ -876,7 +876,7 @@ inline std::string parse(const json& source,const std::string& package,const Num
                 const auto digest=[](const uint8_t* data,size_t size){uint64_t v=0xCBF29CE484222325ull;for(size_t i=0;i<size;++i)v=(v^data[i])*0x100000001B3ull;return v;};
                 own.pixel_digest=digest(pixels.data(),pixels.size());
                 own.palette_digest=digest(palette.data()+8,128);
-                if(t.resource_next+2>tw::resource_limit)return where+".portrait：资源号用完了";
+                if(t.resource_next+2>tw::host_resources)return where+".portrait：资源号用完了";
                 own.image=t.resource_next;own.palette=t.resource_next+1;t.resource_next+=2;
                 t.resources[own.image]=std::move(picture);t.resources[own.palette]=std::move(palette);
                 put16(tw::row(tw::portraits,n),own.image);put16(tw::row(tw::portraits,n)+2,own.palette);

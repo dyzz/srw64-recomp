@@ -40,6 +40,7 @@
 #include "rule_fixes.hpp"
 #include "upgrade_refund.hpp"
 #include "mod_data.hpp"
+#include "ew_weapons_sprite.hpp"
 #include "map_mod.hpp"
 #include "mod_tables.hpp"
 #include "mod_names.hpp"
@@ -190,6 +191,21 @@ void on_init(uint8_t* rdram, recomp_context*) {
     const auto rom=recomp::get_rom();
     srw64::upgrades::initialize(rom.data(),rom.size());
     srw64::upgrades::configure(output_dir);
+    // The EW machines' firing pose (ew_weapons_sprite.hpp): its resources, made from the ROM's stance,
+    // before mod_data publishes; its HD drawing from the art pack when there is one.
+    if(const char* art=std::getenv("SRW64_ART_PACK");srw64::ew_weapons::sprite::configure({rom.data(),rom.size()}) && art && *art)
+        if(const auto file=std::filesystem::path(art)/srw64::ew_weapons::sprite::hd_file;std::filesystem::exists(file))
+            srw64::sprites::add_generated_image(uint16_t(srw64::ew_weapons::sprite::scene),uint16_t(srw64::ew_weapons::sprite::atlas),
+                                                uint16_t(srw64::ew_weapons::sprite::palette),{0},[file] {
+                srw64::sprites::TextImage out;
+                std::string why;
+                auto image=srw64::mod_sprites::load(file,why);
+                out.width=image.width;out.height=image.height;
+                for(size_t i=0;i+3<image.rgba.size();i+=4)
+                    for(int c=0;c<3;++c)image.rgba[i+c]=uint8_t((image.rgba[i+c]*image.rgba[i+3]+127)/255);
+                out.rgba=std::move(image.rgba);
+                return out;
+            });
     srw64::mod_data::configure({rom.data(),rom.size()},output_dir);
     // A package sprite's HD frames (mod_units.hpp sprites, "hd"), drawn in place of its own
     // resources' frames as the art pack's are, once per (resources, frame, file); the copies

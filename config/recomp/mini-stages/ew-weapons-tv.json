@@ -1,0 +1,165 @@
+{
+  "schema": "srw64.mini-stage.v1",
+  "name": "ew-weapons-tv",
+  "note": "TV counterpart of ew-weapons: カトル on ガンダムサンドロック改 and デュオ on ガンダムデスサイズH at the same places, no swaps, the same two foes, so their ビームマシンガン and バスターシールド animations can be compared with the EW machines'.",
+  "map": 20,
+  "deployments": [
+    {
+      "template": "base:stage_deployments:002023ac",
+      "group": 0,
+      "x": 8,
+      "y": 10,
+      "actor": 89,
+      "unit": 126,
+      "faction": 0,
+      "note": "カトル / ガンダムサンドロック改"
+    },
+    {
+      "template": "base:stage_deployments:002023ac",
+      "group": 0,
+      "x": 10,
+      "y": 8,
+      "actor": 92,
+      "unit": 128,
+      "faction": 0,
+      "note": "デュオ / ガンダムデスサイズH"
+    },
+    {
+      "template": "base:stage_deployments:001e4268",
+      "group": 0,
+      "x": 4,
+      "y": 4,
+      "faction": 0,
+      "note": "マナミ"
+    },
+    {
+      "template": "base:stage_deployments:001e40dc",
+      "group": 1,
+      "x": 9,
+      "y": 9,
+      "unit": 170,
+      "faction": 1,
+      "note": "ムゲ兵 in ミニフォー"
+    },
+    {
+      "template": "base:stage_deployments:001e40dc",
+      "group": 1,
+      "x": 9,
+      "y": 11,
+      "unit": 170,
+      "faction": 1,
+      "note": "ムゲ兵 in ミニフォー"
+    }
+  ],
+  "events": [
+    {
+      "name": "opening",
+      "type": 12,
+      "header": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "commands": [
+        {
+          "op": "3DD0"
+        },
+        {
+          "op": "3D32",
+          "args": [
+            4
+          ]
+        },
+        {
+          "op": "3D4D"
+        },
+        {
+          "op": "3D65",
+          "args": [
+            17,
+            31
+          ]
+        },
+        {
+          "op": "3D3B",
+          "args": [
+            1
+          ]
+        },
+        {
+          "op": "3D45",
+          "args": [
+            0
+          ]
+        },
+        {
+          "op": "3D45",
+          "args": [
+            1
+          ]
+        },
+        {
+          "op": "3D38",
+          "args": [
+            30
+          ]
+        },
+        {
+          "op": "3D47"
+        },
+        {
+          "op": "3D48"
+        }
+      ]
+    },
+    {
+      "name": "victory",
+      "type": 7,
+      "header": [
+        1,
+        0,
+        4,
+        0
+      ],
+      "commands": [
+        {
+          "op": "3DD0"
+        },
+        {
+          "op": "3D4E"
+        },
+        {
+          "op": "3D4A"
+        }
+      ]
+    },
+    {
+      "name": "ending",
+      "type": 14,
+      "header": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "commands": [
+        {
+          "op": "3DD0"
+        },
+        {
+          "op": "3D3A",
+          "args": [
+            48
+          ]
+        },
+        {
+          "op": "3D4B",
+          "args": [
+            4
+          ]
+        }
+      ]
+    }
+  ]
+}

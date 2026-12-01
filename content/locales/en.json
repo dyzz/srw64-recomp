@@ -56,6 +56,7 @@
     "rule_upgrade_refund": "Departure refund: story removals return upgrade funds",
     "rule_parts_carry_over": "Parts carry over: a swap re-equips them on the new machine",
     "rule_inherit_hidden": "New game plus: hidden elements finished before join after their usual stage",
+    "rule_ew_keep_weapons": "EW keeps weapons: EW machines keep their TV weapons",
     "refund_notice": "{unit} left the team — {amount} in upgrade funds refunded",
     "link_title": "Choose Series to Link",
     "link_hint": "Checked series join in a special stage before the next battle. The original link screen follows.",

@@ -52,6 +52,7 @@
   "rule_upgrade_refund": "이탈 환급: 시나리오에서 기체가 빠지면 개조 자금 반환",
   "rule_parts_carry_over": "파츠 계승: 갈아타면 새 기체에 강화 파츠를 다시 장착",
   "rule_inherit_hidden": "회차 계승: 달성한 숨겨진 요소는 원래 합류 스테이지 후에 합류",
+  "rule_ew_keep_weapons": "EW 무장 유지: EW판으로 교체해도 TV판 무기를 유지",
   "refund_notice": "{unit}이(가) 부대를 떠났습니다 — 개조 자금 {amount} 환급",
   "link_title": "링크할 작품 선택",
   "link_hint": "체크한 작품은 다음 전투 전에 특별 스테이지에서 참전합니다. 이어서 원래 링크 화면으로 넘어갑니다.",

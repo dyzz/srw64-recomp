@@ -57,6 +57,7 @@
     "rule_upgrade_refund": "이탈 환급: 스토리에서 기체가 사라지면 개조 자금을 돌려받음",
     "rule_parts_carry_over": "파츠 계승: 기체 교체 시 새 기체에 강화파츠 자동 재장착",
     "rule_inherit_hidden": "회차 계승: 이전 회차에서 달성한 숨겨진 요소를 원래 합류 시나리오 이후에 이어받습니다.",
+    "rule_ew_keep_weapons": "EW 무장 유지: EW판으로 교체해도 TV판 무기를 유지",
     "refund_notice": "{unit}이(가) 이탈하여 개조 자금 {amount}을(를) 돌려받았습니다",
     "link_title": "링크할 작품 선택",
     "link_hint": "다음 전투 전에 특별 스테이지에서 작품 간 연결을 확인했습니다. 이어서 원본 링크 화면으로 진행합니다.",

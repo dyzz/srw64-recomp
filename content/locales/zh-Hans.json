@@ -56,6 +56,7 @@
     "rule_upgrade_refund": "离队退款：剧情移除机体时退回改造资金",
     "rule_parts_carry_over": "零件随行：换乘时强化零件直接装到新机体（装不下的留仓库）",
     "rule_inherit_hidden": "周目继承：上周目完成过的隐藏要素，在原入队关之后直接加入",
+    "rule_ew_keep_weapons": "EW 保留武器：换成 EW 版后不丢 TV 版的武器",
     "refund_notice": "{unit} 已离开部队，退回改造资金 {amount}",
     "link_title": "选择联动作品",
     "link_hint": "勾选的作品会在下一场战斗前通过特别关卡加入，接着进入原版的联动画面。",

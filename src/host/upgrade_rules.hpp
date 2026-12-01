@@ -4,6 +4,7 @@
 #include <memory>
 #include "rule_fixes.hpp"
 #include "table_window.hpp"
+#include "ew_weapons.hpp"
 #include <array>
 #include <map>
 #include <optional>
@@ -271,6 +272,8 @@ inline bool name_source(std::span<const uint8_t> rom,const NameSources& names,ui
 // A ROM byte as the game reads it: a number MOD's or the rules file's, else the ROM's. A
 // table window address (table_window.hpp) reads its row the same way.
 inline uint8_t game_byte(std::span<const uint8_t> rom,uint32_t at) {
+    // The EW machines' longer weapon lists, with their rule on (ew_weapons.hpp).
+    if(const auto ew=ew_weapons::byte(at,[&](uint32_t a){return game_byte(rom,a);}))return *ew;
     std::shared_ptr<const std::map<uint32_t,uint8_t>> bytes;
     std::shared_ptr<const NameSources> names;
     {std::lock_guard lock(patched().mutex);bytes=patched().bytes;names=patched().names;}

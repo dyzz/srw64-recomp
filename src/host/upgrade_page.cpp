@@ -1044,6 +1044,8 @@ void inherit_unified(uint8_t* ram,uint32_t unit,uint32_t saved,int count) {
             if(read(ram,weapon_map+i*4,2)==from)return int(read(ram,weapon_map+i*4+2,2));
         if(rules::enabled(rules::weapon_inherit_map))
             for(const auto& pair:rules::inherit_gaps)if(pair.from==from)return pair.to;
+        // The TV weapons an EW machine keeps under their own numbers (ew_weapons.hpp).
+        if(rules::enabled(rules::ew_keep_weapons) && ew_weapons::added_weapon(from))return int(from);
         return -1;
     };
     const auto carries=[&](int number) {

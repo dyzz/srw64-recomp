@@ -55,9 +55,15 @@ inline constexpr bool inside(uint32_t at){return at>=window && at<end;}
 // and rows, 0x7E210-0x83110) after them, so a ROM offset reads 0x1000 further on.
 inline constexpr uint32_t lists_rom_end=0x83110, lists_copy=0x1000, list_slots=0x400;
 inline constexpr uint32_t empty_list=0x82E40;   // the ROM's 0xFF gap: a list that ends at once
+// The host's own lists (ew_weapons.hpp) near the block's end, before its last 0x1000 (row -1
+// of the next table, window_byte); packages' new lists (mod_units.hpp) stop short of them.
+inline constexpr uint32_t host_lists=block-0x1400, host_lists_size=0x400;
 // The animation records (anim_records): a weapon's offset is from the animation bank, so a
 // new record at base(anim_records) + x has offset base(anim_records) + x - animation_bank.
-inline constexpr uint32_t animation_bank=0x184990;
+inline constexpr uint32_t animation_bank=0x184990, animation_window=0x3C0;   // a record is read as 0x3C0 bytes
+// The host's own records (ew_weapons.hpp) near the anim_records block's end, before its last
+// 0x1000; packages' new records (mod_units.hpp) stop short of them.
+inline constexpr uint32_t host_animations=block-0x2000, host_animations_size=4*animation_window;
 // The name records (names): 0x80 bytes a slot, one per private text id (name_record).
 inline constexpr uint32_t name_slot=0x80;
 
@@ -78,6 +84,10 @@ inline constexpr uint32_t quote_lists_rom=0x20F250, quote_list=0x200;
 // a window of their own as LZSS streams (decoded size, then the stream); the loader's cap
 // (sltiu 0x1924 at 80089EAC) is moved to resource_limit (generate_cpu.py).
 inline constexpr unsigned rom_resources=6436, resource_limit=0x4000;
+// The host's own battle picture (ew_weapons_sprite.hpp): its scene, atlas and palette take the last
+// three resource numbers, its scene the last row of the battle scene table; packages stop short of
+// both (mod_units.hpp).
+inline constexpr unsigned host_resources=resource_limit-3, host_scenes=new_scene_limit-1;
 inline constexpr uint32_t resource_window=0x0A000000, resource_window_end=0x0C000000, resource_table=0x00A20BD0;
 
 // Private text records for the names of new numbers (table 0 has 50,975; story MOD lines

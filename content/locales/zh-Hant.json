@@ -56,6 +56,7 @@
     "rule_upgrade_refund": "離隊退款：劇情移除機體時退回改造資金",
     "rule_parts_carry_over": "零件隨行：換乘時強化零件直接裝到新機體（裝不下的留倉庫）",
     "rule_inherit_hidden": "週目繼承：上週目完成過的隱藏要素，在原入隊關之後直接加入",
+    "rule_ew_keep_weapons": "EW 保留武器：換成 EW 版後不丟 TV 版的武器",
     "refund_notice": "{unit} 已離開部隊，退回改造資金 {amount}",
     "link_title": "選擇聯動作品",
     "link_hint": "勾選的作品會在下一場戰鬥前通過特別關卡加入，接著進入原版的聯動畫面。",

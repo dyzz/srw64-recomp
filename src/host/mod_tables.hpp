@@ -31,7 +31,11 @@ inline std::shared_ptr<const Resources> resources() {
     std::lock_guard lock(s.mutex);
     return s.current;
 }
-inline void publish_resources(const std::map<unsigned,std::vector<uint8_t>>& decoded) {
+// The host's own (ew_weapons_sprite.hpp), registered before the first publish and kept in every one.
+inline std::map<unsigned,std::vector<uint8_t>>& host_resources(){static std::map<unsigned,std::vector<uint8_t>> value;return value;}
+inline void publish_resources(const std::map<unsigned,std::vector<uint8_t>>& packages) {
+    auto decoded=packages;
+    for(const auto& [number,data]:host_resources())decoded[number]=data;
     auto r=std::make_shared<Resources>();
     for(const auto& [number,data]:decoded) {
         while(r->bytes.size()%16)r->bytes.push_back(0);
@@ -52,6 +56,8 @@ inline uint32_t resource_limit_now() {
     const auto r=resources();
     uint32_t limit=tw::rom_resources;
     while(r->at.count(uint16_t(limit)) && limit<tw::resource_limit)++limit;
+    // The host's own sit at the end, past a gap no scene names.
+    if(r->at.count(uint16_t(tw::resource_limit-1)))limit=tw::resource_limit;
     return limit;
 }
 inline bool resource(uint16_t number,uint32_t& size,uint32_t& offset) {

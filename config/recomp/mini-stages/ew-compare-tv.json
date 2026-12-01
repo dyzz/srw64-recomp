@@ -1,0 +1,185 @@
+{
+  "schema": "srw64.mini-stage.v1",
+  "name": "ew-compare-tv",
+  "note": "TV side of the ew-keep-weapons animation comparison: the four TV weapons the EW machines get back (besides ビームマシンガン and バスターシールド, ew-weapons-tv), each attacker next to a foe.",
+  "map": 20,
+  "deployments": [
+    {
+      "template": "base:stage_deployments:002023ac",
+      "group": 0,
+      "x": 8,
+      "y": 8,
+      "actor": 91,
+      "unit": 115,
+      "faction": 0,
+      "note": "五飛 / アルトロン: ビームキャノン"
+    },
+    {
+      "template": "base:stage_deployments:002023ac",
+      "group": 0,
+      "x": 8,
+      "y": 10,
+      "actor": 89,
+      "unit": 126,
+      "faction": 0,
+      "note": "カトル / サンドロック改: ホーミングミサイル"
+    },
+    {
+      "template": "base:stage_deployments:002023ac",
+      "group": 0,
+      "x": 10,
+      "y": 8,
+      "actor": 95,
+      "unit": 126,
+      "faction": 0,
+      "note": "ヒイロ / サンドロック改: シールドフラッシュ"
+    },
+    {
+      "template": "base:stage_deployments:002023ac",
+      "group": 0,
+      "x": 10,
+      "y": 10,
+      "actor": 93,
+      "unit": 132,
+      "faction": 0,
+      "note": "トロワ / ヘビーアームズ改: アーミーナイフ"
+    },
+    {
+      "template": "base:stage_deployments:001e4268",
+      "group": 0,
+      "x": 4,
+      "y": 4,
+      "faction": 0,
+      "note": "マナミ"
+    },
+    {
+      "template": "base:stage_deployments:001e40dc",
+      "group": 1,
+      "x": 8,
+      "y": 9,
+      "unit": 111,
+      "faction": 1,
+      "note": "ムゲ兵 in ヤクト・ドーガ (HP 8800, ground, no barrier): two attacks each, melee included"
+    },
+    {
+      "template": "base:stage_deployments:001e40dc",
+      "group": 1,
+      "x": 10,
+      "y": 9,
+      "unit": 111,
+      "faction": 1,
+      "note": "ムゲ兵 in ヤクト・ドーガ (HP 8800, ground, no barrier): two attacks each, melee included"
+    }
+  ],
+  "events": [
+    {
+      "name": "opening",
+      "type": 12,
+      "header": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "commands": [
+        {
+          "op": "3DD0"
+        },
+        {
+          "op": "3D32",
+          "args": [
+            4
+          ]
+        },
+        {
+          "op": "3D4D"
+        },
+        {
+          "op": "3D65",
+          "args": [
+            17,
+            31
+          ]
+        },
+        {
+          "op": "3D3B",
+          "args": [
+            1
+          ]
+        },
+        {
+          "op": "3D45",
+          "args": [
+            0
+          ]
+        },
+        {
+          "op": "3D45",
+          "args": [
+            1
+          ]
+        },
+        {
+          "op": "3D38",
+          "args": [
+            30
+          ]
+        },
+        {
+          "op": "3D47"
+        },
+        {
+          "op": "3D48"
+        }
+      ]
+    },
+    {
+      "name": "victory",
+      "type": 7,
+      "header": [
+        1,
+        0,
+        4,
+        0
+      ],
+      "commands": [
+        {
+          "op": "3DD0"
+        },
+        {
+          "op": "3D4E"
+        },
+        {
+          "op": "3D4A"
+        }
+      ]
+    },
+    {
+      "name": "ending",
+      "type": 14,
+      "header": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "commands": [
+        {
+          "op": "3DD0"
+        },
+        {
+          "op": "3D3A",
+          "args": [
+            48
+          ]
+        },
+        {
+          "op": "3D4B",
+          "args": [
+            4
+          ]
+        }
+      ]
+    }
+  ]
+}
