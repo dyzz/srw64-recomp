@@ -16,7 +16,7 @@ const t = ja ? {
   lead: '『スーパーロボット大戦64』の世界を舞台に、読者がパイロットとして参戦したプレイ・バイ・ウェブ（2002–2008）。帝国に占領される前のプレストーリーから、未完の第14回「星の屑」までを連載順に収録し、紅白戦と5回のミニミッション、プレイヤー短編6本を併せて読めます。',
   credit: '原作：WIE運営委員会および投稿プレイヤーの皆さん（wie.s10.xrea.com）。本文は原サイトの日本語をそのまま掲載し、各節に原ページへのリンクを付けています。中国語訳は MARCHWIND 64 の用語に合わせた当サイトの訳です。',
   unfinished: '第14回は原サイトでも結末が書かれていません。本ページでも続きは書き足していません。',
-  back: '図鑑', start: 'プレストーリーから読む', ch9: '第9回 · ログレスが見たもの',
+  back: '図鑑', start: 'プレストーリーから読む',
   unitsNote: '物語の中心になる『64』の主人公機たち。画像は MARCHWIND 64 の HD パックのものです。押すと全文から登場箇所を検索します。',
 } : {
   title: 'War in the Earth',
@@ -24,7 +24,7 @@ const t = ja ? {
   lead: '以《超级机器人大战64》的世界为舞台、由读者扮演机师参战的日本同人连载（2002–2008）。从帝国占领地球之前的序章读到未完的第十四回「星之屑」，按连载顺序穿插红白战与五次迷你作战，另收六篇玩家短篇。',
   credit: '原作：WIE運営委員会与各位投稿玩家（wie.s10.xrea.com）。每一段都保留日文原句，可用“日文对照”逐段核对，每节附原站页面链接。译文为本站所译，专名以 MARCHWIND 64 的简体中文词条为准。',
   unfinished: '第 14 回原站没有写出结局，本读本不作续写。',
-  back: '图鉴', start: '从序章读起', ch9: '第 9 回 · 洛格雷斯所见',
+  back: '图鉴', start: '从序章读起',
   unitsNote: 'WIE 的故事绕着《64》四位主角的座机展开。立绘取自 MARCHWIND 64 的高清包，点一下可搜索它在全书出现的段落。',
 };
 ---
@@ -36,7 +36,7 @@ const t = ja ? {
         <span class="tag">WAR IN THE EARTH</span>
         <h1><span class="latin">{t.title}</span><small>{t.sub}</small></h1>
         <p>{t.lead}</p>
-        <p class="go"><a class="btn" href="#00">{t.start}</a><a class="btn ghost" href="#09/story/L1488">{t.ch9}</a></p>
+        <p class="go"><a class="btn" href="#00">{t.start}</a></p>
       </header>
       <p class="wie-status" data-wie-status>…</p>
       <div class="wie-find"><label for="wie-q" data-wie-find-label>{ja ? '全文検索' : '全文搜索'}</label><input id="wie-q" type="search" autocomplete="off" data-wie-q /></div>
@@ -131,8 +131,6 @@ const t = ja ? {
   .wie-both[aria-pressed='true'] { color: var(--ink); background: var(--cyan); border-color: var(--cyan); }
   .wie-reader { max-width: 720px; margin: 0 auto; }
   .wie-reader .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 18px 0 6px; font-size: 14px; color: var(--dim); }
-  .wie-reader .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-  .wie-reader .jump a { padding: 3px 12px; font-size: 14px; text-decoration: none; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
   .wie-reader .parts { margin: 10px 0 18px; background: var(--panel); border: 1px solid var(--line-soft); }
   .wie-reader .parts summary { cursor: pointer; padding: 8px 14px; font-size: 14px; }
   .wie-reader .parts ol { margin: 0; padding: 4px 14px 12px 38px; columns: 2; column-gap: 32px; font-size: 14px; }

@@ -17,8 +17,8 @@ export async function initWie() {
   if (!root) return;
   const ja = root.dataset.lang === 'ja';
   const T = ja
-    ? { search: '全文検索', hint: '人名・機体・台詞（日本語または中国語）', found: (n: number) => `${n} 件`, more: 'さらに表示', toc: '目次', main: 'ミッション連載', side: 'プレイヤー短編', units: '『64』オリジナル機体', other: '中国語訳を表示', rows: (n: number) => `${n} 段`, secs: (n: number) => `${n} 節`, source: '原サイト ↗', parts: (n: number) => `この節の見出し（${n}）`, cast: 'この場面の登場人物', prev: '← 前の章', next: '次の章 →', by: '投稿者', loading: '読み込み中…', failed: '本文を読み込めませんでした。', back: '← 目次へ', jump: [[1488, 'ログレスが見た九機'], [1517, '夜叉王の名乗り'], [1547, '舞踏王と二人の弟子']] as [number, string][] }
-    : { search: '全文搜索', hint: '人名、机体、台词，中文或日文', found: (n: number) => `找到 ${n} 段`, more: '再显示一批', toc: '目录', main: '作战连载', side: '玩家短篇', units: '《64》的原创机体', other: '日文对照', rows: (n: number) => `${n} 段`, secs: (n: number) => `${n} 节`, source: '原站日文 ↗', parts: (n: number) => `本节分段（${n}）`, cast: '本段登场', prev: '← 上一章', next: '下一章 →', by: '原站投稿者', loading: '载入中…', failed: '正文没有载入成功。', back: '← 回到目录', jump: [[1488, '洛格雷斯看见九机'], [1517, '夜叉王报上名号'], [1547, '舞踏王与两名弟子']] as [number, string][] };
+    ? { search: '全文検索', hint: '人名・機体・台詞（日本語または中国語）', found: (n: number) => `${n} 件`, more: 'さらに表示', toc: '目次', main: 'ミッション連載', side: 'プレイヤー短編', units: '『64』オリジナル機体', other: '中国語訳を表示', rows: (n: number) => `${n} 段`, secs: (n: number) => `${n} 節`, source: '原サイト ↗', parts: (n: number) => `この節の見出し（${n}）`, cast: 'この場面の登場人物', prev: '← 前の章', next: '次の章 →', by: '投稿者', loading: '読み込み中…', failed: '本文を読み込めませんでした。', back: '← 目次へ' }
+    : { search: '全文搜索', hint: '人名、机体、台词，中文或日文', found: (n: number) => `找到 ${n} 段`, more: '再显示一批', toc: '目录', main: '作战连载', side: '玩家短篇', units: '《64》的原创机体', other: '日文对照', rows: (n: number) => `${n} 段`, secs: (n: number) => `${n} 节`, source: '原站日文 ↗', parts: (n: number) => `本节分段（${n}）`, cast: '本段登场', prev: '← 上一章', next: '下一章 →', by: '原站投稿者', loading: '载入中…', failed: '正文没有载入成功。', back: '← 回到目录' };
 
   const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, txt?: string) => { const x = document.createElement(tag); if (cls) x.className = cls; if (txt != null) x.textContent = txt; return x; };
   const link = (text: string, href: string, cls?: string) => { const a = el('a', cls, text); a.href = href; return a; };
@@ -120,7 +120,6 @@ export async function initWie() {
     const sec = data[s.id], frag = document.createDocumentFragment();
     const meta = el('div', 'meta'); meta.append(el('span', '', T.rows(s.n)), link(T.source, SRC + s.path));
     if (chapters[at - 1]) meta.append(link(T.prev, route(chapters[at - 1]))); if (chapters[at + 1]) meta.append(link(T.next, route(chapters[at + 1]))); frag.append(meta);
-    if (c.key === '09' && s.id === 'story') { const f = el('nav', 'jump'); for (const [n, t] of T.jump) f.append(link(t, route(c, s, 'L' + n))); frag.append(f); }
     if (s.parts.length > 1) { const det = el('details', 'parts'); det.append(el('summary', '', T.parts(s.parts.length))); const ol = el('ol'); for (const [id, z, j] of s.parts) { const li = el('li'); li.append(link(ja ? j : z, route(c, s, 'L' + id))); ol.append(li); } det.append(ol); frag.append(det); }
     const castAt = new Map(sec.cast);
     const strip = (list: [number, number][]) => {
