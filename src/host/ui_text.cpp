@@ -349,6 +349,10 @@ void drawn(uint8_t* ram, uint32_t begin, uint32_t end, bool front) {
         std::vector<Cell> cells;
         std::string text, drawn;
         bool translated = false, consumed = false;
+        // Text the caller printed (record 0: numbers, sprintf), drawn cell by cell. Record 0
+        // is also a name, 平原 (the terrain window's Plains): that one is translated, so it
+        // is laid out as any other record.
+        bool printed = false;
     };
     std::vector<Label> found;
     for (size_t i = 0; i < labels.size(); ++i) {
@@ -387,6 +391,7 @@ void drawn(uint8_t* ram, uint32_t begin, uint32_t end, bool front) {
         l.drawn = dialogue::glyph_text(ram, l.address + 0xC, kLabelGlyphs);
         l.text = dialogue::label_text(ram, l.address);
         l.translated = !l.text.empty() && l.text != l.drawn;
+        l.printed = l.id == 0 && !l.translated;
         if (only_names && !(l.translated && dialogue::name_label(ram, l.address))) continue;
         found.push_back(std::move(l));
     }
@@ -478,7 +483,7 @@ void drawn(uint8_t* ram, uint32_t begin, uint32_t end, bool front) {
         if (shown_text.find("<BR>") == std::string::npos) {
             Label* next = nullptr;
             for (auto& l : found) {
-                if (l.id == 0 || l.consumed || l.cells.empty() || l.palette != body.palette) continue;
+                if (l.printed || l.consumed || l.cells.empty() || l.palette != body.palette) continue;
                 const auto& c0 = l.cells.front();
                 if (std::abs(c0.y - body.y) > 2 || c0.x < body.x + inked - 2) continue;
                 if (!next || c0.x < next->cells.front().x) next = &l;
@@ -538,14 +543,14 @@ void drawn(uint8_t* ram, uint32_t begin, uint32_t end, bool front) {
     std::vector<std::string> composed(found.size());
     for (size_t i = 0; i < found.size(); ++i) {
         Label& l = found[i];
-        if (l.id == 0 || !l.translated) continue;
+        if (l.printed || !l.translated) continue;
         const auto parts = parts_of(l);
         std::vector<std::string> fills;
         for (size_t k = 0; k + 1 < parts.size(); ++k) {
             if (parts[k].y != parts[k + 1].y) continue;
             const int gap0 = parts[k].x + parts[k].width, gap1 = parts[k + 1].x;
             for (auto& n : found) {
-                if (n.id != 0 || n.consumed || n.cells.empty() || n.cells.front().y != parts[k].y) continue;
+                if (!n.printed || n.consumed || n.cells.empty() || n.cells.front().y != parts[k].y) continue;
                 const int n0 = n.cells.front().x, n1 = n.cells.back().x + n.cells.back().width;
                 if (n0 >= gap0 - int(kNarrow) && n1 <= gap1 + int(kNarrow)) {
                     std::string value = n.drawn;
@@ -610,7 +615,7 @@ void drawn(uint8_t* ram, uint32_t begin, uint32_t end, bool front) {
     const auto column = [&](int x, int y) {
         std::vector<std::pair<int, int>> lines;   // y, original width
         for (size_t i = 0; i < found.size(); ++i) {
-            if (found[i].consumed || found[i].id == 0) continue;
+            if (found[i].consumed || found[i].printed) continue;
             const auto parts = parts_of(found[i]);
             if (!parts.empty() && std::abs(parts.front().x - x) <= 1) lines.push_back({parts.front().y, parts.front().width});
         }
@@ -630,7 +635,7 @@ void drawn(uint8_t* ram, uint32_t begin, uint32_t end, bool front) {
     std::vector<int> run(found.size(), 0);   // label -> the original run's width it now holds
     for (size_t i = 0; i < found.size(); ++i) {
         Label& a = found[i];
-        if (a.id == 0 || a.consumed) continue;
+        if (a.printed || a.consumed) continue;
         const auto pa = parts_of(a);
         if (pa.size() != 1) continue;
         for (bool joined = true; joined;) {
@@ -638,7 +643,7 @@ void drawn(uint8_t* ram, uint32_t begin, uint32_t end, bool front) {
             const int end = pa.front().x + (run[i] ? run[i] : pa.front().width);
             for (size_t j = 0; j < found.size(); ++j) {
                 Label& b = found[j];
-                if (j == i || b.id == 0 || b.consumed || b.palette != a.palette || (!a.translated && !b.translated)) continue;
+                if (j == i || b.printed || b.consumed || b.palette != a.palette || (!a.translated && !b.translated)) continue;
                 if (!continues(b.drawn) && !(b.translated && finishes(b.text))) continue;
                 const auto pb = parts_of(b);
                 if (pb.size() != 1 || std::abs(pb.front().y - pa.front().y) > 2) continue;
@@ -701,7 +706,7 @@ void drawn(uint8_t* ram, uint32_t begin, uint32_t end, bool front) {
         std::vector<Glyph> glyphs;
         for (size_t i = 0; i < found.size(); ++i) {
             const Label& l = found[i];
-            if (l.id != 0 || l.consumed) continue;
+            if (!l.printed || l.consumed) continue;
             for (size_t k = 0; k < l.cells.size(); ++k) {
                 const auto& c = l.cells[k];
                 if (c.icon) continue;
@@ -748,7 +753,7 @@ void drawn(uint8_t* ram, uint32_t begin, uint32_t end, bool front) {
         std::vector<Sign> signs;
         for (size_t i = 0; i < found.size(); ++i) {
             const Label& l = found[i];
-            if (l.id != 0 || l.consumed || l.cells.size() < 2) continue;
+            if (!l.printed || l.consumed || l.cells.size() < 2) continue;
             const auto& lead = l.cells.front();
             const std::string mark = lead.code == kLongDash ? std::string("-") : dialogue::glyph_string(lead.code);
             if (lead.icon || (mark != "+" && mark != "-")) continue;
@@ -771,12 +776,12 @@ void drawn(uint8_t* ram, uint32_t begin, uint32_t end, bool front) {
     // translations are centred there too, or two of a length start apart.
     std::vector<std::optional<float>> centre(found.size());
     for (size_t i = 0; i < found.size(); ++i) {
-        if (found[i].id == 0 || found[i].consumed || !composed[i].empty()) continue;
+        if (found[i].printed || found[i].consumed || !composed[i].empty()) continue;
         const auto pa = parts_of(found[i]);
         if (pa.size() != 1) continue;
         const float ca = pa.front().x + pa.front().width / 2.f;
         for (size_t j = 0; j < found.size(); ++j) {
-            if (j == i || found[j].id == 0 || found[j].consumed || !composed[j].empty()) continue;
+            if (j == i || found[j].printed || found[j].consumed || !composed[j].empty()) continue;
             const auto pb = parts_of(found[j]);
             if (pb.size() != 1 || pb.front().y == pa.front().y || std::abs(pb.front().y - pa.front().y) > 24) continue;
             if (std::abs(pb.front().x - pa.front().x) < 2 || std::abs(pb.front().x + pb.front().width / 2.f - ca) > 1) continue;
@@ -797,7 +802,7 @@ void drawn(uint8_t* ram, uint32_t begin, uint32_t end, bool front) {
         if (l.consumed) {
             // Printed into a translated sentence.
             for (size_t k = 0; k < l.cells.size(); ++k) take(k);
-        } else if (const auto mark = small.find(l.slot); l.id == 0 && mark != small.end() && !l.cells.empty() &&
+        } else if (const auto mark = small.find(l.slot); l.printed && mark != small.end() && !l.cells.empty() &&
                    mark->second.x == l.x && mark->second.y == l.y && mark->second.text == l.drawn) {
             if (mark->second.label) {
                 // A labelled figure (mark_label): "label number" in the page's label face.
@@ -814,7 +819,7 @@ void drawn(uint8_t* ram, uint32_t begin, uint32_t end, bool front) {
                 for (size_t k = 0; k < l.cells.size(); ++k) take(k);
                 text = mark->second.shown;
             }
-        } else if (l.id == 0) {
+        } else if (l.printed) {
             // Text the caller printed (numbers, sprintf): each glyph in its own cell keeps
             // the columns.
             // A range printed "%d～%2d" leaves a blank cell before a one-digit end ("1～ 3"),

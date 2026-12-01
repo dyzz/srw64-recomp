@@ -1067,8 +1067,10 @@ std::string label_text(const uint8_t* ram,uint32_t label) {
     if(const auto* slot=entered_name(id))return shown_name(shown,*slot,localization::catalog().locale);
     // The host's own row in the map's blank-tile menu and the intermission menu (title_row.hpp).
     if(id==title_row::record)return localization::catalog().ui("title_return_open");
+    // Record 0 is what the caller printed (numbers, sprintf), but also a name: 平原, the
+    // terrain window's Plains. That one is translated when the label still shows it.
     const auto japanese=localization::find("ja");
-    if(!id || !japanese || guest_record_text(ram,*japanese,id)!=shown)return shown;
+    if(!japanese || guest_record_text(ram,*japanese,id)!=shown)return shown;
     return record_text(ram,localization::catalog(),id);
 }
 bool name_label(const uint8_t* ram,uint32_t label) {
