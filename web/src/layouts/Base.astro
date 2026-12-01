@@ -18,8 +18,11 @@ interface Props {
   description?: string;
   /** Pages where readers can suggest changes: the header shows their identity. */
   review?: boolean;
+  /** A page that exists in these languages only: the others get no alternate link, and the
+   *  language menu sends them to their own Library. */
+  only?: Lang[];
 }
-const { lang, title, description, review = false } = Astro.props;
+const { lang, title, description, review = false, only } = Astro.props;
 const info = langInfo(lang);
 const siteTitle = `${UI.brand} · ${pick(lang, UI.title as any)}`;
 const fullTitle = title ? `${title} · ${UI.brand}` : siteTitle;
@@ -41,7 +44,7 @@ const hero = existsSync(join(process.cwd(), 'public', `media/hero-${lang}.webp`)
     <link rel="icon" href="/brand/icon-64.png" sizes="64x64" type="image/png" />
     <link rel="apple-touch-icon" href="/brand/icon-180.png" />
     <link rel="canonical" href={new URL(path, Astro.site)} />
-    {LANGS.map((l) => <link rel="alternate" hreflang={l.tag} href={new URL(switchLang(path, l.code), Astro.site)} />)}
+    {LANGS.filter((l) => !only || only.includes(l.code)).map((l) => <link rel="alternate" hreflang={l.tag} href={new URL(switchLang(path, l.code), Astro.site)} />)}
     <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
@@ -59,7 +62,7 @@ const hero = existsSync(join(process.cwd(), 'public', `media/hero-${lang}.webp`)
     </script>
   </head>
   <body>
-    <Header lang={lang} path={path} review={review} />
+    <Header lang={lang} path={path} review={review} only={only} />
     <NewsBar lang={lang} path={path} />
     <main>
       <slot />

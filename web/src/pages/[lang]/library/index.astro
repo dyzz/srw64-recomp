@@ -45,6 +45,7 @@ const t = {
       <p>{t.lead[tl(lang)]}</p>
       {cl && changedEntries > 0 && lib.baseline && <p class="changed-total">{t.changed[tl(lang)](changedEntries, lib.baseline)}</p>}
       <p><a href={`/${lang}/library/scramble-gather/`}>{({zh: '实体卡图录 · Scramble Gather', en: 'Scramble Gather card gallery', ja: 'スクランブルギャザー カード図鑑', ko: '스크램블 개더 카드 도감'})[tl(lang)]}</a></p>
+      {(lang === 'zh' || lang === 'ja') && <p><a href={`/${lang}/library/wie/`}>{lang === 'ja' ? '読者参加企画 · War in the Earth（全章）' : '同人连载 · War in the Earth 全章节读本'}</a></p>}
       <div class="seg" role="tablist">
         <a href="#units" role="tab">{UI.nav.units[tl(lang)]} {lib.units.length}</a>
         <a href="#people" role="tab">{UI.nav.people[tl(lang)]} {lib.people.length}</a>

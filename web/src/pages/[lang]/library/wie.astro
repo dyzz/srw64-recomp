@@ -1,0 +1,164 @@
+---
+// War in the Earth: a reader for the 2002–2008 play-by-web serial set in the world of
+// Super Robot Wars 64. Simplified Chinese and Japanese only. The text is not in the
+// repository: the chapter files under public/gen/wie/ are made on the machine that deploys
+// (local/wie/work/merge.py --site), and src/scripts/wie-reader.ts draws them.
+import Base from '../../../layouts/Base.astro';
+import type { Lang } from '../../../i18n';
+
+const ONLY: Lang[] = ['zh', 'ja'];
+export const getStaticPaths = () => (['zh', 'ja'] as const).map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const ja = lang === 'ja';
+const t = ja ? {
+  title: 'War in the Earth',
+  sub: '全章リーダー',
+  lead: '『スーパーロボット大戦64』の世界を舞台に、読者がパイロットとして参戦したプレイ・バイ・ウェブ（2002–2008）。帝国に占領される前のプレストーリーから、未完の第14回「星の屑」までを連載順に収録し、紅白戦と5回のミニミッション、プレイヤー短編6本を併せて読めます。',
+  credit: '原作：WIE運営委員会および投稿プレイヤーの皆さん（wie.s10.xrea.com）。本文は原サイトの日本語をそのまま掲載し、各節に原ページへのリンクを付けています。中国語訳は MARCHWIND 64 の用語に合わせた当サイトの訳です。',
+  unfinished: '第14回は原サイトでも結末が書かれていません。本ページでも続きは書き足していません。',
+  back: '図鑑', start: 'プレストーリーから読む', ch9: '第9回 · ログレスが見たもの',
+  unitsNote: '物語の中心になる『64』の主人公機たち。画像は MARCHWIND 64 の HD パックのものです。押すと全文から登場箇所を検索します。',
+} : {
+  title: 'War in the Earth',
+  sub: '全章节中文读本',
+  lead: '以《超级机器人大战64》的世界为舞台、由读者扮演机师参战的日本同人连载（2002–2008）。从帝国占领地球之前的序章读到未完的第十四回「星之屑」，按连载顺序穿插红白战与五次迷你作战，另收六篇玩家短篇。',
+  credit: '原作：WIE運営委員会与各位投稿玩家（wie.s10.xrea.com）。每一段都保留日文原句，可用“日文对照”逐段核对，每节附原站页面链接。译文为本站所译，专名以 MARCHWIND 64 的简体中文词条为准。',
+  unfinished: '第 14 回原站没有写出结局，本读本不作续写。',
+  back: '图鉴', start: '从序章读起', ch9: '第 9 回 · 洛格雷斯所见',
+  unitsNote: 'WIE 的故事绕着《64》四位主角的座机展开。立绘取自 MARCHWIND 64 的高清包，点一下可搜索它在全书出现的段落。',
+};
+---
+<Base lang={lang} title={`${t.title} · ${t.sub}`} description={t.lead} only={ONLY}>
+  <div class="wrap wie" data-wie data-lang={lang} data-title={`${t.title} · ${t.sub}`}>
+    <div data-wie-home>
+      <header class="page-head wie-head">
+        <a href={`/${lang}/library/`}>← {t.back}</a>
+        <span class="tag">WAR IN THE EARTH</span>
+        <h1><span class="latin">{t.title}</span><small>{t.sub}</small></h1>
+        <p>{t.lead}</p>
+        <p class="go"><a class="btn" href="#00">{t.start}</a><a class="btn ghost" href="#09/story/L1488">{t.ch9}</a></p>
+      </header>
+      <p class="wie-status" data-wie-status>…</p>
+      <div class="wie-find"><label for="wie-q" data-wie-find-label>{ja ? '全文検索' : '全文搜索'}</label><input id="wie-q" type="search" autocomplete="off" data-wie-q /></div>
+      <section data-wie-results hidden>
+        <h2 data-wie-count></h2>
+        <ol class="wie-hits" data-wie-hits></ol>
+        <button class="btn ghost" type="button" data-wie-more></button>
+      </section>
+      <div data-wie-catalog>
+        <h2 class="wie-h">{ja ? 'ミッション連載' : '作战连载'} <span class="latin">MISSIONS</span></h2>
+        <ol class="wie-toc" data-wie-main></ol>
+        <h2 class="wie-h">{ja ? 'プレイヤー短編' : '玩家短篇'} <span class="latin">SIDE STORIES</span></h2>
+        <div class="wie-sides" data-wie-side></div>
+        <h2 class="wie-h">{ja ? '『64』オリジナル機体' : '《64》的原创机体'} <span class="latin">ORIGINALS</span></h2>
+        <ul class="wie-units" data-wie-units></ul>
+        <p class="wie-note">{t.unitsNote}</p>
+        {!ja && <details class="wie-names"><summary>译名说明</summary><div data-wie-names></div></details>}
+      </div>
+      <footer class="wie-foot"><p>{t.credit}</p><p>{t.unfinished}</p></footer>
+    </div>
+    <div data-wie-read hidden>
+      <header class="wie-chead" data-wie-head></header>
+      <div class="wie-bar"><nav class="wie-tabs" data-wie-tabs aria-label={ja ? 'この章の内容' : '本章内容'}></nav><button type="button" class="wie-both" data-wie-both aria-pressed="false"></button></div>
+      <article class="wie-reader" data-wie-reader></article>
+    </div>
+  </div>
+  <script>
+    import { initWie } from '../../../scripts/wie-reader';
+    initWie();
+  </script>
+</Base>
+
+<style is:global>
+  .wie { padding-bottom: 72px; }
+  .wie-head h1 small { display: block; margin-top: 8px; font: 600 0.5em/1.3 var(--sans); letter-spacing: 0.14em; color: var(--gold); }
+  .wie-head .go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+  .wie-status { color: var(--dim); }
+  .wie-find { display: flex; gap: 12px; align-items: center; padding: 14px 0; border-block: 1px solid var(--line-soft); }
+  .wie-find label { font-weight: 700; white-space: nowrap; }
+  .wie-find input { flex: 1; min-width: 0; max-width: 460px; padding: 8px 12px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); font: inherit; }
+  .wie-h { display: flex; align-items: baseline; gap: 14px; margin: 44px 0 14px; font-size: 22px; padding-left: 14px; border-left: 4px solid var(--gold); }
+  .wie-h span { font-size: 12px; letter-spacing: 0.16em; color: var(--dim); font-weight: 500; }
+  .wie-toc { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .wie-toc li { border-bottom: 1px solid var(--line-soft); }
+  .wie-toc a { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 4px 14px; align-items: baseline; padding: 10px 6px; color: var(--text); text-decoration: none; }
+  .wie-toc a:hover { background: var(--cyan-soft); }
+  .wie-toc a:hover .t { color: var(--gold); }
+  .wie-toc .n { font-size: 24px; font-weight: 700; color: var(--cyan); line-height: 1; }
+  .wie-toc li.sub .n { font: 500 12px/1.6 var(--mono); color: var(--dim); padding-left: 12px; }
+  .wie-toc .t { font-weight: 700; font-size: 17px; }
+  .wie-toc li.sub .t { font-weight: 400; }
+  .wie-toc .t i { font-style: normal; font-weight: 400; font-size: 13px; color: var(--dim); margin-left: 12px; }
+  .wie-toc .m { font: 12px/1.6 var(--mono); color: var(--dim); white-space: nowrap; }
+  .wie-sides { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 28px; border-top: 1px solid var(--line); }
+  .wie-side { display: block; padding: 12px 6px; border-bottom: 1px solid var(--line-soft); color: var(--text); text-decoration: none; }
+  .wie-side b { display: block; font-size: 16px; }
+  .wie-side span { font-size: 13px; color: var(--dim); }
+  .wie-side:hover b { color: var(--gold); }
+  .wie-units { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 168px), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .wie-units a { display: block; color: var(--text); text-decoration: none; background: var(--panel); border: 1px solid var(--line-soft); }
+  .wie-units .frame { display: block; aspect-ratio: 1; padding: 8px; background: radial-gradient(closest-side, rgba(63, 208, 255, 0.14), transparent); }
+  .wie-units img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+  .wie-units .name { display: block; padding: 6px 10px; font-size: 14px; border-top: 1px solid var(--line-soft); }
+  .wie-units a:hover { border-color: var(--cyan); }
+  .wie-note, .wie-foot { margin-top: 12px; max-width: 760px; color: var(--muted); font-size: 14px; }
+  .wie-foot { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line-soft); display: grid; gap: 8px; }
+  .wie-names { margin-top: 32px; background: var(--panel); border: 1px solid var(--line-soft); }
+  .wie-names summary { cursor: pointer; padding: 12px 16px; font-weight: 700; }
+  .wie-names > div { padding: 0 16px 16px; display: grid; gap: 10px; }
+  .wie-names p { color: var(--muted); font-size: 14px; max-width: 760px; }
+  .wie-names h3 { font-size: 15px; color: var(--gold); margin-top: 8px; }
+  .wie-names dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 2px 28px; margin: 0; }
+  .wie-names dl div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; border-bottom: 1px dotted var(--line); font-size: 14px; }
+  .wie-names dt { color: var(--dim); } .wie-names dd { margin: 0; text-align: right; }
+  .wie-hits { list-style: none; margin: 12px 0; padding: 0; border-top: 1px solid var(--line); }
+  .wie-hits li { padding: 10px 6px; border-bottom: 1px solid var(--line-soft); }
+  .wie-hits a { font-weight: 700; }
+  .wie-hits p { margin-top: 2px; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .wie-hits mark { color: var(--ink); background: var(--gold); }
+
+  .wie-chead { padding: clamp(28px, 5vw, 56px) 0 16px; display: grid; gap: 8px; justify-items: start; }
+  .wie-chead .back { font-size: 14px; }
+  .wie-chead h1 { font-size: clamp(26px, 4vw, 40px); text-wrap: balance; }
+  .wie-chead .orig, .wie-chead .by { color: var(--dim); font-size: 15px; }
+  .wie-chead .note { max-width: 760px; padding: 10px 14px; color: var(--muted); font-size: 14px; background: var(--panel); border-left: 3px solid var(--gold); }
+  .wie-bar { position: sticky; top: 64px; z-index: 5; display: flex; gap: 10px; align-items: center; padding: 8px 0; background: var(--bg); border-block: 1px solid var(--line-soft); }
+  .wie-tabs { flex: 1; min-width: 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: thin; }
+  .wie-tabs a { flex: none; padding: 4px 12px; color: var(--muted); font-size: 14px; white-space: nowrap; text-decoration: none; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+  .wie-tabs a[aria-current='true'] { color: var(--ink); background: var(--gold); border-color: var(--gold); font-weight: 700; }
+  .wie-tabs .cnt { margin-left: 6px; font: 11px/1 var(--mono); opacity: 0.7; }
+  .wie-both { flex: none; padding: 4px 12px; color: var(--text); font: inherit; font-size: 14px; background: var(--cyan-soft); border: 1px solid var(--line-soft); border-radius: var(--radius); cursor: pointer; }
+  .wie-both[aria-pressed='true'] { color: var(--ink); background: var(--cyan); border-color: var(--cyan); }
+  .wie-reader { max-width: 720px; margin: 0 auto; }
+  .wie-reader .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 18px 0 6px; font-size: 14px; color: var(--dim); }
+  .wie-reader .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .wie-reader .jump a { padding: 3px 12px; font-size: 14px; text-decoration: none; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+  .wie-reader .parts { margin: 10px 0 18px; background: var(--panel); border: 1px solid var(--line-soft); }
+  .wie-reader .parts summary { cursor: pointer; padding: 8px 14px; font-size: 14px; }
+  .wie-reader .parts ol { margin: 0; padding: 4px 14px 12px 38px; columns: 2; column-gap: 32px; font-size: 14px; }
+  .wie-reader .parts li { break-inside: avoid; padding: 2px 0; }
+  .wie-reader .row { margin: 14px 0; font-size: 17px; line-height: 1.95; overflow-wrap: anywhere; scroll-margin-top: 130px; }
+  .wie-reader .row .alt { display: none; }
+  .wie-reader.both .row .alt { display: block; margin: 2px 0; padding-left: 12px; border-left: 2px solid var(--line); color: var(--dim); font-size: 14.5px; line-height: 1.8; }
+  .wie-reader .row.major { margin: 44px 0 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 20px; font-weight: 700; color: var(--gold); line-height: 1.5; }
+  .wie-reader .row.divider { text-align: center; color: var(--dim); font: 13px/1.6 var(--mono); letter-spacing: 0.3em; overflow: hidden; white-space: nowrap; }
+  .wie-reader .row.hl { background: rgba(255, 215, 94, 0.14); box-shadow: 0 0 0 8px rgba(255, 215, 94, 0.14); }
+  .wie-reader .cast-h { margin: 14px 0 6px; font-size: 12px; letter-spacing: 0.14em; color: var(--dim); }
+  .wie-reader .cast { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 0 0 18px; padding: 0; list-style: none; }
+  .wie-reader .cast a { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 60px; color: var(--dim); font-size: 11px; line-height: 1.25; text-align: center; text-decoration: none; }
+  .wie-reader .cast img { display: block; width: 52px; height: 52px; object-fit: cover; background: var(--panel); border: 1px solid var(--line); }
+  .wie-reader .cast a:hover { color: var(--gold); } .wie-reader .cast a:hover img { border-color: var(--gold); }
+  .wie-reader .tail { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); font-weight: 700; }
+  @media (max-width: 620px) {
+    .wie-toc a { grid-template-columns: 56px minmax(0, 1fr); } .wie-toc .m { display: none; }
+    .wie-reader .parts ol { columns: 1; }
+  }
+  /* Below this width the site header wraps to more than one row: the bar scrolls away. */
+  @media (max-width: 720px) {
+    .wie-bar { position: static; }
+    .wie-reader .row { scroll-margin-top: 90px; }
+  }
+  @media (max-width: 620px) {
+    .wie-reader .row { font-size: 16px; line-height: 1.85; }
+  }
+</style>

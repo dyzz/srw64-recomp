@@ -57,6 +57,7 @@ export const UI = {
     units: { zh: '机体', en: 'Units', ja: 'ユニット', ko: '기체' },
     people: { zh: '人物', en: 'Characters', ja: 'キャラクター', ko: '인물' },
     cardLibrary: { zh: '实体卡牌', en: 'Trading cards', ja: 'カード図鑑', ko: '카드 도감' },
+    fanSerial: { zh: '同人连载', en: 'Fan serial', ja: '読者参加企画', ko: '팬 연재' },
     modGroupDownloads: { zh: 'MOD 下载', en: 'Download', ja: 'ダウンロード', ko: '다운로드' },
     modGroupDocs: { zh: 'MOD 文档', en: 'Guides', ja: 'ドキュメント', ko: '가이드' },
     modGroupTools: { zh: 'MOD 制作工具', en: 'Mod makers', ja: 'MOD 制作ツール', ko: '모드 제작 도구' },

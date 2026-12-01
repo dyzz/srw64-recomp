@@ -1,8 +1,8 @@
 ---
 import { LANGS, UI, canReview, langInfo, switchLang, tl, type Lang } from '../i18n';
 import Wordmark from './Wordmark.astro';
-interface Props { lang: Lang; path: string; review?: boolean; }
-const { lang, path, review = false } = Astro.props;
+interface Props { lang: Lang; path: string; review?: boolean; only?: Lang[]; }
+const { lang, path, review = false, only } = Astro.props;
 // No Home item: the logo links home, and the row is full in English and Japanese.
 const items = [
   { href: `/${lang}/install/`, label: UI.nav.install[tl(lang)], match: (p: string) => p.startsWith(`/${lang}/install`) },
@@ -18,6 +18,10 @@ const libraryGroups = [
   { label: UI.nav.cardLibrary[tl(lang)], items: [
     { href: lib + 'scramble-gather/', label: 'Scramble Gather', active: path.startsWith(lib + 'scramble-gather/') },
   ] },
+  // War in the Earth is read in Simplified Chinese and Japanese only.
+  ...(lang === 'zh' || lang === 'ja' ? [{ label: UI.nav.fanSerial[tl(lang)], items: [
+    { href: lib + 'wie/', label: 'War in the Earth', active: path.startsWith(lib + 'wie/') },
+  ] }] : []),
 ];
 const after = [
   { href: `/${lang}/faq/`, label: UI.nav.faq[tl(lang)], match: (p: string) => p.startsWith(`/${lang}/faq`) },
@@ -97,7 +101,7 @@ const here = (p: string) => (it: { href: string; exact?: boolean }) =>
         </summary>
         <ul>
           {LANGS.map((l) => (
-            <li><a href={switchLang(path, l.code)} hreflang={l.tag} lang={l.tag} aria-current={l.code === lang ? 'true' : undefined}>{l.label}</a></li>
+            <li><a href={!only || only.includes(l.code) ? switchLang(path, l.code) : `/${l.code}/library/`} hreflang={l.tag} lang={l.tag} aria-current={l.code === lang ? 'true' : undefined}>{l.label}</a></li>
           ))}
         </ul>
       </details>
