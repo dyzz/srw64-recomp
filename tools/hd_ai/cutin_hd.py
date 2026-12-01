@@ -201,9 +201,10 @@ FOLLOW_ON_REACH, FOLLOW_ON_SHIFT = 40, 3
 # 747 = 2909 ドラゴンクロー: 2910-2913 the claw reaching out; 827 = 2935 ヴァルディスキューズ's
 # デュアルフィスト: 2936-2945 a fist in ten headings; 829 = 2930 スラッシュネイル: 2931;
 # the beam sabres thrown, 972 = 2562 ウイングゼロカスタム: 2563, 442 = 2676 コブラガンダム's
-# ピーポソード: 2677, 948 = 2999 ノイエ・ジール: 3000, 958 = 3002 GP03デンドロビウム: 3003.
+# ピーポソード: 2677, 948 = 2999 ノイエ・ジール: 3000, 958 = 3002 GP03デンドロビウム: 3003;
+# 709 = 2856 ザンボット3: 2857, seen only when スペースコンビネーションアタック shoots the target down.
 PROP_FOLLOW_ONS = {704: (2848, 2849, 2850), 747: (2910, 2911, 2912, 2913), 827: tuple(range(2936, 2946)),
-                   829: (2931,), 972: (2563,), 442: (2677,), 948: (3000,), 958: (3003,)}
+                   829: (2931,), 972: (2563,), 442: (2677,), 948: (3000,), 958: (3003,), 709: (2857,)}
 # On a miss, these actions replace the scene on the actor's existing atlas. The nearby
 # explosion (4966) also fits the parts, so the size heuristic picks the wrong atlas.
 HUMAN_EVADE_WRONG_ATLAS = (4964, 4965)
