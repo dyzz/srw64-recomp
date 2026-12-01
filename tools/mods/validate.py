@@ -639,6 +639,9 @@ ABILITIES = ("beam_coat", "i_field", "planet_defensor", "aura_barrier", "afterim
              "god_shadow", "getter_vision", "shungensoku", "hyper_jammer", "hp_regen_10", "hp_regen_20")
 SKILLS = ("potential", "newtype", "enhanced", "holy_warrior", "esp", "parry", "shield_defense")
 # The parts with a combine recipe in the original (D_800CAFEC): Combattler V's, Dancouga's.
+# Units whose flame behind them in battle is art of their own, picked by unit number
+# (src/host/mod_units.hpp own_flame_art): a new unit can't borrow it.
+OWN_FLAME_ART = frozenset((207, 208, 209, *range(242, 259), 320, 344))
 RECIPE_PARTS = frozenset((*range(197, 206), 219, 220, 221, 225, 226, 227, *range(230, 236)))
 SPIRITS = ("self_destruct", "scout", "accel", "mercy", "focus", "alert", "guts", "strike", "trust", "wall", "cover", "valor",
            "spirit", "great_guts", "luck", "drain", "effort", "soul", "stealth", "awaken", "refuel", "provoke", "encourage",
@@ -872,9 +875,9 @@ def new_units_problem(document, files: set[str] | None = None) -> str:
         where = f"units.{key}"
         if not isinstance(entry, dict):
             return f"{where}：要是对象"
-        unknown = set(entry) - {"copy", "pose", "icon", "weapons", "inherits_from", "crew", "combine", "work", "forms"}
+        unknown = set(entry) - {"copy", "pose", "icon", "flame", "weapons", "inherits_from", "crew", "combine", "work", "forms"}
         if unknown:
-            return f"{where}：未知字段 {sorted(unknown)[0]}（copy、pose、icon、weapons、inherits_from、crew、combine、work、forms）"
+            return f"{where}：未知字段 {sorted(unknown)[0]}（copy、pose、icon、flame、weapons、inherits_from、crew、combine、work、forms）"
         if "work" in entry and not _int_in(entry["work"], 0, 24):
             return f"{where}.work：要是原版作品号 0–24"
         if not _unit_or_new(entry.get("copy"), 353):
@@ -883,6 +886,12 @@ def new_units_problem(document, files: set[str] | None = None) -> str:
             return f"{where}.pose：要是 [场景, 图集, 调色板] 三个资源号，或 @图片名"
         if "icon" in entry and not _int_in(entry["icon"], 688, 1009):
             return f"{where}.icon：要是地图图标资源号（688–1009）"
+        if "flame" in entry:
+            flame = entry["flame"]
+            if flame is not False and not _int_in(flame, 0, 353):
+                return f"{where}.flame：要是原版机体号（0–353，借它的加速火焰位置），或 false（不喷火）"
+            if flame is not False and flame in OWN_FLAME_ART:
+                return f"{where}.flame：机体 {flame} 的火焰用它自己的图，借不了"
         weapons_of = entry.get("weapons")
         if not isinstance(weapons_of, list) or not 1 <= len(weapons_of) <= 63 or not all(_weapon_or_new(w) for w in weapons_of):
             return f"{where}.weapons：要是 1–63 件武器（原版武器号或 @名字）的数组"

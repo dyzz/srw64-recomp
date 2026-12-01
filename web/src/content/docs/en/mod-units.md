@@ -77,6 +77,7 @@ New units, weapons, characters and battle scenes are **written by name**, and th
 | `copy` | The unit copied (an original unit number with a battle record of its own, or another new unit). Numbers, weapons and pictures all start from it. Copying drops Transform, Separate and Combine |
 | `pose` | The stand pose: the original's three resource numbers `[scene, atlas, palette]`, or the package's `"@picture"` (see [Your own battle pictures](#your-own-battle-pictures)) |
 | `icon` | The map icon: an original icon number; with `art/icons/@name.png` in the package, that picture is used |
+| `flame` | The thruster flame behind it as it rushes in at the start of a battle: an original unit number (0–353) to borrow that unit's placement, or `false` for none. Left out: none with a `pose` of its own (the copied unit's flame sits at that unit's nozzle and would show the flame's flat side), the copied unit's otherwise. The flames of 207–209, 242–258, 320 and 344 are art of their own and can't be borrowed |
 | `weapons` | The weapon list: original weapon numbers and `@new weapon` |
 | `inherits_from` | When the story changes a unit into this one (a story mod's `replace`), the upgrade steps move over from this old unit |
 | `crew` | 1–5 character numbers, the first being the main pilot. When the unit is registered to the main pilot, the others become its crew |

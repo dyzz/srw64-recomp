@@ -368,6 +368,30 @@ int main(int argc,char** argv) {
               refuse(R"({"x":{"recolor":56,"colors":{"1":"#000000"},"tint":1}})"),"a recolour outside the palette, not a colour, not a scene, empty, unknown field");
     }
     {
+        // The flame behind a unit coming on (battle record +0xA): a copy keeps its own; a pose of
+        // its own drops it; "flame" lends an original unit's, or false drops it; a unit whose
+        // flame is its own art (245, atlas 3143) neither lends nor is copied with it.
+        const auto flame_of=[&](const char* unit,std::string& error){
+            const json d=json::parse(std::string(R"({"schema":"srw64.new-units.v2","units":{"u":)")+unit+"}}");
+            const auto numbers=mod_units::assign({{"pkg",d}});
+            mod_units::Bytes b;mod_units::Taken t;
+            error=mod_units::parse(d,"pkg",numbers,rom,{},b,t);
+            return error.empty()?w16(b,tw::row(tw::battle_units,numbers.units.at("pkg@u"))+mod_units::flame_field):0u;
+        };
+        std::string e;
+        const unsigned own=w16({},tw::row(tw::battle_units,1)+mod_units::flame_field),lent=w16({},tw::row(tw::battle_units,100)+mod_units::flame_field);
+        check(own==3854 && lent==3818,"the ROM's flames of 1 and 100");
+        check(flame_of(R"({"copy":1,"weapons":[870]})",e)==own,"a copy keeps its flame");
+        check(flame_of(R"({"copy":1,"pose":[2324,1724,2016],"weapons":[870]})",e)==0 && e.empty(),"a pose of its own drops it");
+        check(flame_of(R"({"copy":1,"pose":[2324,1724,2016],"flame":100,"weapons":[870]})",e)==lent,"\"flame\" lends 100's");
+        check(flame_of(R"({"copy":1,"flame":false,"weapons":[870]})",e)==0 && e.empty(),"false drops it");
+        check(flame_of(R"({"copy":245,"weapons":[870]})",e)==0 && e.empty(),"a copy of 245 does not keep its own art's flame");
+        flame_of(R"({"copy":1,"flame":245,"weapons":[870]})",e);check(!e.empty(),"245's is not lent");
+        check(flame_of(R"({"copy":1,"flame":224,"weapons":[870]})",e)==0 && e.empty(),"224 has none to lend");
+        flame_of(R"({"copy":1,"flame":true,"weapons":[870]})",e);check(!e.empty(),"nor true");
+        flame_of(R"({"copy":1,"flame":400,"weapons":[870]})",e);check(!e.empty(),"nor a number past the ROM's");
+    }
+    {
         // A Final Dancouga: a scene, a weapon with its own animation, a unit carrying it.
         const json document=json::parse(R"({"schema":"srw64.new-units.v2",
             "scenes":{"pose":[2560,1716,2118]},

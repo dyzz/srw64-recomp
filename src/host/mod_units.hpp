@@ -28,7 +28,7 @@
 //     "sprites": { "stand": { "image": "art/battle/stand.png", "origin": [59, 90], "hd": "art/battle/stand-hd.png" } },
 //     "scenes":  { "stance": [2324, 1724, 2016], "pose": "@stand" },
 //     "weapons": { "cannon": { "copy": 875, "inherits_from": 875, "animation": { … } } },
-//     "units":   { "final": { "copy": 224, "pose": [2324, 1724, 2016], "icon": 978,
+//     "units":   { "final": { "copy": 224, "pose": [2324, 1724, 2016], "icon": 978, "flame": 224,
 //                             "weapons": [870, 871, "@cannon"], "inherits_from": 224 } } }
 //
 // Elsewhere a package names them "@final" (its own) or "other.package@final".
@@ -293,6 +293,17 @@ struct Taken {
 template<class T,size_t N> bool listed(const T (&list)[N],unsigned value) {
     for(const auto x:list)if(x==value)return true;
     return false;
+}
+// The flame behind a unit as it comes on in battle (801C4160): its scene is the unit's
+// battle record +0xA (801C30D0(unit, 5); 0 none), one of 65 scenes of the same two frames
+// of atlas 3141, each placing them at its own unit's nozzle. The frames are cut flat on the
+// side towards the unit, which the unit's own body hides (2026-12-01, a player's package:
+// a new pose kept its copy's flame, and the flat side stood out past the new picture). The
+// code picks the atlas and palette by unit number: 207-209 a palette of their own, 242-258,
+// 320 and 344 atlas 3143; a new number gets the common pair, so their flames are not lent.
+inline constexpr uint32_t flame_field=0xA;
+inline bool own_flame_art(unsigned unit) {
+    return (unit>=207 && unit<=209) || (unit>=242 && unit<=258) || unit==320 || unit==344;
 }
 inline bool integer(const json& v,int64_t low,int64_t high) {
     return v.is_number_integer() && v.get<int64_t>()>=low && v.get<int64_t>()<=high;
@@ -703,8 +714,8 @@ inline std::string parse(const json& source,const std::string& package,const Num
         const unsigned n=number->second;
         if(!entry.is_object())return where+"：要是对象";
         for(const auto& [field,_]:entry.items())
-            if(field!="copy" && field!="pose" && field!="icon" && field!="weapons" && field!="inherits_from" && field!="crew" && field!="combine" && field!="work" && field!="forms")
-                return where+"：未知字段 "+field+"（copy、pose、icon、weapons、inherits_from、crew、combine、work、forms）";
+            if(field!="copy" && field!="pose" && field!="icon" && field!="flame" && field!="weapons" && field!="inherits_from" && field!="crew" && field!="combine" && field!="work" && field!="forms")
+                return where+"：未知字段 "+field+"（copy、pose、icon、flame、weapons、inherits_from、crew、combine、work、forms）";
         const auto source=resolve(rooted(unit_part,entry.value("copy",json())),package,numbers,Of::unit);
         if(!source || *source==n || (*source<tw::rom_units && *source>=battle_units_with_rows))
             return where+".copy：要写照抄的机体（原版 0–353 或 @名字）";
@@ -732,6 +743,22 @@ inline std::string parse(const json& source,const std::string& package,const Num
             if(!picture)return where+".pose：要是 [场景, 图集, 调色板] 三个资源号，或 @图片名（sprites 里的）";
             for(unsigned k=0;k<3;++k)put16(tw::row(tw::poses,n)+k*2,(*picture)[k]);
         }
+        // A pose of its own puts no flame behind it (its copy's sits at the copy's nozzle),
+        // nor does a copy of a unit whose flame is its own art (drawn from the common atlas
+        // under the new number, 242-258's would be other pictures' tiles); "flame" lends an
+        // original unit's (its placement), or false for none.
+        if(entry.contains("flame")) {
+            const json& flame=entry["flame"];
+            if(flame.is_boolean() && !flame.get<bool>())put16(tw::row(tw::battle_units,n)+flame_field,0);
+            else if(!integer(flame,0,battle_units_with_rows-1))
+                return where+".flame：要是原版机体号（0–353，借它的加速火焰位置），或 false（不喷火）";
+            else {
+                const unsigned lender=flame.get<unsigned>();
+                if(own_flame_art(lender))return where+".flame：机体 "+std::to_string(lender)+" 的火焰用它自己的图，借不了";
+                // One the lender lacks lends none (the pages and the validator don't know whose).
+                put16(tw::row(tw::battle_units,n)+flame_field,u16(tw::row(tw::battle_units,lender)+flame_field));
+            }
+        } else if(entry.contains("pose") || own_flame_art(*source)) put16(tw::row(tw::battle_units,n)+flame_field,0);
         if(entry.contains("icon")) {
             if(!integer(entry["icon"],688,1009))return where+".icon：要是地图图标资源号（688–1009）";
             put16(tw::row(tw::map_icons,n),entry["icon"].get<unsigned>());

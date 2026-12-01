@@ -560,10 +560,22 @@ export function initUnitMaker() {
     iconPart.push(el('div', { class: 'faces' },
       el('label', { class: 'field' }, T('iconNumber'), iconNumber, el('span', { class: 'was' }, T('iconNumberHint'))),
       shownIcon !== undefined ? el('img', { src: `/gen/icons/${shownIcon}.png`, alt: '', class: 'pixel-art icon-look' }) : null));
+    // The flame behind it as it comes on (mod_units.hpp flame): placed for its copy's nozzle, so
+    // a pose of its own has none unless it borrows an original unit's placement.
+    const flameWay = el('select', {}, el('option', { value: '' }, T(u.pose === undefined ? 'flameCopy' : 'flameNone')),
+      el('option', { value: 'none' }, T('flameOff')), el('option', { value: 'lend' }, T('flameLend'))) as HTMLSelectElement;
+    flameWay.value = u.flame === undefined ? '' : u.flame === false ? 'none' : 'lend';
+    const flameUnit = el('input', { type: 'number', min: 0, max: 353, value: typeof u.flame === 'number' ? u.flame : '', hidden: typeof u.flame !== 'number' }) as HTMLInputElement;
+    flameWay.addEventListener('change', () => {
+      u.flame = flameWay.value === '' ? undefined : flameWay.value === 'none' ? false : Math.max(0, Math.min(353, Math.round(Number(flameUnit.value) || u.copy || 0)));
+      changed();
+    });
+    flameUnit.addEventListener('change', () => { u.flame = Math.round(Number(flameUnit.value)); changed(); });
     return [
       el('div', { class: 'sub' }, T('pose')), el('p', { class: 'hint' }, T('poseHint')),
       el('div', { class: 'faces' }, copied ? el('img', { src: copied, alt: '' }) : el('span', { class: 'hint' }, '—'), el('span', { class: 'arrow' }, '→'), pose),
       ...(own ? [spriteCard(own, true)] : []), el('div', {}, make),
+      el('div', { class: 'faces' }, el('label', { class: 'field' }, T('flame'), flameWay, flameUnit, el('span', { class: 'was' }, T('flameHint')))),
       el('div', { class: 'sub' }, T('mapIcon')), ...iconPart,
     ];
   }

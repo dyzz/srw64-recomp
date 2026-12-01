@@ -5,6 +5,8 @@
 // the Python validator.
 
 // The parts with a combine recipe in the original (D_800CAFEC): Combattler V's, Dancouga's.
+// Units whose flame behind them in battle is art of their own (src/host/mod_units.hpp own_flame_art).
+export const OWN_FLAME_ART = new Set([207, 208, 209, ...Array.from({ length: 17 }, (_, i) => 242 + i), 320, 344]);
 const RECIPE_PARTS = new Set([197, 198, 199, 200, 201, 202, 203, 204, 205, 219, 220, 221, 225, 226, 227, 230, 231, 232, 233, 234, 235]);
 
 export const NEW_UNITS_SCHEMA = 'srw64.new-units.v2';
@@ -77,6 +79,9 @@ export interface Pilot {
 export interface Unit {
   slug: string; copy: number; weapons: Ref[]; forms?: string[]; crew?: number[];
   combine?: { parts: Ref[]; over?: number[] }; inherits_from?: Ref; icon?: number; pose?: unknown; work?: number;
+  // The flame behind it as it comes on in battle: an original unit's (its placement), or false
+  // for none; unset, a pose of its own has none and a copied one the copy's.
+  flame?: number | false;
   battle_song?: number | string;      // as a character's (Pilot)
   names: Texts; models: Texts; data: Changes;
 }
@@ -119,7 +124,7 @@ export function toFiles(model: Model, kept: Record<string, unknown> = {}): Recor
     pilots[p.slug] = pruned({ copy: p.copy, voice: p.voice !== undefined && p.voice !== p.copy ? p.voice : undefined, portrait: p.portrait,
       love: p.love?.length ? p.love : undefined, combo_as: p.combo_as });
   for (const u of model.units)
-    units[u.slug] = pruned({ copy: u.copy, pose: u.pose, icon: u.icon, weapons: u.weapons, inherits_from: u.inherits_from,
+    units[u.slug] = pruned({ copy: u.copy, pose: u.pose, icon: u.icon, flame: u.flame, weapons: u.weapons, inherits_from: u.inherits_from,
       crew: u.crew?.length ? u.crew : undefined, combine: u.combine && pruned({ parts: u.combine.parts, over: u.combine.over?.length ? u.combine.over : undefined }), work: u.work, forms: u.forms?.length ? u.forms : undefined });
   for (const w of model.weapons)
     weapons[w.slug] = pruned({ copy: w.copy, inherits_from: w.inherits_from, combination: w.combination, animation: w.animation });
@@ -223,7 +228,7 @@ export function fromFiles(files: Record<string, unknown>): { model: Model; kept:
       names: names.pilots?.[`@${slug}`] ?? {}, data: rows('pilots')[`@${slug}`] ?? {} }));
   for (const [slug, e] of Object.entries((doc.units ?? {}) as Record<string, any>))
     model.units.push(pruned({ slug, copy: e.copy, weapons: e.weapons ?? [], forms: e.forms, crew: e.crew, combine: e.combine,
-      inherits_from: e.inherits_from, icon: e.icon, pose: e.pose, work: e.work,
+      inherits_from: e.inherits_from, icon: e.icon, flame: e.flame, pose: e.pose, work: e.work,
       names: names.units?.[`@${slug}`] ?? {}, models: names.models?.[`@${slug}`] ?? {}, data: rows('units')[`@${slug}`] ?? {} }));
   for (const [slug, e] of Object.entries((doc.weapons ?? {}) as Record<string, any>))
     model.weapons.push(pruned({ slug, copy: e.copy, inherits_from: e.inherits_from, combination: e.combination, animation: e.animation,
@@ -296,6 +301,7 @@ export function problems(model: Model, packages: Set<string> = new Set(), langua
     for (const w of u.weapons) if (!known('weapons', w)) add(where, 'weapon_missing', { weapon: String(w) });
     if (u.crew && (u.crew.length > 5 || u.crew.some((c) => c < 0 || c > 360))) add(where, 'crew_bad');
     if (u.icon !== undefined && !(Number.isInteger(u.icon) && u.icon >= 688 && u.icon <= 1009)) add(where, 'icon_bad');
+    if (u.flame !== undefined && u.flame !== false && !(Number.isInteger(u.flame) && u.flame >= 0 && u.flame <= 353 && !OWN_FLAME_ART.has(u.flame))) add(where, 'flame_bad');
     if (u.combine?.over?.some((o) => !Number.isInteger(o) || o < 0 || o > 362)) add(where, 'combine_over');
     if (u.combine && (u.combine.parts.length < 2 || u.combine.parts.length > 5 || u.combine.parts.some((p) => !known('units', p)))) add(where, 'combine_bad');
     // Without `over` every part gets a recipe of its own (tools/mods/validate.py RECIPE_PARTS).

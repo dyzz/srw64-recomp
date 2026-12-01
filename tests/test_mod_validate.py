@@ -201,6 +201,11 @@ class PackageTests(unittest.TestCase):
                          ({"units": {"u": {"copy": 1, "weapons": [1], "combine": {"parts": [219, 228]}}}}, "219")]:
             self.assertIn(why, validate.new_units_problem({**base, **bad}))
         self.assertIn("schema", validate.new_units_problem({"schema": "srw64.new-units.v1", "units": {}}))
+        # The flame behind it: an original unit's, or false; not one drawn from art of its own.
+        for flame, why in [(None, ""), (100, ""), (False, ""), (True, "flame"), (354, "flame"), ("@u", "flame"), (245, "自己的图")]:
+            unit = {"copy": 1, "weapons": [1], **({} if flame is None else {"flame": flame})}
+            got = validate.new_units_problem({**base, "units": {"u": unit}})
+            self.assertIn(why, got) if why else self.assertEqual(got, "")
         # A combination attack: two to five units, one component weapon each.
         combo = {"weapons": {"duo": {"copy": 1219, "combination": {"units": ["@z", 228], "parts": [198, 899], "multiplier": 1.5}}},
                  "units": {"z": {"copy": 48, "weapons": [193, "@duo"]}}}

@@ -213,6 +213,15 @@ class UnitMakerTests(unittest.TestCase):
         codes = {(p["where"], p["code"]) for p in call("problems", bad)}
         self.assertTrue({("units.z", "forms_bad"), ("units.wr", "weapons_count"), ("weapons.duo", "combination_parts"),
                          ("pilots.kai", "name_chars"), ("units.Z", "slug_bad")} <= codes, codes)
+        # A borrowed flame: an original unit's, false for none, not one drawn from art of its own.
+        for flame, ok in [(100, True), (False, True), (245, False), (354, False)]:
+            one = json.loads(json.dumps(MODEL))
+            one["units"][0]["flame"] = flame
+            codes = {p["code"] for p in call("problems", one)}
+            self.assertEqual("flame_bad" not in codes, ok, flame)
+            doc = call("toFiles", one)["data/new_units.json"]
+            self.assertEqual(doc["units"][one["units"][0]["slug"]]["flame"], flame)
+            self.assertEqual(validate.new_units_problem(doc, {"art/kai.png", "art/kai-hd.png"}) == "", ok, flame)
         # The validator refuses the same things.
         files = call("toFiles", bad)
         self.assertNotEqual(validate.new_units_problem(files["data/new_units.json"]), "")
