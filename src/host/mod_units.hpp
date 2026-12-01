@@ -330,8 +330,20 @@ inline std::string sprites(const json& part,const std::string& package,const std
         }
         const json loop=entry.value("loop",json(0));
         if(!integer(loop,0,int64_t(steps.size())-1))return where+".loop：要是 0 到图数减 1";
+        // The HD frames' transparency decides which see-through tiles still need a part
+        // (mod_sprites.hpp build); one that does not read is checked below as before.
+        std::vector<mod_sprites::Frame> hd_frames;
+        if(entry.contains("hd")) {
+            const json hd=entry["hd"].is_array()?entry["hd"]:json::array({entry["hd"]});
+            for(const auto& h:hd) {
+                std::string why;
+                const auto file=inside(folder,h);
+                hd_frames.push_back(file && presentation::file_exists(*file)?mod_sprites::load(*file,why):mod_sprites::Frame{});
+            }
+        }
         mod_sprites::Built built;
-        if(auto why=mod_sprites::build(frames,origin[0].get<int>(),origin[1].get<int>(),mirror,steps,loop.get<unsigned>(),built);!why.empty())
+        if(auto why=mod_sprites::build(frames,origin[0].get<int>(),origin[1].get<int>(),mirror,steps,loop.get<unsigned>(),built,
+                                       hd_frames.size()==frames.size()?&hd_frames:nullptr);!why.empty())
             return where+"："+why;
         const json around=entry.value("around",json::array({0,0}));
         if(!around.is_array() || around.size()!=2 || !integer(around[0],0,max_around) || !integer(around[1],0,max_around))

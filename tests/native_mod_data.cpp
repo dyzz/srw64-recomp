@@ -589,6 +589,21 @@ int main(int argc,char** argv) {
             const size_t second=u16(two.scene,10);   // two steps, FF and loop, then the frame table: frame 1's first part
             check(u16(two.scene,second+2)==0 && u16(two.scene,second+4)==65,"the second frame's part is under the first frame");
         }
+        {
+            // A soft glow: the right tile all under half alpha at the game's size, seen in HD.
+            ms::Frame wide;wide.width=64;wide.height=32;wide.rgba.assign(64*32*4,0);
+            for(unsigned y=0;y<32;++y)for(unsigned x=0;x<64;++x){uint8_t* p=&wide.rgba[(y*64+x)*4];p[0]=200;p[3]=x<32?255:90;}
+            ms::Frame hd;hd.width=128;hd.height=64;hd.rgba.assign(128*64*4,0);
+            for(unsigned y=0;y<64;++y)for(unsigned x=0;x<128;++x)hd.rgba[(y*128+x)*4+3]=x<64?255:90;
+            ms::Built plain,soft,clear;
+            const std::vector<ms::Frame> hds{hd};
+            check(ms::build({wide},0,32,true,{{0,1}},0,plain).empty() && plain.parts==1,"without HD a see-through tile has no part");
+            check(ms::build({wide},0,32,true,{{0,1}},0,soft,&hds).empty() && soft.parts==2,"a tile the HD picture shows in is a part");
+            check(soft.atlas[8+40]==0,"its texels stay transparent for the original images");
+            ms::Frame none=hd;for(size_t i=3;i<none.rgba.size();i+=4)if((i/4)%128>=64)none.rgba[i]=0;
+            const std::vector<ms::Frame> hds2{none};
+            check(ms::build({wide},0,32,true,{{0,1}},0,clear,&hds2).empty() && clear.parts==1,"nor where the HD picture is clear");
+        }
         check(u16(b.palette,0)==3 && u16(b.palette,2)==256 && b.palette.size()==264 && u16(b.palette,8)==0 && b.colors==4,"its palette: 128 entries, 0 transparent");
         const auto& sc=b.scene;
         check(sc[0]==1 && sc[1]==0 && sc[2]==0 && sc[3]==1 && sc[4]==0xFF && sc[5]==0 && u16(sc,6)==8,"its steps and frame table");

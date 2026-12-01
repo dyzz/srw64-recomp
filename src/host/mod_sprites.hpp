@@ -37,8 +37,13 @@ inline uint16_t rgba5551(const uint8_t* p) {
 // mirror: vertex mode 0 (each part also mirrored, for a sprite that faces a side, as a unit's
 // pose or a weapon's actor); else mode 1 (one quad, as the cut-ins). Steps play frames for
 // ticks each and go back to `loop` at the end. Empty string when it worked, else why not.
+// hd: the frames' HD pictures, when the package gives them. A tile with no opaque texel of
+// its own is still a part (drawn empty in the original images mode) where its share of the HD
+// picture shows (alpha 16 or more): a soft glow is all under half alpha at the game's size,
+// and a part left out cut the HD glow off along the tile's edge (2026-12-01, a player's
+// flame). Those come after the opaque ones, and only while the 64 parts allow.
 inline std::string build(const std::vector<Frame>& frames,int origin_x,int origin_y,bool mirror,
-                         const std::vector<Step>& steps,unsigned loop,Built& out) {
+                         const std::vector<Step>& steps,unsigned loop,Built& out,const std::vector<Frame>* hd=nullptr) {
     if(frames.empty())return "没有画面";
     if(steps.empty() || steps.size()>255)return "步骤要 1–255 个";
     if(loop>=steps.size())return "loop 超出步骤数";
@@ -95,6 +100,20 @@ inline std::string build(const std::vector<Frame>& frames,int origin_x,int origi
         }
         if(parts[n].empty())return "第 "+std::to_string(n+1)+" 张图是全透明的";
         if(parts[n].size()>64)return "第 "+std::to_string(n+1)+" 张图太大（最多 64 块 32×32）";
+        if(hd && n<hd->size() && (*hd)[n].width && (*hd)[n].height) {
+            const auto& h=(*hd)[n];
+            std::vector<Part> soft;
+            for(unsigned ty=0;ty<f.height;ty+=tile)for(unsigned tx=0;tx<f.width;tx+=tile) {
+                const bool taken=std::any_of(parts[n].begin(),parts[n].end(),[&](const Part& p){return p.s==tx && p.t==top[n]+ty;});
+                if(taken)continue;
+                const unsigned x0=unsigned(uint64_t(tx)*h.width/f.width),x1=unsigned(std::min<uint64_t>(h.width,uint64_t(tx+tile)*h.width/f.width));
+                const unsigned y0=unsigned(uint64_t(ty)*h.height/f.height),y1=unsigned(std::min<uint64_t>(h.height,uint64_t(ty+tile)*h.height/f.height));
+                bool shows=false;
+                for(unsigned y=y0;y<y1 && !shows;++y)for(unsigned x=x0;x<x1;++x)if(h.rgba[(size_t(y)*h.width+x)*4+3]>=16){shows=true;break;}
+                if(shows)soft.push_back({tx,top[n]+ty,int(tx)-origin_x,int(ty)-origin_y});
+            }
+            if(parts[n].size()+soft.size()<=64)parts[n].insert(parts[n].end(),soft.begin(),soft.end());
+        }
     }
     // The palette: kind 3, its byte count, four zero bytes, the colours.
     out.palette.clear();
