@@ -30,7 +30,9 @@ energy balls, the special moves' own pictures), less the generic beams, which ar
 program (BEAM_SCENES); the unscripted are the battle_scenes entries left over, which no animation
 script names (palette variants of pictures already done, a few pictures of their own): done too,
 in case code puts them on; the follow-ons are the scenes actors step on to at run time, which
-are in no triplet (FOLLOW_ON_REACH).
+are in no triplet (FOLLOW_ON_REACH); the possible are what tools/hd_ai/battle_hd_gaps.py finds
+offline that none of these sets has (a routine's +k scene, a scene after a registered one in a
+unit's own atlas), done in case a battle shows them.
 
     .venv/bin/python tools/hd_ai/cutin_hd.py export
     build/esrgan-venv/bin/python tools/hd_ai/cutin_hd.py run [--models build/esrgan-models] [--only SET ...] [--fast [1|2]]
@@ -56,6 +58,7 @@ per scene of its list, from the battle backgrounds catalog), which `pack` adds a
 from __future__ import annotations
 
 import argparse
+import re
 import hashlib
 import json
 import os
@@ -186,7 +189,7 @@ BRUSH_REGISTRY = (865, 881)
 # The kill explosions: the fireballs, the big flash, the warships' white ball and the sparks.
 EXPLOSION_REGISTRY = (1042, 1045)
 SETS = ('cutin', 'prop', 'shield', 'defence', 'reaction', 'brush', 'movie', 'explosion', 'hit', 'weapon', 'unscripted',
-        'follow_on', 'human')
+        'follow_on', 'human', 'possible', 'possible_effect')
 # Many actor behaviours step the sprite on to the next scenes of its atlas (the tracer 3555 ->
 # 3556, 3557; the comet run 3821 -> 3822 ... 3844), now and then the atlas and palette with it
 # (3878/3141/3404 -> 3880/3142/3405). A scene resource in no triplet is matched to the nearest
@@ -228,7 +231,7 @@ HUMAN_SHORT_FIRST_FRAMES = {
 FOLLOW_ON_SEEN = {n: (4187, 3239, 3528) for n in range(4174, 4187)} | HUMAN_EVADE_FOLLOW_ONS
 # The effects (no face, mostly soft glow) are packed at 3x instead of PACK_SCALE: side by side at
 # the largest scale a battle shows them (1080p) the two cannot be told apart, at a third of the size.
-EFFECT_SETS = frozenset({'weapon', 'hit', 'follow_on', 'unscripted', 'explosion', 'reaction', 'defence'})
+EFFECT_SETS = frozenset({'weapon', 'hit', 'follow_on', 'unscripted', 'explosion', 'reaction', 'defence', 'possible_effect'})
 EFFECT_SCALE = 3
 EFFECT_LABELS = ('weapon effect ', 'hit ', 'follow-on ', 'unscripted ', 'explosion ', 'reaction ', 'defence ')
 
@@ -341,11 +344,36 @@ def export() -> None:
             + [('follow_on', base, triplet) for base, triplet in follow_on_triplets(rom, table)
                if triplet[0] not in HUMAN_EVADE_FOLLOW_ONS]
             + human_evade_triplets())
+    sets += possible_triplets(rom, sets)
     any_palette = {triplet for _, triplet, recoloured in defence_triplets(rom) if recoloured}
     rows = export_frames(table, sets, any_palette)
     for kind in SETS:
         own = [r for r in rows if r['set'] == kind]
         print(kind, len(own), 'frames,', len({r['input'] for r in own}), 'distinct')
+
+
+def possible_triplets(rom: bytes, sets: list) -> list[tuple[str, int, tuple[int, int, int]]]:
+    """What the offline enumeration (battle_hd_gaps.py) finds a battle can show that no set above
+    exports: a routine's +k scene in its actor's atlas, or a scene after a registered one in the
+    first atlas that holds it. A guessed pairing (complex, fit) is left out when its scene is
+    exported in another pairing, most likely the one drawn. Pictures never asked for cost only
+    their files; one that is asked for is the exact key."""
+    from tools.hd_ai.battle_hd_gaps import shown_triplets
+    exported = {t for _, _, t in sets}
+    scenes = {t[0] for t in exported}
+    shown, _ = shown_triplets(rom)
+    pose_atlases = {a for s, a, _ in read_triplets(rom, 'unit_poses') if s}
+    rows = []
+    for (s, a, p), row in sorted(shown.items()):
+        if (s, a, p) in exported or s in BEAM_SCENES or row['how'] not in ('steps', 'complex', 'fit'):
+            continue
+        if row['how'] != 'steps' and s in scenes:
+            continue
+        found = re.search(r'(?:from|registered) (\d+)', sorted(row['by'])[0])
+        base = int(found.group(1)) if found else s
+        # In a unit's own atlas it is drawn like a prop; anywhere else it is an effect.
+        rows.append(('possible' if a in pose_atlases else 'possible_effect', base, (s, a, p)))
+    return rows
 
 
 def human_evade_triplets() -> list[tuple[str, int, tuple[int, int, int]]]:
@@ -375,7 +403,7 @@ def export_frames(table: ResourceTable, sets: list[tuple[str, int, tuple[int, in
             key = digest(image)
             if not (OUT / 'inputs' / f'{key}.png').exists():
                 image.save(OUT / 'inputs' / f'{key}.png')
-            field = {'shield': 'unit', 'defence': 'code', 'movie': 'movie',
+            field = {'shield': 'unit', 'defence': 'code', 'movie': 'movie', 'possible': 'base', 'possible_effect': 'base',
                      'follow_on': 'base', 'human': 'base'}.get(kind, 'registry')
             rows.append({'set': kind, field: number, 'scene': s, 'atlas': a, 'palette': p,
                          'frame': frame, 'box': list(box), 'input': key}
@@ -451,7 +479,9 @@ def pack_row(r: dict, folder: Path) -> dict:
              'explosion': f"explosion {r.get('registry')}", 'hit': f"hit {r.get('registry')}",
              'weapon': f"weapon effect {r.get('registry')}", 'unscripted': f"unscripted {r.get('registry')}",
              'follow_on': f"follow-on of scene {r.get('base')}",
-             'human': f"human battle action, follow-on of scene {r.get('base')}"}[kind]
+             'human': f"human battle action, follow-on of scene {r.get('base')}",
+             'possible': f"possible follow-on of scene {r.get('base')} (battle_hd_gaps.py)",
+             'possible_effect': f"possible follow-on of scene {r.get('base')} (battle_hd_gaps.py)"}[kind]
     return {'scene': r['scene'], 'atlas': r['atlas'], 'palette': r['palette'], 'frame': r['frame'], 'file': name,
             'sha256': hashlib.sha256((folder / name).read_bytes()).hexdigest(),
             'width': image.width, 'height': image.height, 'method': 'image_gen' if source == redrawn else 'esrgan', 'unit': label} \
