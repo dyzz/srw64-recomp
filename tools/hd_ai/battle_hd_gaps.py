@@ -153,11 +153,7 @@ def main() -> int:
     triplets = read_triplets(rom, 'battle_scenes')
     shown, scene = shown_triplets(rom)
     keys, any_palette, poses = covered_index()
-    # A guessed pairing (complex, fit) whose scene has HD in another atlas or palette is most
-    # likely the wrong pairing, the other being what the game draws (the Rose Bits 4174-4186,
-    # the human evades 4967-4971): listed apart, not as gaps.
-    with_hd = {k[0] for k in keys} | {k[0] for k in any_palette}
-    gaps, enumerated, elsewhere = defaultdict(list), set(), set()
+    gaps, enumerated = defaultdict(list), set()
     for (s, a, p), row in shown.items():
         if s in BEAM_SCENES or (s, a, p) in poses:
             continue
@@ -170,9 +166,6 @@ def main() -> int:
                 continue
             if (s, a, p, frame) in keys or (s, a, frame) in any_palette:
                 continue
-            if row['how'] in ('complex', 'fit') and s in with_hd:
-                elsewhere.add(s)
-                continue
             gaps[(s, a, p)].append(frame)
 
     order = {'script': 0, 'registered': 1, 'steps': 2, 'complex': 3, 'fit': 4}
@@ -184,7 +177,6 @@ def main() -> int:
         print(f"{how}: {len(own)} scenes, {sum(len(r['frames']) for r in own)} frames without HD")
         for r in own:
             print(f"  {r['scene']}/{r['atlas']}/{r['palette']} frames {r['frames']}  <- {r['by'][0]}")
-    print(f"guessed pairings of scenes with HD in another atlas or palette (not gaps): {len(elsewhere)}")
     if args.json:
         args.json.write_text(json.dumps(rows, indent=1, ensure_ascii=False) + '\n')
     # The runs also draw the units' poses (the main sprites, in no script) and the title's

@@ -355,19 +355,16 @@ def export() -> None:
 def possible_triplets(rom: bytes, sets: list) -> list[tuple[str, int, tuple[int, int, int]]]:
     """What the offline enumeration (battle_hd_gaps.py) finds a battle can show that no set above
     exports: a routine's +k scene in its actor's atlas, or a scene after a registered one in the
-    first atlas that holds it. A guessed pairing (complex, fit) is left out when its scene is
-    exported in another pairing, most likely the one drawn. Pictures never asked for cost only
-    their files; one that is asked for is the exact key."""
+    first atlas that holds it, guessed pairings included even where the scene is exported in
+    another (most likely the one drawn). Pictures never asked for cost only their files; one
+    that is asked for is the exact key."""
     from tools.hd_ai.battle_hd_gaps import shown_triplets
     exported = {t for _, _, t in sets}
-    scenes = {t[0] for t in exported}
     shown, _ = shown_triplets(rom)
     pose_atlases = {a for s, a, _ in read_triplets(rom, 'unit_poses') if s}
     rows = []
     for (s, a, p), row in sorted(shown.items()):
         if (s, a, p) in exported or s in BEAM_SCENES or row['how'] not in ('steps', 'complex', 'fit'):
-            continue
-        if row['how'] != 'steps' and s in scenes:
             continue
         found = re.search(r'(?:from|registered) (\d+)', sorted(row['by'])[0])
         base = int(found.group(1)) if found else s
