@@ -121,7 +121,8 @@ inline std::optional<uint8_t> list_byte(uint32_t off) {
 struct Shift {uint8_t actor; int16_t dx,dy;};
 // An actor added at the record's end: scene row, x, y, z, h4, h5, h6, behaviour (16 bytes).
 using Actor=std::array<uint16_t,8>;
-struct Animation {uint16_t unit,weapon,number; std::vector<Shift> shifts; std::vector<Actor> added={};};
+// picture: it shows the host's picture (ew_weapons_sprite.hpp), so it plays only when that is shown.
+struct Animation {uint16_t unit,weapon,number; std::vector<Shift> shifts; std::vector<Actor> added={}; bool picture=false;};
 // Host animation numbers: past the ROM's 1329 and the packages' 1400-2399, short of the
 // animation editor's 0x1000 (801C3C9C).
 inline constexpr uint16_t first_animation=3840;
@@ -130,17 +131,18 @@ inline const std::vector<Animation>& default_animations() {
         // サンドロックカスタム ビームマシンガン: the gun (331) stays where the TV record puts it, and a
         // firing pose of the machine with its front arm straight (the host's picture,
         // ew_weapons_sprite.hpp) holds it: routine 359 as the gun's, h4 1 hiding the stance while it
-        // shows, as 48 of the ROM's records do with a unit's firing pose.
-        {125,509,first_animation,{},{{uint16_t(tw::host_scenes),0,0,0,1,255,0,359}}},
+        // shows, as 48 of the ROM's records do with a unit's firing pose. Without the picture the
+        // TV record plays as it is.
+        {125,509,first_animation,{},{{uint16_t(tw::host_scenes),0,0,0,1,255,0,359}},true},
         // サンドロックカスタム ホーミングミサイル: the launches from the chest, not the face.
         {125,506,first_animation+1,{{0,0,-8},{1,0,-8},{2,0,-8},{3,0,-8},{4,0,-8},{5,0,-8},{6,0,-8},{7,0,-8},{8,0,-8},{9,0,-8}}},
     };
     return list;
 }
 inline const std::vector<Animation>& animations(){return default_animations();}
-// Whether the host's picture is there (ew_weapons_sprite.hpp configure: it is built from the
-// player's ROM at start). Without it the actors that show it are left out, the gun alone.
-inline bool& picture_ready(){static bool ready=false;return ready;}
+// Whether the host's picture shows now: HD image mode with the art pack's drawing (host.cpp sets
+// it; the image mode can change between attacks). Unset, it never does.
+inline std::function<bool()>& picture_shown(){static std::function<bool()> shown;return shown;}
 inline const Animation* animation_for(unsigned unit,unsigned weapon) {
     for(const auto& a:animations())if(a.unit==unit && a.weapon==weapon)return &a;
     return nullptr;
@@ -159,7 +161,7 @@ inline unsigned retarget(uint8_t* ram) {
     for(uint32_t side=0;side<2;++side) {
         const uint32_t record=battle_records+side*battle_record_size;
         const unsigned unit=read(ram,record+record_unit,2), number=read(ram,record+record_animation,2);
-        if(const auto* a=animation_for(unit,number)) {
+        if(const auto* a=animation_for(unit,number);a && (!a->picture || (picture_shown() && picture_shown()()))) {
             write16(ram,record+record_animation,a->number);
             std::fprintf(stderr,"SRW64_EW_WEAPONS {\"action\":\"animation\",\"unit\":%u,\"weapon\":%u,\"number\":%u}\n",unit,number,unsigned(a->number));
             ++changed;
@@ -191,7 +193,6 @@ inline std::vector<uint8_t> shifted_record(const Animation& a,const Reader& read
         }
     // The added actors go where the terminator was (the loader takes 24 at most), and it after them.
     for(const auto& actor:a.added) {
-        if(actor[0]==tw::host_scenes && !picture_ready())continue;
         if(actors>=24 || at+16+2>data.size())break;
         for(size_t k=0;k<actor.size();++k){data[at+k*2]=uint8_t(actor[k]>>8);data[at+k*2+1]=uint8_t(actor[k]&0xFF);}
         at+=16;++actors;

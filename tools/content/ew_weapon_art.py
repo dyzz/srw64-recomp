@@ -3,17 +3,14 @@
 カスタム holding the TV machine's beam machine gun, its front arm straight (docs/gameplay/
 rule-fixes.md §2.8).
 
-    python3 tools/content/ew_weapon_art.py header [--preview OUT.png]   # src/host/ew_weapons_art.hpp
-    python3 tools/content/ew_weapon_art.py publish HD.png               # into the host-image pack
+    python3 tools/content/ew_weapon_art.py publish HD.png
 
-The drawing is 8x the stance's 96x96 canvas (scene 2320's bounds, origin at (48, 91)) and lives in
-the art pack's host images (assets/hd-ai/host-images/v1, ew/sandrock-custom-bmg.png). `publish`
-puts a new drawing there and indexes it. `header` makes what the original-image mode draws: the
-ROM's own stance with the pixels the drawing changed (the arm) replaced by the drawing scaled down.
-The repository holds no ROM pixels, so the header keeps only that patch (pixel index and colour)
-and a checksum of the stance it was made against; the host renders the stance from the player's
-ROM and lays the patch over it at start (ew_weapons_sprite.hpp). The patch takes no more colours
-than the stance leaves of a sprite palette's 127.
+The drawing is 8x the stance's 96x96 canvas (scene 2320's bounds, origin at (48, 91)), 768x768
+or a multiple. It exists only in the art pack: `publish` puts it into the host-image pack
+(assets/hd-ai/host-images/v1, ew/sandrock-custom-bmg.png) and rewrites the pack's index, whose
+sha256 content/art/stage1-hd.json (host_images) then takes. In HD image mode the host draws it
+over a copy of the ROM's stance (ew_weapons_sprite.hpp); in the original image mode the TV
+animation plays as it is.
 """
 from __future__ import annotations
 
@@ -21,128 +18,39 @@ import argparse
 import hashlib
 import json
 import shutil
-import sys
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageFilter
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "tools/mods"))
-
 PACK = ROOT / "assets/hd-ai/host-images/v1"
 DRAWING = "ew/sandrock-custom-bmg.png"
-STANCE_HD = ROOT / "assets/hd-ai/unit-poses/whole-v2/unit-2320-1720-2020.png"
-HEADER = ROOT / "src/host/ew_weapons_art.hpp"
-STANCE = (2320, 1720, 2020)      # サンドロックカスタム's pose (unit_poses row 125)
 SIZE = 96
-ORIGIN = (48, 91)
-COLOURS = 127
-
-
-def stance_pixels() -> Image.Image:
-    from srw64_native.battle_assets import ResourceTable
-    from srw64_native.battle_graphics import decode_atlas, parse_scene, render_scene
-    table = ResourceTable((ROOT / "rom.z64").read_bytes())
-    scene = parse_scene(table.extract(STANCE[0])[0])
-    if scene.bounds() != (-ORIGIN[0], -ORIGIN[1], SIZE - ORIGIN[0], SIZE - ORIGIN[1]):
-        raise SystemExit(f"stance bounds {scene.bounds()} changed")
-    atlas, _ = decode_atlas(table.extract(STANCE[1])[0], table.extract(STANCE[2])[0])
-    frames, _ = render_scene(scene, atlas)
-    return frames[0].convert("RGBA")
-
-
-def rgba5551(p: tuple[int, int, int, int]) -> int:
-    """As mod_sprites::rgba5551, a transparent pixel 0."""
-    return (p[0] >> 3) << 11 | (p[1] >> 3) << 6 | (p[2] >> 3) << 1 | 1 if p[3] >= 128 else 0
-
-
-def checksum(image: Image.Image) -> int:
-    """FNV-1a over the pixels as RGBA5551, row by row (ew_weapons_sprite.hpp checksum)."""
-    h = 0x811C9DC5
-    for p in image.getdata():
-        v = rgba5551(p)
-        for b in (v >> 8, v & 0xFF):
-            h = ((h ^ b) * 0x01000193) & 0xFFFFFFFF
-    return h
-
-
-def patch(drawing: Image.Image, stance: Image.Image) -> list[tuple[int, tuple[int, int, int, int]]]:
-    from sprite_pixels import pixels as reduce
-    if drawing.width != drawing.height or drawing.width % SIZE:
-        raise SystemExit(f"{drawing.size}: square, a multiple of {SIZE}")
-    stance_hd = Image.open(STANCE_HD).convert("RGBA")
-    if stance_hd.size != drawing.size:
-        stance_hd = stance_hd.resize(drawing.size, Image.LANCZOS)
-    # Where the drawing differs from the stance it was drawn over, in 96-pixel cells (grown by
-    # one so the arm's outline comes along).
-    diff = ImageChops.difference(drawing, stance_hd).convert("L").point(lambda v: 255 if v > 24 else 0)
-    changed = diff.resize((SIZE, SIZE), Image.BOX).point(lambda v: 255 if v > 16 else 0).filter(ImageFilter.MaxFilter(3))
-    kept = {rgba5551(p) for p in stance.getdata() if p[3] >= 128}
-    small = reduce(drawing, (SIZE, SIZE), COLOURS - len(kept))
-    rows = []
-    for i, (mask, new, old) in enumerate(zip(changed.getdata(), small.getdata(), stance.getdata())):
-        if mask and rgba5551(new) != rgba5551(old):
-            rows.append((i, new if new[3] >= 128 else (0, 0, 0, 0)))
-    colours = kept | {rgba5551(p) for _, p in rows if p[3]}
-    if len(colours) > COLOURS:
-        raise SystemExit(f"{len(colours)} colours: a sprite palette holds {COLOURS}")
-    return rows
-
-
-def header(preview: Path | None) -> None:
-    drawing = Image.open(PACK / DRAWING).convert("RGBA")
-    stance = stance_pixels()
-    rows = patch(drawing, stance)
-    at = ", ".join(str(i) for i, _ in rows)
-    colour = ",\n".join(", ".join(str(v) for v in p) for _, p in rows)
-    HEADER.write_text(
-        "#pragma once\n"
-        f"// Generated by tools/content/ew_weapon_art.py from the art pack's {DRAWING}; do not edit.\n"
-        "// The pixels the drawing changes in the ROM's stance (no ROM pixels: the host renders those).\n"
-        "#include <cstdint>\n\n"
-        "namespace srw64::ew_weapons::art {\n"
-        f"inline constexpr unsigned width={SIZE}, height={SIZE}, origin_x={ORIGIN[0]}, origin_y={ORIGIN[1]};\n"
-        f"inline constexpr uint16_t stance_scene={STANCE[0]}, stance_atlas={STANCE[1]}, stance_palette={STANCE[2]};\n"
-        f"inline constexpr uint32_t stance_checksum=0x{checksum(stance):08X};\n"
-        "// Pixel index (y*width+x) and its RGBA8.\n"
-        f"inline constexpr uint16_t patch_at[{len(rows)}]={{{at}}};\n"
-        f"inline constexpr uint8_t patch_rgba[{len(rows) * 4}]={{\n{colour}}};\n"
-        "}\n")
-    print(f"{HEADER.relative_to(ROOT)}: {len(rows)} pixels")
-    if preview:
-        out = stance.copy()
-        for i, p in rows:
-            out.putpixel((i % SIZE, i // SIZE), p)
-        preview.parent.mkdir(parents=True, exist_ok=True)
-        out.save(preview)
-        print(f"preview {preview}")
 
 
 def publish(source: Path) -> None:
-    """Put the drawing into the host-image pack and index it (content/art/stage1-hd.json keeps the
-    index's sha256: update it there too)."""
+    with Image.open(source) as image:
+        if image.width != image.height or image.width % (SIZE * 8):
+            raise SystemExit(f"{image.size}: square, a multiple of {SIZE * 8}")
     target = PACK / DRAWING
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(source, target)
     images = []
-    for path in sorted(p for p in PACK.rglob("*.png")):
+    for path in sorted(PACK.rglob("*.png")):
         with Image.open(path) as image:
             width, height = image.size
         images.append({"file": path.relative_to(PACK).as_posix(), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
                        "width": width, "height": height})
     index = PACK / "host-images.json"
     index.write_text(json.dumps({"schema": "srw64.host-images.v1", "images": images}, indent=2) + "\n")
-    print(f"{index.relative_to(ROOT)}: {len(images)} images, sha256 {hashlib.sha256(index.read_bytes()).hexdigest()}")
+    digest = hashlib.sha256(index.read_bytes()).hexdigest()
+    print(f"{index.relative_to(ROOT)}: {len(images)} images; content/art/stage1-hd.json host_images "
+          f"manifest_sha256 → {digest}")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("header").add_argument("--preview", type=Path)
-    sub.add_parser("publish").add_argument("drawing", type=Path)
+    parser.add_argument("command", choices=["publish"])
+    parser.add_argument("drawing", type=Path)
     args = parser.parse_args()
-    if args.command == "header":
-        header(args.preview)
-    else:
-        publish(args.drawing)
+    publish(args.drawing)

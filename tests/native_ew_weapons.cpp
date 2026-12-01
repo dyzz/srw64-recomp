@@ -160,7 +160,6 @@ int main() {
 
     // Animations: サンドロックカスタム's ビームマシンガン plays a moved copy of 509's record.
     {
-        picture_ready()=true;
         const uint32_t offset=0x4004, record=tw::animation_bank+offset;
         rom_put(tw::base(tw::anim_offsets)+509*4,offset,4);
         const uint16_t words[]={1,1,83,175, 30,31,0xFFFF,
@@ -171,6 +170,11 @@ int main() {
         const uint32_t side0=battle_records, side1=battle_records+battle_record_size;
         put(side0+record_unit,125,2);put(side0+record_animation,509,2);
         put(side1+record_unit,126,2);put(side1+record_animation,509,2);
+        // Only while the picture shows (HD image mode with the drawing): else the TV record plays.
+        assert(retarget(ram.data())==0 && get(side0+record_animation,2)==509);
+        picture_shown()=[]{return false;};
+        assert(retarget(ram.data())==0 && get(side0+record_animation,2)==509);
+        picture_shown()=[]{return true;};
         assert(retarget(ram.data())==1);
         assert(get(side0+record_animation,2)==first_animation && get(side1+record_animation,2)==509);
         assert(retarget(ram.data())==0);
@@ -188,11 +192,6 @@ int main() {
         assert(word(15)==7 && int16_t(word(16))==-56 && word(17)==32);
         assert(word(31)==tw::host_scenes && word(32)==0 && word(33)==0 && word(35)==1 && word(36)==255 && word(38)==359);
         assert(word(39)==0xFFFF);
-        // Without the picture (no ROM stance to build it from) the record keeps the gun alone.
-        picture_ready()=false;
-        const auto plain=shifted_record(*a,[](uint32_t at){return rom(at);});
-        assert(plain[31*2]==0xFF && plain[31*2+1]==0xFF);
-        picture_ready()=true;
         // That row names the host's three resources.
         const uint32_t row=tw::base(tw::scenes)+tw::host_scenes*6;
         for(uint32_t k=0;k<3;++k)assert(uint16_t(*byte(row+k*2,rom)<<8|*byte(row+k*2+1,rom))==tw::host_resources+k);
@@ -205,19 +204,20 @@ int main() {
         assert(!animation_for(126,509) && !animation_for(125,508) && animation_for(125,506));
         put(side0,0,4);put(side1,0,4);put(side0+record_animation,0,2);put(side1+record_animation,0,2);
     }
-    // The firing pose's resources: the ROM's stance with the patch over it, kept in every publish.
-    // A ROM that is not the game builds nothing and the animation leaves the pose out.
+    // The firing pose's resources: the ROM stance's scene, atlas and palette under the host's
+    // numbers, kept in every publish. A ROM that is not the game gives none.
     {
         const std::vector<uint8_t> junk(0x1000000,0);
-        assert(!sprite::configure(junk) && !picture_ready() && srw64::mod_tables::host_resources().empty());
+        assert(!sprite::configure(junk) && srw64::mod_tables::host_resources().empty());
         std::ifstream stream("rom.z64",std::ios::binary);
         const std::vector<uint8_t> game((std::istreambuf_iterator<char>(stream)),{});
-        if(game.empty()){std::puts("ew-weapons ok (no rom.z64: picture not built)");return 0;}
-        std::vector<uint8_t> pixels;
-        assert(sprite::stance(game,pixels).empty() && pixels.size()==96*96*4);
-        assert(sprite::configure(game) && picture_ready());
+        if(game.empty()){std::puts("ew-weapons ok (no rom.z64: resources not copied)");return 0;}
+        assert(sprite::configure(game));
         auto& r=srw64::mod_tables::host_resources();
-        assert(r.size()==3 && !r[sprite::scene].empty() && !r[sprite::atlas].empty() && r[sprite::palette].size()>=128*2);
+        namespace ri=srw64::app::rom_import;
+        assert(r.size()==3 && r[sprite::scene]==ri::resource(game,sprite::rom_resources,sprite::stance_scene).bytes);
+        assert(r[sprite::atlas]==ri::resource(game,sprite::rom_resources,sprite::stance_atlas).bytes);
+        assert(r[sprite::palette]==ri::resource(game,sprite::rom_resources,sprite::stance_palette).bytes);
         srw64::mod_tables::publish_resources({});
         uint32_t size=0,offset=0;
         assert(srw64::mod_tables::resource(uint16_t(sprite::atlas),size,offset) && size==r[sprite::atlas].size());
