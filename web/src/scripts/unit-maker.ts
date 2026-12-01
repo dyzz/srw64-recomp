@@ -429,6 +429,25 @@ export function initUnitMaker() {
       g.moveTo(0, (oy + 0.5) * SPRITE_VIEW); g.lineTo(view.width, (oy + 0.5) * SPRITE_VIEW);
       g.moveTo((ox + 0.5) * SPRITE_VIEW, 0); g.lineTo((ox + 0.5) * SPRITE_VIEW, view.height);
       g.stroke();
+      pageFit();
+    };
+    // A pose larger than the picture box of the pages the game draws (改造, 能力: about 120 across
+    // and 108 up from the feet) is drawn smaller there (src/host/page_pose_fit.hpp, mod_units.hpp
+    // page_fit); in battle it keeps its size.
+    const fitNote = el('p', { class: 'warn', hidden: true }) as HTMLElement;
+    const pageFit = () => {
+      if (!inUnit) return;
+      const [cx, cy] = s.origin;
+      let left = 0, right = 0, up = 0, down = 0;
+      for (const r of a.rgba)
+        for (let y = 0; y < r.height; y++) for (let x = 0; x < r.width; x++)
+          if (r.data[(y * r.width + x) * 4 + 3] >= 128) {
+            left = Math.max(left, cx - x); right = Math.max(right, x - cx + 1); up = Math.max(up, cy - y); down = Math.max(down, y - cy + 1);
+          }
+      const w = 2 * Math.max(left, right), h = up + Math.max(down, 0);
+      const scale = w > 0 && h > 0 ? Math.min(1, 120 / w, 108 / h) : 1;
+      fitNote.hidden = scale >= 1;
+      fitNote.textContent = T('poseTooLarge', { size: `${w}×${h}`, pct: Math.round(scale * 100) });
     };
     const ox = el('input', { type: 'number', min: -2048, max: 2048, value: s.origin[0] }) as HTMLInputElement;
     const oy = el('input', { type: 'number', min: -2048, max: 2048, value: s.origin[1] }) as HTMLInputElement;
@@ -493,6 +512,7 @@ export function initUnitMaker() {
       el('div', { class: 'sprite-box' }, view),
       el('p', { class: 'hint' }, T('originClick')),
       el('p', { class: 'hint' }, `${a.rgba[0].width} × ${a.rgba[0].height} · ${T('colorCount', { n: a.colors || '—' })} · ${T(hd ? 'hdKept' : 'hdNone')}`),
+      fitNote,
       el('div', { class: 'grid' },
         el('label', { class: 'field' }, T('pixelWidth'), width, el('span', { class: 'was' }, T('pixelWidthHint'))),
         el('label', { class: 'field' }, T('originX'), ox, el('span', { class: 'was' }, T('originHint'))),

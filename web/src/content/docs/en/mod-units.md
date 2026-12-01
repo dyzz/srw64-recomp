@@ -166,6 +166,7 @@ A new unit's pose, the scenes in its attacks and its cut-ins can be PNGs in the 
 ```
 
 - `image` is a pixel picture at the size the game draws it (a pose is about 128×96), with at most 127 colours; anything half transparent or more is transparent. `python3 tools/mods/sprite_pixels.py big.png small.png --size 128 96` scales a large picture down and reduces its colours.
+- A pose wider than about 120 (twice its further side from the origin at its feet) or taller than about 108 is shown smaller to fit the box on the upgrade, status and other screens, and at full size in battle; the unit maker points it out.
 - `hd` is an HD picture, one per frame: the HD images draw it, the original images draw `image`. The upgrade and ability pages and the library use the two as well.
 - `origin` is the pixel in the picture that sits on the scene's origin; for a pose, the middle under the feet.
 - `mirror` is `true` by default: the unit and what is in its attacks are flipped for each side. Write `false` for a cut-in and anything else that should not flip.

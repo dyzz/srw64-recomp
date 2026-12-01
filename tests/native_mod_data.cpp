@@ -649,7 +649,7 @@ int main(int argc,char** argv) {
         check(around.scene==tw::rom_resources+1 && around.atlas==tw::rom_resources+4 && around.palette==tw::rom_resources+5 && t2.resources.size()==6,"four scenes, then the atlas and palette");
         check(t2.resources.at(tw::rom_resources)==t2.resources.at(around.scene) && t2.resources.at(tw::rom_resources+3)==t2.resources.at(around.scene),"the copies are its scene");
         check(w16(b2,tw::row(tw::scenes,tw::rom_scenes))==around.scene,"the scene row names its own");
-        check(around.spread==0 && sprite.spread==0,"a 40x40 picture is moved only in a wide battle");
+        check(around.spread==0 && sprite.spread==0 && sprite.page_scale==1,"a 40x40 picture is moved only in a wide battle, and fits the pages");
         {
             // A wide picture drawn to one side of its origin is a beam for the wide spread.
             std::vector<uint8_t> px(200*40*4,0);
@@ -660,6 +660,9 @@ int main(int argc,char** argv) {
             mod_units::Taken tl;mod_units::Bytes bl;
             check(mod_units::parse(d,"pkg",numbers,rom,{},bl,tl,pack).empty() && tl.sprites.at("pkg@long").spread==1 && tl.sprites.at("pkg@round").spread==0,
                   "a package's beam, by the ROM scenes' rule");
+            // On the pages' picture box: 200 to one side counts as 400 across, centred on the feet.
+            check(std::abs(tl.sprites.at("pkg@long").page_scale-0.3f)<1e-4f && std::abs(tl.sprites.at("pkg@round").page_scale-0.6f)<1e-4f,
+                  "a pose wider than the pages' box is scaled to it");
         }
         // An actor of the beam's routine (118: +1, +2) on a picture without them is refused.
         const auto beam_on=[&](const char* reach){

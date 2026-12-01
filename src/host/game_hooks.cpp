@@ -12,6 +12,7 @@
 #include "mod_pilots.hpp"
 #include "battle_hud.hpp"
 #include "battle_spread.hpp"
+#include "page_pose_fit.hpp"
 #include "battle_impact.hpp"
 #include "guest_memory.hpp"
 #include "funcs.h"
@@ -337,9 +338,13 @@ void load_00121560_func_801C9710(uint8_t* ram,recomp_context* ctx) {
 // across a picture wider than 4:3 while it runs (battle_spread.hpp).
 void resident_func_8008261C(uint8_t* ram,recomp_context* ctx) {
     static std::vector<srw64::battle_spread::Saved> saved;
-    saved.clear();
+    static std::vector<srw64::page_pose_fit::Saved> fitted;
+    saved.clear();fitted.clear();
     if(srw64::wide_map::battle_shown())srw64::battle_spread::apply(ram,saved);
+    // Outside the battle, a package's pose larger than the pages' picture box is drawn smaller.
+    if(!srw64::battle_spread::in_step)srw64::page_pose_fit::apply(ram,fitted);
     srw64_original_sprite_matrices(ram,ctx);
+    srw64::page_pose_fit::restore(ram,fitted);
     srw64::battle_spread::restore(ram,saved);
     if(srw64::battle_spread::in_step)pan_voice_terrain(ram);
 }

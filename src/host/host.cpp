@@ -103,6 +103,7 @@
 #include "enemy_pilot_page.hpp"
 #include "map_combo.hpp"
 #include "battle_spread.hpp"
+#include "page_pose_fit.hpp"
 #include "legacy.hpp"
 #include "music.hpp"
 #include "voice_wait.hpp"
@@ -213,6 +214,7 @@ void on_init(uint8_t* rdram, recomp_context*) {
                 return !mode.enabled() || mode.current()==1;
             };
         }
+    srw64::page_pose_fit::set({});   // SRW64_POSE_FIT_TEST without packages
     srw64::mod_data::configure({rom.data(),rom.size()},output_dir);
     // A package sprite's HD frames (mod_units.hpp sprites, "hd"), drawn in place of its own
     // resources' frames as the art pack's are, once per (resources, frame, file); the copies
@@ -234,6 +236,13 @@ void on_init(uint8_t* rdram, recomp_context*) {
                 else if(sprite.spread==2)extra.backdrops.push_back(uint16_t(scene));
             }
         srw64::battle_spread::set_extra(std::move(extra));
+        // Poses too large for the pages' picture box, scaled there (page_pose_fit.hpp).
+        std::vector<std::pair<uint16_t,float>> fits;
+        for(const auto& [_,sprite]:sprites)
+            if(sprite.page_scale<1)
+                for(unsigned scene=unsigned(sprite.scene)-sprite.before;scene<=unsigned(sprite.scene)+sprite.after;++scene)
+                    fits.push_back({uint16_t(scene),sprite.page_scale});
+        srw64::page_pose_fit::set(std::move(fits));
         static std::set<std::string> registered;
         for(const auto& [_,sprite]:sprites)
             for(unsigned scene=unsigned(sprite.scene)-sprite.before;scene<=unsigned(sprite.scene)+sprite.after;++scene)

@@ -225,7 +225,19 @@ struct Sprite {
     // What the wide battle spread does with it (battle_spread.hpp), by the rule its ROM scenes
     // are sorted with (battle_spread_scenes.py): 1 a beam, 2 a backdrop, 0 moved only.
     uint8_t spread=0;
+    // The scale it is drawn at on the pages the game draws itself (page_pose_fit.hpp): under 1
+    // when its opaque part does not fit the picture box there.
+    float page_scale=1;
 };
+// The scale for a pose whose opaque part reaches left, right, up and down of its origin (the
+// feet), on the pages the game draws itself: their picture box (176-302 by 8-132) less its
+// frame and the name plate under it. The pose stands on its origin, so its height counts from
+// there up, and its width is centred on the origin by the larger side (page_pose_fit.hpp).
+inline float page_fit(int left,int right,int up,int down) {
+    const float width=2.f*float(std::max(left,right)),height=float(up+std::max(down,0));
+    if(!(width>0) || !(height>0))return 1;
+    return std::min({1.f,120.f/width,108.f/height});
+}
 // A sprite as the host's pages show a unit's pose (battle_assets.py's entries): the first
 // frame's PNG at its own size, and the HD one when there is.
 inline json art(const Sprite& s) {
@@ -360,6 +372,17 @@ inline std::string sprites(const json& part,const std::string& package,const std
             const double left=std::max(0,-x0),right=std::max(0,x1),width=x1-x0,height=y1-y0;
             if(std::min(left,right)>=120 && height>=170)sprite.spread=2;
             else if(width>=96 && std::min(left,right)<=0.25*std::max(left,right) && (width>=2*height || width>=160))sprite.spread=1;
+        }
+        {
+            // Its opaque part around the origin, over all frames, for the pages' picture box.
+            int left=0,right=0,up=0,down=0;
+            for(const auto& f:frames)
+                for(unsigned y=0;y<f.height;++y)for(unsigned x=0;x<f.width;++x)
+                    if(f.rgba[(size_t(y)*f.width+x)*4+3]>=128) {
+                        const int dx=int(x)-origin[0].get<int>(),dy=int(y)-origin[1].get<int>();
+                        left=std::max(left,-dx);right=std::max(right,dx+1);up=std::max(up,-dy);down=std::max(down,dy+1);
+                    }
+            sprite.page_scale=page_fit(left,right,up,down);
         }
         const json around=entry.value("around",json::array({0,0}));
         if(!around.is_array() || around.size()!=2 || !integer(around[0],0,max_around) || !integer(around[1],0,max_around))
