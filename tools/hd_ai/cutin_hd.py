@@ -193,6 +193,12 @@ SETS = ('cutin', 'prop', 'shield', 'defence', 'reaction', 'brush', 'movie', 'exp
 # registered scene before it (within this many ids, over scenes only) whose atlas, as it is or
 # moved on by up to FOLLOW_ON_SHIFT with its palette, holds every part of it.
 FOLLOW_ON_REACH, FOLLOW_ON_SHIFT = 40, 3
+# Props whose actors step on to scenes in no triplet, in the prop's own atlas and palette:
+# registry -> those scenes. The fit above leaves the poses' atlases alone, and these live in one.
+# 維新竜・暁's 戦闘員汎用ヘリ (weapon 839, registry 704 = scene 2847, the helicopters leaving it):
+# 2848 the helicopters over the target and 2849 a missile, both drawn in the battle viewer;
+# 2850 the same missile at another angle.
+PROP_FOLLOW_ONS = {704: (2848, 2849, 2850)}
 # On a miss, these actions replace the scene on the actor's existing atlas. The nearby
 # explosion (4966) also fits the parts, so the size heuristic picks the wrong atlas.
 HUMAN_EVADE_WRONG_ATLAS = (4964, 4965)
@@ -316,6 +322,7 @@ def export() -> None:
     scenes = read_triplets(rom, 'battle_scenes')
     sets = ([('cutin', r, scenes[r]) for r in range(CUTIN_REGISTRY[0], CUTIN_REGISTRY[1] + 1)]
             + [('prop', r, scenes[r]) for r in prop_registries(rom)]
+            + [('prop', r, (n, *scenes[r][1:])) for r, follow in PROP_FOLLOW_ONS.items() for n in follow]
             + [('shield', unit, triplet) for unit, triplet in shield_triplets(rom)]
             + [('defence', code, triplet) for code, triplet, _ in defence_triplets(rom)]
             + [('reaction', r, scenes[r]) for r in reaction_registries(rom)]
