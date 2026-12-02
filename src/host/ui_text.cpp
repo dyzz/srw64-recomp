@@ -804,6 +804,18 @@ void drawn(uint8_t* ram, uint32_t begin, uint32_t end, bool front) {
         if (!f) continue;
         const float ca = pa.front().x + pa.front().width / 2.f, cf = (f->x0 + f->x1) / 2.f;
         if (std::abs(ca - cf) > 2) continue;
+        // One of a left-aligned column is not centred, however near the middle its long
+        // original ends up: the map menu's フェイズ終了 and タイトルに戻る start at x 128
+        // with the rows under them (2026-12-02).
+        bool column = false;
+        for (size_t j = 0; j < found.size() && !column; ++j) {
+            if (j == i || found[j].consumed) continue;
+            const auto pb = parts_of(found[j]);
+            if (pb.empty() || pb.front().y == pa.front().y || std::abs(pb.front().x - pa.front().x) >= 2) continue;
+            const auto fb = frame_of(pb.front().x, pb.front().y);
+            column = fb && fb->x0 == f->x0 && fb->x1 == f->x1;
+        }
+        if (column) continue;
         bool alone = true;
         for (const auto& start : starts) {
             if (start.owner >= 0 && (size_t(start.owner) == i || found[size_t(start.owner)].consumed)) continue;
