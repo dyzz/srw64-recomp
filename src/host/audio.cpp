@@ -25,6 +25,19 @@ SDL_AudioDeviceID device;
 // No output device (a PC with nothing to play on, a server): the game runs on without sound.
 bool silent{};
 uint32_t rate;
+// The device's own rate. On Android a stream at any rate but the output's native one
+// (48 kHz) is denied a fast track and mixed through the resampler: the game's 44.1 kHz
+// played about 100 ms late on the Seeker. There the device opens at 48 kHz and
+// `converter` resamples each buffer before it is queued.
+uint32_t device_rate;
+SDL_AudioStream* converter{};
+std::vector<int16_t> converted;
+
+// Frames waiting in the device queue, counted at the game's rate.
+size_t pending_frames() {
+    const uint64_t frames = SDL_GetQueuedAudioSize(device) / 4;
+    return device_rate == rate ? frames : size_t(frames * rate / device_rate);
+}
 uint64_t queued_samples{}, max_queued_frames{}, captured_samples{};
 uint64_t queue_calls{}, latency_recoveries{}, max_feedback_frames{};
 Srw64AudioStats stats;
@@ -52,14 +65,23 @@ void srw64_audio_frequency(uint32_t frequency) {
     std::lock_guard lock(audio_mutex);
     if ((device || silent) && rate == frequency) return;
     if (device) SDL_CloseAudioDevice(device);
+    if (converter) SDL_FreeAudioStream(converter);
+    converter = nullptr;
+#ifdef __ANDROID__
+    const uint32_t opened = 48000;
+#else
+    const uint32_t opened = frequency;
+#endif
     SDL_AudioSpec wanted{}, obtained{};
-    wanted.freq = frequency;
+    wanted.freq = opened;
     wanted.format = AUDIO_S16SYS;
     wanted.channels = 2;
 #ifdef __SWITCH__
     // The Switch's backend takes a buffer about every 10 ms: 512 frames at 44.1 kHz left the
     // queue growing past its limit (SRW64_AUDIO_LATENCY_RECOVERY every few seconds).
     wanted.samples = 1024;
+#elif defined(__ANDROID__)
+    wanted.samples = 256;
 #else
     wanted.samples = 512;
 #endif
@@ -70,14 +92,22 @@ void srw64_audio_frequency(uint32_t frequency) {
         rate = frequency;
         return;
     }
-    if (obtained.freq != (int)frequency || obtained.format != AUDIO_S16SYS || obtained.channels != 2) {
+    if (obtained.freq != (int)opened || obtained.format != AUDIO_S16SYS || obtained.channels != 2) {
         fprintf(stderr, "SRW64_AUDIO_DEVICE_FAILED %s\n", SDL_GetError());
         std::abort();
     }
+    if (opened != frequency) {
+        converter = SDL_NewAudioStream(AUDIO_S16SYS, 2, frequency, AUDIO_S16SYS, 2, opened);
+        if (!converter) {
+            fprintf(stderr, "SRW64_AUDIO_DEVICE_FAILED converter %s\n", SDL_GetError());
+            std::abort();
+        }
+    }
     silent = false;
     rate = frequency;
+    device_rate = opened;
     SDL_PauseAudioDevice(device, 0);
-    fprintf(stderr, "SRW64_AUDIO_DEVICE rate=%u channels=2 format=S16SYS\n", rate);
+    fprintf(stderr, "SRW64_AUDIO_DEVICE rate=%u device_rate=%u channels=2 format=S16SYS\n", rate, device_rate);
 }
 
 void srw64_queue_audio(int16_t* samples, size_t count) {
@@ -87,9 +117,10 @@ void srw64_queue_audio(int16_t* samples, size_t count) {
         fprintf(stderr, "SRW64_AUDIO_INVALID_DMA samples=%zu rate=%u\n", count, rate);
         std::abort();
     }
-    const size_t old_frames = SDL_GetQueuedAudioSize(device) / 4;
+    const size_t old_frames = pending_frames();
     {
         ++stats.queues;
+        if (!old_frames) ++stats.empty;
         stats.queued_before_frames += old_frames;
         const auto now = std::chrono::steady_clock::now();
         if (last_queue != std::chrono::steady_clock::time_point{}) {
@@ -102,6 +133,7 @@ void srw64_queue_audio(int16_t* samples, size_t count) {
         // Recover after a suspended/stalled device instead of retaining seconds
         // of stale audio. Record every recovery; ordinary playback should use none.
         SDL_ClearQueuedAudio(device);
+        if (converter) SDL_AudioStreamClear(converter);
         ++latency_recoveries;
         fprintf(stderr, "SRW64_AUDIO_LATENCY_RECOVERY vi=%llu dropped_frames=%zu\n",
                 (unsigned long long)srw64_current_vi(), old_frames);
@@ -122,13 +154,26 @@ void srw64_queue_audio(int16_t* samples, size_t count) {
             swapped[i * 2 + 1] = int32_t(swapped[i * 2 + 1]) * int32_t(i) / int32_t(fade_frames);
         }
     }
-    if (SDL_QueueAudio(device, swapped.data(), swapped.size() * sizeof(int16_t))) {
+    const int16_t* out = swapped.data();
+    size_t out_bytes = swapped.size() * sizeof(int16_t);
+    if (converter) {
+        if (SDL_AudioStreamPut(converter, swapped.data(), int(out_bytes))) {
+            fprintf(stderr, "SRW64_AUDIO_QUEUE_FAILED convert %s\n", SDL_GetError());
+            std::abort();
+        }
+        converted.resize(size_t(std::max(SDL_AudioStreamAvailable(converter), 0)) / sizeof(int16_t));
+        const int got = converted.empty() ? 0
+            : SDL_AudioStreamGet(converter, converted.data(), int(converted.size() * sizeof(int16_t)));
+        out = converted.data();
+        out_bytes = size_t(std::max(got, 0)) & ~size_t(3);
+    }
+    if (out_bytes && SDL_QueueAudio(device, out, Uint32(out_bytes))) {
         fprintf(stderr, "SRW64_AUDIO_QUEUE_FAILED %s\n", SDL_GetError());
         std::abort();
     }
     if (srw64::debug::recording().active()) srw64::debug::recording().audio(swapped.data(), count, rate);
     queued_samples += count;
-    const uint64_t device_frames = SDL_GetQueuedAudioSize(device) / 4;
+    const uint64_t device_frames = pending_frames();
     max_queued_frames = std::max(max_queued_frames, device_frames);
     if (srw64_run_files() && (++queue_calls == 1 || queue_calls % 60 == 0)) {
         const auto temporary = output / "audio-live.tmp";
@@ -169,7 +214,7 @@ size_t srw64_audio_remaining() {
     if (!enabled) return 0;
     std::lock_guard lock(audio_mutex);
     if (!device) return 0;
-    const size_t queued = SDL_GetQueuedAudioSize(device) / 4;
+    const size_t queued = pending_frames();
     const size_t remaining = srw64_audio_feedback_frames(queued, rate);
     max_feedback_frames = std::max(max_feedback_frames, uint64_t(remaining));
     ++stats.asks;
@@ -192,12 +237,14 @@ void srw64_close_audio() {
     std::ofstream report(output / "audio-device.json");
     report << "{\"schema\":\"srw64.native-audio-device.v1\",\"frequency\":" << rate
            << ",\"queued_samples\":" << queued_samples << ",\"max_queued_frames\":" << max_queued_frames
-           << ",\"remaining_frames\":" << (device ? SDL_GetQueuedAudioSize(device) / 4 : 0)
+           << ",\"remaining_frames\":" << (device ? pending_frames() : 0)
            << ",\"feedback\":\"total-device-queue-with-one-VI-lead-and-one-VI-cap\""
            << ",\"max_feedback_frames\":" << max_feedback_frames
            << ",\"latency_recoveries\":" << latency_recoveries
            << ",\"captured_samples\":" << captured_samples << "}\n";
     capture.close();
+    if (converter) SDL_FreeAudioStream(converter);
+    converter = nullptr;
     if (device) SDL_CloseAudioDevice(device);
     device = 0;
 }
