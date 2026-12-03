@@ -18,10 +18,10 @@ const lang = Astro.params.lang as Lang;
 const L = <T,>(v: { zh: T; en: T; ja: T; ko: T }) => v[tl(lang)];
 const title = { zh: '数值 MOD 制作', en: 'Number mod maker', ja: '数値 MOD メーカー', ko: '수치 MOD 제작' };
 const lead = {
-  zh: '挑机体、人物或武器，改 HP、装甲、能力值、地形适应、特殊能力、技能、精神、武器威力和射程，导出 .srw64mod 拖进游戏窗口即可安装。每一项旁边都有原版的值，只有改过的会写进包里。',
-  en: 'Pick units, pilots or weapons and change HP, armor, stats, terrain ranks, abilities, skills, spirits, weapon power and range; drag the exported .srw64mod into the game window to install it. Each field shows the original value, and only what you change goes into the package.',
-  ja: 'ユニット・キャラクター・武器を選んで、HP・装甲・能力値・地形適応・特殊能力・技能・精神・武器の攻撃力や射程を変え、書き出した .srw64mod をゲームのウィンドウにドラッグしてインストールします。各項目に原作の値が出ており、変えた項目だけがパッケージに入ります。',
-  ko: '기체, 파일럿, 무기를 골라 HP, 장갑, 능력치, 지형 적응, 특수 능력, 특수 기능, 정신기, 무기 공격력과 사거리를 바꾸고, 내보낸 .srw64mod를 게임 창에 끌어다 놓으면 설치됩니다. 각 항목 옆에 원본 값이 표시되며, 바꾼 항목만 패키지에 들어갑니다.',
+  zh: '挑机体、人物或武器，改 HP、装甲、能力值、地形适应、移动类型、特殊能力、技能、精神、武器威力和射程，导出 .srw64mod 拖进游戏窗口即可安装。每一项旁边都有原版的值，只有改过的会写进包里。',
+  en: 'Pick units, pilots or weapons and change HP, armor, stats, terrain ranks, move types, abilities, skills, spirits, weapon power and range; drag the exported .srw64mod into the game window to install it. Each field shows the original value, and only what you change goes into the package.',
+  ja: 'ユニット・キャラクター・武器を選んで、HP・装甲・能力値・地形適応・移動タイプ・特殊能力・技能・精神・武器の攻撃力や射程を変え、書き出した .srw64mod をゲームのウィンドウにドラッグしてインストールします。各項目に原作の値が出ており、変えた項目だけがパッケージに入ります。',
+  ko: '기체, 파일럿, 무기를 골라 HP, 장갑, 능력치, 지형 적응, 이동 유형, 특수 능력, 특수 기능, 정신기, 무기 공격력과 사거리를 바꾸고, 내보낸 .srw64mod를 게임 창에 끌어다 놓으면 설치됩니다. 각 항목 옆에 원본 값이 표시되며, 바꾼 항목만 패키지에 들어갑니다.',
 };
 const fields = dataFields(lang);
 const text = {

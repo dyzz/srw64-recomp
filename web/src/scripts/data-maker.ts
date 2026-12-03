@@ -20,6 +20,7 @@ type Entry = Record<string, any> & { id: number; name: { ja: string; zh: string;
 const FILES: Record<Kind, string> = { units: 'data/units.json', pilots: 'data/pilots.json', weapons: 'data/weapons.json' };
 const CHANNELS = ['air', 'land', 'sea', 'space'];
 const RANKS = ['A', 'B', 'C', 'D', '-'];
+const MOVE_TYPES = ['land', 'air', 'sea', 'space', 'underground'];   // units.json move_types (mod_data.hpp)
 const FIRST_ROW = ['newtype', 'enhanced', 'holy_warrior', 'esp', 'potential'];
 // The original status screen's abilities box holds about three (native-ability-screens.md).
 const ABILITIES_SHOWN = 3;
@@ -29,7 +30,7 @@ export function initDataMaker() {
   const payload = document.getElementById('maker-data');
   if (!root || !payload) return;
   const { text, labels, pick, locale, lang } = JSON.parse(payload.textContent!) as {
-    text: Text & { terrainNames: string[] }; labels: Labels; locale: string; lang: 'zh' | 'en' | 'ja' | 'ko';
+    text: Text & { terrainNames: string[]; moveNames: string[] }; labels: Labels; locale: string; lang: 'zh' | 'en' | 'ja' | 'ko';
     pick: { units: Pickable[]; pilots: Pickable[]; series: { id: number | null; name: string }[] };
   };
   const lists = data as unknown as Record<Kind, Entry[]>;
@@ -50,9 +51,9 @@ export function initDataMaker() {
     if (key.startsWith('skill.')) return (e.skills[key.slice(6)] ?? []).join(', ');
     return e[key];
   };
-  // Lists compare by content: abilities as a set, spirits in order.
+  // Lists compare by content: abilities and move types as sets, spirits in order.
   const same = (key: string, a: any, b: any) =>
-    key === 'abilities' ? [...a].sort().join(' ') === [...b].sort().join(' ') : key === 'spirits' ? JSON.stringify(a) === JSON.stringify(b) : a === b;
+    key === 'abilities' || key === 'move_types' ? [...a].sort().join(' ') === [...b].sort().join(' ') : key === 'spirits' ? JSON.stringify(a) === JSON.stringify(b) : a === b;
   const edit = (k: Kind, id: number) => edits[k].get(id) ?? {};
   const valueOf = (k: Kind, id: number, key: string) => key in edit(k, id) ? edit(k, id)[key] : originalOf(k, id, key);
   function set(k: Kind, id: number, key: string, value: any) {
@@ -131,7 +132,10 @@ export function initDataMaker() {
     const select = el('select', {}, ...options.map((o) => el('option', { value: o }, o))) as HTMLSelectElement;
     select.value = now;
     const wrap = el('label', { class: `field${now !== was ? ' changed' : ''}` }, label, select, el('span', { class: 'was' }, `${text.original} ${was || '—'}`));
-    select.addEventListener('change', () => { set(kind, id, key, select.value); wrap.classList.toggle('changed', select.value !== was); });
+    select.addEventListener('change', () => {
+      set(kind, id, key, select.value); wrap.classList.toggle('changed', select.value !== was);
+      if (key === 'terrain.air') renderEditor();     // the move types' note on flying reads it
+    });
     return wrap;
   }
   // A choice among named values; null (shown as the first choice) is a value of its own (requires).
@@ -170,6 +174,19 @@ export function initDataMaker() {
       el('div', { class: 'checks' }, check(text.postMove, 'post_move', id), check(text.beam, 'beam', id), check(text.parryable, 'parryable', id), check(text.locked, 'locked', id)));
     if (kind === 'units') {
       parts.push(el('div', { class: 'sub' }, text.equipment), el('div', { class: 'checks' }, check(text.shield, 'shield', id), check(text.sword, 'sword', id)));
+      // Where it can move: the file writes the whole list, at least one.
+      const moves = new Set<string>(valueOf(kind, id, 'move_types'));
+      parts.push(el('div', { class: 'sub' }, text.moveTypes), el('div', { class: 'checks' }, ...MOVE_TYPES.map((m, n) => {
+        const input = el('input', { type: 'checkbox', checked: moves.has(m) }) as HTMLInputElement;
+        const wrap = el('label', { class: `check${input.checked !== e.move_types.includes(m) ? ' changed' : ''}` }, input, text.moveNames[n]);
+        input.addEventListener('change', () => {
+          const now = MOVE_TYPES.filter((x) => (x === m ? input.checked : moves.has(x)));
+          if (!now.length) { input.checked = true; return; }
+          set(kind, id, 'move_types', now);
+          renderEditor();
+        });
+        return wrap;
+      })), moves.has('air') && !e.move_types.includes('air') && valueOf(kind, id, 'terrain.air') === '-' ? el('p', { class: 'warn' }, text.moveHint) : null);
       const abil = new Set<string>(valueOf(kind, id, 'abilities'));
       parts.push(el('div', { class: 'sub' }, text.abilities), el('div', { class: 'checks' }, ...labels.abilities.map((a) => {
         const input = el('input', { type: 'checkbox', checked: abil.has(a.key) }) as HTMLInputElement;
@@ -303,6 +320,12 @@ export function initDataMaker() {
       const g = /^>=\s*(\d+)\.(\d+)(?:\.(\d+))?$/.exec(String(m.manifest.game ?? ''));
       const v = g ? [Number(g[1]), Number(g[2]), Number(g[3] ?? 0)] : [0, 0, 0];
       if ((v[0] - 0 || v[1] - 5 || v[2] - 3) < 0) m.manifest.game = '>=0.5.3';
+    }
+    // A unit's move types are read from 0.5.4 on.
+    if ([...edits.units.values()].some((e) => 'move_types' in e)) {
+      const g = /^>=\s*(\d+)\.(\d+)(?:\.(\d+))?$/.exec(String(m.manifest.game ?? ''));
+      const v = g ? [Number(g[1]), Number(g[2]), Number(g[3] ?? 0)] : [0, 0, 0];
+      if ((v[0] - 0 || v[1] - 5 || v[2] - 4) < 0) m.manifest.game = '>=0.5.4';
     }
     const { files: docs, problems } = files();
     if (problems.length) return say(exportStatus, text.fixFirst + problems.join(lang === 'en' || lang === 'ko' ? '; ' : '；'), true);
