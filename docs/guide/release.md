@@ -104,6 +104,7 @@ Mac 包由 `build_release.py` 放在 `Marchwind64.app` 旁边（所以 Mac zip �
 ## 发布
 
 确认 `release-notes.md` 与两个文件后，执行 `release.json` 里 `publish` 记下的 `gh release create` 命令。
+发布后 `git fetch --tags`，再按下文「只发文本」出一份新的文本清单并部署：旧清单的 `release` 停在上一版，新版程序的玩家在这之前收不到任何文本更新（0.5.4.1 发布后漏了这一步，r7 只到 0.5.3.1）。
 发布说明英文在前、中文在后（2026-10-16 用户定）；HD 包不重复上传，说明顶部和两张下载表都直接链到它自己发布页上的 zip（`{hd_download}`），校验里也列出它。
 发布后要改说明：改模板，`build_release.py --render-notes build/release/<目录>` 按该目录的 `release.json` 重新生成 `release-notes.md`（不构建），再 `gh release edit v<版本> --notes-file …`。
 标签用 `--target` 钉在构建时的提交上。GitHub 单个附件上限 2 GB，两个文件都远小于此。
@@ -112,7 +113,7 @@ Mac 包由 `build_release.py` 放在 `Marchwind64.app` 旁边（所以 Mac zip �
 
 文本修正（台词、数据文本词条、已有界面文字、图鉴名）不必发新版程序，见 [文本单独更新](../design/text-updates.md)。
 
-1. 照平常改文本并提交：`renames.json`、`make_zh_hant.py`、`apply_terms` 跑过，`check_dialogue.py` 与 `run_audit.py` 无问题。
+1. 照平常改文本并提交，生成步骤按这个顺序：`renames.json` → `tools/content/apply_terms.py`（简中、英文、韩文、台湾繁中的词条表展开）→ `tools/translation/make_zh_hant.py`（从简中重写台湾与香港繁中，包括港版只存差异的 `zh-Hant-HK.json`；`apply_terms` 不碰港版这个文件）→ 两者的 `--check` 都通过，`check_dialogue.py` 与 `run_audit.py` 无问题。
 2. 写一句更新说明 `notes.json`：`{"zh": "…", "tw": "…", "en": "…", "ja": "…"}`。
 3. `.venv/bin/python tools/release/build_text_update.py --notes notes.json`：把全部文本按文件列进清单；先跑同游戏一样的检查，有问题不出清单。`--dry-run` 只检查并报文件数和官网要放几个文件。
    写出 `web/public/text/text-r<N>.json`、`web/public/text/files/<hash>.z` 和 `web/src/data/text-update.json`（官网只放和某个支持版本随包台词不同的文件，加上词条表与图鉴名；只留最近两份清单）。

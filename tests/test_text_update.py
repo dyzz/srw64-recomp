@@ -79,7 +79,14 @@ class ListTests(unittest.TestCase):
         self.assertEqual(sorted(self.about["files"]), [
             "dialogue/zh-Hans/story/scene-0001.txt", "dialogue/zh-Hans/story/scene-0002.txt",
             "dialogue/zh-Hans/story/scene-0003.txt",
-            "library-names.json", "locales/ja.json", "locales/ko.json", "locales/zh-Hans.json"])
+            "library-names.json", "locales/ja.json", "locales/zh-Hans.json"])
+
+    def test_a_language_no_served_release_has_is_left_out(self):
+        # HEAD adds Korean, which neither 0.5.3 nor 0.5.4 has (as zh-Hant-HK before its release).
+        self.assertFalse([path for path in self.about["files"] if update.path_locale(path) == "ko"])
+        self.assertEqual(update.path_locale("locales/zh-Hant-HK.json"), "zh-Hant-HK")
+        self.assertEqual(update.path_locale("dialogue/zh-Hant-HK/story/scene-0001.txt"), "zh-Hant-HK")
+        self.assertEqual(update.path_locale("library-names.json"), "")
 
     def test_the_releases_it_serves(self):
         self.assertEqual(self.about["release"], "0.5.4")

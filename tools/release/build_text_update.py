@@ -132,6 +132,15 @@ def text_files(revision: str) -> dict[str, bytes]:
     return files
 
 
+def path_locale(path: str) -> str:
+    """The locale of "dialogue/<locale>/…" and "locales/<locale>.json", else ""."""
+    if path.startswith("dialogue/"):
+        return path.split("/")[1]
+    if path.startswith("locales/"):
+        return path[len("locales/"):-len(".json")]
+    return ""
+
+
 def check(commit: str, rom: Path) -> None:
     """The commit's text as the game would read it: no problem anywhere, or no update."""
     from srw64_native.catalog import compile_locale, source_catalog
@@ -165,8 +174,13 @@ def build(commit: str, revision: int, date: str, notes: dict, oldest: str) -> tu
         raise SystemExit(f"No release from {oldest} to {newest}: a list serves releases that read text updates")
     # What each served release ships, as the game finds it: its dialogue files.
     shipped = [{path: data for path, data in text_files(tag).items() if path.startswith("dialogue/")} for tag in served]
+    # A language no served release has (zh-Hant-HK before the release that brings it) is
+    # left out: no program could read it, and the website would keep every file of it.
+    known = set().union(*(json.loads(show(tag, PROFILE))["locales"] for tag in served))
     rows, stored, seen = {}, {}, {}
     for path, data in sorted(text_files(commit).items()):
+        if (locale := path_locale(path)) and locale not in known:
+            continue
         digest = short_hash(data)
         if seen.setdefault(digest, data) != data:
             raise SystemExit(f"Two files share the hash {digest}; use more digits")

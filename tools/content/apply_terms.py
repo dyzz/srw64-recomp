@@ -31,6 +31,13 @@ def main():
             raise ValueError(f"Term table identity mismatch: {locale}")
         path = ROOT / f"content/locales/{locale}.json"
         document = json.loads(path.read_text())
+        # A region's locale file (zh-Hant-HK) holds only what it writes differently from
+        # its fallback, and make_zh_hant.py writes it: expanding its whole term table here
+        # would turn it into a full catalog.
+        if document.get("fallback"):
+            print(f"{locale}: a region of {document['fallback']}; "
+                  f"{path.relative_to(ROOT)} is written by tools/translation/make_zh_hant.py")
+            continue
         targets = expand(sections, terms, sources)
         updated = merge(document, targets, hashes)
         compile_locale(updated, sources, hashes)
