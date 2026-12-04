@@ -9697,8 +9697,7 @@
   },
   {
    "ja": [
-    "明鏡止水",
-    "明鏡"
+    "明鏡止水"
    ],
    "en": {
     "old": "Meikyo Shisui",
@@ -9706,8 +9705,7 @@
    },
    "gate": false,
    "sections": [
-    "stages",
-    "required_skills"
+    "stages"
    ]
   }
  ]
