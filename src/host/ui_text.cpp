@@ -664,6 +664,9 @@ void drawn(uint8_t* ram, uint32_t begin, uint32_t end, bool front) {
     // The frame a label starts in: its inner edges, 3 pixels in from the cells' rectangle
     // (the line art), the smallest box around the point when frames nest.
     constexpr int kFrameInset = 3;
+    // A translation bounded by its frame stops this much short of the inner edge: there its
+    // outline met the line art (Meikyou at the weapon page's Skill Req. cell, 2026-12-04).
+    constexpr int kEdgeGap = 2;
     const auto frame_of = [&](int x, int y) {
         std::optional<menu_widen::Window> inner;
         for (const auto& b : boxes) {
@@ -681,7 +684,7 @@ void drawn(uint8_t* ram, uint32_t begin, uint32_t end, bool front) {
         // A translation stays inside the frame its original starts in (必要技能 聖戦3 → 圣战士L3
         // at the status panel's right edge).
         if (found[self].translated)
-            if (const auto f = frame_of(x, y)) next = std::min(next, int(f->x1) - kFrameInset);
+            if (const auto f = frame_of(x, y)) next = std::min(next, int(f->x1) - kFrameInset - kEdgeGap);
         // Text as drawn keeps the original's width (its narrow kana set it); a translation
         // takes its column's width less the pixel the ROM's glyphs leave on their right, or
         // alone may run on a little where nothing follows.
@@ -940,8 +943,8 @@ void drawn(uint8_t* ram, uint32_t begin, uint32_t end, bool front) {
                 double width = one_line ? room(i, parts.front().x, parts.front().y, widest) : widest * 1.15 + 3;
                 float lx = float(parts.front().x + inset);
                 const float ly = float(l.cells.front().icon ? parts.front().y : l.y);
-                // A value the original pins at its frame's right edge (its cells end within 12
-                // pixels of the line), alone in its column, and a tenth or more too wide for the
+                // A value the original pins at its frame's right edge (its cells end within 16
+                // pixels of the line: 明鏡 at the weapon page's Skill Req. cell, 13), alone in its column, and a tenth or more too wide for the
                 // room left: it starts further left instead of being squeezed, up to the last
                 // text on its left or the frame's inner edge (圣战士L3 moves towards 必要技能).
                 // Everything else is condensed in place, as list columns and headers must keep
@@ -952,7 +955,7 @@ void drawn(uint8_t* ram, uint32_t begin, uint32_t end, bool front) {
                     const auto f = frame_of(x, y);
                     const double natural = image_width(locale, catalog_form(text));
                     double shift = 0;
-                    if (f && parts.back().x + parts.back().width >= f->x1 - kFrameInset - 12 && !column(x, y) && natural > width * 1.1 + 1) {
+                    if (f && parts.back().x + parts.back().width >= f->x1 - kFrameInset - 16 && !column(x, y) && natural > width * 1.1 + 1) {
                         int left = int(f->x0) + kFrameInset + 2;
                         for (const auto& start : starts) {
                             if (start.owner < 0 || size_t(start.owner) == i || found[size_t(start.owner)].consumed || std::abs(start.y - y) > 6 || start.x >= x) continue;
