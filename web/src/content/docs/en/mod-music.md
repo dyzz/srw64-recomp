@@ -34,7 +34,7 @@ To change a package later, load it back with “Open an existing .srw64mod”.
 ## How the original picks songs
 
 - **Battle themes**: whenever a player unit takes part, the fight plays **the player unit’s main pilot’s** theme, whoever attacks; when no player unit takes part, it plays the attacking unit’s theme.
-- The original always plays a fixed song in these cases, and a mod’s battle song does not change them: Burning Gundam H (its Meikyo Shisui form), the Shuffle Alliance’s Super Mode forms, V-MAX, and any fight with Val-A, Avie-Lu or J-Ren in it. Those fixed songs can still be replaced themselves.
+- The original always plays a fixed song in these cases, and a mod’s battle song does not change them: Burning Gundam H (its Meikyou-Shisui form), the Shuffle Alliance’s Super Mode forms, V-MAX, and any fight with Val-A, Avie-Lu or J-Ren in it. Those fixed songs can still be replaced themselves.
 - After a battle the stage music does not come back: the battle theme plays on until the next phase starts. Keep that in mind when you set a loop.
 - Stage music starts again at the beginning of every phase.
 - The short tune for enemy reinforcements (song 38) plays once by default, and then the game goes back to the stage music by itself.

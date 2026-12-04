@@ -1499,7 +1499,7 @@
        "Same as the original"
       ],
       [
-       "Super Mode / Meikyo Shisui / Berserk",
+       "Super Mode / Meikyou-Shisui / Berserk",
        "At Will 130 or higher, activates automatically when the specified pilot is in the specified Gundam",
        "Domon, Argo, Sai Saici, George, Chibodee (only while on your side) and Master Asia, each in his own Gundam, switch to S/H mode at Will ≥130: max HP / EN +200/+50 (current values rise proportionally), mobility +10, limit +10, unit and weapon land, sea and space ratings become A (air unchanged), all pilot stats +10 and all pilot terrain ratings A, and their signature finishers gain attack power by pilot level (see the table below); the God Gundam H also gains God Shadow. An enemy Allenby in the Noble Gundam goes into Berserker mode, with only the unit bonuses. Once triggered it isn't cancelled by Will dropping — only when the unit is shot down {≠}{+}{+}{+}",
        "Same as the original"
@@ -1533,7 +1533,7 @@
     },
     {
      "type": "table",
-     "title": "Super Mode / Meikyo Shisui attack power bonus",
+     "title": "Super Mode / Meikyou-Shisui attack power bonus",
      "columns": [
       "Pilot level",
       "Power"
@@ -1619,7 +1619,7 @@
        "Hyper Aura Slash, Hyper Aura Cannon, Hyper Aura Shot Arm, Twin Aura Attack"
       ],
       [
-       "While Meikyo Shisui is active",
+       "While Meikyou-Shisui is active",
        "God Field Dash, Chokyu Hao Den'eidan, Erupting God Slash, Erupting God Finger, Sekiha Tenkyoken"
       ],
       [
@@ -2471,7 +2471,7 @@
       [
        "God Shadow",
        "Same as Afterimage",
-       "Same as Afterimage; also gained when the God Gundam enters Meikyo Shisui (God Gundam H) {+}",
+       "Same as Afterimage; also gained when the God Gundam enters Meikyou-Shisui (God Gundam H) {+}",
        "God Gundam H, God Gundam"
       ],
       [
@@ -4206,7 +4206,7 @@
       [
        "Gundam Maxter, Gundam Rose, Dragon Gundam, Bolt Gundam",
        "Burning Machine Gun Punch, Rose Hurricane, Shin Ryusei Kochoken, Gaia Crusher",
-       "Start of stage 30 “Meikyo Shisui” on the Independence Army route and stage 30 “A Heart Within the Fist” on the OZ route; on the Complete Pacifism route, stage 32 “Return to the Battlefield” when the enemy is wiped out or on the turn 15 player phase (when the four Shuffle Alliance members appear)"
+       "Start of stage 30 “Meikyou-Shisui” on the Independence Army route and stage 30 “A Heart Within the Fist” on the OZ route; on the Complete Pacifism route, stage 32 “Return to the Battlefield” when the enemy is wiped out or on the turn 15 player phase (when the four Shuffle Alliance members appear)"
       ],
       [
        "Combattler V",

@@ -9694,6 +9694,21 @@
     "units"
    ],
    "note": "官网意见 2026-11-04 采纳"
+  },
+  {
+   "ja": [
+    "明鏡止水",
+    "明鏡"
+   ],
+   "en": {
+    "old": "Meikyo Shisui",
+    "new": "Meikyou-Shisui"
+   },
+   "gate": false,
+   "sections": [
+    "stages",
+    "required_skills"
+   ]
   }
  ]
 }

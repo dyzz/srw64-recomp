@@ -2152,7 +2152,7 @@
     {
       "key": "base:t00_00320",
       "source_sha256": "cc98aa48bc489cf73641d7f6a13d4f044bac122c5cf5f5c5de923ecf23ba4dfe",
-      "target": "Meikyo Shisui<END>",
+      "target": "Meikyou-Shisui<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -26540,7 +26540,7 @@
     {
       "key": "base:t00_04028",
       "source_sha256": "7f9e19fa9b2cde3a35348828a563d9dfaf69c520a3c22c5715c6b20dd571a8fc",
-      "target": "Meikyo Shisui<END>",
+      "target": "Meikyou-Shisui<END>",
       "review_status": "draft",
       "origin": "terms"
     },

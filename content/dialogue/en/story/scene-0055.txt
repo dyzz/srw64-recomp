@@ -1240,11 +1240,11 @@ all that’s left is the death in front of me... Rain...?)
 @36415 Schwarz · シュバルツ
 > 「明鏡止水の心よ。いいか、
 >  わだかまりや、やましさのない澄んだ心
-“It is the heart of Meikyo Shisui. Listen: a clear heart, free of lingering doubts
+“It is the heart of Meikyou-Shisui (lit. ‘a clear mirror and still water’). Listen: a clear heart, free of lingering doubts
 ---
 >  それが明鏡止水。
 >  それが人に、己を超えた力を
-and shame. That is Meikyo Shisui. It is what can grant a person
+and shame. That is Meikyou-Shisui. It is what can grant a person
 ---
 >  持たせることができる」
 power beyond themselves.”
@@ -1259,7 +1259,7 @@ power beyond themselves.”
 # 审校：全局：弯撇号／弯引号
 > 「そんなことはどうでもいい。よいかドモン、
 >  明鏡止水だ
-“That doesn’t matter. Listen, Domon, Meikyo Shisui.
+“That doesn’t matter. Listen, Domon, Meikyou-Shisui.
 ---
 >  それしかマスターアジアに
 >  勝つ方法はない。忘れるなよ」
@@ -1271,7 +1271,7 @@ It’s the only way to beat Master Asia. Don’t forget it.”
 
 @36419 Domon · ドモン
 > 「明鏡止水か……」
-“Meikyo Shisui, huh...”
+“Meikyou-Shisui, huh...”
 
 @36420 ???
 # 审校：全局：弯撇号／弯引号
@@ -1523,7 +1523,7 @@ Is that how you speak to your Master?!”
 # 审校：精读：术语统一、去破折号
 > 「……聞いてはもらえんようだな。
 >  明鏡止水……
-“...It seems you will not listen. Meikyo Shisui...
+“...It seems you will not listen. Meikyou-Shisui...
 ---
 >  曇りのない鏡のごとく、
 >  静かにたたえた水のごとき心
@@ -1685,7 +1685,7 @@ Look at you. Now, I shall snap your neck!!”
 “Domon... remember. That single instant...
 ---
 >  明鏡止水の一瞬を…………!」
-That single instant of Meikyo Shisui...!”
+That single instant of Meikyou-Shisui...!”
 
 @36490 Domon · ドモン
 > (父さん……母さん……

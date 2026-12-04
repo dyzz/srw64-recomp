@@ -2025,7 +2025,7 @@ But that time is not now.”
 # 审校：全局：弯撇号／弯引号
 > 「うむ、そのつもりだ。……ドモン、
 >  明鏡止水は自分のものに
-“Indeed, I intend to. ...Domon, it seems you’ve made the state of clear mind
+“Indeed, I intend to. ...Domon, it seems you’ve made Meikyou-Shisui
 ---
 >  できたようだな」
 your own.”
