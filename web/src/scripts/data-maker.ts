@@ -36,7 +36,13 @@ export function initDataMaker() {
   const lists = data as unknown as Record<Kind, Entry[]>;
   const byId = Object.fromEntries((['units', 'pilots', 'weapons'] as Kind[]).map((k) => [k, new Map(lists[k].map((e) => [e.id, e]))])) as Record<Kind, Map<number, Entry>>;
   const nameOf = (e: Entry) => e.name[lang] || (lang === 'ko' ? e.name.en : '') || e.name.ja;
-  const form = packageForm(root, text, locale, text.game);
+  // The oldest game that reads everything changed: a weapon's kind, requirement, upgrade
+  // type and lock from 0.5.3 on (an older game drops the whole file), a unit's move types
+  // from 0.5.4. The form keeps a newer requirement the package already had (0.5.4.1).
+  const since053 = ['attack', 'beam', 'post_move', 'parryable', 'terrain_at', 'requires', 'upgrade_type', 'locked'];
+  const needs = () => [...edits.units.values()].some((e) => 'move_types' in e) ? '0.5.4'
+    : [...edits.weapons.values()].some((e) => since053.some((k) => k in e)) ? '0.5.3' : text.game;
+  const form = packageForm(root, text, locale, needs);
 
   // Changes by kind and number: field -> value, as the file writes it (terrain by channel,
   // skills by key with null for none).
@@ -314,19 +320,6 @@ export function initDataMaker() {
   root.querySelector('[data-export]')!.addEventListener('click', () => {
     const m = form.manifest();
     if (typeof m === 'string') return say(exportStatus, m, true);
-    // A weapon's kind, requirement, upgrade type and lock are read from 0.5.3 on (an older game drops the whole file).
-    const since053 = ['attack', 'beam', 'post_move', 'parryable', 'terrain_at', 'requires', 'upgrade_type', 'locked'];
-    if ([...edits.weapons.values()].some((e) => since053.some((k) => k in e))) {
-      const g = /^>=\s*(\d+)\.(\d+)(?:\.(\d+))?$/.exec(String(m.manifest.game ?? ''));
-      const v = g ? [Number(g[1]), Number(g[2]), Number(g[3] ?? 0)] : [0, 0, 0];
-      if ((v[0] - 0 || v[1] - 5 || v[2] - 3) < 0) m.manifest.game = '>=0.5.3';
-    }
-    // A unit's move types are read from 0.5.4 on.
-    if ([...edits.units.values()].some((e) => 'move_types' in e)) {
-      const g = /^>=\s*(\d+)\.(\d+)(?:\.(\d+))?$/.exec(String(m.manifest.game ?? ''));
-      const v = g ? [Number(g[1]), Number(g[2]), Number(g[3] ?? 0)] : [0, 0, 0];
-      if ((v[0] - 0 || v[1] - 5 || v[2] - 4) < 0) m.manifest.game = '>=0.5.4';
-    }
     const { files: docs, problems } = files();
     if (problems.length) return say(exportStatus, text.fixFirst + problems.join(lang === 'en' || lang === 'ko' ? '; ' : '；'), true);
     if (!Object.keys(docs).length && !Object.keys(kept).length) return say(exportStatus, text.errEmpty, true);

@@ -202,6 +202,19 @@ class UnitMakerTests(unittest.TestCase):
         self.assertEqual(files["dialogue/names.json"]["units"], {"5": {"ja": "名前"}, "@z": {"ja": "Zテスト", "zh-Hans": "Z测试"}, "@wr": {"ja": "WRテスト"}})
         self.assertEqual(files["dialogue/names.json"]["unit"], {"ja": "部隊"})
 
+    def test_package_game_requirement(self):
+        # The makers' "game" requirement: raised to what the changes need, never lowered from
+        # a newer one the package had, four numbers included (0.5.4.1).
+        module = (ROOT / "web/src/scripts/mod-package.ts").as_uri()
+        got = run(f"const {{ packageForm }} = await import({json.dumps(module)});"
+                  "const fields = {}; const root = { querySelector: (sel) => { const k = /data-f=\"([^\"]+)\"/.exec(sel)[1]; return fields[k] ??= { value: '' }; } };"
+                  "const text = new Proxy({}, { get: (_, k) => String(k) });"
+                  "const one = (kept, need) => { const f = packageForm(root, text, 'en', () => need);"
+                  " f.fill({ id: 'a.b', version: '1.0.0', name: { en: 'x' }, license: 'CC0-1.0', ...(kept ? { game: kept } : {}) });"
+                  " return f.manifest().manifest.game; };"
+                  "console.log(JSON.stringify([one('>=0.5.4.1', '0.5.4'), one('>=0.5.4.1', '0.5.3'), one('>=0.5.2', '0.5.4'), one(null, '0.5.3'), one('>=0.5.5', '0.5.4')]));")
+        self.assertEqual(got, [">=0.5.4.1", ">=0.5.4.1", ">=0.5.4", ">=0.5.3", ">=0.5.5"])
+
     def test_problems(self):
         self.assertEqual(call("problems", MODEL), [])
         bad = json.loads(json.dumps(MODEL))
