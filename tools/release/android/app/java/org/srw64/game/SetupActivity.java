@@ -100,6 +100,9 @@ public class SetupActivity extends Activity {
                 if (!PlayerFolder.declined(this)) { askFolder(); return; }
             }
             Intent game = new Intent(this, SRW64Activity.class);
+            // RecompLauncher opens the game with RECOMPLAUNCHER=1 as an extra, its Android
+            // form of the variable it sets on PC (src/host/launcher_env.hpp).
+            if ("1".equals(getIntent().getStringExtra(SRW64Activity.LAUNCHER))) game.putExtra(SRW64Activity.LAUNCHER, "1");
             // Development: `adb shell am start ... --esa args a,b` passes extra host arguments.
             if (getIntent().hasExtra("args")) game.putExtra("args", getIntent().getStringArrayExtra("args"));
             if (getIntent().hasExtra("debug")) game.putExtra("debug", getIntent().getBooleanExtra("debug", false));

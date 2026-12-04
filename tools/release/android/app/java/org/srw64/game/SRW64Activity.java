@@ -33,6 +33,7 @@ import java.util.concurrent.TimeUnit;
 // The game: SDL3's Java glue loads SDL3, sdl2-compat (libSDL2.so) and libmain.so, then
 // runs the host's main with the arguments srw64.sh passes on Linux.
 public class SRW64Activity extends SDLActivity {
+    static final String LAUNCHER = "RECOMPLAUNCHER";
     // The host is not re-entrant and runs once per process; the launcher will not swap
     // the HD folder under it (SetupActivity.importHd).
     static volatile boolean running;
@@ -388,6 +389,9 @@ public class SRW64Activity extends SDLActivity {
             HostEnvironment.set("HOME", home.getPath());
             HostEnvironment.set("TMPDIR", getCacheDir().getPath());
             GraphicsGuard.prepare(this);
+            // Opened from RecompLauncher (SetupActivity passes it on): it installs and updates
+            // the game, so the game does not offer new versions (src/host/launcher_env.hpp).
+            if ("1".equals(getIntent().getStringExtra(LAUNCHER))) HostEnvironment.set(LAUNCHER, "1");
             // Development: `am start ... --ez debug true` opens the debug interface
             // (src/host/debug_server.cpp, tools/release/android/attach.py).
             if (getIntent().getBooleanExtra("debug", false)) {
