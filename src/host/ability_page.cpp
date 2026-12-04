@@ -55,7 +55,7 @@ constexpr unsigned pilot_count=100;
 constexpr uint32_t move_icons=0x801DC8F0,ability_table=0x801DC8FC,unknown_spirit=0x801DCE2C;
 constexpr unsigned ability_entries=16;
 constexpr uint16_t text_unit_names=0x20F,text_pilot_names=0x111E,text_pilot_full_names=0x1287,text_part_names=0x469,text_sizes=0x446,text_shield_yes=0x38F,text_shield_no=0x390,
-    text_spirits=0x3C9,text_special_skill=0xF1,text_unit_list_title=0xFD0,text_pilot_list_title=0xFD1,text_sub=0x1002,text_level=0xFE1,text_stat=0xFE7,
+    text_spirits=0x3C9,text_unit_list_title=0xFD0,text_pilot_list_title=0xFD1,text_sub=0x1002,text_level=0xFE1,text_stat=0xFE7,
     text_size=0x1003,text_repair=0x1004,text_abilities=0x1005,text_type=0x1006,text_move=0x1007,text_terrain=0xFF6,text_pilot_title=0x1008,text_morale=0x1009,text_next=0x100A,text_sp=0x100B,
     text_melee=0x100C,text_evade=0x100D,text_reaction=0x100E,text_ranged=0x1023,text_hit=0xFF4,text_skill=0x100F,text_spirits_title=0x1010,text_skills_title=0x1011;
 constexpr unsigned sound_move=0xB9,sound_confirm=0xB7,sound_cancel=0xB8;
@@ -515,7 +515,8 @@ json pilot_json(uint8_t* ram,recomp_context* ctx) {
     else if(skill_flags&0x40)skills.push_back(text(ram,uint16_t(0x42A+skill_level)));
     if((skill_flags&0x01) && read(ram,pilot+pilot_skill2,1))skills.push_back(text(ram,uint16_t(0x43C+read(ram,pilot+pilot_skill2,1))));
     if((skill_flags&0x02) && read(ram,pilot+pilot_skill3,1))skills.push_back(text(ram,uint16_t(0x406+read(ram,pilot+pilot_skill3,1))));
-    if(number==4 && call(ram,ctx,resident_func_800A4BB8))skills.push_back(text(ram,text_special_skill));
+    // 明鏡止水: the original's record is the song of that name (dialogue::meikyo_shisui).
+    if(number==4 && call(ram,ctx,resident_func_800A4BB8))skills.push_back(dialogue::meikyo_shisui(ram));
     std::string terrain;
     for(unsigned n=0;n<4;++n)terrain+=terrain_letter(read(ram,pilot+pilot_terrain+n,1));
     json page={{"screen","pilot"},{"pilot",p},{"unit",u},{"morale",read(ram,pilot+pilot_morale,2)},{"sp",read(ram,pilot+pilot_sp,2)},{"sp_max",read(ram,pilot+pilot_sp_max,2)},

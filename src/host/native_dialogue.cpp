@@ -1057,6 +1057,14 @@ std::shared_ptr<const Frame> presented_frame(uint64_t workload) {
 }
 
 namespace srw64::dialogue {
+// 明鏡止水, Domon's skill: the original names it with record 241, the song of that name
+// (the map's pilot window's skill column; the status pages' 800A4BB8 check),
+// and song titles stay Japanese in every language. Record 320, scene 39's title, is the
+// same four characters with a translation (2026-12-04, an English player's screenshot).
+// Read as a record, not as the chapter title, which a campaign may rename.
+constexpr uint16_t meikyo_song=241,meikyo_words=320;
+constexpr uint32_t game_mode=0x0015DA02,title_mode=7;
+std::string meikyo_shisui(const uint8_t* ram){return record_text(ram,localization::catalog(),meikyo_words);}
 std::string label_text(const uint8_t* ram,uint32_t label) {
     if(!enabled)return {};
     // As speaker_name, but a label may run past its 20 glyphs into the next slot:
@@ -1071,6 +1079,8 @@ std::string label_text(const uint8_t* ram,uint32_t label) {
     // terrain window's Plains. That one is translated when the label still shows it.
     const auto japanese=localization::find("ja");
     if(!japanese || guest_record_text(ram,*japanese,id)!=shown)return shown;
+    // The song itself is named only on the title's music pages.
+    if(id==meikyo_song && byte(ram,game_mode)!=title_mode)return meikyo_shisui(ram);
     return record_text(ram,localization::catalog(),id);
 }
 bool name_label(const uint8_t* ram,uint32_t label) {

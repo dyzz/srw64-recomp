@@ -16,6 +16,9 @@ std::string ui_text(const uint8_t* ram,uint16_t id);
 // catalog form (<BR> lines, <STOP> blank lines, <END>); Japanese is the entries' original
 // lines. Empty when no dialogue text file has the page. Any thread.
 std::string page_text(const std::string& locale,unsigned resource);
+// 明鏡止水, Domon's skill, in the reading language (the map's pilot window, the status
+// pages), game thread.
+std::string meikyo_shisui(const uint8_t* ram);
 // Original UI text (docs/native/native-ui-text.md), game thread. A label of the text
 // engine (a 0x34-byte slot of the pool at 8015CB00) in the reading language: the
 // record's translation while the label still shows that record's Japanese text, else
