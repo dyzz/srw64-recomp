@@ -6,7 +6,7 @@
 #include "mod_data.hpp"
 #include "librecomp/game.hpp"
 #include "dialogue_data.hpp"
-#include "dialogue_pages.hpp"
+#include "localization/dialogue_layers.hpp"
 #include "run_files.hpp"
 #include "battle_hud.hpp"
 #include "native_name_entry.hpp"
@@ -495,6 +495,7 @@ std::pair<std::map<std::string,size_t>,size_t> load_text() {
     // A text update (text_update.hpp) lies between the shipped text and the player's;
     // language packages' layers (mod_languages.hpp) between the update and the player's.
     const auto update=text_update::layer();
+    std::map<std::string,localization::dialogue_layers::Text> effective;
     // The languages that stand on no other first: a package's language starts from its
     // fallback's text, dialogue files and pages included; ours that stand on another (Korean
     // on English, docs/design/korean.md) from its shipped catalog, which has the fallback's
@@ -502,22 +503,27 @@ std::pair<std::map<std::string,size_t>,size_t> load_text() {
     std::vector<std::string> order;
     for(const bool stands:{false,true})
         for(const auto& [locale,shipped]:base_catalogs)if((localization::style(locale)!=locale)==stands)order.push_back(locale);
-    const auto files=[&](const std::string& locale)->std::vector<std::filesystem::path> {
-        return {text_bundled.empty()?text_bundled:text_bundled/locale,update?update->dialogue(locale):std::filesystem::path()};
-    };
     for(const auto& locale:order) {
         const auto& shipped=base_catalogs.at(locale);
         const auto fallback=localization::style(locale);
         const bool package=localization::is_package(locale);
         localization::Snapshot base=package?next.at(fallback)->as_locale(locale):update?update->apply(shipped):shipped;
-        // Prepared data has no files to read Hong Kong's own pages again (text_bundled empty).
-        if(fallback!=locale)stand_on(pages,prepared_pages,locale,fallback);
-        const auto layers=mod_languages::layers(locale);
-        std::vector<std::filesystem::path> roots;
+        localization::dialogue_layers::Text own;
+        bool legacy=false;
         if(!package) {
-            if(fallback!=locale)roots=files(fallback);
-            for(auto& root:files(locale))roots.push_back(std::move(root));
+            if(const auto* tables=dialogue_data::tables()) {
+                if(auto saved=localization::dialogue_layers::prepared(*tables,locale))own=std::move(*saved);
+                else {
+                    own=localization::dialogue_layers::legacy(*shipped,prepared_pages[locale]);
+                    legacy=fallback!=locale;
+                }
+            }
+            // A supplied bundle can restore exact ownership even with legacy prepared data.
+            if(!text_bundled.empty())own=localization::dialogue_text::load({text_bundled/locale},*base);
         }
+        std::vector<std::filesystem::path> roots;
+        if(update && !package)roots.push_back(update->dialogue(locale));
+        const auto layers=mod_languages::layers(locale);
         for(const auto& layer:layers) {
             // Labels only where ours has the label and the same {marks}, as a text update's.
             localization::Catalog::Table labels;
@@ -534,10 +540,13 @@ std::pair<std::map<std::string,size_t>,size_t> load_text() {
             base=base->with_translations(layer.entries,"mod:"+layer.package);
             roots.push_back(layer.folder);
         }
-        roots.push_back(text_overrides.empty()?text_overrides:text_overrides/locale);
-        auto result=localization::dialogue_text::load(roots,*base);
+        if(!text_overrides.empty())roots.push_back(text_overrides/locale);
+        auto result=localization::dialogue_layers::load(
+            fallback==locale?localization::dialogue_layers::Text{}:effective.at(fallback),own,roots,*base);
+        effective[locale]=result;
         for(auto problem:result.problems){problem.path=locale+"/"+problem.path;problems.push_back(std::move(problem));}
-        summary[locale]={{"entries",result.targets.size()},{"intro",result.intro.size()},{"files",result.files},{"problems",result.problems.size()}};
+        summary[locale]={{"entries",result.targets.size()},{"intro",result.intro.size()},{"files",result.files},{"problems",result.problems.size()},
+            {"legacy_ownership_pinned",legacy && text_bundled.empty()}};
         entries[locale]=result.targets.size();
         next[locale]=result.targets.empty()?base:base->with_translations(std::move(result.targets),"dialogue-text");
         for(auto& [key,value]:result.intro)pages[locale][key]=std::move(value);
@@ -548,9 +557,12 @@ std::pair<std::map<std::string,size_t>,size_t> load_text() {
     json listed=json::array();
     std::string report="SRW64 dialogue text report\n";
     if(update)report+="text update: r"+std::to_string(update->revision)+"\n";
-    for(const auto& [locale,row]:summary.items())
+    for(const auto& [locale,row]:summary.items()) {
+        if(row.at("legacy_ownership_pinned").get<bool>())
+            report+=locale+": legacy prepared dialogue pinned; regenerate data for exact fallback inheritance\n";
         report+=locale+": "+std::to_string(row.at("entries").get<size_t>())+" entries from "+std::to_string(row.at("files").get<unsigned>())+" files, "+
             std::to_string(row.at("problems").get<size_t>())+" problems\n";
+    }
     for(const auto& problem:problems) {
         listed.push_back({{"path",problem.path},{"line",problem.line},{"key",problem.key},{"message",problem.message}});
         report+=problem.path+":"+std::to_string(problem.line)+"  "+(problem.key.empty()?"-":problem.key)+"  "+problem.message+"\n";
@@ -918,7 +930,7 @@ void configure(const std::filesystem::path& directory) {
             if(name.starts_with(intro))page_texts[name.substr(intro.size())]=*table;
         prepared_pages=page_texts;
     }
-    if(!dialogue_data::tables() || text_update::layer() || !mod_languages::layers_empty()) {
+    { // Always load: player overrides also apply to prepared data without updates or MODs.
         const auto [entries,problems]=load_text();
         localization::activate(localization::find(localization::snapshot()->locale));
         if(problems)announce_text(entries,problems);

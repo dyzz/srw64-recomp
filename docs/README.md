@@ -24,6 +24,7 @@
 | 原版怎么读手柄、每个键在每个画面里做什么（重映射前先看） | [原版按键绑定](gameplay/original-controls.md) |
 | 翻译名称、界面标签与系统提示（词条表） | [数据文本汉化](native/localization-terms.md) |
 | 修改或翻译剧情与战斗台词（纯文本，玩家可改） | [台词文本文件](guide/dialogue-text.md) |
+| [多语言台词叠加](design/dialogue-layering.md) | 桌面／准备数据的来源保留、旧格式兼容、离线回归与 Switch 验收 |
 | 做音乐替换或战斗语音 MOD：包格式与歌号、人物、台词记录号对应表 | [音乐与战斗语音 MOD](guide/audio-mods/README.md) |
 | 给原版关卡加剧情事件（人物加入、改分支）：写法与场景号对照表 | [剧情 MOD](guide/story-mods/README.md) |
 | 加一种阅读语言或改现有语言的文字：翻译流程、规则清单与韩文专名表 | [语言包 MOD](guide/language-mods/README.md) |

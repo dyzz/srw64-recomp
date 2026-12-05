@@ -6,6 +6,8 @@
 // Layout, little-endian: "SRW64ST1", u32 table count; per table: u32 name length, the name,
 // u32 entry count, then per entry: u32 key length, the key, u32 value length, the value.
 // Entries are in key order. Names: "source", "entries/<locale>", "intro/<locale>".
+// Optional "dialogue-own/{entries,intro,source}/<locale>" preserve unmerged dialogue
+// provenance and values (dialogue_layers.hpp). Missing in legacy prepared data.
 #include <cstdint>
 #include <cstring>
 #include <map>
