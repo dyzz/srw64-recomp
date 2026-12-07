@@ -14,6 +14,9 @@ bool event(SDL_Event&);
 uint32_t touch_buttons();
 // The Controls page waits for the next key or button to bind: the host's own keys stand aside.
 bool capturing_input();
+// Esc on the game picture: the next update asks whether to quit (the same question as the
+// settings window's Quit button) instead of the window closing at once.
+void ask_quit();
 void shutdown();
 void render_init(plume::RenderInterface*, plume::RenderDevice*);
 // layer: -1 every page; 0 those that belong to the game picture, drawn before a RetroArch

@@ -2128,7 +2128,16 @@ void srw64_update_window(void*) {
            SDL_GetKeyboardFocus()==window && !(event.key.keysym.mod & (KMOD_GUI|KMOD_ALT|KMOD_CTRL)))
             srw64::dialogue::request_reload();
 #endif
-        if (event.type == SDL_QUIT || (event.type==SDL_WINDOWEVENT && event.window.event==SDL_WINDOWEVENT_CLOSE && event.window.windowID==SDL_GetWindowID(window)) || (!editing_name && event.type == SDL_KEYDOWN && event.key.keysym.sym == SDLK_ESCAPE && SDL_GetKeyboardFocus() == window)) {
+        const bool escape = !editing_name && event.type == SDL_KEYDOWN && event.key.keysym.sym == SDLK_ESCAPE && SDL_GetKeyboardFocus() == window;
+#ifdef SRW64_NATIVE_DIALOGUE
+        // Esc on the game picture asks first: players reached for it to back out of the
+        // original's menus and lost the game (2026-12-07). Our pages took it above.
+        if (escape) {
+            if (!event.key.repeat) srw64::ui::ask_quit();
+            continue;
+        }
+#endif
+        if (event.type == SDL_QUIT || (event.type==SDL_WINDOWEVENT && event.window.event==SDL_WINDOWEVENT_CLOSE && event.window.windowID==SDL_GetWindowID(window)) || escape) {
 #ifdef __SWITCH__
             if (event.type == SDL_WINDOWEVENT && event.window.event == SDL_WINDOWEVENT_CLOSE)
                 switch_window_close_requested = true;

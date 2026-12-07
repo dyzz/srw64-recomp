@@ -226,6 +226,10 @@ bool quick_load_ask_open{};
 // The question before a return to the title screen (quick_load.hpp): the same entries ask it.
 bool title_return_ask_open{};
 bool quit_ask_open{};
+// Esc on the game picture (ask_quit, the window thread's event loop): ask on the next update.
+std::atomic_bool quit_asked{};
+// The question came from the game picture: cancelling it goes back to the game, not to the settings.
+bool quit_from_game{};
 // A page of the site's unit MOD maker asking to link to the game (web_link.hpp): the
 // question, its request and where the page is.
 bool web_link_ask_open{};
@@ -6241,6 +6245,7 @@ void choose(const std::string& id) {
         settings_open=true;settings_stamp.clear();settings_release.hold();input.clear();return;
     }
     if(id=="quit-ask") {
+        quit_from_game=false;
         viewer_open=false;library_open=false;mod_open=false;stage_open=false;update_ask_open=false;title_return_ask_open=false;quick_load_ask_open=false;quit_ask_open=true;
         settings_open=true;settings_stamp.clear();settings_release.hold();input.clear();return;
     }
@@ -6250,7 +6255,8 @@ void choose(const std::string& id) {
     }
     if(id.starts_with("quit:") || (quit_ask_open && id=="settings-close")) {
         quit_ask_open=false;
-        if(id=="quit:yes"){debug_ui::close_game_window();physical_held=held();settings_open=false;return;}
+        const bool back_to_game=quit_from_game;quit_from_game=false;
+        if(id=="quit:yes" || back_to_game){if(id=="quit:yes")debug_ui::close_game_window();physical_held=held();settings_open=false;return;}
         settings_stamp.clear();settings_built=-1;settings_focus="quit-ask";settings_release.hold();input.clear();return;
     }
     if(id.starts_with("title-return:") || (title_return_ask_open && id=="settings-close")) {
@@ -7542,6 +7548,7 @@ void sync() {
     }
     if((funds_editing=="intermission" && !intermission_page::state().value("visible",false)) || (funds_editing=="upgrade" && !upgrade_page::state().value("visible",false)))funds_editing.clear();
     if(title_row::take_chosen() && !settings_open)choose("title-return-ask");
+    if(quit_asked.exchange(false) && !settings_open){choose("quit-ask");quit_from_game=true;}
     parts.mark("input");
     image_drain();parts.mark("drain");prefetch_map_art();
     parts.mark("art");
@@ -8016,6 +8023,7 @@ std::string perf_line(){
         ui_times.updates,ui_times.update_wait,ui_times.update_work,ui_times.update_max,ui_times.draws,ui_times.draw_wait,ui_times.draw_work,ui_times.draw_max);
     ui_times=UiTimes{};return text;}
 bool capturing_input(){return !capture.queue.empty();}
+void ask_quit(){quit_asked=true;}
 uint32_t touch_buttons() {
     // Only the UI thread writes the pulse. A polling reader clearing an expired
     // pulse could erase a new tap between its mask and deadline publications.
