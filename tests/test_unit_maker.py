@@ -202,6 +202,7 @@ class UnitMakerTests(unittest.TestCase):
         self.assertEqual(files["dialogue/names.json"]["units"], {"5": {"ja": "名前"}, "@z": {"ja": "Zテスト", "zh-Hans": "Z测试"}, "@wr": {"ja": "WRテスト"}})
         self.assertEqual(files["dialogue/names.json"]["unit"], {"ja": "部隊"})
 
+    @unittest.skipUnless((ROOT / "web/node_modules/fflate").is_dir(), "web/node_modules is not installed")
     def test_package_game_requirement(self):
         # The makers' "game" requirement: raised to what the changes need, never lowered from
         # a newer one the package had, four numbers included (0.5.4.1).
