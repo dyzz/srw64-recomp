@@ -23,11 +23,13 @@ int main() {
     assert(keys({scancode::W, scancode::S, scancode::A, scancode::D}) == 0xF0000u);
     assert(keys({scancode::Z}) == 0 && keys({scancode::X}) == 0 && keys({scancode::Space}) == 0 && keys({scancode::Escape}) == 0);
     // The keyboard binds what the controller binds, Z on neither; the quick load (F9), the
-    // return to the title (F10) and the screenshot (F12, Print Screen) have no controller
-    // button yet.
+    // return to the title (F10), the screenshot (F12, Print Screen) and the pause (P) have no
+    // controller button yet.
     for (size_t i = 0; i < action_count; ++i)
-        if (Action(i) != Action::QuickLoad && Action(i) != Action::TitleReturn && Action(i) != Action::Screenshot)
+        if (Action(i) != Action::QuickLoad && Action(i) != Action::TitleReturn && Action(i) != Action::Screenshot &&
+            Action(i) != Action::Pause)
             assert(defaults.keys[i].empty() == defaults.pads[i].empty());
+    assert(keys({scancode::P}) == pad_pause && defaults.pads[size_t(Action::Pause)].empty());
     assert(keys({scancode::F9}) == pad_quick_load && defaults.pads[size_t(Action::QuickLoad)].empty());
     assert(keys({scancode::F12}) == pad_screenshot && keys({scancode::PrintScreen}) == pad_screenshot);
     assert(defaults.pads[size_t(Action::Screenshot)].empty());

@@ -37,6 +37,7 @@
 #include "game_frame.hpp"
 #include "frame_rate.hpp"
 #include "big_cores.hpp"
+#include "game_pause.hpp"
 #include "game_speed.hpp"
 #include "wide_map.hpp"
 #include "notices.hpp"
@@ -248,7 +249,8 @@ uint32_t pad_mask(const std::string& text) {
         {"menu",0x1000},{"up",0x800},{"down",0x400},{"left",0x200},{"right",0x100},{"l1",0x20},{"r1",0x10},
         {"rs_up",8},{"rs_down",4},{"rs_left",2},{"rs_right",1},
         {"ls_up",1u<<16},{"ls_down",1u<<17},{"ls_left",1u<<18},{"ls_right",1u<<19},
-        {"view",input::pad_view},{"l2",input::pad_l2},{"r2",input::pad_r2}};
+        {"view",input::pad_view},{"l2",input::pad_l2},{"r2",input::pad_r2},
+        {"pause",input::pad_pause}};  // no Deck button: P on the keyboard
     uint32_t mask=0;
     size_t start=0;
     while(start<=text.size()) {
@@ -287,6 +289,7 @@ json status(const json& params) {
         {"aspect",settings::wide_picture()?"auto":"4:3"},{"picture_width",frame::picture_width.load()},
         {"frame_lists",frame_rate::lists.load()},{"presents",frame_rate::presents.load()},{"rt64_original_rate",frame_rate::original_rate.load()},{"lists_without_rate",frame_rate::lists_without_rate.load()},{"audio_stats",[]{const auto a=srw64_audio_stats();return json{{"rate",a.rate},{"queues",a.queues},{"queued_before_frames",a.queued_before_frames},{"asks",a.asks},{"asked_queue_frames",a.asked_queue_frames},{"told_frames",a.told_frames},{"told_capped",a.told_capped},{"empty",a.empty},{"gaps",std::vector<uint64_t>(std::begin(a.gaps),std::end(a.gaps))}};}()},{"present_steps",{frame_rate::present_steps[0].load(),frame_rate::present_steps[1].load(),frame_rate::present_steps[2].load(),frame_rate::present_steps[3].load()}},{"present_gaps",{frame_rate::present_gaps[0].load(),frame_rate::present_gaps[1].load(),frame_rate::present_gaps[2].load(),frame_rate::present_gaps[3].load(),frame_rate::present_gaps[4].load()}},
         {"game_speed",{{"double",settings::game_speed_double()},{"level",game_speed::level.load()},{"top",game_speed::top_level()},{"running",game_speed::running.load()}}},
+        {"paused",game_pause::on()},
         {"draw_skip",{{"slow",draw_skip::slow.load()},{"every",draw_skip::every.load()},{"skipped",draw_skip::skipped.load()},{"holds",draw_skip::holds.load()}}},
 #ifdef __ANDROID__
         {"big_cores",{{"mode",big_cores::mode()},{"on",big_cores::on.load()},{"bound",big_cores::bound.load()},{"released",big_cores::released.load()}}},

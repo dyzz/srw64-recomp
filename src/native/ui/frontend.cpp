@@ -31,6 +31,7 @@
 #include "map_movie.hpp"
 #include "stage_info.hpp"
 #include "quick_load.hpp"
+#include "game_pause.hpp"
 #include "autosave.hpp"
 #include "title_row.hpp"
 #include "text_wrap.hpp"
@@ -1046,14 +1047,25 @@ bool held();
 void choose(const std::string& id);
 void touch_edit_size(unsigned percent,Rml::Element* slider);
 bool touch_edit_on();
-// The next game speed (game_speed.hpp): the Speed button, the phone's speed button step
-// 1x, 2x (3x, 4x with the 120 Hz scheduler) and back to 1x. A small tag in the top left
-// says which for a moment (speed_sync; user: the banner was too big).
+// A small tag in the top left for a moment (speed_sync; user: the banner was too big): the
+// game speed after the Speed button, the pause after the Pause key. KEY: its UI text.
 bool speed_toast_pending=false;
+std::string speed_toast_key;
+void corner_toast(std::string key){speed_toast_key=std::move(key);speed_toast_pending=true;}
+// The next game speed (game_speed.hpp): the Speed button, the phone's speed button step
+// 1x, 2x (3x, 4x with the 120 Hz scheduler) and back to 1x.
 void toggle_speed() {
     const unsigned next=settings::game_speed_level()+1;
-    settings::set_game_speed_level(next>settings::game_speed_top()?1:next);
-    speed_toast_pending=true;
+    const unsigned level=next>settings::game_speed_top()?1:next;
+    settings::set_game_speed_level(level);
+    corner_toast("speed_notice_"+std::to_string(level)+"x");
+}
+// The game stands still and goes on (game_pause.hpp, issue #35). Its tag goes after 1.5 s,
+// so a screenshot of the still picture has nothing over it.
+void toggle_pause() {
+    const bool on=!game_pause::on();
+    game_pause::set(on);
+    corner_toast(on?"pause_notice_on":"pause_notice_off");
 }
 void battle_buttons(uint32_t pressed,bool tab=false);
 struct Actions : Rml::EventListener {
@@ -1593,7 +1605,7 @@ constexpr ControlRow control_rows[]={
     {"a",Action::A},{"b",Action::B},{"start",Action::Start},{"l",Action::L},{"r",Action::R},
     {"aux_left",Action::AuxLeft},{"aux_right",Action::AuxRight},{"c_left",Action::CLeft},{"c_up",Action::CUp},{"c_down",Action::CDown},{"c_right",Action::CRight},
     {"animation",Action::Animation},{"settings",Action::Settings},{"language",Action::Language},{"images",Action::Images},{"speed",Action::Speed},
-    {"quick_load",Action::QuickLoad},{"title_return",Action::TitleReturn},{"screenshot",Action::Screenshot},{"d_up",Action::DUp},{"d_down",Action::DDown},{"d_left",Action::DLeft},{"d_right",Action::DRight},{"z",Action::Z}};
+    {"quick_load",Action::QuickLoad},{"title_return",Action::TitleReturn},{"screenshot",Action::Screenshot},{"pause",Action::Pause},{"d_up",Action::DUp},{"d_down",Action::DDown},{"d_left",Action::DLeft},{"d_right",Action::DRight},{"z",Action::Z}};
 void start_capture(const std::string& id) {
     for(const auto& row:control_rows)if(id==row.id) {
         capture=Capture{};
@@ -6786,7 +6798,7 @@ void fps_sync() {
     if(stamp!=fps_stamp){document_close(fps_doc);fps_stamp=stamp;if(!fps_window.text.empty())fps_doc=document("<div id='fps'>"+escape(fps_window.text)+"</div>",false,true);++fps_changes;}
     if(fps_doc)fps_doc->PullToFront();
 }
-// The 2x switch's tag, 1.5 s after each toggle. The phone's own 2x button shows the state.
+// The corner tag (corner_toast), 1.5 s after each toggle. The phone's own 2x button shows the state.
 Rml::ElementDocument* speed_doc{};
 std::string speed_stamp;
 double speed_toast_until=0;
@@ -6795,7 +6807,7 @@ void speed_sync() {
     const double now=system.GetElapsedTime();
     if(speed_toast_pending){speed_toast_pending=false;speed_toast_until=now+1.5;}
     const bool shown=now<speed_toast_until && !touch_active();
-    const std::string text=shown?localization::catalog().ui("speed_notice_"+std::to_string(settings::game_speed_level())+"x"):std::string();
+    const std::string text=shown && !speed_toast_key.empty()?localization::catalog().ui(speed_toast_key):std::string();
     const std::string stamp=text+frame_stamp();
     if(stamp!=speed_stamp){document_close(speed_doc);speed_stamp=stamp;if(!text.empty())speed_doc=document("<div id='speed-toast'>"+escape(text)+"</div>",false,true);}
     if(speed_doc)speed_doc->PullToFront();
@@ -7403,6 +7415,7 @@ std::vector<app_menu::Menu> menu_bar(const auto& language){
     std::vector<Item> tools{
         {"screenshot",language->ui("menu_screenshot"),bound_key(bindings,input::Action::Screenshot)},
         {"speed",language->ui("menu_speed"),bound_key(bindings,input::Action::Speed),"",0,settings::game_speed_double()},
+        {"pause",language->ui("menu_pause"),bound_key(bindings,input::Action::Pause),"",0,game_pause::on()},
         {},
         {"stage-info",language->ui("stage_info_title"),bound_key(bindings,input::Action::Animation),"",0,bool(stage_open),stage},
         {"quick-load",language->ui("menu_quick_load"),bound_key(bindings,input::Action::QuickLoad),"",0,false,quick_load::usable() && !settings_open},
@@ -7510,7 +7523,7 @@ void sync() {
         // The host's buttons, from the controller or keys bound to them (the keyboard state
         // holds both): the settings window, the next language, Original / HD.
         static uint32_t host_before=0;
-        const uint32_t host_now=srw64_keyboard_state()&(input::pad_view|input::pad_language|input::pad_images|input::pad_speed|input::pad_animation|input::pad_quick_load|input::pad_title_return);
+        const uint32_t host_now=srw64_keyboard_state()&(input::pad_view|input::pad_language|input::pad_images|input::pad_speed|input::pad_animation|input::pad_quick_load|input::pad_title_return|input::pad_pause);
         const uint32_t host_pressed=host_now&~host_before;host_before=host_now;
         const bool view_pressed=host_pressed&input::pad_view;
         // Page requests stay null until their page first reports.
@@ -7533,6 +7546,9 @@ void sync() {
             shown(battle_request) || shown(intermission_request) || shown(upgrade_request) || shown(parts_request) || shown(ability_request) ||
             shown(swap_request) || shown(save_request) || shown(title_request);
         if(!capturing && !page_up && (host_pressed&input::pad_speed))toggle_speed();
+        // The pause: over the game's own screens only (our pages wait for the player anyway);
+        // it ends wherever it was started.
+        if(!capturing && (host_pressed&input::pad_pause) && (game_pause::on() || !page_up))toggle_pause();
         // The quick load's key (F9): the same question as its touch key and the stage info page's button.
         if(!capturing && !settings_open && (host_pressed&input::pad_quick_load))choose("quick-load-ask");
         if(!capturing && !settings_open && (host_pressed&input::pad_title_return))choose("title-return-ask");
@@ -7566,6 +7582,7 @@ void sync() {
         else if(id=="images")presentation::image_mode.toggle();
         else if(id=="screenshot")srw64_request_screenshot();
         else if(id=="speed")toggle_speed();
+        else if(id=="pause")toggle_pause();
         else if(id=="stage-info")choose(stage_open?"settings-close":"stage-info-open");
         else if(id=="quick-load")choose("quick-load-ask");
         else if(id=="title-return")choose("title-return-ask");

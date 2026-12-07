@@ -18,6 +18,7 @@
 #include "frame_rate.hpp"
 #include "stall_watchdog.hpp"
 #include "big_cores.hpp"
+#include "game_pause.hpp"
 #include "game_speed.hpp"
 #include "wide_map.hpp"
 #include "native_marker.hpp"
@@ -969,6 +970,16 @@ public:
     }
     void send_dummy_workload(uint32_t) override {}
     void update_screen() override {
+        // Paused (game_pause.hpp): no new picture comes, and RT64 presents only a changed
+        // screen. The last present again, as RT64's own debugger pause does (State::updateScreen),
+        // so the UI drawn over it and the screenshot key, both taken at a present, go on.
+        if (srw64::game_pause::on() && app->presentQueue) {
+            app->presentQueue->waitForPresentId(app->state->presentId);
+            app->presentQueue->waitForIdle();
+            app->state->advancePresent(app->presentQueue->presents[app->presentQueue->previousWriteCursor()], true);
+            app->presentQueue->repeatLastPresent();
+            return;
+        }
 #ifdef __ANDROID__
         const auto t0 = Timing::clock::now();
         app->updateScreen();

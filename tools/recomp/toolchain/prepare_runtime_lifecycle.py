@@ -147,9 +147,21 @@ def adapt_events(source: str) -> str:
     on the VI ticks the host allows (in 2x every other one), so a frame drawn every second
     tick shows every second tick, not after one or three as the GPU's finish falls.
     A frame the host left undrawn (src/host/draw_skip.hpp) latches when the game swaps,
-    so the next one need not wait for a tick; both latches take the message lock."""
+    so the next one need not wait for a tick; both latches take the message lock.
+
+    The pause (src/host/game_pause.hpp): the screen goes on being updated every VI, but the
+    game gets no VI or audio interrupt and the host no VI callback while it lasts."""
     source = ('#include <cstdint>\nextern "C" bool srw64_vi_latch(uint64_t tick);\n'
-              'extern "C" bool srw64_vi_swap_now();\n' + source)
+              'extern "C" bool srw64_vi_swap_now();\nextern "C" bool srw64_game_paused();\n' + source)
+    source = replace_once(source,
+        "        // If the game has started, handle sending VI and AI events.\n"
+        "        if (ultramodern::is_game_started()) {\n",
+        "        // If the game has started, handle sending VI and AI events (none while paused).\n"
+        "        const bool srw64_paused = srw64_game_paused();\n"
+        "        if (ultramodern::is_game_started() && !srw64_paused) {\n")
+    source = replace_once(source,
+        "        if (events_callbacks.vi_callback != nullptr) {\n",
+        "        if (events_callbacks.vi_callback != nullptr && !srw64_paused) {\n")
     source = replace_once(source,
         "    events_context.vi.get_next_state()->framebuffer = frameBufPtr;\n}\n",
         "    events_context.vi.get_next_state()->framebuffer = frameBufPtr;\n"

@@ -1,5 +1,6 @@
 #include "quick_load.hpp"
 #include "battle_page.hpp"
+#include "game_pause.hpp"
 #include "guest_memory.hpp"
 #include "notices.hpp"
 #include "save_store.hpp"
@@ -98,8 +99,9 @@ Saved saved() {
     s.funds=uint32_t(u16(at+0xC))<<16|u16(at+0xE);
     return s;
 }
-void request(){asked=true;}
-void request_title(){asked_title=true;}
+// Both need the game to run: a pause ends (game_pause.hpp).
+void request(){game_pause::set(false);asked=true;}
+void request_title(){game_pause::set(false);asked_title=true;}
 
 void frame(uint8_t* ram) {
     std::lock_guard lock(mutex);

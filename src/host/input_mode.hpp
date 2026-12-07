@@ -33,4 +33,6 @@ inline constexpr uint32_t pad_quick_load = 1u << 28;
 inline constexpr uint32_t pad_title_return = 1u << 29;
 // A screenshot to screenshots/ in the user folder (graphics.cpp; F12 and Print Screen).
 inline constexpr uint32_t pad_screenshot = 1u << 30;
+// The game paused and going on again (game_pause.hpp; P).
+inline constexpr uint32_t pad_pause = 1u << 31;
 }

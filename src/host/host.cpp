@@ -81,6 +81,7 @@
 #include "native_intro.hpp"
 #include "touch_scene.hpp"
 #include "stage_info.hpp"
+#include "game_pause.hpp"
 #include "game_speed.hpp"
 #include "sched_rate.hpp"
 #include "stall_watchdog.hpp"
@@ -470,6 +471,9 @@ bool srw64_overlay_loading() { return overlay_loading.load(); }
 extern "C" bool srw64_vi_latch(uint64_t tick) { return srw64::sched_rate::latch(srw64_rdram, tick); }
 // The swap after a display list left undrawn latches at once (draw_skip.hpp, runtime events.cpp).
 extern "C" bool srw64_vi_swap_now() { return srw64::draw_skip::swap_now.exchange(false); }
+// The VI thread sends the game nothing while it is paused (game_pause.hpp).
+// Not once the game is closing: its threads must run to their end.
+extern "C" bool srw64_game_paused() { return srw64::game_pause::on() && !::exited; }
 
 // Debug interface hooks (debug_server.cpp): a button pulse that starts now
 // rather than at the next control-file poll, and a quit reported like SRWQ1.

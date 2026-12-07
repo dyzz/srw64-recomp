@@ -124,7 +124,7 @@ inline constexpr ActionToken action_tokens[] = {
     {"Settings", {Action::Settings}, 1, {}, 0}, {"AuxL", {Action::AuxLeft}, 1, {}, 0}, {"AuxR", {Action::AuxRight}, 1, {}, 0},
     {"Anim", {Action::Animation}, 1, {}, 0}, {"Lang", {Action::Language}, 1, {}, 0}, {"Images", {Action::Images}, 1, {}, 0},
     {"Speed", {Action::Speed}, 1, {}, 0}, {"QuickLoad", {Action::QuickLoad}, 1, {}, 0},
-    {"TitleReturn", {Action::TitleReturn}, 1, {}, 0}, {"Screenshot", {Action::Screenshot}, 1, {}, 0},
+    {"TitleReturn", {Action::TitleReturn}, 1, {}, 0}, {"Screenshot", {Action::Screenshot}, 1, {}, 0}, {"Pause", {Action::Pause}, 1, {}, 0},
     {"DPad", {Action::DUp, Action::DDown, Action::DLeft, Action::DRight}, 4, same(0xE830), 0xE849},
     {"DUpDown", {Action::DUp, Action::DDown}, 2, same(0xE835), 0},
     {"DLeftRight", {Action::DLeft, Action::DRight}, 2, same(0xE836), 0},
