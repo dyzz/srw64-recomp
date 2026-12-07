@@ -389,6 +389,10 @@ bool get_input(int port, uint16_t* buttons, float* x, float* y) {
     *buttons = srw64::intro::input(*buttons);
     *buttons = srw64::mini_stage::input(*buttons);
     *buttons = srw64::dialogue::input(*buttons);
+    // START pauses in the battle animation (game_pause.hpp): the game does not get it there.
+    if (srw64_rdram)
+        *buttons = srw64::game_pause::start_filter(srw64::guest::read(srw64_rdram, srw64::game_pause::game_mode, 1),
+                                                   srw64::battle_viewer::busy(), *buttons);
     // A running quick load presses Z + START itself, last: the settings window's release
     // gate above would hold its buttons back as keys never let go (quick_load.hpp).
     *buttons = uint16_t(srw64::quick_load::filter_input(*buttons));

@@ -7549,6 +7549,15 @@ void sync() {
         // The pause: over the game's own screens only (our pages wait for the player anyway);
         // it ends wherever it was started.
         if(!capturing && (host_pressed&input::pad_pause) && (game_pause::on() || !page_up))toggle_pause();
+        // START in the battle animation (game_pause.hpp start_filter): alone, on its press.
+        {
+            static bool start_before=false;
+            const uint32_t all=srw64_keyboard_state();
+            const bool start_now=(all&game_pause::start_button)!=0;
+            const bool alone=!(all&(game_pause::start_combination|input::pad_l2|input::pad_r2));
+            if(start_now && !start_before && alone && !capturing && !page_up && game_pause::start_pauses.load())toggle_pause();
+            start_before=start_now;
+        }
         // The quick load's key (F9): the same question as its touch key and the stage info page's button.
         if(!capturing && !settings_open && (host_pressed&input::pad_quick_load))choose("quick-load-ask");
         if(!capturing && !settings_open && (host_pressed&input::pad_title_return))choose("title-return-ask");
