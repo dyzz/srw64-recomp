@@ -24,6 +24,9 @@ NATIVE_HOOKS = {
     "load_000AB160_func_801C8AB4": "srw64_original_return_to_map",
     "load_000AB160_func_801D5064": "srw64_original_battle_confirm_step",
     "load_000AB160_func_801D5294": "srw64_original_battle_response_step",
+    # The original confirmation builds its cards here, a frame before its first step: the
+    # native pages clear them at once (battle_page.cpp built, issue #36).
+    "load_000AB160_func_801D4CCC": "srw64_original_battle_screen_build",
     # The animation-off presentation's round queue (src/host/map_miss.hpp): misses the
     # original drops are queued and shown.
     "load_000AB160_func_801FCA78": "srw64_original_map_rounds",

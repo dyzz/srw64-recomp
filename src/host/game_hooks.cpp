@@ -384,6 +384,10 @@ uint32_t srw64_battle_figure(uint8_t* ram,uint32_t shown) {
     srw64::ui_text::real_figure(true,real>0xFFFF?real:0);
     return std::min<uint32_t>(real,0xFFFF);
 }
+void load_000AB160_func_801D4CCC(uint8_t* ram,recomp_context* ctx) {
+    srw64_original_battle_screen_build(ram,ctx);
+    if(srw64_game_hooks.battle_built)srw64_game_hooks.battle_built(ram,ctx);
+}
 void load_000AB160_func_801D5064(uint8_t* ram,recomp_context* ctx) {
     srw64::game_speed::menu_step();
     if(!srw64_game_hooks.battle_step || !srw64_game_hooks.battle_step(ram,ctx,1))srw64_original_battle_confirm_step(ram,ctx);

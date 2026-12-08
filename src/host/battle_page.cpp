@@ -163,6 +163,22 @@ json combatant(uint8_t* copy,recomp_context* ctx,const rule_probe::Combatant& a,
         {"ammo",a.weapon?int(int8_t(read(copy,a.weapon+0xB,1))):-1},{"en_cost",read(copy,a.weapon+0xD,1)},
         {"morale_required",read(copy,a.weapon+0xE,1)}};
 }
+// Whether a native page takes this exchange: not the original style, and not a forced or
+// scripted battle or an AI-vs-AI exchange, which keep the original flow.
+bool page_takes(const uint8_t* ram,const rule_probe::Combatant& a,const rule_probe::Combatant& d) {
+    return settings::battle_ui()!=settings::BattleUi::Original && !(a.side!=0 && d.side!=0) && read(ram,0x802279E8,1)==0 && valid(a.unit,0x54) && valid(d.unit,0x54);
+}
+// 801D4CCC has just built the original confirmation: its cards, and on an enemy's attack the
+// response menu. Its first step, where the page opens, comes a frame later, and that frame
+// was drawn with the original cards: they showed through the page's first frame every time
+// an enemy attacked (issue #36, 0.5.4.1 on Windows). They are cleared here, before any frame
+// is drawn with them. Also after its redraws (801D5294 on evade/defend, 801D5404 on a new
+// counter weapon).
+void built(uint8_t* ram,recomp_context* ctx) {
+    if(leaving(ram) || !page_takes(ram,combat_preview::participant(ram,0),combat_preview::participant(ram,1)))return;
+    auto cleanup=*ctx;resident_func_8009DB8C(ram,&cleanup);
+    if(std::unique_lock lock(mutex,std::try_to_lock);lock && log){log<<json{{"kind","built"},{"vi",srw64_current_vi()}}.dump()<<'\n';log.flush();}
+}
 bool step(uint8_t* ram,recomp_context* ctx,unsigned mode) {
     screen_vi=srw64_current_vi();frames_without_step=0;
     // The original's Z+START (the quick load presses it) fades the map out while this screen
@@ -174,11 +190,11 @@ bool step(uint8_t* ram,recomp_context* ctx,unsigned mode) {
         return true;
     }
     const auto a=combat_preview::participant(ram,0),d=combat_preview::participant(ram,1);
+    const auto style=settings::battle_ui();
     // Forced/scripted battles and AI-vs-AI exchanges retain their original flow.
     if((a.side!=0 && d.side!=0) || read(ram,0x802279E8,1)!=0 || !valid(a.unit,0x54) || !valid(d.unit,0x54))return false;
     const auto language=localization::snapshot();localization::Scope language_scope(language);
     std::unique_lock lock(mutex);
-    const auto style=settings::battle_ui();
     if(!current.value("visible",false) && style==settings::BattleUi::Original) {
         // Original confirmation, plus one addition: C-down, or the animation button
         // (input_bindings.hpp, Y on the Deck), toggles the battle animation (8015DDA8 & 4
@@ -202,6 +218,8 @@ bool step(uint8_t* ram,recomp_context* ctx,unsigned mode) {
         const uint32_t pilot=valid(unit,0x54)?read(ram,unit+0x38,4):0;
         if(d.handle>=0x42 && d.handle<0x60 && !(read(ram,entry+1,1)&0x80) && valid(pilot,0x4C) && read(ram,pilot+9,1)!=0) {
             invoke(ram,ctx,0x801D51A8);record("plan-response");
+            // The menu it built is the original's too.
+            auto cleanup=*ctx;resident_func_8009DB8C(ram,&cleanup);
             return true;
         }
     }
@@ -389,7 +407,7 @@ void configure(const std::filesystem::path& directory) {
     if(const char* v=std::getenv("SRW64_NATIVE_BATTLE_UI");v && std::string_view(v)=="0")return;
     if(!dialogue_data::document())return; // Legacy unprofiled runs keep the original UI.
     if(!dialogue_data::battle_assets().empty())art=dialogue_data::battle_assets();
-    srw64::open_run_log(log,directory/"battle-page-events.jsonl");srw64_game_hooks.battle_step=step;srw64_game_hooks.battle_spirit_return=return_from_spirit;
+    srw64::open_run_log(log,directory/"battle-page-events.jsonl");srw64_game_hooks.battle_step=step;srw64_game_hooks.battle_built=built;srw64_game_hooks.battle_spirit_return=return_from_spirit;
 }
 json state() {
     std::lock_guard lock(mutex);

@@ -7,6 +7,7 @@ bool srw64_overlay_loading();
 // routines in the CPU-only and fixed-frame diagnostic hosts.
 struct SRW64GameHooks {
     bool (*battle_step)(uint8_t*, recomp_context*, unsigned){};
+    void (*battle_built)(uint8_t*, recomp_context*){};  // after 801D4CCC built the original confirmation
     bool (*battle_spirit_return)(uint8_t*, recomp_context*){};
     void (*presentation_step)(uint8_t*){};
     bool (*dialogue_step)(uint8_t*, recomp_context*){};
