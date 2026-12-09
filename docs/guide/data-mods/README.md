@@ -13,9 +13,10 @@
     units.json      按机体号改机体
     pilots.json     按人物号改驾驶员
     weapons.json    按武器号改武器
+    spirits.json    按精神键改消耗的 SP（0.5.5 起）
 ```
 
-三个文件写哪几个都行。`mod.json` 的写法见 [MOD 包](../../design/mod-packages.md) §2；发布时把文件夹压成 zip，扩展名改成 `.srw64mod`，拖进游戏窗口就会安装。
+四个文件写哪几个都行。`mod.json` 的写法见 [MOD 包](../../design/mod-packages.md) §2；发布时把文件夹压成 zip，扩展名改成 `.srw64mod`，拖进游戏窗口就会安装。
 
 ## 2. 写法
 
@@ -27,6 +28,8 @@
            "spirits": [["focus", 1], ["valor", 10], ["soul", 35]] } }
 // data/weapons.json
 { "731": { "power": 3600, "range_max": 5, "ammo": -1 } }
+// data/spirits.json
+{ "valor": 30, "soul": 45 }
 ```
 
 - 键是编号，十进制、不补零：机体号 0–362（[units.csv](units.csv)），人物号 0–359（[pilots.csv](pilots.csv)），武器号 0–1328（[weapons.csv](weapons.csv)）。
@@ -35,6 +38,7 @@
   - 驾驶员：`melee` `ranged` `evade` `hit` `reaction` `skill` `sp` `double_move` `swap_class` `terrain` `skills` `spirits`；
   - 武器：`power`（100 的倍数）`range_min` `range_max` `hit` `critical` `ammo`（-1 不用弹数）`en` `morale` `terrain`；属性类：`attack`（`melee`／`ranged`，格斗或射击）`post_move`（`true`／`false`，移动后能不能用，即名字后的 P；例：`{ "209": { "post_move": true } }` 让 νガンダム 的フィンファンネル 移动后也能用）`beam`（光束，名字后的 B）`parryable`（能被切落）`terrain_at`（`attacker`／`target`，武器地形适应按哪一格判定）`requires`（必要技能：`null`、`ally`、`hyper_mode`、`super_mode`、`level_10`…`level_45`、`newtype`、`newtype_4`、`holy_warrior`、`holy_warrior_3`、`v_max`、`v_max_red`）`upgrade_type`（0–4）`locked`（剧情解禁前隐藏）。名字前后的 格／射、P、B 跟着字段走。MAP 武器和合体技不能加减。
 - `move_types`（`land` 陆、`air` 空、`sea` 海、`space` 宇、`underground` 地中）也是写全的；`swap_class` 是换乘类别（0 不能换乘；驾驶员与机体同类才能换。原版用了 1–7，8 留给 MOD 当专用类别，例如只让一名驾驶员在两台机体间换），`funds`／`exp` 是被击坠时给的资金与经验，这三项在建机体实例和读档时才进实例（`800A6E68`、`800A8CE8`），能力重算不重读。
+- `spirits.json` 的键是精神键（`self_destruct` `scout` … `revive`，30 个，同驾驶员的 `spirits`），值是 0–255 的消耗 SP。原版只有一张消耗表（ROM `0x100AD0`，地图 overlay 的 `D_80217F70`），全员共用，不能按人物分别改。原版消耗：自爆 1、侦察 1、加速 10、手下留情 10、集中 15、必闪 15、毅力 20、必中 25、信赖 30、铁壁 30、替身 35、热血 40、气合 40、大毅力 40、幸运 45、脱力 50、努力 20、魂 60、隐身 60、觉醒 60、补给 65、挑衅 35、激励 70、扰乱 70、友情 70、爱 90、再动 90、奇迹 100、祈祷 100、复活 120。`mod.json` 要写 `"game": ">=0.5.5"`。
 - `abilities`、`spirits` 是写全的：数组里没有的就去掉。`skills` 只改写到的技能，`null` 去掉。
 - `terrain` 里写要改的通道：`air`（空）、`land`（陸）、`sea`（海）、`space`（宇），值是 `A`、`B`、`C`、`D` 或 `-`。
 - 规则很严：不认识的字段、键或等级，范围外的值或编号，没有能力／精神记录的人物，都算错。**一个文件有错就整份不用**，游戏日志里有一行 `SRW64_MOD_DATA_PROBLEM` 写明哪个包、哪个文件、什么原因。`tools/mods/validate.py` 按同样的规则检查。
@@ -52,6 +56,7 @@
 - 这些表不常驻内存，每次用到都从 ROM 重读一条记录，宿主在读完时打上包里的字节。
 - **读档时**（场间存档、关内中断存档）全部机体、武器、驾驶员都按当前启用的包重建：装着包读档就是新数值，停用包再读档回到原版，存档本身不变。
 - 机体数值和武器的威力、最大射程、空中适应在进地图、进场间时更新；武器其余字段和驾驶员要读一次档（或新开），驾驶员升级时也更新。
+- 精神消耗在地图 overlay 载入时打上（进地图、读关内中断存档）。
 - 图鉴显示改过的数值。
 
 ## 5. 共用记录

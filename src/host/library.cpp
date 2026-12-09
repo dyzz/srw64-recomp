@@ -54,9 +54,8 @@ constexpr uint32_t weapons_at=0x74E90,weapon_size=0x10,weapon_count=1329;
 // is the level of two actions a turn: 800A6238 sets the pilot's +34 to 2 from that level
 // on, 1 below it, and the map takes one from +35 per action. 0 on sub-pilots and fairies.
 constexpr uint32_t stats_map=resident(0x800CA9C4),spirits_map=resident(0x800CA6F4);
-// SP costs: one u8 per command for everyone (D_80217F70, ROM 100AD0; 801E195C takes it
-// from the caster's SP).
-constexpr uint32_t spirit_costs=0x100AD0;
+// SP costs: one u8 per command for everyone, a package's data/spirits.json over them.
+using mod_data::spirit_costs;
 constexpr uint32_t pilot_stats_at=0x7A1A0,pilot_stats_size=0x10,thresholds_at=0x7B1B0,thresholds_size=30,spirits_at=0x7CFB0,spirits_size=12;
 constexpr unsigned actor_count=361,mapped_actors=360;
 constexpr uint32_t move_icons=overlay(0x801DC8F0),ability_table=overlay(0x801DC8FC);

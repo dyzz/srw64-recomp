@@ -157,6 +157,7 @@ class PackageTests(unittest.TestCase):
                                                         "move_types": ["land", "air"], "swap_class": 2, "funds": 9000, "exp": 120}}).encode()
         files["data/pilots.json"] = json.dumps({"133": {"melee": 160, "skills": {"newtype": [1, 5], "parry": None}, "spirits": [["focus", 1], ["soul", 30]]}}).encode()
         files["data/weapons.json"] = json.dumps({"731": {"power": 3600, "ammo": -1}}).encode()
+        files["data/spirits.json"] = json.dumps({"valor": 30, "soul": 0}).encode()
         files["art/portraits/133.png"] = b"png"
         self.assertEqual(self.codes(self.zip("a.b-1.0.0.srw64mod", files))[0], [])
         for name, bad, why in [("units.json", {"184": {"hp": 0}}, "超出范围"), ("units.json", {"184": {"abilities": ["transform"]}}, "abilities"),
@@ -166,6 +167,10 @@ class PackageTests(unittest.TestCase):
                                ("pilots.json", {"133": {"skills": {"newtype": [1], "esp": [2]}}}, "只能有一个"),
                                ("pilots.json", {"133": {"spirits": [["focus", 5], ["soul", 1]]}}, "从小到大"), ("units.json", {"363": {}}, "编号")]:
             self.assertIn(why, validate.data_problem(name, bad))
+        self.assertIn("未知精神", validate.spirits_problem({"zeal": 5}))
+        self.assertIn("0–255", validate.spirits_problem({"valor": 256}))
+        self.assertIn("0–255", validate.spirits_problem({"valor": True}))
+        self.assertIn("顶层", validate.spirits_problem([30]))
         self.assertIn("weapons", validate.names_problem({"weapons": {"1329": {"en": "X"}}}))
         files["art/portraits/Amuro.png"] = b"png"
         files["data/parts.json"] = b"{}"

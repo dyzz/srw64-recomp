@@ -1,6 +1,6 @@
 // The number MOD maker (pages/[lang]/mods/data.astro): edits against the original values
-// (data/data-mods.json, export_data_tables.py), written as data/units.json, pilots.json and
-// weapons.json the host reads (src/host/mod_data.hpp). Only changed fields are written.
+// (data/data-mods.json, export_data_tables.py), written as data/units.json, pilots.json,
+// weapons.json and spirits.json the host reads (src/host/mod_data.hpp). Only changed fields are written.
 import data from '../data/data-mods.json';
 import { el, fill, jsonBytes, openPackage, packageForm, readJson, say, search, writePackage, type Text } from './mod-package';
 import { picker, type Pickable } from './picker';
@@ -34,13 +34,18 @@ export function initDataMaker() {
     pick: { units: Pickable[]; pilots: Pickable[]; series: { id: number | null; name: string }[] };
   };
   const lists = data as unknown as Record<Kind, Entry[]>;
+  // data/spirits.json: one SP cost per spirit for everyone, from 0.5.5 on.
+  const SPIRIT_FILE = 'data/spirits.json';
+  const originalCosts = (data as unknown as { spirit_costs: Record<string, number> }).spirit_costs;
+  const costs = new Map<string, number>();
+  let spiritsOpen = false;
   const byId = Object.fromEntries((['units', 'pilots', 'weapons'] as Kind[]).map((k) => [k, new Map(lists[k].map((e) => [e.id, e]))])) as Record<Kind, Map<number, Entry>>;
   const nameOf = (e: Entry) => e.name[lang] || (lang === 'ko' ? e.name.en : '') || e.name.ja;
   // The oldest game that reads everything changed: a weapon's kind, requirement, upgrade
   // type and lock from 0.5.3 on (an older game drops the whole file), a unit's move types
   // from 0.5.4. The form keeps a newer requirement the package already had (0.5.4.1).
   const since053 = ['attack', 'beam', 'post_move', 'parryable', 'terrain_at', 'requires', 'upgrade_type', 'locked'];
-  const needs = () => [...edits.units.values()].some((e) => 'move_types' in e) ? '0.5.4'
+  const needs = () => costs.size ? '0.5.5' : [...edits.units.values()].some((e) => 'move_types' in e) ? '0.5.4'
     : [...edits.weapons.values()].some((e) => since053.some((k) => k in e)) ? '0.5.3' : text.game;
   const form = packageForm(root, text, locale, needs);
 
@@ -105,7 +110,7 @@ export function initDataMaker() {
       }))));
   }
   function showKind(k: Kind) {
-    kind = k;
+    kind = k; spiritsOpen = false;
     for (const o of root!.querySelectorAll<HTMLElement>('[data-kind]')) o.classList.toggle('on', o.dataset.kind === k);
     pickBox.replaceChildren(pickers[k].node);
     find.hidden = k !== 'weapons'; results.replaceChildren(); find.value = '';
@@ -119,8 +124,37 @@ export function initDataMaker() {
     if (find.value.trim() && !found.length) results.replaceChildren(el('li', { class: 'hint' }, text.none));
   }
   find.addEventListener('input', renderResults);
+  function showSpirits() {
+    spiritsOpen = true; current = null;
+    for (const o of root!.querySelectorAll<HTMLElement>('[data-kind]')) o.classList.toggle('on', o.dataset.kind === 'spirits');
+    pickBox.replaceChildren(); weaponList.replaceChildren(); find.hidden = true; results.replaceChildren(); find.value = '';
+    renderEditor();
+  }
   for (const b of root.querySelectorAll<HTMLButtonElement>('[data-kind]'))
-    b.addEventListener('click', () => { current = kind === b.dataset.kind ? current : null; showKind(b.dataset.kind as Kind); renderEditor(); });
+    b.addEventListener('click', () => {
+      if (b.dataset.kind === 'spirits') return showSpirits();
+      current = kind === b.dataset.kind && !spiritsOpen ? current : null; showKind(b.dataset.kind as Kind); renderEditor();
+    });
+  function setCost(key: string, value: number) {
+    if (value === originalCosts[key]) costs.delete(key); else costs.set(key, value);
+    renderEdited();
+  }
+  function renderSpirits() {
+    editor.replaceChildren(el('div', { class: 'card' }, el('h3', {}, text.spiritCosts),
+      el('p', { class: 'hint' }, text.spiritCostHint), el('p', { class: 'hint' }, text.spiritCostNeeds),
+      el('div', { class: 'grid' }, ...labels.spirits.map((s) => {
+        const was = originalCosts[s.key], now = costs.get(s.key) ?? was;
+        const input = el('input', { type: 'number', min: 0, max: 255, step: 1, value: now }) as HTMLInputElement;
+        const wrap = el('label', { class: `field${now !== was ? ' changed' : ''}` }, s.label, input, el('span', { class: 'was' }, `${text.original} ${was}`));
+        input.addEventListener('change', () => {
+          const v = input.value.trim() === '' ? was : Math.round(Number(input.value));
+          const ok = Number.isFinite(v) ? Math.min(255, Math.max(0, v)) : was;
+          input.value = String(ok); setCost(s.key, ok); wrap.classList.toggle('changed', ok !== was);
+        });
+        return wrap;
+      })),
+      el('div', {}, el('button', { type: 'button', class: 'mini', onclick: () => { costs.clear(); renderEdited(); renderSpirits(); } }, text.reset))));
+  }
 
   function numberField(f: Field, id: number) {
     const was = originalOf(kind, id, f.key), now = valueOf(kind, id, f.key);
@@ -162,6 +196,7 @@ export function initDataMaker() {
   }
 
   function renderEditor() {
+    if (spiritsOpen) return renderSpirits();
     if (current === null || !byId[kind].has(current)) { editor.replaceChildren(); return; }
     const id = current, e = byId[kind].get(id)!;
     const parts: (Node | null)[] = [];
@@ -273,6 +308,11 @@ export function initDataMaker() {
             editor.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, '✎'),
           el('button', { type: 'button', class: 'mini', onclick: () => { edits[k].delete(id); renderEdited(); if (kind === k && current === id) renderEditor(); } }, text.remove)));
       }
+    if (costs.size) rows.push(el('div', { class: 'edited-row' },
+      el('span', {}, text.spiritCosts),
+      el('span', { class: 'what' }, [...costs].map(([k, v]) => `${labels.spirits.find((s) => s.key === k)?.label ?? k} ${originalCosts[k]}→${v}`).join(' · ')),
+      el('button', { type: 'button', class: 'mini', onclick: () => { showSpirits(); editor.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, '✎'),
+      el('button', { type: 'button', class: 'mini', onclick: () => { costs.clear(); renderEdited(); if (spiritsOpen) renderSpirits(); } }, text.remove)));
     editedBox.replaceChildren(...(rows.length ? rows : [el('p', { class: 'hint' }, text.editedNone)]));
   }
   renderEdited();
@@ -313,6 +353,7 @@ export function initDataMaker() {
       }
       if (Object.keys(doc).length) out[FILES[k]] = doc;
     }
+    if (costs.size) out[SPIRIT_FILE] = Object.fromEntries(labels.spirits.filter((s) => costs.has(s.key)).map((s) => [s.key, costs.get(s.key)]));
     return { files: out, problems };
   }
 
@@ -338,10 +379,16 @@ export function initDataMaker() {
       const { mod, files: inside } = await openPackage(file);
       form.fill(mod);
       for (const k of ['units', 'pilots', 'weapons'] as Kind[]) edits[k].clear();
+      costs.clear();
       kept = {};
       for (const [path, bytes] of Object.entries(inside)) {
         const k = (Object.keys(FILES) as Kind[]).find((x) => FILES[x] === path);
         if (path === 'mod.json') continue;
+        if (path === SPIRIT_FILE) {
+          for (const [key, value] of Object.entries(readJson(bytes) as Record<string, any>))
+            if (key in originalCosts && Number.isInteger(value) && value >= 0 && value <= 255 && value !== originalCosts[key]) costs.set(key, value);
+          continue;
+        }
         if (!k) { kept[path] = bytes; continue; }
         for (const [key, row] of Object.entries(readJson(bytes) as Record<string, any>)) {
           const id = Number(key);
@@ -359,5 +406,5 @@ export function initDataMaker() {
       say(importStatus, fill(text.errImport, { detail: String((error as Error).message ?? error) }), true);
     }
   });
-  addEventListener('beforeunload', (e) => { if (edits.units.size || edits.pilots.size || edits.weapons.size) e.preventDefault(); });
+  addEventListener('beforeunload', (e) => { if (edits.units.size || edits.pilots.size || edits.weapons.size || costs.size) e.preventDefault(); });
 }

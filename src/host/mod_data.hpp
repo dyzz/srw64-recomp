@@ -14,13 +14,14 @@
 #include <span>
 
 // Number MODs (docs/design/mod-packages.md §5, docs/design/mod-names-art-data.md §2.3):
-// data/units.json, data/pilots.json and data/weapons.json of the enabled packages, the
+// data/units.json, data/pilots.json, data/weapons.json and data/spirits.json of the enabled packages, the
 // upper package winning, become bytes of the ROM records.
 //
 //   data/units.json    { "184": { "hp": 5200, "terrain": { "sea": "A" } } }   by unit number
 //   data/pilots.json   { "133": { "melee": 160, "terrain": { "space": "A" } } } by pilot number
 //   data/weapons.json  { "731": { "power": 3600, "range_max": 4, "post_move": true,
 //                                 "attack": "ranged", "requires": "newtype" } }         by weapon number
+//   data/spirits.json  { "valor": 30, "soul": 45 }                  SP cost by spirit name
 //
 // The game keeps none of these tables in RAM: every use reads the record again through
 // 8007F704, after which the copy patches apply. A unit's HP, EN, move, mobility, armor,
@@ -154,6 +155,10 @@ inline constexpr std::array<std::string_view,30> spirits={
     "self_destruct","scout","accel","mercy","focus","alert","guts","strike","trust","wall",
     "cover","valor","spirit","great_guts","luck","drain","effort","soul","stealth","awaken",
     "refuel","provoke","encourage","disrupt","friendship","love","reactivate","miracle","prayer","revive"};
+// A spirit's SP cost, one u8 per command for everyone (D_80217F70 in the map overlay, ROM
+// 0x100AD0): 801E195C takes it from the pilot's +0x16 and 801F1B10 refuses a pilot whose SP
+// is below it, both reading the overlay's copy, which patch_copy patches as it loads.
+inline constexpr uint32_t spirit_costs=0x100AD0;
 inline int spirit_record(std::span<const uint8_t> rom,unsigned pilot) {
     if(table_window::new_pilot(pilot))return int(pilot);
     const uint32_t at=spirit_map+pilot*2;
@@ -361,6 +366,20 @@ inline std::string parse(const json& document,Kind kind,std::span<const uint8_t>
     return {};
 }
 
+// data/spirits.json: spirit name -> SP cost (0–255), all or nothing.
+inline std::string parse_spirits(const json& document,Bytes& out) {
+    if(!document.is_object())return "顶层要是对象，精神名 → 消耗 SP";
+    Bytes bytes;
+    for(const auto& [key,value]:document.items()) {
+        const auto found=std::find(spirits.begin(),spirits.end(),key);
+        if(found==spirits.end()){std::string all;for(const auto k:spirits)all+=(all.empty()?"":"、")+std::string(k);return "未知精神 "+key+"（"+all+"）";}
+        if(!value.is_number_integer() || value.get<int64_t>()<0 || value.get<int64_t>()>255)return key+"：消耗要是 0–255 的整数";
+        bytes[spirit_costs+uint32_t(found-spirits.begin())]=uint8_t(value.get<int>());
+    }
+    for(const auto& [a,v]:bytes)out[a]=v;
+    return {};
+}
+
 struct Collected {
     Bytes bytes;
     std::vector<std::string> problems;   // "<id> data/<file>: why"; such a file is left out
@@ -397,7 +416,7 @@ inline Collected collect(const std::vector<mods::Package>& packages,std::span<co
         const auto package=mods::files_of(p);   // its folder or its .srw64mod (mod_library.hpp)
         if(!package->has_folder("data"))continue;
         for(const auto& name:package->list("data"))
-            if(fs::path(name).extension()==".json" && name!="new_units.json" && std::find(files.begin(),files.end(),name)==files.end())
+            if(fs::path(name).extension()==".json" && name!="new_units.json" && name!="spirits.json" && std::find(files.begin(),files.end(),name)==files.end())
                 c.problems.push_back(p.id()+" data/"+name+"：暂不支持这个文件");
         // New units first: the number files may change the records they copy.
         if(const auto text=package->read_text("data/new_units.json")) {
@@ -424,6 +443,12 @@ inline Collected collect(const std::vector<mods::Package>& packages,std::span<co
             if(document.is_discarded()){c.problems.push_back(where+"JSON 无效");continue;}
             const auto kind=file=="units.json"?Kind::units:file=="pilots.json"?Kind::pilots:Kind::weapons;
             if(auto why=parse(document,kind,rom,c.bytes,p.id(),c.numbers);!why.empty())c.problems.push_back(where+why);
+        }
+        if(const auto text=package->read_text("data/spirits.json")) {
+            const auto document=json::parse(*text,nullptr,false);
+            const std::string where=p.id()+" data/spirits.json：";
+            if(document.is_discarded())c.problems.push_back(where+"JSON 无效");
+            else if(auto why=parse_spirits(document,c.bytes);!why.empty())c.problems.push_back(where+why);
         }
         // A new character's own battle quotes, after the number files (a weapon's quote code
         // is in its battle record).

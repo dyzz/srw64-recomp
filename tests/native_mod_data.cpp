@@ -162,6 +162,18 @@ int main(int argc,char** argv) {
     check(mod_data::parse(json::parse(R"({"133":{"terrain":{"space":"A","air":"-"}}})"),mod_data::Kind::pilots,rom,bytes).empty(),"a pilot's ranks");
     check(bytes==mod_data::Bytes{{unit+2,4},{pilot,0},{pilot+3,4}},"the bytes they become");
 
+    // data/spirits.json: SP costs by name over the cost table (熱血 11 is 40, 魂 17 is 60).
+    check(rom[mod_data::spirit_costs+11]==40 && rom[mod_data::spirit_costs+17]==60,"the ROM's spirit costs");
+    {
+        mod_data::Bytes costs;
+        check(mod_data::parse_spirits(json::parse(R"({"valor":30,"soul":0})"),costs).empty(),"spirit costs");
+        check(costs==mod_data::Bytes{{mod_data::spirit_costs+11,30},{mod_data::spirit_costs+17,0}},"spirit cost bytes");
+        mod_data::Bytes none;
+        check(mod_data::parse_spirits(json::parse(R"({"valor":30,"zeal":5})"),none).find("zeal")!=std::string::npos && none.empty(),"an unknown spirit refuses the file");
+        check(!mod_data::parse_spirits(json::parse(R"({"valor":256})"),none).empty() && !mod_data::parse_spirits(json::parse(R"({"valor":-1})"),none).empty(),"a cost past 0–255");
+        check(!mod_data::parse_spirits(json::parse(R"([30])"),none).empty() && none.empty(),"not an object");
+    }
+
     // Numbers: big-endian words, weapons' power in hundreds, signed bytes, ammo -1 as none.
     const uint32_t unit_at=mod_data::unit_records+184*mod_data::unit_record_size, pilot_at=mod_data::pilot_records+110*mod_data::pilot_record_size;
     const uint32_t weapon_at=mod_data::weapon_records+731*mod_data::weapon_record_size;

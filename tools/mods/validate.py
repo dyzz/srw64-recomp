@@ -1067,6 +1067,18 @@ def data_problem(name: str, document) -> str:
     return ""
 
 
+def spirits_problem(document) -> str:
+    """data/spirits.json by the host's rules (src/host/mod_data.hpp parse_spirits): spirit -> SP cost."""
+    if not isinstance(document, dict):
+        return "顶层要是对象，精神名 → 消耗 SP"
+    for key, value in document.items():
+        if key not in SPIRITS:
+            return f"未知精神 {key}（{'、'.join(SPIRITS)}）"
+        if not isinstance(value, int) or isinstance(value, bool) or not 0 <= value <= 255:
+            return f"{key}：消耗要是 0–255 的整数"
+    return ""
+
+
 def sha256_of(path: Path) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -1167,6 +1179,13 @@ def check(path: Path, *, host_only: bool = False, require_license: bool = True, 
         if top == "data" and rest in DATA_FIELDS:
             try:
                 why = data_problem(rest, json.loads(e.read().decode("utf-8")))
+            except (ValueError, UnicodeDecodeError) as error:
+                why = f"JSON 无效：{error}"
+            if why:
+                problems.append(Problem("data", f"{e.name}: {why}"))
+        elif top == "data" and rest == "spirits.json":
+            try:
+                why = spirits_problem(json.loads(e.read().decode("utf-8")))
             except (ValueError, UnicodeDecodeError) as error:
                 why = f"JSON 无效：{error}"
             if why:

@@ -1,16 +1,16 @@
 ---
 title: Number mods
-summary: Change the values of units, pilots and weapons — HP, armor, stats, terrain ranks, special abilities, skills, spirits, weapon power and range — by number. With how battles combine terrain and when changes take effect.
+summary: Change the values of units, pilots and weapons — HP, armor, stats, terrain ranks, special abilities, skills, spirits, weapon power and range, spirit costs — by number. With how battles combine terrain and when changes take effect.
 section: mods
 order: 3
-updated: 2026-11-26
+updated: 2026-12-09
 ---
 
 A number mod changes values of the units, pilots and weapons themselves. Everything that reads them follows: battle results, the status screens, the library.
 
 To skip writing JSON by hand, use the [Number mod maker](/en/mods/data/): pick units, pilots and weapons on the page, change their values and export a .srw64mod. Numbers are in the [unit](/en/mods/ids/units/), [pilot](/en/mods/ids/pilots/) and [weapon](/en/mods/ids/weapons/) ID tables.
 
-Installing and managing packages: [MOD packages](../mods/). Terrain ranks work from 0.5.1; the other fields need 0.5.2 or later, and the weapon attribute fields (`attack`, `post_move`, `beam` and so on, see Weapons) need 0.5.3 or later. Movement and range above 15 are worked out right only from 0.5.4 (the original's range tables go up to 15; from 0.5.4 the game works out the rest itself).
+Installing and managing packages: [MOD packages](../mods/). Terrain ranks work from 0.5.1; the other fields need 0.5.2 or later, and the weapon attribute fields (`attack`, `post_move`, `beam` and so on, see Weapons) need 0.5.3 or later. Movement and range above 15 are worked out right only from 0.5.4 (the original's range tables go up to 15; from 0.5.4 the game works out the rest itself). Spirit costs (`spirits.json`) need 0.5.5 or later.
 
 ## What goes in the package
 
@@ -21,9 +21,10 @@ yourname.balance/
     units.json      units, by unit number
     pilots.json     pilots, by pilot number
     weapons.json    weapons, by weapon number
+    spirits.json    SP costs, by spirit
 ```
 
-Any of the three files will do. `mod.json` is written as for any package.
+Any of the four files will do. `mod.json` is written as for any package.
 
 ## How to write them
 
@@ -151,6 +152,16 @@ The `requires` keys, and what the original status screen prints for them:
 
 Upgrades add power as in the original. **A weapon carried by several units changes on all of them**; the ID table's "Carried by" column lists them.
 
+### Spirit costs (spirits.json)
+
+`spirits.json` changes how much SP each spirit takes. The original has a single cost table, **the same for every pilot**, so a change applies to everyone. The keys are the spirit keys (see Pilots), the values integers from 0 to 255; a spirit not written keeps its original cost:
+
+```json
+{ "valor": 30, "soul": 45, "love": 70 }
+```
+
+0 costs no SP. A pilot whose SP is below the cost can't use it, as in the original. The original costs are on the Spirit costs tab of the [number mod maker](/en/mods/data/). Needs 0.5.5 or later; older versions skip the file.
+
 ### Terrain ranks (terrain)
 
 Write only the terrains you change: `air`, `land`, `sea`, `space`, with `A`, `B`, `C`, `D` or `-`. The others stay as they are. Units, pilots and weapons all use this.
@@ -178,6 +189,7 @@ No restart is needed after installing, enabling or disabling a package. The game
 - **When a save loads** (an intermission save or a suspend save in a stage alike), every unit, weapon and pilot is rebuilt from the packages enabled now. Load with the package on and you get the new values; disable it and load again and they are back to the original. The save itself is never changed.
 - Unit values, and a weapon's power, max range and air rank, update on entering the map or the intermission.
 - A weapon's other fields and everything about a pilot need a load (or a new game); a pilot also updates on leveling up. If you switch packages inside a stage, save and load.
+- Spirit costs update on entering the map (loading a suspend save in a stage included).
 - The library shows the changed values too.
 
 ## Shared records
@@ -196,4 +208,4 @@ Names and portraits: [Name and portrait mods](../mod-names/). The example packag
 
 ### Let an AI write it
 
-The repository's [`docs/guide/data-mods/`](https://github.com/dyzz/srw64-recomp/tree/main/docs/guide/data-mods) folder has the format and the unit, pilot and weapon tables as CSV. Hand the whole folder to an AI assistant and ask it for the `units.json`, `pilots.json` and `weapons.json` you want; the same guide covers the `new_units.json` of new units too.
+The repository's [`docs/guide/data-mods/`](https://github.com/dyzz/srw64-recomp/tree/main/docs/guide/data-mods) folder has the format and the unit, pilot and weapon tables as CSV. Hand the whole folder to an AI assistant and ask it for the `units.json`, `pilots.json`, `weapons.json` and `spirits.json` you want; the same guide covers the `new_units.json` of new units too.

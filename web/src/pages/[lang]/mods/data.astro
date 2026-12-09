@@ -29,6 +29,9 @@ const text = {
   units: L({ zh: '机体', en: 'Units', ja: 'ユニット', ko: '기체' }),
   pilots: L({ zh: '人物', en: 'Pilots', ja: 'キャラクター', ko: '파일럿' }),
   weapons: L({ zh: '武器', en: 'Weapons', ja: '武器', ko: '무기' }),
+  spiritCosts: L({ zh: '精神消耗', en: 'Spirit costs', ja: '精神の消費', ko: '정신기 소비' }),
+  spiritCostHint: L({ zh: '每个精神消耗多少 SP，对所有人物都一样（0–255）。', en: 'How much SP each spirit takes, the same for every pilot (0–255).', ja: '各精神の消費 SP。全キャラクター共通です（0–255）。', ko: '정신기마다 소비하는 SP로, 모든 파일럿에게 같습니다 (0–255).' }),
+  spiritCostNeeds: L({ zh: '改精神消耗的包需要 0.5.5 或更新的版本。', en: 'A package changing spirit costs needs 0.5.5 or later.', ja: '精神の消費を変えるパッケージには 0.5.5 以降が必要です。', ko: '정신기 소비를 바꾼 패키지는 0.5.5 이상 버전이 필요합니다.' }),
   allSeries: L({ zh: '全部作品', en: 'All series', ja: 'すべての作品', ko: '모든 작품' }),
   pickUnitFirst: L({ zh: '先选机体，再选它的武器。', en: 'Pick a unit, then one of its weapons.', ja: 'ユニットを選んでから、その武器を選んでください。', ko: '기체를 고른 다음 그 기체의 무기를 고르세요.' }),
   weaponsOf: L({ zh: '{unit} 的武器', en: 'Weapons of {unit}', ja: '{unit} の武器', ko: '{unit}의 무기' }),
@@ -65,6 +68,7 @@ const notice = versionNotice(lang, text.game);
         <button type="button" class="kind on" data-kind="units">{text.units}</button>
         <button type="button" class="kind" data-kind="pilots">{text.pilots}</button>
         <button type="button" class="kind" data-kind="weapons">{text.weapons}</button>
+        <button type="button" class="kind" data-kind="spirits">{text.spiritCosts}</button>
       </div>
       <div data-pick></div>
       <div data-weapon-list></div>

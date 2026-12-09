@@ -36,6 +36,7 @@ WEAPON_RECORDS, WEAPON_SIZE, WEAPONS, WEAPON_NAMES = 0x74E90, 0x10, 1329, 1370
 WEAPON_LISTS, WEAPON_ENTRY = 0x7E210, 12
 THRESHOLDS, THRESHOLD_SIZE = 0x7B1B0, 30
 SPIRIT_MAP, SPIRIT_RECORDS, SPIRIT_SIZE = 0x800CA6F4 - 0x80075610, 0x7CFB0, 12
+SPIRIT_COSTS = 0x100AD0   # one u8 SP cost per spirit (data/spirits.json)
 RANKS = '-DCBA'
 CHANNELS = ('air', 'land', 'sea', 'space')
 # mod_data.hpp's keys.
@@ -184,6 +185,7 @@ def main() -> None:
                    for a, n, r, shared, t, d in pilots if n[0]],
         'weapons': [{'id': w, 'name': names3(n, WEAPON_NAMES + w), 'terrain': ''.join(t), 'units': c, **d}
                     for w, n, t, d, c in weapons if n[0]],
+        'spirit_costs': {k: u8(SPIRIT_COSTS + n) for n, k in enumerate(SPIRITS)},
     }
     WEB.write_text(json.dumps(web, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     print(f'{WEB.relative_to(ROOT)}: {len(web["units"])} units, {len(web["pilots"])} pilots, {len(web["weapons"])} weapons')
