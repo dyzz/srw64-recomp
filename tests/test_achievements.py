@@ -1,0 +1,76 @@
+"""The Recomp Achievements list (tools/achievements, docs/design/achievements.md).
+
+The list in the repository is what build_list.py writes, and every rule, the leaderboard and
+the rich presence script parse in the rcheevos the library carries; a few scenes played on fake
+RDRAM (tests/native_achievements.c) fire what they should and nothing else.
+"""
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+LIST = ROOT / "tools/achievements/srw64-recomp.json"
+SDK = ROOT / "src/thirdparty/rl-achievements"
+RC = SDK / "third_party/rcheevos"
+
+
+class AchievementListTest(unittest.TestCase):
+    def test_list_is_what_the_generator_writes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            out = Path(temporary) / "list.json"
+            subprocess.run([sys.executable, str(ROOT / "tools/achievements/build_list.py"), str(out)],
+                           check=True, capture_output=True)
+            self.assertEqual(out.read_bytes(), LIST.read_bytes(), "run tools/achievements/build_list.py")
+
+    def test_format(self):
+        doc = json.loads(LIST.read_text(encoding="utf-8"))
+        self.assertEqual((doc["format"], doc["game"], doc["source"], doc["console"]), (1, "srw64-recomp", "memory", "n64"))
+        ids = [a["id"] for a in doc["achievements"]]
+        self.assertEqual(len(ids), len(set(ids)))
+        for a in doc["achievements"]:
+            self.assertIn(a["points"], (5, 10, 25, 50))
+            self.assertIn(a.get("type"), (None, "progression", "win", "missable"))
+            self.assertTrue(a["title"] and a["description"] and a["trigger"])
+        self.assertTrue(any(a.get("type") == "win" for a in doc["achievements"]))
+
+    def test_rules_on_fake_rdram(self):
+        compiler = shutil.which("clang") or shutil.which("cc") or shutil.which("gcc")
+        if not compiler:
+            self.skipTest("no C compiler")
+        sources = [ROOT / "tests/native_achievements.c", SDK / "third_party/cjson/cJSON.c",
+                   *sorted((RC / "src/runtime").glob("*.c")), *sorted((RC / "src/util").glob("*.c"))]
+        with tempfile.TemporaryDirectory() as temporary:
+            program = Path(temporary) / "native_achievements"
+            build = subprocess.run([compiler, "-O1", "-DRC_DISABLE_LUA", "-I", str(RC / "include"), "-I", str(RC / "src"),
+                                    "-I", str(SDK / "third_party/cjson"), *map(str, sources), "-o", str(program)],
+                                   capture_output=True, text=True)
+            self.assertEqual(build.returncode, 0, build.stderr)
+            result = subprocess.run([str(program), str(LIST)], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        lines = dict(line.split(":", 1) for line in result.stdout.splitlines() if ":" in line)
+        total = len(json.loads(LIST.read_text(encoding="utf-8"))["achievements"])
+        self.assertIn(f"achievements {total}/{total}, leaderboard OK, rich presence OK", result.stdout)
+        expect = {
+            "boot": "", "title": "", "new game (Ark)": "",
+            "clear stage 1 (S2)": " [1 Sortie!]",
+            "S123 end, Ehrlich": " [25 Together from Here On]",
+            "99 kills": "",
+            "title demo battle with New Z (guarded)": "",
+            "intermission with New Z": " [51 Super Alloy New Z]",
+            "final stage (OZ)": " [11 Screaming Space] [12 The Future in Our Hands] [13 Soldier of OZ] {board 63}",
+            "final stage (Manami, Complete Pacifism)": " [12 The Future in Our Hands] [15 Complete Pacifism] {board 7}",
+            "final stage again (Independence Army)": " [14 Freedom Fighters] {board 14}",
+        }
+        for scene, fired in expect.items():
+            self.assertEqual(lines.get(scene), fired, scene)
+        self.assertIn("[49 Beyond 50%]", lines["clear S14 with the Psycoframe"])
+        self.assertIn("[53 Ace of Aces]", lines["100 kills, 2 Haros"])
+        self.assertEqual(lines["presence"].strip(), "Ark | Chapter 9 cleared | Intermission before Fight! Hot-Blooded Fighters")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -20,7 +20,15 @@
 | `rl_ach_casual("inherited")` | 周目继承补登记同伴/机体（`legacy.cpp`） | 这一周目没赚到的入队 |
 | 不跑规则 | MOD 战役进行中 | 战役借用原版关卡号和内存，规则会误判 |
 
-## 3. 测试
+## 3. 列表与提交
+
+- 列表由 `tools/achievements/build_list.py` 生成，写到 `tools/achievements/srw64-recomp.json`。改规则只改生成器，再重跑；`tests/test_achievements.py` 检查仓库里的列表与生成器输出一致，并用库自带的 rcheevos 解析全部规则、在假内存上跑几段流程（`tests/native_achievements.c`）。
+- 格式见 RecompAchievements 的 `docs/SPEC.md`：`format`/`game`/`source: memory`/`console: n64`；分数只有 5/10/25/50；`type` 为 progression/win/missable 或不写；`trigger` 是 rcheevos 条件串，地址是 RDRAM 偏移，`0xH` 8 位、`0xI` 16 位大端、`0xM`–`0xT` 单个位；规则至少要假一帧才会触发，所以读档时已满足的条件不会立刻解锁。
+- `versions` 写第一个带库的版本；别的版本启动器不发列表。`copies`（Easy Setup 认得的 sha1）没写：玩家给的 ROM 可能是 .v64/.n64。`voids` 只认启动器启动配置里的设置项，我们的金手指在游戏内，靠 `rl_ach_casual`。
+- 提交：在 recompstore.com/hub 登录开发者账号、认领 `srw64-recomp` 后，在 PC recomps → Achievements 里贴列表；每次保存都按格式校验，团队看过才上线。也可以走 recomplauncher.com/achievements/make 的 List Builder，和 Discord 上该游戏的 achievement-sets 帖子。
+- 列表上线前，带库的版本要先发布；用 `RL_ACH_TEST` 在实机跑过再贴。
+
+## 4. 测试
 
 ```
 RL_ACH_TEST=列表.json RL_ACH_TEST_LOG=日志 ./Marchwind64 …
