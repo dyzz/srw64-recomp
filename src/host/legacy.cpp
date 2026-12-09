@@ -1,4 +1,5 @@
 #include "legacy.hpp"
+#include "achievements.hpp"
 #include "table_window.hpp"
 #include "campaign.hpp"
 #include "game_hooks.hpp"
@@ -135,6 +136,8 @@ void intermission(uint8_t* ram,recomp_context* ctx) {
         }
         event("grant",{{"id",id},{"cleared",state.cleared},{"next",state.scene},{"commands",done},{"skipped",skipped}});
         if(done.empty())continue;
+        // Pilots and machines this run did not earn: the achievements after it are Casual.
+        achievements::casual("inherited");
         auto text=localization::catalog().ui("legacy_joined");
         if(const auto at=text.find("{name}");at!=std::string::npos)text.replace(at,6,names(ram,*entry));
         notices::post("legacy",text);
@@ -159,6 +162,7 @@ void intermission(uint8_t* ram,recomp_context* ctx) {
         for(const auto& [unit,pilots]:grant.crew)story_mod::set_crew(ram,unit,pilots);
         event("grant",{{"id",p->key},{"cleared",state.cleared},{"next",state.scene},{"commands",done},{"skipped",skipped}});
         if(done.empty() && grant.builds.empty())continue;
+        achievements::casual("inherited");
         auto text=localization::catalog().ui("legacy_joined");
         if(const auto at=text.find("{name}");at!=std::string::npos)text.replace(at,6,names(ram,{{"commands",done}}));
         notices::post("legacy",text);

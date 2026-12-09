@@ -1,0 +1,73 @@
+#include "achievements.hpp"
+#ifdef SRW64_ACHIEVEMENTS
+#include "app/sram.hpp"
+#include "campaign.hpp"
+#include "cheats.hpp"
+#include "debug_server.hpp"
+#include <rl_achievements.h>
+#include <cstdio>
+
+#ifndef SRW64_VERSION
+#define SRW64_VERSION "0.0.0"
+#endif
+
+namespace srw64::achievements {
+namespace {
+namespace sram = srw64::app::sram;
+// The catalog id RecompLauncher lists the game under (tools/release/recomplauncher.json).
+constexpr const char* game_id = "srw64-recomp";
+constexpr uint32_t rdram_size = 8u * 1024 * 1024;
+constexpr uint32_t cart_base = 0x08000000;   // SRAM as 80090E5C addresses it (save_store.cpp)
+uint8_t* rdram = nullptr;
+bool debug_noted = false;
+unsigned cheats_noted = 0;
+
+// N64Recomp keeps RDRAM word-swapped: the byte at address A sits at rdram[A ^ 3].
+uint32_t read_rdram(uint32_t address, uint8_t* buffer, uint32_t count, void*) {
+    address &= 0x1FFFFFFF;   // KSEG0/KSEG1 addresses too
+    if (!rdram || address >= rdram_size) return 0;
+    if (address + count > rdram_size) count = rdram_size - address;
+    for (uint32_t i = 0; i < count; ++i) buffer[i] = rdram[(address + i) ^ 3];
+    return count;
+}
+}  // namespace
+
+void start(uint8_t* ram) {
+    rdram = ram;
+    rl_ach_set_info(game_id, SRW64_VERSION);
+    const bool connected = rl_ach_init("n64", read_rdram, nullptr) != 0;
+    if (connected) std::fprintf(stderr, "SRW64_ACHIEVEMENTS connected to RecompLauncher\n");
+}
+
+void frame(uint8_t* ram) {
+    if (!rdram) return;
+    (void)ram;
+    // The debug interface reads and writes memory and drives the game: nothing after it is Ranked.
+    if (!debug_noted && srw64::debug::enabled()) { debug_noted = true; casual("debug"); }
+    // A cheat switched on (cheats.hpp); each newly set switch says so once.
+    if (const unsigned on = srw64::cheats::active(); on & ~cheats_noted) { cheats_noted |= on; casual("cheats"); }
+    // A MOD campaign borrows the original's scene numbers and its memory: the list's rules
+    // would read its stages as the story's. They wait until the player is back in the game.
+    if (srw64::campaign::active()) return;
+    rl_ach_frame();
+}
+
+void sram_transfer(unsigned direction, uint32_t cart, uint32_t length) {
+    if (direction != 0 || cart < cart_base) return;
+    const uint32_t offset = cart - cart_base;
+    const bool slot = length == sram::slot_size && (offset == sram::slot_offsets[0] || offset == sram::slot_offsets[1]);
+    const bool suspend = length == sram::suspend_size && offset == sram::suspend_offset;
+    if (slot || suspend) rl_ach_save_loaded();
+}
+
+void casual(const char* reason) { rl_ach_casual(reason); }
+}  // namespace srw64::achievements
+#else
+// The Switch: no launcher to tell.
+namespace srw64::achievements {
+void start(uint8_t*) {}
+void frame(uint8_t*) {}
+void sram_transfer(unsigned, uint32_t, uint32_t) {}
+void casual(const char*) {}
+}
+#endif

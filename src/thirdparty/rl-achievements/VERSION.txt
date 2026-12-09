@@ -1,0 +1,4 @@
+Recomp Achievements SDK (sdk/ of https://github.com/elripalda/RecompAchievements)
+Commit: 89f4c47bbf52bdb0e786273b970b51e8d3a5c075
+Licence: LICENSE (open-source games may use it under their own licence, GPL here).
+Only include/, src/, third_party/ and CMakeLists.txt are kept; the tests and samples are not.
