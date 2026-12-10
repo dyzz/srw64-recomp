@@ -4,6 +4,9 @@
 #include "campaign.hpp"
 #include "cheats.hpp"
 #include "debug_server.hpp"
+#include "mod_data.hpp"
+#include "mod_library.hpp"
+#include "rule_fixes.hpp"
 #include <rl_achievements.h>
 #include <cstdio>
 
@@ -21,6 +24,22 @@ constexpr uint32_t cart_base = 0x08000000;   // SRAM as 80090E5C addresses it (s
 uint8_t* rdram = nullptr;
 bool debug_noted = false;
 unsigned cheats_noted = 0;
+unsigned rules_noted = 0;
+bool mods_noted = false;
+unsigned mods_seen = ~0u;
+srw64::mods::Version mods_game{-2, -2, -2};
+
+// Whether a package in use, or the rules file, changes the game's numbers, units or story.
+// Pictures, music, voices and text change nothing a rule reads.
+bool mods_change_play() {
+    if (!srw64::mod_data::state().rules.empty()) return true;
+    for (const auto& package : srw64::mods::installed(srw64::mods::game_version())) {
+        if (!package.active) continue;
+        const auto& c = package.contents;
+        if (c.data || c.story || c.rules || c.challenge) return true;
+    }
+    return false;
+}
 
 // N64Recomp keeps RDRAM word-swapped: the byte at address A sits at rdram[A ^ 3].
 uint32_t read_rdram(uint32_t address, uint8_t* buffer, uint32_t count, void*) {
@@ -46,6 +65,19 @@ void frame(uint8_t* ram) {
     if (!debug_noted && srw64::debug::enabled()) { debug_noted = true; casual("debug"); }
     // A cheat switched on (cheats.hpp); each newly set switch says so once.
     if (const unsigned on = srw64::cheats::active(); on & ~cheats_noted) { cheats_noted |= on; casual("cheats"); }
+    // The difficulty options of rule_fixes.hpp change the original balance on purpose. Inherited
+    // recruits say so themselves when they are given (legacy.cpp), not for the option being on.
+    if (const unsigned on = srw64::rules::active_fixes() & srw64::rules::difficulty & ~unsigned(srw64::rules::inherit_hidden);
+        on & ~rules_noted) { rules_noted |= on; casual("rules"); }
+    // Packages: looked at again whenever the set in use changes.
+    if (!mods_noted) {
+        const unsigned revision = srw64::mods::revision();
+        const auto game = srw64::mods::game_version();
+        if (revision != mods_seen || !(game == mods_game)) {
+            mods_seen = revision; mods_game = game;
+            if (mods_change_play()) { mods_noted = true; casual("mods"); }
+        }
+    }
     // A MOD campaign borrows the original's scene numbers and its memory: the list's rules
     // would read its stages as the story's. They wait until the player is back in the game.
     if (srw64::campaign::active()) return;

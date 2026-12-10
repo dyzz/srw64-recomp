@@ -73,14 +73,16 @@ def one_of_scenes(scenes, cond=cleared):
     return [f"d{h(MODE)}!=36", f"{h(MODE)}=36"], [[f"{h(CLEARED)}={s}"] for s in scenes]
 
 
+# A free pilot or unit record holds number 0xFFFF and zeros: new games set every record so, and
+# removing one (3D5A 2000/3000/4000, 800A7E88 for pilots) clears it the same way. Records are
+# written whole when the intermission opens (Windows, 2026-12-10: none show during the end events),
+# so a number alone says the record is in use; the rules need no in-use flag, which halves them.
 def pilot_alts(*people):
-    return [[f"{h(PILOTS + k * PILOT_SIZE)}!=0", f"{i16(PILOTS + k * PILOT_SIZE + 2)}={p}"]
-            for p in people for k in range(PILOT_COUNT)]
+    return [[f"{i16(PILOTS + k * PILOT_SIZE + 2)}={p}"] for p in people for k in range(PILOT_COUNT)]
 
 
-def unit_alts(unit):
-    return [[f"{h(UNITS + k * UNIT_SIZE)}!=0", f"{i16(UNITS + k * UNIT_SIZE + 2)}={unit}"]
-            for k in range(UNIT_COUNT)]
+def unit_alts(*units):
+    return [[f"{i16(UNITS + k * UNIT_SIZE + 2)}={u}"] for u in units for k in range(UNIT_COUNT)]
 
 
 def part(n, at_least=1): return f"{h(PARTS + 2 * n)}>={at_least}"
@@ -197,7 +199,66 @@ add("Super Alloy New Z", "Obtain Super Alloy New Z", 10, "missable", PLAYING + [
 add("Hangar Full of Parts", "Hold every one of the 18 kinds of Enhancement Parts at once", 25, None,
     PLAYING + [part(n) for n in range(18)])
 add("Ace of Aces", "Have one pilot reach 100 kills", 10, None, list(PLAYING),
-    [[f"{h(PILOTS + k * PILOT_SIZE)}!=0", f"{i16(PILOTS + k * PILOT_SIZE + 0x14)}>=100"] for k in range(PILOT_COUNT)])
+    [[f"{i16(PILOTS + k * PILOT_SIZE + 0x14)}>=100"] for k in range(PILOT_COUNT)])
+
+# The second set (docs/design/achievements-design.md §4.1), added after the first so the ids above stay.
+FUNDS = 0x10F5F4          # funds (u32)
+MAP_STATE = 0x172EB0      # the map's state (u8): 0x54 is GAME OVER (forced_game_over.hpp)
+LEVELS, CAP = 0x4C, 0x51  # unit record: five upgrade levels (HP, EN, mobility, armour, limit), then +0x51 the cap
+GUNCANNON, GUNDAM, GUNTANK = 54, 55, 58
+EW = [116, 121, 125, 129, 131]   # Altron, Wing Zero, Sandrock, Deathscythe Hell, Heavyarms Custom
+GOD_GUNDAM_H, NEUE_ZIEL, RED_QUBELEY = 2, 79, 323
+GATO = 52
+
+
+def has_unit(unit):
+    """One condition (an OrNext chain over the records) true when some record has this number,
+    for rules that need several units at once (alt groups can only say one)."""
+    return [f"O:{i16(UNITS + k * UNIT_SIZE + 2)}={unit}" for k in range(UNIT_COUNT - 1)] + \
+           [f"{i16(UNITS + (UNIT_COUNT - 1) * UNIT_SIZE + 2)}={unit}"]
+
+
+# Gato joins in the end events of S49 when our flagship reaches the base first.
+recruit("Nightmare of Solomon", 'On the OZ route, recruit Gato: your flagship must reach the base first in "The Moon Is Hell!"', 10, [GATO],
+        [f"{h(CLEARED)}=49"])
+# var46 is written only at the end of S137, to 0, when Ryo was on the map and Schwarz stays.
+add("The Shadow Lives", 'On the OZ route, keep Schwarz alive: sortie Ryo in "Fists of Despair and Sorrow (Part 2)"', 10, "missable",
+    after_clear(137) + var(46, 0))
+# The three are registered in S14's end events, but their records only read as in use by the
+# intermission (Windows, 2026-12-10): the rule holds from there until the next clear.
+add("No One Left Behind", 'As Ark or Selain, bring the Gundam, Guncannon and Guntank through "The Magnificent Le Cain"', 10, "missable",
+    PLAYING + [f"{h(CLEARED)}=14"] + REAL + has_unit(GUNDAM) + has_unit(GUNCANNON) + has_unit(GUNTANK))
+add("Red Qubeley", "Obtain the red Qubeley Mk-II", 10, "missable", list(PLAYING), unit_alts(RED_QUBELEY))
+add("Neue Ziel", "Obtain the Neue Ziel", 5, "missable", list(PLAYING), unit_alts(NEUE_ZIEL))
+
+# Upgrades.
+# The five levels sit in a row (+0x4C..+0x50): four as one 32-bit word, all equal to a byte b exactly
+# when the word is b * 0x01010101 (the same in either byte order), and the fifth on its own.
+SAME4 = 0x01010101
+add("Full Tune", "Upgrade all five stats of one unit to its limit", 5, None, list(PLAYING),
+    [[f"{h(UNITS + k * UNIT_SIZE + CAP)}>0", f"B:{h(UNITS + k * UNIT_SIZE + CAP)}*{SAME4}",
+      f"0xX{UNITS + k * UNIT_SIZE + LEVELS:06x}=0", f"{h(UNITS + k * UNIT_SIZE + LEVELS + 4)}={h(UNITS + k * UNIT_SIZE + CAP)}"]
+     for k in range(UNIT_COUNT)])
+add("Endless Waltz", "Fully upgrade one of the five Gundams from Gundam Wing so it changes into its Custom version", 5, None,
+    list(PLAYING), unit_alts(*EW))
+add("Operation Meteor", "Have all five Custom Gundams at once", 25, None,
+    PLAYING + [c for unit in EW for c in has_unit(unit)])
+add("Ugly Duckling", "Upgrade all five stats of one unit to level 15", 25, None, list(PLAYING),
+    [[f"0xX{UNITS + k * UNIT_SIZE + LEVELS:06x}={15 * SAME4}", f"{h(UNITS + k * UNIT_SIZE + LEVELS + 4)}=15"]
+     for k in range(UNIT_COUNT)])
+
+# Pilots and funds.
+add("Ace Bonus", "Have one pilot reach 20 kills", 5, None, list(PLAYING),
+    [[f"{i16(PILOTS + k * PILOT_SIZE + 0x14)}>=20"] for k in range(PILOT_COUNT)])
+add("Veteran", "Have one pilot reach level 60", 10, None, list(PLAYING),
+    [[f"{h(PILOTS + k * PILOT_SIZE + 5)}>=60"] for k in range(PILOT_COUNT)])
+add("War Chest", "Hold 5,000,000 in funds", 10, None, PLAYING + [f"0xG{FUNDS:06x}>=5000000"])
+add("Meikyo Shisui", "Bring Domon to 130 morale so the God Gundam enters Hyper Mode", 5, None, list(PLAYING), unit_alts(GOD_GUNDAM_H))
+
+# Clears by the protagonist's kind.
+stage("Real Robot Front", "Clear the final stage as Ark or Selain", 10, [106], None, REAL)
+stage("Super Robot Spirit", "Clear the final stage as Brad or Manami", 10, [106], None, SUPER)
+add("Mission Failed", "See the GAME OVER screen", 5, None, PLAYING + [f"d{h(MAP_STATE)}!=84", f"{h(MAP_STATE)}=84"])
 
 # Leaderboard: total turns when the final stage is cleared.
 final = "_".join(cleared(106))

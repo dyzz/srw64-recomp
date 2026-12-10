@@ -121,5 +121,57 @@ int main(int argc, char** argv) {
   /* Kyral is deployed on our side in S104 and joins if he lasts to the end. */
   w8(0x172F40 + 6 * 0x4C, 1); w16(0x172F40 + 6 * 0x4C + 2, 10); frame(); frame(); report("S104, Kyral deployed");
   clear_stage(104); report("S104 cleared with Kyral");
+
+  /* A fourth run, as Ark: the second set (docs/design/achievements-design.md). */
+  rc_runtime_reset(&rt);
+  memset(ram, 0, sizeof ram); frame();
+  w8(0x15DA02, 7); frame();
+  memset(ram + 0x15E818, 0xFF, 0x34);
+  w16(0x1602EE, 0x3DD1); w8(0x15DA02, 3); frame();
+#define UNIT(k) (0x16A210 + (k) * 0x54)
+#define PILOT(k) (0x172F40 + (k) * 0x4C)
+  /* Free records hold number 0xFFFF (800A4790's new game, and every removal). */
+  for (int k = 0; k < 140; k++) w16(UNIT(k) + 2, 0xFFFF);
+  for (int k = 0; k < 100; k++) w16(PILOT(k) + 2, 0xFFFF);
+  frame();
+  /* S14 ends; the records appear with the intermission. Two of the three, then all three. */
+  w8(0x10F5F1, 14); w8(0x15DA02, 0x24); frame(); w8(0x15DA02, 4);
+  w8(UNIT(0), 1); w16(UNIT(0) + 2, 55); w8(UNIT(1), 1); w16(UNIT(1) + 2, 54);
+  frame(); report("S14 cleared, two of the three");
+  w8(UNIT(2), 1); w16(UNIT(2) + 2, 58); frame(); report("S14 cleared, all three");
+  /* Kills and levels. */
+  w8(PILOT(0), 1); w16(PILOT(0) + 2, 25); w16(PILOT(0) + 0x14, 19); w8(PILOT(0) + 5, 59); frame(); report("19 kills, level 59");
+  w16(PILOT(0) + 0x14, 20); w8(PILOT(0) + 5, 60); frame(); report("20 kills, level 60");
+  /* Funds (u32). */
+  ram[0x10F5F4] = 0x00; ram[0x10F5F5] = 0x4C; ram[0x10F5F6] = 0x4B; ram[0x10F5F7] = 0x3F; frame(); report("funds 4,999,999");
+  ram[0x10F5F7] = 0x40; frame(); report("funds 5,000,000");
+  /* Upgrades: a limit of 7 with one stat at 6, then all at 7; then a limit of 15 at 15. */
+  w8(UNIT(3), 1); w16(UNIT(3) + 2, 119); w8(UNIT(3) + 0x51, 7);
+  for (int n = 0; n < 5; n++) w8(UNIT(3) + 0x4C + n, n == 4 ? 6 : 7);
+  frame(); report("four stats at the limit");
+  w8(UNIT(3) + 0x50, 7); frame(); report("five stats at the limit");
+  for (int n = 0; n < 5; n++) w8(UNIT(0) + 0x4C + n, 15);
+  w8(UNIT(0) + 0x51, 15); frame(); report("five stats at 15");
+  /* Custom Gundams: one, then four with a freed record saying the fifth, then the fifth. */
+  w16(UNIT(3) + 2, 121); frame(); report("Wing Zero Custom");
+  w8(UNIT(4), 1); w16(UNIT(4) + 2, 116); w8(UNIT(5), 1); w16(UNIT(5) + 2, 125); w8(UNIT(6), 1); w16(UNIT(6) + 2, 129);
+  frame(); report("four Customs");
+  w8(UNIT(7), 1); w16(UNIT(7) + 2, 131); frame(); report("five Customs");
+  /* Units by number. */
+  w8(UNIT(8), 1); w16(UNIT(8) + 2, 2); w8(UNIT(9), 1); w16(UNIT(9) + 2, 79); w8(UNIT(10), 1); w16(UNIT(10) + 2, 323);
+  frame(); report("God Gundam H, Neue Ziel, red Qubeley");
+  /* Gato fights beside us in S49 and joins in its end events. */
+  w8(PILOT(1), 1); w16(PILOT(1) + 2, 52); frame(); frame(); report("S49, Gato deployed");
+  clear_stage(49); report("S49 cleared with Gato");
+  /* Schwarz: var46 is 0 only after S137's end events. */
+  w8(0x15DA02, 3); frame(); frame();
+  w8(0x10F5F1, 137); w8(0x15DA02, 0x24); frame(); frame(); report("S137 end, Schwarz gone");
+  setvar(46, 0); frame(); report("S137 end, Schwarz stays");
+  w8(0x15DA02, 4); frame();
+  /* GAME OVER on the map. */
+  w8(0x15DA02, 3); w8(0x172EB0, 5); frame(); frame();
+  w8(0x172EB0, 0x54); frame(); report("GAME OVER");
+  w8(0x172EB0, 5); frame();
+  clear_stage(106); report("final stage (Ark, second set)");
   return ok == total && lr == RC_OK && pr == RC_OK ? 0 : 1;
 }

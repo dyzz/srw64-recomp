@@ -18,6 +18,8 @@
 | `rl_ach_casual("debug")` | 调试接口开着 | 调试接口能读写内存 |
 | `rl_ach_casual("cheats")` | 金手指每打开一个新开关 | |
 | `rl_ach_casual("inherited")` | 周目继承补登记同伴/机体（`legacy.cpp`） | 这一周目没赚到的入队 |
+| `rl_ach_casual("rules")` | `rule_fixes.hpp` 里归为难度选项的规则每打开一条新的（`inherit-hidden` 除外，它在真正补登记时才记） | 纯修正类规则默认开着，不记 |
+| `rl_ach_casual("mods")` | 启用中的包带 `data/`、`story/`、`rules.json` 或 `challenge/`，或改造规则文件改了数值；包有变动时重新看一次 | 只带图、音乐、语音、文字的包不记 |
 | 不跑规则 | MOD 战役进行中 | 战役借用原版关卡号和内存，规则会误判 |
 
 ## 3. 列表与提交
@@ -85,3 +87,27 @@ PYTHONPATH=src:tools .venv/bin/python tools/achievements/check_live.py [--only �
 
 每个例子之间用 `title.reset` 回标题再 `mini_stage.load`：加载只接受标题菜单和战术地图（模式 3/B/11/16/22），不接受幕间；
 从幕间 `title.reset` 落在原版的调试菜单（模式 1），光标在 TITLE 上，按 A 进标题。
+
+## 5. 第二组（2026-12-10）
+
+设计见 [achievements-design.md](achievements-design.md) §4.1。列表加到 69 条、725 分，新条目接在原有 53 条之后，原编号不变。
+
+- **空闲记录的编号是 0xFFFF**：新游戏把机体表、驾驶员表每条都写成「占用 0、编号 0xFFFF、其余 0」，删除（`3D5A` 2000／3000／4000，
+  驾驶员走 `800A7E88`）也清成同样（Windows 实机：按原剧本 `3D5A 95,0,119,4000` 删掉ヒイロ＋ウイングゼロ后两条记录都是这样）。
+  所以规则只看编号，不再加占用检查，列表从 21 万字节降到 11 万字节。
+- 「某台机体在队」要和别的条件同时成立时（No One Left Behind 三台、Operation Meteor 五台）不能用备选组，改用 OrNext 把 140 条记录
+  的「编号＝N」串成一个条件。
+- 五项段数在 +0x4C..+0x50 连续：前四项按一个 32 位字比较（四个字节都等于 b ⇔ 字＝b×0x01010101，与字节序无关），第五项单独比。
+  Full Tune 用 SubSource 减掉「上限×0x01010101」后等于 0，Ugly Duckling 直接比 0x0F0F0F0F。
+- **登记的人和机体要进场间才写进表**：关末事件期间（模式 0x24，`3D5A` 之后又等 10 秒）两张表都还没有新记录，模式变 4 的同时才出现
+  （Windows 实机）。所以 No One Left Behind 不要求模式 0x24，只看「刚过的关＝14」，到下一次过关为止都算；入队类规则原本就只看
+  「刚过的关」。シュバルツ 的 var46 在关末事件里就读得到。
+- シュバルツ 存活只看 S137 关末事件里的 var46＝0：开机到新游戏之间变量区是全 0，单看变量会误触发。
+- 离线：`tests/test_achievements.py` 加第四局，69 条全部解析，第二组除 GAME OVER 外每条都有正反例，通过。
+- **实机（2026-12-10，Windows 台式机）**：缩减后的列表 `check_live.py` 45 例全部通过，69 条各解锁一次、没有多余解锁，排行榜四次终章都提交。
+  GAME OVER 用调试接口的 `game_over`（照 `3D4C` 走原版流程）在一张不会过关的地图上触发。难度规则：开 `upgrade-cap-break` 记
+  「Casual (rules)」，只开 `inherit-hidden` 不记。`check_live.py` 新加 `--attach/--ssh/--remote-dir`：接另一台机器上的游戏，
+  迷你关在本机编译后 scp 过去，日志用 ssh 读。
+- 还没有实机验证的：`casual("mods")`（没装带数值的包）；Meikyo Shisui 只验了地址（例子直接登记 2 号机体；实战里是 `801FEDF4`
+  就地改机体号，改的是不是机体表里这条记录要在地图上看一次）。
+- 列表 10.8 万字节（原 53 条按旧写法是 7.6 万字节规则）。最长的是 Full Tune、Operation Meteor、Endless Waltz，都是逐条扫 140 个机体记录。hub 对大小有没有限制还不知道。
