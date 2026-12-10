@@ -113,5 +113,13 @@ int main(int argc, char** argv) {
   w8(0x15DA02, 3); frame(); frame();
   w8(0x10F5F1, 124); setvar(21, 1); w8(0x15DA02, 0x24); frame(); frame(); report("S124 end, too few kills");
   setvar(21, 2); frame(); report("S124 end, Kurtz joins");
+  w8(0x15DA02, 4); frame();
+  /* Rosamia is our pilot in S37 before she turns (var15 0 or 3); S41's persuasion writes 1. */
+  w8(0x172F40 + 5 * 0x4C, 1); w16(0x172F40 + 5 * 0x4C + 2, 59); w8(0x15DA02, 3); setvar(15, 0); frame(); frame();
+  report("S37, Rosamia in the table");
+  setvar(15, 1); frame(); report("S41, Rosamia persuaded");
+  /* Kyral is deployed on our side in S104 and joins if he lasts to the end. */
+  w8(0x172F40 + 6 * 0x4C, 1); w16(0x172F40 + 6 * 0x4C + 2, 10); frame(); frame(); report("S104, Kyral deployed");
+  clear_stage(104); report("S104 cleared with Kyral");
   return ok == total && lr == RC_OK && pr == RC_OK ? 0 : 1;
 }

@@ -169,7 +169,9 @@ recruit("Neo Sweden's Champion", "Recruit Allenby", 10, [9])
 recruit("Pilot of the Bastole", "Recruit Garalia", 5, [185])
 recruit("Four Survives", "Recruit Four", 10, [56])
 recruit("Expert of Justice", "Recruit Ginrei", 5, [154])
-recruit("Cyber Newtype", "Recruit Rosamia", 10, [59])
+# Rosamia comes out as our pilot in S37 before 3D58 turns her; only S41's persuasion registers
+# her, and it alone writes var15 = 1 (S37 writes 0 or 3).
+recruit("Cyber Newtype", "Recruit Rosamia", 10, [59], var(15, 1))
 recruit("Taurus Pilot", "Recruit Hilde", 5, [266, 86])
 recruit("Changed Allegiance", "Recruit Tod", 10, [186])
 recruit("Fairy of the Byston Well", "Recruit Silky", 10, [182])
@@ -177,7 +179,9 @@ recruit("Roze and the Zeron", "Recruit Roze", 10, [140])
 recruit("Elpeo Ple", "Recruit Ple", 5, [54])
 recruit("Sisters Reunited", "Recruit Ple-Two", 10, [57])
 recruit("Quess Comes Home", "Recruit Quess", 10, [284])
-recruit("Mandala Gundam", "Recruit Kyral", 10, [10])
+# Kyral is deployed on our side when S104's first wave falls and joins (3D58) only if he is still
+# on the map when the last wave falls; nothing records that, so he counts when S104 is cleared.
+recruit("Mandala Gundam", "Recruit Kyral", 10, [10], [f"{h(CLEARED)}=104"])
 recruit("Double Spazer", "Recruit Naida", 5, [116])
 recruit("Kirika Joins", "Recruit Kirika", 5, [115])
 recruit("Gundam Mk-II Returns", "As Brad or Manami, recruit Emma", 5, [53], SUPER)

@@ -67,6 +67,10 @@ class AchievementListTest(unittest.TestCase):
             "new game (Brad), Kurtz in the table": "",
             "S124 end, too few kills": "",
             "S124 end, Kurtz joins": " [27 Time to Settle It]",
+            "S37, Rosamia in the table": "",
+            "S41, Rosamia persuaded": " [34 Cyber Newtype]",
+            "S104, Kyral deployed": "",
+            "S104 cleared with Kyral": " [42 Mandala Gundam]",
         }
         # The rivals are allies in the opening chapters: none of their four may fire there.
         for rival in ("Together from Here On", "Sigroon", "Time to Settle It", "A Partner from the Stars"):
