@@ -145,10 +145,25 @@ def recruit(title, description, points, people, extra=()):
     add(title, description, points, "missable", PLAYING + list(extra), pilot_alts(*people))
 
 
-recruit("Together from Here On", "As Ark, recruit Ehrlich", 25, [29])
-recruit("Sigroon", "As Selain, recruit Rish", 10, [30])
-recruit("Time to Settle It", 'As Brad, recruit Kurtz: Brad needs 100 kills when Kurtz falls in "Time to Settle It"', 25, [31])
-recruit("A Partner from the Stars", "As Manami, recruit Aisha", 10, [32])
+def any_of(*conds):
+    """One condition true when any of these is (OrNext chain)."""
+    return [f"O:{c}" for c in conds[:-1]] + [conds[-1]]
+
+
+# The four rivals sit in our pilot table as allies in their protagonist's opening chapters
+# (Kurtz is in Brad's from the first stage, 2026-12-10 on Windows), so their rules only count
+# where the scripts register them for good (docs/gameplay/hidden-elements.md, status rules):
+# Ehrlich at the end of S66 (CP) or S123; Rish at the start of S40 (IA) or S51/S108 (OZ) with
+# var14 == 2, or the end of S70 (CP); Kurtz at the end of S124 with var21 == 2 (1 is too few
+# kills); Aisha by 3D58 in S40 (IA) or S69 (CP), or at the end of S57 (OZ), with var13 == 2.
+recruit("Together from Here On", "As Ark, recruit Ehrlich", 25, [29],
+        hero(ARK) + any_of(f"{h(CLEARED)}=66", f"{h(CLEARED)}=123"))
+recruit("Sigroon", "As Selain, recruit Rish", 10, [30],
+        hero(SELAIN) + var(14, 2) + any_of(f"{h(NEXT)}=40", f"{h(NEXT)}=51", f"{h(NEXT)}=108", f"{h(CLEARED)}=70"))
+recruit("Time to Settle It", 'As Brad, recruit Kurtz: Brad needs 100 kills when Kurtz falls in "Time to Settle It"', 25, [31],
+        hero(BRAD) + var(21, 2) + [f"{h(CLEARED)}=124"])
+recruit("A Partner from the Stars", "As Manami, recruit Aisha", 10, [32],
+        hero(MANAMI) + var(13, 2) + any_of(f"{h(NEXT)}=40", f"{h(NEXT)}=69", f"{h(CLEARED)}=57"))
 recruit("Across Enemy Lines", "Recruit Aina", 5, [51])
 recruit("Neo Sweden's Champion", "Recruit Allenby", 10, [9])
 recruit("Pilot of the Bastole", "Recruit Garalia", 5, [185])

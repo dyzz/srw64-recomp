@@ -64,7 +64,13 @@ class AchievementListTest(unittest.TestCase):
             "final stage (OZ)": " [11 Screaming Space] [12 The Future in Our Hands] [13 Soldier of OZ] {board 63}",
             "final stage (Manami, Complete Pacifism)": " [12 The Future in Our Hands] [15 Complete Pacifism] {board 7}",
             "final stage again (Independence Army)": " [14 Freedom Fighters] {board 14}",
+            "new game (Brad), Kurtz in the table": "",
+            "S124 end, too few kills": "",
+            "S124 end, Kurtz joins": " [27 Time to Settle It]",
         }
+        # The rivals are allies in the opening chapters: none of their four may fire there.
+        for rival in ("Together from Here On", "Sigroon", "Time to Settle It", "A Partner from the Stars"):
+            self.assertNotIn(rival, lines["Brad's opening chapters"])
         for scene, fired in expect.items():
             self.assertEqual(lines.get(scene), fired, scene)
         self.assertIn("[49 Beyond 50%]", lines["clear S14 with the Psycoframe"])

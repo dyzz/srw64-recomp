@@ -96,5 +96,22 @@ int main(int argc, char** argv) {
   memset(ram + 0x15E818, 0xFF, 0x34); w16(0x1602EE, 0x3DD4); setvar(10, 0); setvar(11, 1); w8(0x10F5EF, 50);
   clear_stage(106); report("final stage (Manami, Complete Pacifism)");
   setvar(11, 0); w8(0x15DA02, 3); frame(); clear_stage(106); report("final stage again (Independence Army)");
+
+  /* A third run: Brad. Kurtz is in the pilot table as an ally through the opening chapters
+     (Windows, 2026-12-10), which must not count as recruiting him. */
+  rc_runtime_reset(&rt);
+  memset(ram, 0, sizeof ram); frame();
+  w8(0x15DA02, 7); frame();
+  memset(ram + 0x15E818, 0xFF, 0x34);
+  w16(0x1602EE, 0x3DD3); w8(0x15DA02, 3);
+  w8(0x172F40, 1); w16(0x172F40 + 2, 27);
+  w8(0x172F40 + 0x4C, 1); w16(0x172F40 + 0x4C + 2, 31);
+  frame(); report("new game (Brad), Kurtz in the table");
+  for (int s = 4; s <= 9; s++) clear_stage(s);
+  report("Brad's opening chapters");
+  /* S124 ends: var21 is 1 with too few kills, 2 when Kurtz joins. */
+  w8(0x15DA02, 3); frame(); frame();
+  w8(0x10F5F1, 124); setvar(21, 1); w8(0x15DA02, 0x24); frame(); frame(); report("S124 end, too few kills");
+  setvar(21, 2); frame(); report("S124 end, Kurtz joins");
   return ok == total && lr == RC_OK && pr == RC_OK ? 0 : 1;
 }

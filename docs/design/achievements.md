@@ -44,3 +44,18 @@ RL_ACH_TEST=列表.json RL_ACH_TEST_LOG=日志 ./Marchwind64 …
 - 过关前把已过章数改为 0，游戏自己的过关代码把它加到 1：解锁「Sortie!」。
 - 幕间往驾驶员表写普露（人物 54）：解锁「Elpeo Ple」。
 - 观察到 `0x10F5F0` 在关卡里会跟着已过章数重算，过关时照常拷到 `0x10F5F1`，规则不受影响。
+
+2026-12-10 Windows 台式机经 RecompLauncher 0.95.0-beta.1 实测（账号已是测试员；启动器装的 0.5.4.1 换成本分支的程序，列表放
+启动器数据目录 `achievements/dev-lists/srw64-recomp.json`，它优先于网站上的列表；`achievements/dev-tools` 空文件打开开发工具；
+安装目录建 `user-data/` 让测试用便携数据）：
+
+- 点 Play 后启动器开成就会话（`launcher-trail.log`：`Achievements srw64-recomp: session started`），解锁记进
+  `achievements/store.json` 并同步到网站。调试接口开着，解锁都标 Casual（`casual:debug`）。
+- 解锁时屏幕右上角弹出启动器的提示窗：「已解锁成就」、成就标题、「Marchwind64 · 休闲」、「+分」，几条之后还有一条等级提示。
+  提示窗的字跟启动器的界面语言，成就标题照列表原文（列表格式没有多语言）。游戏窗口模式下正常叠在上面。
+- **发现误解锁**：新游戏（布拉德）一进开场就解锁了「Time to Settle It」。四个主角的劲敌在开场章节里本来就是我方驾驶员
+  （这一局表里是布拉德 27 和カーツ 31），旧规则只看「表里有这个人」。改为只在剧本真正登记他们的地方算，并加上对应的剧情变量，
+  这样开场那条记录离队后是否留在表里都不影响：エルリッヒ S66／S123 关末；リッシュ var14＝2 且 S40／S51／S108 关内或 S70 关末；
+  カーツ var21＝2 且 S124 关末（击坠不足是 1）；アイシャ var13＝2 且 S40／S69 关内或 S57 关末（依据 `docs/gameplay/hidden-elements.md`
+  与 `guide/data/status-rules.json`）。检查程序加了第三局：布拉德开场表里有カーツ不触发，S124 击坠不足不触发，入队才触发。
+- 同类风险没有逐个排查：以我方记录登场后被 `3D58` 转敌的人（如 S37 的ロザミア）也可能在正式入队前就在表里。
