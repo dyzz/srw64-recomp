@@ -806,7 +806,12 @@ inline std::string parse(const json& source,const std::string& package,const Num
             const auto& crew=entry["crew"];
             if(!crew.is_array() || crew.empty() || crew.size()>5)return where+".crew：要写 1–5 个人物号，第一个是主驾驶";
             std::vector<unsigned> pilots;
-            for(const auto& c:crew){if(!integer(c,0,360))return where+".crew：人物号是 0–360";pilots.push_back(c.get<unsigned>());}
+            for(const auto& c:crew) {
+                // An original character (0–360) or a package's new one by name (#37).
+                const auto found=resolve(c,package,numbers,Of::pilot);
+                if(!found)return where+".crew："+c.dump()+" 不是人物号（0–360）或新人物的 @名字";
+                pilots.push_back(*found);
+            }
             t.crews[n]=pilots;
         }
         if(entry.contains("combine")) {

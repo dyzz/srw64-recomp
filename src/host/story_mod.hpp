@@ -430,9 +430,15 @@ inline void add_image(Library& library,const std::string& package,const json& im
         }
         for(const auto& c:e.value("crew",json::array())) {
             const unsigned unit=unit_of(c.at("unit"),"crew.unit");
-            const auto pilots=c.at("pilots").get<std::vector<unsigned>>();
-            if(pilots.empty() || pilots.size()>5)throw std::runtime_error(event.id+"：crew 要写机体号和 1–5 名人物");
-            for(const auto pilot:pilots)if(pilot>360)throw std::runtime_error(event.id+"：crew 的人物号越界");
+            const auto& names=c.at("pilots");
+            if(!names.is_array() || names.empty() || names.size()>5)throw std::runtime_error(event.id+"：crew 要写机体号和 1–5 名人物");
+            // An original character (0–360) or a package's new one by name (#37).
+            std::vector<unsigned> pilots;
+            for(const auto& p:names) {
+                const auto found=mod_ids::pilot(p,package);
+                if(!found)throw std::runtime_error(event.id+"：crew 的人物 "+p.dump()+" 不是 0–360，也不是已启用的新人物");
+                pilots.push_back(*found);
+            }
             event.crew.emplace_back(unit,pilots);
         }
         new_events.push_back(std::move(event));
@@ -509,9 +515,10 @@ inline void add_image(Library& library,const std::string& package,const json& im
             }
             for(const auto& b:g.value("builds",json::array()))grant.builds.push_back(unsigned(number(b,mod_units::Of::unit,362)));
             for(const auto& c:g.value("crew",json::array())) {
-                const auto pilots=c.at("pilots").get<std::vector<unsigned>>();
-                if(pilots.empty() || pilots.size()>5)throw std::runtime_error(where+"：crew 要写机体号和 1–5 名人物");
-                for(const auto pilot:pilots)if(pilot>360)throw std::runtime_error(where+"：crew 的人物号越界");
+                const auto& names=c.at("pilots");
+                if(!names.is_array() || names.empty() || names.size()>5)throw std::runtime_error(where+"：crew 要写机体号和 1–5 名人物");
+                std::vector<unsigned> pilots;
+                for(const auto& p:names)pilots.push_back(unsigned(number(p,mod_units::Of::pilot,360)));
                 grant.crew.emplace_back(unsigned(number(c.at("unit"),mod_units::Of::unit,362)),pilots);
             }
             info.inherit=std::move(grant);

@@ -585,6 +585,22 @@ int main(int argc,char** argv) {
             json crewless=many;crewless["units"]["u0"]["crew"]=json::array();
             mod_units::Bytes b3;mod_units::Taken t4;
             check(!mod_units::parse(crewless,"pkg",mod_units::assign({{"pkg",crewless}}),rom,{},b3,t4).empty(),"an empty crew is refused");
+            // A crew of the package's own new characters by name (#37), an original one among them.
+            {
+                const json pair=json::parse(R"({"schema":"srw64.new-units.v2",
+                    "units":{"z":{"copy":224,"weapons":[870],"crew":["@masato","@miku",166]}},
+                    "pilots":{"masato":{"copy":133},"miku":{"copy":134}}})");
+                const auto np=mod_units::assign({{"pkg",pair}});
+                mod_units::Bytes bp;mod_units::Taken tp;
+                {const auto why=mod_units::parse(pair,"pkg",np,rom,{},bp,tp);if(!why.empty())std::fprintf(stderr,"%s\n",why.c_str());check(why.empty(),"a crew of new characters");}
+                check((tp.crews.at(np.units.at("pkg@z"))==std::vector<unsigned>{np.pilots.at("pkg@masato"),np.pilots.at("pkg@miku"),166}),"its crew, the main pilot first");
+                check(tw::new_pilot(np.pilots.at("pkg@masato")) && tw::new_pilot(np.pilots.at("pkg@miku")),"numbered as new characters");
+                for(const json bad:{json("@nobody"),json(361),json("miku")}) {
+                    json wrong=pair;wrong["units"]["z"]["crew"]={bad};
+                    mod_units::Bytes bw;mod_units::Taken tw2;
+                    check(!mod_units::parse(wrong,"pkg",mod_units::assign({{"pkg",wrong}}),rom,{},bw,tw2).empty(),"a crew of no such character is refused");
+                }
+            }
         }
         // A number file names them.
         mod_data::Bytes b=added;

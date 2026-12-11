@@ -819,7 +819,7 @@ export function initUnitMaker() {
         return el('label', { class: 'check' }, c, shownName(o));
       }))) : null,
       combineEditor(u),
-      listEditor(T('crew'), T('crewHint'), u.crew, (c, i) => refInput('pilots', c, (v) => { u.crew![i] = typeof v === 'number' ? v : 0; changed(); }),
+      listEditor(T('crew'), T('crewHint'), u.crew, (c, i) => refInput('pilots', c, (v) => { u.crew![i] = v ?? 0; changed(); }),
         () => { u.crew!.push(0); changed(); }, 5),
       el('div', { class: 'grid' },
         el('label', { class: 'field' }, T('inherits'), refInput('units', u.inherits_from, (v) => { u.inherits_from = v; changed(false); }), el('span', { class: 'was' }, T('inheritsHint')))),

@@ -123,7 +123,7 @@
 | `{"say": 36, "silhouette": true, "text": {...}}` | 以原版的剪影（名字「???」、黑色头像）说话；只有原版有剪影版的 33 个人物能用（万丈、大作、阿姆罗、钱博迪等，编译器会列出） |
 | `{"join": {"pilot": 18, "unit": 27}}` | 人物和机体加入我方。等级照原版规则取这关的基准等级（我方前 15 人平均等算出）；`"level": {"offset": 3}` 在基准上加减，`"level": {"like": 4}` 和 4 号人物同级（加入那一刻算）。SP、能力、技能、精神按等级由原版算好，基础值用 `data/pilots.json` 改 |
 | `{"remove": {"pilot": 18, "unit": 27}}` | 从名册删掉（单位要先离场） |
-| `{"replace": {"pilot": 171, "unit": 224, "with": "@final"}}` | 换机：名册里的旧机体换成新机体，人物坐上去，改造段数按原版的继承表搬过去（原版 224 换 223 就是这条 `3D5A`）。新机体用 `@名字` 写（本包 `data/new_units.json` 里的，别的包写 `包id@名字`），号码由游戏在载入时填上；要继承改造，新机体包里写 `inherits_from`（数值 MOD 说明「新机体与新武器」）。`join`、`remove`、`remove_unit`、`crew` 的机体，`unlock` 的武器，`if.roster.units` 也都可以写 `@名字`；`join`、`remove`、`replace` 的 `pilot` 可以写包里新人物的 `@名字` |
+| `{"replace": {"pilot": 171, "unit": 224, "with": "@final"}}` | 换机：名册里的旧机体换成新机体，人物坐上去，改造段数按原版的继承表搬过去（原版 224 换 223 就是这条 `3D5A`）。新机体用 `@名字` 写（本包 `data/new_units.json` 里的，别的包写 `包id@名字`），号码由游戏在载入时填上；要继承改造，新机体包里写 `inherits_from`（数值 MOD 说明「新机体与新武器」）。`join`、`remove`、`remove_unit`、`crew` 的机体，`unlock` 的武器，`if.roster.units` 也都可以写 `@名字`；`join`、`remove`、`replace`、`remove_unit` 的 `pilot` 和 `crew` 的 `pilots` 可以写包里新人物的 `@名字`（`remove_unit`、`crew` 要 0.5.5） |
 | `{"remove_unit": {"pilot": 166, "unit": 228}}` | 只删机体，人物留在名册里（`3D5A …,3000`）。按人物找机体：人物要坐在这台上 |
 | `{"unlock": 881}` | 解锁一件剧情解锁的武器（`3D6F`）。换机不会把原武器的解锁带过去，要对新武器再解锁 |
 | `{"build": "@final"}` | 事件**开始**时由宿主给我方建一台这样的合体机（`data/new_units.json` 写了 `combine` 的新机体）：乘员是各部件的主驾驶，改造段数从 `inherits_from` 抄，不出击。同一事件里后面的 `unlock` 能解禁它的武器。已经有一台就不再建 |

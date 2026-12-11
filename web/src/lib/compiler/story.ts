@@ -540,12 +540,12 @@ export class Builder {
       this.op(0x3D5A, ['pilot', pilot(value.pilot, 'pilot')], 0, ['unit', unit(value.with, 'with')], ['unit', unit(value.unit, 'unit')]);
     } else if (kind === 'remove_unit') {
       if (!isObj(value) || Object.keys(value).sort().join(',') !== 'pilot,unit') throw new CompileError('remove_unit 写 {"pilot": 人物号, "unit": 机体号}');
-      this.op(0x3D5A, int(value.pilot, 'pilot', 0, 359), 0, ['unit', unit(value.unit, 'unit')], 3000);
+      this.op(0x3D5A, ['pilot', pilot(value.pilot, 'pilot', 359)], 0, ['unit', unit(value.unit, 'unit')], 3000);
     } else if (kind === 'unlock') this.op(0x3D6F, ['weapon', weapon(value, 'unlock')]);
     else if (kind === 'crew') {
       if (!isObj(value) || Object.keys(value).sort().join(',') !== 'pilots,unit' || !Array.isArray(value.pilots) || value.pilots.length < 1 || value.pilots.length > 5)
         throw new CompileError('crew 写 {"unit": 机体号, "pilots": [1–5 个人物号，第一个是主驾驶]}');
-      this.crew.push({ unit: unit(value.unit, 'unit'), pilots: value.pilots.map((x: unknown) => int(x, 'crew 人物', 0, 360)) });
+      this.crew.push({ unit: unit(value.unit, 'unit'), pilots: value.pilots.map((x: unknown) => pilot(x, 'crew 人物')) });
     } else if (kind === 'build') this.builds.push(unit(value, 'build'));
     else if (this.stage(kind, value)) return;
     else if (kind === 'leave') this.op(0x3D46, int(value, 'leave', 0, 360), 1);

@@ -77,7 +77,7 @@ export interface Pilot {
   names: PilotNames; data: Changes;
 }
 export interface Unit {
-  slug: string; copy: number; weapons: Ref[]; forms?: string[]; crew?: number[];
+  slug: string; copy: number; weapons: Ref[]; forms?: string[]; crew?: Ref[];
   combine?: { parts: Ref[]; over?: number[] }; inherits_from?: Ref; icon?: number; pose?: unknown; work?: number;
   // The flame behind it as it comes on in battle: an original unit's (its placement), or false
   // for none; unset, a pose of its own has none and a copied one the copy's.
@@ -299,7 +299,7 @@ export function problems(model: Model, packages: Set<string> = new Set(), langua
     for (const [loc, v] of Object.entries(u.models)) if (v && nameProblem(v, MODEL_LONGEST)) add(where, nameProblem(v, MODEL_LONGEST), { locale: loc, longest: MODEL_LONGEST });
     if (u.weapons.length < 1 || u.weapons.length > 63) add(where, 'weapons_count');
     for (const w of u.weapons) if (!known('weapons', w)) add(where, 'weapon_missing', { weapon: String(w) });
-    if (u.crew && (u.crew.length > 5 || u.crew.some((c) => c < 0 || c > 360))) add(where, 'crew_bad');
+    if (u.crew && (u.crew.length > 5 || u.crew.some((c) => !(typeof c === 'number' ? Number.isInteger(c) && c >= 0 && c <= 360 : isReference(c) && known('pilots', c))))) add(where, 'crew_bad');
     if (u.icon !== undefined && !(Number.isInteger(u.icon) && u.icon >= 688 && u.icon <= 1009)) add(where, 'icon_bad');
     if (u.flame !== undefined && u.flame !== false && !(Number.isInteger(u.flame) && u.flame >= 0 && u.flame <= 353 && !OWN_FLAME_ART.has(u.flame))) add(where, 'flame_bad');
     if (u.combine?.over?.some((o) => !Number.isInteger(o) || o < 0 || o > 362)) add(where, 'combine_over');
@@ -385,4 +385,5 @@ export function rename(model: Model, kind: Kind, from: string, to: string) {
     }
   if (kind === 'units') for (const w of model.weapons) if (w.combination) w.combination.units = w.combination.units.map(swap);
   if (kind === 'pilots') for (const p of model.pilots) for (const l of p.love ?? []) l.with = swap(l.with);
+  if (kind === 'pilots') for (const u of model.units) if (u.crew) u.crew = u.crew.map(swap);
 }

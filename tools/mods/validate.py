@@ -901,8 +901,8 @@ def new_units_problem(document, files: set[str] | None = None) -> str:
             crew = entry["crew"]
             if not isinstance(crew, list) or not 1 <= len(crew) <= 5:
                 return f"{where}.crew：要写 1–5 个人物号，第一个是主驾驶"
-            if not all(_int_in(c, 0, 360) for c in crew):
-                return f"{where}.crew：人物号是 0–360"
+            if not all(_int_in(c, 0, 360) or _reference(c) for c in crew):   # a new character by name too (#37)
+                return f"{where}.crew：要是人物号（0–360）或新人物的 @名字"
         if "combine" in entry:
             combine = entry["combine"]
             parts = combine.get("parts") if isinstance(combine, dict) else None

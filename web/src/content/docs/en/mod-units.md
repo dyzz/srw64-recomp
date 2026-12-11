@@ -80,7 +80,7 @@ New units, weapons, characters and battle scenes are **written by name**, and th
 | `flame` | The thruster flame behind it as it rushes in at the start of a battle: an original unit number (0–353) to borrow that unit's placement, or `false` for none. Left out: none with a `pose` of its own (the copied unit's flame sits at that unit's nozzle and would show the flame's flat side), the copied unit's otherwise. The flames of 207–209, 242–258, 320 and 344 are art of their own and can't be borrowed |
 | `weapons` | The weapon list: original weapon numbers and `@new weapon` |
 | `inherits_from` | When the story changes a unit into this one (a story mod's `replace`), the upgrade steps move over from this old unit |
-| `crew` | 1–5 character numbers, the first being the main pilot. When the unit is registered to the main pilot, the others become its crew |
+| `crew` | 1–5 characters, the first being the main pilot: original character numbers, or a new character's `@name` (0.5.5 and later). When the unit is registered to the main pilot, the others become its crew; they must already be on the roster (a new character can `join` and then `remove_unit`, leaving only the character) |
 | `combine` | Combined from parts, below |
 | `forms` | Transforming, below |
 | `work` | The series written in the library details, an original series number 0–24; without it, the copied unit's. The library's model line goes in `models` in `dialogue/names.json` (up to 48 characters) |

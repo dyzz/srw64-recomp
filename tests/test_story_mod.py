@@ -73,7 +73,15 @@ class StoryTests(unittest.TestCase):
                                                    {"unlock": 881}])))["events"][0]
         self.assertEqual(got["listing"][:3], ["3D5A 171,0,314,224", "3D5A 166,0,228,3000", "3D6F 881"])
         self.assertEqual(got["crew"], [{"unit": 314, "pilots": [171, 168, 170, 169, 166]}])
-        for bad in ({"crew": {"unit": 314, "pilots": []}}, {"replace": {"pilot": 171, "unit": 224}}, {"remove_unit": {"pilot": 999, "unit": 228}}):
+        # New characters by name (#37): one put on the roster without a unit, then crew of a new unit.
+        named = story.compile_story(source(event(do=[{"join": {"pilot": "@miku", "unit": 228}},
+                                                     {"remove_unit": {"pilot": "@miku", "unit": 228}},
+                                                     {"join": {"pilot": "@masato", "unit": "@zeorymer"}},
+                                                     {"crew": {"unit": "@zeorymer", "pilots": ["@masato", "@miku", 166]}}])))["events"][0]
+        self.assertEqual(named["crew"], [{"unit": "@zeorymer", "pilots": ["@masato", "@miku", 166]}])
+        self.assertIn([6, "@miku", "pilot"], named["numbers"])   # remove_unit's pilot, numbered by the host
+        for bad in ({"crew": {"unit": 314, "pilots": []}}, {"replace": {"pilot": 171, "unit": 224}}, {"remove_unit": {"pilot": 999, "unit": 228}},
+                    {"crew": {"unit": 314, "pilots": ["miku"]}}):
             with self.assertRaises(story.StoryError):
                 story.compile_story(source(event(do=[bad])))
 

@@ -181,7 +181,7 @@ class PackageTests(unittest.TestCase):
         files["data/new_units.json"] = json.dumps({
             "schema": "srw64.new-units.v2",
             "units": {"final": {"copy": 224, "pose": [2324, 1724, 2016], "icon": 978, "weapons": [870, "@kougaken"], "inherits_from": 224, "work": 21,
-                                "crew": [40, 41, 42, 43]}},
+                                "crew": [40, "@masato", "other@miku", 43]}},
             "weapons": {"kougaken": {"copy": 874, "inherits_from": 874, "animation": {"copy": 874}},
                         "cannon": {"copy": 875, "animation": {"camera": 1, "hit": 59, "action": 84, "defender": 125, "sounds": [219],
                                                               "actors": [{"scene": "@pose", "h4": 1, "h5": 255, "behavior": 359}]}}},
@@ -201,6 +201,7 @@ class PackageTests(unittest.TestCase):
                          ({"units": {"u": {"copy": 1, "weapons": [1], "work": 25}}}, "work"),
                          ({"units": {"u": {"copy": 1, "weapons": [1], "crew": [1, 2, 3, 4, 5, 6]}}}, "crew"),
                          ({"units": {"u": {"copy": 1, "weapons": [1], "crew": [361]}}}, "0–360"),
+                         ({"units": {"u": {"copy": 1, "weapons": [1], "crew": ["masato"]}}}, "@名字"),
                          ({"units": {"u": {"copy": 1, "weapons": [1], "combine": {"parts": [219]}}}}, "combine"),
                          ({"units": {"u": {"copy": 1, "weapons": [1], "combine": {"parts": [219, 228], "over": ["@x"]}}}}, "over"),
                          ({"units": {"u": {"copy": 1, "weapons": [1], "combine": {"parts": [219, 228]}}}}, "219")]:
