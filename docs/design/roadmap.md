@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 1 | 改造改成现代操作：左右键直接加减段数，最后确认一次 | 已完成（2026-10-08 实机通过） |
 | 2 | 60 帧 | 远期，暂不开工 |
-| 3 | 设置项：启动直接进全屏（默认仍是窗口） | 已写代码（2026-12-14），未实机验证 |
+| 3 | 设置项：启动直接进全屏（默认仍是窗口） | 已完成（2026-12-14 Windows 实机通过） |
 | 4 | 战斗 HUD 适配宽屏 | 未开工 |
 | 5 | 滤镜参数调节（RetroArch shader parameters） | 未开工 |
 | 6 | 战斗鉴赏的场景缩略图换成 HD 画面 | 已完成（2026-10-09，随 HD 1.1） |
@@ -30,13 +30,15 @@
 
 决定：默认保持窗口，不记住上次的状态；加一个设置项，打开后启动直接全屏。
 
-2026-12-14 已写代码，**还没在 Mac／Windows／Linux 实机跑过**：
+2026-12-14 已实现，Windows 台式机实机通过（见下），Mac／Linux 还没实机跑：
 
 - 设置「通用」页在「窗口大小」下面加「启动时全屏」关／开（只在电脑上有：Mac／Windows／Linux 桌面，用户 2026-12-14 要求；Steam Deck、安卓、Switch、Vita 不显示，本来就全屏），默认关。写 `presentation.json` 的 `fullscreen_on_launch`（布尔）。
 - `src/host/graphics.cpp` 在建窗前自己读这一项（`saved_fullscreen_on_launch`，和出错提示读 `locale` 的做法一样），打开时窗口带 `SDL_WINDOW_FULLSCREEN_DESKTOP`；`settings::window_init` 是建窗以后才读文件的，所以不能靠它。
 - 改了这一项从下次启动生效；当场的全屏／窗口仍用「显示方式」、F11、菜单切，不保存。
 - 五种语言（ja、zh-Hans、zh-Hant、en、ko）都加了标题、两个选项和说明，zh-Hant-HK 沿用 zh-Hant；`profile.py` 的 `UI_KEYS` 同步。
 - 没做：调试接口（`debug_server.cpp`／`mcp_server.py`）里不能设这一项。
+
+Windows 实测（2026-12-14，clang-cl Release，提交 bf0fc543，单独的 `--user-dir`）：没有这一项时 `status.window.fullscreen` 为 false、1280×800 窗口；写成 true 再启动，VI 362 时已是全屏（2560×1440 点）；设置页点「开」「关」分别写入 true／false，当前窗口不跟着变；F11 照常切换，文件里的值不变。说明文字在通用页底部，要往下滚才看得到。
 
 ## 4. 战斗 HUD 适配宽屏
 
