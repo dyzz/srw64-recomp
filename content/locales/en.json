@@ -153,7 +153,6 @@
     "settings_launch_fullscreen": "Start in Full Screen",
     "settings_launch_fullscreen_off": "Off",
     "settings_launch_fullscreen_on": "On",
-    "settings_launch_fullscreen_note": "Opens the game full screen from the next launch. Off opens a 1280×800 window. Switching with F11 now is not remembered.",
     "settings_ui_size": "Interface size",
     "settings_ui_size_standard": "Standard",
     "settings_ui_size_large": "Large",

@@ -154,7 +154,6 @@
     "settings_launch_fullscreen": "시작 시 전체 화면",
     "settings_launch_fullscreen_off": "끄기",
     "settings_launch_fullscreen_on": "켜기",
-    "settings_launch_fullscreen_note": "다음 실행부터 전체 화면으로 시작합니다. 끄면 1280×800 창으로 시작합니다. F11 등으로 전환한 상태는 저장되지 않습니다.",
     "settings_ui_size": "인터페이스 크기",
     "settings_ui_size_standard": "보통",
     "settings_ui_size_large": "크게",
