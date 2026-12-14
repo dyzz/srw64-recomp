@@ -66,6 +66,12 @@ void set_hd_map_unit_icons(bool hd);
 bool msaa();
 bool msaa_at_start();
 void set_msaa(bool on);
+// Start in full screen (SDL_WINDOW_FULLSCREEN_DESKTOP) on a desktop; off by default, a
+// window as before. Saved as fullscreen_on_launch. graphics.cpp reads the file itself before
+// the window is made (window_init loads the rest after); a change applies on the next launch.
+// The full screen state itself is still not remembered (docs/design/roadmap.md §3).
+bool fullscreen_on_launch();
+void set_fullscreen_on_launch(bool on);
 // A small readout of the game's frames per second and the longest frame in a corner
 // (frame_rate.hpp, frontend.cpp). Off by default; saved as show_fps.
 bool show_fps();
