@@ -521,6 +521,45 @@ inline std::vector<Bonus> grant_bonuses(uint8_t* ram,uint32_t list) {
     return granted;
 }
 
+// --- EW swaps no payment can reach (issue #34) ---------------------------------
+
+// The original turns a W Gundam into its EW machine only right after a paid five-stat
+// level (801CF85C, called from 801D0028): all five levels >= the cap at +0x51. With
+// upgrade-cap-break a machine can arrive already past that test with nothing left to
+// pay: ガンダムサンドロック (cap 6) upgraded to 15, then the story's サンドロック改
+// (cap 7) inherits 15 and the screen allows no 16th level. The intermission menu
+// (801CE19C) runs the original check for such machines instead. The table is the
+// upgrade overlay's, which the menu shares.
+inline constexpr uint32_t ew_pairs=0x801DC6E4, ew_pair_limit=16;   // s16 (from, to); from 999 ends
+inline bool ew_source(const uint8_t* ram,uint16_t number) {
+    for(uint32_t i=0;i<ew_pair_limit;++i) {
+        const uint16_t from=uint16_t(read(ram,ew_pairs+i*4,2));
+        if(from==999)return false;
+        if(from==number)return true;
+    }
+    return false;
+}
+// Instances the original's own test would swap. Without the rule only a machine already
+// above its original cap counts (one upgraded while the rule was on): in the original's
+// own data no machine reaches a source's cap other than by paying for it.
+inline std::vector<uint32_t> stuck_ew(const uint8_t* ram) {
+    std::vector<uint32_t> found;
+    for(uint32_t slot=0;slot<unit_slots;++slot) {
+        const uint32_t unit=unit_at(slot);
+        if(!read(ram,unit,1))continue;
+        const uint16_t number=uint16_t(read(ram,unit+unit_number,2));
+        if(!ew_source(ram,number))continue;
+        const uint8_t cap=original_cap(number);
+        bool all=true,above=false;
+        for(unsigned stat=0;stat<stat_count;++stat) {
+            const uint8_t level=uint8_t(read(ram,unit+unit_levels+stat,1));
+            all&=level>=cap;above|=level>cap;
+        }
+        if(all && (breaking() || above))found.push_back(unit);
+    }
+    return found;
+}
+
 // Sale price (load_00107BF0 801C2600): base + 20000 x upgraded share of the cap,
 // returned as s16. Levels above the original cap would push the share past 1.
 inline uint32_t clamp_sale_price(const uint8_t* ram,uint32_t row,uint32_t price) {
