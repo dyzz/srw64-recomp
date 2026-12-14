@@ -3,7 +3,7 @@
 #include "rom_import.hpp"
 #include "rom_order.hpp"
 #include "sha256.hpp"
-#include "localization/dialogue_text.hpp"
+#include "localization/dialogue_layers.hpp"
 #include "localization/string_tables.hpp"
 #include "json/json.hpp"
 #include <chrono>
@@ -35,17 +35,19 @@ json read_json(const fs::path& path) {
 
 // The shipped dialogue text laid over each locale's catalog, as the host's load_text lays it
 // at every start on the other platforms; the intro pages beside them.
-size_t merge_dialogue_text(json& data, const fs::path& text) {
+size_t merge_dialogue_text(json& data, const fs::path& text,
+                           std::map<std::string, localization::string_tables::Table>& tables) {
     localization::initialize(data);
     json pages = json::object();
     size_t problems = 0;
+    std::map<std::string, localization::dialogue_layers::Text> effective;
     for (const auto& [locale, catalog] : localization::registered()) {
-        // A locale standing on another (Korean on English, Hong Kong on Taiwan) has that one's
-        // files under its own, as the host's load_text lays them.
-        std::vector<fs::path> roots;
-        if (const auto style = localization::style(locale); style != locale) roots.push_back(text / style);
-        roots.push_back(text / locale);
-        auto result = localization::dialogue_text::load(roots, *catalog);
+        const auto own = localization::dialogue_text::load({text / locale}, *catalog);
+        localization::dialogue_layers::store(tables, locale, own);
+        const auto fallback = localization::style(locale);
+        auto result = localization::dialogue_layers::compose(
+            fallback == locale ? localization::dialogue_layers::Text{} : effective.at(fallback), own);
+        effective[locale] = result;
         for (const auto& problem : result.problems)
             std::fprintf(stderr, "%s/%s:%u %s %s\n", locale.c_str(), problem.path.c_str(), unsigned(problem.line),
                          problem.key.c_str(), problem.message.c_str());
@@ -105,10 +107,10 @@ size_t prepare_console_data(const fs::path& rom, const fs::path& out, const fs::
     if (data.contains("battle_assets"))
         for (const char* group : {"units", "portraits"})
             for (auto& [id, art] : data["battle_assets"].at(group).items()) art["path"] = on_console(art.at("path").get<std::string>());
-    const auto problems = merge_dialogue_text(data, text);
-    // The large string tables apart, read on the console without JSON.
     using Table = localization::string_tables::Table;
     std::map<std::string, Table> tables;
+    const auto problems = merge_dialogue_text(data, text, tables);
+    // The large string tables apart, read on the console without JSON.
     tables["source"] = data.at("source_entries").get<Table>();
     data.erase("source_entries");
     data.erase("entries");  // the base locale's, in its row too
