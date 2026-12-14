@@ -69,7 +69,7 @@ constexpr bool fps_default=true;
 constexpr bool fps_default=false;
 #endif
 std::atomic_bool unified_weapons{true};
-std::atomic_bool native_intermission{true},native_name_entry{true},native_title{true},fps_shown{fps_default},debug_on{false},web_link_on{false},hints_always{false},mod_music_on{true},mod_voice_on{true},mod_voice_wait_on{true};
+std::atomic_bool native_intermission{true},native_name_entry{true},native_title{true},fps_shown{fps_default},launch_fullscreen{false},debug_on{false},web_link_on{false},hints_always{false},mod_music_on{true},mod_voice_on{true},mod_voice_wait_on{true};
 std::atomic<unsigned> mod_music_percent{100},mod_voice_percent{100};
 std::atomic<int> voice_speed_choice{0};   // 0 follow, 1 original, 2 mute
 const char* const voice_speed_names[]={"follow","original","mute"};
@@ -87,7 +87,7 @@ std::atomic_bool dialogue_size_changed{};
 void persist(const std::filesystem::path& path,const std::string& locale) {
     auto saved=nlohmann::json({{"schema","srw64.presentation-settings.v1"},{"locale",locale},
         {"battle_ui",battle_ui_name(battle)},{"intermission_ui",native_intermission?"native":"original"},{"weapon_upgrade",unified_weapons?"unified":"single"},{"name_entry_ui",native_name_entry?"native":"original"},
-        {"map_unit_icons",map_icons_hd?"hd":"original"},{"msaa",msaa_on.load()},{"picture_scale",picture_scale_chosen.load()},{"title_ui",native_title?"native":"original"},{"settings_page",page},{"aspect",frame::wide?"auto":"4:3"},{"show_fps",fps_shown.load()},
+        {"map_unit_icons",map_icons_hd?"hd":"original"},{"msaa",msaa_on.load()},{"picture_scale",picture_scale_chosen.load()},{"title_ui",native_title?"native":"original"},{"settings_page",page},{"aspect",frame::wide?"auto":"4:3"},{"show_fps",fps_shown.load()},{"fullscreen_on_launch",launch_fullscreen.load()},
         {"game_speed",srw64::game_speed::level.load()},{"refresh_rate",refresh_rate_name(refresh_choice.load())},
         {"debug_interface",debug_on.load()},{"web_link",web_link_on.load()},{"dialogue_hints",hints_always?"always":"auto"},
         {"mod_music",mod_music_on.load()},{"mod_music_volume",mod_music_percent.load()},
@@ -169,6 +169,12 @@ bool msaa(){return msaa_on.load();}
 bool msaa_at_start(){return msaa_started.load();}
 void set_msaa(bool on) {
     msaa_on=on;
+    if(destination.empty())return;
+    try {persist(destination,localization::catalog().locale);}catch(const std::exception& error){last_error=error.what();}
+}
+bool fullscreen_on_launch(){return launch_fullscreen.load();}
+void set_fullscreen_on_launch(bool on) {
+    launch_fullscreen=on;
     if(destination.empty())return;
     try {persist(destination,localization::catalog().locale);}catch(const std::exception& error){last_error=error.what();}
 }
@@ -441,6 +447,7 @@ void window_init(SDL_Window* window,const std::filesystem::path& directory) {
         if(saved.is_object() && saved.contains("settings_page") && saved["settings_page"].is_string())page=saved["settings_page"].get<std::string>();
         if(saved.is_object() && saved.contains("aspect") && saved["aspect"].is_string())frame::wide=saved["aspect"].get<std::string>()!="4:3";
         if(saved.is_object() && saved.contains("show_fps") && saved["show_fps"].is_boolean())fps_shown=saved["show_fps"].get<bool>();
+        if(saved.is_object() && saved.contains("fullscreen_on_launch") && saved["fullscreen_on_launch"].is_boolean())launch_fullscreen=saved["fullscreen_on_launch"].get<bool>();
         if(saved.is_object() && saved.contains("game_speed") && saved["game_speed"].is_number_unsigned())
             srw64::game_speed::level=std::clamp(saved["game_speed"].get<unsigned>(),1u,srw64::game_speed::top_level());
         if(saved.is_object())refresh_choice=refresh_rate_from(saved.value("refresh_rate","original"));

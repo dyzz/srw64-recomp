@@ -114,6 +114,23 @@ namespace RT64 { extern bool AndroidGpuDriverTooOld; }
 #include <mutex>
 
 namespace {
+// The settings page's "start in full screen" (presentation.json fullscreen_on_launch), read
+// before the window is made; off when there is no file or it says nothing. Desktops only (the
+// setting is a PC one): a phone, the Switch and the Vita fill their screens anyway.
+#ifndef __SWITCH__
+bool saved_fullscreen_on_launch() {
+#if defined(__ANDROID__) || defined(__vita__)
+    return false;
+#else
+    const char* path = std::getenv("SRW64_PRESENTATION_SETTINGS");
+    if (!path) return false;
+    std::ifstream file(std::filesystem::path(reinterpret_cast<const char8_t*>(path)));
+    const auto saved = nlohmann::json::parse(file, nullptr, false);
+    return saved.is_object() && saved.contains("fullscreen_on_launch") && saved["fullscreen_on_launch"].is_boolean() &&
+           saved["fullscreen_on_launch"].get<bool>();
+#endif
+}
+#endif
 #ifdef __ANDROID__
 // The game's SDL window and its current ANativeWindow, for Plume (rt64_android_patches.py).
 SDL_Window* android_window = nullptr;
@@ -1921,7 +1938,9 @@ ultramodern::renderer::WindowHandle srw64_create_window(void*) {
     constexpr Uint32 surface = SDL_WINDOW_VULKAN;
 #endif
     // A handheld fills its screen, Game Mode or Desktop Mode; a desktop opens a window (View
-    // menu, F11 or the settings page for full screen, frontend.cpp).
+    // menu, F11 or the settings page for full screen, frontend.cpp), or full screen when the
+    // player chose "start in full screen" (presentation.json fullscreen_on_launch, read here
+    // because settings::window_init only loads the file once the window exists).
     const bool deck = srw64::on_steam_deck();
     if (deck) srw64::input::pad_family = 1;  // Deck icons before the controller has reported
     // Android: the activity hides the system bars itself (SRW64Activity).
@@ -1929,7 +1948,7 @@ ultramodern::renderer::WindowHandle srw64_create_window(void*) {
     const bool fills_screen = true;   // the screen's 1280 x 720, or the TV's when docked
 #else
     // Big Picture is RecompLauncher's view for a controller and the couch (launcher_env.hpp).
-    const bool fills_screen = deck || srw64::launcher_env::big_picture();
+    const bool fills_screen = deck || srw64::launcher_env::big_picture() || saved_fullscreen_on_launch();
 #endif
     Uint32 surface_flags = surface;
 #ifdef SRW64_GL_RENDERER
