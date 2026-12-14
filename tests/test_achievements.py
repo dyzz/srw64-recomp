@@ -90,6 +90,14 @@ class AchievementListTest(unittest.TestCase):
             "S137 end, Schwarz gone": "",
             "S137 end, Schwarz stays": " [55 The Shadow Lives]",
             "GAME OVER": " [69 Mission Failed]",
+            "Love-Love Tenkyoken settled, not played": "",
+            "Shuffle Alliance misses": "",
+            "Shuffle Alliance hits": " [70 Combination Attack]",
+            "an enemy deals 40,000": "",
+            "Final Dynamic Special for 65,535": " [73 Final Dynamic Special] [75 Five Digits] [76 Counter Stop]",
+            "countered with Tenryu Mametsujin": " [74 Tenryu Mametsujin]",
+            "Master Asia withdraws": "",
+            "Master Asia shot down": " [77 Undefeated of the East]",
         }
         # The rivals are allies in the opening chapters: none of their four may fire there.
         for rival in ("Together from Here On", "Sigroon", "Time to Settle It", "A Partner from the Stars"):

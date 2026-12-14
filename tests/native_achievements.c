@@ -12,6 +12,7 @@ static const char* titles[256];
 
 static void w8(uint32_t a, uint8_t v) { ram[a] = v; }
 static void w16(uint32_t a, uint16_t v) { ram[a] = v >> 8; ram[a + 1] = v & 0xFF; }
+static void w32(uint32_t a, uint32_t v) { w16(a, v >> 16); w16(a + 2, v & 0xFFFF); }
 static uint16_t r16(uint32_t a) { return (uint16_t)(ram[a] << 8 | ram[a + 1]); }
 static void setvar(unsigned n, unsigned v) {   /* the host's formula: BE halfword, bits 2*(n%8) */
   uint32_t at = 0x15E818 + (n / 8) * 2; unsigned s = 2 * (n % 8);
@@ -172,6 +173,45 @@ int main(int argc, char** argv) {
   w8(0x15DA02, 3); w8(0x172EB0, 5); frame(); frame();
   w8(0x172EB0, 0x54); frame(); report("GAME OVER");
   w8(0x172EB0, 5); frame();
+  /* Battles: the participant table (cell 0 attacker, cell 1 defender) is filled at the confirmation
+     page (state 24 substate 1) and the rules wait for the map to enter 24/10 after the payout, which
+     only a played battle reaches. The sequences are the real game's (build_list.py). */
+#define CELL(c) (0x18B6E8 + (c) * 0x5C)
+  const uint32_t ours = 0x80180000, theirs = 0x80180100, gun = 0x80180200, foe = 0x80180300;
+  w16(theirs + 4 - 0x80000000, 5000); w32(theirs + 0x38 - 0x80000000, foe); w16(foe + 2 - 0x80000000, 40);
+  w16(ours + 4 - 0x80000000, 9000);
+#define BATTLE(sub) do { w8(0x172EB0, 24); w8(0x172EB2, sub); frame(); } while (0)
+#define WINDOW() do { w8(0x172EB0, 80); w8(0x172EB2, 0); frame(); } while (0)
+  /* Animations on: 24/4, 80, 24/5..7, 80, 24/10, 24/13. */
+#define PLAYED() do { BATTLE(4); WINDOW(); BATTLE(5); BATTLE(7); WINDOW(); BATTLE(10); BATTLE(13); } while (0)
+#define SET(atk, def, wpn, dmg, res) do { w16(CELL(0), atk == ours ? 0x42 : 0x61); w32(CELL(0) + 4, atk); \
+    w16(CELL(1), def == ours ? 0x42 : 0x61); w32(CELL(1) + 4, def); w32(CELL(0) + 8, gun); w32(CELL(1) + 8, gun); \
+    w16(gun + 2 - 0x80000000, wpn); w16(CELL(0) + 0x14, dmg); w16(CELL(1) + 0x14, 0); w8(CELL(1) + 0x26, res); \
+    w8(CELL(0) + 0x26, 0x16); } while (0)
+  /* The confirmation page settles a Love-Love Tenkyoken for 40,000 that kills, then the player cancels. */
+  BATTLE(0); SET(ours, theirs, 1216, 40000, 0xFF); w16(theirs + 4 - 0x80000000, 0); BATTLE(1); report("Love-Love Tenkyoken settled, not played");
+  w16(theirs + 4 - 0x80000000, 5000); w8(0x172EB0, 5); w8(0x172EB2, 0); frame();
+  /* Played: a Shuffle Alliance Fist that misses, then one for 12,000 that leaves the enemy standing. */
+  BATTLE(0); SET(ours, theirs, 1217, 0, 0x16); BATTLE(1); PLAYED(); report("Shuffle Alliance misses");
+  BATTLE(0); SET(ours, theirs, 1217, 12000, 0xFF); BATTLE(1); PLAYED(); report("Shuffle Alliance hits");
+  /* An enemy deals 40,000 to us: not ours. Then the Final Dynamic Special for 65,535 shoots one down. */
+  BATTLE(0); SET(theirs, ours, 100, 40000, 0xFF); BATTLE(1); PLAYED(); report("an enemy deals 40,000");
+  /* Animations off: the 0x4B chain counts its own substates to 9, never passing 24/9, then 80, 24/10. */
+#define QUICK(sub) do { w8(0x172EB0, 0x4B); w8(0x172EB2, sub); frame(); } while (0)
+  BATTLE(0); SET(ours, theirs, 1225, 65535, 0xFF); w16(theirs + 4 - 0x80000000, 0); BATTLE(1);
+  QUICK(3); QUICK(6); QUICK(9); WINDOW(); BATTLE(10); BATTLE(13);
+  report("Final Dynamic Special for 65,535");
+  /* An enemy attacks and our counter with Tenryu Mametsujin shoots it down (cell 1 is ours). */
+  w16(theirs + 4 - 0x80000000, 5000); BATTLE(0); SET(theirs, ours, 100, 3000, 0xFF);
+  w16(CELL(1) + 0x14, 31000); w8(CELL(0) + 0x26, 0xFF); w16(gun + 2 - 0x80000000, 1219); w16(theirs + 4 - 0x80000000, 0);
+  PLAYED(); report("countered with Tenryu Mametsujin");
+  /* Master Asia in S29 (character status byte 0x15DE90 + 0x12: 1 on the map, 2 withdrawn, 0 shot down).
+     He withdraws at 30%; in another run he is shot down, his unit record already cleared. */
+  w8(0x10F5F1, 29); w8(0x15DE90 + 0x12, 1); frame();
+  w8(0x15DE90 + 0x12, 2); frame(); report("Master Asia withdraws");
+  w8(0x15DE90 + 0x12, 0xFF); frame(); w8(0x15DE90 + 0x12, 1); frame();
+  w8(0x15DE90 + 0x12, 0); w16(foe + 2 - 0x80000000, 0xFFFF); frame(); report("Master Asia shot down");
+  w8(0x172EB0, 5); w8(0x172EB2, 0); frame();
   clear_stage(106); report("final stage (Ark, second set)");
   return ok == total && lr == RC_OK && pr == RC_OK ? 0 : 1;
 }

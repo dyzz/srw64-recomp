@@ -260,6 +260,65 @@ stage("Real Robot Front", "Clear the final stage as Ark or Selain", 10, [106], N
 stage("Super Robot Spirit", "Clear the final stage as Brad or Manami", 10, [106], None, SUPER)
 add("Mission Failed", "See the GAME OVER screen", 5, None, PLAYING + [f"d{h(MAP_STATE)}!=84", f"{h(MAP_STATE)}=84"])
 
+# Battles (design §4.2). The whole exchange is settled before the confirmation page, which can still be
+# cancelled, so every rule waits for the frame the map enters state 24 substate 10, after the exchange is
+# paid out. Real game (Windows, 2026-12-14), main/sub per frame after 開始:
+#   animations on:  24/1, 79, 0/2..0/7 (the animation), 24/4, 80, 24/5..24/7, 80, 24/10, 24/13, 5
+#   animations off: 24/1, 75/3..75/9 (the 0x4B chain, HP taken at 75/6), 80, 24/10, 24/13, 5
+# Substate 9 (801D5E88) is not on the animation-off path, so it cannot be the signal. State 80 is a
+# window both paths open more than once, and it keeps 24's substate byte for its own use, so the edge is
+# "24/10 now, not 24/10 the frame before". The participant table at 8018B6E8 still holds the exchange
+# until the map is idle again; it is rebuilt by the next battle's substate 0. Cell 0 is the attacker,
+# cell 1 the defender (801FB460): +0 handle (ours below 0x60), +4 unit instance (+4 HP, +0x38 main
+# pilot), +8 weapon instance (+2 weapon number), +0x14 damage dealt, +0x26 the result of the blow on
+# that cell (0x16 miss).
+SUBSTATE = MAP_STATE + 2
+BATTLE_DONE = [f"{h(MAP_STATE)}=24", f"{h(SUBSTATE)}=10", *any_of(f"d{h(MAP_STATE)}!=24", f"d{h(SUBSTATE)}!=10")]
+CELL = (0x18B6E8, 0x18B744)
+MISS = 0x16
+COMBINATIONS = [*range(1215, 1218), *range(1219, 1233), *range(1237, 1245)]  # 1218, 1233–1236 are not
+
+
+def at(pointer, *offsets):
+    """AddAddress through a big-endian pointer (0xG; 0xX is little-endian), and pointers in what it
+    points at: an N64 address, masked to RDRAM."""
+    out = [f"I:0xG{pointer:06x}&16777215"]
+    out += [f"I:0xG{o:06x}&16777215" for o in offsets]
+    return out
+
+
+def ours(c): return f"{i16(CELL[c])}<96"
+def weapon(c, number): return at(CELL[c] + 8) + [f"{i16(2)}={number}"]
+def hit(c): return [ours(c), f"{i16(CELL[c] + 0x14)}>0", f"{h(CELL[1 - c] + 0x26)}!={MISS}"]
+def destroyed(c): return at(CELL[c] + 4) + [f"{i16(4)}=0"]
+
+
+def with_weapon(numbers, ko):
+    """Our side (attacking, or countering) hit with one of the weapons; ko: and the other side fell."""
+    return [hit(c) + (destroyed(1 - c) if ko else []) + weapon(c, n) for c in (0, 1) for n in numbers]
+
+
+add("Combination Attack", "Hit an enemy with a Combination Attack", 5, None, BATTLE_DONE, with_weapon(COMBINATIONS, False))
+add("Sekiha Love-Love Tenkyoken", "Shoot down an enemy with Sekiha Love-Love Tenkyoken", 10, None, BATTLE_DONE, with_weapon([1216], True))
+add("Shuffle Alliance", "Shoot down an enemy with the Shuffle Alliance Fist", 10, None, BATTLE_DONE, with_weapon([1217], True))
+add("Final Dynamic Special", "Shoot down an enemy with the Final Dynamic Special", 10, None, BATTLE_DONE, with_weapon([1225], True))
+add("Tenryu Mametsujin", "Shoot down an enemy with Shourai Tenryu Mametsujin", 10, "missable", BATTLE_DONE, with_weapon([1219], True))
+add("Five Digits", "Deal 30,000 damage or more in one blow", 10, None, BATTLE_DONE,
+    [hit(c) + [f"{i16(CELL[c] + 0x14)}>=30000"] for c in (0, 1)])
+add("Counter Stop", "Deal 65,535 damage, the most one blow can count, in one blow", 25, None, BATTLE_DONE,
+    [hit(c) + [f"{i16(CELL[c] + 0x14)}=65535"] for c in (0, 1)])
+# Master Asia leaves S29 at 30% HP (an HP event, then 3D4A); shot down from above that he falls instead.
+# F5F1 is the stage being played: loading a stage copies F5F0 into it (custom-campaign.md).
+# Master Asia: a destroyed unit's records are cleared before 24/10 (its instance reads unit 0xFFFF, HP 0,
+# no pilot; the weapon and the engine's +0x9A0/+0x9A4 pilot pointers too), so who went down is read from
+# the per-character map status D_8015DE90 that 3E1B reads (one byte a character, reset each stage to -1):
+# 1 on the map, 0 shot down (801FAFFC), 2 left the map (withdrawals, 8020C664 and others). In S29 his
+# 30% HP event withdraws him (2); being shot down is the step 1 → 0.
+CHARACTER_STATUS = 0x15DE90
+MASTER_ASIA = 0x12
+add("Undefeated of the East", "Shoot down Master Asia before he withdraws", 10, "missable",
+    [f"{h(CLEARED)}=29", f"{h(CHARACTER_STATUS + MASTER_ASIA)}=0", f"d{h(CHARACTER_STATUS + MASTER_ASIA)}=1"])
+
 # Leaderboard: total turns when the final stage is cleared.
 final = "_".join(cleared(106))
 boards = [{"id": 1, "title": "Fastest Commander", "description": "Fewest total turns to clear the final stage",
