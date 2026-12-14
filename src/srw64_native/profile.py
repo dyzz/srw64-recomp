@@ -22,7 +22,7 @@ UI_KEYS |= {"options_menu", "rules_menu", "rules_original", "rules_all", "rules_
             "settings_aspect", "settings_aspect_wide", "settings_aspect_original", "settings_aspect_note",
             "settings_window", "settings_window_windowed", "settings_window_fullscreen", "settings_window_note",
             "settings_window_size", "settings_window_size_note",
-            "settings_launch_fullscreen", "settings_launch_fullscreen_off", "settings_launch_fullscreen_on", "settings_launch_fullscreen_note",
+            "settings_launch_fullscreen", "settings_launch_fullscreen_off", "settings_launch_fullscreen_on",
             "settings_ui_size", "settings_ui_size_standard", "settings_ui_size_large", "settings_ui_size_largest", "settings_ui_size_note",
             "settings_battle_ui", "settings_battle_ui_native", "settings_battle_ui_hd", "settings_battle_ui_original", "settings_battle_ui_note",
             "settings_intermission_ui", "settings_intermission_ui_native", "settings_intermission_ui_original", "settings_intermission_ui_note",

@@ -1664,6 +1664,8 @@ std::string capture_prompt() {
 // The Controls page body: the controller found, the functions to rebind, the fixed
 // shortcuts and restore.
 bool touch_supported();
+// settings_row's note for a row that needs no line under it.
+constexpr const char* kNoNote="-";
 std::string settings_row(const std::string& key,const std::string& choices,const std::string& more={},const std::string& note={});
 std::string settings_choice(const std::string& key,const std::string& prefix,std::initializer_list<const char*> modes,const std::string& current,bool disabled=false,const std::string& more={});
 // Under a row the running renderer cannot honour (settings::renderer_features).
@@ -2010,7 +2012,8 @@ std::string cheats_stamp() {
 // width (test_settings_window.py checks that each fits the smallest window).
 // note: another key for the line under the name than key_note.
 std::string settings_row(const std::string& key,const std::string& choices,const std::string& more,const std::string& note) {
-    return "<div class='set-row nav'><div class='set-line'><div class='set-name'>"+label(key)+"</div><div class='set-seg'>"+choices+"</div></div><p>"+label(note.empty()?key+"_note":note)+"</p>"+more+"</div>";
+    const std::string line=note==kNoNote?std::string():"<p>"+label(note.empty()?key+"_note":note)+"</p>";
+    return "<div class='set-row nav'><div class='set-line'><div class='set-name'>"+label(key)+"</div><div class='set-seg'>"+choices+"</div></div>"+line+more+"</div>";
 }
 // A setting with one button per mode: ids prefix:mode, labels key_mode.
 std::string settings_choice(const std::string& key,const std::string& prefix,std::initializer_list<const char*> modes,const std::string& current,bool disabled,const std::string& more) {
@@ -4321,7 +4324,10 @@ void settings_sync() {
 #if !defined(__SWITCH__) && !defined(__vita__)
             // PC only (user 2026-12-14): the next launch's window, full screen or not. Not the
             // current state, which is still not remembered (roadmap §3).
-            body+=settings_choice("settings_launch_fullscreen","launch-fullscreen",{"off","on"},settings::fullscreen_on_launch()?"on":"off");
+            // No line under it (user 2026-12-14): the name says it.
+            const bool launch=settings::fullscreen_on_launch();
+            body+=settings_row("settings_launch_fullscreen",button("launch-fullscreen:off",label("settings_launch_fullscreen_off"),!launch)+
+                button("launch-fullscreen:on",label("settings_launch_fullscreen_on"),launch),{},kNoNote);
 #endif
         }
     } else if(page=="interface") {
