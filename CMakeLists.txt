@@ -12,6 +12,8 @@ if(BUILD_TESTING)
     target_link_libraries(srw64-save-test PRIVATE srw64_app)
     add_executable(srw64-touch-pad-test tests/native_touch_pad.cpp)
     target_compile_features(srw64-touch-pad-test PRIVATE cxx_std_20)
+    # dialogue_model.hpp includes "localization/locale_fallbacks.hpp" from src/native.
+    target_include_directories(srw64-touch-pad-test PRIVATE src/native)
     add_executable(srw64-update-test tests/native_update.cpp)
     target_compile_features(srw64-update-test PRIVATE cxx_std_20)
     foreach(target srw64-app-test srw64-import-codec-test srw64-save-test srw64-touch-pad-test srw64-update-test)

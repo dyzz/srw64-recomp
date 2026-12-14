@@ -88,7 +88,9 @@ sys.exit({code})
         result = self.run_probe("--ui-confirm", "replace?")
         self.assertEqual(result.returncode, 1)
         self.assertIn("No save replacement was authorized", result.stderr)
-        self.assertEqual(self.run_probe("--ui-choose").stdout.strip(), "CANCEL")
+        result = self.run_probe("--ui-choose")  # No picker is not a cancel: the game says where the ROM goes.
+        self.assertEqual(result.stdout.strip(), "UNAVAILABLE")
+        self.assertIn("Install kdialog or zenity", result.stderr)
 
     def test_invalid_picker_output_and_error_fallback(self) -> None:
         for output in ("relative.z64\n", "/one.z64\n/two.z64\n", "", "/bad\0path"):

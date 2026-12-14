@@ -111,8 +111,12 @@ int main(int argc,char** argv) {
             atomic_write(capture,text);return 37;
         }
         if(mode=="--ui-choose") {
-            const auto selected=linux_desktop_ui().choose_rom();
-            std::cout<<(selected?selected->string():"CANCEL")<<'\n';return 0;
+            // No picker at all is not a cancel (the game then says where the ROM goes).
+            try {
+                const auto selected=linux_desktop_ui().choose_rom();
+                std::cout<<(selected?selected->string():"CANCEL")<<'\n';
+            } catch(const DesktopPickerUnavailable&) {std::cout<<"UNAVAILABLE\n";}
+            return 0;
         }
         if(mode=="--ui-confirm" && argc==3)return linux_desktop_ui().confirm(argv[2],"Back up and replace","Keep both")?0:1;
         if(mode=="--ui-error" && argc==3){linux_desktop_ui().show_error(argv[2]);return 0;}
