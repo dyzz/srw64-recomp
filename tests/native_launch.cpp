@@ -323,6 +323,22 @@ void installed_hd() {
     fs::remove(hd/"hd.json");
     rejects([&]{run_standalone(f.options,f.game,[](int,char**){return 0;});},"an incomplete HD pack was accepted");
 }
+// Prepared mode must expose the same player override directory even with no update/MOD.
+void prepared_dialogue_overrides() {
+    Fixture f;
+    const auto data=f.options.user_dir/"game";
+    fs::create_directories(data);
+    atomic_write(data/"prepared.json",json({{"schema",prepared_schema},{"format",prepared_format},
+        {"rom_sha256",f.game.rom_sha256},{"locale","en"},{"locales",{"ja","en"}},{"resolution_scale",2}}).dump());
+    set_environment("SRW64_DIALOGUE_TEXT","stale-desktop-bundle");
+    set_environment("SRW64_DIALOGUE_OVERRIDES","stale-desktop-player");
+    check(run_prepared(f.options,f.game,[&](int,char**) {
+        check(env("SRW64_DIALOGUE_TEXT").empty(),"prepared mode reopened stale bundled files");
+        check(fs::path(env("SRW64_DIALOGUE_OVERRIDES"))==f.options.user_dir/"dialogue","prepared player override root missing");
+        check(fs::path(env("SRW64_DIALOGUE_TABLES"))==data/"dialogue.bin","prepared table path missing");
+        return 0;
+    })==0,"prepared launch failed");
+}
 // Custom campaigns (campaign_switch.hpp): the main game offers the installed ones and where
 // each keeps its saves; a start in one (--campaign) plays from its own library.
 void campaigns() {
@@ -348,6 +364,6 @@ void campaigns() {
 }
 }
 int main(int,char** argv){try{relocated_boot_and_resume();portable_bootstrap_and_move(Platform::Windows);portable_bootstrap_and_move(Platform::Linux);
-    installed_and_imported_languages(Platform::Windows);installed_and_imported_languages(Platform::Linux);fail_closed();touch_preferences();first_launch_language();launcher_partial_settings();bundled_hd(fs::absolute(argv[0]).parent_path());installed_hd();campaigns();
+    installed_and_imported_languages(Platform::Windows);installed_and_imported_languages(Platform::Linux);fail_closed();touch_preferences();first_launch_language();launcher_partial_settings();bundled_hd(fs::absolute(argv[0]).parent_path());installed_hd();prepared_dialogue_overrides();campaigns();
     std::cout<<checks<<" bootstrap checks passed\n";return 0;}
 catch(const std::exception& error){std::cerr<<"FAILED: "<<error.what()<<'\n';return 1;}}

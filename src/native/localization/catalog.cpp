@@ -51,6 +51,11 @@ const std::string* Catalog::resolve(const TextKey& key) const {
         if(const auto* text=lookup(*table,key.value))return text;
     return nullptr;
 }
+Catalog::Table Catalog::translations() const {
+    Table result = *translated;
+    for (const auto& [key, value] : *layered) result[key] = value;
+    return result;
+}
 const std::string* Catalog::source_text(const TextKey& key) const {
     return lookup(*source,key.value);
 }

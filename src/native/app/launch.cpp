@@ -385,6 +385,7 @@ int run_prepared(const Options& options,const GameIdentity& game,const HostMain&
         {"SRW64_INTERACTIVE","1"},{"SRW64_ROM_VARIANT","jp"},
         {"SRW64_AUDIO_OUTPUT",options.mute?"0":"1"},{"SRW64_NATIVE_NAME_ENTRY","1"},
         {"SRW64_DIALOGUE_DATA",(data/"dialogue.json").string()},{"SRW64_DIALOGUE_TABLES",(data/"dialogue.bin").string()},
+        {"SRW64_DIALOGUE_OVERRIDES",(root/"dialogue").string()},
         {"SRW64_LOCALE",locale},
         {"SRW64_PRESENTATION_SETTINGS",language_file.string()},
         {"SRW64_INPUT_SETTINGS",(root/"input.json").string()},
