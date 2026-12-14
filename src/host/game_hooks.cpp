@@ -1929,10 +1929,29 @@ void load_0008F4B0_func_801CDFB0(uint8_t* rdram, recomp_context* ctx) {
     namespace im = srw64::intermission_row;
     make_title_row(rdram, ctx, im::text_next, im::label_x, im::make_room(rdram));
 }
+// A W Gundam whose EW swap no payment can reach any more (upgrades::stuck_ew, issue #34):
+// the original check, as the confirmed five-stat upgrade calls it. An instance the swap
+// left in place (800AAD28 found nothing to do) is not tried again.
+static void repair_stuck_ew(uint8_t* ram,recomp_context* ctx) {
+    using srw64::guest::read;
+    static std::set<uint32_t> failed;
+    for (const uint32_t unit : upgrades::stuck_ew(ram)) {
+        if (failed.count(unit)) continue;
+        const uint16_t from = uint16_t(read(ram, unit + upgrades::unit_number, 2));
+        auto c = *ctx; c.r29 = int32_t(uint32_t(ctx->r29) - 0x200); c.r4 = int32_t(unit);
+        load_0008F4B0_func_801CF85C(ram, &c);
+        const int16_t to = int16_t(uint16_t(c.r2));
+        const bool done = to != 999 && !(read(ram, unit, 1) && read(ram, unit + upgrades::unit_number, 2) == from);
+        if (!done) failed.insert(unit);
+        std::fprintf(stderr, "SRW64_UPGRADE_EW {\"action\":\"stuck\",\"from\":%u,\"to\":%d,\"done\":%s}\n", from, int(to), done ? "true" : "false");
+        if (done && srw64_game_hooks.refitted) srw64_game_hooks.refitted(ram, from, uint16_t(to));
+    }
+}
 void load_0008F4B0_func_801CE19C(uint8_t* rdram, recomp_context* ctx) {
     quiet_latch(rdram);
     repair_daitarn(rdram,ctx,srw64::base_fixes::daitarn_old_save(rdram));
     repair_legacy_combine(rdram,ctx);
+    repair_stuck_ew(rdram,ctx);
     repair_ew_weapons(rdram,ctx);
     if (srw64_game_hooks.cheats_intermission) srw64_game_hooks.cheats_intermission(rdram, ctx);
     if (srw64_game_hooks.legacy_intermission) srw64_game_hooks.legacy_intermission(rdram, ctx);

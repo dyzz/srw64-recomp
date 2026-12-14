@@ -484,6 +484,25 @@ void refund_notice(const uint8_t* ram,uint16_t unit,uint32_t amount) {
     }
     notices::post("refund",text);
 }
+// The intermission menu's EW swap for a machine already past its cap (issue #34): the
+// upgrade list's "X has been refitted as Y", as a banner since no list is open.
+void refitted_notice(const uint8_t* ram,uint16_t from,uint16_t to) {
+    const auto rom_name=[](uint16_t unit){std::string name;for(const uint16_t code:refund::unit_name(unit))name+=glyph(code);return name;};
+    const std::string from_rom=rom_name(from),to_rom=rom_name(to);
+    std::map<std::string,std::u16string> localized;
+    for(const auto& [locale,catalog]:localization::registered()) {
+        auto a=record_text(ram,*catalog,table_window::unit_name(from)),b=record_text(ram,*catalog,table_window::unit_name(to));
+        localized[locale]=utf16(filled(filled(catalog->ui("upgrade_refitted"),"{from}",a.empty()?from_rom:a),"{to}",b.empty()?to_rom:b));
+    }
+    const auto locale=localization::catalog().locale;
+    const auto text=utf8(localized[locale]);
+    {
+        std::lock_guard lock(mutex);
+        reader.note(++event_serial,std::move(localized),locale);
+        record("refitted_notice",{{"from",from},{"to",to},{"text",text}});
+    }
+    notices::post("refit",text);
+}
 // Layer every locale's text files over the profile's catalog and swap them in.
 // The report lists each problem; broken entries fall back to the layer below.
 // Returns the entries loaded per locale and the problems in all of them.
@@ -961,6 +980,7 @@ void configure(const std::filesystem::path& directory) {
         reader.skipped(std::move(entry));
     };
     srw64_game_hooks.refund=[](uint8_t* ram,uint16_t unit,uint32_t amount) {refund_notice(ram,unit,amount);};
+    srw64_game_hooks.refitted=[](uint8_t* ram,uint16_t from,uint16_t to) {refitted_notice(ram,from,to);};
     record("configured",{{"mode",observe?"observe":"replace"},{"font_size",reader.font_size},
         {"locale",localization::catalog().locale},{"catalog",localization::catalog().revision}});
 }

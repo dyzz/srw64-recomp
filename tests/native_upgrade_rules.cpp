@@ -311,6 +311,30 @@ int main(int argc,char** argv) {
         assert(descriptor(ram.data(),0,state().gauge_ids[12-min_cap][3],offset,size) && size==8+7*2+2);
         put(unit+unit_levels,3,1);
     }
+    {
+        // Issue #34: EW swaps no payment can reach. The overlay's table, five pairs.
+        for(uint32_t i=0;i<6;++i)put(ew_pairs+i*4,rom_read(overlay_rom_of(ew_pairs)+i*4,4),4);
+        assert(get(ew_pairs+5*4,2)==999 && ew_source(ram.data(),126) && !ew_source(ram.data(),124) && !ew_source(ram.data(),125));
+        bool pair=false;
+        for(uint32_t i=0;i<5;++i)pair|=get(ew_pairs+i*4,2)==126 && get(ew_pairs+i*4+2,2)==125;   // サンドロック改 -> カスタム
+        assert(pair);
+        const uint32_t kai=unit_at(120),sandrock=unit_at(121);
+        const auto levels=[&](uint32_t u,std::array<uint8_t,stat_count> v){for(unsigned s=0;s<stat_count;++s)put(u+unit_levels+s,v[s],1);};
+        put(kai,1,1);put(kai+unit_number,126,2);put(sandrock,1,1);put(sandrock+unit_number,124,2);
+        levels(sandrock,{15,15,15,15,15});
+        const auto stuck=[&]{const auto found=stuck_ew(ram.data());return found.size()==1 && found[0]==kai;};
+        levels(kai,{15,15,15,15,15});
+        {rules::Override on(rules::upgrade_cap_break);assert(stuck());}
+        {rules::Override off(0);assert(stuck());}                    // above the cap from an earlier session
+        levels(kai,{7,7,7,7,7});
+        {rules::Override on(rules::upgrade_cap_break);assert(stuck());}   // Sandrock upgraded to 7 with the rule on
+        {rules::Override off(0);assert(stuck_ew(ram.data()).empty());}     // the original's own state: left alone
+        levels(kai,{15,15,15,15,6});
+        {rules::Override on(rules::upgrade_cap_break);assert(stuck_ew(ram.data()).empty());}   // still payable: 801D0028 swaps
+        put(kai,0,1);levels(kai,{15,15,15,15,15});
+        {rules::Override on(rules::upgrade_cap_break);assert(stuck_ew(ram.data()).empty());}   // a free slot
+        for(const uint32_t u:{kai,sandrock}){put(u,0,1);put(u+unit_number,0,2);levels(u,{0,0,0,0,0});}
+    }
     std::puts("upgrade rules: ok");
     return 0;
 }

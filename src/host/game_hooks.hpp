@@ -93,6 +93,8 @@ struct SRW64GameHooks {
     bool (*name_step)(uint8_t*, recomp_context*, unsigned){};
     // The upgrade-refund rule just paid `amount` back for the player's machine `unit`.
     void (*refund)(uint8_t*, uint16_t unit, uint32_t amount){};
+    // An EW swap the intermission menu made for a machine already past its cap (issue #34).
+    void (*refitted)(uint8_t*, uint16_t from, uint16_t to){};
     // The リンク screen opens / steps. True: the native series page owns it, and the
     // original set-up or step does not run this time.
     bool (*link_begin)(uint8_t*){};
