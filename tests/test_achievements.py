@@ -34,7 +34,8 @@ class AchievementListTest(unittest.TestCase):
         for a in doc["achievements"]:
             self.assertIn(a["points"], (5, 10, 25, 50))
             self.assertIn(a.get("type"), (None, "progression", "win", "missable"))
-            self.assertTrue(a["title"] and a["description"] and a["trigger"])
+            self.assertTrue(a["title"] and a["description"])
+            self.assertTrue(bool(a.get("trigger")) != bool(a.get("event")), a["title"])
         self.assertTrue(any(a.get("type") == "win" for a in doc["achievements"]))
 
     def test_rules_on_fake_rdram(self):
@@ -52,7 +53,7 @@ class AchievementListTest(unittest.TestCase):
             result = subprocess.run([str(program), str(LIST)], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         lines = dict(line.split(":", 1) for line in result.stdout.splitlines() if ":" in line)
-        total = len(json.loads(LIST.read_text(encoding="utf-8"))["achievements"])
+        total = sum("trigger" in a for a in json.loads(LIST.read_text(encoding="utf-8"))["achievements"])
         self.assertIn(f"achievements {total}/{total}, leaderboard OK, rich presence OK", result.stdout)
         expect = {
             "boot": "", "title": "", "new game (Ark)": "",
@@ -76,8 +77,8 @@ class AchievementListTest(unittest.TestCase):
             "S14 cleared, all three": " [56 No One Left Behind]",
             "19 kills, level 59": "",
             "20 kills, level 60": " [63 Ace Bonus] [64 Veteran]",
-            "funds 4,999,999": "",
-            "funds 5,000,000": " [65 War Chest]",
+            "funds 2,999,999": "",
+            "funds 3,000,000": " [65 War Chest]",
             "four stats at the limit": "",
             "five stats at the limit": " [59 Full Tune]",
             "five stats at 15": " [62 Ugly Duckling]",

@@ -252,7 +252,7 @@ add("Ace Bonus", "Have one pilot reach 20 kills", 5, None, list(PLAYING),
     [[f"{i16(PILOTS + k * PILOT_SIZE + 0x14)}>=20"] for k in range(PILOT_COUNT)])
 add("Veteran", "Have one pilot reach level 60", 10, None, list(PLAYING),
     [[f"{h(PILOTS + k * PILOT_SIZE + 5)}>=60"] for k in range(PILOT_COUNT)])
-add("War Chest", "Hold 5,000,000 in funds", 10, None, PLAYING + [f"0xG{FUNDS:06x}>=5000000"])
+add("War Chest", "Hold 3,000,000 in funds", 10, None, PLAYING + [f"0xG{FUNDS:06x}>=3000000"])
 add("Meikyo Shisui", "Bring Domon to 130 morale so the God Gundam enters Hyper Mode", 5, None, list(PLAYING), unit_alts(GOD_GUNDAM_H))
 
 # Clears by the protagonist's kind.
@@ -318,6 +318,20 @@ CHARACTER_STATUS = 0x15DE90
 MASTER_ASIA = 0x12
 add("Undefeated of the East", "Shoot down Master Asia before he withdraws", 10, "missable",
     [f"{h(CLEARED)}=29", f"{h(CHARACTER_STATUS + MASTER_ASIA)}=0", f"d{h(CHARACTER_STATUS + MASTER_ASIA)}=1"])
+
+# Two kills no memory rule can see: decided and gone inside one call, with nothing left in
+# memory to say who did it. The host counts them and fires an event
+# (src/host/achievement_kills.hpp, around 801D8110 and 801FE068).
+def event(title, description, points, kind, name):
+    entry = {"id": len(A) + 1, "title": title, "description": description, "points": points}
+    if kind:
+        entry["type"] = kind
+    entry["event"] = name
+    A.append(entry)
+
+
+event("Mission Complete", "Shoot down an enemy with the spirit Self-Destruct", 5, None, "self_destruct_kill")
+event("Clean Sweep", "Shoot down five enemies with one shot of a MAP weapon", 10, None, "map_weapon_five")
 
 # Leaderboard: total turns when the final stage is cleared.
 final = "_".join(cleared(106))

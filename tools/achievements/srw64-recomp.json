@@ -508,9 +508,9 @@
   {
    "id": 65,
    "title": "War Chest",
-   "description": "Hold 5,000,000 in funds",
+   "description": "Hold 3,000,000 in funds",
    "points": 10,
-   "trigger": "0xH15da02!=7_0xH15da02!=28_0xH15da02!=26_0xG10f5f4>=5000000"
+   "trigger": "0xH15da02!=7_0xH15da02!=28_0xH15da02!=26_0xG10f5f4>=3000000"
   },
   {
    "id": 66,
@@ -597,6 +597,20 @@
    "points": 10,
    "type": "missable",
    "trigger": "0xH10f5f1=29_0xH15dea2=0_d0xH15dea2=1"
+  },
+  {
+   "id": 78,
+   "title": "Mission Complete",
+   "description": "Shoot down an enemy with the spirit Self-Destruct",
+   "points": 5,
+   "event": "self_destruct_kill"
+  },
+  {
+   "id": 79,
+   "title": "Clean Sweep",
+   "description": "Shoot down five enemies with one shot of a MAP weapon",
+   "points": 10,
+   "event": "map_weapon_five"
   }
  ],
  "leaderboards": [

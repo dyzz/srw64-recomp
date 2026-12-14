@@ -114,7 +114,7 @@ PYTHONPATH=src:tools .venv/bin/python tools/achievements/check_live.py [--only �
 
 ## 6. 战斗类（2026-12-14）
 
-设计见 [achievements-design.md](achievements-design.md) §4.2。列表 77 条、815 分，战斗类是 id 70–77。
+设计见 [achievements-design.md](achievements-design.md) §4.2。列表 79 条、830 分，战斗类是 id 70–79，其中 78、79 由宿主钩子发事件（`achievement_kills.hpp`）。
 
 ### 6.1 实机检查（`tools/achievements/check_battles.py`）
 
@@ -129,6 +129,11 @@ check_battles.py --attach RUN --ssh Win --remote-dir 'D:\srw64-ach\live'
 
 2026-12-14 Windows 台式机，10 例全部通过：确认页取消（不解锁）、ダブルバーニングファイヤー 打空（不解锁）与命中（Combination Attack）、
 ファイナルダイナミックスペシャル 击坠（开动画）、石破ラブラブ天驚拳、招雷 天竜魔滅陣、30000、65535、东方不败撤退（不解锁）与击坠。
+
+同日加了宿主钩子的两条（`achievement_kills.hpp`），用例扩到 14 个，Mac 与 Windows 都全部通过：ヒイロ（ウイングガンダム，1 级就有自爆）
+向左打直线的バスターライフル MAP，4 台敌人（不解锁）与 5 台（Clean Sweep）；自爆贴着两台敌人，HP 不够打死（不解锁）与打死（Mission Complete）。
+另放一台我方在远处，免得ヒイロ 自爆后全灭触发 GAME OVER（会解锁 Mission Failed）。击坠类用例把伤害压到 30000 以下，否则暴击会顺带解锁 Five Digits。
+Windows 测试树缺生成代码用的扫描中间产物，改 NATIVE_HOOKS 后把 Mac 生成的 `build/recomp/cpu-bound/generated` 整个传过去再编译。
 
 实机改掉的三处：
 

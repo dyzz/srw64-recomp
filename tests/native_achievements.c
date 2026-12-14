@@ -51,6 +51,7 @@ int main(int argc, char** argv) {
   cJSON_ArrayForEach(a, cJSON_GetObjectItem(root, "achievements")) {
     int id = cJSON_GetObjectItem(a, "id")->valueint;
     titles[id] = cJSON_GetObjectItem(a, "title")->valuestring;
+    if (!cJSON_GetObjectItem(a, "trigger")) continue;   /* the host's events (achievement_kills.hpp) */
     int r = rc_runtime_activate_achievement(&rt, id, cJSON_GetObjectItem(a, "trigger")->valuestring, NULL, 0);
     total++; if (r == RC_OK) ok++; else printf("BAD %d %s: %s\n", id, titles[id], rc_error_str(r));
   }
@@ -144,8 +145,8 @@ int main(int argc, char** argv) {
   w8(PILOT(0), 1); w16(PILOT(0) + 2, 25); w16(PILOT(0) + 0x14, 19); w8(PILOT(0) + 5, 59); frame(); report("19 kills, level 59");
   w16(PILOT(0) + 0x14, 20); w8(PILOT(0) + 5, 60); frame(); report("20 kills, level 60");
   /* Funds (u32). */
-  ram[0x10F5F4] = 0x00; ram[0x10F5F5] = 0x4C; ram[0x10F5F6] = 0x4B; ram[0x10F5F7] = 0x3F; frame(); report("funds 4,999,999");
-  ram[0x10F5F7] = 0x40; frame(); report("funds 5,000,000");
+  ram[0x10F5F4] = 0x00; ram[0x10F5F5] = 0x2D; ram[0x10F5F6] = 0xC6; ram[0x10F5F7] = 0xBF; frame(); report("funds 2,999,999");
+  ram[0x10F5F7] = 0xC0; frame(); report("funds 3,000,000");
   /* Upgrades: a limit of 7 with one stat at 6, then all at 7; then a limit of 15 at 15. */
   w8(UNIT(3), 1); w16(UNIT(3) + 2, 119); w8(UNIT(3) + 0x51, 7);
   for (int n = 0; n < 5; n++) w8(UNIT(3) + 0x4C + n, n == 4 ? 6 : 7);

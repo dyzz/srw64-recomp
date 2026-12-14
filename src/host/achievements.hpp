@@ -14,6 +14,8 @@ void frame(uint8_t* ram);
 // Every SRAM transfer (80090E5C), before the save store answers it: a save record or the
 // map's suspend record read back in full is a save load.
 void sram_transfer(unsigned direction, uint32_t cart, uint32_t length);
+// The port's own event (rl_ach_event): the list maps the name to an achievement.
+void event(const char* name);
 // Unlocks from now on are Casual (a short reason: "cheats", "debug", "inherited").
 void casual(const char* reason);
 }

@@ -38,6 +38,7 @@
 #include "upgrade_page.hpp"
 #include "parts_carry.hpp"
 #include "cheats.hpp"
+#include "achievement_kills.hpp"
 #include "overkill.hpp"
 #include "link_battler.hpp"
 #include "script_skip.hpp"
@@ -371,6 +372,21 @@ void load_000AB160_func_801FB8B4(uint8_t* ram,recomp_context* ctx) {
     srw64_original_map_round_push(ram,ctx);
     if(cheats::active()&cheats::real_damage)srw64::overkill::queued(ram,handle,damage,before);
     srw64::map_miss::round_pushed(ram,handle,damage,reaction,before);
+}
+// Kills the achievements count (src/host/achievement_kills.hpp).
+void load_000AB160_func_801D8110(uint8_t* ram,recomp_context* ctx) {
+    srw64::achievement_kills::begin(ram,srw64::achievement_kills::Caller::self_destruct);
+    srw64_original_self_destruct(ram,ctx);
+    srw64::achievement_kills::end();
+}
+void load_000AB160_func_801FE068(uint8_t* ram,recomp_context* ctx) {
+    srw64::achievement_kills::begin(ram,srw64::achievement_kills::Caller::map_weapon);
+    srw64_original_map_weapon_settle(ram,ctx);
+    srw64::achievement_kills::end();
+}
+void load_000AB160_func_801FF63C(uint8_t* ram,recomp_context* ctx) {
+    srw64::achievement_kills::shot_down(ram,uint32_t(ctx->r4));
+    srw64_original_unit_shot_down(ram,ctx);
 }
 // 801D8CB0 and the battle animation's 801C8F20/801C9184, generated: the figure to draw.
 // Up to 65535 the game draws it; past that it draws 65535 and ui_text the real number.

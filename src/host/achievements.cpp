@@ -93,6 +93,7 @@ void sram_transfer(unsigned direction, uint32_t cart, uint32_t length) {
 }
 
 void casual(const char* reason) { rl_ach_casual(reason); }
+void event(const char* name) { rl_ach_event(name); }
 }  // namespace srw64::achievements
 #else
 // The Switch: no launcher to tell.
@@ -101,5 +102,6 @@ void start(uint8_t*) {}
 void frame(uint8_t*) {}
 void sram_transfer(unsigned, uint32_t, uint32_t) {}
 void casual(const char*) {}
+void event(const char*) {}
 }
 #endif

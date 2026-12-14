@@ -121,7 +121,7 @@ def cases():
     add("ugly-duckling", None, ["Ugly Duckling"], after=[("unit-15", "")])
     add("ace-bonus", None, ["Ace Bonus"], after=[("pilot-kills", "0014")])
     add("veteran", None, ["Veteran"], after=[("pilot-level", "3C")])
-    add("war-chest", None, ["War Chest"], after=[(FUNDS, "004C4B40")])
+    add("war-chest", None, ["War Chest"], after=[(FUNDS, "002DC6C0")])
     # GAME OVER through the debug interface's game_over (what 3D4C does), on a map that never wins.
     add("game-over", stage("game-over", 20, ARK, win_turn=40), ["Mission Failed"], before=[("game-over", "")])
     # Parts and kills, written in the intermission one at a time.

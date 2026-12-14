@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plays the battle achievements (ids 70-77) in real exchanges, docs/design/achievements.md §6.
+"""Plays the battle achievements (ids 70-79) in real exchanges, docs/design/achievements.md §6.
 
 Like check_live.py: the host runs the list in the library's Test Mode (RL_ACH_TEST), each case is
 a mini stage loaded from the title menu, and its new unlocks must be exactly the expected ones.
@@ -47,6 +47,9 @@ OPENING = [{"op": "3DD0"}, {"op": "3D32", "args": [4]}, {"op": "3D4D"}, {"op": "
 KOJI, TETSUYA, DUKE, RYOMA = "001e93fc", "001ea35c", "001ff428", "001e8054"
 DOMON, RAIN, BRAD, KURTZ = "001f0814", "001fc618", "001e5128", "001e5144"
 GUNCANNON, MASTER = "001e3fe0", "001eb85c"
+HEERO = "001e6700"                   # ヒイロ in the Wing Gundam: 自爆 from level 1, バスターライフル MAP (478)
+BUSTER_MAP = 478
+ENEMY_ROSTER = 0x8015E100 + 0x258    # 0x14 an entry, +0xC the unit record (+4 HP)
 LEADER = (10, 10)                    # the attacker; the enemy stands on its left, partners around it
 
 
@@ -70,6 +73,7 @@ def stage(name, units, slot=41, extra=()):
 
 
 x, y = LEADER
+HEROES = [ally(HEERO, x, y), ally(KOJI, x + 6, y + 4)]
 MAZINGERS = [ally(KOJI, x, y), ally(TETSUYA, x + 1, y), ally(DUKE, x, y + 1), ally(RYOMA, x + 1, y + 1, unit=177)]
 
 
@@ -98,6 +102,16 @@ def cases():
          None, "none", False, set()),
         ("master-asia", stage("master-asia", [ally(KOJI, x, y), enemy(MASTER)], slot=29), None, "kill", False,
          {"Undefeated of the East"}),
+        # The host's events (achievement_kills.hpp). The line MAP shot to the left over four, then five,
+        # enemies at 1 HP; 自爆 next to two enemies, at full HP (nothing destroyed) and at 1 HP. Koji stands
+        # away from it all so that Heero going does not end the stage.
+        ("map-four", stage("map-four", HEROES + [enemy(x=x - 1 - i) for i in range(4)]), BUSTER_MAP, ("map", 4), False, set()),
+        ("map-five", stage("map-five", HEROES + [enemy(x=x - 1 - i) for i in range(5)]), BUSTER_MAP, ("map", 5), False,
+         {"Clean Sweep"}),
+        ("self-destruct-survived", stage("self-destruct-survived", HEROES + [enemy(), enemy(x=x, y=y - 1)]), None,
+         ("self-destruct", 0), False, set()),
+        ("self-destruct", stage("self-destruct", HEROES + [enemy(), enemy(x=x, y=y - 1)]), None, ("self-destruct", 2), False,
+         {"Mission Complete"}),
     ]
 
 
@@ -248,6 +262,42 @@ def main() -> int:
         buttons("a", "left", "a")
         return wait_page()
 
+    def open_unit_menu():
+        cursor_on(*LEADER)
+        buttons("a")
+        if u8(MAP_STATE) != 8:
+            buttons("a")
+
+    def low_hp(count):
+        """The first `count` enemies (the roster's order is the stage's) at 1 HP."""
+        for k in range(count):
+            record = u32(ENEMY_ROSTER + k * 0x14 + 0xC)
+            write(record + 4, (1).to_bytes(2, "big"))
+
+    def map_shot(count):
+        """攻撃 → the MAP weapon → aimed left → fired; no confirmation page."""
+        low_hp(count)
+        open_unit_menu()
+        buttons("down", "a")
+        for _ in range(8):
+            if u16(u32(WEAPON_ROW) + 2) == BUSTER_MAP:
+                break
+            buttons("down")
+        else:
+            raise HostError("no MAP weapon in the list")
+        buttons("a", "left", "a")
+
+    def self_destruct(count):
+        """精神 (the fourth item) → 自爆 (right of ひらめき) at once on every unit around."""
+        low_hp(count)
+        if not count:                    # the caster weaker than both: the blast destroys nothing
+            write(u32(0x8015E100 + 0xC) + 4, (10).to_bytes(2, "big"))
+        open_unit_menu()
+        buttons("down", "down", "down", "a")
+        if u8(MAP_STATE) != 0x19:
+            raise HostError(f"no spirit list (state {u8(MAP_STATE):#x})")
+        buttons("right", "a")
+
     def follow(defender, seconds):
         """(main state, substate, cell 0 handle, unit, weapon, damage, result on cell 1, defender HP) at
         each change of state until the map is idle again."""
@@ -287,6 +337,17 @@ def main() -> int:
                     if not ok:
                         failures.append(name)
                     continue
+                if isinstance(fix, tuple):       # a MAP shot or 自爆, then until the map is idle
+                    (map_shot if fix[0] == "map" else self_destruct)(fix[1])
+                    trace = follow(CELLS + CELL, 120)
+                    time.sleep(4)
+                    got = unlocked(log.new())
+                    ok = got == expect
+                    print(f"{'OK  ' if ok else 'FAIL'} {name} ({time.monotonic() - started:.0f}s): {sorted(got)} "
+                          f"{[(a, b) for a, b, *_ in trace]}" + ("" if ok else f" expected {sorted(expect)}"), flush=True)
+                    if not ok:
+                        failures.append(name)
+                    continue
                 p = attack(weapon)
                 attacker, defender = CELLS, CELLS + CELL
                 picked = u16(u32(attacker + 8) + 2)
@@ -303,8 +364,9 @@ def main() -> int:
                     elif u8(defender + 0x26) == MISS or not u16(attacker + 0x14):
                         write(defender + 0x26, bytes([HIT]))
                         write(attacker + 0x14, max(1, p["attacker"]["damage"]).to_bytes(2, "big"))
-                    if fix == "kill":
+                    if fix == "kill":            # and under 30,000, or a lucky critical takes Five Digits
                         write(foe + 4, (1).to_bytes(2, "big"))
+                        write(attacker + 0x14, min(u16(attacker + 0x14), 29999).to_bytes(2, "big"))
                     elif isinstance(fix, int):
                         write(attacker + 0x14, fix.to_bytes(2, "big"))
                     if bool(page()["animation"]) != animation:
