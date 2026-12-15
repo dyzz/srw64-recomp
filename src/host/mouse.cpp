@@ -21,6 +21,13 @@
 #include <fstream>
 #include <mutex>
 #include <vector>
+#ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <SDL_syswm.h>
+#include <windows.h>
+#endif
 
 uint64_t srw64_current_vi();
 
@@ -173,7 +180,7 @@ uint32_t fast_press = UINT32_MAX;  // the left press that turned a page: held, i
 int64_t drag_scroll_x = 0, drag_scroll_y = 0;
 uint32_t drag_seen = 0;
 // Map work for the dispatch (map_step): a click's square, a wheel step round the move range.
-struct MapClick { bool due = false; float x = 0, y = 0; int64_t at = 0; } map_click;
+struct MapClick { bool due = false; float x = 0, y = 0; int64_t at = 0; bool right = false; } map_click;
 int map_ring = 0;
 uint32_t followed = 0;             // `moves` when the cursor last followed
 int64_t edge_since = 0;
@@ -191,9 +198,9 @@ uint16_t pressed_now() {
     return step / 3 < uint64_t(press.count) && step % 3 < 2 ? press.masks[step / 3] : 0;
 }
 
-enum class Scene : uint8_t { battle, title, ring, prologue, choice, dialogue, map_idle, map_move, map_target, menu, weapons, spirit_grid, grid, pages, ability, other };
+enum class Scene : uint8_t { battle, title, ring, prologue, choice, dialogue, map_idle, map_wait, map_look, map_move, map_target, panel, menu, weapons, spirit_grid, grid, pages, ability, other };
 const char* name(Scene scene) {
-    static constexpr const char* names[] = {"battle", "title", "ring", "prologue", "choice", "dialogue", "map_idle", "map_move", "map_target",
+    static constexpr const char* names[] = {"battle", "title", "ring", "prologue", "choice", "dialogue", "map_idle", "map_wait", "map_look", "map_move", "map_target", "panel",
                                             "menu", "weapons", "spirit_grid", "grid", "pages", "ability", "other"};
     return names[size_t(scene)];
 }
@@ -204,7 +211,22 @@ const char* name(Scene scene) {
 // are on the centred 320 like every window (deck-16x10.md).
 struct MenuGeometry { uint32_t index, count; unsigned window, bar; };
 constexpr uint32_t kObjects = 0x800FFA74, kObjectSize = 0xC4;
+// The yes/no questions (801C2600 turns the answer 0x802271DB on up or down; はい 0 is the
+// upper): no count, and the bar 0x28 stands at 0x8022720C + answer * 16. Every state whose
+// function calls it: the sortie's two (2 / 2, 4), 0xE, 0xF, end the turn (0x16 / 1) and the
+// turn menu's others (0x16 / 6 to 8). Until 2026-12-15 a click there was a bare A: on いいえ
+// it answered はい, and the turn ended.
+constexpr uint32_t kAnswer = 0x802271DB, kAnswerTop = 0x8022720C;
+constexpr unsigned kAnswerBar = 0x28;
+bool question(unsigned state, unsigned sub) {
+    return (state == 2 && (sub == 2 || sub == 4)) || ((state == 0xE || state == 0xF) && sub == 0) ||
+           (state == 0x16 && (sub == 1 || (sub >= 6 && sub <= 8)));
+}
 bool menu_geometry(unsigned state, unsigned sub, MenuGeometry& g) {
+    if (question(state, sub)) {
+        g = {kAnswer, 0, 0, kAnswerBar};
+        return true;
+    }
     if (state == 8 || state == 0x3A || (state == 0x16 && sub == 0) || (state == 0xD && sub == 0) || (state == 0xC && sub == 7)) {
         g = {0x80172ED6, 0x80172ED4, 0x2E, 0x27};   // unit menus, the empty square's, the moved unit's
         return true;
@@ -229,7 +251,7 @@ constexpr uint32_t kGrid = 0x8015DA08;
 // The counter list (0x16 / 3, 反撃命令) keeps the same block with one row more: the line
 // that changes every unit's order at once, above the units.
 bool grid_state(unsigned state, unsigned sub) {
-    return (state == 2 && sub == 1) || (state == 0x10 && sub == 3) || (state == 0x16 && (sub == 2 || sub == 3)) || (state == 0x36 && sub == 4);
+    return (state == 2 && sub == 1) || (state == 0x10 && sub == 3) || (state == 0x16 && (sub == 2 || sub == 3)) || (state == 0x37 && sub == 0);
 }
 int grid_rows(const uint8_t* ram, unsigned state, unsigned sub) {
     return int(read(ram, kGrid + 6, 1)) + (state == 0x16 && sub == 3 ? 1 : 0);
@@ -257,7 +279,26 @@ uint16_t header_key(const uint8_t* ram, float x, float y) {
     return 0;
 }
 // The original's pages of information (the windows, the ability pages): L and R turn them.
-bool pages_state(unsigned state) { return state == 0x1B || state == 0x22 || (state >= 0x2E && state <= 0x37) || state == 0x3C; }
+// Main state 5 runs in every faction's phase: 801C988C gives it to the player's idle map
+// (801C8B04) only while this byte is 1, and to the AI's driver (801C978C) otherwise.
+constexpr uint32_t kPhase = 0x8010F5E8;
+bool player_phase(const uint8_t* ram) { return read(ram, kPhase, 1) == 1; }
+// The states that pick a unit or a square with the map's own free cursor (801C66E8), read
+// from each state's function (mouse-controls.md §8): an attack's target (0x17 / 1), where a
+// MAP weapon is aimed (0x17 / 2 to 5, 7, 9), and whom a spirit, a repair or a resupply is for.
+// Some keep their state while the effect plays and count its steps in kPickStep, 0 while
+// picking.
+constexpr uint32_t kPickStep = 0x8022722C;
+bool map_pick(const uint8_t* ram, unsigned state, unsigned sub) {
+    switch (state) {
+    case 0x17: return (sub >= 1 && sub <= 5) || sub == 7 || sub == 9;
+    case 0x1B: case 0x2E: case 0x2F: case 0x34: case 0x3B: return read(ram, kPickStep, 4) == 0;
+    case 0x22: case 0x30: case 0x3C: return true;
+    case 0x29: return sub == 0 || sub == 5;
+    case 0x36: return sub == 0;
+    default: return false;
+    }
+}
 // The keys that walk the spirit cells from one to the next, by the original's own tables.
 constexpr uint16_t kSpiritDirs[4] = {kUp, kDown, kLeft, kRight};
 void spirit_moves(const uint8_t* ram, int next[4][6]) {
@@ -298,6 +339,25 @@ bool ability_list(const uint8_t* ram) {
     return read(ram, bar + 0x10, 4) == 0x41A80000 /* 21.0f */ && read(ram, window, 4) == 0 && read(ram, window + 4, 4) == 0 &&
            read(ram, 0x80172ED6, 1) < kAbilityRows;
 }
+// An event's script runs and the map is its, not the player's. The sortie choice is opened by
+// the script (3D3D) and stands inside it: main state 2, and the two windows its look at the
+// map opens (9, 0xB), are the player's all the same.
+bool scripted(const uint8_t* ram, unsigned mode, unsigned state) {
+    return state != 2 && state != 9 && state != 0xB && touch_scene::story(mode, read(ram, touch_scene::script_status_address, 2));
+}
+// The sortie's look at the map (801C7FA0): the map's free cursor, A back to the choice and B
+// the unit or the terrain under the cursor.
+// A MAP weapon fired one way out of four (0x17 / 2, 3) takes its direction from where the
+// cursor lies of the unit (801C99E4), worked out in main state 7 (801C9B08), where the
+// original's own cursor passes its steps; the state after it is the one saved at + 1 and + 3.
+constexpr unsigned kTurning = 7;
+bool map_turn(unsigned state, unsigned sub) { return state == 0x17 && (sub == 2 || sub == 3); }
+void turn(uint8_t* ram, unsigned state, unsigned sub) {
+    write8(ram, kState + 1, uint8_t(state));
+    write8(ram, kSub + 1, uint8_t(sub));
+    write8(ram, kState, uint8_t(kTurning));
+}
+bool map_look(unsigned state, unsigned sub) { return state == 2 && sub == 3; }
 bool tactical(unsigned mode) { return mode == 3 || mode == 0x11 || mode == 0x16 || mode == 0x22; }
 // The scene as touch_scene.hpp tells it (mouse-controls.md §3), with the tactical states
 // the map cursor takes apart.
@@ -317,10 +377,13 @@ Scene classify(const uint8_t* ram, bool& history) {
     default: break;
     }
     if (reading || history) return Scene::dialogue;
-    if (tactical(mode) && !touch_scene::story(mode, read(ram, touch_scene::script_status_address, 2))) {
+    if (tactical(mode) && !scripted(ram, mode, state)) {
+        if (map_look(state, sub)) return Scene::map_look;
+        if ((state == 5 || state == 6) && !player_phase(ram)) return Scene::map_wait;
         if (state == 5 || state == 6) return Scene::map_idle;
+        if (state == 9 || state == 0xB) return Scene::panel;   // B's terrain panel and unit window
         if (state == 0xC && sub == 0) return Scene::map_move;
-        if (state == 0x17 && sub == 1) return Scene::map_target;
+        if (map_pick(ram, state, sub) || state == kTurning) return Scene::map_target;
         if (state == 0xD && sub == 0 && ability_list(ram)) return Scene::ability;
         MenuGeometry menu;
         if (menu_geometry(state, sub, menu)) return Scene::menu;
@@ -329,7 +392,7 @@ Scene classify(const uint8_t* ram, bool& history) {
         if ((state == 0x17 && sub == 0) || (state == 0xD && sub == 3)) return Scene::weapons;
         if (state == 0x19 && sub == 1) return Scene::spirit_grid;
         if (grid_state(state, sub) && grid_sane(ram, state, sub)) return Scene::grid;
-        if (pages_state(state) || (state == 0xD && (sub == 1 || sub == 2))) return Scene::pages;
+        if (state == 0xD && (sub == 1 || sub == 2)) return Scene::pages;
     }
     return Scene::other;
 }
@@ -338,12 +401,17 @@ Scene classify(const uint8_t* ram, bool& history) {
 uint16_t act_one(const Action& action, Scene scene, bool history) {
     const bool up = action.kind == Kind::wheel_up, down = action.kind == Kind::wheel_down;
     const bool map = scene == Scene::map_idle || scene == Scene::map_move || scene == Scene::map_target;
+    if (scene == Scene::map_wait) return 0;   // another side's phase: nothing to press
     if (action.kind == Kind::back) return scene == Scene::battle || scene == Scene::title ? 0 : kL;
     if (action.kind == Kind::forward) return scene == Scene::battle || scene == Scene::title || scene == Scene::dialogue ? 0 : kR;
     // On the map and in the upright menus the click is the dispatch's (map_step): a square, or
     // a row taken there.
     if ((map || scene == Scene::menu) && action.kind == Kind::left) {
         map_click = {true, action.x, action.y, action.at};
+        return 0;
+    }
+    if ((scene == Scene::map_idle && action.kind == Kind::right) || (scene == Scene::map_look && action.kind == Kind::left)) {
+        map_click = {true, action.x, action.y, action.at, true};
         return 0;
     }
     switch (scene) {
@@ -363,10 +431,14 @@ uint16_t act_one(const Action& action, Scene scene, bool history) {
         if (action.kind == Kind::right) return history ? kB : 0;
         return history ? (up ? kUp : kDown) : (up ? kL : 0);
     case Scene::map_idle:
-        // The original's own L / R: the previous / next unit not yet moved. Right is cancel
-        // like Esc (2026-12-09 the user), and the map at rest has nothing to cancel: the
-        // original's B here opens the unit window, which stays on the keyboard and pad.
+        // The original's own L / R: the previous / next unit not yet moved. The map at rest
+        // has nothing to cancel: right on a unit opens its window, the original's B, and on
+        // an empty square does nothing (map_step; 2026-12-15 the user).
         return up ? kL : down ? kR : 0;
+    case Scene::map_look:   // left on a unit its window, as right on the map at rest; A goes back
+        return action.kind == Kind::right ? kA : 0;
+    case Scene::panel:   // any key closes it, L and R turn between the unit and its terrain
+        return action.kind == Kind::left ? kA : action.kind == Kind::right ? kB : up ? kL : kR;
     case Scene::map_target:
         return action.kind == Kind::right ? kB : up ? kL : down ? kR : 0;
     case Scene::map_move:
@@ -891,6 +963,25 @@ bool make_gem(int h) {
 }
 }  // namespace
 
+namespace {
+// The system's pointer to a window point. SDL 2.26 on Windows takes the point as pixels
+// though the window is measured in points (SDL_HINT_WINDOWS_DPI_SCALING): at 200 % the
+// pointer landed half way to the menu's row and the next click missed the menu (2026-12-15
+// on the Windows desktop, real mouse). There the client area's own pixels are used.
+void warp(SDL_Window* window, float x, float y, float w, float h) {
+#ifdef _WIN32
+    SDL_SysWMinfo info;
+    SDL_VERSION(&info.version);
+    RECT area{};
+    if (SDL_GetWindowWMInfo(window, &info) && GetClientRect(info.info.win.window, &area) && area.right > 0 && area.bottom > 0) {
+        POINT at{LONG(std::lround(x * float(area.right) / w)), LONG(std::lround(y * float(area.bottom) / h))};
+        if (ClientToScreen(info.info.win.window, &at) && SetCursorPos(at.x, at.y)) return;
+    }
+#endif
+    SDL_WarpMouseInWindow(window, int(std::lround(x)), int(std::lround(y)));
+}
+}  // namespace
+
 void update_pointer(SDL_Window* window) {
     // Only a pointer in the window is moved: a click from the debug interface leaves the
     // system's pointer alone.
@@ -901,7 +992,7 @@ void update_pointer(SDL_Window* window) {
             const float u = frame::scale(float(w), float(h)), picture = frame::width(float(w), float(h));
             const float wx = (warp_x.load() - (picture - frame::kWidth) / 2) * u + (float(w) - frame::kWidth * u) / 2;
             const float wy = warp_y.load() * u + (float(h) - frame::kHeight * u) / 2;
-            SDL_WarpMouseInWindow(window, int(std::lround(wx)), int(std::lround(wy)));
+            warp(window, wx, wy, float(w), float(h));
         }
     }
     const bool want = settings::mouse_controls() && inside && !covered;
@@ -982,12 +1073,13 @@ uint16_t buttons(uint8_t* ram) {
 namespace {
 std::atomic_bool escape_due{false};
 int escape_reads = 0;   // reads left of the B an Esc pressed: held two, let go one
+uint16_t escape_key = kB;   // A where that goes back (map_look)
 // The scenes where B cancels something (the right button's B, §3), not the map at rest
 // where B is the unit's information.
 bool cancels(Scene scene, bool history) {
     switch (scene) {
-    case Scene::map_move: case Scene::map_target: case Scene::menu: case Scene::weapons: case Scene::spirit_grid:
-    case Scene::grid: case Scene::pages: case Scene::ability: case Scene::battle: case Scene::other:
+    case Scene::map_look: case Scene::map_move: case Scene::map_target: case Scene::panel: case Scene::menu: case Scene::weapons:
+    case Scene::spirit_grid: case Scene::grid: case Scene::pages: case Scene::ability: case Scene::battle: case Scene::other:
         return true;
     case Scene::dialogue: return history;
     default: return false;
@@ -998,7 +1090,7 @@ bool cancels(Scene scene, bool history) {
 void escape() { escape_due = true; }
 
 uint16_t escape_buttons(uint8_t* ram) {
-    if (escape_reads > 0) return --escape_reads > 0 ? kB : 0;
+    if (escape_reads > 0) return --escape_reads > 0 ? escape_key : 0;
     if (!escape_due.exchange(false) || !ram) return 0;
     bool history = false;
     const Scene scene = classify(ram, history);
@@ -1006,7 +1098,7 @@ uint16_t escape_buttons(uint8_t* ram) {
     record({{"kind", "escape"}, {"scene", name(scene)}, {"cancel", cancel}});
     if (cancel) {
         escape_reads = 2;
-        return kB;
+        return escape_key = scene == Scene::map_look ? kA : kB;
     }
     // Esc and the right button are the same cancel (2026-12-09 the user: 「右键和 esc 要大部分
     // 时候约等于取消」): where there is nothing to cancel both do nothing, and only the title,
@@ -1020,19 +1112,28 @@ uint16_t escape_buttons(uint8_t* ram) {
 namespace {
 // The row of an upright menu under a point, or -1.
 int menu_row(const uint8_t* ram, const MenuGeometry& g, float x, float y) {
-    const unsigned count = read(ram, g.count, 1);
     const uint32_t window = kObjects + g.window * kObjectSize, bar = kObjects + g.bar * kObjectSize;
-    const float top = std::trunc(f32(ram, window + 4)) + 8, left = f32(ram, bar), width = f32(ram, bar + 0xC);
+    const bool answers = g.count == 0;
+    const unsigned count = answers ? 2 : read(ram, g.count, 1);
+    const float top = answers ? float(s32(ram, kAnswerTop)) : std::trunc(f32(ram, window + 4)) + 8;
+    const float left = f32(ram, bar), width = f32(ram, bar + 0xC);
     if (count == 0 || count > 16 || !(width > 8 && width <= 320)) return -1;
     // A page over the menu (能力 from the acted unit's menu keeps 0xD / 0) frees the window's
     // object and draws its own bar, 21 high, in the same bar object: the menu is not there.
-    if (f32(ram, bar + 0x10) != 16 || (f32(ram, window) == 0 && f32(ram, window + 4) == 0)) return -1;
+    // The map menu's settings (0x16 / 6) are a question's window with a bar 18 high.
+    const float height = f32(ram, bar + 0x10);
+    if (!(height == 16 || (answers && height == 18)) || (!answers && f32(ram, window) == 0 && f32(ram, window + 4) == 0)) return -1;
     if (x < left - 2 || x > left + width + 2 || y < top) return -1;
     const int row = int((y - top) / 16);
     return row < int(count) ? row : -1;
 }
 void select_row(uint8_t* ram, recomp_context* ctx, const MenuGeometry& g, int row) {
     write8(ram, g.index, uint8_t(row));
+    if (g.count == 0) {   // a question's states move the bar only for the key
+        put_f32(ram, kObjects + g.bar * kObjectSize + 4, float(s32(ram, kAnswerTop) + row * 16));
+        call(ram, ctx, resident_func_8007E8A8, kCursorSound);
+        return;
+    }
     auto c = *ctx;
     c.r29 = int32_t(uint32_t(ctx->r29) - 0x200);
     c.r4 = int32_t(g.window); c.r5 = int32_t(g.bar); c.r6 = 0; c.r7 = row;
@@ -1073,6 +1174,7 @@ void menu_step(uint8_t* ram, recomp_context* ctx, unsigned state, unsigned sub) 
             const int row = menu_row(ram, g, x, y);
             if (row >= 0 && row != int(read(ram, g.index, 1))) select_row(ram, ctx, g, row);
         }
+        if (map_click.due && map_click.right) map_click = {};   // meant for the map at rest
         if (map_click.due) {
             map_click.due = false;
             const int row = menu_row(ram, g, menu_x(map_click.x), map_click.y);
@@ -1089,18 +1191,25 @@ void menu_step(uint8_t* ram, recomp_context* ctx, unsigned state, unsigned sub) 
 void map_step(uint8_t* ram, recomp_context* ctx) {
     if (!settings::mouse_controls()) return;
     const unsigned mode = read(ram, kMode, 1), state = read(ram, kState, 1), sub = read(ram, kSub, 1);
-    const bool idle = state == 5, move = state == 0xC && sub == 0, target = state == 0x17 && sub == 1;
+    const bool idle = state == 5 && player_phase(ram), move = state == 0xC && sub == 0, look = map_look(state, sub), target = map_pick(ram, state, sub);
     if (!move) map_ring = 0;
+    // A pick opens on the original's first target and keeps it until the mouse moves: the
+    // pointer still stands on the list or the spirit the click chose (as the lists, §4).
+    // States 6 and 7 are the cursor on its way within the same pick.
+    static unsigned last_state = 0;
+    if (state != 6 && state != kTurning) {
+        if (target && last_state != (state << 8 | sub)) followed = moves.load();
+        last_state = state << 8 | sub;
+    }
     MenuGeometry menu;
-    if (tactical(mode) && menu_geometry(state, sub, menu) &&
-        !touch_scene::story(mode, read(ram, touch_scene::script_status_address, 2))) {
+    if (tactical(mode) && menu_geometry(state, sub, menu) && !scripted(ram, mode, state)) {
         menu_step(ram, ctx, state, sub);
         return;
     }
-    // A click waits while the cursor finishes a move (state 6), up to kStaleMs (buttons()).
-    if (!(idle || move || target) || !tactical(mode)) return;
+    // A click waits while the cursor finishes a move (states 6 and 7), up to kStaleMs (buttons()).
+    if (!(idle || look || move || target) || !tactical(mode)) return;
     if (read(ram, kFollowOther, 1) == 1 && int16_t(read(ram, kFollowed, 2)) != -1) return;
-    if (touch_scene::story(mode, read(ram, touch_scene::script_status_address, 2))) return;
+    if (scripted(ram, mode, state)) return;
     const int32_t width = s32(ram, kMapWidth), height = s32(ram, kMapHeight);
     const int columns = (width - 64) / 16, rows = (height - 64) / 16;
     if (columns <= 0 || rows <= 0) return;
@@ -1202,7 +1311,22 @@ void map_step(uint8_t* ram, recomp_context* ctx) {
         if (!in_band(cx_screen, cy_screen)) {
             int cx, cy;
             square(cx_screen, cy_screen, cx, cy);
-            place(cx, cy);
+            if (place(cx, cy) && map_turn(state, sub)) {
+                turn(ram, state, sub);
+                map_click.due = true;   // A once the weapon points that way
+                return;
+            }
+            if (map_click.right) {
+                // The unit under the cursor, as the original's B asks (801C2BFC).
+                auto c = *ctx;
+                c.r29 = int32_t(uint32_t(ctx->r29) - 0x200);
+                load_000AB160_func_801C2BFC(ram, &c);
+                const bool unit = (idle || look) && int16_t(uint32_t(c.r2)) != -1;
+                if (unit) start_press(kB, polls + 1);
+                followed = moves.load();
+                record({{"kind", "map_info"}, {"square", {cx, cy}}, {"unit", unit}});
+                return;
+            }
             start_press(kA, polls + 1);
             followed = moves.load();
             if (idle) click_menu_armed = now_ms();
@@ -1223,7 +1347,7 @@ void map_step(uint8_t* ram, recomp_context* ctx) {
         followed = moved;
         int cx, cy;
         square(x, y, cx, cy);
-        place(cx, cy);
+        if (place(cx, cy) && map_turn(state, sub)) turn(ram, state, sub);
     }
 }
 

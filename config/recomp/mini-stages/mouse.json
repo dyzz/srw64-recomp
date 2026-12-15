@@ -1,0 +1,239 @@
+{
+  "schema": "srw64.mini-stage.v1",
+  "name": "mouse",
+  "note": "Mouse QA (docs/design/mouse-controls.md): thirteen of our own (two pages of 部隊表), one of them with two pages of weapons beside an enemy, and an enemy away, for the info window, the spirits that pick a unit, the lists and the enemy's phase.",
+  "map": 20,
+  "deployments": [
+    {
+      "template": "base:stage_deployments:001f0f1c",
+      "group": 0,
+      "x": 8,
+      "y": 8,
+      "faction": 0,
+      "note": "タケル / ガイヤー — 超能力"
+    },
+    {
+      "template": "base:stage_deployments:00200a6c",
+      "group": 0,
+      "x": 8,
+      "y": 10,
+      "faction": 0,
+      "note": "マリア / ドリルスペイザー — 超能力"
+    },
+    {
+      "template": "base:stage_deployments:001e8d4c",
+      "group": 0,
+      "x": 10,
+      "y": 8,
+      "faction": 0,
+      "note": "ショウ / ダンバイン — 聖戦士"
+    },
+    {
+      "template": "base:stage_deployments:0020d7d8",
+      "group": 0,
+      "x": 12,
+      "y": 8,
+      "faction": 0,
+      "note": "勝平 / ザンボット3, nine weapons: the weapon list's second page"
+    },
+    {
+      "template": "base:stage_deployments:001e8d4c",
+      "group": 0,
+      "x": 5,
+      "y": 12,
+      "faction": 0,
+      "note": "one more row for 部隊表's second page"
+    },
+    {
+      "template": "base:stage_deployments:001e8d4c",
+      "group": 0,
+      "x": 6,
+      "y": 12,
+      "faction": 0,
+      "note": "one more row for 部隊表's second page"
+    },
+    {
+      "template": "base:stage_deployments:001e8d4c",
+      "group": 0,
+      "x": 7,
+      "y": 12,
+      "faction": 0,
+      "note": "one more row for 部隊表's second page"
+    },
+    {
+      "template": "base:stage_deployments:001e8d4c",
+      "group": 0,
+      "x": 8,
+      "y": 12,
+      "faction": 0,
+      "note": "one more row for 部隊表's second page"
+    },
+    {
+      "template": "base:stage_deployments:001e8d4c",
+      "group": 0,
+      "x": 9,
+      "y": 12,
+      "faction": 0,
+      "note": "one more row for 部隊表's second page"
+    },
+    {
+      "template": "base:stage_deployments:001e8d4c",
+      "group": 0,
+      "x": 10,
+      "y": 12,
+      "faction": 0,
+      "note": "one more row for 部隊表's second page"
+    },
+    {
+      "template": "base:stage_deployments:001e8d4c",
+      "group": 0,
+      "x": 11,
+      "y": 12,
+      "faction": 0,
+      "note": "one more row for 部隊表's second page"
+    },
+    {
+      "template": "base:stage_deployments:001e8d4c",
+      "group": 0,
+      "x": 12,
+      "y": 12,
+      "faction": 0,
+      "note": "one more row for 部隊表's second page"
+    },
+    {
+      "template": "base:stage_deployments:001e8d4c",
+      "group": 0,
+      "x": 13,
+      "y": 12,
+      "faction": 0,
+      "note": "one more row for 部隊表's second page"
+    },
+    {
+      "template": "base:stage_deployments:001e40dc",
+      "group": 1,
+      "x": 12,
+      "y": 9,
+      "unit": 170,
+      "faction": 1,
+      "note": "ムゲ兵 in ミニフォー — over the limit"
+    },
+    {
+      "template": "base:stage_deployments:001f2720",
+      "group": 1,
+      "x": 15,
+      "y": 12,
+      "faction": 1,
+      "note": "ロゼ / ゼーロン — enemy 超能力"
+    }
+  ],
+  "events": [
+    {
+      "name": "opening",
+      "type": 12,
+      "header": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "commands": [
+        {
+          "op": "3DD0"
+        },
+        {
+          "op": "3D32",
+          "args": [
+            4
+          ]
+        },
+        {
+          "op": "3D4D"
+        },
+        {
+          "op": "3D65",
+          "args": [
+            17,
+            31
+          ]
+        },
+        {
+          "op": "3D3B",
+          "args": [
+            1
+          ]
+        },
+        {
+          "op": "3D45",
+          "args": [
+            0
+          ]
+        },
+        {
+          "op": "3D45",
+          "args": [
+            1
+          ]
+        },
+        {
+          "op": "3D38",
+          "args": [
+            30
+          ]
+        },
+        {
+          "op": "3D54",
+          "args": [
+            138
+          ]
+        },
+        {
+          "op": "3D35",
+          "args": [
+            16384,
+            0
+          ],
+          "note": "camera on タケル"
+        },
+        {
+          "op": "3D38",
+          "args": [
+            30
+          ]
+        },
+        {
+          "op": "3D47"
+        },
+        {
+          "op": "3D48"
+        }
+      ]
+    },
+    {
+      "name": "ending",
+      "type": 14,
+      "header": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "commands": [
+        {
+          "op": "3DD0"
+        },
+        {
+          "op": "3D3A",
+          "args": [
+            48
+          ]
+        },
+        {
+          "op": "3D4B",
+          "args": [
+            4
+          ]
+        }
+      ]
+    }
+  ]
+}

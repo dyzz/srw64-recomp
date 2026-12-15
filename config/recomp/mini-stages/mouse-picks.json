@@ -1,0 +1,295 @@
+{
+  "schema": "srw64.mini-stage.v1",
+  "name": "mouse-picks",
+  "note": "Mouse QA (docs/design/mouse-controls.md): the MAP weapons that are aimed, repair and resupply beside the one who needs them, and the small questions of a unit's menu (change, separate, board).",
+  "map": 20,
+  "deployments": [
+    {
+      "template": "base:stage_deployments:001e61f4",
+      "group": 0,
+      "x": 6,
+      "y": 6,
+      "faction": 0,
+      "note": "ルー / メタス — 修理装置, 変形"
+    },
+    {
+      "template": "base:stage_deployments:001e9434",
+      "group": 0,
+      "x": 7,
+      "y": 7,
+      "faction": 0,
+      "note": "ボス / ボスボロット — 補給装置"
+    },
+    {
+      "template": "base:stage_deployments:001f1af4",
+      "group": 0,
+      "x": 7,
+      "y": 6,
+      "faction": 0,
+      "note": "豹馬 / コン・バトラーV — 分離; the one to repair and resupply"
+    },
+    {
+      "template": "base:stage_deployments:001fa724",
+      "group": 0,
+      "x": 18,
+      "y": 6,
+      "faction": 0,
+      "note": "甲児 / GP02A — MAP"
+    },
+    {
+      "template": "base:stage_deployments:001ea3cc",
+      "group": 0,
+      "x": 6,
+      "y": 10,
+      "faction": 0,
+      "note": "エレ / ゴラオン — a ship"
+    },
+    {
+      "template": "base:stage_deployments:001e8054",
+      "group": 0,
+      "x": 13,
+      "y": 10,
+      "faction": 0,
+      "note": "リョウ / ゲッター1 — 変形"
+    },
+    {
+      "template": "base:stage_deployments:001ea960",
+      "group": 0,
+      "x": 10,
+      "y": 14,
+      "faction": 0,
+      "note": "ヒイロ / ウイングガンダム — MAP fired one way out of four (0x17/3)"
+    },
+    {
+      "template": "base:stage_deployments:001f8334",
+      "group": 0,
+      "x": 14,
+      "y": 14,
+      "faction": 0,
+      "note": "ゼクス / ウイングゼロ — MAP one way (0x17/3) and around itself (0x17/4)"
+    },
+    {
+      "template": "base:stage_deployments:00200004",
+      "group": 0,
+      "x": 18,
+      "y": 14,
+      "faction": 0,
+      "note": "アーク / アシュクリーフ — MAP around itself (0x17/4)"
+    },
+    {
+      "template": "base:stage_deployments:002063dc",
+      "group": 0,
+      "x": 22,
+      "y": 10,
+      "faction": 0,
+      "note": "エイジ / ニューレイズナー — V-MAX, MAP that moves the unit (0x17/9)"
+    },
+    {
+      "template": "base:stage_deployments:001e4168",
+      "group": 0,
+      "x": 22,
+      "y": 6,
+      "faction": 0,
+      "note": "ブラッド / アースゲイン — 真・天馬翔覇 (0x17/9)"
+    },
+    {
+      "template": "base:stage_deployments:001e8d4c",
+      "group": 0,
+      "x": 10,
+      "y": 18,
+      "faction": 0,
+      "note": "GP03デンドロビウム — 爆導索, MAP laid in a line (0x17/7)",
+      "unit": 44
+    },
+    {
+      "template": "base:stage_deployments:001e40dc",
+      "group": 1,
+      "x": 8,
+      "y": 10,
+      "unit": 170,
+      "faction": 1,
+      "note": "ムゲ兵 in ミニフォー — over the limit"
+    },
+    {
+      "template": "base:stage_deployments:001e40dc",
+      "group": 1,
+      "x": 12,
+      "y": 14,
+      "unit": 170,
+      "faction": 1,
+      "note": "ムゲ兵 in ミニフォー — over the limit"
+    },
+    {
+      "template": "base:stage_deployments:001e40dc",
+      "group": 1,
+      "x": 16,
+      "y": 14,
+      "unit": 170,
+      "faction": 1,
+      "note": "ムゲ兵 in ミニフォー — over the limit"
+    },
+    {
+      "template": "base:stage_deployments:001e40dc",
+      "group": 1,
+      "x": 20,
+      "y": 14,
+      "unit": 170,
+      "faction": 1,
+      "note": "ムゲ兵 in ミニフォー — over the limit"
+    },
+    {
+      "template": "base:stage_deployments:001e40dc",
+      "group": 1,
+      "x": 23,
+      "y": 10,
+      "unit": 170,
+      "faction": 1,
+      "note": "ムゲ兵 in ミニフォー — over the limit"
+    },
+    {
+      "template": "base:stage_deployments:001e40dc",
+      "group": 1,
+      "x": 23,
+      "y": 6,
+      "unit": 170,
+      "faction": 1,
+      "note": "ムゲ兵 in ミニフォー — over the limit"
+    },
+    {
+      "template": "base:stage_deployments:001e40dc",
+      "group": 1,
+      "x": 12,
+      "y": 18,
+      "unit": 170,
+      "faction": 1,
+      "note": "ムゲ兵 in ミニフォー — over the limit"
+    },
+    {
+      "template": "base:stage_deployments:001e40dc",
+      "group": 1,
+      "x": 14,
+      "y": 8,
+      "unit": 170,
+      "faction": 1,
+      "note": "ムゲ兵 in ミニフォー — over the limit"
+    },
+    {
+      "template": "base:stage_deployments:001f2720",
+      "group": 1,
+      "x": 23,
+      "y": 16,
+      "faction": 1,
+      "note": "ロゼ / ゼーロン — enemy 超能力"
+    }
+  ],
+  "events": [
+    {
+      "name": "opening",
+      "type": 12,
+      "header": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "commands": [
+        {
+          "op": "3DD0"
+        },
+        {
+          "op": "3D32",
+          "args": [
+            4
+          ]
+        },
+        {
+          "op": "3D4D"
+        },
+        {
+          "op": "3D65",
+          "args": [
+            17,
+            31
+          ]
+        },
+        {
+          "op": "3D3B",
+          "args": [
+            1
+          ]
+        },
+        {
+          "op": "3D45",
+          "args": [
+            0
+          ]
+        },
+        {
+          "op": "3D45",
+          "args": [
+            1
+          ]
+        },
+        {
+          "op": "3D38",
+          "args": [
+            30
+          ]
+        },
+        {
+          "op": "3D54",
+          "args": [
+            138
+          ]
+        },
+        {
+          "op": "3D35",
+          "args": [
+            16384,
+            0
+          ],
+          "note": "camera on タケル"
+        },
+        {
+          "op": "3D38",
+          "args": [
+            30
+          ]
+        },
+        {
+          "op": "3D47"
+        },
+        {
+          "op": "3D48"
+        }
+      ]
+    },
+    {
+      "name": "ending",
+      "type": 14,
+      "header": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "commands": [
+        {
+          "op": "3DD0"
+        },
+        {
+          "op": "3D3A",
+          "args": [
+            48
+          ]
+        },
+        {
+          "op": "3D4B",
+          "args": [
+            4
+          ]
+        }
+      ]
+    }
+  ]
+}
