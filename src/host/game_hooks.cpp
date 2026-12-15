@@ -1,3 +1,4 @@
+#include <array>
 #include <cstdio>
 #include "game_hooks.hpp"
 #include "autosave.hpp"
@@ -49,6 +50,7 @@
 #include "ui_text.hpp"
 #include "game_speed.hpp"
 #include "voice_wait.hpp"
+#include "native_dialogue.hpp"
 #include "presentation_settings.hpp"
 #include "sched_rate.hpp"
 #include "enemy_pilot_page.hpp"
@@ -174,21 +176,28 @@ void resident_func_800A158C(uint8_t* ram,recomp_context* ctx) {
     repair_daitarn(ram,ctx,{srw64::base_fixes::daitarn_join_event(ram,uint32_t(ctx->r4)),false});
     srw64_original_party_pair_flag(ram,ctx);
 }
-// A battle quote's box stays open while its MOD voice is still speaking (voice_wait.hpp).
+// A battle quote's box stays open while its MOD voice is still speaking (voice_wait.hpp):
+// each segment until the line reaches that segment's end (§12.4).
 static bool hold_quote_for_voice(uint8_t* ram) {
-    auto& wait=srw64::voice_wait::wait;
+    namespace vw=srw64::voice_wait;
+    auto& wait=vw::wait;
     if(!srw64::settings::mod_voice() || !srw64::settings::mod_voice_wait())return false;
     bool held=false;
     const bool hurried=srw64::game_speed::running.load();
-    const bool a=srw64::guest::read(ram,srw64::voice_wait::pressed,2)&srw64::voice_wait::a_button;
+    const bool a=srw64::guest::read(ram,vw::pressed,2)&vw::a_button;
     for(unsigned slot=0;slot<2;++slot) {
-        const auto box=srw64::voice_wait::read_box(ram,slot);
-        if(!srw64::voice_wait::timed_last(box))continue;
-        if(srw64::voice_wait::hold(wait,box,srw64::music::speech_remaining(box.record),hurried,a)) {
+        const auto box=vw::read_box(ram,slot);
+        if(!vw::timed(box))continue;
+        const auto seconds=srw64::music::speech_remaining(box.record);
+        double later=0;
+        if(seconds && !vw::timed_last(box))
+            if(const auto length=srw64::music::speech_length(box.record))
+                later=vw::after(box,*length,vw::weights(vw::codes(ram,slot),srw64::dialogue::glyph_string));
+        if(vw::hold(wait,box,seconds,hurried,a,later)) {
             // A defender can finish speaking while the hit effects play. Keep
             // its box open without freezing the impact flash or the recoil.
             if(!srw64::battle_impact::defender_slot(ram,slot))held=true;
-            srw64::guest::write16(ram,srw64::voice_wait::slots+slot*srw64::voice_wait::stride+0x210,uint16_t(std::max(0,int(box.timer))+1));
+            srw64::guest::write16(ram,vw::slots+slot*vw::stride+0x210,uint16_t(std::max(0,int(box.timer))+1));
         }
     }
     return held;
@@ -253,20 +262,41 @@ static void advance_impact_quote(uint8_t* ram,const recomp_context* ctx) {
 
 // Camera travel that the scenery would have seen during added voice time.
 static float voice_scenery_travel=0;
+// A frame added for the voice (§12.4) runs what has no progress: every slot's looping
+// animations (the scenery, a weapon's full-screen backdrop, flames, energy balls) and a
+// full-screen flash going out. The scenery slots also keep their velocity.
 static void step_voice_scenery(uint8_t* ram,const recomp_context* ctx) {
     namespace bs=srw64::battle_spread;
+    namespace vw=srw64::voice_wait;
     auto c=*ctx;
+    // 80098880 steps the 300 slots in order (80098738, all three sub-records of a slot).
+    // A sub-record played once is marked stopped for the call, so only the loops step.
+    for(unsigned slot=0;slot<vw::sprite_count;++slot) {
+        if(!srw64::guest::read(ram,bs::kSlots+slot*bs::kSlotSize+1,1))continue;
+        bool loops=false;
+        std::array<bool,3> once{};
+        for(unsigned sub=0;sub<3;++sub) {
+            const auto part=vw::sub_record(slot,sub);
+            loops|=vw::looping(ram,part);
+            if((once[sub]=vw::once(ram,part)))srw64::guest::write16(ram,part+0x1A,uint16_t(srw64::guest::read(ram,part+0x1A,2)|2));
+        }
+        if(loops){c.r4=slot;resident_func_80098738(ram,&c);}
+        for(unsigned sub=0;sub<3;++sub)if(once[sub]) {
+            const auto part=vw::sub_record(slot,sub);
+            srw64::guest::write16(ram,part+0x1A,uint16_t(srw64::guest::read(ram,part+0x1A,2)&~2u));
+        }
+    }
     // 8008422C owns scenery slots 0..22. 801C3610 owns the tiled effect in 25.
-    // Run their animation and velocity only, in the order used by 801C9710.
+    // Their velocity, as 80081BFC integrates it.
     for(unsigned slot=0;slot<=25;++slot) {
         if(slot==23 || slot==24)continue;
-        const auto record=bs::kSlots+slot*bs::kSlotSize;
-        if(!srw64::guest::read(ram,record+1,1))continue;
-        c.r4=slot;
-        resident_func_80098738(ram,&c);
+        if(!srw64::guest::read(ram,bs::kSlots+slot*bs::kSlotSize+1,1))continue;
         c.r4=slot;
         resident_func_80081B6C(ram,&c);
     }
+    // 8009AFCC: a flash goes out; a fade, which behaviour routines wait for, stays.
+    for(unsigned layer=0;layer<vw::fade_layers;++layer)
+        if(vw::flash(ram,layer)){c.r4=int32_t(layer);resident_func_8009AE9C(ram,&c);}
     // 801C9AE0: scroll the skies at their own parallax and wrap moving terrain.
     const float pan=bs::real(ram,0x80250240);
     c.f12.fl=(pan-bs::real(ram,0x80178D44)*0.5f)*bs::real(ram,0x80178D48);

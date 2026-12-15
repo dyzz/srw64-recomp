@@ -339,6 +339,12 @@ std::optional<double> speech_remaining(unsigned record) {
     return remaining(*speech,last_rate);
 }
 
+std::optional<double> speech_length(unsigned record) {
+    std::lock_guard lock(engine_mutex);
+    if(!speech || speech_line!=int(record))return 0.0;
+    return length(*speech);
+}
+
 void battle_aborted() {
     std::lock_guard lock(engine_mutex);
     if(speech)stop_speech_locked(300);

@@ -5,6 +5,7 @@
 #include "voice_wait.hpp"
 #include "battle_impact.hpp"
 #include <cstdio>
+#include <map>
 #include <fstream>
 
 using namespace srw64;
@@ -285,6 +286,90 @@ int main(int argc,char** argv) {
         vw::Wait pressed;
         check(vw::hold(pressed,last,1.0,false,false) && !vw::hold(pressed,last,1.0,false,true) && !vw::hold(pressed,last,1.0,false,false),"A lets the line go, for good");
         check(vw::hold(pressed,{1,2,0,0,0,7028},1.0,false,false),"the next line waits again");
+    }
+    {   // Each segment ends at its share of the line (voice_wait.hpp, §12.4).
+        namespace vw=srw64::voice_wait;
+        check(vw::spoken("\u3042") && vw::spoken("\u30FC") && vw::spoken("\u5263") && vw::spoken("A"),"kana, the long vowel, kanji and letters are spoken");
+        check(!vw::spoken("\u3001") && !vw::spoken("\uFF01") && !vw::spoken("\u2026") && !vw::spoken("\u3000") && !vw::spoken("\u300C") && !vw::spoken("\u30FB"),"punctuation and spaces are not");
+        check(!vw::spoken("\u30140041\u3015") && vw::spoken(""),"an icon without a glyph is not; with no glyph table every code is");
+        const std::map<uint16_t,std::string> names{{1,"\u3042"},{2,"\u3044"},{3,"\u3001"},{4,"\uFF01"}};
+        const auto glyph=[&](uint16_t c){auto i=names.find(c);return i==names.end()?std::string():i->second;};
+        const auto w=vw::weights({1,2,3,1,0xFFFE,1,0xFFFD,2,4,0xFFFD,4,0xFFFD,1,0xFFFF,1,1},glyph);
+        check((w==std::vector<unsigned>{4,1,0,1}),"spoken characters per segment, up to the end of the text");
+        const vw::Box second{1,2,32,3,1,3946};
+        check(std::abs(vw::after(second,6.0,w)-1.0)<1e-9,"the later segments' share of the line");
+        check(std::abs(vw::after({1,2,32,3,0,3946},6.0,w)-2.0)<1e-9,"from the first segment");
+        check(vw::after({1,2,32,3,3,3946},6.0,w)==0 && vw::after({1,2,32,0,0,3946},6.0,{})==0,"the last segment and a single one end with the line");
+        check(std::abs(vw::after(second,8.0,{0,0,0,0})-4.0)<1e-9 && std::abs(vw::after(second,8.0,{1,2})-4.0)<1e-9,"nothing spoken or segments that do not match: equal shares");
+        // A box of `n` segments of 32 frames (8008D748: count down, turn below zero) and a
+        // line of `length` seconds with `w` spoken characters: each segment's page turn, in
+        // logic frames, and the frames held. The original's frames run in full either way.
+        struct Run {std::vector<unsigned> turns;unsigned frames{},held{},original{};};
+        const auto run=[](double length,std::vector<unsigned> w,bool per_segment,bool hurried=false,int press_at=-1) {
+            Run r;vw::Wait wait;
+            vw::Box b{1,2,32,uint8_t(w.size()-1),0,3946};
+            for(unsigned f=0;f<5000;++f) {
+                const double seconds=std::max(0.0,length-f/30.0);
+                const double later=per_segment?vw::after(b,length,w):0;
+                const bool counted=per_segment || vw::timed_last(b);
+                if(counted && vw::hold(wait,b,seconds,hurried,int(f)==press_at,later)){++r.held;continue;}
+                ++r.original;
+                if(--b.timer>=0)continue;
+                r.turns.push_back(f+1);
+                if(b.segment==b.segments){r.frames=f+1;return r;}
+                ++b.segment;b.timer=32;
+            }
+            return r;
+        };
+        // Issue #36: five segments, 10.5 s. Before, all of it waited in the last segment.
+        const std::vector<unsigned> five{6,4,8,5,7};
+        const auto before=run(10.5,five,false),now=run(10.5,five,true);
+        check(now.frames==before.frames && now.held==before.held && now.original==before.original && now.original==5*33,"the same total and the same original frames");
+        check(before.turns[3]==4*33,"before: the first four segments turned on the original clock");
+        bool matched=true;double shared=0;
+        for(unsigned k=0;k<5;++k){shared+=five[k];matched&=std::abs(now.turns[k]/30.0-10.5*shared/30)<=3.0/30;}
+        check(matched,"now each segment turns where the line reaches its share");
+        // A segment whose share is shorter than its window adds nothing; the next ones wait for
+        // their absolute end, so the time it took over its share is not waited twice.
+        const auto short_first=run(4.0,{1,10,10},true);
+        check(short_first.turns[0]==33,"a short share leaves the first segment on its own clock");
+        check(short_first.turns[1]==66,"the second segment's end passed within its window: no wait");
+        check(std::abs(short_first.frames/30.0-4.0)<=3.0/30 && short_first.held==122-99,"the last waits only for what is left");
+        // A line shorter than the original box changes nothing.
+        const auto quiet=run(2.0,{3,3,3},true);
+        check(quiet.held==0 && quiet.frames==3*33,"a short line keeps the original timing");
+        // One segment: the rule as before.
+        const auto one_before=run(3.0,{9},false),one_now=run(3.0,{9},true);
+        check(one_now.frames==one_before.frames && one_now.turns==one_before.turns,"a single segment as before");
+        // The limit counts the whole line, over all its segments.
+        const auto long_line=run(60.0,five,true);
+        check(long_line.held==vw::limit,"at most the limit for the whole line");
+        check(run(10.5,five,true,true).held==0,"not while hurried");
+        const auto pressed_run=run(10.5,five,true,false,40);
+        check(pressed_run.held<=40 && pressed_run.original==5*33 && pressed_run.frames==pressed_run.held+pressed_run.original,"A, pressed while the original frames run, lets the rest of the line go");
+        check(run(10.5,five,true,false,20).held==20,"A while held lets it go at once");
+        // Until the decoder has the line, the window is kept, in any segment.
+        vw::Wait decoding;
+        check(vw::hold(decoding,second,std::nullopt,false,false,0),"a segment keeps its window while decoding");
+        music::Voice v;
+        check(!music::length(v),"no length while decoding");
+        auto pcm=std::make_shared<music::Pcm>();pcm->rate=22050;pcm->samples.resize(2*22050*3);v.pcm=pcm;v.delay=48000;
+        check(std::abs(*music::length(v)-3.0)<1e-9,"the length leaves out the delay");
+    }
+    {   // A frame added for the voice steps loops, not animations played once (§12.4).
+        namespace vw=srw64::voice_wait;
+        std::vector<uint8_t> ram(0x800000);
+        auto* r=ram.data();
+        const auto loop=vw::sub_record(200,0),one=vw::sub_record(200,1),stopped=vw::sub_record(200,2);
+        check(loop==0x800FFA70+200*0xC4+0x34 && one==loop+0x30,"the sub-records (800FFAA4)");
+        for(auto p : {loop,one,stopped}){guest::write8(r,p,1);guest::write8(r,p+8,1);}
+        guest::write16(r,one+0x1A,1);guest::write16(r,stopped+0x1A,2);
+        check(vw::looping(r,loop) && !vw::looping(r,one) && !vw::looping(r,stopped),"a loop has neither bit");
+        check(vw::once(r,one) && !vw::once(r,loop) && !vw::once(r,stopped),"one played once until it stops");
+        guest::write8(r,loop,0);
+        check(!vw::looping(r,loop),"an empty sub-record does not step");
+        guest::write8(r,vw::fades+4,1);guest::write8(r,vw::fades+16+4,2);
+        check(!vw::flash(r,0) && vw::flash(r,1),"a flash goes out, a fade waits");
     }
     {   // In both attack directions the presentation selects the impact frame.
         namespace bs=battle_spread;

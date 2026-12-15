@@ -314,6 +314,12 @@ inline std::optional<double> remaining(const Voice& v,unsigned output_rate) {
     return double(v.delay)/output_rate + std::max(0.0,double(v.pcm->frames())-v.position)/v.pcm->rate;
 }
 
+// A one-shot voice's whole length in seconds, its delay not counted; unknown while decoding.
+inline std::optional<double> length(const Voice& v) {
+    if(!v.pcm)return v.finished?std::optional<double>(0.0):std::nullopt;
+    return double(v.pcm->frames())/v.pcm->rate;
+}
+
 // Adds `frames` stereo frames of the voice at `rate` to `out`, clamped; returns false once
 // the voice has nothing more to play (ended or faded out).
 inline bool mix(Voice& v,int16_t* out,size_t frames,unsigned rate,bool mono) {
@@ -426,6 +432,9 @@ void battle_quote(unsigned record);
 void battle_aborted();
 // Zero for an inactive line, unknown while decoding. Game thread.
 std::optional<double> speech_remaining(unsigned record);
+// The whole length of the line being spoken for `record` (its delay not counted): zero for an
+// inactive line, unknown while decoding. Game thread.
+std::optional<double> speech_length(unsigned record);
 // The battle line being spoken (decoding, its delay or playing), -1 when none.
 int speaking_line();
 // How much faster a line is spoken now (1, 1.75 at 2x, 2 at 3x and 4x, from the settings).
