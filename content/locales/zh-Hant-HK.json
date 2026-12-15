@@ -41,6 +41,7 @@
     "screenshot_saved": "截圖已保存：{path}",
     "screenshot_failed": "截圖保存失敗：{path}",
     "settings_window_size_note": "原版畫面的整數倍， 寬度隨畫面比例。 放不下屏幕的倍數不可選。",
+    "settings_launch_fullscreen": "啓動時全屏",
     "settings_battle_ui_hd": "高清原版",
     "settings_intermission_ui_note": "下一次打開畫面時生效。 適用於主選單與存檔、 改造、 能力、 換乘、 強化零件各畫面。 聯動的作品選擇頁原版沒有， 兩種模式都會出現。",
     "settings_battle_ui_note": "下一次戰前確認時生效。高清原版：照原版佈局重畫；原版：遊戲原畫面，文字照譯，圖片用原圖。三種都可用 {Anim} 切換戰鬥動畫。",
@@ -49,6 +50,7 @@
     "battle_skill_getter_vision": "三一幻影",
     "settings_title_ui_note": "下一次打開畫面時生效。適用於讀取、選項、音樂鑑賞與卡拉OK模式。",
     "settings_refresh_note": "遊戲本身每秒 30 幀。 60 和跟隨顯示器會在兩幀之間補出中間畫面： 戰鬥動畫裏的機體、 世界地圖和標題文字會更順， 戰術地圖和選單還是 30 幀。 跟隨顯示器在高刷新率屏幕上補得更多， 也更吃顯卡。 遊戲加速時不補。",
+    "settings_speed_note": "加速時加快地圖上的劇情、 敵方回合、 機體移動、 戰鬥動畫和世界地圖； 我方選單、 游標和場間畫面保持原速， 音樂速度不變。 3 倍速和 4 倍速要求設備每秒畫出 90、 120 幀， 達不到時實際速度會低一些。 {Speed} 依次切換。",
     "settings_dialogue_font_size_note": "調整對白文字大小，立即生效並保留閲讀位置。預設 13。",
     "settings_mouse_note": "在原版遊戲畫面上用滑鼠： 地圖游標跟隨指針，指針推到畫面邊緣時捲動地圖； 左鍵確定，右鍵返回，滾輪在選單裏切換選項、在地圖上切換我方單位。 關掉後，設定視窗和改造、存檔等畫面仍然可以用滑鼠。",
     "settings_mod_music_note": "已啓用的 MOD 包裏的歌曲替換原版曲目。 下一首歌開始時生效。",
@@ -458,13 +460,6 @@
       "key": "base:t00_00297",
       "source_sha256": "d0f08718353d35ea861e09b94e3710aab4528c45fe366335593e63533a871bf4",
       "target": "引向毀滅的高達<END>",
-      "review_status": "draft",
-      "origin": "terms"
-    },
-    {
-      "key": "base:t00_00306",
-      "source_sha256": "2b4f41554c8addf95b202513efdda4b4a46e8293a319f2c22a9ab157bc9de0fb",
-      "target": "扎比，轉生！<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -912,7 +907,7 @@
     {
       "key": "base:t00_00556",
       "source_sha256": "c3a59a538c3a5a23577930d9f7358fb68e6896bd0043916ab7976a35cc881a47",
-      "target": "亞洲盟主<END>",
+      "target": "東方不敗亞洲盟主<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -2186,7 +2181,7 @@
     {
       "key": "base:t00_01426",
       "source_sha256": "4be867f8640f8a9025d6caa0765f80464ed2ca2c1c21172b64ec1febb6809bb2",
-      "target": "玫瑰浮游圓錐炮<END>",
+      "target": "玫瑰浮游圓錐砲<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -2200,7 +2195,7 @@
     {
       "key": "base:t00_01430",
       "source_sha256": "4be867f8640f8a9025d6caa0765f80464ed2ca2c1c21172b64ec1febb6809bb2",
-      "target": "玫瑰浮游圓錐炮<END>",
+      "target": "玫瑰浮游圓錐砲<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -2310,6 +2305,13 @@
       "origin": "terms"
     },
     {
+      "key": "base:t00_01499",
+      "source_sha256": "985a299312750b0beb81b1a5e31a765ed34e30f12ef27646537504a9c3863591",
+      "target": "浮游砲<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
       "key": "base:t00_01500",
       "source_sha256": "83afa02db00e243fb9f67b6ef4ebba5348c7a822f9265c9d687c526ea731256d",
       "target": "軌道導彈<END>",
@@ -2317,9 +2319,30 @@
       "origin": "terms"
     },
     {
+      "key": "base:t00_01503",
+      "source_sha256": "985a299312750b0beb81b1a5e31a765ed34e30f12ef27646537504a9c3863591",
+      "target": "浮游砲<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_01507",
+      "source_sha256": "881b80f48371d4e2fb94dc9e06f7b78cc73a1c71e0ce084cc9ef2dd6379057fb",
+      "target": "火神炮密集陣<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
       "key": "base:t00_01509",
       "source_sha256": "3ebb07fc4274fd334ece4c6cb8f8d01cfa374646b2b292da0faf3976773515d2",
-      "target": "120mm無後座力炮<END>",
+      "target": "120毫米無後座力炮<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_01511",
+      "source_sha256": "881b80f48371d4e2fb94dc9e06f7b78cc73a1c71e0ce084cc9ef2dd6379057fb",
+      "target": "火神炮密集陣<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -2380,6 +2403,13 @@
       "origin": "terms"
     },
     {
+      "key": "base:t00_01544",
+      "source_sha256": "9624cb03647791a7081135e409ec9d43b3594b0e46b67c6b473e1bb7ec541dfe",
+      "target": "折疊火箭筒<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
       "key": "base:t00_01546",
       "source_sha256": "5e3212a13a59e9dd860f6af0010198440263f34be9cf74b716cd848a937d922d",
       "target": "大型集束導彈<END>",
@@ -2390,6 +2420,13 @@
       "key": "base:t00_01547",
       "source_sha256": "c3aa42e71c9c0f00a7e80cdb49d44d0966b2fbd4ff4b8b4bf2f9544d7f9957b1",
       "target": "微型導彈<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_01549",
+      "source_sha256": "9624cb03647791a7081135e409ec9d43b3594b0e46b67c6b473e1bb7ec541dfe",
+      "target": "折疊火箭筒<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -2474,6 +2511,13 @@
       "key": "base:t00_01574",
       "source_sha256": "86d7d980c9322bb693d40afe4bacf31b0fa87c174d42bb115763bbee1b712c43",
       "target": "光束加農炮<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_01577",
+      "source_sha256": "f4d99004076e07be44bc2e0366773a69f9e3bbffbb911f441b24cce4fab5e311",
+      "target": "超級火箭筒<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -2604,9 +2648,37 @@
       "origin": "terms"
     },
     {
+      "key": "base:t00_01599",
+      "source_sha256": "f4d99004076e07be44bc2e0366773a69f9e3bbffbb911f441b24cce4fab5e311",
+      "target": "超級火箭筒<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
       "key": "base:t00_01601",
       "source_sha256": "cb56b874e1a1705bec4a8af20f7070d4c995f451949fea1cf02fed0c2807b02a",
       "target": "火神炮<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_01604",
+      "source_sha256": "a635bc6e4b229d53ab146c31d1d8cde959525973908ef1b726dcfdfaa01a9331",
+      "target": "擴散火箭筒<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_01605",
+      "source_sha256": "134550c8efe88dfa7c94ad61899a896e7b4b9e2c4617180500af95571a6603d2",
+      "target": "擴散火箭筒MAP<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_01606",
+      "source_sha256": "f4d99004076e07be44bc2e0366773a69f9e3bbffbb911f441b24cce4fab5e311",
+      "target": "超級火箭筒<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -2646,6 +2718,20 @@
       "origin": "terms"
     },
     {
+      "key": "base:t00_01617",
+      "source_sha256": "881b80f48371d4e2fb94dc9e06f7b78cc73a1c71e0ce084cc9ef2dd6379057fb",
+      "target": "火神炮密集陣<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_01620",
+      "source_sha256": "245cef76ea4a2343f53d6c209815926fe0e43f7dc0e2116626ff81f82eabfedc",
+      "target": "黏彈火箭筒<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
       "key": "base:t00_01621",
       "source_sha256": "86d7d980c9322bb693d40afe4bacf31b0fa87c174d42bb115763bbee1b712c43",
       "target": "光束加農炮<END>",
@@ -2663,6 +2749,20 @@
       "key": "base:t00_01623",
       "source_sha256": "e0b67a6c299240e5f9fd30b64ca344cf5671cba6f1fa641fca2d3183b95f6a15",
       "target": "導彈莢艙<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_01626",
+      "source_sha256": "a635bc6e4b229d53ab146c31d1d8cde959525973908ef1b726dcfdfaa01a9331",
+      "target": "擴散火箭筒<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_01627",
+      "source_sha256": "f4d99004076e07be44bc2e0366773a69f9e3bbffbb911f441b24cce4fab5e311",
+      "target": "超級火箭筒<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -2807,6 +2907,20 @@
       "origin": "terms"
     },
     {
+      "key": "base:t00_01666",
+      "source_sha256": "245cef76ea4a2343f53d6c209815926fe0e43f7dc0e2116626ff81f82eabfedc",
+      "target": "黏彈火箭筒<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_01667",
+      "source_sha256": "80cae8da50269ecb3c39e4477e4e0ec072289d56a4dd5006dcc92d9368bd6a96",
+      "target": "米加火箭筒發射器MAP<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
       "key": "base:t00_01668",
       "source_sha256": "cdca01bcba68f2a9e4b4956035013015afadb140a9d3371ac49cb1636cc3805c",
       "target": "60毫米火神炮<END>",
@@ -2835,9 +2949,23 @@
       "origin": "terms"
     },
     {
+      "key": "base:t00_01674",
+      "source_sha256": "3e25068b6a1a2ff51067b0ffd2df4296c7df510184c3d22582a70bfeda562521",
+      "target": "火箭筒<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
       "key": "base:t00_01675",
       "source_sha256": "cdca01bcba68f2a9e4b4956035013015afadb140a9d3371ac49cb1636cc3805c",
       "target": "60毫米火神炮<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_01678",
+      "source_sha256": "66065177caf952dd8a2a61955451b67931698b24b89997adf65bc58d185f2f8e",
+      "target": "核彈火箭筒MAP<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -2865,7 +2993,7 @@
     {
       "key": "base:t00_01686",
       "source_sha256": "5cc2e3f14a15353df8d41c421b1e8c32cc1ef69e6d758ef5320c315130b43ee8",
-      "target": "30mm火神炮<END>",
+      "target": "30毫米火神炮<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -3040,7 +3168,7 @@
     {
       "key": "base:t00_01721",
       "source_sha256": "4c19f8f29b4eff008f078c83c3134a2ea683a071c9635d367e4fa436ce275f11",
-      "target": "80mm火神炮<END>",
+      "target": "80毫米火神炮<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -3048,6 +3176,20 @@
       "key": "base:t00_01724",
       "source_sha256": "aad841b802b6e41d485ccd99054ca9a5c52a0805df69d32402bde5f419bc9f5f",
       "target": "火神炮莢艙<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_01727",
+      "source_sha256": "a635bc6e4b229d53ab146c31d1d8cde959525973908ef1b726dcfdfaa01a9331",
+      "target": "擴散火箭筒<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_01728",
+      "source_sha256": "f4d99004076e07be44bc2e0366773a69f9e3bbffbb911f441b24cce4fab5e311",
+      "target": "超級火箭筒<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -3178,13 +3320,6 @@
       "origin": "terms"
     },
     {
-      "key": "base:t00_01760",
-      "source_sha256": "47a2365f6abb80c6ef6744d8db1fc6359693d2d992c3b79b2604bd8319387626",
-      "target": "反射浮游炮<END>",
-      "review_status": "draft",
-      "origin": "terms"
-    },
-    {
       "key": "base:t00_01762",
       "source_sha256": "147922c4290b98dca91090324fbe56d82a634401f06cf1286dbbd096d357fb3a",
       "target": "120毫米機槍<END>",
@@ -3194,7 +3329,7 @@
     {
       "key": "base:t00_01764",
       "source_sha256": "a1ed67270a4eb6a4d3e89820da82323a048e6915a4b856b74fe59ddaf0b0b0a1",
-      "target": "240毫米火箭砲<END>",
+      "target": "240毫米火箭筒<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -3243,7 +3378,7 @@
     {
       "key": "base:t00_01774",
       "source_sha256": "5cc2e3f14a15353df8d41c421b1e8c32cc1ef69e6d758ef5320c315130b43ee8",
-      "target": "30mm火神炮<END>",
+      "target": "30毫米火神炮<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -3461,6 +3596,13 @@
       "key": "base:t00_01831",
       "source_sha256": "b9d93a64ef3d3818e64653fff72166616863b0b5ec7ad211e1fd97262a49a41e",
       "target": "超絕米加粒子炮<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_01834",
+      "source_sha256": "87ca4f09720f4bb94ccd496b6a8a5ea513b47995767548871e0ddb0eedde40b0",
+      "target": "可動式光束加農炮<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -4382,6 +4524,13 @@
       "origin": "terms"
     },
     {
+      "key": "base:t00_02101",
+      "source_sha256": "a7f53e9fe220d05368da8c2b7ca451562843ff3de7ec970b22fa48de50e11238",
+      "target": "太空火箭筒<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
       "key": "base:t00_02108",
       "source_sha256": "6fe8230dbfb872fded2537113ab665e003256b20fe44237332c02e76120a3702",
       "target": "宇宙激光<END>",
@@ -4424,6 +4573,13 @@
       "origin": "terms"
     },
     {
+      "key": "base:t00_02155",
+      "source_sha256": "133c0beedbb967cb606fdf7502d096348acfbf8c3dd53aacc3eb7a4673d5a88d",
+      "target": "30毫米機槍<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
       "key": "base:t00_02158",
       "source_sha256": "4f8d0676dfc97a28c7a4e5081c21bc12a8e933e2b01a1749f4752202853b1a97",
       "target": "磁力激光<END>",
@@ -4433,7 +4589,7 @@
     {
       "key": "base:t00_02159",
       "source_sha256": "f1d8068d56b23e3eb3c4dd464b39fe285234b67f2ac7f2a8b90b8fedbad93c7f",
-      "target": "380mm坦克炮<END>",
+      "target": "380毫米坦克炮<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -4525,6 +4681,13 @@
       "key": "base:t00_02188",
       "source_sha256": "daeb911cedd81730ca475b29f86e6ca519acf86c7b7d4ea190c881636e1cff4b",
       "target": "側舷炮<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_02190",
+      "source_sha256": "3d76c3ef695962f98f9d9826e7c7093659db986769d43fd649833acccbd3b166",
+      "target": "火箭筒<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -4629,7 +4792,7 @@
     {
       "key": "base:t00_02226",
       "source_sha256": "73a5474bb6272e54fe0f0469ed794c884e2c5c25ac5a4d883b24df8f4b0f966b",
-      "target": "27mm機關炮<END>",
+      "target": "27毫米機關炮<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -4650,7 +4813,7 @@
     {
       "key": "base:t00_02229",
       "source_sha256": "73a5474bb6272e54fe0f0469ed794c884e2c5c25ac5a4d883b24df8f4b0f966b",
-      "target": "27mm機關炮<END>",
+      "target": "27毫米機關炮<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -4671,7 +4834,7 @@
     {
       "key": "base:t00_02233",
       "source_sha256": "73a5474bb6272e54fe0f0469ed794c884e2c5c25ac5a4d883b24df8f4b0f966b",
-      "target": "27mm機關炮<END>",
+      "target": "27毫米機關炮<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -4762,7 +4925,7 @@
     {
       "key": "base:t00_02255",
       "source_sha256": "06aeaa38c08d1506372207e17d1a05739902c8bf7126c065f3d8d1bc46ff18a3",
-      "target": "200mm榴彈炮<END>",
+      "target": "200毫米榴彈炮<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -4783,7 +4946,7 @@
     {
       "key": "base:t00_02259",
       "source_sha256": "06aeaa38c08d1506372207e17d1a05739902c8bf7126c065f3d8d1bc46ff18a3",
-      "target": "200mm榴彈炮<END>",
+      "target": "200毫米榴彈炮<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -4804,7 +4967,7 @@
     {
       "key": "base:t00_02264",
       "source_sha256": "06aeaa38c08d1506372207e17d1a05739902c8bf7126c065f3d8d1bc46ff18a3",
-      "target": "200mm榴彈炮<END>",
+      "target": "200毫米榴彈炮<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -4812,6 +4975,13 @@
       "key": "base:t00_02265",
       "source_sha256": "a91787bf748d20d933a6f99e271d84a325dd543ff93eed75b77db0f5d9f5a9c8",
       "target": "4連大口徑炮<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_02267",
+      "source_sha256": "04e5d96d686b1669e9d3cb4f26dfa11780285402fb78672b52ebd01fbd923675",
+      "target": "50毫米機槍<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -4826,6 +4996,13 @@
       "key": "base:t00_02269",
       "source_sha256": "a13168d1c75f277885147fc06de8b59d1e8373d7f6638f50a816f1f9c55ad56b",
       "target": "光束炮<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_02270",
+      "source_sha256": "04e5d96d686b1669e9d3cb4f26dfa11780285402fb78672b52ebd01fbd923675",
+      "target": "50毫米機槍<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -4895,7 +5072,7 @@
     {
       "key": "base:t00_02283",
       "source_sha256": "87dcc265128b91b21f42f180d0a4c4976ad82940b12a87cf6ab6606d5720fcae",
-      "target": "105mm線膛炮<END>",
+      "target": "105毫米線膛炮<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -4909,7 +5086,7 @@
     {
       "key": "base:t00_02285",
       "source_sha256": "87dcc265128b91b21f42f180d0a4c4976ad82940b12a87cf6ab6606d5720fcae",
-      "target": "105mm線膛炮<END>",
+      "target": "105毫米線膛炮<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -4923,7 +5100,7 @@
     {
       "key": "base:t00_02288",
       "source_sha256": "87dcc265128b91b21f42f180d0a4c4976ad82940b12a87cf6ab6606d5720fcae",
-      "target": "105mm線膛炮<END>",
+      "target": "105毫米線膛炮<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -5411,6 +5588,13 @@
       "origin": "terms"
     },
     {
+      "key": "base:t00_02447",
+      "source_sha256": "3e25068b6a1a2ff51067b0ffd2df4296c7df510184c3d22582a70bfeda562521",
+      "target": "火箭筒<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
       "key": "base:t00_02449",
       "source_sha256": "5c2c5782be365a6fbb05ae584a8d83c8b02ab9a4f32ebdde29e90cb84341ad60",
       "target": "2連式激光槍<END>",
@@ -5421,6 +5605,13 @@
       "key": "base:t00_02451",
       "source_sha256": "db8f67d021fea69e9c8c3d15f2a776d69540ee05bc3064ff60197cd39839aaa4",
       "target": "7連裝導彈莢艙<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_02452",
+      "source_sha256": "3e25068b6a1a2ff51067b0ffd2df4296c7df510184c3d22582a70bfeda562521",
+      "target": "火箭筒<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -5621,6 +5812,13 @@
       "origin": "terms"
     },
     {
+      "key": "base:t00_02507",
+      "source_sha256": "f4d99004076e07be44bc2e0366773a69f9e3bbffbb911f441b24cce4fab5e311",
+      "target": "超級火箭筒<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
       "key": "base:t00_02508",
       "source_sha256": "d4e8b4b92cbfd74494bb30776f64343112815e1078dd61f93464ff80336d22b1",
       "target": "翼狀浮游飛翔砲<END>",
@@ -5673,6 +5871,13 @@
       "key": "base:t00_02518",
       "source_sha256": "86d7d980c9322bb693d40afe4bacf31b0fa87c174d42bb115763bbee1b712c43",
       "target": "光束加農炮<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_02521",
+      "source_sha256": "f4d99004076e07be44bc2e0366773a69f9e3bbffbb911f441b24cce4fab5e311",
+      "target": "超級火箭筒<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -5754,6 +5959,20 @@
       "origin": "terms"
     },
     {
+      "key": "base:t00_02563",
+      "source_sha256": "985a299312750b0beb81b1a5e31a765ed34e30f12ef27646537504a9c3863591",
+      "target": "浮游砲<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_02568",
+      "source_sha256": "134550c8efe88dfa7c94ad61899a896e7b4b9e2c4617180500af95571a6603d2",
+      "target": "擴散火箭筒MAP<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
       "key": "base:t00_02571",
       "source_sha256": "b3dc8a1b0be5864dd26e46efac6e61f23d27af3877b9f5ab351a0f988893d763",
       "target": "對空機關炮<END>",
@@ -5826,7 +6045,7 @@
     {
       "key": "base:t00_02592",
       "source_sha256": "cf4da568673663c2232da4420a474cd84f15980ff226c16a90b347c52fe051b8",
-      "target": "雙重高熱火焰（鐵甲萬能俠2號）<END>",
+      "target": "雙重高熱火焰（萬能俠2號）<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -5882,7 +6101,7 @@
     {
       "key": "base:t00_02607",
       "source_sha256": "b4b03ddc0f7533d446344486ff708fc2fa5c21a73f07d098407796ee8ac4a4dc",
-      "target": "雙重高熱火焰（鐵甲萬能俠）<END>",
+      "target": "雙重高熱火焰（萬能俠）<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -5896,14 +6115,14 @@
     {
       "key": "base:t00_02609",
       "source_sha256": "9b777c34342fbe48e327b08466439bf5cd02fb2a9ce3ebfab7b1d64b39eebd12",
-      "target": "雙重高熱火焰（量產鐵甲萬能俠2號）<END>",
+      "target": "雙重高熱火焰（量產2號）<END>",
       "review_status": "draft",
       "origin": "terms"
     },
     {
       "key": "base:t00_02610",
       "source_sha256": "c25c2a26542aedf147435d85eb59451e0ce3548e836221d4bdc32e25893167ec",
-      "target": "雙重閃電破壞（量產鐵甲萬能俠2號）<END>",
+      "target": "雙重閃電破壞（量產2號）<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -5924,7 +6143,7 @@
     {
       "key": "base:t00_02613",
       "source_sha256": "efbad9f5868a4ec3a6610a8c6973dd61d3a23e5d664e2bb8c5d1784edaa88fa2",
-      "target": "雙重閃電破壞（鐵甲萬能俠2號）<END>",
+      "target": "雙重閃電破壞（萬能俠2號）<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -6260,7 +6479,7 @@
     {
       "key": "base:t00_02755",
       "source_sha256": "8b1ee296b95e70353a6b725d7756ad3563ea2fa85550aaacb45ee6efae2ce093",
-      "target": "格玫瑰浮游圓錐炮<END>",
+      "target": "格玫瑰浮游圓錐砲<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -6274,7 +6493,7 @@
     {
       "key": "base:t00_02759",
       "source_sha256": "8b1ee296b95e70353a6b725d7756ad3563ea2fa85550aaacb45ee6efae2ce093",
-      "target": "格玫瑰浮游圓錐炮<END>",
+      "target": "格玫瑰浮游圓錐砲<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -6384,6 +6603,13 @@
       "origin": "terms"
     },
     {
+      "key": "base:t00_02828",
+      "source_sha256": "48aa4935b8f6ab1e098c549ac3bac8cbfc28782e84c417a1ead5d44221efb228",
+      "target": "射浮游砲<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
       "key": "base:t00_02829",
       "source_sha256": "31977139b6f66d195741572aae19abb3a256d8d6f5f8dab8d3a53f3058b3260d",
       "target": "射軌道導彈<END>",
@@ -6391,9 +6617,30 @@
       "origin": "terms"
     },
     {
+      "key": "base:t00_02832",
+      "source_sha256": "48aa4935b8f6ab1e098c549ac3bac8cbfc28782e84c417a1ead5d44221efb228",
+      "target": "射浮游砲<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_02836",
+      "source_sha256": "2699fa36e74e0c1054d60b3d770d80f77be77e7803018bcd4b397c58da3423f7",
+      "target": "射火神炮密集陣P<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
       "key": "base:t00_02838",
       "source_sha256": "f4adf09513bc451a9995944b3580670d697cb1a539fc03dd0428356b24444e3e",
-      "target": "射120mm無後座力炮<END>",
+      "target": "射120毫米無後座力炮<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_02840",
+      "source_sha256": "2699fa36e74e0c1054d60b3d770d80f77be77e7803018bcd4b397c58da3423f7",
+      "target": "射火神炮密集陣P<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -6454,6 +6701,13 @@
       "origin": "terms"
     },
     {
+      "key": "base:t00_02873",
+      "source_sha256": "1d15472232b4ac49503564587356148f378d5e1e4dd829ded725f1e66bdc1410",
+      "target": "射折疊火箭筒<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
       "key": "base:t00_02875",
       "source_sha256": "adb3fc79f4cd8657be4553b02c46e62b553811d25b221c352700934f7498a9e3",
       "target": "射大型集束導彈<END>",
@@ -6464,6 +6718,13 @@
       "key": "base:t00_02876",
       "source_sha256": "4056530da4be4b669c84cd0e9719113a66cd7b96c29cef1a3bd9914271a02f62",
       "target": "射微型導彈MAP<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_02878",
+      "source_sha256": "1d15472232b4ac49503564587356148f378d5e1e4dd829ded725f1e66bdc1410",
+      "target": "射折疊火箭筒<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -6548,6 +6809,13 @@
       "key": "base:t00_02903",
       "source_sha256": "6a3aca1d8726c64bc20c102c9b311d3d5d5e98ff134d397dc1bae76ab3722e63",
       "target": "射光束加農炮PB<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_02906",
+      "source_sha256": "628b2cd3c210cff9cd1cda831205e55eb63c839a505e671bf39e3fa2e44787b8",
+      "target": "射超級火箭筒<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -6678,9 +6946,37 @@
       "origin": "terms"
     },
     {
+      "key": "base:t00_02928",
+      "source_sha256": "628b2cd3c210cff9cd1cda831205e55eb63c839a505e671bf39e3fa2e44787b8",
+      "target": "射超級火箭筒<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
       "key": "base:t00_02930",
       "source_sha256": "9e8f855934611654a7a6384d5dc9a06476acc682583ad34b721f52c08b5cb47b",
       "target": "射火神炮P<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_02933",
+      "source_sha256": "bb2c5971a3d48f22217357499fb19e15000125557e31dfe1d91d783109279f52",
+      "target": "射擴散火箭筒<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_02934",
+      "source_sha256": "aa2bc14f0425dd9b434aaabf4689129d700359f3d936983d68ca118444ce9456",
+      "target": "射擴散火箭筒MAP<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_02935",
+      "source_sha256": "628b2cd3c210cff9cd1cda831205e55eb63c839a505e671bf39e3fa2e44787b8",
+      "target": "射超級火箭筒<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -6720,6 +7016,20 @@
       "origin": "terms"
     },
     {
+      "key": "base:t00_02946",
+      "source_sha256": "2699fa36e74e0c1054d60b3d770d80f77be77e7803018bcd4b397c58da3423f7",
+      "target": "射火神炮密集陣P<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_02949",
+      "source_sha256": "9e0134012a5355733ab324796149f31ad2d3a86e9446dda810e8476034d9833c",
+      "target": "射黏彈火箭筒<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
       "key": "base:t00_02950",
       "source_sha256": "9ff36e379462f13e9c241420dccb8453e15df7b1cb75dd7432577231ab73aa68",
       "target": "射光束加農炮B<END>",
@@ -6737,6 +7047,20 @@
       "key": "base:t00_02952",
       "source_sha256": "76dfaef8debc62e58a060620512f4746129349b3b983c31c4ea5aec8e441056e",
       "target": "射導彈莢艙<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_02955",
+      "source_sha256": "bb2c5971a3d48f22217357499fb19e15000125557e31dfe1d91d783109279f52",
+      "target": "射擴散火箭筒<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_02956",
+      "source_sha256": "628b2cd3c210cff9cd1cda831205e55eb63c839a505e671bf39e3fa2e44787b8",
+      "target": "射超級火箭筒<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -6881,6 +7205,20 @@
       "origin": "terms"
     },
     {
+      "key": "base:t00_02995",
+      "source_sha256": "9e0134012a5355733ab324796149f31ad2d3a86e9446dda810e8476034d9833c",
+      "target": "射黏彈火箭筒<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_02996",
+      "source_sha256": "2e4e33aed3add11eeb86209e6ab1d169618fd943ead3652cca358ac3c9ec5087",
+      "target": "射米加火箭筒發射器BMAP<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
       "key": "base:t00_02997",
       "source_sha256": "0f45717d8c8dea4156cc6a0f2acca34d6764f87cfafd76d9255a1f072a2ed288",
       "target": "射60毫米火神炮P<END>",
@@ -6909,9 +7247,23 @@
       "origin": "terms"
     },
     {
+      "key": "base:t00_03003",
+      "source_sha256": "2847090f66d56f4ed10d75fddd370bf0023a9dde376b877c5b6b31ebee44cca5",
+      "target": "射火箭筒<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
       "key": "base:t00_03004",
       "source_sha256": "0f45717d8c8dea4156cc6a0f2acca34d6764f87cfafd76d9255a1f072a2ed288",
       "target": "射60毫米火神炮P<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_03007",
+      "source_sha256": "03c362d3d2a9424e9998415b114100df8747d6a098734207e2ecb6a16f0e4712",
+      "target": "射核彈火箭筒MAP<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -6939,7 +7291,7 @@
     {
       "key": "base:t00_03015",
       "source_sha256": "fcafef18dee3fd4ae6b7fe2ce228cfb69bfa72dc7042f06a93918d62ffa61325",
-      "target": "射30mm火神炮P<END>",
+      "target": "射30毫米火神炮P<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -7114,7 +7466,7 @@
     {
       "key": "base:t00_03050",
       "source_sha256": "9ae19974fc6a8b5d41dd0e4f1a6bed22316f89d0c9ed95be487b5424126e4b0f",
-      "target": "射80mm火神炮P<END>",
+      "target": "射80毫米火神炮P<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -7122,6 +7474,20 @@
       "key": "base:t00_03053",
       "source_sha256": "6418054f9ac4658aa524caf825a9200e1de9c24c800426763fead0b5b6942266",
       "target": "射火神炮莢艙P<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_03056",
+      "source_sha256": "bb2c5971a3d48f22217357499fb19e15000125557e31dfe1d91d783109279f52",
+      "target": "射擴散火箭筒<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_03057",
+      "source_sha256": "628b2cd3c210cff9cd1cda831205e55eb63c839a505e671bf39e3fa2e44787b8",
+      "target": "射超級火箭筒<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -7252,13 +7618,6 @@
       "origin": "terms"
     },
     {
-      "key": "base:t00_03089",
-      "source_sha256": "42df5d6f1c4d79640625546cad9e84b6aa7b337622a953ac46fb08af3e1f8937",
-      "target": "射反射浮游炮<END>",
-      "review_status": "draft",
-      "origin": "terms"
-    },
-    {
       "key": "base:t00_03091",
       "source_sha256": "72613da6be2bd40a875ae583179d31ad6a071e7ca9613ee96888b461bccf17e7",
       "target": "射120毫米機槍<END>",
@@ -7268,7 +7627,7 @@
     {
       "key": "base:t00_03093",
       "source_sha256": "4f871784300d897f975650b32779f36d901b8f746358e6e88efa6403bf01f593",
-      "target": "射240毫米火箭砲<END>",
+      "target": "射240毫米火箭筒<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -7317,7 +7676,7 @@
     {
       "key": "base:t00_03103",
       "source_sha256": "fcafef18dee3fd4ae6b7fe2ce228cfb69bfa72dc7042f06a93918d62ffa61325",
-      "target": "射30mm火神炮P<END>",
+      "target": "射30毫米火神炮P<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -7535,6 +7894,13 @@
       "key": "base:t00_03160",
       "source_sha256": "da1de5932dd324842f8d162acb710b7210a59d9e9e679ac3d0c1fc116c31e789",
       "target": "射超絕米加粒子炮B<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_03163",
+      "source_sha256": "b0358ee1e554d7640c130791a09634a69b15c6cc42e60e042d507ddae3c2fe5c",
+      "target": "射可動式光束加農炮B<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -8456,6 +8822,13 @@
       "origin": "terms"
     },
     {
+      "key": "base:t00_03430",
+      "source_sha256": "54b7eab53e208025e29e519b746f0a13645a87ceed4465edb5260086de80071e",
+      "target": "射太空火箭筒<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
       "key": "base:t00_03437",
       "source_sha256": "ffb9b7a69f71d75c9d2efcb02a97f9daa0b45b005a23572353348dae1b27354b",
       "target": "射宇宙激光<END>",
@@ -8498,6 +8871,13 @@
       "origin": "terms"
     },
     {
+      "key": "base:t00_03484",
+      "source_sha256": "21f39dc4be135e5c17c5f7a28d4d8ae004f4e321fff452a270befa1186a977d4",
+      "target": "射30毫米機槍P<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
       "key": "base:t00_03487",
       "source_sha256": "b336b6ca1bec3c04e969bba05790a88c950b9265413038935ed8ba96d47de872",
       "target": "射磁力激光<END>",
@@ -8507,7 +8887,7 @@
     {
       "key": "base:t00_03488",
       "source_sha256": "6c3e3e2f6488ceb53c3e85120a98fd99340d2aa1088f3779e123f931625838d0",
-      "target": "射380mm坦克炮<END>",
+      "target": "射380毫米坦克炮<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -8599,6 +8979,13 @@
       "key": "base:t00_03517",
       "source_sha256": "7399cd1f73ab467329a5e060d9d4e3c0a5439885d8414d0998a13ac0d54e5945",
       "target": "射側舷炮<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_03519",
+      "source_sha256": "d3436a1c79985e996c66bc0d6df464881cb1ada3be70ce4fe703db4ad1364a25",
+      "target": "射火箭筒<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -8703,7 +9090,7 @@
     {
       "key": "base:t00_03555",
       "source_sha256": "ff11c185b1e9cc7720fdb21938495c39015d607547a0952adf981461841040b0",
-      "target": "射27mm機關炮P<END>",
+      "target": "射27毫米機關炮P<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -8724,7 +9111,7 @@
     {
       "key": "base:t00_03558",
       "source_sha256": "ff11c185b1e9cc7720fdb21938495c39015d607547a0952adf981461841040b0",
-      "target": "射27mm機關炮P<END>",
+      "target": "射27毫米機關炮P<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -8745,7 +9132,7 @@
     {
       "key": "base:t00_03562",
       "source_sha256": "ff11c185b1e9cc7720fdb21938495c39015d607547a0952adf981461841040b0",
-      "target": "射27mm機關炮P<END>",
+      "target": "射27毫米機關炮P<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -8836,7 +9223,7 @@
     {
       "key": "base:t00_03584",
       "source_sha256": "22d55242beb3d397b93a092a653f5ccfcd518aa352ca16f95abf7f21cb208c5d",
-      "target": "射200mm榴彈炮<END>",
+      "target": "射200毫米榴彈炮<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -8857,7 +9244,7 @@
     {
       "key": "base:t00_03588",
       "source_sha256": "22d55242beb3d397b93a092a653f5ccfcd518aa352ca16f95abf7f21cb208c5d",
-      "target": "射200mm榴彈炮<END>",
+      "target": "射200毫米榴彈炮<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -8878,7 +9265,7 @@
     {
       "key": "base:t00_03593",
       "source_sha256": "22d55242beb3d397b93a092a653f5ccfcd518aa352ca16f95abf7f21cb208c5d",
-      "target": "射200mm榴彈炮<END>",
+      "target": "射200毫米榴彈炮<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -8886,6 +9273,13 @@
       "key": "base:t00_03594",
       "source_sha256": "2e0e2caaee944654f89cc4fe94330471aff2042a09a1683db51de58e2bd19c81",
       "target": "射4連大口徑炮B<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_03596",
+      "source_sha256": "9dd0c9a1250f4d497ef2f3286d5275119a33793aa473c50f62c6773d6a9df7c2",
+      "target": "射50毫米機槍P<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -8900,6 +9294,13 @@
       "key": "base:t00_03598",
       "source_sha256": "5f807f81d5a50d8e38ab0c24f464cb74df940b978ec83909711804cd25173bc0",
       "target": "射光束炮B<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_03599",
+      "source_sha256": "9dd0c9a1250f4d497ef2f3286d5275119a33793aa473c50f62c6773d6a9df7c2",
+      "target": "射50毫米機槍P<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -8969,7 +9370,7 @@
     {
       "key": "base:t00_03612",
       "source_sha256": "8e708f511231f1c89ff5b9755c10c59b92a8755e44e0be0b341b62c481d25db4",
-      "target": "射105mm線膛炮B<END>",
+      "target": "射105毫米線膛炮B<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -8983,7 +9384,7 @@
     {
       "key": "base:t00_03614",
       "source_sha256": "8e708f511231f1c89ff5b9755c10c59b92a8755e44e0be0b341b62c481d25db4",
-      "target": "射105mm線膛炮B<END>",
+      "target": "射105毫米線膛炮B<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -8997,7 +9398,7 @@
     {
       "key": "base:t00_03617",
       "source_sha256": "8e708f511231f1c89ff5b9755c10c59b92a8755e44e0be0b341b62c481d25db4",
-      "target": "射105mm線膛炮B<END>",
+      "target": "射105毫米線膛炮B<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -9485,6 +9886,13 @@
       "origin": "terms"
     },
     {
+      "key": "base:t00_03776",
+      "source_sha256": "2847090f66d56f4ed10d75fddd370bf0023a9dde376b877c5b6b31ebee44cca5",
+      "target": "射火箭筒<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
       "key": "base:t00_03778",
       "source_sha256": "7bbdf1136b134d937bc561aeedd68b311ecb9094e920803d0ad7389233ef5641",
       "target": "射2連式激光槍B<END>",
@@ -9495,6 +9903,13 @@
       "key": "base:t00_03780",
       "source_sha256": "e0f8f46681e060b7bc16d1108ffa1148f6ddf2e88fc87e4cc6624b1c108ac5ed",
       "target": "射7連裝導彈莢艙<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_03781",
+      "source_sha256": "2847090f66d56f4ed10d75fddd370bf0023a9dde376b877c5b6b31ebee44cca5",
+      "target": "射火箭筒<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -9695,6 +10110,13 @@
       "origin": "terms"
     },
     {
+      "key": "base:t00_03836",
+      "source_sha256": "628b2cd3c210cff9cd1cda831205e55eb63c839a505e671bf39e3fa2e44787b8",
+      "target": "射超級火箭筒<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
       "key": "base:t00_03837",
       "source_sha256": "4e7d67a125554f06a5b97e46debd2b3ecbc703cea89425684f5ebac07485e26b",
       "target": "射翼狀浮游飛翔砲<END>",
@@ -9747,6 +10169,13 @@
       "key": "base:t00_03847",
       "source_sha256": "9ff36e379462f13e9c241420dccb8453e15df7b1cb75dd7432577231ab73aa68",
       "target": "射光束加農炮B<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_03850",
+      "source_sha256": "628b2cd3c210cff9cd1cda831205e55eb63c839a505e671bf39e3fa2e44787b8",
+      "target": "射超級火箭筒<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -9828,6 +10257,20 @@
       "origin": "terms"
     },
     {
+      "key": "base:t00_03892",
+      "source_sha256": "48aa4935b8f6ab1e098c549ac3bac8cbfc28782e84c417a1ead5d44221efb228",
+      "target": "射浮游砲<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
+      "key": "base:t00_03897",
+      "source_sha256": "aa2bc14f0425dd9b434aaabf4689129d700359f3d936983d68ca118444ce9456",
+      "target": "射擴散火箭筒MAP<END>",
+      "review_status": "draft",
+      "origin": "terms"
+    },
+    {
       "key": "base:t00_03900",
       "source_sha256": "8ac1c134a7caf1fd717c4c71c35d7d9cef2990fd0599ade6867a4424d0a4b874",
       "target": "射對空機關炮P<END>",
@@ -9900,7 +10343,7 @@
     {
       "key": "base:t00_03921",
       "source_sha256": "0cbae2c1d772f6d64f3dd2b29aef4c9de9eef47dbe7b604a7159c25890fa5f88",
-      "target": "格雙重高熱火焰（鐵甲萬能俠2號）P<END>",
+      "target": "格雙重高熱火焰（萬能俠2號）P<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -9956,7 +10399,7 @@
     {
       "key": "base:t00_03936",
       "source_sha256": "37455d4bba4cbf70b33283065c2653e926ec07fb3d88e37b517c5d34034f286a",
-      "target": "格雙重高熱火焰（鐵甲萬能俠）P<END>",
+      "target": "格雙重高熱火焰（萬能俠）P<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -9970,14 +10413,14 @@
     {
       "key": "base:t00_03938",
       "source_sha256": "1732559264aac58c002a7a5079e830c1531d794bcb5c383caec762b871134af0",
-      "target": "格雙重高熱火焰（量產鐵甲萬能俠2號）P<END>",
+      "target": "格雙重高熱火焰（量產2號）P<END>",
       "review_status": "draft",
       "origin": "terms"
     },
     {
       "key": "base:t00_03939",
       "source_sha256": "73227b9088f7f4ee6c71c3625d154228292686e3fb3846cf812bf4b31c65c461",
-      "target": "格雙重閃電破壞（量產鐵甲萬能俠2號）P<END>",
+      "target": "格雙重閃電破壞（量產2號）P<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -9998,7 +10441,7 @@
     {
       "key": "base:t00_03942",
       "source_sha256": "faa1602294c3ff59caa6ed8d69445a253a23f9fe1ce3bb626ad9955780cd71ce",
-      "target": "格雙重閃電破壞（鐵甲萬能俠2號）P<END>",
+      "target": "格雙重閃電破壞（萬能俠2號）P<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -10703,13 +11146,6 @@
       "origin": "terms"
     },
     {
-      "key": "base:t00_04556",
-      "source_sha256": "9c087af536bab67aa72e304b24340f3b457dd2bf62bc6916ad49ad79497cfe9f",
-      "target": "扎比<END>",
-      "review_status": "draft",
-      "origin": "terms"
-    },
-    {
       "key": "base:t00_04579",
       "source_sha256": "8ad6b5fb149430ac4de1f3e4befe1b5945eda58f7ef99c23cc48771265766f7e",
       "target": "沙也加<END>",
@@ -11097,7 +11533,7 @@
     {
       "key": "base:t00_04761",
       "source_sha256": "c3a59a538c3a5a23577930d9f7358fb68e6896bd0043916ab7976a35cc881a47",
-      "target": "亞洲盟主<END>",
+      "target": "東方不敗亞洲盟主<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -11585,13 +12021,6 @@
       "origin": "terms"
     },
     {
-      "key": "base:t00_04917",
-      "source_sha256": "db063e4a75f414db86fd01c58bef22baffa494186d64401040c2e434ac9cc1e7",
-      "target": "扎比·基斯<END>",
-      "review_status": "draft",
-      "origin": "terms"
-    },
-    {
       "key": "base:t00_04943",
       "source_sha256": "12a568bd7a6cadce2dade3dd02f4b6ba4e2552a65284450d2b1effba0ace2830",
       "target": "亞瑟·卡明斯Jr<END>",
@@ -11853,7 +12282,7 @@
     {
       "key": "base:t00_05023",
       "source_sha256": "c3a59a538c3a5a23577930d9f7358fb68e6896bd0043916ab7976a35cc881a47",
-      "target": "亞洲盟主<END>",
+      "target": "東方不敗亞洲盟主<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -12021,7 +12450,7 @@
     {
       "key": "base:t00_05460",
       "source_sha256": "e3af5d890a9657917a6b71c055edf290b7266a2c3614a448384a345cd614e8a4",
-      "target": "亞洲盟主<END>",
+      "target": "東方不敗亞洲盟主<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -12358,13 +12787,6 @@
       "key": "base:t00_05519",
       "source_sha256": "2cc8c17e86cc9ac29153c9124e3a7476e3645d47d7fa7dcd05ca9ee4ffa0542b",
       "target": "艾倫·伊格爾<END>",
-      "review_status": "draft",
-      "origin": "terms"
-    },
-    {
-      "key": "base:t00_05520",
-      "source_sha256": "db063e4a75f414db86fd01c58bef22baffa494186d64401040c2e434ac9cc1e7",
-      "target": "扎比·基斯<END>",
       "review_status": "draft",
       "origin": "terms"
     },

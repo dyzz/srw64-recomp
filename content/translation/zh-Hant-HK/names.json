@@ -729,11 +729,11 @@
    "ja": "240mmバズーカ",
    "zh_hant": "240mm火箭砲",
    "group": "A_uc1",
-   "zh_hant_hk": "240毫米火箭砲",
-   "basis": "hk_common",
+   "zh_hant_hk": "240毫米火箭筒",
+   "basis": "decided",
    "source": "SRW Z 香港版已定：srwz-zh config/zh-hant/regional-names.json：100mmマシンガン→100毫米機槍（SRW Z 香港版一律 ○○毫米）",
-   "checked": "2026-11-27",
-   "note": "單位寫法跟 SRW Z 香港版；其餘照現有"
+   "checked": "2026-12-15",
+   "note": "單位寫法跟 SRW Z 香港版；其餘照現有 2026-12-15 用户委托 Claude 定：バズーカ 按机战 Z 港版作 火箭筒（原 240毫米火箭砲）。"
   },
   {
    "ja": "60mmバルカン砲",
@@ -749,9 +749,10 @@
    "ja": "アトミックバズーカMAP",
    "zh_hant": "核彈火箭砲MAP",
    "group": "A_uc1",
-   "checked": "2026-11-27",
-   "zh_hant_hk": "核彈火箭砲MAP",
-   "basis": "tw"
+   "checked": "2026-12-15",
+   "zh_hant_hk": "核彈火箭筒MAP",
+   "basis": "decided",
+   "note": "2026-12-15 用户委托 Claude 定：バズーカ 按机战 Z 港版作 火箭筒（原 核彈火箭砲MAP）。"
   },
   {
    "ja": "インコム",
@@ -813,15 +814,16 @@
    "ja": "ハイパーバズーカ",
    "zh_hant": "超絕火箭砲",
    "group": "A_uc1",
-   "checked": "2026-11-27",
+   "checked": "2026-12-15",
    "alt": [
     {
      "zh_hant_hk": "超級火箭筒",
      "source": "SRW Z 香港版已定：srwz-zh config/zh-hant/regional-names.json：ハイパー・バズーカ→超級火箭筒（港台同字，非香港專用）"
     }
    ],
-   "zh_hant_hk": "超絕火箭砲",
-   "basis": "tw"
+   "zh_hant_hk": "超級火箭筒",
+   "basis": "decided",
+   "note": "2026-12-15 用户委托 Claude 定：バズーカ 按机战 Z 港版作 火箭筒（原 超絕火箭砲）。"
   },
   {
    "ja": "ハイパーメガ粒子砲",
@@ -851,15 +853,16 @@
    "ja": "バズーカ砲",
    "zh_hant": "火箭砲",
    "group": "A_uc1",
-   "checked": "2026-11-27",
+   "checked": "2026-12-15",
    "alt": [
     {
      "zh_hant_hk": "火箭筒",
      "source": "SRW Z 香港版已定：srwz-zh config/zh-hant/regional-names.json：バズーカ→火箭筒（港台同字）"
     }
    ],
-   "zh_hant_hk": "火箭砲",
-   "basis": "tw"
+   "zh_hant_hk": "火箭筒",
+   "basis": "decided",
+   "note": "2026-12-15 用户委托 Claude 定：バズーカ 按机战 Z 港版作 火箭筒（原 火箭砲）。"
   },
   {
    "ja": "バルカン砲",
@@ -1010,9 +1013,10 @@
    "ja": "フォールディングバズーカ",
    "zh_hant": "折疊火箭砲",
    "group": "A_uc1",
-   "checked": "2026-11-27",
-   "zh_hant_hk": "折疊火箭砲",
-   "basis": "tw"
+   "checked": "2026-12-15",
+   "zh_hant_hk": "折疊火箭筒",
+   "basis": "decided",
+   "note": "2026-12-15 用户委托 Claude 定：バズーカ 按机战 Z 港版作 火箭筒（原 折疊火箭砲）。"
   },
   {
    "ja": "ボップミサイル",
@@ -2719,25 +2723,28 @@
    "ja": "30mmバルカン砲",
    "zh_hant": "30mm火神砲",
    "group": "B_zeta",
-   "checked": "2026-11-27",
-   "zh_hant_hk": "30mm火神炮",
-   "basis": "derived"
+   "checked": "2026-12-15",
+   "zh_hant_hk": "30毫米火神炮",
+   "basis": "decided",
+   "note": "2026-12-15 用户委托 Claude 定：口径按机战 Z 港版写 毫米（原 30mm火神炮）。"
   },
   {
    "ja": "80mmバルカン砲",
    "zh_hant": "80mm火神砲",
    "group": "B_zeta",
-   "checked": "2026-11-27",
-   "zh_hant_hk": "80mm火神炮",
-   "basis": "derived"
+   "checked": "2026-12-15",
+   "zh_hant_hk": "80毫米火神炮",
+   "basis": "decided",
+   "note": "2026-12-15 用户委托 Claude 定：口径按机战 Z 港版写 毫米（原 80mm火神炮）。"
   },
   {
    "ja": "アクティブカノン",
    "zh_hant": "可動式光束加農砲",
    "group": "B_zeta",
-   "checked": "2026-11-27",
-   "zh_hant_hk": "可動式光束加農砲",
-   "basis": "tw"
+   "checked": "2026-12-15",
+   "zh_hant_hk": "可動式光束加農炮",
+   "basis": "decided",
+   "note": "2026-12-15 用户委托 Claude 定：加農炮、火神炮 与机战 Z 港版同字（原 可動式光束加農砲）。"
   },
   {
    "ja": "アームビームガン",
@@ -2769,9 +2776,10 @@
    "ja": "クレイバズーカ",
    "zh_hant": "黏彈火箭砲",
    "group": "B_zeta",
-   "checked": "2026-11-27",
-   "zh_hant_hk": "黏彈火箭砲",
-   "basis": "tw"
+   "checked": "2026-12-15",
+   "zh_hant_hk": "黏彈火箭筒",
+   "basis": "decided",
+   "note": "2026-12-15 用户委托 Claude 定：バズーカ 按机战 Z 港版作 火箭筒（原 黏彈火箭砲）。"
   },
   {
    "ja": "サイコミュ式ビームソード",
@@ -2889,9 +2897,10 @@
    "ja": "バルカンファランクス",
    "zh_hant": "火神砲密集陣",
    "group": "B_zeta",
-   "checked": "2026-11-27",
-   "zh_hant_hk": "火神砲密集陣",
-   "basis": "tw"
+   "checked": "2026-12-15",
+   "zh_hant_hk": "火神炮密集陣",
+   "basis": "decided",
+   "note": "2026-12-15 用户委托 Claude 定：加農炮、火神炮 与机战 Z 港版同字（原 火神砲密集陣）。"
   },
   {
    "ja": "バルカンポッド",
@@ -2961,9 +2970,10 @@
    "ja": "メガバズーカランチャーMAP",
    "zh_hant": "米加火箭砲發射器MAP",
    "group": "B_zeta",
-   "checked": "2026-11-27",
-   "zh_hant_hk": "米加火箭砲發射器MAP",
-   "basis": "tw"
+   "checked": "2026-12-15",
+   "zh_hant_hk": "米加火箭筒發射器MAP",
+   "basis": "decided",
+   "note": "2026-12-15 用户委托 Claude 定：バズーカ 按机战 Z 港版作 火箭筒（原 米加火箭砲發射器MAP）。"
   },
   {
    "ja": "メガビームカノン",
@@ -3001,9 +3011,10 @@
    "ja": "レフレクタービット",
    "zh_hant": "反射浮游砲",
    "group": "B_zeta",
-   "checked": "2026-11-27",
-   "zh_hant_hk": "反射浮游炮",
-   "basis": "derived"
+   "checked": "2026-12-15",
+   "zh_hant_hk": "反射浮游砲",
+   "basis": "decided",
+   "note": "2026-12-15 用户委托 Claude 定：与机战 Z 的 浮游砲 同字（原 反射浮游炮）。"
   },
   {
    "ja": "ロングビームサーベル",
@@ -3073,17 +3084,19 @@
    "ja": "拡散バズーカ",
    "zh_hant": "擴散火箭砲",
    "group": "B_zeta",
-   "checked": "2026-11-27",
-   "zh_hant_hk": "擴散火箭砲",
-   "basis": "tw"
+   "checked": "2026-12-15",
+   "zh_hant_hk": "擴散火箭筒",
+   "basis": "decided",
+   "note": "2026-12-15 用户委托 Claude 定：バズーカ 按机战 Z 港版作 火箭筒（原 擴散火箭砲）。"
   },
   {
    "ja": "拡散バズーカMAP",
    "zh_hant": "擴散火箭砲MAP",
    "group": "B_zeta",
-   "checked": "2026-11-27",
-   "zh_hant_hk": "擴散火箭砲MAP",
-   "basis": "tw"
+   "checked": "2026-12-15",
+   "zh_hant_hk": "擴散火箭筒MAP",
+   "basis": "decided",
+   "note": "2026-12-15 用户委托 Claude 定：バズーカ 按机战 Z 港版作 火箭筒（原 擴散火箭砲MAP）。"
   },
   {
    "ja": "有線制御式ビーム砲",
@@ -3757,17 +3770,17 @@
    "ja": "マスターアジア",
    "zh_hant": "東方不敗亞洲天王",
    "group": "C_g_w",
-   "zh_hant_hk": "亞洲盟主",
-   "basis": "hk_release",
+   "zh_hant_hk": "東方不敗亞洲盟主",
+   "basis": "decided",
    "source": "https://hk.gundam-official.com/series/g/character",
-   "checked": "2026-11-27",
+   "checked": "2026-12-15",
    "alt": [
     {
      "zh_hant_hk": "東方不敗亞洲盟主",
      "source": "https://hk.gundam-official.com/series/g/story (HK official episode synopses) (title above puts the two together; full form built like the Taiwan 東方不敗亞洲天王)"
     }
    ],
-   "note": "HK official name for マスター・アジア; HK episode title 「其名為東方不敗！亞洲盟主見參」"
+   "note": "HK official name for マスター・アジア; HK episode title 「其名為東方不敗！亞洲盟主見參」 2026-12-15 用户委托 Claude 定：台词里一直叫東方不敗，全名与之对应，构词同台版（原 亞洲盟主）。"
   },
   {
    "ja": "マスターガンダム",
@@ -4608,17 +4621,17 @@
    "ja": "マスター・アジア",
    "zh_hant": "東方不敗亞洲天王",
    "group": "C_g_w",
-   "zh_hant_hk": "亞洲盟主",
-   "basis": "hk_release",
+   "zh_hant_hk": "東方不敗亞洲盟主",
+   "basis": "decided",
    "source": "https://hk.gundam-official.com/series/g/character",
-   "checked": "2026-11-27",
+   "checked": "2026-12-15",
    "alt": [
     {
      "zh_hant_hk": "東方不敗亞洲盟主",
      "source": "https://hk.gundam-official.com/series/g/story (HK official episode synopses)"
     }
    ],
-   "note": "as マスターアジア"
+   "note": "as マスターアジア 2026-12-15 用户委托 Claude 定：台词里一直叫東方不敗，全名与之对应，构词同台版（原 亞洲盟主）。"
   },
   {
    "ja": "リリーナ・ドーリアン",
@@ -5364,17 +5377,17 @@
    "ja": "ローゼスビット",
    "zh_hant": "薔薇感應砲",
    "group": "C_g_w",
-   "zh_hant_hk": "玫瑰浮游圓錐炮",
-   "basis": "hk_common",
+   "zh_hant_hk": "玫瑰浮游圓錐砲",
+   "basis": "decided",
    "source": "https://zh.wikipedia.org/wiki/Template:CGroup/GGundam (zh-hk)",
-   "checked": "2026-11-27",
+   "checked": "2026-12-15",
    "alt": [
     {
      "zh_hant_hk": "薔薇感應炮",
      "source": "previous value (Taiwan SRW T/Y)"
     }
    ],
-   "note": "zh-hk CGroup 玫瑰浮游圓錐砲 (砲 as our HK 炮)"
+   "note": "zh-hk CGroup 玫瑰浮游圓錐砲 (砲 as our HK 炮) 2026-12-15 用户委托 Claude 定：与机战 Z 的 浮游砲 同字，出处原文也是 砲（原 玫瑰浮游圓錐炮）。"
   },
   {
    "ja": "体当たり",
@@ -7009,20 +7022,21 @@
    "ja": "ダブルバーニングファイヤー（グレート）",
    "zh_hant": "雙重金剛火焰（大魔神）",
    "group": "D_mazinger_getter",
-   "zh_hant_hk": "雙重高熱火焰（鐵甲萬能俠2號）",
-   "basis": "hk_common",
+   "zh_hant_hk": "雙重高熱火焰（萬能俠2號）",
+   "basis": "decided",
    "source": "Super Robot Wars Z srwz-zh config/zh-hant/regional-names.json weapon/0008 ダブルバーニングファイヤー → 雙重高熱火焰; Super Robot Wars Z srwz-zh config/zh-hant/regional-names.json unit/great-mazinger (グレートマジンガー → 鐵甲萬能俠2號)",
-   "checked": "2026-11-27",
-   "note": "括號內搭檔名同機體表"
+   "checked": "2026-12-15",
+   "note": "括號內搭檔名同機體表 2026-12-15 用户委托 Claude 定：括号里的搭档名用简称，全名在图鉴详情页（Deck 特大）被截掉（原 雙重高熱火焰（鐵甲萬能俠2號））。"
   },
   {
    "ja": "ダブルバーニングファイヤー（マジンガー）",
    "zh_hant": "雙重金剛火焰（無敵鐵金剛）",
    "group": "D_mazinger_getter",
-   "zh_hant_hk": "雙重高熱火焰（鐵甲萬能俠）",
-   "basis": "hk_common",
+   "zh_hant_hk": "雙重高熱火焰（萬能俠）",
+   "basis": "decided",
    "source": "Super Robot Wars Z srwz-zh config/zh-hant/regional-names.json weapon/0008 → 雙重高熱火焰; unit/mazinger-z → 鐵甲萬能俠",
-   "checked": "2026-11-27"
+   "checked": "2026-12-15",
+   "note": "2026-12-15 用户委托 Claude 定：括号里的搭档名用简称，全名在图鉴详情页（Deck 特大）被截掉（原 雙重高熱火焰（鐵甲萬能俠））。"
   },
   {
    "ja": "ダブルバーニングファイヤー（ミネルバ）",
@@ -7038,11 +7052,11 @@
    "ja": "ダブルバーニングファイヤー（量グレート）",
    "zh_hant": "雙重金剛火焰（量產大魔神）",
    "group": "D_mazinger_getter",
-   "zh_hant_hk": "雙重高熱火焰（量產鐵甲萬能俠2號）",
-   "basis": "hk_common",
+   "zh_hant_hk": "雙重高熱火焰（量產2號）",
+   "basis": "decided",
    "source": "Super Robot Wars Z srwz-zh config/zh-hant/regional-names.json weapon/0008 → 雙重高熱火焰; Super Robot Wars Z srwz-zh config/zh-hant/regional-names.json unit/great-mazinger (グレートマジンガー → 鐵甲萬能俠2號)",
-   "checked": "2026-11-27",
-   "note": "17 字，偏長，請在界面核對"
+   "checked": "2026-12-15",
+   "note": "17 字，偏長，請在界面核對 2026-12-15 用户委托 Claude 定：括号里的搭档名用简称，全名在图鉴详情页（Deck 特大）被截掉（原 雙重高熱火焰（量產鐵甲萬能俠2號））。"
   },
   {
    "ja": "ダブルマジンガーブレード",
@@ -7072,21 +7086,21 @@
    "ja": "ダブルライトニングバスター（グレート）",
    "zh_hant": "雙重閃電破壞（大魔神）",
    "group": "D_mazinger_getter",
-   "zh_hant_hk": "雙重閃電破壞（鐵甲萬能俠2號）",
-   "basis": "hk_common",
+   "zh_hant_hk": "雙重閃電破壞（萬能俠2號）",
+   "basis": "decided",
    "source": "Super Robot Wars Z srwz-zh config/zh-hant/regional-names.json unit/great-mazinger (グレートマジンガー → 鐵甲萬能俠2號)",
-   "checked": "2026-11-27",
-   "note": "只換括號內搭檔名；招式名無香港出處，照舊"
+   "checked": "2026-12-15",
+   "note": "只換括號內搭檔名；招式名無香港出處，照舊 2026-12-15 用户委托 Claude 定：括号里的搭档名用简称，全名在图鉴详情页（Deck 特大）被截掉（原 雙重閃電破壞（鐵甲萬能俠2號））。"
   },
   {
    "ja": "ダブルライトニングバスター（量グレート）",
    "zh_hant": "雙重閃電破壞（量產大魔神）",
    "group": "D_mazinger_getter",
-   "zh_hant_hk": "雙重閃電破壞（量產鐵甲萬能俠2號）",
-   "basis": "hk_common",
+   "zh_hant_hk": "雙重閃電破壞（量產2號）",
+   "basis": "decided",
    "source": "Super Robot Wars Z srwz-zh config/zh-hant/regional-names.json unit/great-mazinger (グレートマジンガー → 鐵甲萬能俠2號)",
-   "checked": "2026-11-27",
-   "note": "同上；16 字，偏長"
+   "checked": "2026-12-15",
+   "note": "同上；16 字，偏長 2026-12-15 用户委托 Claude 定：括号里的搭档名用简称，全名在图鉴详情页（Deck 特大）被截掉（原 雙重閃電破壞（量產鐵甲萬能俠2號））。"
   },
   {
    "ja": "ダークサーベル",
@@ -8783,17 +8797,19 @@
    "ja": "30mmマシンガン",
    "zh_hant": "30mm機槍",
    "group": "E_classic",
-   "checked": "2026-11-27",
-   "zh_hant_hk": "30mm機槍",
-   "basis": "tw"
+   "checked": "2026-12-15",
+   "zh_hant_hk": "30毫米機槍",
+   "basis": "decided",
+   "note": "2026-12-15 用户委托 Claude 定：口径按机战 Z 港版写 毫米（原 30mm機槍）。"
   },
   {
    "ja": "380mm戦車砲",
    "zh_hant": "380mm坦克砲",
    "group": "E_classic",
-   "checked": "2026-11-27",
-   "zh_hant_hk": "380mm坦克炮",
-   "basis": "derived"
+   "checked": "2026-12-15",
+   "zh_hant_hk": "380毫米坦克炮",
+   "basis": "decided",
+   "note": "2026-12-15 用户委托 Claude 定：口径按机战 Z 港版写 毫米（原 380mm坦克炮）。"
   },
   {
    "ja": "Vレーザー",
@@ -9081,9 +9097,10 @@
    "ja": "スペースバズーカ",
    "zh_hant": "太空火箭砲",
    "group": "E_classic",
-   "checked": "2026-11-27",
-   "zh_hant_hk": "太空火箭砲",
-   "basis": "tw"
+   "checked": "2026-12-15",
+   "zh_hant_hk": "太空火箭筒",
+   "basis": "decided",
+   "note": "2026-12-15 用户委托 Claude 定：バズーカ 按机战 Z 港版作 火箭筒（原 太空火箭砲）。"
   },
   {
    "ja": "ダイターンウェッブ",
@@ -10130,17 +10147,17 @@
    "ja": "シャピロ",
    "zh_hant": "夏比羅",
    "group": "F_dancouga_layzner",
-   "zh_hant_hk": "扎比",
-   "basis": "hk_dub",
+   "zh_hant_hk": "夏比羅",
+   "basis": "decided",
    "source": "https://hkdubbingartist.fandom.com/zh-tw/wiki/梁政平 (超獸機神: 扎比); https://zh.wikipedia.org/zh-hk/超獸機神 (夏匹洛 HK voice: 梁政平)",
-   "checked": "2026-11-27",
+   "checked": "2026-12-15",
    "alt": [
     {
      "zh_hant_hk": "夏比羅",
      "source": "current TW name"
     }
    ],
-   "note": "ATV 1989 dub. The match rests on the voice actor; the user should confirm"
+   "note": "ATV 1989 dub. The match rests on the voice actor; the user should confirm 2026-12-15 用户委托 Claude 定：港配名「扎比」只凭配音员对上，依据不足，用回音译（原 扎比）。"
   },
   {
    "ja": "ジュリア",
@@ -10417,17 +10434,17 @@
    "ja": "シャピロ・キーツ",
    "zh_hant": "夏比羅·基斯",
    "group": "F_dancouga_layzner",
-   "zh_hant_hk": "扎比·基斯",
-   "basis": "hk_dub",
+   "zh_hant_hk": "夏比羅·基斯",
+   "basis": "decided",
    "source": "https://hkdubbingartist.fandom.com/zh-tw/wiki/梁政平",
-   "checked": "2026-11-27",
+   "checked": "2026-12-15",
    "alt": [
     {
      "zh_hant_hk": "夏比羅·基斯",
      "source": "current TW name"
     }
    ],
-   "note": "Given name from the ATV dub; surname 基斯 kept from TW (no HK form found)"
+   "note": "Given name from the ATV dub; surname 基斯 kept from TW (no HK form found) 2026-12-15 用户委托 Claude 定：港配名「扎比」只凭配音员对上，依据不足，用回音译（原 扎比·基斯）。"
   },
   {
    "ja": "デビッド・ラザフォード",
@@ -10605,25 +10622,28 @@
    "ja": "105mmライフル砲",
    "zh_hant": "105mm線膛砲",
    "group": "F_dancouga_layzner",
-   "checked": "2026-11-27",
-   "zh_hant_hk": "105mm線膛炮",
-   "basis": "derived"
+   "checked": "2026-12-15",
+   "zh_hant_hk": "105毫米線膛炮",
+   "basis": "decided",
+   "note": "2026-12-15 用户委托 Claude 定：口径按机战 Z 港版写 毫米（原 105mm線膛炮）。"
   },
   {
    "ja": "200mm榴弾砲",
    "zh_hant": "200mm榴彈砲",
    "group": "F_dancouga_layzner",
-   "checked": "2026-11-27",
-   "zh_hant_hk": "200mm榴彈炮",
-   "basis": "derived"
+   "checked": "2026-12-15",
+   "zh_hant_hk": "200毫米榴彈炮",
+   "basis": "decided",
+   "note": "2026-12-15 用户委托 Claude 定：口径按机战 Z 港版写 毫米（原 200mm榴彈炮）。"
   },
   {
    "ja": "27mm機関砲",
    "zh_hant": "27mm機關砲",
    "group": "F_dancouga_layzner",
-   "checked": "2026-11-27",
-   "zh_hant_hk": "27mm機關炮",
-   "basis": "derived"
+   "checked": "2026-12-15",
+   "zh_hant_hk": "27毫米機關炮",
+   "basis": "decided",
+   "note": "2026-12-15 用户委托 Claude 定：口径按机战 Z 港版写 毫米（原 27mm機關炮）。"
   },
   {
    "ja": "2連式レーザードガン",
@@ -10913,9 +10933,10 @@
    "ja": "ロケットバズーカ",
    "zh_hant": "火箭砲",
    "group": "F_dancouga_layzner",
-   "checked": "2026-11-27",
-   "zh_hant_hk": "火箭砲",
-   "basis": "tw"
+   "checked": "2026-12-15",
+   "zh_hant_hk": "火箭筒",
+   "basis": "decided",
+   "note": "2026-12-15 用户委托 Claude 定：バズーカ 按机战 Z 港版作 火箭筒（原 火箭砲）。"
   },
   {
    "ja": "ロケットミサイル",
@@ -11679,15 +11700,19 @@
    "ja": "120mm無反動砲",
    "zh_hant": "120mm無後座力砲",
    "group": "G_original",
-   "zh_hant_hk": "120mm無後座力炮",
-   "basis": "derived"
+   "zh_hant_hk": "120毫米無後座力炮",
+   "basis": "decided",
+   "checked": "2026-12-15",
+   "note": "2026-12-15 用户委托 Claude 定：口径按机战 Z 港版写 毫米（原 120mm無後座力炮）。"
   },
   {
    "ja": "50mm機銃",
    "zh_hant": "50mm機槍",
    "group": "G_original",
-   "zh_hant_hk": "50mm機槍",
-   "basis": "tw"
+   "zh_hant_hk": "50毫米機槍",
+   "basis": "decided",
+   "checked": "2026-12-15",
+   "note": "2026-12-15 用户委托 Claude 定：口径按机战 Z 港版写 毫米（原 50mm機槍）。"
   },
   {
    "ja": "5連ミサイル",
@@ -11854,8 +11879,10 @@
    "ja": "ビットガン",
    "zh_hant": "感應砲",
    "group": "G_original",
-   "zh_hant_hk": "感應砲",
-   "basis": "tw"
+   "zh_hant_hk": "浮游砲",
+   "basis": "decided",
+   "checked": "2026-12-15",
+   "note": "2026-12-15 用户委托 Claude 定：ビット 与 ファンネル 同作 浮游砲（原 感應砲）。"
   },
   {
    "ja": "ファイヤーカノン",
