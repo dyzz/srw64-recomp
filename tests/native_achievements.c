@@ -51,7 +51,7 @@ int main(int argc, char** argv) {
   cJSON_ArrayForEach(a, cJSON_GetObjectItem(root, "achievements")) {
     int id = cJSON_GetObjectItem(a, "id")->valueint;
     titles[id] = cJSON_GetObjectItem(a, "title")->valuestring;
-    if (!cJSON_GetObjectItem(a, "trigger")) continue;   /* the host's events (achievement_kills.hpp) */
+    if (!cJSON_GetObjectItem(a, "trigger")) continue;   /* the host's event (achievement_kills.hpp) */
     int r = rc_runtime_activate_achievement(&rt, id, cJSON_GetObjectItem(a, "trigger")->valuestring, NULL, 0);
     total++; if (r == RC_OK) ok++; else printf("BAD %d %s: %s\n", id, titles[id], rc_error_str(r));
   }
@@ -68,23 +68,18 @@ int main(int argc, char** argv) {
   memset(ram + 0x15E818, 0xFF, 0x34);   /* 800A4790: all variables 3 */
   w16(0x1602EE, 0x3DD1); w8(0x15DA02, 3); frame(); report("new game (Ark)");
   clear_stage(2); report("clear stage 1 (S2)");
-  w8(0x15E990 + 2 * 3, 1);             /* Psycoframe dropped */
   for (int s = 0; s < 4; s++) clear_stage(10 + s);
-  clear_stage(14); report("clear S14 with the Psycoframe");
+  clear_stage(14); report("clear S14");
   setvar(10, 1); clear_stage(30); report("Daybreak, OZ");
   /* Ehrlich joins in the end events of S123 (mode 0x24). */
   w8(0x15DA02, 3); frame(); frame();
   w8(0x10F5F1, 123); w8(0x15DA02, 0x24); frame();
   w8(0x172F40 + 57 * 0x4C, 1); w16(0x172F40 + 57 * 0x4C + 2, 29); frame(); report("S123 end, Ehrlich");
   w8(0x15DA02, 4); frame();
-  /* A pilot reaches 100 kills; two Haros. */
-  w8(0x172F40 + 3 * 0x4C, 1); w16(0x172F40 + 3 * 0x4C + 2, 36); w16(0x172F40 + 3 * 0x4C + 0x14, 99); frame(); report("99 kills");
-  w16(0x172F40 + 3 * 0x4C + 0x14, 100); w8(0x15E990 + 4, 2); frame(); report("100 kills, 2 Haros");
-  /* Minerva X in unit slot 139. */
-  w8(0x16A210 + 139 * 0x54, 1); w16(0x16A210 + 139 * 0x54 + 2, 264); frame(); report("Minerva X");
-  /* Demo battle on the title: guarded. */
-  w8(0x15DA02, 28); w8(0x15E990 + 28, 1); frame(); report("title demo battle with New Z (guarded)");
-  w8(0x15DA02, 4); frame(); report("intermission with New Z");
+  /* Minerva X's number in unit slot 139 during the title's demo battle: guarded; then in play. */
+  w8(0x15DA02, 28); w8(0x16A210 + 139 * 0x54, 1); w16(0x16A210 + 139 * 0x54 + 2, 264); frame();
+  report("title demo battle with Minerva X (guarded)");
+  w8(0x15DA02, 4); frame(); report("intermission with Minerva X");
   /* Final stage. */
   clear_stage(105); clear_stage(106); report("final stage (OZ)");
   /* Rich presence. */
@@ -120,11 +115,7 @@ int main(int argc, char** argv) {
   w8(0x172F40 + 5 * 0x4C, 1); w16(0x172F40 + 5 * 0x4C + 2, 59); w8(0x15DA02, 3); setvar(15, 0); frame(); frame();
   report("S37, Rosamia in the table");
   setvar(15, 1); frame(); report("S41, Rosamia persuaded");
-  /* Kyral is deployed on our side in S104 and joins if he lasts to the end. */
-  w8(0x172F40 + 6 * 0x4C, 1); w16(0x172F40 + 6 * 0x4C + 2, 10); frame(); frame(); report("S104, Kyral deployed");
-  clear_stage(104); report("S104 cleared with Kyral");
-
-  /* A fourth run, as Ark: the second set (docs/design/achievements-design.md). */
+  /* A fourth run, as Ark. */
   rc_runtime_reset(&rt);
   memset(ram, 0, sizeof ram); frame();
   w8(0x15DA02, 7); frame();
@@ -141,27 +132,19 @@ int main(int argc, char** argv) {
   w8(UNIT(0), 1); w16(UNIT(0) + 2, 55); w8(UNIT(1), 1); w16(UNIT(1) + 2, 54);
   frame(); report("S14 cleared, two of the three");
   w8(UNIT(2), 1); w16(UNIT(2) + 2, 58); frame(); report("S14 cleared, all three");
-  /* Kills and levels. */
-  w8(PILOT(0), 1); w16(PILOT(0) + 2, 25); w16(PILOT(0) + 0x14, 19); w8(PILOT(0) + 5, 59); frame(); report("19 kills, level 59");
-  w16(PILOT(0) + 0x14, 20); w8(PILOT(0) + 5, 60); frame(); report("20 kills, level 60");
-  /* Funds (u32). */
-  ram[0x10F5F4] = 0x00; ram[0x10F5F5] = 0x2D; ram[0x10F5F6] = 0xC6; ram[0x10F5F7] = 0xBF; frame(); report("funds 2,999,999");
-  ram[0x10F5F7] = 0xC0; frame(); report("funds 3,000,000");
-  /* Upgrades: a limit of 7 with one stat at 6, then all at 7; then a limit of 15 at 15. */
-  w8(UNIT(3), 1); w16(UNIT(3) + 2, 119); w8(UNIT(3) + 0x51, 7);
-  for (int n = 0; n < 5; n++) w8(UNIT(3) + 0x4C + n, n == 4 ? 6 : 7);
-  frame(); report("four stats at the limit");
-  w8(UNIT(3) + 0x50, 7); frame(); report("five stats at the limit");
-  for (int n = 0; n < 5; n++) w8(UNIT(0) + 0x4C + n, 15);
-  w8(UNIT(0) + 0x51, 15); frame(); report("five stats at 15");
-  /* Custom Gundams: one, then four with a freed record saying the fifth, then the fifth. */
-  w16(UNIT(3) + 2, 121); frame(); report("Wing Zero Custom");
+  /* Upgrades: four stats at 15, then all five. */
+  for (int n = 0; n < 5; n++) w8(UNIT(0) + 0x4C + n, n == 4 ? 14 : 15);
+  frame(); report("four stats at 15");
+  w8(UNIT(0) + 0x50, 15); frame(); report("five stats at 15");
+  /* Units by number. */
+  w8(UNIT(3), 1); w16(UNIT(3) + 2, 121); frame(); report("Wing Zero Custom");
+  w8(UNIT(8), 1); w16(UNIT(8) + 2, 2); frame(); report("God Gundam H");
+  /* The other four Customs: three, then the fifth. */
   w8(UNIT(4), 1); w16(UNIT(4) + 2, 116); w8(UNIT(5), 1); w16(UNIT(5) + 2, 125); w8(UNIT(6), 1); w16(UNIT(6) + 2, 129);
   frame(); report("four Customs");
   w8(UNIT(7), 1); w16(UNIT(7) + 2, 131); frame(); report("five Customs");
-  /* Units by number. */
-  w8(UNIT(8), 1); w16(UNIT(8) + 2, 2); w8(UNIT(9), 1); w16(UNIT(9) + 2, 79); w8(UNIT(10), 1); w16(UNIT(10) + 2, 323);
-  frame(); report("God Gundam H, Neue Ziel, red Qubeley");
+  w8(PILOT(2), 1); w16(PILOT(2) + 2, 140); w8(PILOT(3), 1); w16(PILOT(3) + 2, 284); w8(UNIT(10), 1); w16(UNIT(10) + 2, 323);
+  frame(); report("Roze, red Qubeley, Quess");
   /* Gato fights beside us in S49 and joins in its end events. */
   w8(PILOT(1), 1); w16(PILOT(1) + 2, 52); frame(); frame(); report("S49, Gato deployed");
   clear_stage(49); report("S49 cleared with Gato");
@@ -170,10 +153,7 @@ int main(int argc, char** argv) {
   w8(0x10F5F1, 137); w8(0x15DA02, 0x24); frame(); frame(); report("S137 end, Schwarz gone");
   setvar(46, 0); frame(); report("S137 end, Schwarz stays");
   w8(0x15DA02, 4); frame();
-  /* GAME OVER on the map. */
   w8(0x15DA02, 3); w8(0x172EB0, 5); frame(); frame();
-  w8(0x172EB0, 0x54); frame(); report("GAME OVER");
-  w8(0x172EB0, 5); frame();
   /* Battles: the participant table (cell 0 attacker, cell 1 defender) is filled at the confirmation
      page (state 24 substate 1) and the rules wait for the map to enter 24/10 after the payout, which
      only a played battle reaches. The sequences are the real game's (build_list.py). */
@@ -189,19 +169,20 @@ int main(int argc, char** argv) {
     w16(CELL(1), def == ours ? 0x42 : 0x61); w32(CELL(1) + 4, def); w32(CELL(0) + 8, gun); w32(CELL(1) + 8, gun); \
     w16(gun + 2 - 0x80000000, wpn); w16(CELL(0) + 0x14, dmg); w16(CELL(1) + 0x14, 0); w8(CELL(1) + 0x26, res); \
     w8(CELL(0) + 0x26, 0x16); } while (0)
-  /* The confirmation page settles a Love-Love Tenkyoken for 40,000 that kills, then the player cancels. */
-  BATTLE(0); SET(ours, theirs, 1216, 40000, 0xFF); w16(theirs + 4 - 0x80000000, 0); BATTLE(1); report("Love-Love Tenkyoken settled, not played");
+  /* The confirmation page settles a Love Love Tenkyoken for 40,000 that kills, then the player cancels. */
+  BATTLE(0); SET(ours, theirs, 1216, 40000, 0xFF); w16(theirs + 4 - 0x80000000, 0); BATTLE(1); report("Love Love Tenkyoken settled, not played");
   w16(theirs + 4 - 0x80000000, 5000); w8(0x172EB0, 5); w8(0x172EB2, 0); frame();
   /* Played: a Shuffle Alliance Fist that misses, then one for 12,000 that leaves the enemy standing. */
   BATTLE(0); SET(ours, theirs, 1217, 0, 0x16); BATTLE(1); PLAYED(); report("Shuffle Alliance misses");
-  BATTLE(0); SET(ours, theirs, 1217, 12000, 0xFF); BATTLE(1); PLAYED(); report("Shuffle Alliance hits");
-  /* An enemy deals 40,000 to us: not ours. Then the Final Dynamic Special for 65,535 shoots one down. */
+  BATTLE(0); SET(ours, theirs, 1217, 12000, 0xFF); BATTLE(1); PLAYED(); report("Shuffle Alliance hits, the enemy stands");
+  /* An enemy deals 40,000 to us: not ours. Then the Final Dynamic Special for 30,000 shoots one down. */
   BATTLE(0); SET(theirs, ours, 100, 40000, 0xFF); BATTLE(1); PLAYED(); report("an enemy deals 40,000");
+  BATTLE(0); SET(ours, theirs, 100, 29999, 0xFF); BATTLE(1); PLAYED(); report("29,999 damage");
   /* Animations off: the 0x4B chain counts its own substates to 9, never passing 24/9, then 80, 24/10. */
 #define QUICK(sub) do { w8(0x172EB0, 0x4B); w8(0x172EB2, sub); frame(); } while (0)
-  BATTLE(0); SET(ours, theirs, 1225, 65535, 0xFF); w16(theirs + 4 - 0x80000000, 0); BATTLE(1);
+  BATTLE(0); SET(ours, theirs, 1225, 30000, 0xFF); w16(theirs + 4 - 0x80000000, 0); BATTLE(1);
   QUICK(3); QUICK(6); QUICK(9); WINDOW(); BATTLE(10); BATTLE(13);
-  report("Final Dynamic Special for 65,535");
+  report("Final Dynamic Special for 30,000");
   /* An enemy attacks and our counter with Tenryu Mametsujin shoots it down (cell 1 is ours). */
   w16(theirs + 4 - 0x80000000, 5000); BATTLE(0); SET(theirs, ours, 100, 3000, 0xFF);
   w16(CELL(1) + 0x14, 31000); w8(CELL(0) + 0x26, 0xFF); w16(gun + 2 - 0x80000000, 1219); w16(theirs + 4 - 0x80000000, 0);
@@ -213,6 +194,6 @@ int main(int argc, char** argv) {
   w8(0x15DE90 + 0x12, 0xFF); frame(); w8(0x15DE90 + 0x12, 1); frame();
   w8(0x15DE90 + 0x12, 0); w16(foe + 2 - 0x80000000, 0xFFFF); frame(); report("Master Asia shot down");
   w8(0x172EB0, 5); w8(0x172EB2, 0); frame();
-  clear_stage(106); report("final stage (Ark, second set)");
+  clear_stage(106); report("final stage (Ark)");
   return ok == total && lr == RC_OK && pr == RC_OK ? 0 : 1;
 }

@@ -2,6 +2,9 @@
 
 2026-12-09 起，achievements 分支。RecompLauncher 的成就体系：成就列表由启动器托管（在 recompstore.com/hub 认领 `srw64-recomp` 后编写），游戏里只跑列表里的内存规则，把解锁通过本地管道告诉启动器。游戏本身不联网。
 
+**现行列表（2026-12-15）：42 条、520 分**，按 RetroAchievements 的规范精选，取舍见 [achievements-design.md](achievements-design.md) §9。
+§4–§6 是此前 53／69／79 条版本的实机记录，里面的标题、编号和条数以当时为准；留下的条目触发规则与那时逐字相同。
+
 ## 1. 库
 
 - `src/thirdparty/rl-achievements/`：github.com/elripalda/RecompAchievements 的 `sdk/`（提交号见 `VERSION.txt`），自带 rcheevos 运行时和 cJSON。许可证允许开源游戏按自己的许可证（这里是 GPL）使用。
@@ -25,7 +28,7 @@
 ## 3. 列表与提交
 
 - 列表由 `tools/achievements/build_list.py` 生成，写到 `tools/achievements/srw64-recomp.json`。改规则只改生成器，再重跑；`tests/test_achievements.py` 检查仓库里的列表与生成器输出一致，并用库自带的 rcheevos 解析全部规则、在假内存上跑几段流程（`tests/native_achievements.c`）。
-- 格式见 RecompAchievements 的 `docs/SPEC.md`：`format`/`game`/`source: memory`/`console: n64`；分数只有 5/10/25/50；`type` 为 progression/win/missable 或不写；`trigger` 是 rcheevos 条件串，地址是 RDRAM 偏移，`0xH` 8 位、`0xI` 16 位大端、`0xM`–`0xT` 单个位；规则至少要假一帧才会触发，所以读档时已满足的条件不会立刻解锁。
+- 格式见 RecompAchievements 的 `docs/SPEC.md`：`format`/`game`/`source: memory`/`console: n64`；分数规范写的是 5/10/25/50（#1 的 2 分和 #2 的 3 分不在其中，见 [achievements-design.md](achievements-design.md) §9）；`type` 为 progression/win/missable 或不写；`trigger` 是 rcheevos 条件串，地址是 RDRAM 偏移，`0xH` 8 位、`0xI` 16 位大端、`0xM`–`0xT` 单个位；规则至少要假一帧才会触发，所以读档时已满足的条件不会立刻解锁。
 - `versions` 写第一个带库的版本；别的版本启动器不发列表。`copies`（Easy Setup 认得的 sha1）没写：玩家给的 ROM 可能是 .v64/.n64。`voids` 只认启动器启动配置里的设置项，我们的金手指在游戏内，靠 `rl_ach_casual`。
 - 提交：在 recompstore.com/hub 登录开发者账号、认领 `srw64-recomp` 后，在 PC recomps → Achievements 里贴列表；每次保存都按格式校验，团队看过才上线。也可以走 recomplauncher.com/achievements/make 的 List Builder，和 Discord 上该游戏的 achievement-sets 帖子。
 - 列表上线前，带库的版本要先发布；用 `RL_ACH_TEST` 在实机跑过再贴。
@@ -112,7 +115,7 @@ PYTHONPATH=src:tools .venv/bin/python tools/achievements/check_live.py [--only �
   就地改机体号，改的是不是机体表里这条记录要在地图上看一次）。
 - 列表 10.8 万字节（原 53 条按旧写法是 7.6 万字节规则）。最长的是 Full Tune、Operation Meteor、Endless Waltz，都是逐条扫 140 个机体记录。hub 对大小有没有限制还不知道。
 
-## 6. 战斗类（2026-12-14）
+## 6. 战斗类（2026-12-14，79 条版本）
 
 设计见 [achievements-design.md](achievements-design.md) §4.2。列表 79 条、830 分，战斗类是 id 70–79，其中 78、79 由宿主钩子发事件（`achievement_kills.hpp`）。
 
@@ -144,3 +147,10 @@ Windows 测试树缺生成代码用的扫描中间产物，改 NATIVE_HOOKS 后�
 
 还要注意：新启动的游戏在开场动画里调 `title.reset` 后第一次 `mini_stage.load` 会一直「正在进入」，脚本开局只按键进标题；
 从 Mac 用 `win_attach` 接游戏时，游戏要先启动几秒才有调试端点。
+
+## 7. 42 条版本的检查（2026-12-15）
+
+- 离线：`tests/test_achievements.py` 通过，42 条全部解析；假内存流程改成只覆盖留下的条目，正反例都有。
+- 实机脚本同步缩减：`check_live.py` 26 例、`check_battles.py` 11 例（去掉了 Counter Stop、自爆的例子）。**缩减后的脚本还没有在实机跑过**；规则没变，所以沿用 §4–§6 的实机结论。Shuffle Alliance 没有实机例子（要凑五台）。
+- `achievement_kills.hpp` 的两个事件：`map_weapon_five` 由 Clean Sweep 使用；`self_destruct_kill` 代码还在，列表里没有条目使用。
+- 每条能否在正常游玩中达成：静态核查过，见 [achievements-design.md](achievements-design.md) §9.2。

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plays the battle achievements (ids 70-79) in real exchanges, docs/design/achievements.md §6.
+"""Plays the battle achievements (ids 28-34, 37 and 38) in real exchanges, docs/design/achievements.md §6.
 
 Like check_live.py: the host runs the list in the library's Test Mode (RL_ACH_TEST), each case is
 a mini stage loaded from the title menu, and its new unlocks must be exactly the expected ones.
@@ -10,7 +10,7 @@ confirmation page, and the page starts it. What the rules read is the participan
 
 The game settles an exchange before its confirmation page, so a case may fix the settled result
 there before starting it: the blow lands (the defender's +0x26 from MISS to a hit), the defender
-has 1 HP left (a kill), or the attacker's settled damage (+0x14) is 30,000 or 65,535. Those writes
+has 1 HP left (a kill), or the attacker's settled damage (+0x14) is 30,000. Those writes
 stand in for luck and levels; the table, the weapon, the payout and the timing are the game's.
 
     .venv/bin/python tools/achievements/check_battles.py [--only NAME ...]
@@ -47,7 +47,7 @@ OPENING = [{"op": "3DD0"}, {"op": "3D32", "args": [4]}, {"op": "3D4D"}, {"op": "
 KOJI, TETSUYA, DUKE, RYOMA = "001e93fc", "001ea35c", "001ff428", "001e8054"
 DOMON, RAIN, BRAD, KURTZ = "001f0814", "001fc618", "001e5128", "001e5144"
 GUNCANNON, MASTER = "001e3fe0", "001eb85c"
-HEERO = "001e6700"                   # ヒイロ in the Wing Gundam: 自爆 from level 1, バスターライフル MAP (478)
+HEERO = "001e6700"                   # ヒイロ in the Wing Gundam: バスターライフル MAP (478)
 BUSTER_MAP = 478
 ENEMY_ROSTER = 0x8015E100 + 0x258    # 0x14 an entry, +0xC the unit record (+4 HP)
 LEADER = (10, 10)                    # the attacker; the enemy stands on its left, partners around it
@@ -89,29 +89,23 @@ def cases():
         ("fds", stage("fds", MAZINGERS + [enemy()]), 1225, "kill", True, {"Final Dynamic Special"}),
         ("sekiha", stage("sekiha", [ally(DOMON, x, y, unit=2), ally(RAIN, x + 1, y), enemy()],
                          extra=[{"op": "3D6F", "args": [19]}]), 1216, "kill", False,
-         {"Sekiha Love-Love Tenkyoken", "Meikyo Shisui"}),          # God Gundam H in the unit table
+         {"Sekiha Love Love Tenkyoken", "Meikyo Shisui"}),          # God Gundam H in the unit table
         # Tenryu Mametsujin wants both pilots at level 35 or above.
         ("tenryu", stage("tenryu", [ally(BRAD, x, y, level_offset=40), ally(KURTZ, x + 1, y, level_offset=40), enemy()]), 1219, "kill", False,
          {"Tenryu Mametsujin"}),
         # Damage the game settled, raised on the page.
-        ("five-digits", stage("five-digits", [ally(KOJI, x, y), enemy()]), None, 30000, False, {"Five Digits"}),
-        ("counter-stop", stage("counter-stop", [ally(KOJI, x, y), enemy()]), None, 65535, False, {"Counter Stop"}),
+        ("overkill", stage("overkill", [ally(KOJI, x, y), enemy()]), None, 30000, False, {"Overkill"}),
         # Master Asia on S29 (the rule wants that stage): withdrawn as his 30% event does (3D46), then shot down.
         ("master-asia-withdraws", stage("master-asia-withdraws", [ally(KOJI, x, y), enemy(MASTER)], slot=29,
                                         extra=[{"op": "3D46", "args": [18, 0]}, {"op": "3D38", "args": [30]}]),
          None, "none", False, set()),
         ("master-asia", stage("master-asia", [ally(KOJI, x, y), enemy(MASTER)], slot=29), None, "kill", False,
          {"Undefeated of the East"}),
-        # The host's events (achievement_kills.hpp). The line MAP shot to the left over four, then five,
-        # enemies at 1 HP; 自爆 next to two enemies, at full HP (nothing destroyed) and at 1 HP. Koji stands
-        # away from it all so that Heero going does not end the stage.
+        # The host's event (achievement_kills.hpp). The line MAP shot to the left over four, then five,
+        # enemies at 1 HP.
         ("map-four", stage("map-four", HEROES + [enemy(x=x - 1 - i) for i in range(4)]), BUSTER_MAP, ("map", 4), False, set()),
         ("map-five", stage("map-five", HEROES + [enemy(x=x - 1 - i) for i in range(5)]), BUSTER_MAP, ("map", 5), False,
          {"Clean Sweep"}),
-        ("self-destruct-survived", stage("self-destruct-survived", HEROES + [enemy(), enemy(x=x, y=y - 1)]), None,
-         ("self-destruct", 0), False, set()),
-        ("self-destruct", stage("self-destruct", HEROES + [enemy(), enemy(x=x, y=y - 1)]), None, ("self-destruct", 2), False,
-         {"Mission Complete"}),
     ]
 
 
@@ -287,17 +281,6 @@ def main() -> int:
             raise HostError("no MAP weapon in the list")
         buttons("a", "left", "a")
 
-    def self_destruct(count):
-        """精神 (the fourth item) → 自爆 (right of ひらめき) at once on every unit around."""
-        low_hp(count)
-        if not count:                    # the caster weaker than both: the blast destroys nothing
-            write(u32(0x8015E100 + 0xC) + 4, (10).to_bytes(2, "big"))
-        open_unit_menu()
-        buttons("down", "down", "down", "a")
-        if u8(MAP_STATE) != 0x19:
-            raise HostError(f"no spirit list (state {u8(MAP_STATE):#x})")
-        buttons("right", "a")
-
     def follow(defender, seconds):
         """(main state, substate, cell 0 handle, unit, weapon, damage, result on cell 1, defender HP) at
         each change of state until the map is idle again."""
@@ -337,8 +320,8 @@ def main() -> int:
                     if not ok:
                         failures.append(name)
                     continue
-                if isinstance(fix, tuple):       # a MAP shot or 自爆, then until the map is idle
-                    (map_shot if fix[0] == "map" else self_destruct)(fix[1])
+                if isinstance(fix, tuple):       # a MAP shot, then until the map is idle
+                    map_shot(fix[1])
                     trace = follow(CELLS + CELL, 120)
                     time.sleep(4)
                     got = unlocked(log.new())
@@ -364,7 +347,7 @@ def main() -> int:
                     elif u8(defender + 0x26) == MISS or not u16(attacker + 0x14):
                         write(defender + 0x26, bytes([HIT]))
                         write(attacker + 0x14, max(1, p["attacker"]["damage"]).to_bytes(2, "big"))
-                    if fix == "kill":            # and under 30,000, or a lucky critical takes Five Digits
+                    if fix == "kill":            # and under 30,000, or a lucky critical takes Overkill
                         write(foe + 4, (1).to_bytes(2, "big"))
                         write(attacker + 0x14, min(u16(attacker + 0x14), 29999).to_bytes(2, "big"))
                     elif isinstance(fix, int):

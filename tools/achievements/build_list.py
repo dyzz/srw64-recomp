@@ -23,7 +23,6 @@ CHAPTER = 0x10F5EF       # chapters cleared (u8)
 TOTAL_TURNS = 0x10F5EC   # total turns (u16), added to at every clear
 HERO = 0x1602EE          # protagonist (u16): 0x3DD1 Ark, 0x3DD2 Selain, 0x3DD3 Brad, 0x3DD4 Manami
 VARS = 0x15E818          # 200 two-bit story variables, 8 per u16, bits 2*(n%8)
-PARTS = 0x15E990         # 18 parts, u8 held count then u8 fitted count
 PILOTS, PILOT_SIZE, PILOT_COUNT = 0x172F40, 0x4C, 100   # +0 in use, +2 person (u16), +0x14 kills (u16)
 UNITS, UNIT_SIZE, UNIT_COUNT = 0x16A210, 0x54, 140       # +0 in use, +2 unit (u16)
 
@@ -85,11 +84,6 @@ def unit_alts(*units):
     return [[f"{i16(UNITS + k * UNIT_SIZE + 2)}={u}"] for u in units for k in range(UNIT_COUNT)]
 
 
-def part(n, at_least=1): return f"{h(PARTS + 2 * n)}>={at_least}"
-
-
-HARO, PSYCOFRAME, NEW_Z = 2, 3, 14
-
 A = []
 
 
@@ -108,39 +102,34 @@ def stage(title, description, points, scenes, kind="progression", extra=()):
     add(title, description, points, kind, core + list(extra), alts)
 
 
+# The set follows RetroAchievements' guidelines (docs/design/achievements-design.md §9): progression
+# can not be missed, every ending reached by normal play is a win, descriptions name the route or
+# protagonist they need, points are its tiers (up to 5, 10, 25, 50). The hub's own format says 5, 10, 25 or 50 only:
+# the 2 and the 3 (the user's choice, 2026-12-15) have to be cleared with it when the list goes in.
+
 # Story progression: every milestone accepts the equivalent stage of each route.
-stage("Sortie!", "Clear the first stage", 5, [], extra=())
-A[-1]["trigger"] = trigger([f"d{h(MODE)}!=36", f"{h(MODE)}=36", f"{h(CHAPTER)}=1"])
-stage("The Two Halves Meet", 'Clear "The Magnificent Le Cain" or "Fearless! Le Cain\'s Challenge"', 5, [14, 9])
+add("Sortie!", "Clear the first stage with any protagonist", 2, "progression",
+    [f"d{h(MODE)}!=36", f"{h(MODE)}=36", f"{h(CHAPTER)}=1"])
+stage("The Two Halves Meet", 'Clear "The Magnificent Le Cain" or "Fearless! Le Cain\'s Challenge"', 3, [14, 9])
 stage("Reunion with the Master", 'Clear "Reunion with My Master"', 5, [28])
 stage("Daybreak", 'Clear "Operation Daybreak"', 5, [30])
-stage("House Divided", 'Clear "The Moon Is Hell!", "Moon Attack", "OZ Divided (Part 2)" or "What We Fight For"', 10, [49, 50, 128, 66])
 stage("Turning Point", 'Clear "United Front", "Sortie into Turmoil" or "Return to the Battlefield"', 10, [61, 45, 70])
 stage("Fall of the Galactic Empire", 'Clear "Showdown! Face-Off with Emperor Zuul! (Part 2)" or "Decisive Battle Zone (Part 2)"', 10, [138, 141])
 stage("Shadow over Axis", 'Clear "Lives, Scattered" or "The Battle for Axis (Part 3)"', 10, [101, 133])
-stage("Wake from the Nightmare", 'Clear "Nightmare, Once More" or "A Nightmare with No Waking"', 10, [89, 139])
 stage("Devil Axis Stopped", 'Clear "Terror! Devil Axis Activates! (Part 2)"', 10, [134])
-stage("Screaming Space", 'Clear "Screaming Space"', 10, [105])
-stage("The Future in Our Hands", "Defeat the Al-E-Quis and clear the final stage", 50, [106], kind="win")
 
-# Routes: var10 is 1 after joining OZ at Operation Daybreak, 0 otherwise; var11 is 1 on Complete
-# Pacifism, 0 on the Independence Army, and stays 3 on OZ (it is only written in stage 32).
-stage("Soldier of OZ", 'Clear the final stage after siding with OZ at "Operation Daybreak"', 25, [106], "missable", var(10, 1))
-stage("Freedom Fighters", "Clear the final stage on the Independence Army route", 25, [106], "missable", var(10, 0) + var(11, 0))
-stage("Complete Pacifism", "Clear the final stage on the Complete Pacifism route", 25, [106], "missable", var(11, 1))
+# Endings, one a route: var10 is 1 after joining OZ at Operation Daybreak, 0 otherwise; var11 is 1 on
+# Complete Pacifism, 0 on the Independence Army, and stays 3 on OZ (it is only written in stage 32).
+stage("Soldier of OZ", "Defeat the Al-E-Quis and finish the OZ route", 25, [106], "win", var(10, 1))
+stage("Freedom Fighters", "Defeat the Al-E-Quis and finish the Independence Army route", 25, [106], "win", var(10, 0) + var(11, 0))
+stage("Complete Pacifism", "Defeat the Al-E-Quis and finish the Complete Pacifism route", 25, [106], "win", var(11, 1))
 
-# The four protagonists' opening chapters.
-stage("Flux", "Clear the opening chapters with Ark", 5, [14], None, hero(ARK))
-stage("Amid the Gunsmoke", "Clear the opening chapters with Selain", 5, [14], None, hero(SELAIN))
-stage("Hot-Blooded Fighter", "Clear the opening chapters with Brad", 5, [9], None, hero(BRAD))
-stage("Launch, Simurgh!", "Clear the opening chapters with Manami", 5, [9], None, hero(MANAMI))
-
-# Branches.
-stage("Death Match on Lantau", 'Clear "Death Match! Showdown on Lantau Island (Part 2)"', 10, [129], "missable")
-stage("Hunting the Hunter", "Clear \"Empress Janera's Human Hunt\"", 10, [80], "missable")
+# Branches. Warped Space is only reached when both parts of Desperate Breakthrough end by turn 10.
 stage("Into the Muge Universe", 'Go to the Muge universe and clear "The Last Roar" or "A Distant Gamble"', 10, [90, 102], "missable")
 stage("Stay and Defend the Earth", "Stay in the Earth Sphere and clear \"Char's Rebellion\"", 10, [103], "missable")
-stage("Desperate Measures", 'Clear both parts of "Desperate Breakthrough" within 10 turns each and clear "Warped Space"', 10, [82], "missable")
+stage("Desperate Measures", 'On the Independence Army route, or fighting alone after Complete Pacifism, clear each part of '
+      '"Desperate Breakthrough" in 10 turns or fewer, then clear "Warped Space"', 25, [82], "missable")
+
 
 # Rivals and hidden recruits: the person is in our pilot table.
 def recruit(title, description, points, people, extra=()):
@@ -158,57 +147,33 @@ def any_of(*conds):
 # Ehrlich at the end of S66 (CP) or S123; Rish at the start of S40 (IA) or S51/S108 (OZ) with
 # var14 == 2, or the end of S70 (CP); Kurtz at the end of S124 with var21 == 2 (1 is too few
 # kills); Aisha by 3D58 in S40 (IA) or S69 (CP), or at the end of S57 (OZ), with var13 == 2.
-recruit("Together from Here On", "As Ark, recruit Ehrlich", 25, [29],
+recruit("Together from Here On", "As Ark, recruit Ehrlich and the Norouz after the opening chapters", 25, [29],
         hero(ARK) + any_of(f"{h(CLEARED)}=66", f"{h(CLEARED)}=123"))
-recruit("Sigroon", "As Selain, recruit Rish", 10, [30],
+recruit("Sigroon", "As Selain, recruit Rish and the Sigroon after the opening chapters", 10, [30],
         hero(SELAIN) + var(14, 2) + any_of(f"{h(NEXT)}=40", f"{h(NEXT)}=51", f"{h(NEXT)}=108", f"{h(CLEARED)}=70"))
-recruit("Time to Settle It", 'As Brad, recruit Kurtz: Brad needs 100 kills when Kurtz falls in "Time to Settle It"', 25, [31],
+recruit("Time to Settle It", "As Brad on the Independence Army or OZ route, recruit Kurtz and the Virose in "
+        "\"Time to Settle It\" with at least 100 kills on Brad's record", 25, [31],
         hero(BRAD) + var(21, 2) + [f"{h(CLEARED)}=124"])
-recruit("A Partner from the Stars", "As Manami, recruit Aisha", 10, [32],
+recruit("A Partner from the Stars", "As Manami, recruit Aisha as your co-pilot in place of Lawrence", 10, [32],
         hero(MANAMI) + var(13, 2) + any_of(f"{h(NEXT)}=40", f"{h(NEXT)}=69", f"{h(CLEARED)}=57"))
-recruit("Across Enemy Lines", "Recruit Aina", 5, [51])
-recruit("Neo Sweden's Champion", "Recruit Allenby", 10, [9])
-recruit("Pilot of the Bastole", "Recruit Garalia", 5, [185])
-recruit("Four Survives", "Recruit Four", 10, [56])
-recruit("Expert of Justice", "Recruit Ginrei", 5, [154])
+recruit("Neo Sweden's Champion", "Recruit Allenby and the Noble Gundam", 10, [9])
+recruit("Four Survives", "As Ark or Selain, have Kamille recruit Four on the Independence Army or OZ route", 10, [56])
 # Rosamia comes out as our pilot in S37 before 3D58 turns her; only S41's persuasion registers
 # her, and it alone writes var15 = 1 (S37 writes 0 or 3).
-recruit("Cyber Newtype", "Recruit Rosamia", 10, [59], var(15, 1))
-recruit("Taurus Pilot", "Recruit Hilde", 5, [266, 86])
-recruit("Changed Allegiance", "Recruit Tod", 10, [186])
-recruit("Fairy of the Byston Well", "Recruit Silky", 10, [182])
-recruit("Roze and the Zeron", "Recruit Roze", 10, [140])
-recruit("Elpeo Ple", "Recruit Ple", 5, [54])
-recruit("Sisters Reunited", "Recruit Ple-Two", 10, [57])
-recruit("Quess Comes Home", "Recruit Quess", 10, [284])
-# Kyral is deployed on our side when S104's first wave falls and joins (3D58) only if he is still
-# on the map when the last wave falls; nothing records that, so he counts when S104 is cleared.
-recruit("Mandala Gundam", "Recruit Kyral", 10, [10], [f"{h(CLEARED)}=104"])
-recruit("Double Spazer", "Recruit Naida", 5, [116])
-recruit("Kirika Joins", "Recruit Kirika", 5, [115])
-recruit("Gundam Mk-II Returns", "As Brad or Manami, recruit Emma", 5, [53], SUPER)
-recruit("Greimkaiser", "As Ark or Selain, recruit Gale", 5, [206], REAL)
-recruit("From the Neo Zeon Side", "Recruit Mashymre or Chara", 5, [58, 246])
-add("Minerva X", "Obtain Minerva X", 5, "missable", list(PLAYING), unit_alts(264))
+recruit("Cyber Newtype", 'On the Independence Army route, defeat Gates and recruit Rosamia in "Earth Sphere in Chaos"', 10, [59], var(15, 1))
+recruit("Fairy of the Byston Well", "Recruit Silky alongside Tod with Garalia on the team and at least 30 kills for Marvel", 10, [182])
+add("Minerva X", 'On the Complete Pacifism route, have Koji persuade Minerva X twice in "What We Fight For"', 5, "missable",
+    list(PLAYING), unit_alts(264))
+# Gato joins in the end events of S49 when the base is held (our flagship there first, or both enemy sides wiped out).
+recruit("Nightmare of Solomon", 'On the OZ route, recruit Gato in the GP02A at the end of "The Moon Is Hell!"', 10, [52],
+        [f"{h(CLEARED)}=49"])
+# var46 is written only at the end of S137, to 0, when Ryoma was on the map and Schwarz stays.
+add("The Shadow Lives", 'On the OZ route, keep Schwarz on the team after "Fist of Despair and Sorrow (Part 2)" by deploying Ryoma',
+    10, "missable", after_clear(137) + var(46, 0))
 
-# Parts and pilots.
-add("Beyond 50%", 'As Ark or Selain, clear "The Magnificent Le Cain" with the Psycoframe in hand', 10, "missable",
-    cleared(14) + REAL + [part(PSYCOFRAME)])
-add("Two Haros", "Hold two Haros at once", 10, "missable", PLAYING + [part(HARO, 2)])
-add("Super Alloy New Z", "Obtain Super Alloy New Z", 10, "missable", PLAYING + [part(NEW_Z)])
-add("Hangar Full of Parts", "Hold every one of the 18 kinds of Enhancement Parts at once", 25, None,
-    PLAYING + [part(n) for n in range(18)])
-add("Ace of Aces", "Have one pilot reach 100 kills", 10, None, list(PLAYING),
-    [[f"{i16(PILOTS + k * PILOT_SIZE + 0x14)}>=100"] for k in range(PILOT_COUNT)])
-
-# The second set (docs/design/achievements-design.md §4.1), added after the first so the ids above stay.
-FUNDS = 0x10F5F4          # funds (u32)
-MAP_STATE = 0x172EB0      # the map's state (u8): 0x54 is GAME OVER (forced_game_over.hpp)
-LEVELS, CAP = 0x4C, 0x51  # unit record: five upgrade levels (HP, EN, mobility, armour, limit), then +0x51 the cap
+# The three are registered in S14's end events, but their records only read as in use by the
+# intermission (Windows, 2026-12-10): the rule holds from there until the next clear.
 GUNCANNON, GUNDAM, GUNTANK = 54, 55, 58
-EW = [116, 121, 125, 129, 131]   # Altron, Wing Zero, Sandrock, Deathscythe Hell, Heavyarms Custom
-GOD_GUNDAM_H, NEUE_ZIEL, RED_QUBELEY = 2, 79, 323
-GATO = 52
 
 
 def has_unit(unit):
@@ -218,47 +183,22 @@ def has_unit(unit):
            [f"{i16(UNITS + (UNIT_COUNT - 1) * UNIT_SIZE + 2)}={unit}"]
 
 
-# Gato joins in the end events of S49 when our flagship reaches the base first.
-recruit("Nightmare of Solomon", 'On the OZ route, recruit Gato: your flagship must reach the base first in "The Moon Is Hell!"', 10, [GATO],
-        [f"{h(CLEARED)}=49"])
-# var46 is written only at the end of S137, to 0, when Ryo was on the map and Schwarz stays.
-add("The Shadow Lives", 'On the OZ route, keep Schwarz alive: sortie Ryo in "Fists of Despair and Sorrow (Part 2)"', 10, "missable",
-    after_clear(137) + var(46, 0))
-# The three are registered in S14's end events, but their records only read as in use by the
-# intermission (Windows, 2026-12-10): the rule holds from there until the next clear.
-add("No One Left Behind", 'As Ark or Selain, bring the Gundam, Guncannon and Guntank through "The Magnificent Le Cain"', 10, "missable",
+add("No One Left Behind", 'As Ark or Selain, save the Gundam, Guncannon and Guntank in "The Magnificent Le Cain"', 10, "missable",
     PLAYING + [f"{h(CLEARED)}=14"] + REAL + has_unit(GUNDAM) + has_unit(GUNCANNON) + has_unit(GUNTANK))
-add("Red Qubeley", "Obtain the red Qubeley Mk-II", 10, "missable", list(PLAYING), unit_alts(RED_QUBELEY))
-add("Neue Ziel", "Obtain the Neue Ziel", 5, "missable", list(PLAYING), unit_alts(NEUE_ZIEL))
+recruit("Gundam Mk-II Returns", "As Brad or Manami, have Quattro persuade Emma before the Devil Gundam falls to half HP, "
+        'then clear "The Gundam That Leads to Ruin" with Emma joining', 5, [53], SUPER)
 
-# Upgrades.
-# The five levels sit in a row (+0x4C..+0x50): four as one 32-bit word, all equal to a byte b exactly
-# when the word is b * 0x01010101 (the same in either byte order), and the fifth on its own.
-SAME4 = 0x01010101
-add("Full Tune", "Upgrade all five stats of one unit to its limit", 5, None, list(PLAYING),
-    [[f"{h(UNITS + k * UNIT_SIZE + CAP)}>0", f"B:{h(UNITS + k * UNIT_SIZE + CAP)}*{SAME4}",
-      f"0xX{UNITS + k * UNIT_SIZE + LEVELS:06x}=0", f"{h(UNITS + k * UNIT_SIZE + LEVELS + 4)}={h(UNITS + k * UNIT_SIZE + CAP)}"]
-     for k in range(UNIT_COUNT)])
-add("Endless Waltz", "Fully upgrade one of the five Gundams from Gundam Wing so it changes into its Custom version", 5, None,
-    list(PLAYING), unit_alts(*EW))
-add("Operation Meteor", "Have all five Custom Gundams at once", 25, None,
-    PLAYING + [c for unit in EW for c in has_unit(unit)])
-add("Ugly Duckling", "Upgrade all five stats of one unit to level 15", 25, None, list(PLAYING),
-    [[f"0xX{UNITS + k * UNIT_SIZE + LEVELS:06x}={15 * SAME4}", f"{h(UNITS + k * UNIT_SIZE + LEVELS + 4)}=15"]
-     for k in range(UNIT_COUNT)])
-
-# Pilots and funds.
-add("Ace Bonus", "Have one pilot reach 20 kills", 5, None, list(PLAYING),
-    [[f"{i16(PILOTS + k * PILOT_SIZE + 0x14)}>=20"] for k in range(PILOT_COUNT)])
-add("Veteran", "Have one pilot reach level 60", 10, None, list(PLAYING),
-    [[f"{h(PILOTS + k * PILOT_SIZE + 5)}>=60"] for k in range(PILOT_COUNT)])
-add("War Chest", "Hold 3,000,000 in funds", 10, None, PLAYING + [f"0xG{FUNDS:06x}>=3000000"])
-add("Meikyo Shisui", "Bring Domon to 130 morale so the God Gundam enters Hyper Mode", 5, None, list(PLAYING), unit_alts(GOD_GUNDAM_H))
-
-# Clears by the protagonist's kind.
-stage("Real Robot Front", "Clear the final stage as Ark or Selain", 10, [106], None, REAL)
-stage("Super Robot Spirit", "Clear the final stage as Brad or Manami", 10, [106], None, SUPER)
-add("Mission Failed", "See the GAME OVER screen", 5, None, PLAYING + [f"d{h(MAP_STATE)}!=84", f"{h(MAP_STATE)}=84"])
+# Master Asia: a destroyed unit's records are cleared before 24/10 (its instance reads unit 0xFFFF, HP 0,
+# no pilot; the weapon and the engine's +0x9A0/+0x9A4 pilot pointers too), so who went down is read from
+# the per-character map status D_8015DE90 that 3E1B reads (one byte a character, reset each stage to -1):
+# 1 on the map, 0 shot down (801FAFFC), 2 left the map (withdrawals, 8020C664 and others). In S29 his
+# 30% HP event withdraws him (2); being shot down is the step 1 → 0.
+# F5F1 is the stage being played: loading a stage copies F5F0 into it (custom-campaign.md).
+CHARACTER_STATUS = 0x15DE90
+MASTER_ASIA = 0x12
+add("Undefeated of the East", 'Defeat Master Asia before he retreats at 30% HP in "In the Name of the Shuffle"', 25, "missable",
+    [f"{h(CLEARED)}=29", f"{h(CHARACTER_STATUS + MASTER_ASIA)}=0", f"d{h(CHARACTER_STATUS + MASTER_ASIA)}=1"])
+add("Meikyo Shisui", "Bring Domon to 130 morale so the God Gundam enters Hyper Mode", 5, None, list(PLAYING), unit_alts(2))
 
 # Battles (design §4.2). The whole exchange is settled before the confirmation page, which can still be
 # cancelled, so every rule waits for the frame the map enters state 24 substate 10, after the exchange is
@@ -272,11 +212,11 @@ add("Mission Failed", "See the GAME OVER screen", 5, None, PLAYING + [f"d{h(MAP_
 # cell 1 the defender (801FB460): +0 handle (ours below 0x60), +4 unit instance (+4 HP, +0x38 main
 # pilot), +8 weapon instance (+2 weapon number), +0x14 damage dealt, +0x26 the result of the blow on
 # that cell (0x16 miss).
+MAP_STATE = 0x172EB0      # the map's state (u8)
 SUBSTATE = MAP_STATE + 2
 BATTLE_DONE = [f"{h(MAP_STATE)}=24", f"{h(SUBSTATE)}=10", *any_of(f"d{h(MAP_STATE)}!=24", f"d{h(SUBSTATE)}!=10")]
 CELL = (0x18B6E8, 0x18B744)
 MISS = 0x16
-COMBINATIONS = [*range(1215, 1218), *range(1219, 1233), *range(1237, 1245)]  # 1218, 1233–1236 are not
 
 
 def at(pointer, *offsets):
@@ -293,45 +233,52 @@ def hit(c): return [ours(c), f"{i16(CELL[c] + 0x14)}>0", f"{h(CELL[1 - c] + 0x26
 def destroyed(c): return at(CELL[c] + 4) + [f"{i16(4)}=0"]
 
 
-def with_weapon(numbers, ko):
-    """Our side (attacking, or countering) hit with one of the weapons; ko: and the other side fell."""
-    return [hit(c) + (destroyed(1 - c) if ko else []) + weapon(c, n) for c in (0, 1) for n in numbers]
+def shot_down_with(weapon_number):
+    """Our side (attacking, or countering) hit with the weapon and the other side fell."""
+    return [hit(c) + destroyed(1 - c) + weapon(c, weapon_number) for c in (0, 1)]
 
 
-add("Combination Attack", "Hit an enemy with a Combination Attack", 5, None, BATTLE_DONE, with_weapon(COMBINATIONS, False))
-add("Sekiha Love-Love Tenkyoken", "Shoot down an enemy with Sekiha Love-Love Tenkyoken", 10, None, BATTLE_DONE, with_weapon([1216], True))
-add("Shuffle Alliance", "Shoot down an enemy with the Shuffle Alliance Fist", 10, None, BATTLE_DONE, with_weapon([1217], True))
-add("Final Dynamic Special", "Shoot down an enemy with the Final Dynamic Special", 10, None, BATTLE_DONE, with_weapon([1225], True))
-add("Tenryu Mametsujin", "Shoot down an enemy with Shourai Tenryu Mametsujin", 10, "missable", BATTLE_DONE, with_weapon([1219], True))
-add("Five Digits", "Deal 30,000 damage or more in one blow", 10, None, BATTLE_DONE,
+add("Overkill", "Deal 30,000 damage or more in one blow", 10, None, BATTLE_DONE,
     [hit(c) + [f"{i16(CELL[c] + 0x14)}>=30000"] for c in (0, 1)])
-add("Counter Stop", "Deal 65,535 damage, the most one blow can count, in one blow", 25, None, BATTLE_DONE,
-    [hit(c) + [f"{i16(CELL[c] + 0x14)}=65535"] for c in (0, 1)])
-# Master Asia leaves S29 at 30% HP (an HP event, then 3D4A); shot down from above that he falls instead.
-# F5F1 is the stage being played: loading a stage copies F5F0 into it (custom-campaign.md).
-# Master Asia: a destroyed unit's records are cleared before 24/10 (its instance reads unit 0xFFFF, HP 0,
-# no pilot; the weapon and the engine's +0x9A0/+0x9A4 pilot pointers too), so who went down is read from
-# the per-character map status D_8015DE90 that 3E1B reads (one byte a character, reset each stage to -1):
-# 1 on the map, 0 shot down (801FAFFC), 2 left the map (withdrawals, 8020C664 and others). In S29 his
-# 30% HP event withdraws him (2); being shot down is the step 1 → 0.
-CHARACTER_STATUS = 0x15DE90
-MASTER_ASIA = 0x12
-add("Undefeated of the East", "Shoot down Master Asia before he withdraws", 10, "missable",
-    [f"{h(CLEARED)}=29", f"{h(CHARACTER_STATUS + MASTER_ASIA)}=0", f"d{h(CHARACTER_STATUS + MASTER_ASIA)}=1"])
+add("Sekiha Love Love Tenkyoken", "Shoot down an enemy with Sekiha Love Love Tenkyoken", 10, None, BATTLE_DONE, shot_down_with(1216))
+add("Shuffle Alliance", "Shoot down an enemy with the Shuffle Alliance Fist", 10, None, BATTLE_DONE, shot_down_with(1217))
+add("Final Dynamic Special", "Shoot down an enemy with the Final Dynamic Special", 10, None, BATTLE_DONE, shot_down_with(1225))
+add("Tenryu Mametsujin", "As Brad, shoot down an enemy with Earthgain and Virose's Shorai Tenryu Mametsujin", 25, "missable",
+    BATTLE_DONE, shot_down_with(1219))
 
-# Two kills no memory rule can see: decided and gone inside one call, with nothing left in
-# memory to say who did it. The host counts them and fires an event
-# (src/host/achievement_kills.hpp, around 801D8110 and 801FE068).
-def event(title, description, points, kind, name):
-    entry = {"id": len(A) + 1, "title": title, "description": description, "points": points}
-    if kind:
-        entry["type"] = kind
-    entry["event"] = name
-    A.append(entry)
+# Upgrades.
+# The five levels sit in a row (+0x4C..+0x50): four as one 32-bit word, all equal to a byte b exactly
+# when the word is b * 0x01010101 (the same in either byte order), and the fifth on its own.
+LEVELS = 0x4C             # unit record: five upgrade levels (HP, EN, mobility, armour, limit)
+SAME4 = 0x01010101
+EW = [116, 121, 125, 129, 131]   # Altron, Wing Zero, Sandrock, Deathscythe Hell, Heavyarms Custom
+add("Endless Waltz", "Fully upgrade any one of the five Gundam Wing units to unlock its Custom form", 5, None,
+    list(PLAYING), unit_alts(*EW))
+add("Ugly Duckling", "Raise all five upgrade categories to level 15 on a single unit that can reach it", 25, None, list(PLAYING),
+    [[f"0xX{UNITS + k * UNIT_SIZE + LEVELS:06x}={15 * SAME4}", f"{h(UNITS + k * UNIT_SIZE + LEVELS + 4)}=15"]
+     for k in range(UNIT_COUNT)])
+
+# Added after the 36 above (2026-12-15), so their ids stay.
+COMBINATIONS = [*range(1215, 1218), *range(1219, 1233), *range(1237, 1245)]  # 1218, 1233–1236 are not
+add("Combination Attack", "Hit an enemy with a Combination Attack", 5, None, BATTLE_DONE,
+    [hit(c) + weapon(c, n) for c in (0, 1) for n in COMBINATIONS])
 
 
-event("Mission Complete", "Shoot down an enemy with the spirit Self-Destruct", 5, None, "self_destruct_kill")
-event("Clean Sweep", "Shoot down five enemies with one shot of a MAP weapon", 10, None, "map_weapon_five")
+# A MAP shot's kills are decided and gone inside one call, with nothing left in memory to say who did
+# it: the host counts them and fires the event (src/host/achievement_kills.hpp, around 801FE068).
+def event(title, description, points, name):
+    A.append({"id": len(A) + 1, "title": title, "description": description, "points": points, "event": name})
+
+
+event("Clean Sweep", "Shoot down five enemies with one shot of a MAP weapon", 10, "map_weapon_five")
+add("Operation Meteor", "Have the Custom forms of all five Gundam Wing units at once", 25, None,
+    PLAYING + [c for unit in EW for c in has_unit(unit)])
+recruit("Roze and the Zeron", "Have Takeru shoot down Marg while Roze is on the map, then persuade Roze there and again in a later stage",
+        10, [140])
+add("Red Qubeley", "Recruit Ple and Ple-Two, stay in the Earth Sphere and choose red for Ple-Two's Qubeley Mk-II", 10, "missable",
+    list(PLAYING), unit_alts(323))
+recruit("Quess Comes Home", 'In "Screaming Space", recruit Quess by having Amuro shoot down Char before the second player phase '
+        "after the Ra Cailum reaches Axis, with Quess still on the map", 10, [284])
 
 # Leaderboard: total turns when the final stage is cleared.
 final = "_".join(cleared(106))
@@ -369,7 +316,8 @@ doc = {
 }
 
 names = [a["title"] for a in A]
+assert all(len(a["description"]) <= 255 for a in A), "RetroAchievements' description limit"
 assert len(names) == len(set(names)), "duplicate titles"
-assert all(a["points"] in (5, 10, 25, 50) for a in A)
+assert all(a["points"] in (1, 2, 3, 4, 5, 10, 25, 50) for a in A)
 out.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(len(A), "achievements,", sum(a["points"] for a in A), "points,", out.stat().st_size, "bytes")

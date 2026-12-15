@@ -7,9 +7,8 @@ reached with title.reset after each case) on the scene its rule names, with the 
 it needs; its turn-1 event wins (3D4A), so clears go through the game's own clear code, and
 recruits are registered with 3D5A in the closing event or in the stage, as the original scripts do.
 Gated rules get their wrong cases first (wrong stage, wrong variable), which must stay silent.
-Parts and kills have no script command (parts drop in battle only), so the last cases write those
-records in the intermission: they check the rule's addresses and comparisons, not how a player
-gets there.
+Upgrade levels have no script command, so that case writes them in the intermission: it checks the
+rule's addresses and comparisons, not how a player gets there.
 
 Every case's new unlocks must be exactly the expected ones.
 
@@ -38,8 +37,7 @@ from recomp.debug.session import HostError, Session, run_keys  # noqa: E402
 
 LIST = ROOT / "tools/achievements/srw64-recomp.json"
 BRAD, MANAMI, ARK, SELAIN = 0, 1, 2, 3          # mini-stage `route` values
-PARTS, PILOTS, PILOT_SIZE = 0x8015E990, 0x80172F40, 0x4C
-UNITS, UNIT_SIZE, FUNDS = 0x8016A210, 0x54, 0x8010F5F4
+UNITS, UNIT_SIZE = 0x8016A210, 0x54
 CHAPTERS = 0x8010F5EF
 
 OPENING = [{"op": "3DD0"}, {"op": "3D32", "args": [4]}, {"op": "3D4D"}, {"op": "3D65", "args": [17, 31]},
@@ -74,61 +72,39 @@ def cases():
     add = lambda name, doc, expect, before=(), after=(): c.append((name, doc, list(before), list(after), set(expect)))
     # Stage clears. Direct entry starts at one chapter cleared; "Sortie!" wants the first clear.
     add("first-clear", stage("first-clear", 2), ["Sortie!"], before=[(CHAPTERS, "00")])
-    add("s14-two", stage("s14-two", 14, ARK, at_end=join(999, 55) + join(999, 54)), ["The Two Halves Meet", "Flux"])
-    add("s14-ark", stage("s14-ark", 14, ARK, at_end=join(999, 55) + join(999, 54) + join(999, 58)),
-        ["Beyond 50%", "No One Left Behind"], before=[(PARTS + 2 * 3, "01")])     # Psycoframe held; the three kept
-    add("s14-selain", stage("s14-selain", 14, SELAIN), ["Amid the Gunsmoke"])
-    add("s9-brad", stage("s9-brad", 9, BRAD), ["Hot-Blooded Fighter"])
-    add("s9-manami", stage("s9-manami", 9, MANAMI), ["Launch, Simurgh!"])
-    for scene, title in ((28, "Reunion with the Master"), (30, "Daybreak"), (49, "House Divided"),
-                         (61, "Turning Point"), (138, "Fall of the Galactic Empire"), (101, "Shadow over Axis"),
-                         (89, "Wake from the Nightmare"), (134, "Devil Axis Stopped"), (105, "Screaming Space"),
-                         (129, "Death Match on Lantau"), (80, "Hunting the Hunter"), (90, "Into the Muge Universe"),
-                         (103, "Stay and Defend the Earth"), (82, "Desperate Measures")):
+    add("s14-two", stage("s14-two", 14, ARK, at_end=join(999, 55) + join(999, 54)), ["The Two Halves Meet"])
+    add("s14-three", stage("s14-three", 14, ARK, at_end=join(999, 55) + join(999, 54) + join(999, 58)), ["No One Left Behind"])
+    for scene, title in ((28, "Reunion with the Master"), (30, "Daybreak"), (61, "Turning Point"),
+                         (138, "Fall of the Galactic Empire"), (101, "Shadow over Axis"), (134, "Devil Axis Stopped"),
+                         (90, "Into the Muge Universe"), (103, "Stay and Defend the Earth"), (82, "Desperate Measures")):
         add(f"s{scene}", stage(f"s{scene}", scene), [title])
-    add("final-oz", stage("final-oz", 106, story_vars={10: 1}), ["The Future in Our Hands", "Soldier of OZ", "Real Robot Front"])
+    add("final-oz", stage("final-oz", 106, story_vars={10: 1}), ["Soldier of OZ"])
     add("final-ia", stage("final-ia", 106, story_vars={10: 0, 11: 0}), ["Freedom Fighters"])
     add("final-cp", stage("final-cp", 106, story_vars={10: 0, 11: 1}), ["Complete Pacifism"])
-    add("final-brad", stage("final-brad", 106, BRAD, {10: 1}), ["Super Robot Spirit"])
     # Recruits. Brad, outside every rival's join stage and with their variables unset: the plain
-    # recruits fire; the rivals, Rosamia and Kyral (all registered here too) must not.
-    plain = [51, 9, 185, 56, 154, 266, 186, 182, 140, 54, 57, 284, 116, 115, 58, 53]
-    gated = [29, 30, 31, 32, 59, 10, 52]                                           # Gato counts at S49 only
+    # recruits fire; the rivals and Rosamia (all registered here too) must not.
+    plain = [9, 56, 182, 53, 140, 284]
+    gated = [29, 30, 31, 32, 59, 52]                                               # Gato counts at S49 only
     at_end = [x for p in plain + gated for x in join(p)] + join(999, 264)          # Minerva X: the unit alone
     at_end += setvar(46, 0)                                                        # Schwarz counts at S137 only
     add("recruits", stage("recruits", 41, BRAD, {13: 0, 14: 0, 15: 0, 21: 0}, at_end=at_end),
-        ["Across Enemy Lines", "Neo Sweden's Champion", "Pilot of the Bastole", "Four Survives", "Expert of Justice",
-         "Taurus Pilot", "Changed Allegiance", "Fairy of the Byston Well", "Roze and the Zeron", "Elpeo Ple",
-         "Sisters Reunited", "Quess Comes Home", "Double Spazer", "Kirika Joins", "From the Neo Zeon Side",
-         "Gundam Mk-II Returns", "Minerva X"])
-    add("rosamia", stage("rosamia", 41, ARK, {15: 0}, in_stage=join(59) + setvar(15, 1) + join(206)),
-        ["Cyber Newtype", "Greimkaiser"])
+        ["Neo Sweden's Champion", "Four Survives", "Fairy of the Byston Well", "Gundam Mk-II Returns", "Minerva X",
+         "Roze and the Zeron", "Quess Comes Home"])
+    add("rosamia", stage("rosamia", 41, ARK, {15: 0}, in_stage=join(59) + setvar(15, 1)), ["Cyber Newtype"])
     add("ehrlich", stage("ehrlich", 123, ARK, at_end=join(29)), ["Together from Here On"])
     add("rish", stage("rish", 40, SELAIN, {14: 2}, in_stage=join(30)), ["Sigroon"])
     add("kurtz", stage("kurtz", 124, BRAD, {21: 0}, at_end=setvar(21, 1) + join(31) + setvar(21, 2)),
         ["Time to Settle It"])
     add("aisha", stage("aisha", 57, MANAMI, {13: 2}, at_end=join(32)), ["A Partner from the Stars"])
-    add("kyral", stage("kyral", 104, ARK, in_stage=join(10)), ["Mandala Gundam"])
-    # The second set. Gato in S49's end events, Schwarz's variable in S137's, units by their numbers
+    # Gato in S49's end events, Schwarz's variable in S137's, units by their numbers
     # (God Gundam H as a registered unit only checks the rule: in play it is Domon's morale).
     add("gato", stage("gato", 49, ARK, at_end=join(52)), ["Nightmare of Solomon"])
     add("schwarz", stage("schwarz", 137, ARK, at_end=setvar(46, 0)), ["The Shadow Lives"])
-    add("units", stage("units", 41, ARK, at_end=join(999, 323) + join(999, 79) + join(999, 2) + join(999, 121)),
-        ["Red Qubeley", "Neue Ziel", "Meikyo Shisui", "Endless Waltz"])
+    add("units", stage("units", 41, ARK, at_end=join(999, 323) + join(999, 2) + join(999, 121)),
+        ["Red Qubeley", "Meikyo Shisui", "Endless Waltz"])
     add("meteor", stage("meteor", 41, ARK, at_end=[x for u in (116, 121, 125, 129, 131) for x in join(999, u)]),
         ["Operation Meteor"])
-    add("full-tune", None, ["Full Tune"], after=[("unit-full", "")])
     add("ugly-duckling", None, ["Ugly Duckling"], after=[("unit-15", "")])
-    add("ace-bonus", None, ["Ace Bonus"], after=[("pilot-kills", "0014")])
-    add("veteran", None, ["Veteran"], after=[("pilot-level", "3C")])
-    add("war-chest", None, ["War Chest"], after=[(FUNDS, "002DC6C0")])
-    # GAME OVER through the debug interface's game_over (what 3D4C does), on a map that never wins.
-    add("game-over", stage("game-over", 20, ARK, win_turn=40), ["Mission Failed"], before=[("game-over", "")])
-    # Parts and kills, written in the intermission one at a time.
-    add("two-haros", None, ["Two Haros"], after=[(PARTS + 2 * 2, "02")])
-    add("new-z", None, ["Super Alloy New Z"], after=[(PARTS + 2 * 14, "01")])
-    add("every-part", None, ["Hangar Full of Parts"], after=[(PARTS + 2 * n, "01") for n in range(18) if n not in (2, 14)])
-    add("ace", None, ["Ace of Aces"], after=[("pilot-kills", "0064")])
     return c
 
 
@@ -189,19 +165,9 @@ def main() -> int:
         return int.from_bytes(bytes.fromhex(s.client.call("memory.read", address=address, size=size)["hex"]), "big")
 
     def write(address, hex_):
-        if address == "game-over":
-            s.client.call("game_over", timeout_ms=90000)
-            return
-        if address in ("pilot-kills", "pilot-level"):                   # the first pilot in the table
-            pilot = next((PILOTS + k * PILOT_SIZE for k in range(100) if word(PILOTS + k * PILOT_SIZE)), None)
-            if pilot is None:                                           # a stage that registered units alone
-                pilot = PILOTS
-                s.client.call("memory.write", address=pilot, hex="0100" + "0024")   # in use, Kamille (36)
-            address = pilot + (0x14 if address == "pilot-kills" else 5)
-        elif address in ("unit-full", "unit-15"):                       # the first unit's five levels
+        if address == "unit-15":                                        # the first unit's five levels
             unit = next(UNITS + k * UNIT_SIZE for k in range(140) if word(UNITS + k * UNIT_SIZE))
-            hex_ = f"{word(unit + 0x51) if address == 'unit-full' else 15:02x}" * 5
-            address = unit + 0x4C
+            address, hex_ = unit + 0x4C, "0F" * 5
         s.client.call("memory.write", address=address, hex=hex_)
 
     def press(name):
@@ -255,7 +221,7 @@ def main() -> int:
                     for address, hex_ in before:
                         write(address, hex_)
                     deadline = time.monotonic() + 240                       # win, the clear, the end event
-                    while name != "game-over":
+                    while True:
                         st = s.client.call("status")
                         if st["intermission_page"].get("visible") and time.monotonic() - started > 5:
                             break
