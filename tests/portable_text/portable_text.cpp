@@ -57,6 +57,18 @@ void run(const std::filesystem::path& cjk) {
     rejects([]{grapheme_ends(std::u16string(1,0xDC00));},"Unpaired low surrogate accepted");
     rejects([]{grapheme_ends(std::u16string(65537,u'a'));},"Text limit ignored");
     FontSet fonts({{cjk,0}});
+    // Three words fit on the first line, but the title can wrap two and two.
+    const double width=fonts.layout(u"Star Star Star ",22,1000,"en").lines().front().width+1;
+    const std::u16string title=u"Star Star Star Star";
+    const auto greedy=fonts.layout(title,22,width,"en");
+    const auto balanced=fonts.layout_balanced(title,22,width,"en");
+    check(greedy.lines().size()==2 && greedy.lines()[0].end==15,"Title fixture must leave one word");
+    check(balanced.lines().size()==2 && balanced.lines()[0].end==10,"Title should balance at a word boundary");
+    conservation(balanced,width);
+    const auto word=fonts.layout_balanced(u"StarStarStarStar",22,width,"en");
+    check(word.lines().front().emergency_break &&
+          word.lines().front().end==fonts.layout(word.text(),22,width,"en").lines().front().end,
+          "Balancing narrowed a forced word split");
     const auto empty=fonts.layout(u"",13,177,"zh-Hans");
     check(empty.lines().empty() && empty.pages(35).size()==1 && transparent(render(empty)),"Empty layout contract");
     const std::u16string mixed=u"中文和日本語：「これは長い会話です。」 English office e\u0301, 123.\r\n第二段：不要丢字。";

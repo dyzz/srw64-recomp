@@ -122,8 +122,10 @@ std::vector<FontSource> title_font_sources(const std::string& locale,int weight)
     const char* dir=std::getenv("SRW64_FONT_DIR");
     if(std::getenv("SRW64_TEXT_FONT") || !dir || !*dir)return sources;
     // Ma Shan Zheng has Simplified characters only: Traditional cards take Bakudai's brush
-    // (SRW64BrushTC, tools/content/build_title_fonts.py).
-    const auto path=utf8_path(dir)/(locale=="ja"?"SRW64ChapterTitle.ttf":locale=="zh-Hant"?"SRW64BrushTC.ttf":"MaShanZheng-Regular.ttf");
+    // (SRW64BrushTC, tools/content/build_title_fonts.py). Its Latin is cursive and hard to
+    // read, so English (and any other language on this chain) takes Protest Revolution.
+    const auto path=utf8_path(dir)/(locale=="ja"?"SRW64ChapterTitle.ttf":locale=="zh-Hant"?"SRW64BrushTC.ttf"
+                                    :locale.rfind("zh",0)==0?"MaShanZheng-Regular.ttf":"ProtestRevolution-Regular.ttf");
     if(std::filesystem::is_regular_file(path))sources.insert(sources.begin(),{path,0,0});
     return sources;
 }

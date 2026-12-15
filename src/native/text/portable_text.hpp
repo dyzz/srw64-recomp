@@ -88,6 +88,9 @@ public:
     explicit FontSet(const std::vector<FontSource>& sources);
     TextLayout layout(std::u16string text,double font_size,double width,
                       std::string locale="en") const;
+    // For short titles, narrow the paragraph without adding lines or splitting words.
+    TextLayout layout_balanced(const std::u16string& text,double font_size,double width,
+                               const std::string& locale) const;
     // Lines broken from the chosen page starts; pages() returns those pages.
     TextLayout layout(std::u16string text,double font_size,double width,
                       std::string locale,const PageStyle& style) const;

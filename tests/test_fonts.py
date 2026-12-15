@@ -38,6 +38,8 @@ class FontPackageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out = FONTS.prepare(Path(tmp) / "missing.zip", Path(tmp) / "fonts")
             self.assertTrue(FONTS.prepared(out))
+            for name in ("ProtestRevolution-Regular.ttf", "LICENSE-ProtestRevolution.txt"):
+                self.assertEqual((out / name).read_bytes(), (FONTS.MANIFEST.parent / name).read_bytes())
 
     @unittest.skipUnless(FONTS.ARCHIVE.is_file() and (ROOT / "content/fonts/SRW64Symbols.ttf").is_file(),
                          "Official HarmonyOS Sans archive required")

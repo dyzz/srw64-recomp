@@ -12,9 +12,13 @@ the host draws them natively, so each language gets a brush face:
   pieces of the neighbours are dropped, and the 24-row bitmap is upscaled and traced with
   potrace. One row is 1000/24 units, the bottom four sit under the baseline, and the
   advance is the cut width, so the original's proportional spacing comes back.
-- MaShanZheng-Regular.ttf (Chinese and English): Ma Shan Zheng (SIL OFL 1.1, no Reserved
+- MaShanZheng-Regular.ttf (Simplified Chinese): Ma Shan Zheng (SIL OFL 1.1, no Reserved
   Font Name), subset to the GB2312 level-1 hanzi, every Chinese chapter title, ASCII and
   the CJK punctuation. A title outside the subset falls back to HarmonyOS Sans.
+- ProtestRevolution-Regular.ttf (English and the other Latin-script languages): Protest
+  Revolution (SIL OFL 1.1, Octavio Pardo, no Reserved Font Name; github.com/google/fonts
+  ofl/protestrevolution), subset to ASCII, Latin-1 and the typographic punctuation. Ma Shan
+  Zheng's Latin is cursive and hard to read on the English cards (issue #33).
 - SRW64BrushTC.ttf (Traditional Chinese): Bakudai 1.49 (莫大毛筆, SIL OFL 1.1, Chun yu Yao,
   from Aoyagi Kouzan's brush face; github.com/max32002/bakudaifont, tw/Bakudai-Regular.ttf),
   subset the same way to the Big5 level-1 hanzi and every zh-Hant chapter title. Bakudai is
@@ -25,7 +29,7 @@ Needs numpy, scipy, potracer and fontTools (pip install numpy scipy potracer fon
 the built fonts are tracked, so this runs only when the cards or the titles change.
 
     python tools/content/build_title_fonts.py --mashanzheng /path/to/MaShanZheng-Regular.ttf \\
-        --bakudai /path/to/Bakudai-Regular.ttf
+        --bakudai /path/to/Bakudai-Regular.ttf --protest /path/to/ProtestRevolution-Regular.ttf
 """
 from __future__ import annotations
 
@@ -307,11 +311,19 @@ def build_traditional(source: Path, output: Path) -> int:
     return subset_font(source, output, text, rename="SRW64 Brush TC")
 
 
+def build_latin(source: Path, output: Path) -> int:
+    # The source omits the discretionary soft hyphen (U+00AD).
+    ascii_text = "".join(map(chr, range(0x20, 0x7F)))
+    latin1 = "".join(chr(code) for code in range(0xA0, 0x100) if code != 0xAD)
+    return subset_font(source, output, ascii_text + latin1 + "–—‘’“”…")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--rom", type=Path, default=ROOT / "rom.z64")
     parser.add_argument("--mashanzheng", type=Path, help="MaShanZheng-Regular.ttf from github.com/googlefonts/mashanzheng")
     parser.add_argument("--bakudai", type=Path, help="Bakudai-Regular.ttf, tag 1.49 of github.com/max32002/bakudaifont (tw/)")
+    parser.add_argument("--protest", type=Path, help="ProtestRevolution-Regular.ttf from github.com/google/fonts (ofl/protestrevolution)")
     parser.add_argument("--skip-japanese", action="store_true", help="leave SRW64ChapterTitle.ttf as it is")
     args = parser.parse_args()
     if not args.skip_japanese:
@@ -321,6 +333,8 @@ def main() -> int:
         print(f"MaShanZheng-Regular.ttf: {build_chinese(args.mashanzheng, FONTS / 'MaShanZheng-Regular.ttf')} characters")
     if args.bakudai:
         print(f"SRW64BrushTC.ttf: {build_traditional(args.bakudai, FONTS / 'SRW64BrushTC.ttf')} characters")
+    if args.protest:
+        print(f"ProtestRevolution-Regular.ttf: {build_latin(args.protest, FONTS / 'ProtestRevolution-Regular.ttf')} characters")
     return 0
 
 

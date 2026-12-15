@@ -2,7 +2,7 @@ Ma Shan Zheng (content/fonts/MaShanZheng-Regular.ttf)
 =====================================================
 
 Brush kaishu by Ma Shan Zheng, from https://github.com/googlefonts/mashanzheng.
-The Chinese and English chapter title cards use it.
+The Simplified Chinese chapter title cards use it.
 
 This font is a Modified Version of Ma Shan Zheng under the SIL Open Font License
 1.1 below (the font declares no Reserved Font Name): it keeps only the GB2312
