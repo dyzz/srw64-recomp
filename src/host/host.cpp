@@ -114,6 +114,7 @@
 #include "move_jump.hpp"
 #include "move_range.hpp"
 #include "enemy_cycle.hpp"
+#include "mouse.hpp"
 #include "settings_window.hpp"
 #include "debug_server.hpp"
 #include "debug_protocol.hpp"
@@ -374,6 +375,10 @@ bool get_input(int port, uint16_t* buttons, float* x, float* y) {
     if (vi < (live >> 16)) *buttons |= uint16_t(live);
     *x = *y = 0;
     srw64_keyboard_input(buttons, x, y);
+    // The mouse's clicks and wheel steps on the original's screens (mouse.hpp), as buttons.
+    if (srw64_rdram) *buttons |= srw64::mouse::buttons(srw64_rdram);
+    // Esc: B where there is something to cancel (mouse.hpp).
+    if (srw64_rdram) *buttons |= srw64::mouse::escape_buttons(srw64_rdram);
     if(srw64::battle_page::owns_input() || srw64::intermission_page::owns_input() || srw64::upgrade_page::owns_input() || srw64::parts_page::owns_input() || srw64::ability_page::owns_input() || srw64::swap_page::owns_input() || srw64::save_page::owns_input() || srw64::title_page::owns_input() || srw64::names::owns_input() || srw64::link_page::owns_input() || srw64::settings_window::owns_input())*x=*y=0;
     *buttons = srw64::settings_window::filter_input(*buttons, *buttons != 0);
     *buttons = srw64::names::input(*buttons);
@@ -866,6 +871,9 @@ static int run_host(int argc, char** argv) {
     srw64::move_jump::configure(output_dir);
     srw64::move_range::configure();
     srw64::enemy_cycle::configure(output_dir);
+    // The PC mouse on the original's screens (docs/design/mouse-controls.md).
+    srw64::mouse::configure(output_dir);
+    srw64_game_hooks.map_dispatch_before = srw64::mouse::map_step;
     srw64::intro::configure(output_dir);
     srw64_configure_audio(std::getenv("SRW64_AUDIO_OUTPUT") && std::string(std::getenv("SRW64_AUDIO_OUTPUT")) == "1", output_dir);
     cfg.gfx_callbacks.create_window = srw64_create_window;

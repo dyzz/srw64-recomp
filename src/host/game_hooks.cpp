@@ -385,6 +385,7 @@ void load_000AB160_func_801DFBD0(uint8_t* ram,recomp_context* ctx) {
     srw64::battle_animation_probe::map_step(ram,ctx);
     // With the animation off: a MISS for a missed attack, and a faster presentation.
     srw64::map_miss::map_step(ram,ctx);
+    if(srw64_game_hooks.map_dispatch_before)srw64_game_hooks.map_dispatch_before(ram,ctx);
     srw64_original_map_dispatch(ram,ctx);
 }
 void load_000AB160_func_801C8AB4(uint8_t* ram,recomp_context* ctx) {

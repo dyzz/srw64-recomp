@@ -38,6 +38,7 @@
 #include "frame_rate.hpp"
 #include "big_cores.hpp"
 #include "game_pause.hpp"
+#include "mouse.hpp"
 #include "game_speed.hpp"
 #include "wide_map.hpp"
 #include "notices.hpp"
@@ -298,7 +299,7 @@ json status(const json& params) {
         {"wide_map",{{"extra",wide_map::extra()},{"shown",wide_map::map_shown()},{"placed",wide_map::placed_draws()},{"map_width",wide_map::map_width_seen()},{"scroll_x",wide_map::scroll_seen()}}},
         {"rules",rules_state()},{"keys_held",key_list(keyboard().held())},
         {"intro",intro::state()},{"dialogue",dialogue_state(params.value("history",false))},{"choice",choice_state()},{"name_page",name_page()},
-        {"mini_stage",mini_stage::snapshot()},{"story_mod",story_mod::snapshot()},{"battle_page",battle_page::state()},{"link_page",link_page::state()},{"intermission_page",intermission_page::state()},{"upgrade_page",upgrade_page::state()},{"parts_page",parts_page::state()},{"ability_page",ability_page::state()},{"swap_page",swap_page::state()},{"save_page",save_page::state()},{"title_page",title_page::state()},{"battle_viewer",battle_viewer::state()},{"map_movie",map_movie_state()},{"move_jump",move_jump::state()},{"enemy_cycle",enemy_cycle::state()},{"quick_load",quick_load::state()},{"pad_held",pad().load()},{"ui_text",ui_text::state()},{"notices",notices::recent()}};
+        {"mini_stage",mini_stage::snapshot()},{"story_mod",story_mod::snapshot()},{"battle_page",battle_page::state()},{"link_page",link_page::state()},{"intermission_page",intermission_page::state()},{"upgrade_page",upgrade_page::state()},{"parts_page",parts_page::state()},{"ability_page",ability_page::state()},{"swap_page",swap_page::state()},{"save_page",save_page::state()},{"title_page",title_page::state()},{"battle_viewer",battle_viewer::state()},{"map_movie",map_movie_state()},{"move_jump",move_jump::state()},{"enemy_cycle",enemy_cycle::state()},{"quick_load",quick_load::state()},{"mouse",mouse::state()},{"pad_held",pad().load()},{"ui_text",ui_text::state()},{"notices",notices::recent()}};
     const auto window=on_window([] {
         return json{{"window",srw64_window_status()},{"locale",localization::catalog().locale},
                     {"settings_window",settings_window::visible()},{"ui",debug_ui::summary()},
@@ -602,6 +603,10 @@ json dispatch(const std::string& method,const json& params) {
         try{return srw64_window_control(params);}
         catch(const std::invalid_argument& error){throw RpcError(InvalidParams,error.what());}
     });
+    if(method=="mouse")return on_window([=] {
+        try{return srw64_mouse_inject(params);}
+        catch(const std::invalid_argument& error){throw RpcError(InvalidParams,error.what());}
+    });
     if(method=="wait_vi")return wait_vi(params);
     if(method=="game_over")return game_over(params);
     if(method=="victory")return victory(params);
@@ -675,7 +680,7 @@ json dispatch(const std::string& method,const json& params) {
     }
     if(method=="quit"){srw64_debug_quit();return {{"quitting",true}};}
     if(method=="methods")return {"status","keys","pad","buttons","screenshot","record.start","record.stop","ui.tree","ui.click","ui.key","ui.type",
-                                 "menu","ui.drop","settings","window","wait_vi","game_over","victory","mini_stage.load","choice.pick","choice.show","dialogue.show","title.return","title.reset","quote.force","memory.read","memory.write","viewer.start","file.read","file.remove",
+                                 "menu","ui.drop","settings","window","mouse","wait_vi","game_over","victory","mini_stage.load","choice.pick","choice.show","dialogue.show","title.return","title.reset","quote.force","memory.read","memory.write","viewer.start","file.read","file.remove",
                                  "quit","methods"};
     throw RpcError(MethodNotFound,"unknown method '"+method+"'");
 }

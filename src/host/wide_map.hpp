@@ -31,6 +31,9 @@ void end(uint8_t* rdram, int32_t cursor);
 // Where the view's x = 0 falls in the picture, in original pixels, while it is shown wide
 // (for the HD map, native_map.cpp); negative when the view is the centred 320.
 float view_offset();
+// Where the view's x = 0 falls in the picture this frame, in original pixels, whether or not
+// a draw is placed now (the mouse, mouse.cpp: a pointer on the picture to the map's screen).
+float view_left_now();
 
 // What a frame fills of the picture; graphics.cpp paints the rest black and keeps the
 // battle's 3D in the original's 4:3. By default a frame fills the whole picture (the world

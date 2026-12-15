@@ -41,6 +41,7 @@
 #include "presentation_settings.hpp"
 #include "library.hpp"
 #include "settings_window.hpp"
+#include "mouse.hpp"
 #include "debug_server.hpp"
 #include "web_link.hpp"
 #include "debug_ui.hpp"
@@ -2154,8 +2155,15 @@ void srw64_update_window(void*) {
             }
         }
 #ifdef SRW64_NATIVE_DIALOGUE
-        if(event.type!=SDL_QUIT && srw64::ui::event(event))continue;
+        // A key or a controller button takes the map cursor back from the mouse (mouse.hpp).
+        if((event.type==SDL_KEYDOWN && !event.key.repeat) || event.type==SDL_CONTROLLERBUTTONDOWN ||
+           (event.type==SDL_CONTROLLERAXISMOTION && std::abs(int(event.caxis.value))>16000))
+            srw64::mouse::other_input();
+        if(event.type==SDL_WINDOWEVENT)srw64::mouse::event(event,window);   // focus and leaving, whoever takes it
+        if(event.type!=SDL_QUIT && srw64::ui::event(event)){srw64::mouse::ui_took(event,window);continue;}
         if(srw64::settings::owns_input() && event.type!=SDL_QUIT && !(event.type==SDL_WINDOWEVENT && event.window.event==SDL_WINDOWEVENT_CLOSE))continue;
+        // What the shared UI left of the mouse goes to the original's screens.
+        if(srw64::mouse::event(event,window))continue;
 #endif
         if(!editing_name && event.type==SDL_KEYDOWN && event.key.keysym.sym==SDLK_F6 && !event.key.repeat &&
            SDL_GetKeyboardFocus()==window && !(event.key.keysym.mod & (KMOD_GUI|KMOD_ALT|KMOD_CTRL)))
@@ -2171,10 +2179,12 @@ void srw64_update_window(void*) {
 #endif
         const bool escape = !editing_name && event.type == SDL_KEYDOWN && event.key.keysym.sym == SDLK_ESCAPE && SDL_GetKeyboardFocus() == window;
 #ifdef SRW64_NATIVE_DIALOGUE
-        // Esc on the game picture asks first: players reached for it to back out of the
-        // original's menus and lost the game (2026-12-07). Our pages took it above.
+        // Esc on the game picture is the cancel button where the screen has something to
+        // cancel, and asks whether to quit only on the title (mouse.hpp escape_buttons;
+        // 2026-12-07 players reached for it to back out of the original's menus and lost the
+        // game, 2026-12-08 the user: Esc as cancel). Our pages took it above.
         if (escape) {
-            if (!event.key.repeat) srw64::ui::ask_quit();
+            if (!event.key.repeat) srw64::mouse::escape();
             continue;
         }
 #endif
@@ -2209,8 +2219,12 @@ void srw64_update_window(void*) {
         else if (key == srw64::debug::F5) srw64::dialogue::request_reload();
 #endif
         else if (key == srw64::debug::Escape) {
+#ifdef SRW64_NATIVE_DIALOGUE
+            srw64::mouse::escape();   // as the player's Esc; `quit` ends the game
+#else
             fprintf(stderr, "SRW64_WINDOW_QUIT event=debug vi=%llu\n", (unsigned long long)srw64_current_vi());
             ultramodern::quit();
+#endif
         }
     }
     const uint32_t virtual_keys = srw64::debug::keyboard().held();
@@ -2269,7 +2283,14 @@ void srw64_update_window(void*) {
     shot_held = shot_now;
     // Controller play hides the pointer; the mouse or touch screen brings it back.
     static int cursor=-1;
-    const int wanted=srw64::input::pad_hints ? SDL_DISABLE : SDL_ENABLE;
+    // A still pointer over the original's screens goes too, back as soon as it moves (mouse.hpp).
+#ifdef SRW64_NATIVE_DIALOGUE
+    const bool idle=srw64::mouse::pointer_idle();
+    srw64::mouse::update_pointer(window);
+#else
+    const bool idle=false;
+#endif
+    const int wanted=srw64::input::pad_hints || idle ? SDL_DISABLE : SDL_ENABLE;
     if(cursor!=wanted)SDL_ShowCursor(cursor=wanted);
     pad_state.store(buttons, std::memory_order_relaxed);
     keyboard_state.store(state | buttons, std::memory_order_relaxed);
@@ -2333,6 +2354,49 @@ nlohmann::json srw64_graphics_info() {
     }
     return info;
 #endif
+}
+
+nlohmann::json srw64_mouse_inject(const nlohmann::json& params) {
+    if (!window) throw std::runtime_error("the game window is not open yet");
+    static float last_x = 0, last_y = 0;
+    const std::string action = params.value("action", std::string("click"));
+    const float x = params.value("x", last_x), y = params.value("y", last_y);
+    const std::string name = params.value("button", std::string("left"));
+    const uint8_t button = name == "right" ? SDL_BUTTON_RIGHT : name == "middle" ? SDL_BUTTON_MIDDLE :
+                           name == "x1" ? SDL_BUTTON_X1 : name == "x2" ? SDL_BUTTON_X2 : SDL_BUTTON_LEFT;
+    if (action != "move" && action != "down" && action != "up" && action != "click" && action != "wheel")
+        throw std::invalid_argument("action must be move, down, up, click or wheel");
+    const Uint32 id = SDL_GetWindowID(window);
+    const auto move = [&] {
+        SDL_Event e{};
+        e.type = SDL_MOUSEMOTION; e.motion.windowID = id; e.motion.which = 0;
+        e.motion.x = int(std::lround(x)); e.motion.y = int(std::lround(y));
+        e.motion.xrel = int(std::lround(x - last_x)); e.motion.yrel = int(std::lround(y - last_y));
+        SDL_PushEvent(&e);
+        last_x = x; last_y = y;
+    };
+    const auto press = [&](bool down) {
+        SDL_Event e{};
+        e.type = down ? SDL_MOUSEBUTTONDOWN : SDL_MOUSEBUTTONUP; e.button.windowID = id; e.button.which = 0;
+        e.button.button = button; e.button.state = down ? SDL_PRESSED : SDL_RELEASED; e.button.clicks = 1;
+        e.button.x = int(std::lround(x)); e.button.y = int(std::lround(y));
+        SDL_PushEvent(&e);
+    };
+    if (params.contains("x") || params.contains("y") || action == "move") move();
+    if (action == "down" || action == "click") press(true);
+    if (action == "up" || action == "click") press(false);
+    if (action == "wheel") {
+        // `amount` up and down, `amount_x` sideways (right positive).
+        const float amount = params.value("amount", params.contains("amount_x") ? 0.f : 1.f), sideways = params.value("amount_x", 0.f);
+        SDL_Event e{};
+        e.type = SDL_MOUSEWHEEL; e.wheel.windowID = id; e.wheel.which = 0;
+        e.wheel.y = int(amount); e.wheel.x = int(sideways); e.wheel.direction = SDL_MOUSEWHEEL_NORMAL;
+#if SDL_VERSION_ATLEAST(2, 0, 18)
+        e.wheel.preciseY = amount; e.wheel.preciseX = sideways;
+#endif
+        SDL_PushEvent(&e);
+    }
+    return {{"delivery", "SDL events"}, {"action", action}, {"point", {x, y}}, {"button", name}};
 }
 
 nlohmann::json srw64_window_control(const nlohmann::json& params) {

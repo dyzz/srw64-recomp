@@ -181,6 +181,9 @@ struct SRW64GameHooks {
     // Tactical map idle (state 5, docs/native/enemy-cycle.md): 801C8B04 runs; true: the
     // host moved the cursor this frame and the original does not run.
     bool (*map_idle)(uint8_t*, recomp_context*){};
+    // The tactical map's per-frame dispatch (801DFBD0), before the original's: the mouse
+    // (mouse.hpp) puts the cursor where the pointer is and scrolls at the picture's edge.
+    void (*map_dispatch_before)(uint8_t*, recomp_context*){};
     // The player ended a battle animation early (battle_animation_probe.hpp): the MOD battle
     // voice fades with the picture (music.cpp battle_aborted).
     void (*battle_aborted)(){};

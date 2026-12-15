@@ -1681,6 +1681,10 @@ std::string controls_page() {
                 label("settings_touch_opacity_hidden")+"</p>","settings_touch_opacity_note");
         body+=settings_row("settings_touch_layout",button("touch-layout-open",label("settings_touch_layout_open")));
     }
+#if !defined(__ANDROID__) && !defined(__SWITCH__) && !defined(__vita__)
+    // The mouse on the original's screens (mouse.hpp); our pages take it either way.
+    body+=settings_choice("settings_mouse","mouse",{"on","off"},settings::mouse_controls()?"on":"off");
+#endif
     const auto pad_name=srw64_pad_name();
     auto found=pad_name.empty()?label("controls_no_pad"):label("controls_detected");
     if(const auto at=found.find("{name}");at!=std::string::npos)found.replace(at,6,escape(pad_name));
@@ -4210,7 +4214,7 @@ void settings_sync() {
     report_export_poll();
 #endif
     const auto stamp=localization::catalog().locale+localization::catalog().revision+std::to_string(rules::active_fixes())+std::to_string(presentation::image_mode.requested())+settings::battle_ui_name(settings::battle_ui())+settings::ui_size_name(settings::ui_size())+std::to_string(settings::wide_picture())+std::to_string(settings::native_intermission_ui())+std::to_string(settings::unified_weapon_upgrades())+
-        std::to_string(settings::native_name_entry_ui())+std::to_string(settings::native_title_ui())+std::to_string(settings::hd_map_unit_icons())+std::to_string(settings::msaa())+std::to_string(settings::show_fps())+std::to_string(settings::fullscreen_on_launch())+settings::refresh_rate_name(settings::refresh_rate())+std::to_string(settings::game_speed_level())+std::to_string(settings::dialogue_hints_always())+std::to_string(settings::mod_music())+"/"+std::to_string(settings::mod_music_volume())+"/"+std::to_string(settings::mod_voice())+"/"+std::to_string(settings::mod_voice_volume())+"/"+settings::mod_voice_speed()+"/"+std::to_string(settings::mod_voice_wait())+"/"+std::to_string(settings::dialogue_font_size())+"/"+std::to_string(settings_page)+
+        std::to_string(settings::native_name_entry_ui())+std::to_string(settings::native_title_ui())+std::to_string(settings::hd_map_unit_icons())+std::to_string(settings::msaa())+std::to_string(settings::show_fps())+std::to_string(settings::fullscreen_on_launch())+settings::refresh_rate_name(settings::refresh_rate())+std::to_string(settings::game_speed_level())+std::to_string(settings::dialogue_hints_always())+std::to_string(settings::mouse_controls())+std::to_string(settings::mod_music())+"/"+std::to_string(settings::mod_music_volume())+"/"+std::to_string(settings::mod_voice())+"/"+std::to_string(settings::mod_voice_volume())+"/"+settings::mod_voice_speed()+"/"+std::to_string(settings::mod_voice_wait())+"/"+std::to_string(settings::dialogue_font_size())+"/"+std::to_string(settings_page)+
         std::to_string(presentation::image_mode.enabled())+[]{const auto f=settings::renderer_features();return std::to_string(f.interpolation)+std::to_string(f.msaa)+std::to_string(f.filters)+std::to_string(f.picture_scale)+std::to_string(settings::picture_scale());}()+std::to_string(settings::owns_input())+std::to_string(settings::failed())+window_stamp()+
         // The Controls page: bindings, a capture waiting, the controller and its icons.
         std::to_string(input::live_bindings().revision())+capture_prompt()+srw64_pad_name()+std::to_string(int(pad_family()))+
@@ -6584,6 +6588,7 @@ void choose(const std::string& id) {
         if(id.starts_with("speed:"))settings::set_game_speed_level(unsigned(id[6]-'0'));
         if(id.starts_with("dialogue-font:"))settings::set_dialogue_font_size(unsigned(std::stoul(id.substr(14))));
         if(id.starts_with("dialogue-hints:"))settings::set_dialogue_hints_always(id=="dialogue-hints:always");
+        if(id.starts_with("mouse:"))settings::set_mouse_controls(id=="mouse:on");
         if(id.starts_with("mod-music:"))settings::set_mod_music(id=="mod-music:on");
         if(id.starts_with("mod-music-volume:"))settings::set_mod_music_volume(unsigned(std::stoul(id.substr(17))));
         if(id.starts_with("mod-voice:"))settings::set_mod_voice(id=="mod-voice:on");
@@ -7708,6 +7713,20 @@ bool dispatch(SDL_Event& event) {
        (event.type==SDL_MOUSEMOTION && std::abs(event.motion.xrel)+std::abs(event.motion.yrel)>6))))set_pad_mode(false);
     if(event.type==SDL_MOUSEBUTTONDOWN || event.type==SDL_MOUSEWHEEL || (event.type==SDL_MOUSEMOTION && std::abs(event.motion.xrel)+std::abs(event.motion.yrel)>6))set_pointer_mode(true);
     else if(event.type==SDL_KEYDOWN && event.key.windowID)set_pointer_mode(false);
+    // A right click on our pages and the settings window goes back, as Esc does there
+    // (docs/design/mouse-controls.md §2), on its release; its press goes nowhere.
+    if((event.type==SDL_MOUSEBUTTONDOWN || event.type==SDL_MOUSEBUTTONUP) && event.button.button==SDL_BUTTON_RIGHT && !finger_mouse &&
+       (settings_open || names::request().visible || link_request.visible || battle_request.value("visible",false) || intermission_request.value("visible",false) ||
+        upgrade_request.value("visible",false) || parts_request.value("visible",false) || ability_request.value("visible",false) ||
+        swap_request.value("visible",false) || save_request.value("visible",false) || title_request.value("visible",false))) {
+        if(event.type==SDL_MOUSEBUTTONUP && !input.has_composition()) {
+            // No window: the pointer's hover look stays (a window key would turn it off).
+            SDL_Event back{};back.type=SDL_KEYDOWN;
+            back.key.keysym.sym=SDLK_ESCAPE;back.key.keysym.scancode=SDL_SCANCODE_ESCAPE;
+            dispatch(back);back.type=SDL_KEYUP;dispatch(back);
+        }
+        return true;
+    }
     if(input.event(event))return true;
     if(event.type==SDL_KEYDOWN && event.key.keysym.sym==SDLK_F7 && !input.has_composition() &&
        !(event.key.keysym.mod&(KMOD_GUI|KMOD_ALT|KMOD_CTRL|KMOD_SHIFT))){

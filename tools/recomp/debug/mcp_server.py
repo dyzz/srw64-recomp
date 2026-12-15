@@ -22,7 +22,7 @@ INSTRUCTIONS = """Drive the SRW64 native host (Marchwind64) for debugging. Start
 with attach.py; or a srw64ctl.py session), or srw64_launch to build and start a separate development session.
 Then read srw64_status and take srw64_screenshot. Two input layers:
 - srw64_keys: the classic game keyboard, fixed whatever the player bound (Z=A, X=B, Enter=START, arrows, E=R, Q=L,
-  I/K=C-up/down, WASD stick, F5 reload dialogue text, F6 images, F7 language, Esc quits). Goes through the same path as real keys,
+  I/K=C-up/down, WASD stick, F5 reload dialogue text, F6 images, F7 language, Esc as the player's Esc: B where there is something to cancel, else the quit question). Goes through the same path as real keys,
   window focus not required. Reading controls: E+Z fast-forward, E+Enter skip, I/K text size.
 - srw64_pad: a virtual controller (Steam Deck names; View opens the settings, L2/R2 are host keys).
 - srw64_ui_tree / srw64_click / srw64_type / srw64_ui_key / srw64_menu: the shared SDL/RmlUi UI that
@@ -78,6 +78,12 @@ TOOLS = [
          "modifiers": {"type": "array", "items": {"type": "string", "enum": ["cmd", "shift", "option", "control"]}}, "window": WINDOW}}},
     {"name": "srw64_menu", "description": "Press a menu bar item by title path, or list a menu (empty path lists the bar).",
      "inputSchema": {"type": "object", "properties": {"path": {"type": "array", "items": {"type": "string"}}}}},
+    {"name": "srw64_mouse", "description": "Real mouse events into the game window's SDL queue, as a player's mouse makes them: the mouse on the original's screens (map cursor, clicks, wheel; status.mouse) and right-click back on our pages. action move/down/up/click/wheel at x/y window points; button left/right/middle/x1/x2; amount = wheel steps, positive away from the player; amount_x = sideways steps, positive to the right (L / R on the original's pages).",
+     "inputSchema": {"type": "object", "properties": {
+         "action": {"type": "string", "enum": ["move", "down", "up", "click", "wheel"]},
+         "x": {"type": "number"}, "y": {"type": "number"},
+         "button": {"type": "string", "enum": ["left", "right", "middle", "x1", "x2"]},
+         "amount": {"type": "number"}, "amount_x": {"type": "number"}}}},
     {"name": "srw64_window", "description": "Resize the game window (640..2560 x 480..1600 points), bring it to the front (needed only to exercise physical-focus behaviour or real mouse events), or press its close button (the game then exits as a player closing the window would).",
      "inputSchema": {"type": "object", "properties": {"width": {"type": "integer"}, "height": {"type": "integer"}, "front": {"type": "boolean"},
          "close": {"type": "boolean"}}}},
@@ -193,6 +199,8 @@ class Server:
             return text(client.call("ui.key", **args))
         if name == "srw64_menu":
             return text(client.call("menu", **args))
+        if name == "srw64_mouse":
+            return text(client.call("mouse", **args))
         if name == "srw64_window":
             return text(client.call("window", **args))
         if name == "srw64_settings":

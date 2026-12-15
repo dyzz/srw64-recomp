@@ -9,6 +9,7 @@
 #include "json/json.hpp"
 #include <algorithm>
 #include <array>
+#include <chrono>
 #include <cmath>
 #include <cstdlib>
 #include <cstring>
@@ -42,6 +43,12 @@ std::ofstream log;
 std::mutex mutex;                       // the snapshot below, for the debug thread
 json snapshot = {{"select_vi", nullptr}, {"highlight_vi", nullptr}, {"active", false}, {"jumps", 0}};
 bool active = false;
+// A mouse wheel step round the rim lights the farthest squares for a second, as R held does
+// (docs/design/mouse-controls.md §7): until this steady-clock millisecond.
+int64_t wheel_lit_until = 0;
+int64_t clock_ms() {
+    return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
+}
 int32_t anchor[2]{};
 int size = kOriginalSize, centre = kOriginalCentre;   // the grid the range is on (move_range.hpp beyond 15)
 std::vector<int> farthest;              // cells, gy * size + gx
@@ -233,8 +240,9 @@ bool select(uint8_t* ram, recomp_context* ctx) {
 // After 801E4760 drew the range (primitive colour, one fill rectangle per square): the
 // farthest squares again in a warm colour that breathes, inside the same squares.
 void range_drawn(uint8_t* ram, uint32_t list) {
-    if (!active || farthest.empty()) return;
-    if (int8_t(read(ram, kState, 1)) != 0xC || read(ram, kSub, 1) != 0 || !(read(ram, kHeld, 2) & kR)) return;
+    const bool by_wheel = clock_ms() < wheel_lit_until, by_r = active && (read(ram, kHeld, 2) & kR);
+    if (!(by_r || by_wheel) || farthest.empty()) return;
+    if (int8_t(read(ram, kState, 1)) != 0xC || read(ram, kSub, 1) != 0) return;
     if (s32(ram, kAnchorX) != anchor[0] || s32(ram, kAnchorY) != anchor[1]) return;
     uint32_t dl = read(ram, list, 4);
     if (!valid(dl, uint32_t(8 * (1 + farthest.size())))) return;
@@ -254,6 +262,37 @@ void range_drawn(uint8_t* ram, uint32_t list) {
     std::lock_guard lock(mutex);
     snapshot["highlight_vi"] = srw64_current_vi();
 }
+}
+
+bool ring_step(uint8_t* ram, recomp_context* ctx, bool clockwise) {
+    // Shares the squares with R held: worked out again when the unit is another one, and
+    // never marks R active, so pressing R afterwards still begins as it always does.
+    if (!active || s32(ram, kAnchorX) != anchor[0] || s32(ram, kAnchorY) != anchor[1] || farthest.empty()) {
+        anchor[0] = s32(ram, kAnchorX); anchor[1] = s32(ram, kAnchorY);
+        find_farthest(ram);
+    }
+    if (farthest.empty()) return false;
+    // Round the unit by angle: the picture's y runs down, so a growing angle is clockwise.
+    auto rim = farthest;
+    const auto angle = [&](int cell) { return std::atan2(double(cell / size - centre), double(cell % size - centre)); };
+    std::sort(rim.begin(), rim.end(), [&](int a, int b) { return angle(a) < angle(b); });
+    const int at = cell_of(ram), count = int(rim.size());
+    int to = -1;
+    if (at >= 0 && is_farthest[at]) {
+        const int index = int(std::find(rim.begin(), rim.end(), at) - rim.begin());
+        to = rim[(index + (clockwise ? 1 : count - 1)) % count];
+    } else {
+        double best = 1e18;
+        for (const int cell : rim) {
+            const double dx = cell % size - (at < 0 ? centre : at % size), dy = cell / size - (at < 0 ? centre : at / size);
+            if (dx * dx + dy * dy < best) { best = dx * dx + dy * dy; to = cell; }
+        }
+    }
+    if (to < 0 || to == at) return false;
+    warp(ram, ctx, to);
+    wheel_lit_until = clock_ms() + 1000;
+    record({{"kind", "wheel"}, {"from", at}, {"to", to}, {"clockwise", clockwise}});
+    return true;
 }
 
 void configure(const std::filesystem::path& output) {

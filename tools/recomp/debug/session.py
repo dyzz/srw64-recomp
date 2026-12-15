@@ -32,7 +32,7 @@ EVENT_LOGS = {"dialogue": "dialogue-events.jsonl", "intro": "intro-events.jsonl"
               "script": "script-inject-events.jsonl", "mini_stage": "mini-stage-events.jsonl",
               "settings": "settings-window-events.jsonl", "refunds": "upgrade-refund-events.jsonl",
               "link": "link-events.jsonl", "intermission": "intermission-events.jsonl", "parts": "parts-page-events.jsonl", "ability": "ability-page-events.jsonl", "swap": "swap-page-events.jsonl", "save": "save-page-events.jsonl",
-              "unit_name": "unit-name-events.jsonl"}
+              "unit_name": "unit-name-events.jsonl", "mouse": "mouse-events.jsonl"}
 
 
 class HostError(RuntimeError):

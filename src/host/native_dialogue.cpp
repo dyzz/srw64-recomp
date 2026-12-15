@@ -30,6 +30,7 @@
 #include "json/json.hpp"
 #include "title_row.hpp"
 #include "battle_viewer.hpp"
+#include "mouse.hpp"
 #include <algorithm>
 #include <atomic>
 #include <ctime>
@@ -1021,7 +1022,9 @@ uint16_t input(uint16_t buttons) {
     if(pad&(1u<<17))stick|=Reader::DOWN;
     if(pad&(1u<<18))stick|=Reader::LEFT;
     if(pad&(1u<<19))stick|=Reader::RIGHT;
-    raw_buttons=uint16_t(buttons|stick|((pad&srw64::input::pad_r2)?(Reader::R|Reader::A):0));
+    // The mouse's left button held after a page turn reads as R2 (mouse.hpp).
+    const bool fast=(pad&srw64::input::pad_r2) || srw64::mouse::fast_forward();
+    raw_buttons=uint16_t(buttons|stick|(fast?(Reader::R|Reader::A):0));
     consumed_hold &= buttons;
     if(owns_input || script_skip::active())consumed_hold |= buttons & (Reader::A|Reader::B|Reader::START|Reader::UP|Reader::DOWN|Reader::L|Reader::R|Reader::BIGGER|Reader::SMALLER);
     return buttons & ~consumed_hold;

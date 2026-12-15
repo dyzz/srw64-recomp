@@ -20,7 +20,7 @@
 | 游戏接收的输入 | 玩家的来源 | 接口 |
 | --- | --- | --- |
 | 18 个游戏键（14 个 N64 按键对应的键与 WASD 摇杆） | SDL 键盘状态 | `keys`：按旧键盘表（`input::classic_keys`：Z＝A、X＝B、空格＝Z、IJKL＝C…）并入同一次键盘读取，不看玩家的绑定（玩家键盘默认是 PCSX2 布局），不需要窗口焦点 |
-| F6 画面、F8 迷你关卡、Esc 退出 | SDL 按键事件 | `keys`：虚拟按下沿经过与真实按键相同的姓名页、语言切换门控 |
+| F6 画面、F8 迷你关卡、Esc（能取消处＝B，否则问是否退出） | SDL 按键事件 | `keys`：虚拟按下沿经过与真实按键相同的姓名页、语言切换门控 |
 | F7 语言 | SDL 键盘事件，组字期间交给输入法 | `keys f7`：进入相同的 SDL 组字／repeat 门控 |
 | N64 手柄（绕过键盘层） | 无（诊断用） | `buttons` |
 | 主角选择页：四张卡片、←→、Enter／Z | SDL 鼠标与键盘 | `ui.click --text <主角全名>`（高亮后按继续或 Enter）、`ui.key right`／`return`；`status.name_page` 给出 `route` 与四个选项 |
@@ -39,7 +39,7 @@
 | 场间 データセーブ 页面：介质选择、存档栏、覆盖确认、Pak 提示 | RmlUi 页面 | `ui.click --id save:N`／`save-yes`／`save-no`，或 `keys`；`status.save_page`，等待条件 `save_page`，事件日志 `save` |
 | 共享设置：规则、预设、语言、画面、画面比例、界面大小、战前确认界面、场间画面、主角选择、标题菜单画面（分五页，按 id 点击会先翻到所在页） | RmlUi 页面 | `ui.click`／`ui.tree`／默认 `screenshot`；或用 `settings` 直接设定（`rules`／`images`／`aspect`（`auto`／`4:3`）／`locale`／`battle_ui`／`ui_size`／`intermission_ui`／`weapon_upgrade`（`unified`／`single`）／`name_entry_ui`／`title_ui`／`refresh_rate`（`original`／`60`／`display`）／`show_fps`（真假）／`game_speed`（1／2）） |
 | 游戏窗口：尺寸、前台、关闭按钮 | 窗口管理 | `window`（`width`/`height`、`front`、`close`） |
-| 正常退出 | Esc、关窗、⌘Q | `quit`，或 `keys escape`、`window close` |
+| 正常退出 | 关窗、⌘Q（Esc 先问） | `quit`，或 `window close` |
 
 `tests/test_debug_coverage.py` 静态核对这张表的前提，新增按键或方法时漏接接口会让测试失败：宿主读取的每个 SDL 扫描码都有同名虚拟键；F6/F8/Esc 有虚拟按下沿，F7 有对应虚拟键；`buttons` 的按钮表与输入编译器（`native_inputs.BUTTONS`）一致；MCP 工具描述的键名与宿主一致；每个宿主方法都有 MCP 工具。
 
@@ -100,7 +100,7 @@
 
 ## MCP 工具
 
-`srw64_launch`、`srw64_attach`、`srw64_status`、`srw64_keys`、`srw64_buttons`、`srw64_screenshot`（直接返回图片）、`srw64_record`（录一段带声音的 MP4，返回路径）、`srw64_record_start`／`srw64_record_stop`、`srw64_ui_tree`、`srw64_click`、`srw64_type`、`srw64_ui_key`、`srw64_menu`、`srw64_window`、`srw64_settings`、`srw64_mini_stage_load`、`srw64_memory`、`srw64_game_over`、`srw64_victory`、`srw64_wait`（`vi`、`dialogue_active`、`intro_active`、`name_page`、`link_page`、`intermission_page`、`battle_page`、`title_major`、`text`、`event`）、`srw64_events`（日志：`dialogue`、`intro`、`name`、`rules`、`images`、`control`、`script`、`mini_stage`、`settings`、`refunds`、`link`、`intermission`、`unit_name`）、`srw64_quit`。工具错误以 `isError` 返回，不会中断服务器。宿主不再定期截图或导出内存（2026-10-01 删掉了「完整诊断」：每两秒左右截一张整窗图、导出 8 MiB 内存，标题火焰会从 30 帧掉到 18）；要画面就用 `srw64_screenshot`，要一段过程就用录像。
+`srw64_launch`、`srw64_attach`、`srw64_status`、`srw64_keys`、`srw64_buttons`、`srw64_screenshot`（直接返回图片）、`srw64_record`（录一段带声音的 MP4，返回路径）、`srw64_record_start`／`srw64_record_stop`、`srw64_ui_tree`、`srw64_click`、`srw64_type`、`srw64_ui_key`、`srw64_menu`、`srw64_mouse`（真实鼠标事件，经 SDL 队列，原版画面的鼠标操作与我们页面的右键返回都能测）、`srw64_window`、`srw64_settings`、`srw64_mini_stage_load`、`srw64_memory`、`srw64_game_over`、`srw64_victory`、`srw64_wait`（`vi`、`dialogue_active`、`intro_active`、`name_page`、`link_page`、`intermission_page`、`battle_page`、`title_major`、`text`、`event`）、`srw64_events`（日志：`dialogue`、`intro`、`name`、`rules`、`images`、`control`、`script`、`mini_stage`、`settings`、`refunds`、`link`、`intermission`、`unit_name`）、`srw64_quit`。工具错误以 `isError` 返回，不会中断服务器。宿主不再定期截图或导出内存（2026-10-01 删掉了「完整诊断」：每两秒左右截一张整窗图、导出 8 MiB 内存，标题火焰会从 30 帧掉到 18）；要画面就用 `srw64_screenshot`，要一段过程就用录像。
 
 ## 连接方式
 

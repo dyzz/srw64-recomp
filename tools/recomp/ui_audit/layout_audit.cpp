@@ -119,6 +119,7 @@ RefreshRate rate_choice=RefreshRate::Original; RefreshRate refresh_rate(){return
 const char* refresh_rate_name(RefreshRate r){return r==RefreshRate::Original?"original":r==RefreshRate::Sixty?"60":"display";}
 RefreshRate refresh_rate_from(const std::string& n){return n=="original"?RefreshRate::Original:n=="60"?RefreshRate::Sixty:RefreshRate::Display;}
 bool hints_always=false; bool dialogue_hints_always(){return hints_always;} void set_dialogue_hints_always(bool v){hints_always=v;}
+bool mouse_on=true; bool mouse_controls(){return mouse_on;} void set_mouse_controls(bool v){mouse_on=v;}
 unsigned touch_alpha=100; unsigned touch_opacity(){return touch_alpha;}
 void set_touch_opacity(unsigned v){touch_alpha=std::clamp(v,0u,100u);}
 touch_pad::Customs touch_placed{}; touch_pad::Customs touch_customs(){return touch_placed;} void set_touch_customs(const touch_pad::Customs& v){touch_placed=v;}

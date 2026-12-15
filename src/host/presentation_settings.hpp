@@ -111,6 +111,10 @@ bool game_speed_double();    // any speed above 1
 // Saved as dialogue_hints, "auto" or "always".
 bool dialogue_hints_always();
 void set_dialogue_hints_always(bool always);
+// The mouse on the original's screens (mouse.hpp, docs/design/mouse-controls.md): on by
+// default; off, only our own pages take it. Saved as mouse_controls.
+bool mouse_controls();
+void set_mouse_controls(bool on);
 // MOD music (music.hpp): whether packages' songs replace the original's, and their volume
 // in percent. Both apply from the next song that starts.
 bool mod_music();

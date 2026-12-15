@@ -98,6 +98,7 @@ void end(uint8_t* rdram, int32_t cursor) {
     drawing_wide = false;
 }
 float view_offset() { return drawing_wide ? view_left : -1.f; }
+float view_left_now() { return view_left; }
 
 void mark_original() { frame_marks |= kOriginal; }
 namespace {

@@ -45,3 +45,8 @@ nlohmann::json srw64_graphics_info();
 // Window thread: resize ({width, height}), raise ({front: true}) and/or press the
 // close button ({close: true}) of the game window.
 nlohmann::json srw64_window_control(const nlohmann::json& params);
+// Window thread: real mouse events into SDL's queue, as a player's mouse makes them (the
+// mouse on the original's screens, mouse.hpp; and our pages): {action: "move" | "down" |
+// "up" | "click" | "wheel", x, y (window points), button: "left" | "right" | "middle" |
+// "x1" | "x2", amount (wheel steps, positive away from the player)}.
+nlohmann::json srw64_mouse_inject(const nlohmann::json& params);
