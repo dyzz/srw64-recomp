@@ -529,6 +529,25 @@ TextLayout FontSet::layout(std::u16string text,double pixels,double width,std::s
     Builder builder(*state_,*result,width);builder.prepare();builder.greedy();
     return TextLayout(std::move(result));
 }
+TextLayout FontSet::layout_balanced(const std::u16string& text,double pixels,double width,const std::string& locale) const {
+    auto best=layout(text,pixels,width,locale);
+    const auto count=best.lines().size();
+    const auto broken=[](const TextLine& line){return line.overflow || line.emergency_break;};
+    if(count<2 || std::any_of(best.lines().begin(),best.lines().end(),broken))return best;
+
+    // Search to within 0.07 units on a 280-wide card. Keep the actual successful
+    // layout so the final break positions need no extra shaping pass.
+    double low=0,high=width;
+    for(int step=0;step<12;++step) {
+        const double mid=(low+high)/2;
+        auto trial=layout(text,pixels,mid,locale);
+        if(trial.lines().size()==count && std::none_of(trial.lines().begin(),trial.lines().end(),broken)) {
+            best=std::move(trial);
+            high=mid;
+        } else low=mid;
+    }
+    return best;
+}
 FontSet::PagingTrace FontSet::trace(std::u16string text,double pixels,double width,std::string locale,const PageStyle& style) const {
     const auto paged=layout(text,pixels,width,locale,style);
     auto data=std::make_shared<TextLayout::Data>();data->fonts=state_;

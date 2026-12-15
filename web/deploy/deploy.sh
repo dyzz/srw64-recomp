@@ -128,27 +128,41 @@ if [ ! -s ~/.config/srw64/site-admin-token ]; then
   chmod 600 ~/.config/srw64/site-admin-token
 fi
 
-# The CDN keeps pages up to 10 minutes: the origin refreshes the whole site and waits for
-# the task (at most 5 minutes), then the CDN must hand back this release's deploy-id.txt.
+# The CDN keeps pages up to a week (s-maxage in nginx-srw64.conf): the origin refreshes every
+# top-level file and directory of this release and the last one, except /_astro/ (fingerprinted,
+# never changes under one name, so overseas nodes keep it instead of fetching it again across
+# the border), waits for the tasks (at most 5 minutes), then the CDN must hand back this
+# release's deploy-id.txt.
 if [ "${SRW64_DEPLOY_NO_CDN:-}" != 1 ]; then
-  if ssh -o ControlMaster=no -o ControlPath=none "$HOST" DOMAIN="$DOMAIN" bash -s <<'REMOTE'
+  if ssh -o ControlMaster=no -o ControlPath=none "$HOST" DOMAIN="$DOMAIN" OLD="$LINK" bash -s <<'REMOTE'
 set -euo pipefail
-OUT=$(aliyun cdn RefreshObjectCaches --ObjectType Directory --ObjectPath "https://$DOMAIN/" 2>&1) || { echo "$OUT" | tail -2 >&2; exit 1; }
-TASK=$(echo "$OUT" | grep -o '"RefreshTaskId": *"[0-9]*"' | grep -o '[0-9]*' | head -1)
-for i in $(seq 1 60); do
-  aliyun cdn DescribeRefreshTaskById --TaskId "$TASK" 2>/dev/null | grep -q '"Status": *"Complete"' && { echo "cdn refreshed"; exit 0; }
-  sleep 5
+NEW=$(readlink -f /srv/srw64/current)
+ENTRIES=$(for r in "$NEW" ${OLD:+"$OLD"}; do [ -d "$r/public" ] && (cd "$r/public" && for e in *; do [ -d "$e" ] && echo "$e/" || echo "$e"; done); done | sort -u | grep -vx '_astro/')
+DIRS=$(echo "$ENTRIES" | grep '/$' | sed "s|^|https://$DOMAIN/|")
+FILES=$( (echo "https://$DOMAIN/"; echo "$ENTRIES" | grep -v '/$' | sed "s|^|https://$DOMAIN/|") )
+TASKS=
+for kind in Directory File; do
+  [ $kind = Directory ] && PATHS=$DIRS || PATHS=$FILES
+  OUT=$(aliyun cdn RefreshObjectCaches --ObjectType $kind --ObjectPath "$PATHS" 2>&1) || { echo "$OUT" | tail -2 >&2; exit 1; }
+  TASKS="$TASKS $(echo "$OUT" | grep -o '"RefreshTaskId": *"[0-9,]*"' | grep -o '[0-9,]*' | head -1 | tr , ' ')"
 done
-echo "the CDN refresh task $TASK is still running" >&2
+for TASK in $TASKS; do
+  for i in $(seq 1 60); do
+    aliyun cdn DescribeRefreshTaskById --TaskId "$TASK" 2>/dev/null | grep -q '"Status": *"Complete"' && continue 2
+    sleep 5
+  done
+  echo "the CDN refresh task $TASK is still running" >&2; exit 1
+done
+echo "cdn refreshed ($(echo "$DIRS" | wc -l) directories, $(echo "$FILES" | wc -l) files)"
 REMOTE
   then
     for i in $(seq 1 12); do
       [ "$(curl -fsS "https://$DOMAIN/deploy-id.txt" 2>/dev/null)" = "$ID" ] && { echo "cdn serves $ID"; break; }
-      [ "$i" = 12 ] && echo "warning: the CDN still serves an older release; it catches up within 10 minutes" >&2
+      [ "$i" = 12 ] && echo "warning: the CDN still serves an older release; check https://$DOMAIN/deploy-id.txt again shortly" >&2
       sleep 5
     done
   else
-    echo "warning: the CDN was not refreshed; refresh https://$DOMAIN/ in the CDN console, or wait up to 10 minutes" >&2
+    echo "warning: the CDN was not refreshed and keeps old pages up to a week: refresh https://$DOMAIN/ in the CDN console" >&2
   fi
 fi
 # Search engines that share IndexNow hear which pages changed (web/scripts/indexnow.mjs);

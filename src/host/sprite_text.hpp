@@ -16,6 +16,8 @@ struct Style {
     // Over max_width a line is first narrowed horizontally down to this share of its width;
     // the size only drops when that is not enough.
     double condense_min = 1;
+    // Balance wrapped chapter titles within each explicit line, keeping the line count.
+    bool balance = false;
     float fill_top[3]{1, 1, 1}, fill_bottom[3]{1, 1, 1}, outline[3]{0, 0, 0};
     double outline_px = 1, outline_alpha = 1, shadow_px = 0, shadow_alpha = 0;
     // TextImage::origin: the top of the first line at the block's left, centre or right.

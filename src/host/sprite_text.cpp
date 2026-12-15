@@ -286,7 +286,7 @@ std::string record(const uint8_t* rdram, uint16_t id) {
 // Hash for cache keys: the style's numbers and the text.
 std::string style_key(const Style& s) {
     char buffer[160];
-    std::snprintf(buffer, sizeof buffer, "%d%d%d%d%d/%.2f/%.2f/%.3f/%.1f/%.1f/%.1f/%.2f/%.2f/%.2f/%.2f/%.2f", s.bold, s.center, s.title, s.banner, int(s.origin), s.size,
+    std::snprintf(buffer, sizeof buffer, "%d%d%d%d%d%d/%.2f/%.2f/%.3f/%.1f/%.1f/%.1f/%.2f/%.2f/%.2f/%.2f/%.2f", s.bold, s.center, s.title, s.banner, s.balance, int(s.origin), s.size,
                   s.min_size, s.pitch, s.width, s.max_width, s.max_height, s.outline_px, s.shadow_px, s.outline_alpha, s.shadow_alpha,
                   s.condense_min);
     return buffer;
@@ -323,7 +323,9 @@ sprites::TextImage render(const text::FontSet& set, const Style& style, const st
         bool overflow = false;
         for (const auto& paragraph : source) {
             if (paragraph.empty()) { lines.push_back({{}, 0, 0, true}); continue; }
-            auto layout = set.layout(paragraph, size, style.width > 0 ? style.width : 100000, locale);
+            const auto layout = style.balance && style.width > 0
+                ? set.layout_balanced(paragraph, size, style.width, locale)
+                : set.layout(paragraph, size, style.width > 0 ? style.width : 100000, locale);
             for (size_t i = 0; i < layout.lines().size(); ++i) {
                 const auto& line = layout.lines()[i];
                 overflow = overflow || line.overflow || (style.max_width > 0 && line.width * style.condense_min > style.max_width);
@@ -654,7 +656,7 @@ bool describe(const uint8_t* rdram, const sprites::SceneId& id, TextJob& job) {
         if (cjk) title = "\xE3\x80\x8C" + title + "\xE3\x80\x8D";   // 「」
         if (!part.empty()) title += "<BR>" + part;
         Style style = card_style(cjk ? 19 : 22);   // English larger (user, 2026-10-20); a tall title shrinks to the height
-        style.width = 280; style.max_height = 84;
+        style.width = 280; style.max_height = 84; style.balance = true;
         job_for(job, style, locale, title, "chapter-title");
         job.anchor = TextJob::Anchor::top;
         return true;
