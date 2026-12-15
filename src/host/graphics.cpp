@@ -1036,9 +1036,20 @@ private:
                rate == srw64::settings::RefreshRate::Sixty ? RT64::UserConfiguration::RefreshRate::Manual :
                                                               RT64::UserConfiguration::RefreshRate::Display;
     }
+    // While the game runs faster (game_speed.hpp) RT64 does not interpolate: 2x already shows
+    // 60 pictures a second, 3x and 4x 90 and 120, and the pictures in between take the GPU
+    // time the faster steps need (with "display" the 120 Hz Seeker ran 2x at 1x's 30 steps,
+    // each display list 26 ms). The setting comes back once the game has run at
+    // its own speed for a second, so the enemy phase's turns to the response page do not flap.
+    uint64_t hurried_until_vi = 0;
+    bool interpolation_paused() {
+        const uint64_t vi = srw64_current_vi();
+        if (srw64::game_speed::running.load()) hurried_until_vi = vi + 60;
+        return vi < hurried_until_vi;
+    }
     void apply_refresh_rate() {
         if (refresh_rate_fixed) return;
-        const auto wanted = refresh_rate_setting();
+        const auto wanted = interpolation_paused() ? RT64::UserConfiguration::RefreshRate::Original : refresh_rate_setting();
         if (app->userConfig.refreshRate == wanted) return;
         app->userConfig.refreshRate = wanted;
         app->updateUserConfig(false);

@@ -302,7 +302,7 @@
     "settings_refresh_display": "跟隨顯示器",
     "settings_refresh_original": "原版 30",
     "settings_refresh_60": "60",
-    "settings_refresh_note": "遊戲本身每秒 30 幀。 60 和跟隨顯示器會在兩幀之間補出中間畫面： 戰鬥動畫裡的機體、 世界地圖和標題文字會更順， 戰術地圖和選單還是 30 幀。 跟隨顯示器在高重新整理率螢幕上補得更多， 也更吃顯示卡。",
+    "settings_refresh_note": "遊戲本身每秒 30 幀。 60 和跟隨顯示器會在兩幀之間補出中間畫面： 戰鬥動畫裡的機體、 世界地圖和標題文字會更順， 戰術地圖和選單還是 30 幀。 跟隨顯示器在高重新整理率螢幕上補得更多， 也更吃顯示卡。 遊戲加速時不補。",
     "settings_speed": "遊戲速度",
     "settings_speed_1x": "原速",
     "settings_speed_2x": "2 倍速",

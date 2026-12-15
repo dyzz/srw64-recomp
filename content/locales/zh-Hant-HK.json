@@ -48,7 +48,7 @@
     "battle_skill_newtype": "新類型人",
     "battle_skill_getter_vision": "三一幻影",
     "settings_title_ui_note": "下一次打開畫面時生效。適用於讀取、選項、音樂鑑賞與卡拉OK模式。",
-    "settings_refresh_note": "遊戲本身每秒 30 幀。 60 和跟隨顯示器會在兩幀之間補出中間畫面： 戰鬥動畫裏的機體、 世界地圖和標題文字會更順， 戰術地圖和選單還是 30 幀。 跟隨顯示器在高刷新率屏幕上補得更多， 也更吃顯卡。",
+    "settings_refresh_note": "遊戲本身每秒 30 幀。 60 和跟隨顯示器會在兩幀之間補出中間畫面： 戰鬥動畫裏的機體、 世界地圖和標題文字會更順， 戰術地圖和選單還是 30 幀。 跟隨顯示器在高刷新率屏幕上補得更多， 也更吃顯卡。 遊戲加速時不補。",
     "settings_dialogue_font_size_note": "調整對白文字大小，立即生效並保留閲讀位置。預設 13。",
     "settings_mod_music_note": "已啓用的 MOD 包裏的歌曲替換原版曲目。 下一首歌開始時生效。",
     "settings_mod_voice_note": "已啓用的 MOD 包裏的配音在戰鬥台詞出現時播放。 下一句開始生效。",
