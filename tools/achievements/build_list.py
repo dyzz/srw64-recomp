@@ -238,8 +238,8 @@ def shot_down_with(weapon_number):
     return [hit(c) + destroyed(1 - c) + weapon(c, weapon_number) for c in (0, 1)]
 
 
-add("Overkill", "Deal 30,000 damage or more in one blow", 10, None, BATTLE_DONE,
-    [hit(c) + [f"{i16(CELL[c] + 0x14)}>=30000"] for c in (0, 1)])
+add("Overkill", "Deal 65,535 damage, the most one blow can count, in one blow", 25, None, BATTLE_DONE,
+    [hit(c) + [f"{i16(CELL[c] + 0x14)}=65535"] for c in (0, 1)])
 add("Sekiha Love Love Tenkyoken", "Shoot down an enemy with Sekiha Love Love Tenkyoken", 10, None, BATTLE_DONE, shot_down_with(1216))
 add("Shuffle Alliance", "Shoot down an enemy with the Shuffle Alliance Fist", 10, None, BATTLE_DONE, shot_down_with(1217))
 add("Final Dynamic Special", "Shoot down an enemy with the Final Dynamic Special", 10, None, BATTLE_DONE, shot_down_with(1225))

@@ -2,7 +2,7 @@
 
 2026-12-09 起，achievements 分支。RecompLauncher 的成就体系：成就列表由启动器托管（在 recompstore.com/hub 认领 `srw64-recomp` 后编写），游戏里只跑列表里的内存规则，把解锁通过本地管道告诉启动器。游戏本身不联网。
 
-**现行列表（2026-12-15）：42 条、520 分**，按 RetroAchievements 的规范精选，取舍见 [achievements-design.md](achievements-design.md) §9。
+**现行列表（2026-12-15）：42 条、535 分**，按 RetroAchievements 的规范精选，取舍见 [achievements-design.md](achievements-design.md) §9。
 §4–§6 是此前 53／69／79 条版本的实机记录，里面的标题、编号和条数以当时为准；留下的条目触发规则与那时逐字相同。
 
 ## 1. 库
@@ -151,6 +151,6 @@ Windows 测试树缺生成代码用的扫描中间产物，改 NATIVE_HOOKS 后�
 ## 7. 42 条版本的检查（2026-12-15）
 
 - 离线：`tests/test_achievements.py` 通过，42 条全部解析；假内存流程改成只覆盖留下的条目，正反例都有。
-- 实机脚本同步缩减：`check_live.py` 26 例、`check_battles.py` 11 例（去掉了 Counter Stop、自爆的例子）。**缩减后的脚本还没有在实机跑过**；规则没变，所以沿用 §4–§6 的实机结论。Shuffle Alliance 没有实机例子（要凑五台）。
+- 实机脚本同步缩减：`check_live.py` 26 例、`check_battles.py` 11 例（去掉了 Counter Stop、自爆的例子）。**缩减后的脚本还没有在实机跑过**；Overkill 从 30,000 改为 65,535，用的是原 Counter Stop 的规则；其余没变，所以沿用 §4–§6 的实机结论。Shuffle Alliance 没有实机例子（要凑五台）。
 - `achievement_kills.hpp` 的两个事件：`map_weapon_five` 由 Clean Sweep 使用；`self_destruct_kill` 代码还在，列表里没有条目使用。
 - 每条能否在正常游玩中达成：静态核查过，见 [achievements-design.md](achievements-design.md) §9.2。

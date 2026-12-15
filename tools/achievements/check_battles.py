@@ -10,7 +10,7 @@ confirmation page, and the page starts it. What the rules read is the participan
 
 The game settles an exchange before its confirmation page, so a case may fix the settled result
 there before starting it: the blow lands (the defender's +0x26 from MISS to a hit), the defender
-has 1 HP left (a kill), or the attacker's settled damage (+0x14) is 30,000. Those writes
+has 1 HP left (a kill), or the attacker's settled damage (+0x14) is 65,535. Those writes
 stand in for luck and levels; the table, the weapon, the payout and the timing are the game's.
 
     .venv/bin/python tools/achievements/check_battles.py [--only NAME ...]
@@ -94,7 +94,7 @@ def cases():
         ("tenryu", stage("tenryu", [ally(BRAD, x, y, level_offset=40), ally(KURTZ, x + 1, y, level_offset=40), enemy()]), 1219, "kill", False,
          {"Tenryu Mametsujin"}),
         # Damage the game settled, raised on the page.
-        ("overkill", stage("overkill", [ally(KOJI, x, y), enemy()]), None, 30000, False, {"Overkill"}),
+        ("overkill", stage("overkill", [ally(KOJI, x, y), enemy()]), None, 65535, False, {"Overkill"}),
         # Master Asia on S29 (the rule wants that stage): withdrawn as his 30% event does (3D46), then shot down.
         ("master-asia-withdraws", stage("master-asia-withdraws", [ally(KOJI, x, y), enemy(MASTER)], slot=29,
                                         extra=[{"op": "3D46", "args": [18, 0]}, {"op": "3D38", "args": [30]}]),
@@ -347,9 +347,9 @@ def main() -> int:
                     elif u8(defender + 0x26) == MISS or not u16(attacker + 0x14):
                         write(defender + 0x26, bytes([HIT]))
                         write(attacker + 0x14, max(1, p["attacker"]["damage"]).to_bytes(2, "big"))
-                    if fix == "kill":            # and under 30,000, or a lucky critical takes Overkill
+                    if fix == "kill":            # and under 65,535, so it never takes Overkill too
                         write(foe + 4, (1).to_bytes(2, "big"))
-                        write(attacker + 0x14, min(u16(attacker + 0x14), 29999).to_bytes(2, "big"))
+                        write(attacker + 0x14, min(u16(attacker + 0x14), 65534).to_bytes(2, "big"))
                     elif isinstance(fix, int):
                         write(attacker + 0x14, fix.to_bytes(2, "big"))
                     if bool(page()["animation"]) != animation:

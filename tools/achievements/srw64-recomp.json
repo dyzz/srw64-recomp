@@ -239,9 +239,9 @@
   {
    "id": 30,
    "title": "Overkill",
-   "description": "Deal 30,000 damage or more in one blow",
-   "points": 10,
-   "trigger": "0xH172eb0=24_0xH172eb2=10_O:d0xH172eb0!=24_d0xH172eb2!=10S0xI18b6e8<96_0xI18b6fc>0_0xH18b76a!=22_0xI18b6fc>=30000S0xI18b744<96_0xI18b758>0_0xH18b70e!=22_0xI18b758>=30000"
+   "description": "Deal 65,535 damage, the most one blow can count, in one blow",
+   "points": 25,
+   "trigger": "0xH172eb0=24_0xH172eb2=10_O:d0xH172eb0!=24_d0xH172eb2!=10S0xI18b6e8<96_0xI18b6fc>0_0xH18b76a!=22_0xI18b6fc=65535S0xI18b744<96_0xI18b758>0_0xH18b70e!=22_0xI18b758=65535"
   },
   {
    "id": 31,

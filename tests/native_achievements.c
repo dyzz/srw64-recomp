@@ -175,14 +175,14 @@ int main(int argc, char** argv) {
   /* Played: a Shuffle Alliance Fist that misses, then one for 12,000 that leaves the enemy standing. */
   BATTLE(0); SET(ours, theirs, 1217, 0, 0x16); BATTLE(1); PLAYED(); report("Shuffle Alliance misses");
   BATTLE(0); SET(ours, theirs, 1217, 12000, 0xFF); BATTLE(1); PLAYED(); report("Shuffle Alliance hits, the enemy stands");
-  /* An enemy deals 40,000 to us: not ours. Then the Final Dynamic Special for 30,000 shoots one down. */
+  /* An enemy deals 40,000 to us: not ours. Then the Final Dynamic Special for 65,535 shoots one down. */
   BATTLE(0); SET(theirs, ours, 100, 40000, 0xFF); BATTLE(1); PLAYED(); report("an enemy deals 40,000");
-  BATTLE(0); SET(ours, theirs, 100, 29999, 0xFF); BATTLE(1); PLAYED(); report("29,999 damage");
+  BATTLE(0); SET(ours, theirs, 100, 65534, 0xFF); BATTLE(1); PLAYED(); report("65,534 damage");
   /* Animations off: the 0x4B chain counts its own substates to 9, never passing 24/9, then 80, 24/10. */
 #define QUICK(sub) do { w8(0x172EB0, 0x4B); w8(0x172EB2, sub); frame(); } while (0)
-  BATTLE(0); SET(ours, theirs, 1225, 30000, 0xFF); w16(theirs + 4 - 0x80000000, 0); BATTLE(1);
+  BATTLE(0); SET(ours, theirs, 1225, 65535, 0xFF); w16(theirs + 4 - 0x80000000, 0); BATTLE(1);
   QUICK(3); QUICK(6); QUICK(9); WINDOW(); BATTLE(10); BATTLE(13);
-  report("Final Dynamic Special for 30,000");
+  report("Final Dynamic Special for 65,535");
   /* An enemy attacks and our counter with Tenryu Mametsujin shoots it down (cell 1 is ours). */
   w16(theirs + 4 - 0x80000000, 5000); BATTLE(0); SET(theirs, ours, 100, 3000, 0xFF);
   w16(CELL(1) + 0x14, 31000); w8(CELL(0) + 0x26, 0xFF); w16(gun + 2 - 0x80000000, 1219); w16(theirs + 4 - 0x80000000, 0);
