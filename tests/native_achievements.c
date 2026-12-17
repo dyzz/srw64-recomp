@@ -41,6 +41,22 @@ static void clear_stage(uint8_t scene) {
   w8(0x15DA02, 4); frame();
 }
 
+/* A fresh run as this protagonist: the runtime reset (every achievement can fire again), RDRAM as a new
+   game leaves it (variables 3, free records 0xFFFF), ten chapters cleared so "Sortie!" stays out. */
+static void fresh(uint16_t hero) {
+  rc_runtime_reset(&rt);
+  memset(ram, 0, sizeof ram); frame();
+  w8(0x15DA02, 7); frame();
+  memset(ram + 0x15E818, 0xFF, 0x34);
+  for (int k = 0; k < 140; k++) w16(0x16A210 + k * 0x54 + 2, 0xFFFF);
+  for (int k = 0; k < 100; k++) w16(0x172F40 + k * 0x4C + 2, 0xFFFF);
+  w16(0x1602EE, hero); w8(0x10F5EF, 10); w8(0x15DA02, 3); frame(); frame();
+}
+static void pilot(int k, uint16_t person) { w8(0x172F40 + k * 0x4C, 1); w16(0x172F40 + k * 0x4C + 2, person); }
+static void playing(uint8_t scene) { w8(0x15DA02, 3); w8(0x10F5F0, scene); w8(0x10F5F1, scene); frame(); frame(); }
+static void end_events(uint8_t scene) { w8(0x10F5F1, scene); w8(0x15DA02, 0x24); frame(); frame(); }
+enum { ARK = 0x3DD1, SELAIN = 0x3DD2, BRAD = 0x3DD3, MANAMI = 0x3DD4 };
+
 int main(int argc, char** argv) {
   FILE* f = fopen(argv[1], "rb"); fseek(f, 0, SEEK_END); long n = ftell(f); rewind(f);
   char* text = malloc(n + 1); fread(text, 1, n, f); text[n] = 0; fclose(f);
@@ -187,6 +203,11 @@ int main(int argc, char** argv) {
   w16(theirs + 4 - 0x80000000, 5000); BATTLE(0); SET(theirs, ours, 100, 3000, 0xFF);
   w16(CELL(1) + 0x14, 31000); w8(CELL(0) + 0x26, 0xFF); w16(gun + 2 - 0x80000000, 1219); w16(theirs + 4 - 0x80000000, 0);
   PLAYED(); report("countered with Tenryu Mametsujin");
+  /* Sekiha Love Love Tenkyoken and the Shuffle Alliance Fist, each shooting one down. */
+  w16(theirs + 4 - 0x80000000, 5000); BATTLE(0); SET(ours, theirs, 1216, 12000, 0xFF); w16(theirs + 4 - 0x80000000, 0);
+  BATTLE(1); PLAYED(); report("Love Love Tenkyoken shoots one down");
+  w16(theirs + 4 - 0x80000000, 5000); BATTLE(0); SET(ours, theirs, 1217, 12000, 0xFF); w16(theirs + 4 - 0x80000000, 0);
+  BATTLE(1); PLAYED(); report("Shuffle Alliance shoots one down");
   /* Master Asia in S29 (character status byte 0x15DE90 + 0x12: 1 on the map, 2 withdrawn, 0 shot down).
      He withdraws at 30%; in another run he is shot down, his unit record already cleared. */
   w8(0x10F5F1, 29); w8(0x15DE90 + 0x12, 1); frame();
@@ -195,5 +216,39 @@ int main(int argc, char** argv) {
   w8(0x15DE90 + 0x12, 0); w16(foe + 2 - 0x80000000, 0xFFFF); frame(); report("Master Asia shot down");
   w8(0x172EB0, 5); w8(0x172EB2, 0); frame();
   clear_stage(106); report("final stage (Ark)");
+
+  /* Every scene a stage achievement accepts, each in a run of its own; a stage outside them first. */
+  fresh(ARK); clear_stage(4); report("clear S4");
+  static const uint8_t scenes[] = {9, 14, 28, 30, 61, 45, 70, 138, 141, 101, 133, 134, 90, 102, 103, 82};
+  for (unsigned i = 0; i < sizeof scenes; i++) {
+    char name[32]; snprintf(name, sizeof name, "clear S%d alone", scenes[i]);
+    fresh(ARK); clear_stage(scenes[i]); report(name);
+  }
+
+  /* Rish: Selain, var14 == 2, in S40, S51 or S108, or at the end of S70. */
+  fresh(SELAIN); playing(40); setvar(14, 1); pilot(0, 30); frame(); report("Rish in S40, var14 1");
+  setvar(14, 2); frame(); report("Rish in S40, var14 2");
+  fresh(SELAIN); setvar(14, 2); playing(51); pilot(0, 30); frame(); report("Rish in S51");
+  fresh(SELAIN); setvar(14, 2); playing(108); pilot(0, 30); frame(); report("Rish in S108");
+  fresh(SELAIN); setvar(14, 2); playing(50); pilot(0, 30); frame(); report("Rish in S50");
+  end_events(70); report("Rish at the end of S70");
+  fresh(ARK); setvar(14, 2); playing(40); pilot(0, 30); frame(); report("Rish in S40 as Ark");
+  /* Aisha: Manami, var13 == 2, in S40 or S69, or in S57 (she is only registered in its end events). */
+  fresh(MANAMI); playing(40); setvar(13, 1); pilot(0, 32); frame(); report("Aisha in S40, var13 1");
+  setvar(13, 2); frame(); report("Aisha in S40, var13 2");
+  fresh(MANAMI); setvar(13, 2); playing(69); pilot(0, 32); frame(); report("Aisha in S69");
+  fresh(MANAMI); setvar(13, 2); playing(57); end_events(57); pilot(0, 32); frame(); report("Aisha at the end of S57");
+  fresh(SELAIN); setvar(13, 2); playing(40); pilot(0, 32); frame(); report("Aisha in S40 as Selain");
+  /* Ehrlich: Ark, at the end of S66 (S50 has him as our pilot for a while). */
+  fresh(ARK); playing(50); pilot(0, 29); frame(); report("Ehrlich in S50");
+  end_events(66); report("Ehrlich at the end of S66");
+  /* The plain recruits, one at a time. */
+  fresh(ARK); playing(41);
+  pilot(0, 9); frame(); report("Allenby joins");
+  pilot(1, 56); frame(); report("Four joins");
+  pilot(2, 182); frame(); report("Silky joins");
+  /* Emma counts for the super protagonists only. */
+  pilot(3, 53); frame(); report("Emma joins Ark");
+  fresh(BRAD); playing(16); pilot(0, 53); frame(); report("Emma joins Brad");
   return ok == total && lr == RC_OK && pr == RC_OK ? 0 : 1;
 }

@@ -150,7 +150,10 @@ Windows 测试树缺生成代码用的扫描中间产物，改 NATIVE_HOOKS 后�
 
 ## 7. 42 条版本的检查（2026-12-15）
 
-- 离线：`tests/test_achievements.py` 通过，42 条全部解析；假内存流程改成只覆盖留下的条目，正反例都有。
+- 离线：`tests/test_achievements.py` 通过，42 条全部解析。12-17 补齐后，除 Clean Sweep（宿主事件，离线测不到）外 41 条都有正例：
+  多路线的过关成就每个等价关各自从干净状态测一次（另测一个不在表里的关不解锁）；リッシュ、アイシャ 的每个入队时机，
+  以及变量不对、主角不对、S50 临时在表里的反例；エマ 真实系主角不解锁；石破ラブラブ天驚拳、シャッフル同盟拳 击坠。
+  假内存只验证规则读的地址与比较，不验证游戏何时写这些值。
 - 实机脚本同步缩减：`check_live.py` 26 例、`check_battles.py` 11 例（去掉了 Counter Stop、自爆的例子）。**缩减后的脚本还没有在实机跑过**；Overkill 从 30,000 改为 65,535，用的是原 Counter Stop 的规则；其余没变，所以沿用 §4–§6 的实机结论。Shuffle Alliance 没有实机例子（要凑五台）。
 - `achievement_kills.hpp` 的两个事件：`map_weapon_five` 由 Clean Sweep 使用；`self_destruct_kill` 代码还在，列表里没有条目使用。
 - 每条能否在正常游玩中达成：静态核查过，见 [achievements-design.md](achievements-design.md) §9.2。
