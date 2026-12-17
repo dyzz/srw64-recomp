@@ -9,7 +9,7 @@
    "id": 1,
    "title": "Sortie!",
    "description": "Clear the first stage with any protagonist",
-   "points": 2,
+   "points": 5,
    "type": "progression",
    "trigger": "d0xH15da02!=36_0xH15da02=36_0xH10f5ef=1"
   },
@@ -17,7 +17,7 @@
    "id": 2,
    "title": "The Two Halves Meet",
    "description": "Clear \"The Magnificent Le Cain\" or \"Fearless! Le Cain's Challenge\"",
-   "points": 3,
+   "points": 5,
    "type": "progression",
    "trigger": "d0xH15da02!=36_0xH15da02=36S0xH10f5f1=14S0xH10f5f1=9"
   },

@@ -108,9 +108,9 @@ def stage(title, description, points, scenes, kind="progression", extra=()):
 # the 2 and the 3 (the user's choice, 2026-12-15) have to be cleared with it when the list goes in.
 
 # Story progression: every milestone accepts the equivalent stage of each route.
-add("Sortie!", "Clear the first stage with any protagonist", 2, "progression",
+add("Sortie!", "Clear the first stage with any protagonist", 5, "progression",
     [f"d{h(MODE)}!=36", f"{h(MODE)}=36", f"{h(CHAPTER)}=1"])
-stage("The Two Halves Meet", 'Clear "The Magnificent Le Cain" or "Fearless! Le Cain\'s Challenge"', 3, [14, 9])
+stage("The Two Halves Meet", 'Clear "The Magnificent Le Cain" or "Fearless! Le Cain\'s Challenge"', 5, [14, 9])
 stage("Reunion with the Master", 'Clear "Reunion with My Master"', 5, [28])
 stage("Daybreak", 'Clear "Operation Daybreak"', 5, [30])
 stage("Turning Point", 'Clear "United Front", "Sortie into Turmoil" or "Return to the Battlefield"', 10, [61, 45, 70])
@@ -318,6 +318,6 @@ doc = {
 names = [a["title"] for a in A]
 assert all(len(a["description"]) <= 255 for a in A), "RetroAchievements' description limit"
 assert len(names) == len(set(names)), "duplicate titles"
-assert all(a["points"] in (1, 2, 3, 4, 5, 10, 25, 50) for a in A)
+assert all(a["points"] in (5, 10, 25, 50) for a in A)   # SPEC.md allows only these
 out.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(len(A), "achievements,", sum(a["points"] for a in A), "points,", out.stat().st_size, "bytes")
