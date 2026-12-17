@@ -47,6 +47,9 @@ OPENING = [{"op": "3DD0"}, {"op": "3D32", "args": [4]}, {"op": "3D4D"}, {"op": "
 KOJI, TETSUYA, DUKE, RYOMA = "001e93fc", "001ea35c", "001ff428", "001e8054"
 DOMON, RAIN, BRAD, KURTZ = "001f0814", "001fc618", "001e5128", "001e5144"
 GUNCANNON, MASTER = "001e3fe0", "001eb85c"
+MAXTER, ROSE, DRAGON, BOLT = "001f0600", "001f0638", "001f061c", "001f0654"   # チボデー ジョルジュ サイ・サイシー アルゴ
+DOMON_PERSON, GOD, GOD_H = 4, 1, 2
+MORALE = {"meikyo": {DOMON_PERSON: 129}}   # person → morale after the stage loads (the rest get 150)
 HEERO = "001e6700"                   # ヒイロ in the Wing Gundam: バスターライフル MAP (478)
 BUSTER_MAP = 478
 ENEMY_ROSTER = 0x8015E100 + 0x258    # 0x14 an entry, +0xC the unit record (+4 HP)
@@ -92,6 +95,15 @@ def cases():
         ("sekiha", stage("sekiha", [ally(DOMON, x, y, unit=2), ally(RAIN, x + 1, y), enemy()],
                          extra=[{"op": "3D6F", "args": [19]}]), 1216, "kill", False,
          {"Sekiha Love Love Tenkyoken", "Meikyo Shisui", "Combination Attack"}),   # God Gundam H in the unit table
+        # Domon in the plain God Gundam at 129 morale: the kill takes him over 130, and the end of his
+        # action (801D61C8 → 801FF1BC → 801FEDF4) turns unit 1 into 2, Hyper Mode.
+        ("meikyo", stage("meikyo", [ally(DOMON, x, y), enemy()]), None, "kill", False, {"Meikyo Shisui"}),
+        # The five Shuffle Alliance units in their S forms and Hyper Mode, all joined up around the leader.
+        ("shuffle", stage("shuffle", [ally(DOMON, x, y, unit=GOD_H), ally(MAXTER, x + 1, y, unit=10),
+                                      ally(ROSE, x, y + 1, unit=12), ally(DRAGON, x + 1, y + 1, unit=14),
+                                      ally(BOLT, x + 2, y, unit=16), enemy()],
+                          extra=[{"op": "3D6F", "args": [19]}]), 1217, "kill", False,
+         {"Shuffle Alliance", "Meikyo Shisui", "Combination Attack"}),
         # Tenryu Mametsujin wants both pilots at level 35 or above.
         ("tenryu", stage("tenryu", [ally(BRAD, x, y, level_offset=40), ally(KURTZ, x + 1, y, level_offset=40), enemy()]), 1219, "kill", False,
          {"Tenryu Mametsujin", "Combination Attack"}),
@@ -228,6 +240,12 @@ def main() -> int:
             if u16(PILOTS + k * PILOT_SIZE + 2) != 0xFFFF and u8(PILOTS + k * PILOT_SIZE):
                 write(PILOTS + k * PILOT_SIZE + 0x20, (150).to_bytes(2, "big"))   # u16
 
+    def pilot_slot(person):
+        for k in range(100):
+            if u8(PILOTS + k * PILOT_SIZE) and u16(PILOTS + k * PILOT_SIZE + 2) == person:
+                return PILOTS + k * PILOT_SIZE
+        raise HostError(f"person {person} not in the pilot table")
+
     def attack(weapon):
         """Unit menu → 攻撃 → the weapon → the enemy on the left; returns the confirmation page."""
         cursor_on(*LEADER)
@@ -333,6 +351,14 @@ def main() -> int:
                     if not ok:
                         failures.append(name)
                     continue
+                watch = {}
+                for person, value in MORALE.get(name, {}).items():
+                    write(pilot_slot(person) + 0x20, value.to_bytes(2, "big"))
+                    watch[person] = pilot_slot(person)
+                if name == "meikyo":             # before the fight: the plain form, nothing unlocked
+                    early = unlocked(log.new())
+                    if early:
+                        raise HostError(f"unlocked before the fight: {sorted(early)}")
                 p = attack(weapon)
                 attacker, defender = CELLS, CELLS + CELL
                 picked = u16(u32(attacker + 8) + 2)
@@ -340,6 +366,8 @@ def main() -> int:
                     raise HostError(f"page has weapon {picked}, not {weapon}")
                 foe = u32(defender + 4)
                 settled = {"damage": u16(attacker + 0x14), "result": hex(u8(defender + 0x26)), "foe_hp": u16(foe + 4)}
+                if watch:                        # the form on the page, before the action ends
+                    settled["unit_before"] = u16(u32(attacker + 4) + 2)
                 if fix == "cancel":
                     buttons("b")
                     settled["trace"] = follow(defender, 20)
@@ -359,9 +387,14 @@ def main() -> int:
                     call("ui.click", id="battle-confirm")
                     settled["trace"] = follow(defender, 240 if animation else 90)
                 time.sleep(4)
+                if name == "meikyo":
+                    settled["morale"] = u16(watch[DOMON_PERSON] + 0x20)
+                    settled["unit"] = u16(u32(attacker + 4) + 2)
                 lines = log.new()
                 got = unlocked(lines)
                 expect = log.expected(expect); ok = got == expect
+                if name == "meikyo":             # and the form really changed at the end of the action
+                    ok = ok and settled["unit_before"] == GOD and settled["unit"] == GOD_H
                 print(f"{'OK  ' if ok else 'FAIL'} {name} ({time.monotonic() - started:.0f}s): {sorted(got)} {settled}"
                       + ("" if ok else f" expected {sorted(expect)}"), flush=True)
                 if not ok:

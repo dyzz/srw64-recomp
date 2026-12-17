@@ -111,8 +111,8 @@ PYTHONPATH=src:tools .venv/bin/python tools/achievements/check_live.py [--only �
   GAME OVER 用调试接口的 `game_over`（照 `3D4C` 走原版流程）在一张不会过关的地图上触发。难度规则：开 `upgrade-cap-break` 记
   「Casual (rules)」，只开 `inherit-hidden` 不记。`check_live.py` 新加 `--attach/--ssh/--remote-dir`：接另一台机器上的游戏，
   迷你关在本机编译后 scp 过去，日志用 ssh 读。
-- 还没有实机验证的：`casual("mods")`（没装带数值的包）；Meikyo Shisui 只验了地址（例子直接登记 2 号机体；实战里是 `801FEDF4`
-  就地改机体号，改的是不是机体表里这条记录要在地图上看一次）。
+- 还没有实机验证的：`casual("mods")`（没装带数值的包）；Meikyo Shisui 当时只验了地址（例子直接登记 2 号机体）；
+  12-17 已在地图上看过 `801FEDF4` 就地改的正是机体表那条记录（见下文补测）。
 - 列表 10.8 万字节（原 53 条按旧写法是 7.6 万字节规则）。最长的是 Full Tune、Operation Meteor、Endless Waltz，都是逐条扫 140 个机体记录。hub 对大小有没有限制还不知道。
 
 ## 6. 战斗类（2026-12-14，79 条版本）
@@ -154,11 +154,15 @@ Windows 测试树缺生成代码用的扫描中间产物，改 NATIVE_HOOKS 后�
   多路线的过关成就每个等价关各自从干净状态测一次（另测一个不在表里的关不解锁）；リッシュ、アイシャ 的每个入队时机，
   以及变量不对、主角不对、S50 临时在表里的反例；エマ 真实系主角不解锁；石破ラブラブ天驚拳、シャッフル同盟拳 击坠。
   假内存只验证规则读的地址与比较，不验证游戏何时写这些值。
-- 实机脚本同步缩减：`check_live.py` 26 例、`check_battles.py` 11 例（去掉了 Counter Stop、自爆的例子）。
+- 实机脚本同步缩减：`check_live.py` 26 例、`check_battles.py` 11 例（12-17 加到 13 例）（去掉了 Counter Stop、自爆的例子）。
 - **实机（2026-12-17，Windows 台式机，12-14 的程序＋定稿列表）**：测试模式载入 42 条、41 条内存规则在跑。同一个游戏进程里先跑
   `check_live.py` 26/26 通过，再跑 `check_battles.py` 10/11：sekiha 缺 Meikyo Shisui，因为前面的 units 用例已解锁过（一次运行每条只解锁一次）。
   重开游戏单独跑 sekiha，Sekiha、Meikyo Shisui、Combination Attack 三条都解锁，行为正确。两个脚本因此改为扣掉本进程已解锁的再比较
   （`Log.expected`），期望值按新进程写，用例顺序和 `--only` 都不再影响结果。
-  41 条在定稿列表上都实机解锁过，只缺 Shuffle Alliance（要凑五台）；Meikyo Shisui 仍是直接登记 2 号机体，战斗中变身没有实机看过。
+  当时 41 条在定稿列表上实机解锁过，缺 Shuffle Alliance；Meikyo Shisui 只是直接登记 2 号机体。
+- **补测（2026-12-17，同一台机器、同一程序）**：`check_battles.py` 加了两例，新进程 `--only meikyo shuffle` 2/2 通过。
+  meikyo：ドモン 坐普通ゴッドガンダム（1 号）、气力 129，击坠一台后气力 134，行动结束（24/13 后进状态 76）机体号变 2，
+  此时才解锁 Meikyo Shisui，战前没有解锁。shuffle：ゴッドガンダムH 与マックスターS／ローズS／ドラゴンS／ボルトS（10/12/14/16）
+  连成一片，攻击列表里有シャッフル同盟拳 1217，击坠解锁 Shuffle Alliance 与 Combination Attack。至此 42 条在定稿列表上都实机解锁过。
 - `achievement_kills.hpp` 的两个事件：`map_weapon_five` 由 Clean Sweep 使用；`self_destruct_kill` 代码还在，列表里没有条目使用。
 - 每条能否在正常游玩中达成：静态核查过，见 [achievements-design.md](achievements-design.md) §9.2。
