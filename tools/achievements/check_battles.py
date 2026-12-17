@@ -78,7 +78,9 @@ MAZINGERS = [ally(KOJI, x, y), ally(TETSUYA, x + 1, y), ally(DUKE, x, y + 1), al
 
 
 def cases():
-    """(name, stage, weapon to pick (None: the list's first), what to fix on the page, animation, expected)."""
+    """(name, stage, weapon to pick (None: the list's first), what to fix on the page, animation, expected).
+
+    Expected is what the case unlocks in a fresh game; what the game unlocked before is left out (Log.expected)."""
     return [
         # Opened and cancelled on the page: settled, never paid out.
         ("cancelled", stage("cancelled", MAZINGERS + [enemy()]), 1225, "cancel", False, set()),
@@ -86,13 +88,13 @@ def cases():
         ("dbf-miss", stage("dbf-miss", MAZINGERS[:2] + [enemy()]), 1222, "miss", False, set()),
         ("dbf-hit", stage("dbf-hit", MAZINGERS[:2] + [enemy()]), 1222, "hit", False, {"Combination Attack"}),
         # The named ones, each a kill: Final Dynamic Special with the animation playing.
-        ("fds", stage("fds", MAZINGERS + [enemy()]), 1225, "kill", True, {"Final Dynamic Special"}),
+        ("fds", stage("fds", MAZINGERS + [enemy()]), 1225, "kill", True, {"Final Dynamic Special", "Combination Attack"}),
         ("sekiha", stage("sekiha", [ally(DOMON, x, y, unit=2), ally(RAIN, x + 1, y), enemy()],
                          extra=[{"op": "3D6F", "args": [19]}]), 1216, "kill", False,
-         {"Sekiha Love Love Tenkyoken", "Meikyo Shisui"}),          # God Gundam H in the unit table
+         {"Sekiha Love Love Tenkyoken", "Meikyo Shisui", "Combination Attack"}),   # God Gundam H in the unit table
         # Tenryu Mametsujin wants both pilots at level 35 or above.
         ("tenryu", stage("tenryu", [ally(BRAD, x, y, level_offset=40), ally(KURTZ, x + 1, y, level_offset=40), enemy()]), 1219, "kill", False,
-         {"Tenryu Mametsujin"}),
+         {"Tenryu Mametsujin", "Combination Attack"}),
         # Damage the game settled, raised on the page.
         ("overkill", stage("overkill", [ally(KOJI, x, y), enemy()]), None, 65535, False, {"Overkill"}),
         # Master Asia on S29 (the rule wants that stage): withdrawn as his 30% event does (3D46), then shot down.
@@ -315,7 +317,7 @@ def main() -> int:
                 if fix == "none":                # the stage alone (its opening does the work)
                     time.sleep(4)
                     got = unlocked(log.new())
-                    ok = got == expect
+                    expect = log.expected(expect); ok = got == expect
                     print(f"{'OK  ' if ok else 'FAIL'} {name}: {sorted(got)} status {u8(0x8015DE90 + 18)}", flush=True)
                     if not ok:
                         failures.append(name)
@@ -325,7 +327,7 @@ def main() -> int:
                     trace = follow(CELLS + CELL, 120)
                     time.sleep(4)
                     got = unlocked(log.new())
-                    ok = got == expect
+                    expect = log.expected(expect); ok = got == expect
                     print(f"{'OK  ' if ok else 'FAIL'} {name} ({time.monotonic() - started:.0f}s): {sorted(got)} "
                           f"{[(a, b) for a, b, *_ in trace]}" + ("" if ok else f" expected {sorted(expect)}"), flush=True)
                     if not ok:
@@ -359,7 +361,7 @@ def main() -> int:
                 time.sleep(4)
                 lines = log.new()
                 got = unlocked(lines)
-                ok = got == expect
+                expect = log.expected(expect); ok = got == expect
                 print(f"{'OK  ' if ok else 'FAIL'} {name} ({time.monotonic() - started:.0f}s): {sorted(got)} {settled}"
                       + ("" if ok else f" expected {sorted(expect)}"), flush=True)
                 if not ok:

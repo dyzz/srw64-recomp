@@ -154,6 +154,11 @@ Windows 测试树缺生成代码用的扫描中间产物，改 NATIVE_HOOKS 后�
   多路线的过关成就每个等价关各自从干净状态测一次（另测一个不在表里的关不解锁）；リッシュ、アイシャ 的每个入队时机，
   以及变量不对、主角不对、S50 临时在表里的反例；エマ 真实系主角不解锁；石破ラブラブ天驚拳、シャッフル同盟拳 击坠。
   假内存只验证规则读的地址与比较，不验证游戏何时写这些值。
-- 实机脚本同步缩减：`check_live.py` 26 例、`check_battles.py` 11 例（去掉了 Counter Stop、自爆的例子）。**缩减后的脚本还没有在实机跑过**；Overkill 从 30,000 改为 65,535，用的是原 Counter Stop 的规则；其余没变，所以沿用 §4–§6 的实机结论。Shuffle Alliance 没有实机例子（要凑五台）。
+- 实机脚本同步缩减：`check_live.py` 26 例、`check_battles.py` 11 例（去掉了 Counter Stop、自爆的例子）。
+- **实机（2026-12-17，Windows 台式机，12-14 的程序＋定稿列表）**：测试模式载入 42 条、41 条内存规则在跑。同一个游戏进程里先跑
+  `check_live.py` 26/26 通过，再跑 `check_battles.py` 10/11：sekiha 缺 Meikyo Shisui，因为前面的 units 用例已解锁过（一次运行每条只解锁一次）。
+  重开游戏单独跑 sekiha，Sekiha、Meikyo Shisui、Combination Attack 三条都解锁，行为正确。两个脚本因此改为扣掉本进程已解锁的再比较
+  （`Log.expected`），期望值按新进程写，用例顺序和 `--only` 都不再影响结果。
+  41 条在定稿列表上都实机解锁过，只缺 Shuffle Alliance（要凑五台）；Meikyo Shisui 仍是直接登记 2 号机体，战斗中变身没有实机看过。
 - `achievement_kills.hpp` 的两个事件：`map_weapon_five` 由 Clean Sweep 使用；`self_destruct_kill` 代码还在，列表里没有条目使用。
 - 每条能否在正常游玩中达成：静态核查过，见 [achievements-design.md](achievements-design.md) §9.2。

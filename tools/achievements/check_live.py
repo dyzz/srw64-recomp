@@ -111,6 +111,9 @@ def cases():
 class Log:
     def __init__(self, path, ssh=None):
         self.path, self.ssh, self.seen = path, ssh, 0
+        # An achievement unlocks once a run: what this game already unlocked (an earlier case, or the
+        # other script on the same game) is not expected again, so cases pass in any order and with --only.
+        self.done, self.before = set(), set()
 
     def text(self) -> str:
         if self.ssh:
@@ -122,7 +125,12 @@ class Log:
     def new(self) -> list[str]:
         lines = self.text().splitlines()
         fresh, self.seen = lines[self.seen:], len(lines)
+        self.before = set(self.done)
+        self.done |= unlocked(fresh)
         return fresh
+
+    def expected(self, expect):
+        return set(expect) - self.before
 
 
 def unlocked(lines):
@@ -239,6 +247,7 @@ def main() -> int:
                 time.sleep(4)
                 lines = log.new()
                 got = unlocked(lines)
+                expect = log.expected(expect)
                 ok = got == expect
                 extra = [l for l in lines if "eaderboard" in l or "PROBLEM" in l]
                 print(f"{'OK  ' if ok else 'FAIL'} {name} ({time.monotonic() - started:.0f}s): {sorted(got)}"
