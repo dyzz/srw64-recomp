@@ -106,6 +106,7 @@
 #include "battle_spread.hpp"
 #include "page_pose_fit.hpp"
 #include "legacy.hpp"
+#include "achievements.hpp"
 #include "music.hpp"
 #include "voice_wait.hpp"
 #include "presentation_settings.hpp"
@@ -186,6 +187,7 @@ private:
 void on_init(uint8_t* rdram, recomp_context*) {
     srw64::app::boot_step("game init");
     srw64_rdram = rdram;
+    srw64::achievements::start(rdram);   // RecompLauncher's achievements (achievements.hpp)
     srw64::stall::start();
     srw64::state_probe::directory=output_dir;
     srw64::mini_stage::name_resolver()=[](const nlohmann::json& name,const std::string& package,bool unit) {
@@ -704,6 +706,7 @@ static int run_host(int argc, char** argv) {
         srw64::battle_page::frame(ram);  // a battle page the game left by a load (battle_page.hpp)
         srw64::enemy_pilot_page::mark_fought(ram);   // every enemy counts as fought (enemy_pilot_page.hpp)
         srw64::map_combo::frame(ram);    // the weapon page's combination lines go with the map (map_combo.hpp)
+        srw64::achievements::frame(ram); // the achievement list's rules (achievements.hpp)
     };
     srw64_game_hooks.map_space_begin = [](uint8_t* ram, int32_t cursor, uint32_t function, uint32_t slot, uint32_t sub) {
         if (ram[0x001027DB ^ 3] == 1) return false;
@@ -860,7 +863,12 @@ static int run_host(int argc, char** argv) {
     srw64::swap_page::configure(output_dir);
     srw64::cheats::configure(output_dir);
     srw64::save_store::configure(output_dir, initial_sram);
-    if (srw64::save_store::enabled()) srw64_game_hooks.sram_transfer = srw64::save_store::transfer;
+    // Every SRAM transfer: a save read back is a save load for the achievements, then the
+    // store answers its extended slots.
+    srw64_game_hooks.sram_transfer = [](uint8_t* ram, unsigned direction, uint32_t cart, uint32_t buffer, uint32_t length) {
+        srw64::achievements::sram_transfer(direction, cart, length);
+        return srw64::save_store::enabled() && srw64::save_store::transfer(ram, direction, cart, buffer, length);
+    };
     srw64::autosave::configure(output_dir);
     srw64::quick_load::configure(output_dir);
     srw64::legacy::configure(output_dir);

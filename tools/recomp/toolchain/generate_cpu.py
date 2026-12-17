@@ -39,6 +39,11 @@ NATIVE_HOOKS = {
     "load_000AB160_func_801F7204": "srw64_original_battle_defense",
     "load_000AB160_func_801F5B78": "srw64_original_battle_spare",
     "load_000AB160_func_801FB8B4": "srw64_original_map_round_push",
+    # Two achievements no memory rule can see (src/host/achievement_kills.hpp): the spirit
+    # 自爆, a MAP weapon's shot, and the shot-down step both call for each unit they destroy.
+    "load_000AB160_func_801D8110": "srw64_original_self_destruct",
+    "load_000AB160_func_801FE068": "srw64_original_map_weapon_settle",
+    "load_000AB160_func_801FF63C": "srw64_original_unit_shot_down",
     # The map's pilot page: an enemy's learned spirits and SP drawn over its ?????
     # (src/host/enemy_pilot_page.hpp).
     "load_000AB160_func_801E6C5C": "srw64_original_pilot_page",
