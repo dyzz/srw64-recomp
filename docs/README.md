@@ -189,6 +189,8 @@
 | [Steam Deck 键位与按键图标](design/steam-deck-controls.md) | 默认手柄模板下的全部键位、标题与场间的设置入口、设置界面分页改版、待定键位、自绘图标字体方案与验证计划 |
 | [文本单独更新](design/text-updates.md) | 台词、数据文本与界面文字脱离程序更新：所有版本共用一份全量清单（短 hash、只下载变了的文件）、官网 `latest.json` 的 `text` 段、游戏下载校验后叠在随包文本与玩家覆盖之间、「关于」页与随包文本开关、各平台 |
 | [振动设计方案](design/rumble.md) | 原版没有振动（振动包驱动没链接）；宿主直接用 SDL 振动，只在画面已有的冲击处短而轻地震，菜单与对白不震；触发点与各平台方案，仅方案、代码未动 |
+| [PC 鼠标操作](design/mouse-controls.md) | Windows／Mac／Linux 上只用鼠标玩完整个游戏：按场景决定左右键、滚轮与指针的含义，地图跟随与边缘卷动、MAP 武器瞄准、对白与战斗演出，检查脚本与进度 |
+| [成就](design/achievements.md)、[成就设计](design/achievements-design.md) | RecompLauncher 的成就体系：列表格式与内存规则、游戏内的判定与休闲模式条件、通知与启动器的通信；现行 42 条列表的取舍与此前的评审 |
 | [分阶段计划](design/recomp-plan.md)、[实施记录](design/recomp-progress.md) | recomp 基础方案、早期进度与可重跑探针 |
 | [同类项目比较](design/recomp-peer-comparison.md)、[原生增强规划](design/native-enhancements-plan.md) | 架构研究与增强方案 |
 | [扩展架构方案](design/native-extensibility-architecture.md) | 内容分层与语义接口，暂缓的外部 MOD 扩展 |
