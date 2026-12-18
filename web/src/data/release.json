@@ -1,64 +1,64 @@
 {
   "published": true,
-  "version": "0.5.4.1",
-  "tag": "v0.5.4.1",
-  "commit": "c48d5888a3672963bc0a13eee22176ed1cc2be2b",
-  "date": "2026-11-26",
-  "github": "https://github.com/dyzz/srw64-recomp/releases/tag/v0.5.4.1",
+  "version": "0.5.5",
+  "tag": "v0.5.5",
+  "commit": "51d471fe6d2124f5f8b70515440d12dc5f04016c",
+  "date": "2026-12-18",
+  "github": "https://github.com/dyzz/srw64-recomp/releases/tag/v0.5.5",
   "quark": "https://pan.quark.cn/s/f6cc81fbe688?pwd=mQx4",
   "baidu": "https://pan.baidu.com/s/1-8lTqekfXPAaDKN3cNYTdw?pwd=tt3b",
   "files": [
     {
       "platform": "macos",
-      "name": "Marchwind64-0.5.4.1-macos14-arm64.zip",
-      "bytes": 63618351,
-      "sha256": "5103f24c26a5ad60df3fbe9fb4ec385b471c1b81a40e3f9c32a58806a4fd3b20",
-      "url": "https://github.com/dyzz/srw64-recomp/releases/download/v0.5.4.1/Marchwind64-0.5.4.1-macos14-arm64.zip"
+      "name": "Marchwind64-0.5.5-macos14-arm64.zip",
+      "bytes": 66409545,
+      "sha256": "3a327c652a999b96debd7bd909c7db6635a1ca4950e93604141045a9aea02eaa",
+      "url": "https://github.com/dyzz/srw64-recomp/releases/download/v0.5.5/Marchwind64-0.5.5-macos14-arm64.zip"
     },
     {
       "platform": "linux",
-      "name": "Marchwind64-0.5.4.1-linux-x64.tar.gz",
-      "bytes": 68399643,
-      "sha256": "d421f121fb2a887a9a48c04da622325a71d1ef1cd0e46819eb09255412fd41fd",
-      "url": "https://github.com/dyzz/srw64-recomp/releases/download/v0.5.4.1/Marchwind64-0.5.4.1-linux-x64.tar.gz"
+      "name": "Marchwind64-0.5.5-linux-x64.tar.gz",
+      "bytes": 70797122,
+      "sha256": "521cf088cb378d721760759c48961fb57fd32ff78ef1a47938daab3c88429d99",
+      "url": "https://github.com/dyzz/srw64-recomp/releases/download/v0.5.5/Marchwind64-0.5.5-linux-x64.tar.gz"
     },
     {
       "platform": "windows",
-      "name": "Marchwind64-0.5.4.1-windows-x64.zip",
-      "bytes": 75629409,
-      "sha256": "adb69eb87c1dbe18f2c5fc4f61264ba7adff82b3660f6dcfd71e4d73381a665d",
-      "url": "https://github.com/dyzz/srw64-recomp/releases/download/v0.5.4.1/Marchwind64-0.5.4.1-windows-x64.zip"
+      "name": "Marchwind64-0.5.5-windows-x64.zip",
+      "bytes": 78388257,
+      "sha256": "0ac19115969e463844e39642ce3949bddafbe9a1b98e536bb1be11e035c1c5fb",
+      "url": "https://github.com/dyzz/srw64-recomp/releases/download/v0.5.5/Marchwind64-0.5.5-windows-x64.zip"
     },
     {
       "platform": "android",
-      "name": "Marchwind64-0.5.4.1-android-arm64.apk",
-      "bytes": 59426557,
-      "sha256": "e3c9a897883c97a52f9cf106b8fcfecbbac122cbdc7f6903513adb1c34eb95cc",
-      "url": "https://github.com/dyzz/srw64-recomp/releases/download/v0.5.4.1/Marchwind64-0.5.4.1-android-arm64.apk"
+      "name": "Marchwind64-0.5.5-android-arm64.apk",
+      "bytes": 62180418,
+      "sha256": "bdfae950991a6b6b809a5157598fa58618f0dc6e1d60ad6647c1e4eee756ff1e",
+      "url": "https://github.com/dyzz/srw64-recomp/releases/download/v0.5.5/Marchwind64-0.5.5-android-arm64.apk"
     },
     {
       "platform": "switch",
-      "name": "Marchwind64-0.5.4.1-switch.zip",
-      "bytes": 56021842,
-      "sha256": "c5e50f1f5e1b56800f3db6ad7d2b19278eb93fb47b1114d6a2d7accc379996e5",
-      "url": "https://github.com/dyzz/srw64-recomp/releases/download/v0.5.4.1/Marchwind64-0.5.4.1-switch.zip"
+      "name": "Marchwind64-0.5.5-switch.zip",
+      "bytes": 58824973,
+      "sha256": "d76912ce55cef1b5e6760758fd6f2a277a29d97ed280e4deaaa3d70119f2d70a",
+      "url": "https://github.com/dyzz/srw64-recomp/releases/download/v0.5.5/Marchwind64-0.5.5-switch.zip"
     }
   ],
   "hd": {
-    "version": "1.4",
-    "tag": "hd-1.4",
-    "content_sha256": "8861aa4d10ad227464950931d0b61b1bd7c6973731ce3aba098b682742743400",
-    "commit": "1d98743de9156ce6aa7a39b0f969b14aea2969b0",
-    "github": "https://github.com/dyzz/srw64-recomp/releases/tag/hd-1.4",
-    "name": "Marchwind64-HD-1.4.zip",
-    "bytes": 667123993,
-    "sha256": "bd91e846c47eacf883f6690971d282f257c6ab1ffb0891ed38765de77f667488",
-    "url": "https://github.com/dyzz/srw64-recomp/releases/download/hd-1.4/Marchwind64-HD-1.4.zip",
+    "version": "1.5",
+    "tag": "hd-1.5",
+    "content_sha256": "975c41ca49e380dd57017a6d9e778684059fb039be605b12a8c53f08e933f872",
+    "commit": "51d471fe6d2124f5f8b70515440d12dc5f04016c",
+    "github": "https://github.com/dyzz/srw64-recomp/releases/tag/hd-1.5",
+    "name": "Marchwind64-HD-1.5.zip",
+    "bytes": 672271408,
+    "sha256": "0d9253567fe50255f09f66ada0a82d968a5f3ae8f1515c2a7fce7ef494b704c0",
+    "url": "https://github.com/dyzz/srw64-recomp/releases/download/hd-1.5/Marchwind64-HD-1.5.zip",
     "switch": {
-      "name": "Marchwind64-HD-1.4-switch.zip",
-      "bytes": 1641398226,
-      "sha256": "dc91202744e46032c330dedb531bd01457634b9719c7a4b9c89e3f09faa5c61b",
-      "url": "https://github.com/dyzz/srw64-recomp/releases/download/hd-1.4/Marchwind64-HD-1.4-switch.zip"
+      "name": "Marchwind64-HD-1.5-switch.zip",
+      "bytes": 1652916698,
+      "sha256": "beca9d2d6835c1b6f6c2694937bf2d91d15a35e0d93474468ee1b566183302ac",
+      "url": "https://github.com/dyzz/srw64-recomp/releases/download/hd-1.5/Marchwind64-HD-1.5-switch.zip"
     }
   }
 }
