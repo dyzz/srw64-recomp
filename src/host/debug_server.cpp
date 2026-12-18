@@ -611,7 +611,14 @@ json dispatch(const std::string& method,const json& params) {
     if(method=="game_over")return game_over(params);
     if(method=="victory")return victory(params);
     if(method=="mini_stage.load") {
-        const auto name=mini_stage::load_file(params.at("path").get<std::string>());
+        // `route` 0-3 (Brad, Manami, Ark, Selain) in place of the stage's own; a stage names
+        // none plays as Ark.
+        std::optional<unsigned> route;
+        if(params.contains("route") && !params["route"].is_null()) {
+            if(!params["route"].is_number_unsigned() || params["route"].get<unsigned>()>3)throw RpcError(InvalidParams,"route must be 0-3 (Brad, Manami, Ark, Selain)");
+            route=params["route"].get<unsigned>();
+        }
+        const auto name=mini_stage::load_file(params.at("path").get<std::string>(),true,route);
         return {{"name",name},{"restart",mini_stage::snapshot().value("restarting",false)}};
     }
     if(method=="choice.pick")return choice_pick(params);

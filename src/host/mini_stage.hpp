@@ -46,8 +46,8 @@ struct Image {
     // Story set-up the direct entry supplies in place of the stages before this one
     // (docs/script/mini-stage.md, 直接进入): the protagonist route (0 Brad, 1 Manami, 2 Ark,
     // 3 Selain: the route variable 801602EE and both people's default names, which the
-    // skipped name page would set; without it the protagonist group's portraits are
-    // garbage), story variables (index, value 0-3) and the last choice (3DD9 + option - 1),
+    // skipped name page would set; a mini stage without one plays as Ark, since an unset
+    // route draws the protagonist group's portraits as garbage), story variables (index, value 0-3) and the last choice (3DD9 + option - 1),
     // written when the scene registers, before any event reads them.
     std::optional<unsigned> route;
     std::optional<unsigned> episode;
@@ -444,16 +444,20 @@ inline void direct_scene(uint8_t* ram) {
     // The route the name page would have set (801C69D0: 3DD3 Brad, 3DD4 Manami, 3DD1 Ark,
     // 3DD2 Selain; 801C2B9C derives the first scene from it as (value - 3DCF) mod 4, and the
     // portrait drawer 8008F970 maps the protagonist 25 and the partner 29 through it), and
-    // both people's default names. Without a route the variable stays as the reset left it.
+    // both people's default names. A mini stage that names none plays as Ark (2026-12-18:
+    // the choice window's protagonist portrait was garbage); a campaign without one keeps
+    // the variable as the reset left it.
+    std::optional<unsigned> route=s.image?s.image->route:std::nullopt;
+    if(!route && !info)route=2;
     bool names_written=false;
-    if(s.image && s.image->route)names_written=write_route(ram,*s.image->route);
+    if(route)names_written=write_route(ram,*route);
     // The script engine parked as at the end of an event (script_inject.hpp observe: PC 0,
     // state 0x80, no event running), so the new scene's opening starts as from the title. A
     // restart taken while the previous stage's end event still ran left its PC in place: the
     // registration went through, the engine kept waiting on the old event and the opening
     // never began (2026-11-02, a black screen in the scenario mode).
     park_script_engine(ram);
-    log({{"action","direct-entry"},{"scene",scene},{"route",s.image && s.image->route?nlohmann::json(*s.image->route):nlohmann::json()},{"names",names_written}});
+    log({{"action","direct-entry"},{"scene",scene},{"route",route?nlohmann::json(*route):nlohmann::json()},{"names",names_written}});
 }
 
 // A stage may replace the running one where the game is settled: the tactical map (modes
@@ -515,7 +519,8 @@ inline void park_script_engine(uint8_t* ram) {
 // message fit for a notice.
 // With enter=false the stage is only made ready: the title then offers it (a campaign
 // from the MOD manager waits for 開始 or a save to be loaded).
-inline std::string load_file(const std::filesystem::path& file,bool enter=true) {
+// `route` (0-3) overrides the stage's own protagonist (mini_stage.load's route).
+inline std::string load_file(const std::filesystem::path& file,bool enter=true,std::optional<unsigned> route={}) {
     const bool on_title=srw64::intro::title_major()==3;
     // Off the title the stage replaces the running one at the next frame boundary (a
     // direct entry from the map: no title, no restart of the game between two stages).
@@ -558,6 +563,7 @@ inline std::string load_file(const std::filesystem::path& file,bool enter=true) 
         lock.lock();
         s.stages.clear();campaign::set(std::nullopt);
         s.image=std::move(parsed);
+        if(route)s.image->route=*route;
     }
     s.bound.reset();s.active=s.ready=false;s.waiting_reason.clear();s.applied=0;
     s.armed=s.in_sequence=s.direct_done=false;s.skips=s.start_samples=0;

@@ -110,8 +110,8 @@ TOOLS = [
      "inputSchema": {"type": "object", "properties": {"text_id": {"type": "integer"}, "text_ids": {"type": "array", "items": {"type": "integer"}}, "slot": {"type": "string", "enum": ["attack", "hit"]}}}},
     {"name": "srw64_choice_pick", "description": "Answer the open choice box (3D44; srw64_status choice: options, text_id, cursor, phase): moves its cursor to the option index (from 0) and presses A. Fails while no choice is open or its window is not up yet.",
      "inputSchema": {"type": "object", "required": ["index"], "properties": {"index": {"type": "integer"}}}},
-    {"name": "srw64_mini_stage_load", "description": "Load a mini stage file (compiled image or source definition) at run time and enter it: from the title menu like dropping the file on the window, or from the tactical or world map, where it replaces the running stage at the next frame (no title, no restart). The image's route, story_vars and last_choice set the protagonist, story variables and the last choice before the opening runs.",
-     "inputSchema": {"type": "object", "required": ["path"], "properties": {"path": {"type": "string"}}}},
+    {"name": "srw64_mini_stage_load", "description": "Load a mini stage file (compiled image or source definition) at run time and enter it: from the title menu like dropping the file on the window, or from the tactical or world map, where it replaces the running stage at the next frame (no title, no restart). The image's route, story_vars and last_choice set the protagonist, story variables and the last choice before the opening runs; a stage without a route plays as Ark. route (0 Brad, 1 Manami, 2 Ark, 3 Selain) overrides the stage's own.",
+     "inputSchema": {"type": "object", "required": ["path"], "properties": {"path": {"type": "string"}, "route": {"type": "integer"}}}},
     {"name": "srw64_viewer_start", "description": "Start one battle animation in the Battle Viewer from the title (docs/design/battle-viewer.md): choice {attacker: {unit, pilot, ...}, defender: {unit, pilot, ...}, scene: [left, right], song} as the viewer page sends it, a side optionally with copilot (character number: Lawrence 24, Aisha 32, Cham 183...; the quotes conditioned on a co-pilot) (pilot is the character number and must be one with battle quotes, e.g. Domon is 4, not Bunny 5: a character without a voice part is refused, since its quote would never close), or raw writes [{side, offset, hex}] into the demo's participant records; optional song; route (0 Brad, 1 Manami, 2 Ark, 3 Selain) writes the route variable first so the protagonist's and partner's portraits draw (a fresh boot has none); record {width, fps, ffmpeg} records the animation alone (from its first to its last frame, black trimmed at both ends), finished by srw64_record_stop once battle_viewer.running is false. State is in srw64_status (battle_viewer).",
      "inputSchema": {"type": "object", "properties": {"choice": {"type": "object"}, "writes": {"type": "array", "items": {"type": "object"}}, "song": {"type": "integer"}, "route": {"type": "integer"}, "record": {"type": "object"}}}},
     {"name": "srw64_drop", "description": "Drop a file or folder on the game window (SDL_DROPFILE), as dragging it from the desktop does: a .srw64mod file or a MOD folder installs and opens the MOD manager (docs/design/mod-packages.md). The path is on the machine the game runs on.",
@@ -206,7 +206,7 @@ class Server:
         if name == "srw64_settings":
             return text(client.call("settings", **args))
         if name == "srw64_mini_stage_load":
-            return text(client.call("mini_stage.load", path=args["path"]))
+            return text(client.call("mini_stage.load", path=args["path"], **({"route": int(args["route"])} if args.get("route") is not None else {})))
         if name == "srw64_choice_pick":
             return text(client.call("choice.pick", index=int(args["index"])))
         if name == "srw64_choice_show":
