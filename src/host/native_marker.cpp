@@ -15,8 +15,8 @@
 #include "../gl/gl_api.hpp"
 #include "../gl/program_cache.hpp"
 #include "../gl/display_list.hpp"
-#include "hd_texture.hpp"
 #endif
+#include "hd_texture.hpp"
 #include "renderer_mode.hpp"
 #include "json/json.hpp"
 #include "stb/stb_image.h"
