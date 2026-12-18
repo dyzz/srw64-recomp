@@ -76,7 +76,7 @@ On Windows, macOS and Linux the whole game can now be played with the mouse.
 - Every other battle picture that can appear has its HD version too.
 - **Sandrock Custom's Beam Machine Gun firing pose** is a new picture, for the "EW keeps weapons" rule.
 - With HD 1.4 left in place the game shows no error, but none of these pictures.
-- **An HD pack with files missing no longer closes the game** before the title. The missing pictures show the original instead, and Settings → About says how many are missing: unzip the pack again and replace the whole `hd` folder.
+- **An HD pack with files missing no longer closes the game** before the title. The missing pictures show the original instead, and the title screen and Settings → About say how many are missing: unzip the pack again and replace the whole `hd` folder.
 
 ### Text
 
@@ -201,7 +201,7 @@ Windows、macOS、Linux 上，现在只用鼠标就能玩完整个游戏。
 - 其余可能出场的战斗画面也都有了 HD 版。
 - **沙漠特装型的光束机枪射击姿势**是新画的图，给「EW 保留武器」规则用。
 - HD 1.4 留在原处时游戏不会报错，但这些图都不会显示。
-- **HD 包缺文件时游戏不再在标题前闪退**。缺的图显示原版画面，「设置 › 关于」会告诉你缺了几张：重新解压 zip，并替换整个 `hd` 文件夹。
+- **HD 包缺文件时游戏不再在标题前闪退**。缺的图显示原版画面，标题画面和「设置 › 关于」会告诉你缺了几张：重新解压 zip，并替换整个 `hd` 文件夹。
 
 #### 文字
 
