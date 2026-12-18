@@ -4,6 +4,7 @@
 #include "rule_probe.hpp"
 #include "graphics.hpp"
 #include "input_mode.hpp"
+#include "mouse.hpp"
 #include "json/json.hpp"
 #include <cstdio>
 #include <cstdlib>
@@ -164,7 +165,8 @@ inline void step(uint8_t* ram,recomp_context* ctx) {
     // page (battle_page.cpp maps back to 0x4000), so holding it while confirming
     // stops the battle from starting at all.
     const uint32_t held=srw64_keyboard_state();
-    const bool ending=(held&(press_b|srw64::input::pad_r2))!=0;
+    // The mouse's right button and Esc reach the game as a B press, not held keys (mouse.hpp).
+    const bool ending=(held&(press_b|srw64::input::pad_r2))!=0 || srw64::mouse::take_battle_abort();
 
     // NOT the original Z-trigger + START path: that sets D_80225810, and the
     // abort branch at 801C97E4 calls 800A5138 and then selects game mode 7 or

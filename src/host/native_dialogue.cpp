@@ -53,6 +53,14 @@ constexpr uint32_t body_base=0xFBAB0, name_base=0x15CB00, stride=0x218;
 constexpr uint32_t transition_task=0x15E9C0, transition_left=0x15E9C8, transition_right=0x15ED88;
 std::recursive_mutex mutex;
 std::atomic<uint16_t> raw_buttons{};
+// Buttons pressed since the reader last looked (read_keys, once a drawn frame): a press shorter
+// than a frame's reads, the mouse's click (two reads, mouse.cpp) at 120 Hz, would otherwise
+// fall between two looks and never turn the page (2026-12-18 Windows: clicks after the first
+// were lost while Z turned every page).
+// Only a press of the last few VIs counts: one long before (a menu's A) must not turn the
+// first page of dialogue that opens later.
+std::atomic<uint16_t> tapped{};
+std::atomic<uint64_t> tapped_vi{};
 // The reading controls bar (settings dialogue_hints): shown until bar_until, a VI.
 // Shown 5 s when dialogue appears, 3 s again for a direction key or a change in how the
 // player reads; fades out over its last 0.3 s. Fast-forward and skip keep it up.
@@ -682,7 +690,7 @@ void service_locale(uint8_t* ram) {
 // The reader takes this frame's keys. The log gets each press and release of
 // fast-forward and each page the reader turns, with what was held.
 void read_keys() {
-    const uint16_t buttons=raw_buttons.load(),directions=Reader::UP|Reader::DOWN|Reader::LEFT|Reader::RIGHT;
+    const uint16_t taps=tapped.exchange(0),buttons=uint16_t(raw_buttons.load()|(srw64_current_vi()-tapped_vi.load()<=8?taps:0)),directions=Reader::UP|Reader::DOWN|Reader::LEFT|Reader::RIGHT;
     if(buttons&directions&~bar_buttons)show_bar(bar_again_vis);
     bar_buttons=buttons;
     const bool was_fast=reader.fast,was_pending=reader.pending,was_skip=reader.skipping;
@@ -1024,7 +1032,9 @@ uint16_t input(uint16_t buttons) {
     if(pad&(1u<<19))stick|=Reader::RIGHT;
     // The mouse's left button held after a page turn reads as R2 (mouse.hpp).
     const bool fast=(pad&srw64::input::pad_r2) || srw64::mouse::fast_forward();
-    raw_buttons=uint16_t(buttons|stick|(fast?(Reader::R|Reader::A):0));
+    const uint16_t now=uint16_t(buttons|stick|(fast?(Reader::R|Reader::A):0));
+    if(const uint16_t rising=uint16_t(now&~raw_buttons.load())) {tapped|=rising;tapped_vi=srw64_current_vi();}
+    raw_buttons=now;
     consumed_hold &= buttons;
     if(owns_input || script_skip::active())consumed_hold |= buttons & (Reader::A|Reader::B|Reader::START|Reader::UP|Reader::DOWN|Reader::L|Reader::R|Reader::BIGGER|Reader::SMALLER);
     return buttons & ~consumed_hold;

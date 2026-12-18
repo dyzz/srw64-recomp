@@ -20,6 +20,10 @@ Between them the picks stage (mouse-picks.json): a repair and a resupply of the 
 MAP weapons turned by the pointer (ゴラオン), aimed and asked again (GP02), around the unit and
 along a line; the windows of 地面 / 変形, of the map menu's settings and of 保存.
 
+Then the acceptance stage (mouse-acceptance.json): its opening's dialogue a click a page,
+and the story choice; in the third stage the battle animation ended by the right button
+and by Esc.
+
 Screenshots and mouse-checks.json go to the run directory. Run it only with the user's
 go-ahead: one run takes a few minutes and builds the host."""
 import json
@@ -407,6 +411,91 @@ click()
 check('saved-goes-on', until(lambda: state()[0] == 5), state())
 home()
 
+# The acceptance stage (mouse-acceptance.json): its opening's dialogue, every click a page
+# (2026-12-18 Windows: a click, two reads, fell between the reader's looks at 120 Hz), the
+# story choice by its row, then two battles ended by the right button and by Esc (both
+# reached the game as a B, which the animation never reads): those two in the third stage.
+image = s.run / 'mouse-acceptance-image.json'
+image.write_text(json.dumps(compile_stage(json.loads((ROOT / 'config/recomp/mini-stages/mouse-acceptance.json').read_text()))))
+s.client.call('mini_stage.load', path=str(image))
+
+
+def reading():
+    d = s.client.call('status')['dialogue']
+    box = (d.get('boxes') or [{}])[0]
+    return d, (box.get('text_id'), d.get('page_start'))
+
+
+until(lambda: reading()[1][0] == 23320 and not reading()[0].get('pending'), 60)
+mouse('move', x=640, y=300)
+turns = []
+for _ in range(12):
+    until(lambda: reading()[0]['revealed_utf16'] >= reading()[0]['page_end'])
+    time.sleep(.3)
+    before = reading()[1]
+    mouse('click')
+    time.sleep(1.3)
+    turns.append((before, reading()[1]))
+    if s.client.call('status')['choice'].get('active'):
+        break
+check('dialogue-every-click', all(a != b for a, b in turns), turns)
+CHOICE_WINDOW, CHOICE_BAR = OBJECTS + 0x21 * 0xC4, OBJECTS + 0x23 * 0xC4
+choice = lambda: s.client.call('status')['choice']
+until(lambda: choice().get('active'))
+first = f32(CHOICE_BAR + 4) - 15 * choice()['cursor']
+to_window = calibrate()
+point(f32(CHOICE_WINDOW) + f32(CHOICE_WINDOW + 12) / 2, first + 15 + 7)
+check('choice-hover', choice()['cursor'] == 1, choice())
+click()
+check('choice-click', not choice().get('active'), choice())
+until(lambda: state() == (5, 0) and u8(PHASE) == 1 and u8(ROSTER + 11 * 0x14) != 0, 60)
+time.sleep(6)
+to_window = calibrate()
+BATTLE_MODE = 0x8015DA02   # 2 while the animation plays
+
+
+def press_ui(name):
+    def find(node):
+        if isinstance(node, dict):
+            if node.get('id') == name:
+                return node
+            node = list(node.values())
+        if isinstance(node, list):
+            for child in node:
+                found = find(child)
+                if found:
+                    return found
+    x, y, w, h = find(s.client.call('ui.tree'))['frame']
+    mouse('move', x=x + w / 2, y=y + h / 2)
+    time.sleep(.4)
+    mouse('click')
+
+
+def attack(unit_at, to, foe, how):
+    home()
+    click_square(*unit_at, wait=1.4)
+    if to:
+        click(*menu_row(0), wait=1.3)
+        click_square(*to)
+        until(lambda: state()[0] == 0x3A, 15)
+    kinds = [u8(0x80227258 + 4 * k) for k in range(u8(0x80172ED4))]
+    click(*menu_row(kinds.index(ATTACK)), wait=1.3)
+    click(150, 0x2D + 8, wait=1.2)
+    click_square(*foe, wait=2.5)
+    press_ui('battle-confirm')
+    until(lambda: u8(BATTLE_MODE) == 2, 15)
+    time.sleep(3)
+    if how == 'right':
+        click(160, 120, 'right', wait=0)
+    else:
+        s.client.call('keys', press='escape', hold_ms=80)
+    sent = time.monotonic()
+    until(lambda: u8(BATTLE_MODE) != 2, 60)
+    check(f'battle-abort-{how}', time.monotonic() - sent < 6, round(time.monotonic() - sent, 1))
+    check(f'battle-abort-{how}-map', until(lambda: state() == (5, 0) and u8(BATTLE_MODE) == 3, 30), state())
+
+
+
 # The third stage.
 load('mouse', 12)
 
@@ -451,6 +540,12 @@ click_square(10, 8)
 until(lambda: state()[0] in (5, 8, 0x19), 20)
 hp = [struct.unpack('>H', mem(u + 4, 2))[0] for u in (second, third)]
 check('spirit-target', hp[0] == 900 and hp[1] > 900, hp)
+home()
+
+# The battle animation ended by the right button (ザンボット3 on the foe beside it) and by Esc
+# (ダンバイン moved up beside it).
+attack((12, 8), None, (12, 9), 'right')
+attack((10, 8), (11, 9), (12, 9), 'esc')
 home()
 
 # End the turn: いいえ goes back, はい ends it; then the mouse stays out of the enemy's phase.

@@ -59,6 +59,12 @@ void escape();
 // nothing, as the right button (2026-12-09 the user); only the title asks whether to quit.
 uint16_t escape_buttons(uint8_t* ram);
 
+// Game thread, each battle animation frame (battle_animation_probe.hpp): a right click or Esc
+// on the animation in the last half second, taken once. The animation's end reads the held
+// keys (X, B, R2), which the mouse's B and Esc's never reach (2026-12-18 Windows: a right
+// click left the battle playing on).
+bool take_battle_abort();
+
 // For the debug interface: the pointer, the queue, the last action.
 nlohmann::json state();
 }

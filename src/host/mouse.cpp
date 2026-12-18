@@ -185,6 +185,7 @@ int map_ring = 0;
 uint32_t followed = 0;             // `moves` when the cursor last followed
 int64_t edge_since = 0;
 uint64_t last_sound = 0;
+std::atomic<int64_t> battle_abort_at{0};   // a right click or Esc on the battle animation (take_battle_abort)
 int64_t click_menu_armed = 0;      // a click on the map pressed A: the menu it opens gets the pointer on its first row
 
 void start_press(const Keys& k, uint64_t from) {
@@ -416,6 +417,7 @@ uint16_t act_one(const Action& action, Scene scene, bool history) {
     }
     switch (scene) {
     case Scene::battle:   // left does nothing here (mouse-controls.md §4); right aborts the animation
+        if (action.kind == Kind::right) battle_abort_at = now_ms();
         return action.kind == Kind::right ? kB : 0;
     case Scene::title:
         return action.kind == Kind::left ? kStart : 0;
@@ -1089,6 +1091,11 @@ bool cancels(Scene scene, bool history) {
 
 void escape() { escape_due = true; }
 
+bool take_battle_abort() {
+    const int64_t at = battle_abort_at.exchange(0);
+    return at && now_ms() - at <= 500;
+}
+
 uint16_t escape_buttons(uint8_t* ram) {
     if (escape_reads > 0) return --escape_reads > 0 ? escape_key : 0;
     if (!escape_due.exchange(false) || !ram) return 0;
@@ -1096,6 +1103,7 @@ uint16_t escape_buttons(uint8_t* ram) {
     const Scene scene = classify(ram, history);
     const bool cancel = cancels(scene, history);
     record({{"kind", "escape"}, {"scene", name(scene)}, {"cancel", cancel}});
+    if (scene == Scene::battle) battle_abort_at = now_ms();
     if (cancel) {
         escape_reads = 2;
         return escape_key = scene == Scene::map_look ? kA : kB;
