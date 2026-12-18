@@ -14,7 +14,7 @@ has 1 HP left (a kill), or the attacker's settled damage (+0x14) is 65,535. Thos
 stand in for luck and levels; the table, the weapon, the payout and the timing are the game's.
 
     .venv/bin/python tools/achievements/check_battles.py [--only NAME ...]
-    check_battles.py --attach RUN --ssh Win --remote-dir 'D:\\srw64-ach\\live'
+    check_battles.py --attach RUN --ssh HOST --remote-dir 'D:\\path\\to\\live'
 """
 from __future__ import annotations
 

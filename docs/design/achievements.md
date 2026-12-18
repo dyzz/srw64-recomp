@@ -122,7 +122,7 @@ PYTHONPATH=src:tools .venv/bin/python tools/achievements/check_live.py [--only �
 ### 6.1 实机检查（`tools/achievements/check_battles.py`）
 
 ```
-check_battles.py --attach RUN --ssh Win --remote-dir 'D:\srw64-ach\live'
+check_battles.py --attach RUN --ssh HOST --remote-dir 'D:\path\to\live'
 ```
 
 做法和 `check_live.py` 一样（测试模式、迷你关、每例新解锁必须正好是预期），但每例真的打一场：我方几台站在一起、敌人在领队左边，
