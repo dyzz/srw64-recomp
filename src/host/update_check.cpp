@@ -1,5 +1,6 @@
 #include "update_check.hpp"
 #include "launcher_env.hpp"
+#include "hd_texture.hpp"
 #include "app/runtime.hpp"
 #include "steam_deck.hpp"
 #include "text_update.hpp"
@@ -244,6 +245,7 @@ Status status(std::string_view language) {
     if (const auto release = describe(s.latest, language)) status.latest = *release;
     status.hd.installed = s.hd_installed;
     status.hd.version = s.hd_version;
+    status.hd.missing = hd_texture::missing();
     if (const auto hd = s.latest.is_object() ? s.latest.value("hd", json()) : json();
         hd.is_object() && hd.contains("version") && hd["version"].is_string()) {
         status.hd.latest = hd["version"].get<std::string>();

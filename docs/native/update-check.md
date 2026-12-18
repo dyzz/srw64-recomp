@@ -24,6 +24,7 @@
 
 - **HTTP。** 安卓经 JNI 调 `SRW64Activity.httpGet`（`UpdateHttp.java`，`HttpURLConnection`，系统的 TLS 与证书），整个响应一次交回宿主再进 `Sink`，Java 侧上限 64 MB；`http_download` 的进度因此只在结束时报一次。Switch 静态链接 devkitPro 的 `switch-curl`，它的 TLS 走系统 SSL 服务（libnx `ssl`），用主机自带的证书，`curl_global_init` 自己初始化 nifm／ssl／csrng；代码与 Linux 共用，只是不 `dlopen`。
 - **权限。** 安卓清单加了 `android.permission.INTERNET`（普通权限，安装时授予、不弹框）：这是安卓包第一次能联网，发布说明要写明只读官网的 `latest.json`。
+- **HD 包缺文件（2026-12-17，#42）。** 清单里有、文件夹里没有的图片（或它旁边的透明通道 `.alpha.png`，缺了会画成不透明的方块）由 `hd_texture::present()` 计数并写 `SRW64_HD_MISSING <路径>`（前 5 张），那张图不登记，画面用原版的；头像、场间背景、标题与机体图、鉴赏缩略图、页面头像、战术地图都这样；世界地图模型（`native-models`）缺文件时只去掉那一个模型，殖民地动画帧缺了则带殖民地的地图整张用原版（`hd_texture::left_out()`，同一计数）。缺图时标题发一次通知（`update_notice_hd_incomplete`），「关于」页 HD 包一行多一句缺几张、请重新解压并替换整个 `hd`（`update_hd_incomplete`），问题报告写 `pictures missing`。0.5.4.1 及以前任何一处都抛异常、没人接，标题出现前就 abort（`0xE0535202`）。连 `hd.json` 或 `art/rt64.json` 都没有的文件夹仍在启动时报「incomplete or of another version」。
 - **HD 包行。** 安卓「关于」页原本就有「导入 HD 包」一行；有新版 HD 时这一行多「有新版 HD X」和「下载 HD 包」按钮，不另起一行。
 - **标题提示。** 触屏时标题左下角归虚拟摇杆，金色「新版本 X」不画；改为每次运行发一次通知（`update_notice`／`update_notice_hd`：「有新版本 X，见「设置 › 关于」」）。手柄、键盘时照旧。
 - **Switch 的 HD 包。** Switch 不设 `SRW64_ART_PACK`，HD 包由 `srw64_switch_hd_art()` 自己找（NRO 的 romfs，或 NRO 旁的 `hd/`）；`update::init` 在 Switch 上没有该变量时用它，读旁边的 `hd.json`（Switch 版 HD 包也带）。否则「关于」页永远显示「未安装」。

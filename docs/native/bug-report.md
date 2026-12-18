@@ -14,7 +14,7 @@
 
 | 文件 | 内容 |
 | --- | --- |
-| `report.json` | `srw64.bug-report.v1`：`system`（平台、系统版本与构建号、机型、处理器、核数、内存、是否 Steam Deck；Linux 另有发行版、内核、桌面与会话类型，Windows 有 RtlGetVersion 的版本号和是否 Wine，安卓有系统版本、SDK、厂商机型、芯片）；`game`（`frontend.cpp report_facts`：版本、语言、界面大小、原版／HD、HD 包是否装了与版本、宽屏、滤镜和框体的文件名、开着的规则修正与作弊、手柄名、触屏、掌机、调试接口、窗口尺寸、图形 API 与显卡名称／厂商／驱动／显存 `srw64_graphics_info`）；`files`（zip 里的其他文件） |
+| `report.json` | `srw64.bug-report.v1`：`system`（平台、系统版本与构建号、机型、处理器、核数、内存、是否 Steam Deck；Linux 另有发行版、内核、桌面与会话类型，Windows 有 RtlGetVersion 的版本号和是否 Wine，安卓有系统版本、SDK、厂商机型、芯片）；`game`（`frontend.cpp report_facts`：版本、语言、界面大小、原版／HD、HD 包是否装了、版本与缺几张图（`missing`）、宽屏、滤镜和框体的文件名、开着的规则修正与作弊、手柄名、触屏、掌机、调试接口、窗口尺寸、图形 API 与显卡名称／厂商／驱动／显存 `srw64_graphics_info`）；`files`（zip 里的其他文件） |
 | `settings/*.json` | 用户目录里的 `presentation.json`、`input.json`、`rules.json`、`update.json`、`saves/settings.json`、`hd/hd.json`（有哪个带哪个） |
 | `sessions/<编号>/launch.json`、`sessions/<编号>/run/*` | 用户目录保留的最近 3 次运行（本次运行排第一）：`launch.json`，以及运行目录里非空的 `.json`、`.jsonl`、`.log`、`.txt`，包括 `console.log`；Windows 上崩溃留下的 `crash-*.dmp`（见下文） |
 

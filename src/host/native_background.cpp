@@ -385,7 +385,7 @@ void configure(const std::filesystem::path& art_directory, const std::filesystem
         if (asset.width <= 0 || asset.height <= 0 || asset.width > 8192 || asset.height > 8192 ||
             asset.extent[0] > 0 || asset.extent[1] > 0 || asset.extent[2] < source_width || asset.extent[3] < source_height)
             throw std::runtime_error("Unsupported HD background size or extent: " + asset.file.string());
-        if (!hd_texture::exists(asset.file)) throw std::runtime_error("Missing HD background " + asset.file.string());
+        if (!hd_texture::present(asset.file, row.contains("alpha") ? art_directory / row["alpha"].get<std::string>() : std::filesystem::path())) continue;
         if (!by_ids.emplace(std::make_pair(asset.image, asset.palette), int(assets.size())).second)
             throw std::runtime_error("Duplicate HD background identity");
         if (assets.size() >= assets.capacity()) throw std::runtime_error("Too many HD backgrounds");

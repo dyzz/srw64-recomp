@@ -99,6 +99,7 @@
     "update_ask_note": "每天最多一次。 讀取官網上的版本號，並下載最新的文本修正。 請求只附帶本程式的版本和平台，不含你的任何資訊。 之後可在「設定 › 關於」中更改。",
     "update_open_failed": "無法打開瀏覽器：{url}",
     "update_hd_unknown": "已安裝的 HD 包沒有版本號，是較早發佈的。",
+    "update_hd_incomplete": "包裏缺 {count} 張圖片，缺的部分顯示原版畫面。請重新解壓 zip，並替換整個 hd 資料夾。",
     "controls_controller": "手掣",
     "controls_no_pad": "未連接手掣。插上後自動識別，按鍵圖示隨之切換。手掣預設按 Steam Deck 的鍵位，其他手掣按同樣的位置對應。",
     "controls_detected": "已識別手掣：{name}。按鍵圖示按這個手掣顯示。手掣預設按 Steam Deck 的鍵位，其他手掣按同樣的位置對應。",

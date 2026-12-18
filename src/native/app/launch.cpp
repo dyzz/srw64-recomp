@@ -54,6 +54,21 @@ static std::string read_campaign_id(const fs::path& campaign) {
     return id;
 }
 
+// A picture the HD pack's lists name and its folder lacks (hd_texture.hpp present()) is left
+// out, and the page shows the game's own. The Switch's pack is whole, and packed.
+bool hd_picture(const fs::path& file) {
+#ifdef __SWITCH__
+    (void)file;
+    return true;
+#else
+    std::error_code error;
+    if(fs::is_regular_file(fs::path(file).replace_extension(".mwtex"),error))return true;
+    // A portrait or a pose in JPEG has its transparency beside it (compress_hd.py).
+    return fs::is_regular_file(file,error) &&
+        (file.extension()!=".jpg" || fs::is_regular_file(fs::path(file).replace_extension(".alpha.png"),error));
+#endif
+}
+
 // The HD pack's pictures for the pages (the battle page, the name page, the Library), beside
 // the originals in the dialogue data: page portraits by (image, palette) and whole unit poses by
 // (scene, atlas, palette), as profile.py's unit_lookup. `folder` is the pack's art folder.
@@ -64,7 +79,8 @@ void attach_hd_art(json& data,const fs::path& folder) {
     const auto& index=pages.at("portraits");
     const auto attach=[&](json& row,unsigned image,unsigned palette) {
         const auto key=std::to_string(image)+":"+std::to_string(palette);
-        if(index.contains(key))row["hd"]=(folder/index.at(key).get<std::string>()).string();
+        if(!index.contains(key))return;
+        if(const auto file=folder/index.at(key).get<std::string>();hd_picture(file))row["hd"]=file.string();
     };
     for(auto& [id,portrait]:portraits.items())
         attach(portrait,portrait.at("resource_id").get<unsigned>(),portrait.at("palette_id").get<unsigned>());
@@ -81,7 +97,7 @@ void attach_hd_art(json& data,const fs::path& folder) {
             if(!art.contains("resources"))continue;
             const auto& r=art.at("resources");
             const auto key=std::to_string(r.at(0).get<unsigned>())+":"+std::to_string(r.at(1).get<unsigned>())+":"+std::to_string(r.at(2).get<unsigned>());
-            if(const auto found=by_triplet.find(key);found!=by_triplet.end())art["hd"]=(folder/found->second).string();
+            if(const auto found=by_triplet.find(key);found!=by_triplet.end() && hd_picture(folder/found->second))art["hd"]=(folder/found->second).string();
         }
     }
 }

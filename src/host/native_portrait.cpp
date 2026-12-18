@@ -302,7 +302,7 @@ void configure(const std::filesystem::path& art_directory, const std::filesystem
         asset.image = row.at("image").get<uint16_t>();
         asset.size = size;
         asset.file = art_directory / row.at("file").get<std::string>();
-        if (!hd_texture::exists(asset.file)) throw std::runtime_error("Missing HD portrait " + asset.file.string());
+        if (!hd_texture::present(asset.file, row.contains("alpha") ? art_directory / row["alpha"].get<std::string>() : std::filesystem::path())) continue;
         if (assets.size() >= kCapacity) throw std::runtime_error("Too many portraits");
         const uint64_t pixels = hex64(row.at("pixels_fnv1a64"));
         if (!by_content.emplace(std::make_pair(pixels, hex64(row.at("palette_fnv1a64"))), std::make_pair(int(assets.size()), false)).second)

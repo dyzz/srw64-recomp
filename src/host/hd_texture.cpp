@@ -4,6 +4,7 @@
 #include "app/runtime.hpp"
 
 #include <algorithm>
+#include <atomic>
 #include <cstdio>
 #include <cstring>
 #include <fstream>
@@ -84,6 +85,31 @@ bool exists(const std::filesystem::path& picture) {
     std::error_code error;
     return std::filesystem::exists(picture, error) || std::filesystem::exists(prepared(picture), error);
 }
+
+namespace {
+std::atomic<size_t> absent{0};
+}
+
+void left_out(const std::string& what) {
+    // The first few by name; the rest of a missing folder would say the same thousands of times.
+    if (absent.fetch_add(1) < 5) std::fprintf(stderr, "SRW64_HD_MISSING %s\n", what.c_str());
+}
+
+bool present(const std::filesystem::path& picture, const std::filesystem::path& alpha) {
+    const bool there = hd_texture::exists(picture);   // not std::filesystem's
+    if (there && alpha.empty()) return true;
+#ifdef __SWITCH__
+    return true;
+#endif
+    std::error_code error;
+    // A prepared copy has its alpha inside.
+    if (there && (std::filesystem::exists(alpha, error) || std::filesystem::exists(prepared(picture), error))) return true;
+    const auto name = (there ? alpha : picture).u8string();
+    left_out(std::string(name.begin(), name.end()));
+    return false;
+}
+
+size_t missing() { return absent.load(); }
 
 bool load(const std::filesystem::path& picture, Compressed& out) {
 #ifdef __SWITCH__

@@ -33,6 +33,7 @@ struct HdPack {
     std::string latest;    // the website's, once a check has read it
     std::string download;  // its download page, in the player's language
     bool available = false;  // hd_newer(): latest is one to offer
+    size_t missing = 0;    // pictures its lists name that are not in the folder (hd_texture.hpp)
 };
 struct Status {
     State state = State::Unchecked;

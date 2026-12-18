@@ -282,7 +282,8 @@ std::string summary(const nlohmann::json& facts) {
                (window.value("fullscreen", false) ? " fullscreen" : "");
     std::string lines;
     lines += "Marchwind64 " + text(facts, "version") + " · images " + text(facts, "images") + " · HD pack " +
-             (!hd.value("installed", false) ? std::string("none") : hd.value("version", std::string()).empty() ? std::string("unversioned") : hd.value("version", std::string())) + "\n";
+             (!hd.value("installed", false) ? std::string("none") : hd.value("version", std::string()).empty() ? std::string("unversioned") : hd.value("version", std::string())) +
+             (hd.value("missing", size_t(0)) ? " (" + std::to_string(hd.value("missing", size_t(0))) + " pictures missing)" : std::string()) + "\n";
     lines += "System: " + system_line(system()) + "\n";
     lines += "Graphics: " + join({text(graphics, "api"), text(graphics, "device"), text(graphics, "vendor")}) + "\n";
     lines += "Window: " + join({size, "UI " + text(facts, "ui_size"), text(facts, "locale"), facts.value("wide", false) ? "wide" : "4:3",

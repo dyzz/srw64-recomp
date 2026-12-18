@@ -580,37 +580,52 @@ void configure(const std::filesystem::path& directory) {
         } else {
             for (const auto& entry : std::filesystem::directory_iterator(root))
                 if (entry.is_directory() && std::filesystem::exists(entry.path() / "meta.json")) {
-                    assets.push_back(load_meta(entry.path()));
-                    assets.back().lazy = true;
+                    // A map with a file missing or damaged stays the original (hd_texture.hpp).
+                    try {
+                        Asset map = load_meta(entry.path());
+                        const bool base = hd_texture::present(entry.path() / map.base_file), cells = hd_texture::present(entry.path() / "index.png");
+                        if (!base || !cells) continue;
+                        map.lazy = true;
+                        assets.push_back(std::move(map));
+                    } catch (const std::exception& error) {
+                        hd_texture::left_out(error.what());
+                    }
                 }
         }
         colonies_loaded = std::any_of(assets.begin(), assets.end(), [](const Asset& a) { return !a.colonies.empty(); });
         if (colonies_loaded) {
-            for (size_t i = 0; i < colony_frames.size(); ++i) {
-                const std::string name = "colony/frame-0" + std::to_string(i);
-                colony_frames[i] = index.is_object() && index.at("maps").contains(name)
-                    ? load_meta(found / name, &index.at("maps").at(name)) : load_meta(found / name);
-                auto& frame = colony_frames[i];
-                if (frame.width != 64 || frame.height != 48 || !frame.alpha || !frame.colonies.empty())
-                    throw std::runtime_error("Invalid colony frame metadata");
-                for (const auto& map : assets)
-                    if (!map.colonies.empty() && frame.reference != map.reference)
-                        throw std::runtime_error("Colony and map reference palettes differ");
-                if (!renderer_mode::gl()) {
-                    decode(frame);
-                    frame.state = Asset::State::decoded;
-                } else {
-                    // The GL renderer has no texture step (gpu_init): its copies are made here.
-                    // A pack without the frames prepared for it draws no colonies, the map stays.
-                    try {
+            try {
+                for (size_t i = 0; i < colony_frames.size(); ++i) {
+                    const std::string name = "colony/frame-0" + std::to_string(i);
+                    colony_frames[i] = index.is_object() && index.at("maps").contains(name)
+                        ? load_meta(found / name, &index.at("maps").at(name)) : load_meta(found / name);
+                    auto& frame = colony_frames[i];
+                    if (frame.width != 64 || frame.height != 48 || !frame.alpha || !frame.colonies.empty())
+                        throw std::runtime_error("Invalid colony frame metadata");
+                    for (const auto& map : assets)
+                        if (!map.colonies.empty() && frame.reference != map.reference)
+                            throw std::runtime_error("Colony and map reference palettes differ");
+                    if (!renderer_mode::gl()) {
                         decode(frame);
-                        make_textures(frame);
-                    } catch (const std::exception& error) {
-                        fprintf(stderr, "SRW64_HD_MAPS colony frame %zu: %s\n", i, error.what());
+                        frame.state = Asset::State::decoded;
+                    } else {
+                        // The GL renderer has no texture step (gpu_init): its copies are made here.
+                        // A pack without the frames prepared for it draws no colonies, the map stays.
+                        try {
+                            decode(frame);
+                            make_textures(frame);
+                        } catch (const std::exception& error) {
+                            fprintf(stderr, "SRW64_HD_MAPS colony frame %zu: %s\n", i, error.what());
+                        }
                     }
                 }
+            } catch (const std::exception& error) {
+                // Without its frames no colony can be drawn: the maps that have them stay original.
+                hd_texture::left_out(error.what());
+                std::erase_if(assets, [](const Asset& a) { return !a.colonies.empty(); });
+                colonies_loaded = false;
             }
-            colony_events.open(output / "hd-colony-events.jsonl");
+            if (colonies_loaded) colony_events.open(output / "hd-colony-events.jsonl");
         }
     }
     // Window frames come from the player's ROM (rom_art.cpp) when an HD art pack is present,

@@ -806,7 +806,7 @@ void configure(const std::filesystem::path& art_directory, const std::filesystem
             image.wrap = row.at("wrap");
             auto asset = std::make_unique<Asset>();
             asset->file = art_directory / row.at("file").get<std::string>();
-            if (!hd_texture::exists(asset->file)) throw std::runtime_error("Missing scene image " + asset->file.string());
+            if (!hd_texture::present(asset->file)) continue;
             asset->key = "image:" + row.at("file").get<std::string>();
             {
                 std::lock_guard lock(asset_mutex);
@@ -852,7 +852,7 @@ void configure(const std::filesystem::path& art_directory, const std::filesystem
             auto asset = std::make_unique<Asset>();
             asset->preload = row.value("preload", false);
             asset->file = art_directory / row.at("file").get<std::string>();
-            if (!hd_texture::exists(asset->file)) throw std::runtime_error("Missing unit image " + asset->file.string());
+            if (!hd_texture::present(asset->file, row.contains("alpha") ? art_directory / row["alpha"].get<std::string>() : std::filesystem::path())) continue;
             // Rows can share one file (identical pictures, tools/hd_ai/cutin_hd.py share); the key
             // keeps their recoloured variants apart, each made from its own registered palette.
             asset->key = "unit:" + row.at("file").get<std::string>() + "#" + std::to_string(image.scene) + "-" +
@@ -880,8 +880,10 @@ void configure(const std::filesystem::path& art_directory, const std::filesystem
     if (!art_directory.empty() && std::filesystem::exists(art_directory / "srw64-battle-sprites-hd.json")) {
         const json spec = json::parse(app::read_text(art_directory / "srw64-battle-sprites-hd.json", 64u << 20));
         std::lock_guard lock(scene_thumb_mutex);
-        for (const auto& row : spec.value("scenes", json::array()))
-            scene_thumbs[row.at("key").get<std::string>()] = (art_directory / row.at("file").get<std::string>()).string();
+        for (const auto& row : spec.value("scenes", json::array())) {
+            const auto file = art_directory / row.at("file").get<std::string>();
+            if (hd_texture::present(file)) scene_thumbs[row.at("key").get<std::string>()] = file.string();
+        }
     }
     // The game's own pictures for a language, whatever the image mode. The Switch reads
     // pictures only as prepare-hd makes them, which the package does not do for these yet.

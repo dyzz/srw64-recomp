@@ -2320,7 +2320,7 @@ std::string update_words(const std::string& key,const update::Status& s) {
 // The HD pack's words, with {version} (the website's) and {installed}.
 std::string update_hd_words(const std::string& key,const update::Status& s) {
     auto text=localization::catalog().ui(key);
-    for(const auto& [mark,value]:{std::pair<std::string,std::string>{"{version}",s.hd.latest},{"{installed}",s.hd.version}})
+    for(const auto& [mark,value]:{std::pair<std::string,std::string>{"{version}",s.hd.latest},{"{installed}",s.hd.version},{"{count}",std::to_string(s.hd.missing)}})
         if(const auto at=text.find(mark);at!=std::string::npos)text.replace(at,mark.size(),value);
     return escape(text);
 }
@@ -2422,7 +2422,7 @@ nlohmann::json report_facts() {
     return {{"version",SRW64_VERSION},{"locale",localization::catalog().locale},{"ui_size",settings::ui_size_name(settings::ui_size())},
         {"text_update",text_update::status().pack?nlohmann::json(text_update::status().pack->revision):nlohmann::json()},
         {"text_update_bypassed",text_update::status().bypassed},
-        {"images",presentation::image_mode.current()==1?"hd":"original"},{"map_unit_icons",settings::hd_map_unit_icons()?"hd":"original"},{"msaa",settings::msaa_at_start()},{"hd_pack",{{"installed",hd.installed},{"version",hd.version}}},
+        {"images",presentation::image_mode.current()==1?"hd":"original"},{"map_unit_icons",settings::hd_map_unit_icons()?"hd":"original"},{"msaa",settings::msaa_at_start()},{"hd_pack",{{"installed",hd.installed},{"version",hd.version},{"missing",hd.missing}}},
         {"wide",settings::wide_picture()},{"filter",name(settings::filter())},{"bezel",name(settings::bezel())},
         {"rules",rules},{"cheats",cheats_on},{"controller",srw64_pad_name()},{"touch",touch_active()},{"handheld",handheld()},
         {"debug_interface",settings::debug_interface_forced() || settings::debug_interface()},
@@ -2458,6 +2458,7 @@ std::string about_rows() {
         // A newer pack found by the update check: its download page beside the import.
         const auto s=update::status(update::site_language(localization::catalog().locale));
         std::string hd=update_hd_words(!s.hd.installed?"update_hd_missing":s.hd.version.empty()?"update_hd_unknown":"update_hd_installed",s);
+        if(s.hd.missing)hd+=" "+update_hd_words("update_hd_incomplete",s);
         if(s.hd.available)hd+=" "+update_hd_words("update_hd_available",s);
         hd+=" "+label(hd_import_confirm?"update_hd_import_warning":"update_hd_import_note");
         rows+="<div class='set-row nav'><div class='set-line'><div class='set-name'>"+label("settings_update_hd")+"</div><div class='set-seg'>"+
@@ -2480,6 +2481,7 @@ std::string about_rows() {
 #ifndef __ANDROID__   // Android's row is above, with the import
     // The HD pack, with versions of its own: the one installed, and the website's when newer.
     std::string hd=update_hd_words(!s.hd.installed?"update_hd_missing":s.hd.version.empty()?"update_hd_unknown":"update_hd_installed",s);
+    if(s.hd.missing)hd+=" "+update_hd_words("update_hd_incomplete",s);
     if(s.hd.available)hd+=" "+update_hd_words("update_hd_available",s);
     rows+="<div class='set-row nav'><div class='set-line'><div class='set-name'>"+label("settings_update_hd")+"</div><div class='set-seg'>"+
         button("update-hd-download",label("update_hd_download"),s.hd.available)+"</div></div><p>"+hd+"</p></div>";
@@ -5863,6 +5865,14 @@ void home_sync() {
     // Battle Viewer battle is under way: the title is still waiting while the screen goes
     // black, and the corner stayed on it for half a second (Seeker, 2026-11-20).
     if(!intro::title_waiting() || settings_open || battle_viewer::busy()){document_close(home_doc);document_close(home_chrome_doc);home_stamp.clear();return;}
+    // An HD pack with pictures missing plays with the game's own in their place: said once a run.
+    static bool told_incomplete=false;
+    if(const auto s=update::status("en");s.hd.missing && !told_incomplete) {
+        told_incomplete=true;
+        auto text=localization::catalog().ui("update_notice_hd_incomplete");
+        if(const auto at=text.find("{count}");at!=std::string::npos)text.replace(at,7,std::to_string(s.hd.missing));
+        notices::post("update",text);
+    }
     // With touch controls the settings are a touch button along the top; the corner stays.
     const bool touch=touch_active();
     // The catalog's revision too: a text update or F5 changes labels within a language.

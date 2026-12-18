@@ -1024,7 +1024,20 @@ void load_plate(Model& m, const std::filesystem::path& pack, const json& plate) 
 void load_models(const std::filesystem::path& pack) {
     const json manifest = json::parse(app::read_text(pack / "manifest.json", 16u << 20));
     if (manifest.at("schema") != "srw64.native-models.v2") throw std::runtime_error("Unknown native model pack schema");
-    for (const auto& entry : manifest.at("models")) {
+    // A model with a file missing or damaged is left out, and the game's own draws: an unpacked
+    // HD pack can lose files (issue #42), and nobody catches an exception here.
+    const auto each = [&](const json& entries, const auto& load) {
+        for (const auto& entry : entries) {
+            const size_t originals = pendingOriginals.size();
+            try {
+                load(entry);
+            } catch (const std::exception& error) {
+                pendingOriginals.resize(originals);   // they point into the model that went
+                hd_texture::left_out(error.what());
+            }
+        }
+    };
+    each(manifest.at("models"), [&](const json& entry) {
         auto m = std::make_unique<Model>();
         m->resource = entry.at("resource_id");
         m->name = entry.at("name");
@@ -1075,10 +1088,10 @@ void load_models(const std::filesystem::path& pack) {
                 if (!std::isfinite(value)) throw std::runtime_error("Native model non-finite vertex");
             }
         models.push_back(std::move(m));
-    }
+    });
     // Plate-only entries: boards on a resource whose geometry stays original (the space
     // region 5599). No body commands, so only their plate is classified.
-    for (const auto& entry : manifest.value("plates", json::array())) {
+    each(manifest.value("plates", json::array()), [&](const json& entry) {
         auto m = std::make_unique<Model>();
         m->resource = entry.at("resource_id");
         m->name = entry.at("name");
@@ -1086,7 +1099,7 @@ void load_models(const std::filesystem::path& pack) {
         pendingOriginals.push_back({&m->reference, m->resource, m->referenceBytes, entry.at("original_sha256").get<std::string>()});
         load_plate(*m, pack, entry);
         models.push_back(std::move(m));
-    }
+    });
     if (manifest.contains("trail")) {
         const auto& t = manifest.at("trail");
         trail.codeAddress = t.at("code_vram");
@@ -1180,7 +1193,13 @@ void configure(const std::filesystem::path& directory, const std::filesystem::pa
     });
     pack_loader.detach();
 #else
-    configure_now(directory, marker_pack, models_pack);
+    // A pack that cannot be read at all (its manifest, the marker's mesh) is left off whole.
+    try {
+        configure_now(directory, marker_pack, models_pack);
+    } catch (const std::exception& error) {
+        hd_texture::left_out(error.what());
+        markerPack = false; models.clear(); trail.enabled = false; pendingOriginals.clear();
+    }
 #ifdef SRW64_GL_RENDERER
     // The originals come from the ROM at the first classification, as on RT64 (the ROM is
     // not loaded yet here).
