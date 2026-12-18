@@ -1,5 +1,6 @@
 #include "achievements.hpp"
 #ifdef SRW64_ACHIEVEMENTS
+#include "achievement_roster.hpp"
 #include "app/sram.hpp"
 #include "campaign.hpp"
 #include "cheats.hpp"
@@ -28,6 +29,7 @@ unsigned rules_noted = 0;
 bool mods_noted = false;
 unsigned mods_seen = ~0u;
 srw64::mods::Version mods_game{-2, -2, -2};
+srw64::achievement_roster::Tracker roster;
 
 // Whether a package in use, or the rules file, changes the game's numbers, units or story.
 // Pictures, music, voices and text change nothing a rule reads.
@@ -81,6 +83,10 @@ void frame(uint8_t* ram) {
     // A MOD campaign borrows the original's scene numbers and its memory: the list's rules
     // would read its stages as the story's. They wait until the player is back in the game.
     if (srw64::campaign::active()) return;
+    // Four rules too long for the List Builder, checked here (achievement_roster.hpp).
+    const unsigned fire = roster.step(srw64::achievement_roster::conditions([](uint32_t a) { return rdram[a ^ 3]; }));
+    for (unsigned i = 0; i < 4; ++i)
+        if (fire >> i & 1) rl_ach_event(srw64::achievement_roster::events[i]);
     rl_ach_frame();
 }
 

@@ -1,0 +1,716 @@
+{
+ "Sortie!": {
+  "icon": "/media/ach/srw64-recomp/02a256e220fe1ba6.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "出击！",
+    "description": "用任意主角通关第 1 话"
+   },
+   "zh-Hant": {
+    "title": "出擊！",
+    "description": "用任意主角通過第 1 話"
+   },
+   "ko": {
+    "title": "출격!",
+    "description": "아무 주인공으로 제1화 클리어"
+   }
+  }
+ },
+ "The Two Halves Meet": {
+  "icon": "/media/ach/srw64-recomp/13a0e8d9f68a3418.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "两路会师",
+    "description": "通关「华丽的鲁·凯恩」或「大胆无畏！鲁·凯恩的挑战」"
+   },
+   "zh-Hant": {
+    "title": "兩路會師",
+    "description": "通過「華麗的魯·凱恩」或「大膽無畏！魯·凱恩的挑戰」"
+   },
+   "ko": {
+    "title": "두 부대의 합류",
+    "description": "「화려한 루 카인」 또는 「대담무쌍! 루 카인의 도전」 클리어"
+   }
+  }
+ },
+ "Reunion with the Master": {
+  "icon": "/media/ach/srw64-recomp/4557d13946657895.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "与师父重逢",
+    "description": "通关「重逢，我的师父」"
+   },
+   "zh-Hant": {
+    "title": "與師父重逢",
+    "description": "通過「重逢，我的師父」"
+   },
+   "ko": {
+    "title": "스승과의 재회",
+    "description": "「재회, 나의 스승이여」 클리어"
+   }
+  }
+ },
+ "Daybreak": {
+  "icon": "/media/ach/srw64-recomp/5e802db2cff2d7df.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "破晓",
+    "description": "通关「破晓作战」"
+   },
+   "zh-Hant": {
+    "title": "破曉",
+    "description": "通過「破曉作戰」"
+   },
+   "ko": {
+    "title": "새벽",
+    "description": "「오퍼레이션 데이브레이크」 클리어"
+   }
+  }
+ },
+ "Turning Point": {
+  "icon": "/media/ach/srw64-recomp/b4d0ffbac0c5ad62.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "转折点",
+    "description": "通关「共同战线」「出击，迎向乱局」或「重返战场」"
+   },
+   "zh-Hant": {
+    "title": "轉捩點",
+    "description": "通過「共同戰線」、「出擊，迎向亂局」或「重返戰場」"
+   },
+   "ko": {
+    "title": "전환점",
+    "description": "「공동전선」, 「혼미 속의 출격」, 「전장으로 돌아가다」 중 하나를 클리어"
+   }
+  }
+ },
+ "Fall of the Galactic Empire": {
+  "icon": "/media/ach/srw64-recomp/21ccd56071b9a8d0.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "银河帝国的覆灭",
+    "description": "通关「决战！对决祖鲁皇帝！（下）」或「决战宙域（下）」"
+   },
+   "zh-Hant": {
+    "title": "銀河帝國的覆滅",
+    "description": "通過「決戰！對決祖魯皇帝！（下）」或「決戰宙域（下）」"
+   },
+   "ko": {
+    "title": "은하제국의 몰락",
+    "description": "「결전! 황제 즈루와의 대결! 후편」 또는 「결전 공역 후편」 클리어"
+   }
+  }
+ },
+ "Shadow over Axis": {
+  "icon": "/media/ach/srw64-recomp/470b4e6e551012af.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "阿克西斯的阴影",
+    "description": "通关「生命，凋零」或「阿克西斯攻防战（下）」"
+   },
+   "zh-Hant": {
+    "title": "阿克西斯的陰影",
+    "description": "通過「生命，凋零」或「阿克西斯攻防戰（下）」"
+   },
+   "ko": {
+    "title": "액시즈에 드리운 그림자",
+    "description": "「생명, 흩어지다」 또는 「액시즈 공방전 후편」 클리어"
+   }
+  }
+ },
+ "Devil Axis Stopped": {
+  "icon": "/media/ach/srw64-recomp/692640afaefcb700.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "阻止恶魔阿克西斯",
+    "description": "通关「恐怖！恶魔阿克西斯启动！（下）」"
+   },
+   "zh-Hant": {
+    "title": "阻止惡魔阿克西斯",
+    "description": "通過「恐怖！惡魔阿克西斯啟動！（下）」"
+   },
+   "ko": {
+    "title": "데빌 액시즈 저지",
+    "description": "「공포! 데빌 액시즈 시동! 후편」 클리어"
+   }
+  }
+ },
+ "Soldier of OZ": {
+  "icon": "/media/ach/srw64-recomp/e0d20c5774edb98d.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "OZ 的战士",
+    "description": "击败阿尔＝伊＝奎斯，完成 OZ 路线"
+   },
+   "zh-Hant": {
+    "title": "OZ 的戰士",
+    "description": "擊敗阿爾＝伊＝奎斯，完成 OZ 路線"
+   },
+   "ko": {
+    "title": "OZ의 전사",
+    "description": "알=이=쿠이스를 격파하고 OZ 루트 클리어"
+   }
+  }
+ },
+ "Freedom Fighters": {
+  "icon": "/media/ach/srw64-recomp/13882bacef0bb00b.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "自由斗士",
+    "description": "击败阿尔＝伊＝奎斯，完成独立军路线"
+   },
+   "zh-Hant": {
+    "title": "自由鬥士",
+    "description": "擊敗阿爾＝伊＝奎斯，完成獨立軍路線"
+   },
+   "ko": {
+    "title": "자유의 투사",
+    "description": "알=이=쿠이스를 격파하고 독립군 루트 클리어"
+   }
+  }
+ },
+ "Complete Pacifism": {
+  "icon": "/media/ach/srw64-recomp/2fdc65093339e1ff.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "完全和平",
+    "description": "击败阿尔＝伊＝奎斯，完成完全和平路线"
+   },
+   "zh-Hant": {
+    "title": "完全和平",
+    "description": "擊敗阿爾＝伊＝奎斯，完成完全和平路線"
+   },
+   "ko": {
+    "title": "완전평화주의",
+    "description": "알=이=쿠이스를 격파하고 완전평화 루트 클리어"
+   }
+  }
+ },
+ "Into the Muge Universe": {
+  "icon": "/media/ach/srw64-recomp/6f186b5fdba4dced.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "前往穆格宇宙",
+    "description": "前往穆格宇宙，通关「最后的咆哮」或「遥远的赌注」"
+   },
+   "zh-Hant": {
+    "title": "前往穆格宇宙",
+    "description": "前往穆格宇宙，通過「最後的咆哮」或「遙遠的賭注」"
+   },
+   "ko": {
+    "title": "무게의 우주로",
+    "description": "무게의 우주로 가서 「최후의 포효」 또는 「머나먼 내기」 클리어"
+   }
+  }
+ },
+ "Stay and Defend the Earth": {
+  "icon": "/media/ach/srw64-recomp/da86b5c83a1b3fbc.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "留守地球",
+    "description": "留在地球圈，通关「夏亚的叛乱」"
+   },
+   "zh-Hant": {
+    "title": "留守地球",
+    "description": "留在地球圈，通過「夏亞的叛亂」"
+   },
+   "ko": {
+    "title": "지구를 지켜라",
+    "description": "지구권에 남아 「샤아의 반란」 클리어"
+   }
+  }
+ },
+ "Desperate Measures": {
+  "icon": "/media/ach/srw64-recomp/9969bb2ec050e3bc.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "背水一战",
+    "description": "在独立军路线，或完全和平路线的独自作战中，「决死突破作战」上下两话各在 10 回合内通关，然后通关「扭曲的宇宙」"
+   },
+   "zh-Hant": {
+    "title": "背水一戰",
+    "description": "在獨立軍路線，或在完全和平路線選擇獨自作戰，分別在 10 回合內通過「決死突破作戰」上下兩篇，再通過「扭曲的宇宙」"
+   },
+   "ko": {
+    "title": "배수의 진",
+    "description": "독립군 루트를 택하거나 완전평화 루트에서 단독 항전을 선택해 「결사의 돌파 작전」 전후편을 각각 10턴 이내에 클리어한 뒤 「뒤틀리는 우주」 클리어"
+   }
+  }
+ },
+ "Together from Here On": {
+  "icon": "/media/ach/srw64-recomp/441f9c972752d1b4.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "从此并肩",
+    "description": "以阿克为主角，在开头几话之后让埃尔利希与诺鲁孜加入"
+   },
+   "zh-Hant": {
+    "title": "從此並肩",
+    "description": "以阿克為主角，在最初幾話結束後讓埃爾利希與諾魯孜加入"
+   },
+   "ko": {
+    "title": "여기서부터 함께",
+    "description": "아크를 주인공으로 선택하고 초반 몇 화를 마친 뒤 엘리히와 노우루즈를 동료로 영입"
+   }
+  }
+ },
+ "Sigroon": {
+  "icon": "/media/ach/srw64-recomp/af428b4bb1d5bf99.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "希格露恩",
+    "description": "以塞蕾茵为主角，在开头几话之后让利修与希格露恩加入"
+   },
+   "zh-Hant": {
+    "title": "希格露恩",
+    "description": "以塞蕾茵為主角，在最初幾話結束後讓利修與希格露恩加入"
+   },
+   "ko": {
+    "title": "시그룬",
+    "description": "세레인을 주인공으로 선택하고 초반 몇 화를 마친 뒤 릿슈와 시그룬을 동료로 영입"
+   }
+  }
+ },
+ "Time to Settle It": {
+  "icon": "/media/ach/srw64-recomp/04f61a9f80899364.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "了断之时",
+    "description": "以布拉德为主角走独立军或 OZ 路线，布拉德击坠数至少 100，在「了断之时」让卡茨与斩空者加入"
+   },
+   "zh-Hant": {
+    "title": "了斷之時",
+    "description": "以布拉德為主角走獨立軍或 OZ 路線，讓布拉德的擊墜數達到 100 以上，並在「了斷之時」讓卡茨與斬空者加入"
+   },
+   "ko": {
+    "title": "결착의 때",
+    "description": "브래드를 주인공으로 독립군 또는 OZ 루트에서 브래드의 격추 수를 100기 이상으로 올리고 「결착의 때」에서 카츠와 바이로즈를 영입"
+   }
+  }
+ },
+ "A Partner from the Stars": {
+  "icon": "/media/ach/srw64-recomp/725a0751cdbd4c21.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "来自星海的搭档",
+    "description": "以玛娜米为主角，让艾夏代替劳伦斯成为副驾驶"
+   },
+   "zh-Hant": {
+    "title": "來自星海的搭檔",
+    "description": "以瑪娜米為主角，讓艾夏代替勞倫斯擔任副駕駛"
+   },
+   "ko": {
+    "title": "별에서 온 파트너",
+    "description": "마나미를 주인공으로 선택하고 로렌스 대신 아이샤를 서브 파일럿으로 영입"
+   }
+  }
+ },
+ "Neo Sweden's Champion": {
+  "icon": "/media/ach/srw64-recomp/b79e75c2e8493877.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "新瑞典的冠军",
+    "description": "让阿莲比与诺贝尔高达加入"
+   },
+   "zh-Hant": {
+    "title": "新瑞典的冠軍",
+    "description": "讓阿蓮比與諾貝爾鋼彈加入"
+   },
+   "ko": {
+    "title": "네오 스웨덴의 챔피언",
+    "description": "아렌비와 노벨 건담을 영입"
+   }
+  }
+ },
+ "Four Survives": {
+  "icon": "/media/ach/srw64-recomp/498e66ba683a9a0e.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "凤活下来了",
+    "description": "以阿克或塞蕾茵为主角，在独立军或 OZ 路线由卡缪说服凤加入"
+   },
+   "zh-Hant": {
+    "title": "鳳活下來了",
+    "description": "以阿克或塞蕾茵為主角，在獨立軍或 OZ 路線由卡密兒說服鳳加入"
+   },
+   "ko": {
+    "title": "포우의 생존",
+    "description": "아크 또는 세레인을 주인공으로 독립군 또는 OZ 루트에서 카미유로 포우를 설득해 영입"
+   }
+  }
+ },
+ "Cyber Newtype": {
+  "icon": "/media/ach/srw64-recomp/9838774a10a13ff5.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "强化人",
+    "description": "在独立军路线的「混沌的地球圈」击败盖茨，让罗莎米娅加入"
+   },
+   "zh-Hant": {
+    "title": "強化人",
+    "description": "在獨立軍路線的「混沌的地球圈」擊敗蓋茲，讓羅莎米亞加入"
+   },
+   "ko": {
+    "title": "강화인간",
+    "description": "독립군 루트의 「혼돈의 지구권」에서 게이츠를 격파하고 로자미아를 영입"
+   }
+  }
+ },
+ "Fairy of the Byston Well": {
+  "icon": "/media/ach/srw64-recomp/6e5b8f63c0597436.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "拜斯顿·威尔的妖精",
+    "description": "卡拉利亚在队、玛蓓儿击坠数至少 30 时，让希露奇与陶德一起加入"
+   },
+   "zh-Hant": {
+    "title": "拜斯頓·威爾的妖精",
+    "description": "卡拉利亞在隊且瑪蓓兒的擊墜數達到 30 以上時，讓希露奇與陶德一起加入"
+   },
+   "ko": {
+    "title": "바이스톤 웰의 요정",
+    "description": "가라리아가 아군에 있고 마벨의 격추 수가 30기 이상인 상태에서 실키를 토드와 함께 영입"
+   }
+  }
+ },
+ "Minerva X": {
+  "icon": "/media/ach/srw64-recomp/2ddbc6c2ea7bbb05.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "米涅瓦X",
+    "description": "在完全和平路线的「战斗的意义何在」，由甲儿说服米涅瓦X两次"
+   },
+   "zh-Hant": {
+    "title": "龍女金剛",
+    "description": "在完全和平路線的「戰鬥的意義何在」中，由甲兒說服龍女金剛兩次"
+   },
+   "ko": {
+    "title": "미네르바 X",
+    "description": "완전평화 루트의 「싸움의 의미는」에서 코우지로 미네르바 X를 두 번 설득"
+   }
+  }
+ },
+ "Nightmare of Solomon": {
+  "icon": "/media/ach/srw64-recomp/f148e16eaee43107.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "所罗门的噩梦",
+    "description": "在 OZ 路线，「月球是地狱！」结尾让卡多驾驶 GP02A 加入"
+   },
+   "zh-Hant": {
+    "title": "所羅門的惡夢",
+    "description": "在 OZ 路線的「月球是地獄！」結束時，讓卡多駕駛 GP02A 加入"
+   },
+   "ko": {
+    "title": "솔로몬의 악몽",
+    "description": "OZ 루트의 「달은 지옥이다!」 종료 시 GP02A에 탑승한 가토를 영입"
+   }
+  }
+ },
+ "The Shadow Lives": {
+  "icon": "/media/ach/srw64-recomp/850338b725382fc4.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "影子还活着",
+    "description": "在 OZ 路线让龙马出击，使修巴鲁兹在「绝望与悲伤之拳（下）」之后留队"
+   },
+   "zh-Hant": {
+    "title": "影子還活著",
+    "description": "在 OZ 路線讓龍馬出擊，使舒瓦茲在「絕望與悲傷之拳（下）」後留隊"
+   },
+   "ko": {
+    "title": "살아남은 그림자",
+    "description": "OZ 루트에서 료를 출격시켜 「절망과 슬픔의 주먹 후편」이 끝난 뒤에도 슈발츠가 아군에 남도록 하기"
+   }
+  }
+ },
+ "No One Left Behind": {
+  "icon": "/media/ach/srw64-recomp/6b8bfb1559903fdb.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "一个都不能少",
+    "description": "以阿克或塞蕾茵为主角，在「华丽的鲁·凯恩」救下高达、钢加农和钢坦克"
+   },
+   "zh-Hant": {
+    "title": "一個都不能少",
+    "description": "以阿克或塞蕾茵為主角，在「華麗的魯·凱恩」救下鋼彈、鋼加農和鋼坦克"
+   },
+   "ko": {
+    "title": "한 기도 놓칠 수 없다",
+    "description": "아크 또는 세레인을 주인공으로 「화려한 루 카인」에서 건담, 건캐논, 건탱크를 모두 구출"
+   }
+  }
+ },
+ "Gundam Mk-II Returns": {
+  "icon": "/media/ach/srw64-recomp/6ba0930edf04f4ae.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "高达Mk-Ⅱ归来",
+    "description": "以布拉德或玛娜米为主角，在恶魔高达 HP 降到一半前由克瓦特罗说服爱玛，并在爱玛加入的情况下通关「引向毁灭的高达」"
+   },
+   "zh-Hant": {
+    "title": "鋼彈Mk-Ⅱ歸來",
+    "description": "以布拉德或瑪娜米為主角，在惡魔鋼彈的 HP 降至一半前由克瓦特羅說服艾瑪，並在艾瑪加入的情況下通過「引向毀滅的鋼彈」"
+   },
+   "ko": {
+    "title": "건담 Mk-II의 귀환",
+    "description": "브래드 또는 마나미를 주인공으로 데빌 건담의 HP가 절반으로 떨어지기 전에 크와트로로 에마를 설득하고, 에마가 합류한 상태로 「파멸을 부르는 건담」 클리어"
+   }
+  }
+ },
+ "Undefeated of the East": {
+  "icon": "/media/ach/srw64-recomp/529562d87fbb6796.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "东方不败",
+    "description": "在「以洗牌同盟之名」中，赶在东方不败 HP 降到 30% 撤退之前击败他"
+   },
+   "zh-Hant": {
+    "title": "東方不敗",
+    "description": "在「以洗牌同盟之名」中，趕在東方不敗的 HP 降至 30% 撤退前擊敗他"
+   },
+   "ko": {
+    "title": "동방불패",
+    "description": "「셔플의 이름 아래」에서 마스터 아시아의 HP가 30%로 떨어져 퇴각하기 전에 격파"
+   }
+  }
+ },
+ "Meikyo Shisui": {
+  "icon": "/media/ach/srw64-recomp/2cd2de55f167853a.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "明镜止水",
+    "description": "让多蒙的气力达到 130，神高达进入超级模式"
+   },
+   "zh-Hant": {
+    "title": "明鏡止水",
+    "description": "讓多門的氣力達到 130，使神威鋼彈進入超級模式"
+   },
+   "ko": {
+    "title": "명경지수",
+    "description": "도몬의 기력을 130까지 올려 갓 건담의 하이퍼 모드 발동"
+   }
+  }
+ },
+ "Overkill": {
+  "icon": "/media/ach/srw64-recomp/3036f85050db4154.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "溢出伤害",
+    "description": "一击造成 65,535 点伤害，即单次伤害能计算的上限"
+   },
+   "zh-Hant": {
+    "title": "傷害爆表",
+    "description": "一擊造成 65,535 點傷害，達到單次傷害上限"
+   },
+   "ko": {
+    "title": "한계를 넘은 일격",
+    "description": "한 번의 공격으로 최대 대미지인 65,535를 기록"
+   }
+  }
+ },
+ "Sekiha Love Love Tenkyoken": {
+  "icon": "/media/ach/srw64-recomp/17dcb544844ef4db.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "石破Love Love天惊拳",
+    "description": "用石破Love Love天惊拳击坠敌人"
+   },
+   "zh-Hant": {
+    "title": "石破Love Love天驚拳",
+    "description": "用「石破Love Love天驚拳」擊墜敵機"
+   },
+   "ko": {
+    "title": "석파 러브러브 천경권",
+    "description": "석파 러브러브 천경권으로 적을 격추"
+   }
+  }
+ },
+ "Shuffle Alliance": {
+  "icon": "/media/ach/srw64-recomp/cb07cd05c5e37842.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "洗牌同盟",
+    "description": "用洗牌同盟拳击坠敌人"
+   },
+   "zh-Hant": {
+    "title": "洗牌同盟",
+    "description": "用「洗牌同盟拳」擊墜敵機"
+   },
+   "ko": {
+    "title": "셔플 동맹",
+    "description": "셔플 동맹권으로 적을 격추"
+   }
+  }
+ },
+ "Final Dynamic Special": {
+  "icon": "/media/ach/srw64-recomp/aa354914e183aa8e.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "终极豪烈特攻",
+    "description": "用终极豪烈特攻击坠敌人"
+   },
+   "zh-Hant": {
+    "title": "終極豪烈特攻",
+    "description": "用「終極豪烈特攻」擊墜敵機"
+   },
+   "ko": {
+    "title": "파이널 다이내믹 스페셜",
+    "description": "파이널 다이내믹 스페셜로 적을 격추"
+   }
+  }
+ },
+ "Tenryu Mametsujin": {
+  "icon": "/media/ach/srw64-recomp/4315d2e588d4d49a.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "天龙魔灭阵",
+    "description": "以布拉德为主角，用夺地者与斩空者的「招雷 天龙魔灭阵」击坠敌人"
+   },
+   "zh-Hant": {
+    "title": "天龍魔滅陣",
+    "description": "以布拉德為主角，用奪地者與斬空者的「招雷 天龍魔滅陣」擊墜敵機"
+   },
+   "ko": {
+    "title": "천룡마멸진",
+    "description": "브래드를 주인공으로 어스게인과 바이로즈의 「초뢰·천룡마멸진」으로 적을 격추"
+   }
+  }
+ },
+ "Endless Waltz": {
+  "icon": "/media/ach/srw64-recomp/e35cc59f9c2abac7.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "无尽的华尔兹",
+    "description": "将高达W五台高达中的任意一台改满，解锁其特装型"
+   },
+   "zh-Hant": {
+    "title": "無盡的華爾滋",
+    "description": "將《鋼彈W》五架鋼彈中的任一架改造到滿，解鎖其特裝型"
+   },
+   "ko": {
+    "title": "엔드리스 왈츠",
+    "description": "『건담 W』의 건담 5기 중 1기를 풀 개조해 커스텀 기체로 변경"
+   }
+  }
+ },
+ "Ugly Duckling": {
+  "icon": "/media/ach/srw64-recomp/acb678f2f8dafdf3.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "丑小鸭",
+    "description": "让一台能改到 15 段的机体，五项改造全部达到 15 段"
+   },
+   "zh-Hant": {
+    "title": "醜小鴨",
+    "description": "選一架能改造到 15 段的機體，將五項能力全都改造到 15 段"
+   },
+   "ko": {
+    "title": "미운 오리 새끼",
+    "description": "15단 개조가 가능한 기체 1기의 다섯 항목을 모두 15단까지 개조"
+   }
+  }
+ },
+ "Combination Attack": {
+  "icon": "/media/ach/srw64-recomp/3765df641699a966.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "合体攻击",
+    "description": "用合体技命中敌人"
+   },
+   "zh-Hant": {
+    "title": "合體攻擊",
+    "description": "用合體技命中敵人"
+   },
+   "ko": {
+    "title": "합체 공격",
+    "description": "합체기를 적에게 명중시키기"
+   }
+  }
+ },
+ "Clean Sweep": {
+  "icon": "/media/ach/srw64-recomp/1a44f492f5c484a8.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "一扫而空",
+    "description": "用 MAP 武器一发击坠五个敌人"
+   },
+   "zh-Hant": {
+    "title": "一掃而空",
+    "description": "用 MAP 武器一發擊墜五架敵機"
+   },
+   "ko": {
+    "title": "일망타진",
+    "description": "MAP 병기 한 발로 적 5기를 격추"
+   }
+  }
+ },
+ "Operation Meteor": {
+  "icon": "/media/ach/srw64-recomp/69bd7afd22d9d603.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "流星作战",
+    "description": "同时拥有高达W五台高达的特装型"
+   },
+   "zh-Hant": {
+    "title": "流星作戰",
+    "description": "同時擁有《鋼彈W》五架鋼彈的特裝型"
+   },
+   "ko": {
+    "title": "오퍼레이션 메테오",
+    "description": "『건담 W』의 건담 5기를 모두 커스텀 기체로 동시에 보유"
+   }
+  }
+ },
+ "Roze and the Zeron": {
+  "icon": "/media/ach/srw64-recomp/613f093728e2b817.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "罗塞与泽隆",
+    "description": "罗塞在场时由武击坠玛古，然后在该关和之后的一关各说服罗塞一次"
+   },
+   "zh-Hant": {
+    "title": "蘿潔與澤隆",
+    "description": "蘿潔在場時由武擊墜馬可，接著在該話和之後的另一話各說服蘿潔一次"
+   },
+   "ko": {
+    "title": "로제와 제론",
+    "description": "로제가 전장에 있을 때 타케루로 마그를 격추한 뒤, 해당 스테이지와 이후 다른 스테이지에서 로제를 한 번씩 설득"
+   }
+  }
+ },
+ "Red Qubeley": {
+  "icon": "/media/ach/srw64-recomp/c2646269b9bcb520.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "红色卡碧尼",
+    "description": "让普露与普露兹加入，留在地球圈，并为普露兹的卡碧尼Mk-Ⅱ选红色"
+   },
+   "zh-Hant": {
+    "title": "紅色丘貝雷",
+    "description": "讓普露與普露茲加入，留在地球圈，並為普露茲的丘貝雷Mk-Ⅱ選擇紅色"
+   },
+   "ko": {
+    "title": "붉은 큐베레이",
+    "description": "플과 플 투를 영입하고 지구권에 남아 플 투의 큐베레이 Mk-II 색상으로 빨간색을 선택"
+   }
+  }
+ },
+ "Quess Comes Home": {
+  "icon": "/media/ach/srw64-recomp/6145b88d5f7ea5c7.png",
+  "tr": {
+   "zh-Hans": {
+    "title": "葵丝回家",
+    "description": "在「嘶吼的宇宙」中，拉·凯拉姆抵达阿克西斯后、第二个我方回合之前，由阿姆罗击坠夏亚，且葵丝仍在地图上，让葵丝加入"
+   },
+   "zh-Hant": {
+    "title": "葵絲回家",
+    "description": "在「嘶吼的宇宙」中，拉·凱拉姆抵達阿克西斯後，趕在第二個我方回合前，趁葵絲還在場上時由阿姆羅擊墜夏亞，讓葵絲加入"
+   },
+   "ko": {
+    "title": "퀘스의 귀환",
+    "description": "「절규의 우주」에서 라 카이람이 액시즈에 도착한 뒤 두 번째 아군 페이즈가 시작되기 전에, 퀘스가 전장에 남아 있는 상태에서 아무로로 샤아를 격추해 퀘스를 영입"
+   }
+  }
+ }
+}
