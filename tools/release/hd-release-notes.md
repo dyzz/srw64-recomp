@@ -6,24 +6,15 @@ Marchwind64 的可选 HD 图片包，版本 HD {hd_version}，macOS、Windows、
 {switch_rows}
 ## 本版更新（HD {hd_version}）
 
-### 地图机体图标
-
-- **图标顶满原版的格子**：HD 图标原来四周各空出约 8%，看起来比原版小；现在按原版图标的外框等比放大，面积大多大了约两成，像素不混色。
-- 高达Mk-Ⅱ和超级夺地者的图标重画。
-
-### 机体立绘
-
-- 超级夺地者的立绘重画。
-
 ### 战斗
 
-- 补齐还缺的 15 种战斗天空配色：地球和月球的第二层远景，以及 13 种已有 HD 图的换色版。
-- 多蒙、东方不败和阿尔伯特的生身战斗动作换成各自的图和配色；多蒙和东方不败的未命中动作原来配错成爆炸的图。
-- 战斗查看器的「地球」场景有了缩略图和预览背景。
+- **九招武器演出的后半段换成 HD**（52 帧）。这些画面以前一直显示原图：维新龙·晓「战斗员通用直升机」飞到敌人上方的直升机和导弹，龙爪伸出的爪，双重铁拳十个方向的飞拳，斩裂爪，飞翼零式特装型、眼镜蛇高达、诺耶·吉尔和 GP03 飞出的光束剑，以及赞波特3 宇宙组合攻击击坠时的出拳。
+- **其余可能出场的战斗画面全部补上**（273 帧）：螺旋粉碎飞拳、回旋镖、三叉戟、有线钩爪臂、盖塔光束等招式的后半段和几种换色。补完后战斗里没有还缺 HD 的画面。
+- **沙漠特装型的光束机枪射击姿势**（新图）：打开难度规则「EW 保留武器」后，特装型开火时换成手臂伸直握枪的姿势。这个姿势只有 HD 画面有，原版画面照 TV 版播。
 
-没变的：人物头像、其余机体立绘、场间背景、剧情世界地图和战术地图的底图。
+没变的：人物头像、机体立绘、地图机体图标、场间背景与战斗天空、剧情世界地图和战术地图的底图。
 
-**HD {hd_version} 要配 Marchwind64 {version} 或更新的版本**：生身战斗动作的第一帧由 {version} 的程序提前准备，「地球」场景也是 {version} 才有的。
+**HD {hd_version} 要配 Marchwind64 {version} 或更新的版本**：新的射击姿势和「EW 保留武器」规则是 {version} 才有的。
 
 ## 安装 HD 包
 
@@ -52,13 +43,11 @@ HD 包里的头像、场间背景、宇宙物件和标题图，由阿里云百�
 
 ### What's new in HD {hd_version}
 
-- **Map icons fill the original's square**: the HD icons left about 8% empty on each side and looked smaller than the original's; they are now scaled up to the original icon's outline, typically about a fifth larger, without blending pixels. The Gundam Mk-II's and Super Earthgain's icons are redrawn.
-- Super Earthgain's unit pose is redrawn.
-- The 15 battle sky colourings still missing are added: the Earth's and the Moon's second layer, and recolourings of 13 skies that had HD pictures.
-- Domon's, Master Asia's and Albert's battle actions on foot use their own pictures and palettes; Domon's and Master Asia's evades had an explosion's pictures.
-- The Battle Viewer's Earth scene has its thumbnail and preview.
-- Unchanged: portraits, the other unit poses, intermission backgrounds, and the world and tactical map bases.
-- **HD {hd_version} needs Marchwind64 {version} or later**: the {version} program prepares the first frames of the actions on foot, and the Earth scene is new in {version}.
+- **The later scenes of nine attacks are in HD** (52 frames); they always showed the original pictures before: Ishinryu Akatsuki's Trooper Utility Heli over the target with its missiles, the Dragon Claw's reaching claw, the Dual Fist's punches in ten directions, the Slash Nail, the thrown beam sabers of Wing Zero Custom, Cobra Gundam, the Neue Ziel and the GP03, and Zambot 3's punch when the Space Combination Attack shoots down.
+- **Every other battle picture that can appear is covered** (273 frames): the later scenes and recolourings of more attacks. No battle picture is left without HD.
+- **Sandrock Custom's Beam Machine Gun firing pose** (a new picture): with the difficulty rule that lets the Endless Waltz machines keep their TV weapons, the Custom fires with its arm straight, holding the gun. The pose is in HD image mode only; in the original image mode the TV animation plays.
+- Unchanged: portraits, unit poses, map icons, intermission backgrounds and battle skies, and the world and tactical map bases.
+- **HD {hd_version} needs Marchwind64 {version} or later**: the new firing pose and its rule are new in {version}.
 
 The optional HD image pack for Marchwind64, version HD {hd_version}, for macOS, Windows, Linux and Android and Marchwind64 {version} or later; the Switch takes `{switch_hd_zip}`, extracted to the SD card's root (`/switch/Marchwind64/hd/`), in the formats its GPU reads. The pack has versions of its own and only gets a new one when its contents change; the game's update check says when there is. Unzip `{hd_zip}` and put the `hd` folder in the user directory (`~/Library/Application Support/SRW64Recomp/` on macOS, `~/.local/share/srw64-recomp/` on Linux, `%LOCALAPPDATA%\SRW64Recomp\` on Windows), or in the game's own folder next to `Marchwind64.app`, `marchwind64.sh` or `Marchwind64.exe` (on macOS once the app has been moved in Finder), replacing an older `hd` folder. On Android, import the zip in the app. F6 switches between HD and the original images. The HD images are AI-generated (Alibaba Cloud Qwen and Wanx image models; the world map, tactical maps, map unit icons, some battle cut-ins and extra unit images, some redrawn unit poses and touch-ups to unit poses and portraits with OpenAI's image model) from the original graphics, and the unit poses, battle cut-ins, props, battle effects and the special moves' scrolling backdrops, ground textures and skies and the tactical maps' palette-index maps are upscaled from the original pixel art; the insides of the beams and the landing shadow are drawn by a program in the original shapes. This is an unofficial fan work, and the original characters, art and trademarks belong to their owners.
 
