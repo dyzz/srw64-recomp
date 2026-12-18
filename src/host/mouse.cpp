@@ -19,6 +19,7 @@
 #include <cstring>
 #include <deque>
 #include <fstream>
+#include <initializer_list>
 #include <mutex>
 #include <vector>
 #ifdef _WIN32
@@ -80,6 +81,12 @@ void record(json row) {
 std::atomic<float> pointer_x{-1e6f}, pointer_y{-1e6f};
 std::atomic_bool inside{false};    // in the window
 std::atomic_bool covered{false};   // over one of our controls
+// Just past the window's edge with the window in front (update_pointer): the edge scroll goes
+// on there, at the window's edge (2026-12-18 user: the edge scroll felt dull; a pointer flung
+// to the edge leaves a window that does not fill the screen, or reaches the title bar).
+std::atomic_bool beyond{false};
+std::atomic<float> beyond_x{0}, beyond_y{0};
+constexpr int kBeyond = 240;       // how far past the edge, in window points
 std::atomic_bool leading{false};   // moved since the last key or controller button
 std::atomic<uint32_t> moves{0};    // each move while leading
 float travel = 0;
@@ -428,10 +435,11 @@ uint16_t act_one(const Action& action, Scene scene, bool history) {
     case Scene::choice:
         return action.kind == Kind::left ? kA : up ? kUp : down ? kDown : 0;
     case Scene::dialogue:
-        // L opens the history; in it A, B or START close it and up / down scroll a line.
+        // L opens the history, by the wheel either way (2026-12-18 user: down as well as up); in
+        // it A, B or START close it and up / down scroll a line.
         if (action.kind == Kind::left) return kA;
         if (action.kind == Kind::right) return history ? kB : 0;
-        return history ? (up ? kUp : kDown) : (up ? kL : 0);
+        return history ? (up ? kUp : kDown) : (up || down ? kL : 0);
     case Scene::map_idle:
         // The original's own L / R: the previous / next unit not yet moved. The map at rest
         // has nothing to cancel: right on a unit opens its window, the original's B, and on
@@ -526,6 +534,60 @@ void call(uint8_t* ram, recomp_context* ctx, void (*function)(uint8_t*, recomp_c
     c.r29 = int32_t(uint32_t(ctx->r29) - 0x200);
     c.r4 = int32_t(a0);
     function(ram, &c);
+}
+
+// The original function with its arguments: the first four in a0-a3, the rest on the stack
+// from sp + 0x10. Returns v0.
+uint32_t call_with(uint8_t* ram, recomp_context* ctx, void (*function)(uint8_t*, recomp_context*), std::initializer_list<uint32_t> args) {
+    auto c = *ctx;
+    c.r29 = int32_t(uint32_t(ctx->r29) - 0x200);
+    int i = 0;
+    for (const uint32_t a : args) {
+        if (i == 0) c.r4 = int32_t(a);
+        else if (i == 1) c.r5 = int32_t(a);
+        else if (i == 2) c.r6 = int32_t(a);
+        else if (i == 3) c.r7 = int32_t(a);
+        else write32(ram, uint32_t(c.r29) + 0x10 + 4 * uint32_t(i - 4), a);
+        ++i;
+    }
+    function(ram, &c);
+    return uint32_t(c.r2);
+}
+
+// ---- MAP weapons: what they hit, shown while aiming (aim_preview) ---------------------
+// The MAP weapons aimed at a square (0x17 / 5 an area round it, 7 a line to it, 9 a charge to
+// it) show only their range (render object 0x2E, part 0: 801E49A4 mode 0 over 0x80227BD0)
+// while aiming; what they hit (part 1: mode 2 over 0x80223170) only after A, in the state
+// after, where part 0 goes. Every square the cursor reaches in range now builds that shape
+// with the aim's own function and shows both parts, as the four-way weapons show theirs
+// (2026-12-18 user: 「射程保留，像母舰地图炮那样有高亮的影响范围随着格子显示」), with the keys
+// as well as the mouse. The aim itself is the original's: A still opens the confirmation.
+// 801E0B94 reads the range grid, which the shape leaves alone (801D3B04, 801D4044, 801D420C).
+constexpr uint32_t kAimUnit = 0x80172EE2, kAimAreaUnit = 0x80172F02, kAimWeapon = 0x80223164;
+void aim_preview(uint8_t* ram, recomp_context* ctx) {
+    static unsigned shown_at = 0;   // state << 8 | sub the shape is shown in, 0 none
+    static int shown_x = -1, shown_y = -1, tried_x = -1, tried_y = -1;
+    static unsigned tried_at = 0;
+    const unsigned state = read(ram, kState, 1), sub = read(ram, kSub, 1), at = state << 8 | sub;
+    if (!(state == 0x17 && (sub == 5 || sub == 7 || sub == 9)) || !tactical(read(ram, kMode, 1))) {
+        shown_at = tried_at = 0;
+        return;
+    }
+    // The square the cursor is going to (a key's step glides there).
+    const int cx = int(std::floor((f32(ram, kTargetX) - 32) / 16)), cy = int(std::floor((f32(ram, kTargetY) - 32) / 16));
+    if (tried_at == at && cx == tried_x && cy == tried_y) return;
+    tried_at = at; tried_x = cx; tried_y = cy;
+    const uint32_t px = uint32_t(cx * 16 + 32), py = uint32_t(cy * 16 + 32);
+    if (call_with(ram, ctx, load_000AB160_func_801E0B94, {1, px, py}) & 0xFF) {
+        const uint32_t weapon = read(ram, kAimWeapon, 1);
+        if (sub == 5) call_with(ram, ctx, load_000AB160_func_801D38C4, {uint32_t(int32_t(int16_t(read(ram, kAimAreaUnit, 2)))), weapon, px, py, 0});
+        else call_with(ram, ctx, load_000AB160_func_801D3CA0, {uint32_t(int32_t(int16_t(read(ram, kAimUnit, 2)))), weapon, sub == 9 ? 1u : 0u, px, py, 0});
+        call_with(ram, ctx, resident_func_8008B988, {0x2E, 0, 0});   // the range back on
+        shown_at = at; shown_x = cx; shown_y = cy;
+    } else if (shown_at == at) {
+        call_with(ram, ctx, resident_func_8008B988, {0x2E, 1, 1});   // the shape off
+        shown_at = 0;
+    }
 }
 
 // ---- Lists walked to with the original's own keys --------------------------------------
@@ -985,6 +1047,25 @@ void warp(SDL_Window* window, float x, float y, float w, float h) {
 }  // namespace
 
 void update_pointer(SDL_Window* window) {
+    // A pointer just past the window's edge, the window in front: its place clamped to the
+    // edge, for the edge scroll alone.
+    bool past = false;
+    if (window && settings::mouse_controls() && !inside && !dragging && (SDL_GetWindowFlags(window) & SDL_WINDOW_INPUT_FOCUS)) {
+        int gx = 0, gy = 0, wx = 0, wy = 0, w = 0, h = 0;
+        SDL_GetGlobalMouseState(&gx, &gy);
+        SDL_GetWindowPosition(window, &wx, &wy);
+        SDL_GetWindowSize(window, &w, &h);
+        const int lx = gx - wx, ly = gy - wy;
+        if (w > 0 && h > 0 && (lx < 0 || ly < 0 || lx >= w || ly >= h) && lx > -kBeyond && ly > -kBeyond && lx < w + kBeyond && ly < h + kBeyond) {
+            float px, py;
+            if (to_picture(window, float(std::clamp(lx, 0, w - 1)), float(std::clamp(ly, 0, h - 1)), px, py)) {
+                beyond_x = px;
+                beyond_y = py;
+                past = true;
+            }
+        }
+    }
+    beyond = past;
     // Only a pointer in the window is moved: a click from the debug interface leaves the
     // system's pointer alone.
     if (warp_due.exchange(false) && window && SDL_GetMouseFocus() == window) {
@@ -1197,6 +1278,8 @@ void menu_step(uint8_t* ram, recomp_context* ctx, unsigned state, unsigned sub) 
 }  // namespace
 
 void map_step(uint8_t* ram, recomp_context* ctx) {
+    // After the mouse has moved the cursor, and with the mouse off too (the keys' cursor).
+    struct AtEnd { uint8_t* ram; recomp_context* ctx; ~AtEnd() { aim_preview(ram, ctx); } } at_end{ram, ctx};
     if (!settings::mouse_controls()) return;
     const unsigned mode = read(ram, kMode, 1), state = read(ram, kState, 1), sub = read(ram, kSub, 1);
     const bool idle = state == 5 && player_phase(ram), move = state == 0xC && sub == 0, look = map_look(state, sub), target = map_pick(ram, state, sub);
@@ -1251,9 +1334,10 @@ void map_step(uint8_t* ram, recomp_context* ctx) {
     };
     const auto in_band = [&](float x, float y) { return x < kEdge || x >= float(view - kEdge) || y < kEdge || y >= frame::kHeight - kEdge; };
 
-    const float x = pointer_x.load() - left, y = pointer_y.load();
+    const bool past = !inside.load() && beyond.load();
+    const float x = (past ? beyond_x.load() : pointer_x.load()) - left, y = past ? beyond_y.load() : pointer_y.load();
     const bool drag = dragging.load();
-    const bool usable = inside.load() && !covered.load() && leading.load() && !drag;
+    const bool usable = (inside.load() || past) && !covered.load() && leading.load() && !drag;
     // The camera's range on each axis; a map that fits the view keeps the original's camera.
     const auto fit_x = [&](int64_t v) { return width <= view ? sx : int32_t(std::clamp<int64_t>(v, view - width, 0)); };
     const auto fit_y = [&](int64_t v) { return height <= int(frame::kHeight) ? sy : int32_t(std::clamp<int64_t>(v, int(frame::kHeight) - height, 0)); };
@@ -1361,7 +1445,7 @@ void map_step(uint8_t* ram, recomp_context* ctx) {
 
 json state() {
     std::lock_guard lock(mutex);
-    return {{"on", settings::mouse_controls()}, {"pointer", {pointer_x.load(), pointer_y.load()}}, {"inside", inside.load()}, {"covered", covered.load()},
+    return {{"on", settings::mouse_controls()}, {"pointer", {pointer_x.load(), pointer_y.load()}}, {"inside", inside.load()}, {"beyond", beyond.load()}, {"covered", covered.load()},
             {"leading", leading.load()}, {"moves", moves.load()}, {"queued", queue.size()}, {"last", last_action},
             {"dragging", dragging.load()}, {"left_held", left_held.load()}, {"view_left", wide_map::view_left_now()}, {"view_extra", wide_map::extra()}};
 }

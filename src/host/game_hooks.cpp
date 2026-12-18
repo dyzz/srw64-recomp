@@ -923,6 +923,12 @@ void load_000AB160_func_801E4760(uint8_t* rdram, recomp_context* ctx) {
 void load_000AB160_func_801E49A4(uint8_t* rdram, recomp_context* ctx) {
     // a3 0 is the weapon's range in the table 801C4560 fills; 1 and 2 a map weapon's.
     const bool wide = (uint32_t(ctx->r7) & 0xFF) == 0 && srw64_game_hooks.move_draw_begin && srw64_game_hooks.move_draw_begin(rdram);
+    // A MAP weapon aimed at a square (0x17 / 5, 7, 9) shows what it hits while aiming
+    // (mouse.cpp aim_preview) by 801E4CCC's mode 2, 0x40 strong: there as bright as the
+    // four-way weapons' 801E4C88 (0x60), the original's confirmation left as it was.
+    const uint32_t state=srw64::guest::read(rdram,0x80172EB0,1),sub=srw64::guest::read(rdram,0x80172EB2,1);
+    if ((uint32_t(ctx->r7) & 0xFF) == 2 && state == 0x17 && (sub == 5 || sub == 7 || sub == 9))
+        srw64::guest::write32(rdram, uint32_t(ctx->r29) + 0x10, 0x60);
     srw64_original_range_draw(rdram, ctx);
     if (wide) srw64_game_hooks.move_draw_end(rdram);
 }
