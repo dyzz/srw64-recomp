@@ -52,8 +52,8 @@ PACKAGE_ROWS = {
     "macos": "应用本体。Apple Silicon，macOS 14 起。首次启动时选择你的 ROM。",
     "linux": "应用本体。Linux x64（含 Steam Deck），glibc 2.35 起，Vulkan。解压后运行 `marchwind64.sh`；"
              "ROM 放在 `~/.local/share/srw64-recomp/rom.z64` 或 `marchwind64.sh` 旁边。Steam Deck 上可用 `add-to-steam.sh` 加入 Steam，详见包内 README.txt。",
-    "windows": "应用本体。Windows 10（2004）／11，x64，D3D12 或 Vulkan。解压后把 ROM 命名为 `rom.z64` 放在 `Marchwind64.cmd` 旁边"
-               "（或 `%LOCALAPPDATA%\\SRW64Recomp\\rom.z64`），双击 `Marchwind64.cmd`。",
+    "windows": "应用本体。Windows 10（2004）／11，x64，D3D12 或 Vulkan。解压后双击 `Marchwind64.exe`；"
+               "ROM 命名为 `rom.z64` 放在它旁边（或 `%LOCALAPPDATA%\\SRW64Recomp\\rom.z64`），都没有时启动后会让你选择。",
     "android": "应用本体（试验）。arm64，Android 9 起，Vulkan 1.1。在设备上安装 APK，首次启动时选择 ROM；"
                "HD 包下载后用 Marchwind64 打开 zip 即可导入。",
     "switch": "应用本体（试验）。Nintendo Switch 自制系统（Atmosphère＋hbmenu），只支持应用模式（按住 R 启动任意游戏进 hbmenu）。"
@@ -64,8 +64,8 @@ PACKAGE_EN = {
     "linux": "The app. Linux x64 (Steam Deck too), glibc 2.35 or later, Vulkan. Extract and run `marchwind64.sh`; "
              "put the ROM at `~/.local/share/srw64-recomp/rom.z64` or next to `marchwind64.sh`. On Steam Deck, "
              "`add-to-steam.sh` adds it to Steam; see README.txt inside.",
-    "windows": "The app. Windows 10 (2004) / 11, x64, D3D12 or Vulkan. Extract, name the ROM `rom.z64` and put it next to "
-               "`Marchwind64.cmd` (or at `%LOCALAPPDATA%\\SRW64Recomp\\rom.z64`), then double-click `Marchwind64.cmd`.",
+    "windows": "The app. Windows 10 (2004) / 11, x64, D3D12 or Vulkan. Extract and double-click `Marchwind64.exe`; "
+               "put the ROM next to it as `rom.z64` (or at `%LOCALAPPDATA%\\SRW64Recomp\\rom.z64`), or choose it when asked.",
     "android": "The app (experimental). arm64, Android 9 or later, Vulkan 1.1. Install the APK and choose the ROM on first "
                "launch; open the downloaded HD zip with Marchwind64 to import it.",
     "switch": "The app (experimental). A Nintendo Switch with custom firmware (Atmosphère and hbmenu), application mode only "
