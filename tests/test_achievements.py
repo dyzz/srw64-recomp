@@ -55,6 +55,7 @@ class AchievementListTest(unittest.TestCase):
         lines = dict(line.split(":", 1) for line in result.stdout.splitlines() if ":" in line)
         total = sum("trigger" in a for a in json.loads(LIST.read_text(encoding="utf-8"))["achievements"])
         self.assertIn(f"achievements {total}/{total}, leaderboard OK, rich presence OK", result.stdout)
+        # 26, 35, 36 and 39 are host events now (test_roster_events_match_their_rules): their scenes fire nothing here.
         expect = {
             "boot": "", "title": "", "new game (Ark)": "",
             "clear stage 1 (S2)": " [1 Sortie!]",
@@ -71,13 +72,13 @@ class AchievementListTest(unittest.TestCase):
             "S37, Rosamia in the table": "",
             "S41, Rosamia persuaded": " [21 Cyber Newtype]",
             "S14 cleared, two of the three": " [2 The Two Halves Meet]",
-            "S14 cleared, all three": " [26 No One Left Behind]",
+            "S14 cleared, all three": "",
             "four stats at 15": "",
-            "five stats at 15": " [36 Ugly Duckling]",
-            "Wing Zero Custom": " [35 Endless Waltz]",
+            "five stats at 15": "",
+            "Wing Zero Custom": "",
             "God Gundam H": " [29 Meikyo Shisui]",
             "four Customs": "",
-            "five Customs": " [39 Operation Meteor]",
+            "five Customs": "",
             "Roze, red Qubeley, Quess": " [40 Roze and the Zeron] [41 Red Qubeley] [42 Quess Comes Home]",
             "S49, Gato deployed": "",
             "S49 cleared with Gato": " [1 Sortie!] [24 Nightmare of Solomon]",
@@ -137,6 +138,39 @@ class AchievementListTest(unittest.TestCase):
         for scene, fired in expect.items():
             self.assertEqual(lines.get(scene), fired, scene)
         self.assertEqual(lines["presence"].strip(), "Ark | Chapter 9 cleared | Intermission before Fight! Hot-Blooded Fighters")
+
+
+    def test_roster_events_match_their_rules(self):
+        """The four rules the host checks (src/host/achievement_roster.hpp) fire exactly when the rules
+        build_list.py keeps as their reference would, frame by frame (tests/native_achievement_roster.cpp)."""
+        cc = shutil.which("clang") or shutil.which("cc") or shutil.which("gcc")
+        cxx = shutil.which("clang++") or shutil.which("c++") or shutil.which("g++")
+        if not cc or not cxx:
+            self.skipTest("no C/C++ compiler")
+        with tempfile.TemporaryDirectory() as temporary:
+            temporary = Path(temporary)
+            reference = temporary / "reference.json"
+            subprocess.run([sys.executable, str(ROOT / "tools/achievements/build_list.py"), "--reference", str(reference)],
+                           check=True, capture_output=True)
+            rules = json.loads(reference.read_text())
+            names = ["rx_trio_saved", "ew_custom", "upgrades_all_15", "ew_custom_all"]
+            self.assertEqual(sorted(rules), sorted(names))
+            events = {a.get("event") for a in json.loads(LIST.read_text(encoding="utf-8"))["achievements"]}
+            self.assertLessEqual(set(names), events)
+            objects = temporary / "obj"
+            objects.mkdir()
+            sources = [*sorted((RC / "src/runtime").glob("*.c")), *sorted((RC / "src/util").glob("*.c"))]
+            build = subprocess.run([cc, "-O1", "-DRC_DISABLE_LUA", "-I", str(RC / "include"), "-I", str(RC / "src"), "-c",
+                                    *map(str, sources)], cwd=objects, capture_output=True, text=True)
+            self.assertEqual(build.returncode, 0, build.stderr)
+            program = temporary / "native_achievement_roster"
+            build = subprocess.run([cxx, "-std=c++17", "-O2", "-I", str(RC / "include"),
+                                    str(ROOT / "tests/native_achievement_roster.cpp"), *map(str, sorted(objects.glob("*.o"))),
+                                    "-o", str(program)], capture_output=True, text=True)
+            self.assertEqual(build.returncode, 0, build.stderr)
+            result = subprocess.run([str(program), *(rules[n] for n in names)], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn(" 0 mismatches", result.stdout)
 
 
 if __name__ == "__main__":

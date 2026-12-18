@@ -164,5 +164,16 @@ Windows 测试树缺生成代码用的扫描中间产物，改 NATIVE_HOOKS 后�
   meikyo：ドモン 坐普通ゴッドガンダム（1 号）、气力 129，击坠一台后气力 134，行动结束（24/13 后进状态 76）机体号变 2，
   此时才解锁 Meikyo Shisui，战前没有解锁。shuffle：ゴッドガンダムH 与マックスターS／ローズS／ドラゴンS／ボルトS（10/12/14/16）
   连成一片，攻击列表里有シャッフル同盟拳 1217，击坠解锁 Shuffle Alliance 与 Combination Attack。至此 42 条在定稿列表上都实机解锁过。
+- **合并后（2026-12-18，Windows 台式机）**：`achievements` 并入 main（ad7dba21）后在同一台机器上重新编译，同一个游戏进程里
+  `check_live.py` 26/26、`check_battles.py` 13/13 全部通过；日志 42 条各解锁一次，没有 PROBLEM。meikyo 例里 Meikyo Shisui 已由前面的
+  units 例解锁，但气力 129→134、机体 1→2 照样核对过。
+- **四条改由宿主发事件（2026-12-18）**：List Builder 保存后只留规则前 4000 字符，No One Left Behind（6381）、Endless Waltz（9840）、
+  Ugly Duckling（4660）、Operation Meteor（11230）都要逐条扫 140 个机体记录，压不到 4000 以内；截短后的规则 26、35、36 仍能解析但意思变了
+  （26 少查一台、35 末尾成了「机体号＝1」），39 解析失败。改为 `achievement_roster.hpp` 每帧照原规则判断（游戏线程、帧边界，跳过 MOD 战役
+  和原规则一样），条件先假过一帧、再变真的那一帧发事件，每个进程只发一次，与 rcheevos 触发规则一致；事件名 `rx_trio_saved`、`ew_custom`、
+  `upgrades_all_15`、`ew_custom_all`。原规则留在 `build_list.py` 的 `roster_event` 里当基准（`--reference` 输出），生成器断言其余规则
+  都不超过 4000 字符。`tests/native_achievement_roster.cpp` 把宿主判断（按 `a ^ 3` 读交换后的内存）和原规则（rcheevos 读大端内存）逐帧对照，
+  68160 帧零差异；故意改错一条规则时能查出差异。Windows 台式机同一进程跑 `check_live.py` 的 s14-two／s14-three／units／meteor／
+  ugly-duckling 5/5 通过：日志「memory rules running: 37」，四条都记为 `from event`，只救两台时 26 不解锁，没有 PROBLEM。
 - `achievement_kills.hpp` 的两个事件：`map_weapon_five` 由 Clean Sweep 使用；`self_destruct_kill` 代码还在，列表里没有条目使用。
 - 每条能否在正常游玩中达成：静态核查过，见 [achievements-design.md](achievements-design.md) §9.2。

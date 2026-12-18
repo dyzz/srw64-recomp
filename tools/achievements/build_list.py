@@ -6,6 +6,7 @@ RecompLauncher hosts the list: paste tools/achievements/srw64-recomp.json into t
 Addresses are RDRAM offsets (KSEG0 minus 0x80000000). N64 values are big-endian:
 0xH = 8-bit, 0xI = 16-bit BE, 0xM..0xT = bits 0..7 of a byte.
 Usage: python tools/achievements/build_list.py [out.json]
+       python tools/achievements/build_list.py --reference out.json   (the rules roster_event replaces)
 """
 import glob
 import json
@@ -14,7 +15,9 @@ import sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[2]
-out = Path(sys.argv[1]) if len(sys.argv) > 1 else root / "tools/achievements/srw64-recomp.json"
+args = [a for a in sys.argv[1:] if a != "--reference"]
+reference = len(args) < len(sys.argv) - 1
+out = Path(args[0]) if args else root / "tools/achievements/srw64-recomp.json"
 
 MODE = 0x15DA02          # game mode (u8): 0x24 after a stage clear (3D4A), 7 title, 0x1C title demo, 0x1A karaoke
 CLEARED = 0x10F5F1       # scene just cleared (u8), written by 3D4A
@@ -92,6 +95,22 @@ def add(title, description, points, kind, core, alts=()):
     if kind:
         entry["type"] = kind
     entry["trigger"] = trigger(core, alts)
+    A.append(entry)
+
+
+# The List Builder keeps the first 4000 characters of a trigger (2026-12-18), and a rule that reads all
+# 140 unit records is longer. The host checks the same rule every frame and fires an event
+# (src/host/achievement_roster.hpp); the rule stays here as the reference its test compares against.
+REFERENCE = {}
+TRIGGER_LIMIT = 4000
+
+
+def roster_event(title, description, points, kind, name, core, alts=()):
+    REFERENCE[name] = trigger(core, alts)
+    entry = {"id": len(A) + 1, "title": title, "description": description, "points": points}
+    if kind:
+        entry["type"] = kind
+    entry["event"] = name
     A.append(entry)
 
 
@@ -183,7 +202,8 @@ def has_unit(unit):
            [f"{i16(UNITS + (UNIT_COUNT - 1) * UNIT_SIZE + 2)}={unit}"]
 
 
-add("No One Left Behind", 'As Ark or Selain, save the Gundam, Guncannon and Guntank in "The Magnificent Le Cain"', 10, "missable",
+roster_event("No One Left Behind", 'As Ark or Selain, save the Gundam, Guncannon and Guntank in "The Magnificent Le Cain"', 10, "missable",
+             "rx_trio_saved",
     PLAYING + [f"{h(CLEARED)}=14"] + REAL + has_unit(GUNDAM) + has_unit(GUNCANNON) + has_unit(GUNTANK))
 recruit("Gundam Mk-II Returns", "As Brad or Manami, have Quattro persuade Emma before the Devil Gundam falls to half HP, "
         'then clear "The Gundam That Leads to Ruin" with Emma joining', 5, [53], SUPER)
@@ -252,9 +272,10 @@ add("Tenryu Mametsujin", "As Brad, shoot down an enemy with Earthgain and Virose
 LEVELS = 0x4C             # unit record: five upgrade levels (HP, EN, mobility, armour, limit)
 SAME4 = 0x01010101
 EW = [116, 121, 125, 129, 131]   # Altron, Wing Zero, Sandrock, Deathscythe Hell, Heavyarms Custom
-add("Endless Waltz", "Fully upgrade any one of the five Gundam Wing units to unlock its Custom form", 5, None,
+roster_event("Endless Waltz", "Fully upgrade any one of the five Gundam Wing units to unlock its Custom form", 5, None, "ew_custom",
     list(PLAYING), unit_alts(*EW))
-add("Ugly Duckling", "Raise all five upgrade categories to level 15 on a single unit that can reach it", 25, None, list(PLAYING),
+roster_event("Ugly Duckling", "Raise all five upgrade categories to level 15 on a single unit that can reach it", 25, None,
+             "upgrades_all_15", list(PLAYING),
     [[f"0xX{UNITS + k * UNIT_SIZE + LEVELS:06x}={15 * SAME4}", f"{h(UNITS + k * UNIT_SIZE + LEVELS + 4)}=15"]
      for k in range(UNIT_COUNT)])
 
@@ -271,7 +292,7 @@ def event(title, description, points, name):
 
 
 event("Clean Sweep", "Shoot down five enemies with one shot of a MAP weapon", 10, "map_weapon_five")
-add("Operation Meteor", "Have the Custom forms of all five Gundam Wing units at once", 25, None,
+roster_event("Operation Meteor", "Have the Custom forms of all five Gundam Wing units at once", 25, None, "ew_custom_all",
     PLAYING + [c for unit in EW for c in has_unit(unit)])
 recruit("Roze and the Zeron", "Have Takeru shoot down Marg while Roze is on the map, then persuade Roze there and again in a later stage",
         10, [140])
@@ -304,6 +325,74 @@ rp = ["Lookup:Hero", f"{ARK}=Ark", f"{SELAIN}=Selain", f"{BRAD}=Brad", f"{MANAMI
         for m in (4, 0x12, 0x13, 0x14, 0x15)],
       f"@Hero({i16(HERO)}) | Chapter @Num({h(CHAPTER)}) cleared | @Stage({h(NEXT)})"]
 
+# The launcher's built-in icons (SPEC.md `icon`), by title; ":colour" picks the tile colour.
+ICONS = {
+    "Sortie!": "rocket",
+    "The Two Halves Meet": "together:blue",
+    "Reunion with the Master": "swords:orange",
+    "Daybreak": "sun",
+    "Turning Point": "compass",
+    "Fall of the Galactic Empire": "castle:purple",
+    "Shadow over Axis": "moon",
+    "Devil Axis Stopped": "skull:red",
+    "Soldier of OZ": "trophy:blue",
+    "Freedom Fighters": "trophy:green",
+    "Complete Pacifism": "trophy",
+    "Into the Muge Universe": "sparkles:purple",
+    "Stay and Defend the Earth": "shield:blue",
+    "Desperate Measures": "timer:red",
+    "Together from Here On": "together:green",
+    "Sigroon": "anchor",
+    "Time to Settle It": "swords:red",
+    "A Partner from the Stars": "star:pink",
+    "Neo Sweden's Champion": "crown:pink",
+    "Four Survives": "heart:purple",
+    "Cyber Newtype": "bolt:purple",
+    "Fairy of the Byston Well": "magic:green",
+    "Minerva X": "heart:pink",
+    "Nightmare of Solomon": "bomb:orange",
+    "The Shadow Lives": "ghost",
+    "No One Left Behind": "shield:green",
+    "Gundam Mk-II Returns": "unlock:blue",
+    "Undefeated of the East": "crown:red",
+    "Meikyo Shisui": "sparkles:gold",
+    "Overkill": "bomb:red",
+    "Sekiha Love Love Tenkyoken": "heart:red",
+    "Shuffle Alliance": "together:orange",
+    "Final Dynamic Special": "flame:orange",
+    "Tenryu Mametsujin": "sword:cyan",
+    "Endless Waltz": "endless",
+    "Ugly Duckling": "build",
+    "Combination Attack": "swords:cyan",
+    "Clean Sweep": "crosshair:red",
+    "Operation Meteor": "star",
+    "Roze and the Zeron": "key:pink",
+    "Red Qubeley": "gem:red",
+    "Quess Comes Home": "gift:pink",
+}
+BUILT_IN = set("""trophy star crown medal award flag done skull ghost swords sword shield heart target crosshair bomb
+flame bolt timer hourglass fast slow gem coins key unlock secret map compass mountain steps castle anchor rocket car
+controller puzzle book music fish leaf bug sparkles magic gift dice together build sun moon endless""".split())
+COLOURS = {"gold", "orange", "red", "pink", "purple", "blue", "cyan", "green", "gray"}
+assert set(ICONS) == {a["title"] for a in A}, "every achievement needs an icon"
+# Keep List Builder uploads and translations across rule rebuilds. Match by English
+# title so a reordered list cannot silently assign another achievement's artwork.
+presentation = json.loads(Path(__file__).with_name("presentation.json").read_text(encoding="utf-8"))
+assert presentation.keys() <= ICONS.keys()
+for a in A:
+    item = presentation.get(a["title"])
+    if item is None:  # New achievement, pending its first upload.
+        name, _, colour = ICONS[a["title"]].partition(":")
+        assert name in BUILT_IN and (not colour or colour in COLOURS), a["title"]
+        a["icon"] = ICONS[a["title"]]
+        continue
+    assert re.fullmatch(r"/media/ach/srw64-recomp/[0-9a-f]{16}\.png", item["icon"])
+    assert set(item["tr"]) == {"zh-Hans", "zh-Hant", "ko"}
+    for text in item["tr"].values():
+        assert 0 < len(text["title"]) <= 80 and 0 < len(text["description"]) <= 240
+    a["icon"] = item["icon"]
+    a["tr"] = item["tr"]
+
 doc = {
     "format": 1,
     "game": "srw64-recomp",
@@ -319,5 +408,10 @@ names = [a["title"] for a in A]
 assert all(len(a["description"]) <= 255 for a in A), "RetroAchievements' description limit"
 assert len(names) == len(set(names)), "duplicate titles"
 assert all(a["points"] in (5, 10, 25, 50) for a in A)   # SPEC.md allows only these
+assert all(len(a.get("trigger", "")) <= TRIGGER_LIMIT for a in A), "too long for the List Builder: use roster_event"
+if reference:
+    out.write_text(json.dumps(REFERENCE, indent=1) + "\n", encoding="utf-8")
+    print(len(REFERENCE), "reference rules")
+    sys.exit(0)
 out.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(len(A), "achievements,", sum(a["points"] for a in A), "points,", out.stat().st_size, "bytes")
