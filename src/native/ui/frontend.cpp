@@ -19,6 +19,7 @@
 #include "native_portrait.hpp"
 #include "link_page.hpp"
 #include "graphics.hpp"
+#include "hd_pack.hpp"
 #include "battle_page.hpp"
 #include "intermission_page.hpp"
 #include "upgrade_page.hpp"
@@ -88,7 +89,6 @@
 
 #ifdef __SWITCH__
 extern "C" void srw64_switch_background_thread();   // host/switch/switch_platform.cpp
-std::string srw64_switch_hd_place();                  // the same: the HD pack in use, "" for none
 #endif
 namespace srw64::ui {
 namespace {
@@ -2115,13 +2115,7 @@ std::string mod_campaigns_page() {
 }
 std::string mod_art_page() {
     std::string body=settings_choice("settings_images","images",{"original","hd"},presentation::image_mode.requested()?"hd":"original",!presentation::image_mode.enabled());
-#ifdef __SWITCH__
-    // The Switch finds its pack itself and SRW64_ART_PACK is not set there.
-    static const std::string place=srw64_switch_hd_place();
-#else
-    const char* art=std::getenv("SRW64_ART_PACK");
-    const std::string place=art && *art?std::filesystem::path(art).parent_path().string():std::string();
-#endif
+    const std::string place=srw64::hd_pack::source().place;
     if(!place.empty())body+=wrap_label("mod_art_installed")+"<p class='set-path'>"+escape(place)+"</p>";
     else body+=wrap_label("mod_art_missing");
     return body+wrap_label("mod_art_note","dlc-meta");

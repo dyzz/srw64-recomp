@@ -67,6 +67,7 @@ bool Pack::open(const std::string& file) {
     }
     if (good && names_size) { names.resize(names_size); good = all(names.data(), names.size()); }
     if (!good) { ::close(handle); return false; }
+    if (file_ >= 0) ::close(file_);   // a pack opened before, not used after all
     file_ = handle;
     version_ = head[1];
     entries_ = std::move(entries);
@@ -137,6 +138,15 @@ bool Pack::read(const Entry& entry, uint64_t at, void* out, size_t size) const {
                      total - ms(started, locked), size, (unsigned long long)from, offset_file_ ? " by offset" : "");
     return good;
 }
+
+Source choose(const std::vector<Location>& locations, const std::string& mounted,
+              const std::function<bool(const std::string&)>& exists) {
+    for (const auto& location : locations)
+        if (!mounted.empty() && location.folder == mounted) return {"hd:/art", location.place};
+    for (const auto& location : locations)
+        if (exists(location.folder + "/" + kIndex)) return {location.folder + "/art", location.place};
+    return {};
+}
 }  // namespace srw64::hd_pack
 
 #ifdef __SWITCH__
@@ -146,10 +156,8 @@ bool Pack::read(const Entry& entry, uint64_t at, void* out, size_t size) const {
 #include <sys/iosupport.h>
 #include <sys/stat.h>
 std::string srw64_switch_program_path();   // switch/switch_platform.cpp
-std::string srw64_switch_hd_art();         // the same
 
 namespace srw64::hd_pack {
-std::string art_folder() { return srw64_switch_hd_art(); }
 bool read_at(void* file, uint64_t from, void* out, size_t size) {
     u64 got = 0;
     for (size_t done = 0; done < size; done += size_t(got)) {
@@ -295,23 +303,38 @@ devoptab_t make_device() {
     d.dirclose_r = dirclose_r;
     return d;
 }
-}  // namespace
 
-std::string mount() {
-    static const std::string art = [] {
+// Where a pack can be: in the NRO's romfs (a release that carries it), else in hd/ beside the NRO.
+const std::vector<Location>& locations() {
+    static const std::vector<Location> all = [] {
+        const std::string program = srw64_switch_program_path();
+        const std::string beside = (std::filesystem::path(program).parent_path() / "hd").string();
+        return std::vector<Location>{{"romfs:/hd", program}, {beside, beside}};
+    }();
+    return all;
+}
+// Opens the first art.pack that reads and, for version 2, mounts it as "hd:". Returns the
+// folder it is in, "" when nothing is mounted: loose files then (choose()).
+const std::string& mount() {
+    static const std::string folder = [] {
         std::error_code missing;
-        const auto beside = std::filesystem::path(srw64_switch_program_path()).parent_path() / "hd" / "art.pack";
-        for (const std::string candidate : {std::string("romfs:/hd/art.pack"), beside.string()}) {
+        for (const auto& location : locations()) {
+            const std::string candidate = (std::filesystem::path(location.folder) / "art.pack").string();
             if (!std::filesystem::exists(candidate, missing)) continue;
             if (!shared.open(candidate)) {
                 std::fprintf(stderr, "SRW64_HD_PACK_BAD %s\n", candidate.c_str());
+                continue;
+            }
+            // The renderer takes no pack without its index: the next place may have a whole one.
+            if (shared.version() == 2 && !shared.find(kIndex)) {
+                std::fprintf(stderr, "SRW64_HD_PACK_BAD %s: no %s\n", candidate.c_str(), kIndex);
                 continue;
             }
             // On the card: reads at an offset with no lock (above); in the NRO's romfs, the descriptor.
             const bool offsets = candidate.rfind("romfs:", 0) != 0 && shared.read_at_offsets(candidate);
             if (shared.version() == 1) {
                 // The pictures only; the folder's other files are read from the card as before.
-                legacy_root = std::filesystem::path(candidate).parent_path().string() + "/";
+                legacy_root = location.folder + "/";
                 std::fprintf(stderr, "SRW64_HD_PACK %zu pictures (version 1, the other files loose)\n", shared.files());
                 return std::string();
             }
@@ -321,11 +344,24 @@ std::string mount() {
                 return std::string();
             }
             std::fprintf(stderr, "SRW64_HD_PACK %zu files, mounted as %s:%s\n", shared.files(), kDevice, offsets ? ", read at offsets" : "");
-            return std::string(kDevice) + ":/art";
+            return location.folder;
         }
         return std::string();
     }();
-    return art;
+    return folder;
+}
+}  // namespace
+
+Source source() {
+    static const Source found = [] {
+        auto chosen = choose(locations(), mount(), [](const std::string& file) {
+            std::error_code missing;
+            return std::filesystem::exists(file, missing);
+        });
+        std::fprintf(stderr, "SRW64_HD_SOURCE %s (%s)\n", chosen.art.empty() ? "none" : chosen.art.c_str(), chosen.place.c_str());
+        return chosen;
+    }();
+    return found;
 }
 
 bool read_file(const std::string& path, std::string& out) {
@@ -347,11 +383,13 @@ bool read_file(const std::string& path, std::string& out) {
 }  // namespace srw64::hd_pack
 #else
 #include <cstdlib>
+#include <filesystem>
 namespace srw64::hd_pack {
 bool read_file(const std::string&, std::string&) { return false; }
-std::string art_folder() {
+Source source() {
     const char* art = std::getenv("SRW64_ART_PACK");
-    return art ? art : "";
+    if (!art || !*art) return {};
+    return {art, std::filesystem::path(art).parent_path().string()};
 }
 }
 #endif

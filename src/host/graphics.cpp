@@ -22,6 +22,7 @@
 #include "game_speed.hpp"
 #include "wide_map.hpp"
 #include "native_marker.hpp"
+#include "hd_pack.hpp"
 #include "hd_replace.hpp"
 #include "mod_library.hpp"
 #include "native_map.hpp"
@@ -173,7 +174,6 @@ extern "C" void srw64_switch_background_thread();   // the same: the lowest prio
 void srw64_switch_finish_session();
 bool srw64_switch_log_flush(int wait_ms);   // the same: what is pending into console.log, now
 static bool switch_window_close_requested = false;
-std::string srw64_switch_hd_art();   // the same: the HD pack's art folder, "" for none
 const std::vector<uint32_t>& srw64_switch_splash();   // the same: the loading screen's last step
 void srw64_switch_drop_splash();
 void srw64_switch_error(const std::string& message, const std::string& details);
@@ -816,7 +816,8 @@ public:
                 std::filesystem::create_directories(directory);
                 app->state->dumpingTexturesDirectory = directory;
             }
-            const char* art = std::getenv("SRW64_ART_PACK");
+            const std::string art_folder = srw64::hd_pack::art_folder();
+            const char* art = art_folder.empty() ? nullptr : art_folder.c_str();
             const char* hd_available = std::getenv("SRW64_HD_AVAILABLE");
             if (hd_available && std::string(hd_available)=="0") {
                 srw64::presentation::image_mode.configure(false);
@@ -1466,16 +1467,10 @@ public:
         // original_only(), which the HD layers read as "no switch", that is HD where they can.
         // The Switch's NRO carries the HD pack, prepared for its GPU (tools/release/switch/prepare-hd): HD by
         // default, the settings' switch back to the originals; elsewhere the pack the launcher
-        // gives RT64 (SRW64_ART_PACK, launch.cpp), or SRW64_HD_ART when set by hand.
-        std::filesystem::path hd_art;
+        // gives RT64 (hd_pack.hpp).
+        const std::filesystem::path art = srw64::hd_pack::art_folder();
+        std::filesystem::path hd_art = art;
         {
-#ifdef __SWITCH__
-            hd_art = srw64_switch_hd_art();
-#else
-            const char* hd_env = std::getenv("SRW64_HD_ART");
-            if (!hd_env || !*hd_env) hd_env = std::getenv("SRW64_ART_PACK");
-            hd_art = hd_env ? hd_env : "";
-#endif
             std::error_code missing;
             const bool hd = !hd_art.empty() && std::filesystem::exists(hd_art / "srw64-portraits-hd.json", missing);
             if (!hd) hd_art.clear();
@@ -1525,8 +1520,7 @@ public:
         srw64::portraits::install();   // MOD portraits draw without the HD pack too
         srw64::unit_icons::install();  // and MOD map icons
         const auto maps_done = std::chrono::steady_clock::now();
-        const char* art = std::getenv("SRW64_ART_PACK");
-        srw64::sprites::configure(!hd_art.empty() ? hd_art : art ? std::filesystem::path(art) : std::filesystem::path(), capture_directory);
+        srw64::sprites::configure(art, capture_directory);
         fprintf(stderr, "SRW64_BOOT_HD maps %.0f ms sprites %.0f ms\n", std::chrono::duration<double, std::milli>(maps_done - sprites_start).count(),
                 std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - maps_done).count());
         renderer->native_hook([](const srw64::n64gl::Command& command, int width, int height) {

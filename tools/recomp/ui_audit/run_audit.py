@@ -50,6 +50,7 @@ def build():
     obj = OUT / 'obj'
     obj.mkdir(parents=True, exist_ok=True)
     sources = [ROOT / 'src/native/ui/frontend.cpp', ROOT / 'src/native/localization/catalog.cpp', HERE / 'layout_audit.cpp',
+               ROOT / 'src/host/hd_pack.cpp',
                ROOT / 'src/native/ui/probe_surface_macos.cpp']
     headers = max(p.stat().st_mtime for d in ('src/native/ui', 'src/host', 'src/native/text', 'src/native/localization') for p in (ROOT / d).glob('*.hpp'))
     jobs, objects = [], []

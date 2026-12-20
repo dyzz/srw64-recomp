@@ -5,6 +5,7 @@
 // hd/art/x.png from the SD card reads hd:/art/x.png from the pack with the same calls.
 // The reader itself is plain POSIX and is tested on a computer (tests/native_hd_pack.cpp).
 #include <cstdint>
+#include <functional>
 #include <map>
 #include <mutex>
 #include <string>
@@ -50,16 +51,25 @@ private:
     mutable std::mutex mutex_;     // a read on the descriptor is a seek and a read
 };
 
-#ifdef __SWITCH__
-// Finds the pack (the NRO's romfs, else hd/ beside the NRO) and, for a version 2 pack,
-// mounts it as "hd:". Returns the art folder to use ("hd:/art"), or "" when there is no
-// version 2 pack: the caller then looks for loose files as before.
-std::string mount();
-#endif
 // A whole file by the path the game uses for it: "hd:/..." of the mounted pack, or a path
 // under the folder of a version 1 pack. False when the pack does not hold it.
 bool read_file(const std::string& path, std::string& out);
-// The art folder of the HD pack in use, "" for none: SRW64_ART_PACK, which the launcher sets;
-// the Switch finds its pack itself and has no such variable (srw64_switch_hd_art).
-std::string art_folder();
+
+// The HD pack in use, the one answer for everything that asks whether there is one, reads
+// from it or names it to the player; both are "" for none. The launcher's SRW64_ART_PACK;
+// the Switch has no such variable and finds its pack itself.
+struct Source {
+    std::string art;     // its art folder, for reading: may be on the device "hd:"
+    std::string place;   // where the player finds it: the hd folder, or the NRO that carries it
+};
+Source source();
+inline std::string art_folder() { return source().art; }
+
+// How the Switch chooses: an hd folder, and what the player is shown for it.
+struct Location { std::string folder, place; };
+constexpr const char* kIndex = "art/srw64-portraits-hd.json";
+// `mounted` is the folder whose art.pack is mounted as "hd:"; "" for none, then the first
+// folder with loose files, known by the portrait index every pack has.
+Source choose(const std::vector<Location>& locations, const std::string& mounted,
+              const std::function<bool(const std::string&)>& exists);
 }

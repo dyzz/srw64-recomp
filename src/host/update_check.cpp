@@ -1,5 +1,6 @@
 #include "update_check.hpp"
 #include "launcher_env.hpp"
+#include "hd_pack.hpp"
 #include "hd_texture.hpp"
 #include "app/runtime.hpp"
 #include "steam_deck.hpp"
@@ -14,10 +15,6 @@
 #include <thread>
 #include <vector>
 #include <algorithm>
-
-#ifdef __SWITCH__
-std::string srw64_switch_hd_art();   // switch/switch_platform.cpp
-#endif
 
 namespace srw64::update {
 namespace {
@@ -157,15 +154,9 @@ void init(std::string_view version) {
     std::lock_guard lock(s.mutex);
     s.version = version;
     if (const char* file = std::getenv("SRW64_UPDATE_STATE"); file && *file) s.file = file;
-    // The HD pack in use: its art folder is SRW64_ART_PACK, hd.json is beside it. A
-    // development run's art folder has no hd.json and counts as no pack. The Switch finds
-    // its pack itself (the NRO's romfs, else hd/ beside the NRO).
-    std::string art;
-    if (const char* given = std::getenv("SRW64_ART_PACK"); given && *given) art = given;
-#ifdef __SWITCH__
-    if (art.empty()) art = srw64_switch_hd_art();
-#endif
-    if (!art.empty()) {
+    // The HD pack in use (hd_pack.hpp): hd.json is beside its art folder. A development
+    // run's art folder has no hd.json and counts as no pack.
+    if (const auto art = hd_pack::art_folder(); !art.empty()) {
         const auto about = std::filesystem::path(art).parent_path() / "hd.json";
         std::error_code missing;
         if (std::filesystem::is_regular_file(about, missing)) {

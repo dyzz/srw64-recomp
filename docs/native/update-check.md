@@ -16,7 +16,7 @@
 - 版本号和应用一样是数字（第一个是 `1.0`，之后默认末位加一：`1.1`、`1.2`…；大改时用 `--hd-version 2.0` 指定），写在包里 `hd.json` 的 `version`；`hd.json` 还有 `content_sha256`，是包内全部文件（路径＋内容，除 `hd.json`、`NOTICE.txt`）的摘要（`prepare_hd_bundle.py`）。HD 包可以复现：同一份素材连建两次，6644 个文件逐字节相同。
 - `build_release.py` 每次都建 HD 包，把摘要和所建提交里的 `web/src/data/release.json` 的 `hd.content_sha256` 比较：相同就沿用那一版，不打包；不同就取新版本号（默认末位加一，`--hd-version` 可指定），打成 `Marchwind64-HD-<版本>.zip`，`release.json` 里多一条 `publish_hd`（标签 `hd-<版本>`，`--latest=false`，先于应用发布），另写 `hd-release-notes.md`。应用的发布说明只链接当前 HD 包的发布页。
 - 发布后 `web/scripts/sync-release.mjs` 把 `hd` 写进官网的 `release.json`；`/latest.json` 的 `hd` 给出版本、各语言下载页（安装页 `#hd`）、文件与校验值。没有版本号的旧包（0.3.5 随应用发布的那个）不出现在 `latest.json`。
-- 游戏读已装的包：`SRW64_ART_PACK`（`hd/art`）旁边的 `hd/hd.json`。开发运行的美术目录没有 `hd.json`，算没装。`hd_newer()`（`update_version.hpp`）：装了包、官网的版本比它新，或装的包没有版本号，才提示；没装 HD 的玩家不提示。
+- 游戏读已装的包：`hd_pack::source()` 的美术目录（桌面、安卓是 `SRW64_ART_PACK`，即 `hd/art`）旁边的 `hd/hd.json`。开发运行的美术目录没有 `hd.json`，算没装。`hd_newer()`（`update_version.hpp`）：装了包、官网的版本比它新，或装的包没有版本号，才提示；没装 HD 的玩家不提示。
 
 ## 安卓与 Switch
 
@@ -27,7 +27,7 @@
 - **HD 包缺文件（2026-12-17，#42）。** 清单里有、文件夹里没有的图片（或它旁边的透明通道 `.alpha.png`，缺了会画成不透明的方块）由 `hd_texture::present()` 计数并写 `SRW64_HD_MISSING <路径>`（前 5 张），那张图不登记，画面用原版的；头像、场间背景、标题与机体图、鉴赏缩略图、页面头像、战术地图都这样；世界地图模型（`native-models`）缺文件时只去掉那一个模型，殖民地动画帧缺了则带殖民地的地图整张用原版（`hd_texture::left_out()`，同一计数）。缺图时标题发一次通知（`update_notice_hd_incomplete`），「关于」页 HD 包一行多一句缺几张、请重新解压并替换整个 `hd`（`update_hd_incomplete`），问题报告写 `pictures missing`。0.5.4.1 及以前任何一处都抛异常、没人接，标题出现前就 abort（`0xE0535202`）。连 `hd.json` 或 `art/rt64.json` 都没有的文件夹仍在启动时报「incomplete or of another version」。
 - **HD 包行。** 安卓「关于」页原本就有「导入 HD 包」一行；有新版 HD 时这一行多「有新版 HD X」和「下载 HD 包」按钮，不另起一行。
 - **标题提示。** 触屏时标题左下角归虚拟摇杆，金色「新版本 X」不画；改为每次运行发一次通知（`update_notice`／`update_notice_hd`：「有新版本 X，见「设置 › 关于」」）。手柄、键盘时照旧。
-- **Switch 的 HD 包。** Switch 不设 `SRW64_ART_PACK`，HD 包由 `srw64_switch_hd_art()` 自己找（NRO 的 romfs，或 NRO 旁的 `hd/`）；`update::init` 在 Switch 上没有该变量时用它，读旁边的 `hd.json`（Switch 版 HD 包也带）。否则「关于」页永远显示「未安装」。MOD 管理的美术页到 0.5.5 为止漏了同一处，装好了也写「没有找到 HD 包」；2026-12-20 起用 `srw64_switch_hd_place()`，显示 NRO 旁的 `hd` 文件夹。
+- **Switch 的 HD 包。** Switch 不设 `SRW64_ART_PACK`，HD 包由 `hd_pack::source()` 自己找（NRO 的 romfs，或 NRO 旁的 `hd/`）；`update::init` 读它旁边的 `hd.json`（Switch 版 HD 包也带）。MOD 管理的美术页到 0.5.5 为止漏了同一处，装好了也写「没有找到 HD 包」；2026-12-20 起也用 `hd_pack::source()`，显示实际选中的那份的位置。
 - **实机验证（2026-10-30）。** 安卓 Seeker：标题询问、真官网 HTTPS、假 `latest.json`（file://，0.9.9／HD 9.9）的触屏通知与「关于」页、「下载页」开 Chrome、HTTP 404 与连接被拒的错误显示，都过。Switch（`/switch/Marchwind64-update` 单独文件夹，带 HD 1.2）：「关于」页检查读到官网 0.5.2、HD 行显示「已安装 HD 1.2」。Switch 未测标题询问（调试模式不问，代码与安卓共用）。
 - **Switch 的状态文件。** Switch 走 `run_prepared` 启动，10-30 起它也设 `SRW64_UPDATE_STATE`（用户目录的 `update.json`），否则不会询问、也不留结果。
 - **打开网页。** 安卓的 `SDL_OpenURL` 用系统浏览器；Switch 的 SDL 打不开网页，「下载页」等按钮失败时照常发通知给出网址（`update_open_failed`）。

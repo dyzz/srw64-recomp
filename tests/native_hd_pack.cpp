@@ -23,6 +23,31 @@ int main(int argc, char** argv) {
     if (argc != 3) return 2;
     check(normal("/art//x/../y.png") == "art/y.png", "normal()");
     check(normal("") == "" && normal("/") == "" && normal("./a/./b/") == "a/b", "normal() of the folder itself");
+    // Which pack the Switch uses, and the place the player is shown: always the same one.
+    {
+        const std::string nro = "/switch/M/M.nro", beside = "/switch/M/hd";
+        const std::vector<Location> places{{"romfs:/hd", nro}, {beside, beside}};
+        const auto chosen = [&](const std::string& mounted, std::set<std::string> files, const std::string& art, const std::string& place, const char* what) {
+            const auto source = choose(places, mounted, [&](const std::string& file) { return files.contains(file); });
+            check(source.art == art && source.place == place, std::string("source: ") + what + ": " + source.art + " at " + source.place);
+        };
+        const std::string in_nro = "romfs:/hd/art/srw64-portraits-hd.json", on_card = beside + "/art/srw64-portraits-hd.json";
+        chosen("romfs:/hd", {}, "hd:/art", nro, "the NRO's pack");
+        chosen(beside, {}, "hd:/art", beside, "the card's pack");
+        chosen(beside, {in_nro}, "hd:/art", beside, "the card's pack, loose files in the NRO");
+        chosen("", {in_nro, on_card}, "romfs:/hd/art", nro, "the NRO's loose files");
+        chosen("", {on_card}, beside + "/art", beside, "the card's loose files, the NRO's pack not usable");
+        chosen("", {}, "", "", "no pack");
+    }
+    // Elsewhere, the launcher's variable.
+#ifndef _WIN32
+    ::unsetenv("SRW64_ART_PACK");
+    check(source().art.empty() && source().place.empty(), "a source without SRW64_ART_PACK");
+    ::setenv("SRW64_ART_PACK", "", 1);
+    check(source().art.empty() && source().place.empty(), "a source from an empty SRW64_ART_PACK");
+    ::setenv("SRW64_ART_PACK", "/user/hd/art", 1);
+    check(source().place == "/user/hd" && art_folder() == "/user/hd/art", "SRW64_ART_PACK's source");
+#endif
     Pack pack;
     check(!pack.open(argv[2]), "a file that is not a pack opened");
     check(pack.open(argv[1]), "the pack did not open");

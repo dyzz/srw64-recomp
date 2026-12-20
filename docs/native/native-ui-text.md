@@ -120,7 +120,7 @@ PYTHONPATH=src:. .venv/bin/python -B tools/hd_ai/hud_frame_asset.py \
   - 笔画只用原场景里有的色号。
 - **运行时**（[`native_map.cpp`](../../src/host/native_map.cpp)）：
   - 模式 9 精灵子记录的 +4 就是场景号（实机确认 1198、1199、1227），`host.cpp` 现有的 `map_drawn` 用它去找资源。
-  - 有 HD 美术包（`hd_pack::art_folder()`：设了 `SRW64_ART_PACK`，Switch 上是它自己找到的包）时才生成边框，而且只在 HD 画面模式下绘制。
+  - 有 HD 美术包（`hd_pack::source()`：设了 `SRW64_ART_PACK`，Switch 上是它自己找到的包）时才生成边框，而且只在 HD 画面模式下绘制。
   - 每个边框第一次出现时加入资源表，这一帧仍画原图，下一帧起画高清。底图的透明度等于调色板透明度乘笔画覆盖率。
   - uv 按裁剪起点换算。透明用预乘混合，调色板差值在直通空间里加，这部分由 Steam Deck 会话在 plume 移植（05f339c）时加入。
   - 小窗口的每一格都重新装贴图，相邻两个矩形之间总隔着装载命令。所以标记也可以放在紧挨着的 SETTILESIZE 上：这一次绘制的矩形都会被换掉，改它没有影响。

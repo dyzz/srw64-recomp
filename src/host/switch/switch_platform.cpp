@@ -192,30 +192,6 @@ extern char** __system_argv;
 // The NRO's path without its device: "/switch/Marchwind64/Marchwind64.nro". sdmc: is the
 // default device, and a path without one is absolute to std::filesystem (a "sdmc:/" path
 // is relative there, and fs::absolute would put the working folder in front of it).
-// Where the HD pack prepared for the GPU is: the NRO's romfs (a release), else beside the NRO
-// in hd/ (development: package.py --hd sends it once, the NRO stays small); "" for none.
-std::string srw64_switch_program_path();
-std::string srw64_switch_hd_art() {
-    // A packed HD folder (art.pack, version 2) is the device "hd:" (hd_pack.cpp): everything
-    // of the folder comes out of the one file. Else the folder's loose files, as before.
-    if (const auto packed = srw64::hd_pack::mount(); !packed.empty()) return packed;
-    std::error_code missing;
-    if (std::filesystem::exists("romfs:/hd/art/srw64-portraits-hd.json", missing)) return "romfs:/hd/art";
-    const auto beside = std::filesystem::path(srw64_switch_program_path()).parent_path() / "hd" / "art";
-    if (std::filesystem::exists(beside / "srw64-portraits-hd.json", missing)) return beside.string();
-    return {};
-}
-// Where the player finds that pack, for the MOD manager's art page: the art folder above may be
-// on the device "hd:", which is no place on the card. The hd folder beside the NRO, the NRO
-// itself when it carries the pack, "" for none.
-std::string srw64_switch_hd_place() {
-    if (srw64_switch_hd_art().empty()) return {};
-    const std::string program = srw64_switch_program_path();
-    std::error_code missing;
-    for (const char* carried : {"romfs:/hd/art.pack", "romfs:/hd/art/srw64-portraits-hd.json"})
-        if (std::filesystem::exists(carried, missing)) return program;
-    return (std::filesystem::path(program).parent_path() / "hd").string();
-}
 std::string srw64_switch_program_path() {
     if (__system_argc < 1 || !__system_argv || !__system_argv[0]) return {};
     std::string path = __system_argv[0];
