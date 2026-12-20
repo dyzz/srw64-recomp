@@ -146,8 +146,10 @@ bool Pack::read(const Entry& entry, uint64_t at, void* out, size_t size) const {
 #include <sys/iosupport.h>
 #include <sys/stat.h>
 std::string srw64_switch_program_path();   // switch/switch_platform.cpp
+std::string srw64_switch_hd_art();         // the same
 
 namespace srw64::hd_pack {
+std::string art_folder() { return srw64_switch_hd_art(); }
 bool read_at(void* file, uint64_t from, void* out, size_t size) {
     u64 got = 0;
     for (size_t done = 0; done < size; done += size_t(got)) {
@@ -344,7 +346,12 @@ bool read_file(const std::string& path, std::string& out) {
 }
 }  // namespace srw64::hd_pack
 #else
+#include <cstdlib>
 namespace srw64::hd_pack {
 bool read_file(const std::string&, std::string&) { return false; }
+std::string art_folder() {
+    const char* art = std::getenv("SRW64_ART_PACK");
+    return art ? art : "";
+}
 }
 #endif

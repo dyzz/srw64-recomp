@@ -266,7 +266,11 @@ const std::vector<FlatDef> kFlat = {
     {{614, 615, 616}, {{{255, 255, 255}, {239, 239, 239}, {222, 222, 222}},
                        {{16, 16, 16}, {33, 33, 33}, {49, 49, 49}, {74, 74, 74}, {90, 90, 90}, {107, 107, 107}}}},  // GAME OVER
 };
+#ifdef __SWITCH__
+constexpr int kFlatScale = 4;   // 8x takes 0.4 s on an M4 Max, this a seventh; the screen is 3x, 4.5x docked
+#else
 constexpr int kFlatScale = 8;
+#endif
 constexpr double kBlur = .45, kSharp = 2.0;
 
 using Plane = std::vector<float>;

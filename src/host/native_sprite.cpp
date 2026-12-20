@@ -862,7 +862,13 @@ void configure(const std::filesystem::path& art_directory, const std::filesystem
                 image.asset = int(assets.size());
                 if (asset->preload) {
                     asset->state = Asset::queued;
+#ifdef __SWITCH__
+                    // Before the pictures made from the ROM (add_generated_image), which take the
+                    // console seconds: the start waits for these only.
+                    queue.push_front(image.asset);
+#else
                     queue.push_back(image.asset);
+#endif
                     preloaded.push_back(image.asset);
                 }
                 assets.push_back(std::move(asset));

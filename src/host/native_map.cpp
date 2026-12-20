@@ -13,6 +13,7 @@
 #endif
 #include "native_gpu.hpp"
 #include "hd_texture.hpp"
+#include "hd_pack.hpp"
 #include "menu_widen.hpp"
 #include "rom_art.hpp"
 #include "json/json.hpp"
@@ -630,7 +631,7 @@ void configure(const std::filesystem::path& directory) {
     }
     // Window frames come from the player's ROM (rom_art.cpp) when an HD art pack is present,
     // as assets added the first time each frame scene is drawn.
-    if (const char* art = std::getenv("SRW64_ART_PACK"); art && *art) rom_frames = true;
+    if (!hd_pack::art_folder().empty()) rom_frames = true;
     assets.reserve(assets.size() + 512);     // frames join later: no reallocation under the renderer
     // The widened menus' frames come from the ROM with or without the pack, so this runs always.
     decoder = std::thread(decode_loop);

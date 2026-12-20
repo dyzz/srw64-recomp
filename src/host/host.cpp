@@ -6,6 +6,7 @@
 #include "mod_library.hpp"
 #include "console_log.hpp"
 #include "hd_prepare.hpp"
+#include "hd_pack.hpp"
 #include "dialogue_data.hpp"
 #include "crash_dump.hpp"
 #include "bug_report.hpp"
@@ -200,8 +201,9 @@ void on_init(uint8_t* rdram, recomp_context*) {
     srw64::upgrades::configure(output_dir);
     // The EW machines' firing pose (ew_weapons_sprite.hpp): the art pack's drawing, on resources
     // copied from the ROM's stance before mod_data publishes; shown in HD image mode.
-    if(const char* art=std::getenv("SRW64_ART_PACK");srw64::ew_weapons::sprite::configure({rom.data(),rom.size()}) && art && *art)
-        if(const auto file=std::filesystem::path(art)/srw64::ew_weapons::sprite::hd_file;std::filesystem::exists(file)) {
+    const std::string hd_art=srw64::hd_pack::art_folder();
+    if(srw64::ew_weapons::sprite::configure({rom.data(),rom.size()}) && !hd_art.empty())
+        if(const auto file=std::filesystem::path(hd_art)/srw64::ew_weapons::sprite::hd_file;std::filesystem::exists(file)) {
             srw64::sprites::add_generated_image(uint16_t(srw64::ew_weapons::sprite::scene),uint16_t(srw64::ew_weapons::sprite::atlas),
                                                 uint16_t(srw64::ew_weapons::sprite::palette),{0},[file] {
                 srw64::sprites::TextImage out;
@@ -278,7 +280,7 @@ void on_init(uint8_t* rdram, recomp_context*) {
     srw64::rom_art::initialize({rom.data(),rom.size()});
     // With an HD art pack, BANPRESTO and GAME OVER are upscaled from the ROM here rather
     // than shipped (docs/native/native-title-and-story-images.md).
-    if(const char* art=std::getenv("SRW64_ART_PACK");art && *art)
+    if(!hd_art.empty())
         for(const auto& spec:srw64::rom_art::flat_scenes())
             srw64::sprites::add_generated_image(spec.scene,spec.atlas,spec.palette,{0},[spec] {
                 srw64::sprites::TextImage out;

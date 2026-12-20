@@ -56,7 +56,7 @@ IndexImage frame_image(const FrameSpec& spec, bool strokes = true);
 // tools/hd_ai/flat_scene_hd.py (Pillow's filters are matched closely, not bit for bit).
 struct FlatSpec { uint16_t scene = 0, atlas = 0, palette = 0; };
 const std::vector<FlatSpec>& flat_scenes();
-// Straight-alpha RGBA8 at 8x the scene's frame; empty (width 0) when it does not decode.
+// Straight-alpha RGBA8 at 8x the scene's frame (4x on the Switch); empty (width 0) when it does not decode.
 struct RgbaImage { int width = 0, height = 0; std::vector<uint8_t> rgba; };
 RgbaImage flat_image(const FlatSpec& spec);
 

@@ -59,4 +59,7 @@ std::string mount();
 // A whole file by the path the game uses for it: "hd:/..." of the mounted pack, or a path
 // under the folder of a version 1 pack. False when the pack does not hold it.
 bool read_file(const std::string& path, std::string& out);
+// The art folder of the HD pack in use, "" for none: SRW64_ART_PACK, which the launcher sets;
+// the Switch finds its pack itself and has no such variable (srw64_switch_hd_art).
+std::string art_folder();
 }

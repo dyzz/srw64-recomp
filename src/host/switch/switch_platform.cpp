@@ -205,6 +205,17 @@ std::string srw64_switch_hd_art() {
     if (std::filesystem::exists(beside / "srw64-portraits-hd.json", missing)) return beside.string();
     return {};
 }
+// Where the player finds that pack, for the MOD manager's art page: the art folder above may be
+// on the device "hd:", which is no place on the card. The hd folder beside the NRO, the NRO
+// itself when it carries the pack, "" for none.
+std::string srw64_switch_hd_place() {
+    if (srw64_switch_hd_art().empty()) return {};
+    const std::string program = srw64_switch_program_path();
+    std::error_code missing;
+    for (const char* carried : {"romfs:/hd/art.pack", "romfs:/hd/art/srw64-portraits-hd.json"})
+        if (std::filesystem::exists(carried, missing)) return program;
+    return (std::filesystem::path(program).parent_path() / "hd").string();
+}
 std::string srw64_switch_program_path() {
     if (__system_argc < 1 || !__system_argv || !__system_argv[0]) return {};
     std::string path = __system_argv[0];
