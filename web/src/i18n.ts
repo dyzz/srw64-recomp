@@ -88,6 +88,16 @@ export const UI = {
         ko: '자매 프로젝트: PS2 『슈퍼로봇대전 Z』 중국어 번역과 시나리오 검토 사이트',
       },
     },
+    // The sister project for SD Gundam G Generation DS. Its site has zh, tw and en pages.
+    sdgds: {
+      label: { zh: 'G世代DS', en: 'G Gen DS', ja: 'Gジェネ', ko: 'G제네 DS' },
+      title: {
+        zh: '姊妹项目：NDS《SD高达 G世代 DS》的攻略、剧情、资料与汉化补丁',
+        en: 'Sister project: SD Gundam G Generation DS (Nintendo DS), with a guide, the story, a library and translation patches',
+        ja: '姉妹プロジェクト：DS『SDガンダム GGENERATION DS』の攻略・シナリオ・資料と翻訳パッチ（英語・中国語）',
+        ko: '자매 프로젝트: NDS 『SD건담 G제네레이션 DS』 공략, 시나리오, 자료와 번역 패치(영어·중국어)',
+      },
+    },
   },
   // The project is MARCHWIND 64; the game it recompiles is named in descriptions.
   brand: 'MARCHWIND 64',

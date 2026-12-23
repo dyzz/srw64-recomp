@@ -92,6 +92,7 @@ const here = (p: string) => (it: { href: string; exact?: boolean }) =>
       </details>
       {after.map((it) => <a href={it.href} aria-current={it.match(path) ? 'page' : undefined}>{it.label}</a>)}
       <a class="sister" href="https://srwz.dreamquest.club/" target="_blank" rel="noopener" title={UI.nav.srwz.title[tl(lang)]}>{UI.nav.srwz.label[tl(lang)]}</a>
+      <a class="sister" href={`https://sdgds.dreamquest.club/${lang === 'zh' || lang === 'tw' ? lang : 'en'}/`} target="_blank" rel="noopener" title={UI.nav.sdgds.title[tl(lang)]}>{UI.nav.sdgds.label[tl(lang)]}</a>
     </nav>
     <div class="tools">
       {review && canReview(lang) && <div class="hdr-id" data-identity-chip data-lang={lang}></div>}
@@ -201,6 +202,7 @@ const here = (p: string) => (it: { href: string; exact?: boolean }) =>
   .bar { gap: 16px; }
   .nav { gap: 0; }
   .nav a, .menu summary { padding: 8px; font-size: 14px; }
+  .nav a.sister { padding: 8px 5px; }
   .nav a[aria-current='page']::after, .menu summary[aria-current='page']::after { left: 8px; right: 8px; }
   @media (max-width: 1180px) {
     .nav a, .menu summary { padding: 8px 6px; }
