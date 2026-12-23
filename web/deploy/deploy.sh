@@ -96,10 +96,11 @@ echo "release $ID"
 
 ssh "$HOST" "mkdir -p $REL /srv/srw64/data /srv/srw64/backups && chown www-data:www-data /srv/srw64/data /srv/srw64/backups && chmod 750 /srv/srw64/data /srv/srw64/backups"
 LINK=$(ssh "$HOST" 'readlink -f /srv/srw64/current 2>/dev/null || true')
-rsync -a --delete ${LINK:+--link-dest=$LINK/public} "$WEB/dist/" "$HOST:$REL/public/"
-rsync -a ${LINK:+--link-dest=$LINK/api} "$WEB/api/" "$HOST:$REL/api/"
-rsync -a ${LINK:+--link-dest=$LINK/data} "$WEB/.data/library.json" "$HOST:$REL/data/"
-rsync -a ${LINK:+--link-dest=$LINK/data/story} "$WEB/.data/story/index.json" "$WEB/.data/story/search.json" "$HOST:$REL/data/story/"
+# -z: a change to the header touches every page, some 500 MB of HTML that packs to a fraction.
+rsync -az --delete ${LINK:+--link-dest=$LINK/public} "$WEB/dist/" "$HOST:$REL/public/"
+rsync -az ${LINK:+--link-dest=$LINK/api} "$WEB/api/" "$HOST:$REL/api/"
+rsync -az ${LINK:+--link-dest=$LINK/data} "$WEB/.data/library.json" "$HOST:$REL/data/"
+rsync -az ${LINK:+--link-dest=$LINK/data/story} "$WEB/.data/story/index.json" "$WEB/.data/story/search.json" "$HOST:$REL/data/story/"
 scp -q "$WEB/deploy/nginx-srw64.conf" "$WEB/deploy/nginx-srw64-headers.conf" "$WEB/deploy/srw64-api.service" "$WEB/deploy/srw64-api-backup.service" "$WEB/deploy/srw64-api-backup.timer" "$HOST:$REL/"
 
 ssh "$HOST" bash -s -- "$REL" <<'REMOTE'
