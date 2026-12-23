@@ -61,9 +61,9 @@ const here = (p: string) => (it: { href: string; exact?: boolean }) =>
 ---
 <header class="site-header">
   <div class="wrap bar">
-    <a class="logo" href={`/${lang}/`}>
+    <a class="logo" href={`/${lang}/`} aria-label="MARCHWIND 64">
       <img class="icon" src="/brand/icon-64.png" alt="" width="34" height="34" />
-      <Wordmark />
+      <span class="word"><Wordmark /></span>
     </a>
     <nav class="nav" aria-label="Main">
       {items.map((it) => <a href={it.href} aria-current={it.match(path) ? 'page' : undefined}>{it.label}</a>)}
@@ -149,6 +149,7 @@ const here = (p: string) => (it: { href: string; exact?: boolean }) =>
   .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-size: 22px; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; }
   .logo b { color: var(--gold); font-weight: 700; }
   .icon { width: 34px; height: 34px; }
+  .word { display: contents; }
   .nav { display: flex; gap: 4px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
   .nav::-webkit-scrollbar { display: none; }
   .nav a { position: relative; padding: 8px 12px; color: var(--muted); font-size: 15px; text-decoration: none; white-space: nowrap; }
@@ -208,6 +209,8 @@ const here = (p: string) => (it: { href: string; exact?: boolean }) =>
     .nav a, .menu summary { padding: 8px 6px; }
     .nav a[aria-current='page']::after, .menu summary[aria-current='page']::after { left: 6px; right: 6px; }
   }
+  /* Narrower desktops and tablets: the emblem alone, so the row's last links are not cut off. */
+  @media (min-width: 721px) and (max-width: 1160px) { .word { display: none; } }
   @media (max-width: 720px) {
     .bar { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 4px; gap: 0 12px; }
     .logo { flex: 1; }
