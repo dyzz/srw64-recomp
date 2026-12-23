@@ -1,0 +1,6 @@
+---
+// Rendered Markdown with its pictures' smaller copies (lib/picture.ts).
+import { withPictures } from '../lib/picture';
+const html = withPictures(await Astro.slots.render('default'), Astro.props.sizes ?? '(max-width: 800px) 94vw, 760px');
+---
+<Fragment set:html={html} />

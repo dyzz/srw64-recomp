@@ -162,7 +162,7 @@ export async function initLevelEditor() {
     canvas.width = columns * cell; canvas.height = rows * cell;
     g.imageSmoothingEnabled = true;
     if (own) g.drawImage(tab === 'map' && compare ? compare : pictures.get(own.name)!.bitmap, 0, 0, canvas.width, canvas.height);
-    else { const picture = image(`/gen/maps/${s.map}.png`); if (picture) g.drawImage(picture, 0, 0, canvas.width, canvas.height); }
+    else { const picture = image(`/gen/maps/${s.map}.webp`); if (picture) g.drawImage(picture, 0, 0, canvas.width, canvas.height); }
     const tinted = tab === 'map' && overlay && !compare;
     for (let y = 0; y < rows; ++y) for (let x = 0; x < columns; ++x) {
       const t = terrainAt(s, x, y);

@@ -1,4 +1,5 @@
 ---
+import Pic from '../../../../components/Pic.astro';
 import Base from '../../../../layouts/Base.astro';
 import Term from '../../../../components/Term.astro';
 import LibraryChanges from '../../../../components/LibraryChanges.astro';
@@ -52,7 +53,7 @@ const termAttrs = (id: string, name: { zh: string; en: string }) => ({ 'data-ter
 
     <main class="main">
       <div class="top">
-        <div class="art"><img src={`/gen/units/${u.id}.webp`} alt={loc(u.name, lang)} width="320" height="320" /></div>
+        <div class="art"><Pic sizes="320px" src={`/gen/units/${u.id}.webp`} alt={loc(u.name, lang)} width="320" height="320" /></div>
         <div class="info">
           <p class="crumb">{u.series != null ? <Term id={`series:${u.series}`} name={lib.series.find((x) => x.id === u.series)!.name} lang={lang} /> : series}{u.model && <> · <span class="latin">{u.model}</span></>}</p>
           <div class="namerow" {...termAttrs(`unit:${u.id}`, u.name)}>

@@ -87,6 +87,7 @@ function setLabel(set:string) {
   function show(card: HTMLAnchorElement) {
     active = card;
     large.replaceChildren(card.querySelector('[data-composed-card]')!.cloneNode(true));
+    large.querySelectorAll('source').forEach(source => source.sizes = '(max-width: 800px) 90vw, 660px');
     large.querySelectorAll('img').forEach(img => img.loading = 'eager');
     dialog.querySelector('#card-title')!.textContent = card.dataset.number + '　' + label(card);
     dialog.querySelector<HTMLAnchorElement>('[data-scan-link]')!.href = card.dataset.scan!;

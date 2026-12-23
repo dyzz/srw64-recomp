@@ -1,16 +1,17 @@
 ---
+import Pic from './Pic.astro';
 // Two screenshots side by side (original on the left, ours on the right), each with a caption.
 interface Props { left: string; right: string; leftLabel: string; rightLabel: string; alt: string; }
 const { left, right, leftLabel, rightLabel, alt } = Astro.props;
 ---
 <div class="pair">
   <figure>
-    <img src={left} alt={`${alt} · ${leftLabel}`} width="1280" height="720" loading="lazy" />
+    <Pic sizes="(max-width: 700px) 94vw, 560px" src={left} alt={`${alt} · ${leftLabel}`} width="1280" height="720" loading="lazy" />
     <figcaption><span class="lbl orig">{leftLabel}</span></figcaption>
   </figure>
   <span class="arrow" aria-hidden="true">→</span>
   <figure>
-    <img src={right} alt={`${alt} · ${rightLabel}`} width="1280" height="720" loading="lazy" />
+    <Pic sizes="(max-width: 700px) 94vw, 560px" src={right} alt={`${alt} · ${rightLabel}`} width="1280" height="720" loading="lazy" />
     <figcaption><span class="lbl ours">{rightLabel}</span></figcaption>
   </figure>
 </div>

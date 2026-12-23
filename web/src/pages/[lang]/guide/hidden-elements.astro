@@ -1,4 +1,5 @@
 ---
+import Pic from '../../../components/Pic.astro';
 import layout from '../../../../../guide/data/hidden-step-layout.json';
 import GuideShell from '../../../components/GuideShell.astro';
 import { GUIDE_UI } from '../../../copy/guide';
@@ -56,7 +57,7 @@ const art = (id: string) => [
         <div><span class="kicker">{e.kicker || labels[e.category]}</span>{e.applies && <span class="applies">{e.applies}</span>}</div>
         <h3>{e.title}</h3>
         {art(e.id).length > 0 && <ul class="art">
-          {art(e.id).map((a) => <li class={a.kind}><a href={a.href} title={a.name}><img src={a.src} alt="" loading="lazy" width={a.kind === 'face' ? 80 : 96} height={a.kind === 'face' ? 80 : 96} /><span>{a.name}</span></a></li>)}
+          {art(e.id).map((a) => <li class={a.kind}><a href={a.href} title={a.name}><Pic sizes="96px" src={a.src} alt="" loading="lazy" width={a.kind === 'face' ? 80 : 96} height={a.kind === 'face' ? 80 : 96} /><span>{a.name}</span></a></li>)}
         </ul>}
         {e.summary && <p class="summary" set:html={I(e.summary)} />}
         {e.steps?.length > 0 && stepGroups(e).map(group => <section>

@@ -1,4 +1,5 @@
 ---
+import Pic from './Pic.astro';
 import {langInfo} from '../i18n';
 import type { Card, FaceLanguage } from '../lib/scramble-gather';
 import { dictionaries, faceLanguages } from '../lib/scramble-gather';
@@ -6,12 +7,14 @@ import { fit, regions } from '../lib/scramble-gather-layout';
 interface Props { card: Card; language: FaceLanguage; eager?: boolean; }
 const { card, language, eager = false } = Astro.props;
 const frame='/media/scramble-gather/frames/'+card.category+'.webp';
+// The gallery's cards are small; its dialog and a card's own page are not.
+const wide = eager ? '(max-width: 800px) 90vw, 660px' : '240px';
 const revision = '?v=descreen-1';
 const label=dictionaries[language][card.number].name;
 ---
 <div class="face" data-composed-card data-category={card.category} data-language={language} aria-label={label}>
-  <img class="frame" src={frame+revision} alt="" width="1050" height="1500" loading={eager?'eager':'lazy'} />
-  <img class="art" src={card.art+revision} alt="" width="1024" height={card.category==='P'?1038:678} loading={eager?'eager':'lazy'} />
+  <Pic sizes={wide} class="frame" src={frame+revision} alt="" width="1050" height="1500" loading={eager?'eager':'lazy'} />
+  <Pic sizes={wide} class="art" src={card.art+revision} alt="" width="1024" height={card.category==='P'?1038:678} loading={eager?'eager':'lazy'} />
   <div class="rulings" aria-hidden="true"></div>
   {(card.category==='U' || card.category==='LU') && <div class="numbers" aria-hidden="true"><i></i><i></i></div>}
   {card.category==='LU' && <div class="side-numbers" aria-hidden="true"><i></i><i></i></div>}

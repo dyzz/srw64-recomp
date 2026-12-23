@@ -1,4 +1,5 @@
 ---
+import Pictures from '../../../components/Pictures.astro';
 import { getCollection, render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import { UI, shownIn, tl, type Lang } from '../../../i18n';
@@ -22,7 +23,7 @@ const { Content } = await render(post);
       <h1>{post.data.title}</h1>
       <p>{post.data.summary}</p>
     </header>
-    <article class="prose"><Content /></article>
+    <article class="prose"><Pictures><Content /></Pictures></article>
   </div>
 </Base>
 

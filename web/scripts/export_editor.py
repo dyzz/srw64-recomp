@@ -8,7 +8,7 @@ web/src/data/script-ops.json (kept in git), the instruction table the page's com
 Reads rom.z64 and the text export (assets/text-export) and writes, under web/public/gen
 (git-ignored):
 
-  maps/<map>.png     each of the 158 tactical maps as the original draws it, at its own size
+  maps/<map>.webp    each of the 158 tactical maps as the original draws it, at its own size (lossless)
   editor.json        the maps (size, terrain of every cell, whether a campaign's own map may
                      stand in for it and, if so, what tools/mods/map_tool.py needs of it:
                      its three resources' numbers, its palette, the indices its cycles
@@ -183,10 +183,11 @@ def main() -> int:
                                  "space": like["space"], "music": like["music"]}
         entry["scenes"] = sorted(s for s in on_map.get(number, ()) if names.get(TITLES + s) and plain(names[TITLES + s]["display"]) != "リザーブ")[:3]
         maps.append(entry)
-        out = GEN / "maps" / f"{number}.png"
+        out = GEN / "maps" / f"{number}.webp"
+        (GEN / "maps" / f"{number}.png").unlink(missing_ok=True)        # what this script made before
         if not out.exists() or out.stat().st_mtime < ROM.stat().st_mtime:
             image, _ = decode_map(layout, decode_indexed(table.extract(atlas_id)[0], table.extract(palette_id)[0]))
-            image.convert("RGB").save(out, optimize=True)
+            image.convert("RGB").save(out, lossless=True, quality=80, method=4)
             drawn += 1
         if mode == 0 and not rom[map_tool.SPACE_FLAGS + number]:
             from PIL import Image

@@ -1,6 +1,7 @@
 ---
 // The root picks a language: ?lang=, then the reader's last choice, then the
 // browser's languages. Without JavaScript the links remain.
+import Pic from '../components/Pic.astro';
 import '../styles/global.css';
 import { LANGS } from '../i18n';
 ---
@@ -36,7 +37,7 @@ import { LANGS } from '../i18n';
   </head>
   <body>
     <main class="wrap" style="padding-top: 20vh; text-align: center; display: grid; gap: 16px; justify-items: center;">
-      <img src="/brand/m64-icon.png" alt="MARCHWIND 64" width="160" height="160" />
+      <Pic sizes="160px" src="/brand/m64-icon.png" alt="MARCHWIND 64" width="160" height="160" />
       <p>{LANGS.map((l) => <a href={`/${l.code}/`} hreflang={l.tag} style="margin: 0 12px;">{l.label}</a>)}</p>
     </main>
   </body>

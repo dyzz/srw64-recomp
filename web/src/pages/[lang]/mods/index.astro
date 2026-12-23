@@ -2,6 +2,7 @@
 // MOD downloads: the packages this site hosts itself (web/scripts/export_mods.py packs them
 // into public/mods and writes src/data/mods/<id>.json). Other people's packages will be
 // listed from their GitHub Releases (docs/design/mod-packages.md §13) once submissions open.
+import Pic from '../../../components/Pic.astro';
 import Base from '../../../layouts/Base.astro';
 import { UI, langPaths, listSep, tl, type Lang } from '../../../i18n';
 
@@ -138,7 +139,7 @@ const size = (n: number) =>
       <p>{t.lead[tl(lang)]}</p>
       <details class="android">
         <summary>{t.android[tl(lang)]}</summary>
-        <img src={`/media/android-mod-install-${lang === 'ko' ? 'en' : tl(lang)}.webp`} alt={t.androidAlt[tl(lang)]} width="1600" height={{ zh: 1678, en: 1698, ja: 1720, ko: 1698 }[tl(lang)]} loading="lazy" />
+        <Pic sizes="(max-width: 800px) 94vw, 760px" src={`/media/android-mod-install-${lang === 'ko' ? 'en' : tl(lang)}.webp`} alt={t.androidAlt[tl(lang)]} width="1600" height={{ zh: 1678, en: 1698, ja: 1720, ko: 1698 }[tl(lang)]} loading="lazy" />
       </details>
     </header>
     <section class="make" aria-labelledby="make-title">

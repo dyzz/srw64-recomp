@@ -1,4 +1,5 @@
 ---
+import Pic from '../../components/Pic.astro';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Download from '../../components/Download.astro';
@@ -62,7 +63,7 @@ const ld = {
         <div class="hero-text">
         <span class="tag">{c.kicker}{published && ` · v${release.version}`}</span>
         <div class="hero-title">
-          <h1 class="logo-h1"><img src={`/brand/title-${lang}.webp`} alt={TITLE_LOGO[lang].alt} width="1400" height={TITLE_LOGO[lang].h} fetchpriority="high" /></h1>
+          <h1 class="logo-h1"><Pic sizes="(max-width: 900px) 94vw, 640px" src={`/brand/title-${lang}.webp`} alt={TITLE_LOGO[lang].alt} width="1400" height={TITLE_LOGO[lang].h} fetchpriority="high" /></h1>
           <FeatureVideo lang={lang} />
         </div>
         <p class="tagline">{c.tagline}</p>
@@ -121,8 +122,8 @@ const ld = {
         ) : (
           <article class={`show ${i % 2 ? 'flip' : ''}`}>
             <figure class={`shot ${item.sh!.img2 ? 'pair' : ''} ${item.sh!.wide ? 'wide' : ''}`}>
-              <img src={asset(shot(item.sh!.img))} alt={item.sh!.title} width="1280" height="720" loading="lazy" />
-              {item.sh!.img2 && <img src={asset(shot(item.sh!.img2))} alt="" width="1280" height="720" loading="lazy" />}
+              <Pic sizes={item.sh!.wide ? "(max-width: 1240px) 94vw, 1180px" : "(max-width: 900px) 94vw, 660px"} src={asset(shot(item.sh!.img))} alt={item.sh!.title} width="1280" height="720" loading="lazy" />
+              {item.sh!.img2 && <Pic sizes="(max-width: 900px) 94vw, 660px" src={asset(shot(item.sh!.img2))} alt="" width="1280" height="720" loading="lazy" />}
               {item.sh!.credit && <figcaption>{item.sh!.credit}</figcaption>}
             </figure>
             <div class="show-text">
@@ -151,10 +152,10 @@ const ld = {
         <p>{c.galleryBody}</p>
       </div>
       <div class="gallery">
-        <img src={asset(shot('/media/cutin-{lang}.webp'))} alt={c.galleryTitle} width="1280" height="720" loading="lazy" />
-        <img src={asset(shot('/media/spin-{lang}.webp'))} alt={c.galleryTitle} width="1280" height="720" loading="lazy" />
-        <img src={asset(shot('/media/beam-{lang}.webp'))} alt={c.galleryTitle} width="1280" height="720" loading="lazy" />
-        <img src={asset(shot('/media/sekiha-{lang}.webp'))} alt={c.galleryTitle} width="1280" height="720" loading="lazy" />
+        <Pic sizes="(max-width: 700px) 94vw, 580px" src={asset(shot('/media/cutin-{lang}.webp'))} alt={c.galleryTitle} width="1280" height="720" loading="lazy" />
+        <Pic sizes="(max-width: 700px) 94vw, 580px" src={asset(shot('/media/spin-{lang}.webp'))} alt={c.galleryTitle} width="1280" height="720" loading="lazy" />
+        <Pic sizes="(max-width: 700px) 94vw, 580px" src={asset(shot('/media/beam-{lang}.webp'))} alt={c.galleryTitle} width="1280" height="720" loading="lazy" />
+        <Pic sizes="(max-width: 700px) 94vw, 580px" src={asset(shot('/media/sekiha-{lang}.webp'))} alt={c.galleryTitle} width="1280" height="720" loading="lazy" />
       </div>
     </div>
   </section>

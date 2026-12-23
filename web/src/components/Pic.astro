@@ -1,0 +1,10 @@
+---
+// An <img> that loads the smallest AVIF copy that is sharp enough (lib/picture.ts), and the
+// original where a browser has no AVIF. `sizes`: how wide it is shown.
+import type { HTMLAttributes } from 'astro/types';
+import { sizesOf, srcset } from '../lib/picture';
+interface Props extends HTMLAttributes<'img'> { src: string; sizes: string; }
+const { sizes, ...img } = Astro.props;
+const set = srcset(img.src);
+---
+{set ? <picture><source type="image/avif" srcset={set} sizes={sizesOf(sizes, img.loading === 'lazy')} /><img {...img} /></picture> : <img {...img} />}

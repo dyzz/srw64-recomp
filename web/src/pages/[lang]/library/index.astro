@@ -1,4 +1,5 @@
 ---
+import Pic from '../../../components/Pic.astro';
 import Base from '../../../layouts/Base.astro';
 import { langPaths, UI, tl, type Lang } from '../../../i18n';
 import { library, loc, portraitUrl } from '../../../lib/data';
@@ -60,7 +61,7 @@ const t = {
           <ul class="cards">
             {g.items.map((u) => (
               <li><a href={`/${lang}/library/unit/${u.id}/`}>
-                <img src={`/gen/units/${u.id}.webp`} alt="" width="96" height="96" loading="lazy" />
+                <Pic sizes="80px" src={`/gen/units/${u.id}.webp`} alt="" width="96" height="96" loading="lazy" />
                 <span class="nm">{loc(u.name, lang)}</span>
                 {cl && (u.changed?.[cl] ?? 0) > 0 && <span class="chg">{t.mark[tl(lang)]}</span>}
                 {u.model && <span class="sub latin">{u.model}</span>}

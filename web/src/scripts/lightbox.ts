@@ -1,4 +1,4 @@
-// Click a screenshot to see it full size. Covers the home page's shots, gallery and
+// Click a screenshot to see it full size (the original, not the smaller copy the page shows). Covers the home page's shots, gallery and
 // comparison pairs and the images in blog posts; ←/→ step through the page's images,
 // Esc or a click closes.
 const ZOOM = '.shot img, .gallery img, .pair img, .prose img';
@@ -22,7 +22,7 @@ export function initLightbox() {
     const list = images();
     at = (i + list.length) % list.length;
     const src = list[at];
-    img.src = src.currentSrc || src.src;
+    img.src = src.src;
     img.alt = src.alt;
     cap.textContent = src.alt;
     cap.hidden = !src.alt;

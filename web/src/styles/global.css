@@ -50,6 +50,7 @@ body {
 }
 main { flex: 1; }
 img { max-width: 100%; height: auto; display: block; }
+picture { display: contents; } picture > source { display: none; }   /* only carries an <img>'s smaller copies */
 a { color: var(--cyan); text-decoration: none; }
 a:hover { color: #8fe4ff; text-decoration: underline; text-underline-offset: 3px; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
@@ -132,7 +133,7 @@ p { margin: 0; }
 
 /* Long-form text (FAQ, blog). */
 .prose { max-width: 760px; }
-.prose > * + * { margin-top: 1em; }
+.prose > * + *, .prose > * + picture > img { margin-top: 1em; }
 .prose h2 { font-size: 24px; margin-top: 2em; padding-left: 14px; border-left: 4px solid var(--gold); }
 .prose h3 { font-size: 19px; margin-top: 1.6em; color: var(--gold); }
 .prose ul, .prose ol { padding-left: 1.4em; }

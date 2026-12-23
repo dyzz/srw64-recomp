@@ -1,4 +1,5 @@
 ---
+import Pictures from '../../../../components/Pictures.astro';
 import Base from '../../../../layouts/Base.astro';
 import {langPaths, tl, type Lang} from '../../../../i18n';
 import * as zh from '../../../../copy/scramble-gather/zh.md';
@@ -16,6 +17,6 @@ const { Content, frontmatter } = {zh, ja, en, ko}[tl(lang)];
       <a href={`/${lang}/library/scramble-gather/`}>← Scramble Gather</a>
       <h1>{frontmatter.title}</h1><p>{frontmatter.lead}</p>
     </header>
-    <article class="prose"><Content /></article>
+    <article class="prose"><Pictures><Content /></Pictures></article>
   </div>
 </Base>
