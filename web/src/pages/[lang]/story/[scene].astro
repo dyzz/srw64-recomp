@@ -6,6 +6,7 @@ import Base from '../../../layouts/Base.astro';
 import { LANGS, UI, canReview, tagOf, tl, type Lang, type TextLang } from '../../../i18n';
 import { sceneDescription } from '../../../lib/seo';
 import { library, loc, scene as loadScene, storyIndex, storySource, type Line } from '../../../lib/data';
+import { stageScenes } from '../../../lib/stages';
 
 export async function getStaticPaths() {
   return LANGS.flatMap((l) => storyIndex().map((s) => ({ params: { lang: l.code, scene: String(s.scene) } })));
@@ -166,6 +167,7 @@ const textOf = (line: { ja: string[]; zh: string[]; en: string[]; ko?: string[] 
         {lang !== 'ja' && <p class="jt" lang="ja">{s.title.ja}</p>}
         <p class="sub">
           {s.episode?.lanes.map((l) => <span class="lane">{loc(l, lang)}</span>)}
+          {stageScenes().includes(s.scene) && <a href={`/${lang}/library/stage/${s.scene}/`}>{({ zh: '看这一关的地图和增援', en: 'Map and reinforcements', ja: 'マップと増援', ko: '맵과 증원' })[tl(lang)]} →</a>}
           {s.previous.length > 0 && <span class="pn">{t.prev[tl(lang)]} {s.previous.map((n) => <a href={`/${lang}/story/${n}/`}>{titleOf(n)}</a>)}</span>}
           {s.next.length > 0 && <span class="pn">{t.next[tl(lang)]} {s.next.map((n) => <a href={`/${lang}/story/${n}/`}>{titleOf(n)}</a>)}</span>}
         </p>

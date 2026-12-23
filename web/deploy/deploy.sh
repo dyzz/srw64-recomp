@@ -80,6 +80,8 @@ fi
 (cd "$ROOT" && "$PY" web/scripts/export_pictures.py >/dev/null) || { echo "export_pictures.py failed" >&2; exit 1; }
 # The level editor's data, its compiler and the runtime that runs it (web/scripts/export_editor.py).
 (cd "$ROOT" && "$PY" web/scripts/export_editor.py >/dev/null) || { echo "export_editor.py failed" >&2; exit 1; }
+# The stage maps: units, reinforcements and what triggers them, and the HD map pictures.
+(cd "$ROOT" && "$PY" web/scripts/export_stages.py >/dev/null) || { echo "export_stages.py failed" >&2; exit 1; }
 [ -e "$WEB/public/gen/portraits" ] || { echo "missing web/public/gen/portraits: web/scripts/export_images.py made none" >&2; exit 1; }
 
 if [ -z "${PUBLIC_UMAMI_WEBSITE_ID:-}" ] && [ -s ~/.config/srw64/site-analytics-id ]; then

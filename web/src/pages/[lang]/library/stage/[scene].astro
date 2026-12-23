@@ -1,0 +1,368 @@
+---
+// One stage: its map with who stands where, and when each wave arrives.
+// Data: web/scripts/export_stages.py; its words: src/lib/stages.ts.
+import Base from '../../../../layouts/Base.astro';
+import { LANGS, tl, type Lang } from '../../../../i18n';
+import { library, loc, portraitUrl, scene as loadScene } from '../../../../lib/data';
+import { HEROES, HERO_PILOT, heroesOf, speaker, stage, stageScenes, type Placed, type Side, type Trigger, type Wave } from '../../../../lib/stages';
+
+export const getStaticPaths = () => LANGS.flatMap(({ code: lang }) => stageScenes().map((scene) => ({ params: { lang, scene: String(scene) } })));
+const lang = Astro.params.lang as Lang;
+const n = Number(Astro.params.scene);
+const s = stage(n), story = loadScene(n), lib = library();
+const title = loc(story.title, lang);
+const inLibrary = { unit: new Set(lib.units.map((u) => u.id)), people: new Map(lib.people.map((p) => [p.id, p])) };
+const k = tl(lang) as 'zh' | 'en' | 'ja' | 'ko';
+const colon = { zh: '：', en: ': ', ja: '：', ko: ': ' }[k];
+
+const t = {
+  zh: { stage: (x: string) => `第 ${x} 话`, map: '战场', size: '地图', cells: '格', win: '胜利', lose: '失败', then: '之后', start: '初期配置', wave: (i: number) => `增援 ${i}`, scene: '剧情演出',
+    all: '全部显示', either: '满足任一条件', hd: 'HD', original: '原版', grid: '网格', pic: '画面', sortie: '我方出击位置', ship: '母舰', upTo: (x: number) => (x ? `最多 ${x} 台` : '自动出击'), base: '基准', drop: '掉落', count: (x: number) => `${x} 台`,
+    cutscene: '只在剧情中出现，不会交战。', story: '看这一关的剧情', list: '全部关卡', hero: '主角', every: '全部', cond: '条件', near: (x: string) => `出现在${x}旁边`, off: '不会出现在地图上', turn: (x: number) => `第 ${x} 回合`,
+    moving: '目标区域每回合移动，地图上标的数字是回合', zone: '目标区域', joins: (p: string, x: string) => `${p}同时转为${x}`, nowhere: '这一关没有标明胜败条件。',
+    note: '敌方等级以我方主力的平均等级为基准，“+2”表示比基准高 2 级。位置是登场时的位置。', hint: '点地图上的机体，可以在列表里找到它。', desc: `${title}：地图、初期配置、增援位置与触发条件。`,
+    side: { ally: '我方', enemy: '敌方', third: '第三方', friend: '友军' } },
+  en: { stage: (x: string) => `Stage ${x}`, map: 'Map', size: 'Map', cells: 'cells', win: 'Win', lose: 'Lose', then: 'Then', start: 'Starting units', wave: (i: number) => `Reinforcements ${i}`, scene: 'Story scene',
+    all: 'Show all', either: 'Any of these', hd: 'HD', original: 'Original', grid: 'Grid', pic: 'Picture', sortie: 'Your units deploy here', ship: 'battleship', upTo: (x: number) => (x ? `up to ${x} units` : 'automatic'), base: 'Base', drop: 'Drops', count: (x: number) => `${x} unit${x === 1 ? '' : 's'}`,
+    cutscene: 'Seen only in a story scene; you never fight them.', story: 'Read this stage’s story', list: 'All stages', hero: 'Hero', every: 'All', cond: 'Condition', near: (x: string) => `Appears next to ${x}`, off: 'Never shown on the map', turn: (x: number) => `Turn ${x}`,
+    moving: 'The target area moves every turn; the numbers on the map are turns', zone: 'Target area', joins: (p: string, x: string) => `${p} changes side: ${x}`, nowhere: 'No victory conditions are shown for this stage.',
+    note: 'Enemy levels start from the average level of your best pilots: “+2” is two levels above that. Positions are where units first appear.', hint: 'Select a unit on the map to find it in the list.', desc: `${title}: map, starting units, reinforcements and what triggers them.`,
+    side: { ally: 'Yours', enemy: 'Enemy', third: 'Third force', friend: 'Friendly' } },
+  ja: { stage: (x: string) => `第${x}話`, map: 'マップ', size: 'マップ', cells: 'マス', win: '勝利', lose: '敗北', then: 'その後', start: '初期配置', wave: (i: number) => `増援${i}`, scene: 'イベント',
+    all: 'すべて表示', either: 'いずれかを満たす', hd: 'HD', original: '原版', grid: 'グリッド', pic: '画像', sortie: '味方の出撃位置', ship: '母艦', upTo: (x: number) => (x ? `最大${x}機` : '自動出撃'), base: '基準', drop: '入手', count: (x: number) => `${x}機`,
+    cutscene: 'イベントのみの登場で、戦闘はありません。', story: 'このステージのシナリオ', list: '全ステージ', hero: '主人公', every: 'すべて', cond: '条件', near: (x: string) => `${x}の隣に登場`, off: 'マップ上には現れない', turn: (x: number) => `${x}ターン目`,
+    moving: '目標区域は毎ターン移動（マップ上の数字はターン）', zone: '目標区域', joins: (p: string, x: string) => `${p}が${x}に変わる`, nowhere: 'このステージには勝敗条件の表示がありません。',
+    note: '敵のレベルは味方主力の平均レベルが基準です。「+2」は基準より2高いことを示します。位置は登場時のものです。', hint: 'マップ上の機体を選ぶと、一覧の該当行が光ります。', desc: `${title}：マップ、初期配置、増援の位置と発生条件。`,
+    side: { ally: '味方', enemy: '敵', third: '第三軍', friend: '友軍' } },
+  ko: { stage: (x: string) => `제${x}화`, map: '맵', size: '맵', cells: '칸', win: '승리', lose: '패배', then: '이후', start: '초기 배치', wave: (i: number) => `증원 ${i}`, scene: '이벤트',
+    all: '모두 표시', either: '하나라도 만족', hd: 'HD', original: '원본', grid: '격자', pic: '그림', sortie: '아군 출격 위치', ship: '모함', upTo: (x: number) => (x ? `최대 ${x}기` : '자동 출격'), base: '기준', drop: '획득', count: (x: number) => `${x}기`,
+    cutscene: '이벤트에만 등장하며 전투는 없습니다.', story: '이 스테이지의 시나리오', list: '전체 스테이지', hero: '주인공', every: '전체', cond: '조건', near: (x: string) => `${x} 옆에 등장`, off: '맵에 나타나지 않음', turn: (x: number) => `${x}턴`,
+    moving: '목표 구역은 매 턴 이동(맵의 숫자는 턴)', zone: '목표 구역', joins: (p: string, x: string) => `${p}이(가) ${x}(으)로 전환`, nowhere: '이 스테이지에는 승패 조건이 표시되지 않습니다.',
+    note: '적 레벨은 아군 주력의 평균 레벨이 기준이며, “+2”는 기준보다 2 높다는 뜻입니다. 위치는 등장 시점의 위치입니다.', hint: '맵의 기체를 선택하면 목록에서 찾을 수 있습니다.', desc: `${title}: 맵, 초기 배치, 증원 위치와 발생 조건.`,
+    side: { ally: '아군', enemy: '적', third: '제3군', friend: '우군' } },
+}[k];
+
+let count = 0;
+const names = s.waves.map((w) => (w.scene ? t.scene : w.triggers.some((x) => x.kind === 'start') ? t.start : t.wave(++count)));
+const { pilot, trigger, condition, stop, counted, unsaid } = speaker(s, lang, names);
+const unit = (id: number) => loc(s.units[id].name, lang);
+
+// Heroes this stage can be played with; the filter shows when it tells them apart.
+const heroes = story.episode?.routes.join() === 'real' ? HEROES.slice(0, 2) : story.episode?.routes.join() === 'super' ? HEROES.slice(2) : [...HEROES];
+const both = (a: string[], b: string[]) => a.filter((x) => b.includes(x));
+
+// Area triggers that read the same are one line; their areas are drawn on the map.
+function lines(w: Wave) {
+  const out = new Map<string, { text: string; notes: string[]; heroes: Set<string>; areas: number }>();
+  const zones: { area: number[]; label: string }[] = [];
+  for (const x of w.triggers) {
+    const turnOnly = x.kind === 'reach' ? x.when.flat().filter((l) => l.on === 'event' && l.events!.every((e) => 'trigger' in e && e.trigger.kind === 'turn')) : [];
+    const when = turnOnly.length ? x.when.map((c) => c.filter((l) => !turnOnly.includes(l))).filter((c) => c.length) : x.when;
+    if (x.area) {
+      const from = turnOnly.find((l) => l.op === '=')?.events![0] as { trigger: Trigger } | undefined;
+      const label = turnOnly.length ? String(from?.trigger.turn ?? 1) : '';
+      if (!zones.some((z) => z.area.join() === x.area!.join())) zones.push({ area: x.area, label });
+    }
+    const all = counted(x);
+    // What the count already says (who is down, whose next form has come) is left out.
+    const words = condition(all ? [when[0].filter((l) => l.on === 'choice' || l.on === 'var' || l.on === 'hero' || (l.on === 'state' && l.op === '!='))] : when);
+    const notes = [...(words ? [`${t.cond}${colon}${words}`] : []), ...(turnOnly.length ? [t.moving] : []), ...x.stops.map(stop)];
+    const text = all ?? trigger(x), key = [text, ...notes].join('|');
+    const line = out.get(key) ?? { text, notes, heroes: new Set<string>(), areas: 0 };
+    heroesOf(x.when).forEach((h) => line.heroes.add(h));
+    out.set(key, line);
+  }
+  // "10 or fewer" goes without saying beside "12 or fewer" on the same terms.
+  const fewer = (x: Trigger) => x.kind === 'remaining' && !x.delay && x.count! > 0;
+  for (const x of w.triggers.filter(fewer)) {
+    if (w.triggers.some((y) => fewer(y) && y.side === x.side && y.phase === x.phase && y.count! > x.count! && JSON.stringify(y.when) === JSON.stringify(x.when)))
+      for (const [key, l] of out) if (l.text === trigger(x)) out.delete(key);
+  }
+  const triggers = [...out.values()].map((l) => ({ ...l, heroes: heroes.filter((h) => l.heroes.has(h)) }));
+  // What every line repeats is said once, below them.
+  const shared = triggers.length > 1 ? triggers[0].notes.filter((x) => triggers.every((l) => l.notes.includes(x))) : [];
+  return { triggers: triggers.map((l) => ({ ...l, notes: l.notes.filter((x) => !shared.includes(x)) })), shared, zones };
+}
+const keyOf = (u: Placed) => [pilot(u.pilot), u.unit, u.level, u.side, u.drop, u.near ?? '', u.near === undefined && u.x === undefined].join('|');
+// Units that read the same in the list are one row, however many records they are.
+function rowsOf(units: Placed[]) {
+  const rows = new Map<string, Placed & { n: number; key: string }>();
+  for (const u of units) {
+    const key = keyOf(u), row = rows.get(key);
+    if (row) row.n++; else rows.set(key, { ...u, n: 1, key });
+  }
+  return [...rows.values()];
+}
+// Parts that stand on the same cells are alternatives: a cell counts once.
+const atOnce = (units: Placed[]) => new Set(units.map((u, i) => (u.x === undefined ? `#${i}` : `${u.x},${u.y}`))).size;
+const waves = s.waves.map((w, i) => {
+  const said = lines(w), fit = heroes.filter((h) => said.triggers.some((x) => x.heroes.includes(h)));
+  const parts = w.parts.map((p) => ({ ...p, words: condition(p.when), heroes: both(heroesOf(p.when), fit), rows: rowsOf(p.units) }));
+  return { ...w, ...said, name: names[i], parts, heroes: fit.filter((h) => parts.some((p) => p.heroes.includes(h))), total: Math.max(...heroes.map((h) => atOnce(parts.filter((p) => p.heroes.includes(h)).flatMap((p) => p.units)))) };
+}).filter((w) => w.heroes.length);
+if (unsaid.length) console.warn(`stage ${n}: no words for ${[...new Set(unsaid)].join(' ')}`);
+const split = waves.some((w) => w.heroes.length < heroes.length || w.parts.some((p) => p.heroes.length < heroes.length) || w.triggers.some((x) => x.heroes.length < heroes.length));
+const rowId = (i: number, j: number, key: string) => `w${i}-${j}-${waves[i].parts[j].rows.findIndex((r) => r.key === key)}`;
+
+const maps = Object.entries(s.maps).filter(([m]) => waves.some((w) => String(w.map) === m)).map(([m, x]) => ({ map: Number(m), ...x }));
+const size = (m: number) => s.maps[m];
+const anyHd = maps.some((m) => m.hd);
+const sides = (['ally', 'enemy', 'third', 'friend'] as Side[]).filter((x) => waves.some((w) => w.parts.some((p) => p.units.some((u) => u.side === x))));
+// The game turns an icon so that yours look left and hostile ones right; front ones never turn.
+const flip = (u: Placed) => { const f = s.units[u.unit].facing; const want = u.side === 'enemy' || u.side === 'third' ? 'right' : 'left'; return f !== 'front' && f !== want; };
+const palette = (side: Side) => (side === 'ally' ? '' : side === 'enemy' ? '-1011' : '-1013');
+const at = (m: number, x: number, y: number) => `left:${((x + 0.5) / size(m).columns) * 100}%;top:${((y + 0.5) / size(m).rows) * 100}%`;
+const box = (m: number, [x, y, w, h]: number[]) => `left:${(x / size(m).columns) * 100}%;top:${(y / size(m).rows) * 100}%;width:${(w / size(m).columns) * 100}%;height:${(h / size(m).rows) * 100}%`;
+---
+<Base lang={lang} title={title} description={t.desc}>
+  <div class="hero">
+    <div class="wrap">
+      <p class="kicker"><a href={`/${lang}/library/stage/`}>{t.list}</a>{story.episode && <> · {loc(story.episode.section, lang)}</>}</p>
+      <h1>{story.episode && <span class="no">{t.stage(story.episode.stage)}</span>} {title}</h1>
+      <p class="sub">{lang !== 'ja' && <span lang="ja">{story.title.ja}</span>}<span>{t.size} {maps.filter((m) => waves.some((w) => !w.scene && w.map === m.map)).map((m) => `${m.columns}×${m.rows}`).filter((x, i, a) => a.indexOf(x) === i).join(' / ')} {t.cells}</span><a href={`/${lang}/story/${n}/`}>{t.story} →</a></p>
+      <ol class="goals">
+        {s.objectives.map((o, i) => <li>{i > 0 && <em>{t.then}</em>}<b class="win">{t.win}</b>{loc(o.win, lang)}<b class="lose">{t.lose}</b>{loc(o.lose, lang)}</li>)}
+        {s.objectives.length === 0 && <li>{t.nowhere}</li>}
+      </ol>
+    </div>
+  </div>
+
+  <div class="wrap stage" data-stage data-picture={anyHd ? 'hd' : 'original'}>
+    <section class="field" aria-label={t.map}>
+      <div class="bar">
+        {split && (
+          <div class="seg" role="group" aria-label={t.hero}>
+            <button type="button" data-hero="" aria-pressed="true">{t.every}</button>
+            {heroes.map((h) => <button type="button" data-hero={h} aria-pressed="false">{pilot(HERO_PILOT[h])}</button>)}
+          </div>
+        )}
+        <div class="seg" role="group" aria-label={t.pic}>
+          {anyHd && <button type="button" data-set="hd" aria-pressed="true">{t.hd}</button>}
+          <button type="button" data-set="original" aria-pressed={anyHd ? 'false' : 'true'}>{t.original}</button>
+        </div>
+        <button type="button" class="chip" data-grid aria-pressed="false">{t.grid}</button>
+        <button type="button" class="chip" data-all aria-pressed="false">{t.all}</button>
+        <span class="legend">{sides.map((x) => <span class={`k ${x}`}>{t.side[x]}</span>)}</span>
+      </div>
+      <div class="scroll" data-scroll>
+        {maps.map((m) => (
+          <div class="map" data-map={m.map} hidden={m.map !== waves[0].map} style={`aspect-ratio:${m.columns}/${m.rows};--cols:${m.columns};--rows:${m.rows}`}>
+            {m.hd && <picture><source type="image/avif" srcset={`/gen/maps-hd/${m.map}.avif`} /><img class="hd" src={`/gen/maps/${m.map}.webp`} alt="" loading={m.map === waves[0].map ? 'eager' : 'lazy'} /></picture>}
+            <img class:list={['original', { only: !m.hd }]} src={`/gen/maps/${m.map}.webp`} alt="" loading={m.map === waves[0].map && !m.hd ? 'eager' : 'lazy'} />
+            <div class="grid" aria-hidden="true"></div>
+            {waves.map((w, i) => w.map === m.map && (
+              <div class="layer" data-layer={i} hidden={i !== 0}>
+                {w.zones.map((z) => <span class="zone" style={box(m.map, z.area)} title={z.label ? `${t.zone}${colon}${t.turn(Number(z.label))}` : t.zone}>{z.label && <small>{z.label}</small>}</span>)}
+                {w.parts.map((p, j) => (
+                  <div class="part" data-part={`${i}-${j}`} data-heroes={p.heroes.join(' ')}>
+                    {p.sorties.slice(0, 1).map((x) => x.x !== undefined && <span class="sortie" style={at(m.map, x.x, x.y!)} title={t.sortie}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1v14M4 2h9l-3 3 3 3H4" /></svg></span>)}
+                    {p.units.map((u) => u.x !== undefined && (
+                      <button type="button" class={`token ${u.side}`} style={at(m.map, u.x, u.y!)} data-row={rowId(i, j, keyOf(u))} title={`${pilot(u.pilot)} · ${unit(u.unit)}`} aria-label={`${pilot(u.pilot)}, ${unit(u.unit)}`}>
+                        <img class:list={['hd', { flip: flip(u) }]} src={`/gen/icons-hd/${s.units[u.unit].icon}.png`} alt="" loading="lazy" />
+                        <img class:list={['original', { flip: flip(u) }]} src={`/gen/icons/${s.units[u.unit].icon}${palette(u.side)}.png`} alt="" loading="lazy" />
+                      </button>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+      <p class="hint">{t.hint}</p>
+    </section>
+
+    <section class="waves">
+      {waves.map((w, i) => (
+        <article class:list={['wave', { on: i === 0 }]} data-wave={i} data-on={w.map} data-heroes={w.heroes.join(' ')}>
+          <button type="button" class="head" aria-expanded={i === 0 ? 'true' : 'false'}>
+            <span class="dot latin">{i + 1}</span>
+            <span class="what"><strong>{w.name}</strong><span class="whens">{w.triggers.length > 1 && <em>{t.either}</em>}{w.triggers.map((x) => <span data-heroes={x.heroes.join(' ')}>{x.text}{x.notes.map((e) => <small>{e}</small>)}</span>)}{w.shared.map((x) => <small>{x}</small>)}{w.converts.map((c) => <small>{t.joins(pilot(c.pilot), t.side[c.side])}</small>)}</span></span>
+            <span class="n">{w.total > 0 && t.count(w.total)}</span>
+          </button>
+          <div class="body">
+            {w.scene && <p class="why">{t.cutscene}</p>}
+            {w.parts.map((p, j) => (
+              <div class="part" data-heroes={p.heroes.join(' ')}>
+                {p.words && <button type="button" class="cond" data-only={`${i}-${j}`} aria-pressed="false">{p.words}</button>}
+                {p.sorties.length > 0 && <p class="why go">{t.sortie}{colon}{p.sorties.map((x) => (x.ship ? t.ship : t.upTo(x.limit))).filter((x, a, b) => b.indexOf(x) === a).join(k === 'zh' ? '，' : k === 'ja' ? '、' : ', ')}</p>}
+                <ul>
+                  {p.rows.map((r) => {
+                    const face = portraitUrl(inLibrary.people.get(r.pilot)?.portrait);
+                    return (
+                      <li class={r.side} data-id={rowId(i, j, r.key)} tabindex="-1">
+                        {face ? <img class="face" src={face} alt="" width="44" height="44" loading="lazy" /> : <span class="face"></span>}
+                        <span class="who">
+                          <strong>{inLibrary.people.has(r.pilot) ? <a href={`/${lang}/library/people/${r.pilot}/`}>{pilot(r.pilot)}</a> : pilot(r.pilot)}{r.n > 1 && <i class="latin"> ×{r.n}</i>}</strong>
+                          <span>{inLibrary.unit.has(r.unit) ? <a href={`/${lang}/library/unit/${r.unit}/`}>{unit(r.unit)}</a> : unit(r.unit)}</span>
+                          {r.near !== undefined ? <span>{t.near(pilot(r.near))}</span> : r.x === undefined && <span>{t.off}</span>}
+                        </span>
+                        <span class="facts">
+                          {r.side !== 'ally' && <span>Lv {t.base}{r.level > 0 && ` +${r.level}`}{r.level < 0 && ` −${-r.level}`}</span>}
+                          {r.drop !== null && <span class="drop">{t.drop}{colon}{loc(s.parts[r.drop], lang)}</span>}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </article>
+      ))}
+      <p class="note">{t.note}</p>
+    </section>
+  </div>
+  <script>
+    const root = document.querySelector<HTMLElement>('[data-stage]')!;
+    const all = <T extends HTMLElement = HTMLElement>(q: string, from: ParentNode = root) => [...from.querySelectorAll<T>(q)];
+    const scroll = root.querySelector<HTMLElement>('[data-scroll]')!;
+    const waves = all('[data-wave]'), layers = all('[data-layer]'), maps = all('[data-map]');
+    const layer = (i: number) => layers.find((l) => l.dataset.layer === String(i))!;
+    const everything = root.querySelector<HTMLButtonElement>('[data-all]')!;
+    let current = 0;
+
+    const mark = (id: string | null) => {
+      for (const x of all('.lit')) x.classList.remove('lit');
+      if (id) for (const x of all(`[data-row="${id}"], [data-id="${id}"]`)) x.classList.add('lit');
+    };
+    /** On a narrow screen the map is wider than its box: bring the wave into view. */
+    const centre = () => {
+      const found = all('.token', layer(current)).filter((x) => x.offsetParent);
+      if (!found.length) return;
+      const mean = (of: (e: HTMLElement) => number) => found.reduce((a, e) => a + of(e), 0) / found.length;
+      scroll.scrollTo({ left: mean((e) => e.offsetLeft) - scroll.clientWidth / 2, top: mean((e) => e.offsetTop) - scroll.clientHeight / 2, behavior: 'instant' });
+    };
+    /** Show one part of a wave alone on the map; null: all of it. */
+    const only = (part: string | null) => {
+      for (const b of all('[data-only]')) b.setAttribute('aria-pressed', String(b.dataset.only === part));
+      for (const p of all('[data-part]')) p.classList.toggle('aside', part !== null && p.dataset.part !== part);
+    };
+    const show = (i: number) => {
+      current = i;
+      everything.setAttribute('aria-pressed', 'false');
+      waves.forEach((w, k) => { w.classList.toggle('on', k === i); w.querySelector('.head')!.setAttribute('aria-expanded', String(k === i)); });
+      maps.forEach((m) => { m.hidden = m.dataset.map !== waves[i].dataset.on; });
+      layers.forEach((l) => { l.hidden = l.dataset.layer !== String(i); });
+      only(null);
+      mark(null);
+      centre();
+    };
+    waves.forEach((w, i) => w.querySelector('.head')!.addEventListener('click', () => show(i)));
+    everything.addEventListener('click', () => {
+      if (everything.getAttribute('aria-pressed') === 'true') return show(current);
+      only(null);
+      everything.setAttribute('aria-pressed', 'true');
+      layers.forEach((l) => { l.hidden = false; });
+    });
+    for (const b of all('[data-only]')) b.addEventListener('click', () => { only(b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.only!); centre(); });
+    for (const b of all('[data-hero]')) b.addEventListener('click', () => {
+      const hero = b.dataset.hero!;
+      for (const x of all('[data-hero]')) x.setAttribute('aria-pressed', String(x === b));
+      for (const x of all('[data-heroes]')) x.classList.toggle('other', hero !== '' && !x.dataset.heroes!.split(' ').includes(hero));
+      if (waves[current].classList.contains('other')) show(Math.max(0, waves.findIndex((w) => !w.classList.contains('other'))));
+      else { only(null); centre(); }
+    });
+    root.querySelector('[data-grid]')!.addEventListener('click', (e) => {
+      const on = root.classList.toggle('gridded');
+      (e.currentTarget as HTMLElement).setAttribute('aria-pressed', String(on));
+    });
+    for (const b of all<HTMLButtonElement>('[data-set]')) b.addEventListener('click', () => {
+      root.dataset.picture = b.dataset.set;
+      for (const x of all('[data-set]')) x.setAttribute('aria-pressed', String(x === b));
+    });
+    for (const token of all('.token')) token.addEventListener('click', () => {
+      const id = token.dataset.row!, wave = Number(id.slice(1).split('-')[0]);
+      if (!waves[wave].classList.contains('on')) show(wave);
+      mark(id);
+      root.querySelector(`[data-id="${id}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+    for (const row of all('[data-id]')) {
+      row.addEventListener('pointerenter', () => mark(row.dataset.id!));
+      row.addEventListener('click', () => mark(row.dataset.id!));
+    }
+    centre();
+  </script>
+</Base>
+
+<style>
+  .hero { background: linear-gradient(180deg, #0d1638, #0a1130); border-bottom: 1px solid var(--line); }
+  .hero .wrap { padding-top: 22px; padding-bottom: 20px; }
+  .kicker { color: var(--orange); font-size: 13px; font-weight: 700; }
+  h1 { margin: 4px 0 0; font-size: clamp(24px, 3.4vw, 36px); line-height: 1.3; }
+  h1 .no { color: var(--gold); margin-right: 0.3em; }
+  .kicker a { color: inherit; }
+  .sub { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 6px; color: var(--muted); font-size: 14px; }
+  .goals { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 4px; font-size: 14px; }
+  .goals li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+  .goals em { font-style: normal; color: var(--dim); }
+  .goals b { font-size: 12px; padding: 0 8px; border: 1px solid currentColor; border-radius: 3px; }
+  .goals b.win { color: var(--cyan); } .goals b.lose { color: var(--pink); margin-left: 8px; }
+
+  .stage { --ally: #58b4ff; --enemy: #ff5a5a; --third: #ffd75e; --friend: #57e389; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr); gap: 24px; padding-top: 22px; padding-bottom: 60px; align-items: start; }
+  .field { position: sticky; top: 76px; display: grid; gap: 10px; min-width: 0; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .bar button { min-height: 34px; padding: 0 14px; background: transparent; color: var(--muted); border: 1px solid var(--line); font: 600 13px var(--sans); cursor: pointer; }
+  .bar button:hover { color: var(--text); border-color: var(--cyan); }
+  .bar button[aria-pressed='true'] { background: rgba(63, 208, 255, 0.16); color: var(--text); border-color: var(--cyan); }
+  .seg { display: flex; } .seg button + button { margin-left: -1px; }
+  .legend { margin-left: auto; display: flex; gap: 14px; font-size: 13px; color: var(--muted); }
+  .k::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; background: var(--c); }
+  .ally { --c: var(--ally); } .enemy { --c: var(--enemy); } .third { --c: var(--third); } .friend { --c: var(--friend); }
+
+  .scroll { overflow: auto; max-height: calc(100vh - 190px); border: 1px solid var(--line); background: #000; overscroll-behavior: contain; }
+  .map { position: relative; min-width: calc(var(--cols) * 14px); width: min(100%, (100vh - 192px) * var(--cols) / var(--rows)); margin: 0 auto; }
+  .map[hidden], .other, .aside { display: none !important; }
+  .map > img, .map > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+  .original { image-rendering: pixelated; }
+  [data-picture='hd'] .original:not(.only), [data-picture='original'] .hd { display: none; }
+  .grid { position: absolute; inset: 0; display: none; background-image: linear-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.22) 1px, transparent 1px); background-size: calc(100% / var(--cols)) calc(100% / var(--rows)); }
+  .gridded .grid { display: block; }
+  .layer { position: absolute; inset: 0; } .layer[hidden] { display: none; }
+  .token { position: absolute; width: calc(100% / var(--cols) * 1.5); aspect-ratio: 1; padding: 0; transform: translate(-50%, -50%); background: color-mix(in srgb, var(--c) 45%, rgba(7, 11, 29, 0.75)); border: 2px solid var(--c); border-radius: 50%; cursor: pointer; }
+  .token img { width: 100%; height: 100%; }
+  .token.lit, .token:hover, .token:focus-visible { z-index: 2; outline: 3px solid #fff; outline-offset: 1px; }
+  .flip { transform: scaleX(-1); }
+  .sortie { position: absolute; z-index: 1; width: calc(100% / var(--cols) * 1.8); aspect-ratio: 1; transform: translate(-50%, -50%); display: grid; place-items: center; background: var(--ink); border: 2px solid var(--gold); }
+  .sortie svg { width: 70%; fill: var(--gold); stroke: var(--gold); stroke-width: 1.5; }
+  .zone { position: absolute; border: 2px dashed var(--gold); background: rgba(255, 215, 94, 0.14); }
+  .zone small { position: absolute; left: 2px; top: 0; font-size: 11px; color: var(--gold); text-shadow: 0 0 3px #000; white-space: nowrap; }
+  .hint, .note { color: var(--dim); font-size: 13px; }
+
+  .waves { display: grid; gap: 10px; min-width: 0; }
+  .wave { border: 1px solid var(--line); background: var(--panel); }
+  .wave.on { border-color: var(--cyan); }
+  .head { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: start; width: 100%; padding: 12px 14px; background: transparent; border: 0; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+  .head:hover { background: var(--cyan-soft); }
+  .dot { display: grid; place-items: center; width: 26px; height: 26px; font-weight: 700; font-size: 14px; color: var(--cyan); border: 1px solid var(--cyan); }
+  .on .dot { color: var(--ink); background: var(--cyan); }
+  .what { display: grid; gap: 2px; min-width: 0; line-height: 1.5; }
+  .whens { display: grid; font-size: 14px; color: var(--gold); }
+  .whens em { font-style: normal; color: var(--dim); font-size: 13px; }
+  .whens em ~ span { padding-left: 12px; position: relative; }
+  .whens em ~ span::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 5px; height: 5px; background: currentColor; }
+  .whens small { display: block; font-size: 13px; color: var(--muted); }
+  .n { color: var(--muted); font-size: 13px; white-space: nowrap; line-height: 26px; }
+  .body { display: none; padding: 0 14px 12px; } .on .body { display: grid; gap: 6px; }
+  .part + .part { margin-top: 8px; }
+  .cond { display: block; width: 100%; padding: 6px 10px; text-align: left; font: 600 13px/1.5 var(--sans); color: var(--cyan); background: transparent; border: 1px solid var(--line); cursor: pointer; }
+  .cond:hover, .cond[aria-pressed='true'] { background: var(--cyan-soft); border-color: var(--cyan); }
+  .why { font-size: 14px; line-height: 1.6; color: var(--muted); } .why.go { color: var(--gold); }
+  ul { list-style: none; margin: 4px 0 0; padding: 0; }
+  li[data-id] { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 7px 8px; border-top: 1px solid var(--line-soft); }
+  li[data-id].lit { background: var(--cyan-soft); }
+  .face { width: 44px; height: 44px; object-fit: cover; object-position: top; background: var(--bg); border-bottom: 3px solid var(--c); }
+  .who { display: grid; line-height: 1.45; min-width: 0; } .who a { color: inherit; } .who a:hover { color: var(--cyan); }
+  .who > span { font-size: 13px; color: var(--muted); } .who i { font-style: normal; color: var(--gold); }
+  .facts { display: grid; justify-items: end; font-size: 13px; line-height: 1.5; color: var(--muted); text-align: right; }
+  .drop { color: var(--green); }
+  @media (max-width: 860px) {
+    .stage { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .field { top: 93px; z-index: 5; margin: 0 calc(var(--gutter) * -1); padding: 8px var(--gutter) 10px; background: var(--bg); border-bottom: 1px solid var(--line); }
+    .field .hint, .legend { display: none; }
+    .bar { gap: 6px; } .bar button { padding: 0 11px; }
+    .scroll { max-height: 38vh; }
+    li[data-id], .wave { scroll-margin-top: calc(38vh + 150px); }
+    .map { width: 100%; min-width: calc(var(--cols) * 20px); }
+  }
+</style>

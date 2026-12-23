@@ -58,6 +58,7 @@ export const UI = {
     gameLibrary: { zh: '游戏图鉴', en: 'Game library', ja: 'ゲーム図鑑', ko: '게임 도감' },
     units: { zh: '机体', en: 'Units', ja: 'ユニット', ko: '기체' },
     people: { zh: '人物', en: 'Characters', ja: 'キャラクター', ko: '인물' },
+    stages: { zh: '关卡地图', en: 'Stage maps', ja: 'ステージマップ', ko: '스테이지 맵' },
     cardLibrary: { zh: '实体卡牌', en: 'Trading cards', ja: 'カード図鑑', ko: '카드 도감' },
     webGame: { zh: '衍生网页游戏', en: 'Fan web game', ja: '派生Webゲーム', ko: '파생 웹 게임' },
     modGroupDownloads: { zh: 'MOD 下载', en: 'Download', ja: 'ダウンロード', ko: '다운로드' },

@@ -45,6 +45,7 @@ const t = {
       <h1>{UI.nav.library[tl(lang)]}</h1>
       <p>{t.lead[tl(lang)]}</p>
       {cl && changedEntries > 0 && lib.baseline && <p class="changed-total">{t.changed[tl(lang)](changedEntries, lib.baseline)}</p>}
+      <p><a href={`/${lang}/library/stage/`}>{({ zh: '关卡地图：每一关的配置与增援', en: 'Stage maps: units and reinforcements of every stage', ja: 'ステージマップ：各ステージの配置と増援', ko: '스테이지 맵: 스테이지별 배치와 증원' })[tl(lang)]}</a></p>
       <p><a href={`/${lang}/library/scramble-gather/`}>{({zh: '实体卡图录 · Scramble Gather', en: 'Scramble Gather card gallery', ja: 'スクランブルギャザー カード図鑑', ko: '스크램블 개더 카드 도감'})[tl(lang)]}</a></p>
       {(lang === 'zh' || lang === 'ja') && <p><a href={`/${lang}/library/wie/`}>{lang === 'ja' ? '派生Webゲーム · War in the Earth（全章）' : '衍生网页游戏 · War in the Earth 全章节读本'}</a></p>}
       <div class="seg" role="tablist">
