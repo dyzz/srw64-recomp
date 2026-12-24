@@ -31,6 +31,14 @@ uint32_t rate;
 // `converter` resamples each buffer before it is queued.
 uint32_t device_rate;
 SDL_AudioStream* converter{};
+#ifdef __ANDROID__
+// SDL's AAudio backend keeps a ring of three callback buffers. A device that denies the
+// fast track even at 48 kHz (AYN Thor) takes about 20 ms, 960 frames, at a time: at 256
+// frames the ring holds 768, every round ran dry and the music stuttered (0.5.5). 512
+// serves that device; one that still starves is reopened at 1024.
+int callback_frames = 512;
+Srw64AudioStarvation starvation;
+#endif
 std::vector<int16_t> converted;
 
 // Frames waiting in the device queue, counted at the game's rate.
@@ -60,10 +68,8 @@ void srw64_configure_audio(bool value, const std::filesystem::path& directory) {
 
 bool srw64_audio_enabled() { return enabled; }
 
-void srw64_audio_frequency(uint32_t frequency) {
-    if (!enabled) return;
-    std::lock_guard lock(audio_mutex);
-    if ((device || silent) && rate == frequency) return;
+// Opens the device for the game's rate, closing the one before; audio_mutex is held.
+static void open_device(uint32_t frequency) {
     if (device) SDL_CloseAudioDevice(device);
     if (converter) SDL_FreeAudioStream(converter);
     converter = nullptr;
@@ -81,7 +87,7 @@ void srw64_audio_frequency(uint32_t frequency) {
     // queue growing past its limit (SRW64_AUDIO_LATENCY_RECOVERY every few seconds).
     wanted.samples = 1024;
 #elif defined(__ANDROID__)
-    wanted.samples = 256;
+    wanted.samples = Uint16(callback_frames);
 #else
     wanted.samples = 512;
 #endif
@@ -107,7 +113,15 @@ void srw64_audio_frequency(uint32_t frequency) {
     rate = frequency;
     device_rate = opened;
     SDL_PauseAudioDevice(device, 0);
-    fprintf(stderr, "SRW64_AUDIO_DEVICE rate=%u device_rate=%u channels=2 format=S16SYS\n", rate, device_rate);
+    fprintf(stderr, "SRW64_AUDIO_DEVICE rate=%u device_rate=%u channels=2 format=S16SYS frames=%u\n",
+            rate, device_rate, unsigned(obtained.samples));
+}
+
+void srw64_audio_frequency(uint32_t frequency) {
+    if (!enabled) return;
+    std::lock_guard lock(audio_mutex);
+    if ((device || silent) && rate == frequency) return;
+    open_device(frequency);
 }
 
 void srw64_queue_audio(int16_t* samples, size_t count) {
@@ -137,6 +151,14 @@ void srw64_queue_audio(int16_t* samples, size_t count) {
         ++latency_recoveries;
         fprintf(stderr, "SRW64_AUDIO_LATENCY_RECOVERY vi=%llu dropped_frames=%zu\n",
                 (unsigned long long)srw64_current_vi(), old_frames);
+#ifdef __ANDROID__
+        if (starvation.recovered(srw64_current_vi()) && callback_frames < 1024) {
+            callback_frames = 1024;
+            fprintf(stderr, "SRW64_AUDIO_STARVED callback frames now %d\n", callback_frames);
+            open_device(rate);
+            if (silent) return;
+        }
+#endif
     }
     std::vector<int16_t> swapped(count);
     // RDRAM is stored with each 32-bit word byte-swapped. Native int16 reads

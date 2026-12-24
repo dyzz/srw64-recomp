@@ -62,4 +62,17 @@ int main() {
     const Srw64AudioCaptureWindow degenerate{6600, 4400};
     assert(!degenerate.bounded());
     assert(degenerate.act(0, false) == Action::Write);
+
+    // Recoveries logged on an AYN Thor by 0.5.5, whose callbacks starved: larger buffers
+    // are asked for at the third.
+    Srw64AudioStarvation starved;
+    assert(!starved.recovered(53));
+    assert(!starved.recovered(101));
+    assert(starved.recovered(149));
+    // The same device with the app in the background takes nothing at all: every 6 VIs.
+    Srw64AudioStarvation suspended;
+    for (uint64_t vi = 944; vi < 1600; vi += 6) assert(!suspended.recovered(vi));
+    // Single stalls far apart are not starvation.
+    Srw64AudioStarvation stalls;
+    for (uint64_t vi = 1000; vi < 100000; vi += 3000) assert(!stalls.recovered(vi));
 }
