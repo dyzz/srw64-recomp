@@ -40,6 +40,8 @@ SDL_AudioStream* converter{};
 int callback_frames = 0;
 Srw64AudioStarvation starvation;
 #endif
+// Kept queued beyond the usual lead; only Android's larger callbacks ask for it.
+size_t extra_lead{};
 std::vector<int16_t> converted;
 
 // Frames waiting in the device queue, counted at the game's rate.
@@ -114,6 +116,9 @@ static void open_device(uint32_t frequency) {
     silent = false;
     rate = frequency;
     device_rate = opened;
+#ifdef __ANDROID__
+    extra_lead = srw64_audio_extra_lead(obtained.samples, device_rate, rate);
+#endif
     SDL_PauseAudioDevice(device, 0);
     fprintf(stderr, "SRW64_AUDIO_DEVICE rate=%u device_rate=%u channels=2 format=S16SYS frames=%u\n",
             rate, device_rate, unsigned(obtained.samples));
@@ -145,7 +150,8 @@ void srw64_queue_audio(int16_t* samples, size_t count) {
         }
         last_queue = now;
     }
-    if (old_frames > srw64_audio_queue_limit(rate)) {
+    const bool over_limit = old_frames > srw64_audio_queue_limit(rate, extra_lead);
+    if (over_limit) {
         // Recover after a suspended/stalled device instead of retaining seconds
         // of stale audio. Record every recovery; ordinary playback should use none.
         SDL_ClearQueuedAudio(device);
@@ -154,8 +160,10 @@ void srw64_queue_audio(int16_t* samples, size_t count) {
         fprintf(stderr, "SRW64_AUDIO_LATENCY_RECOVERY vi=%llu dropped_frames=%zu\n",
                 (unsigned long long)srw64_current_vi(), old_frames);
 #ifdef __ANDROID__
-        if (starvation.recovered(srw64_current_vi()) && callback_frames < srw64::audio_android::kSafe) {
-            callback_frames = srw64::audio_android::kSafe;
+        if (starvation.recovered(srw64_current_vi()) && callback_frames < srw64::audio_android::kLargest) {
+            callback_frames = callback_frames < srw64::audio_android::kSafe ? srw64::audio_android::kSafe
+                                                                            : srw64::audio_android::kLargest;
+            starvation = {};
             fprintf(stderr, "SRW64_AUDIO_STARVED callback frames now %d\n", callback_frames);
             open_device(rate);
             if (silent) return;
@@ -171,7 +179,7 @@ void srw64_queue_audio(int16_t* samples, size_t count) {
         swapped[i + 1] = samples[i];
     }
     if (srw64_audio_mixer) srw64_audio_mixer(swapped.data(), count / 2, rate);
-    if (old_frames > srw64_audio_queue_limit(rate)) {
+    if (over_limit) {
         const size_t fade_frames = std::min<size_t>(64, count / 2);
         for (size_t i = 0; i < fade_frames; ++i) {
             swapped[i * 2] = int32_t(swapped[i * 2]) * int32_t(i) / int32_t(fade_frames);
@@ -239,7 +247,7 @@ size_t srw64_audio_remaining() {
     std::lock_guard lock(audio_mutex);
     if (!device) return 0;
     const size_t queued = pending_frames();
-    const size_t remaining = srw64_audio_feedback_frames(queued, rate);
+    const size_t remaining = srw64_audio_feedback_frames(queued, rate, extra_lead);
     max_feedback_frames = std::max(max_feedback_frames, uint64_t(remaining));
     ++stats.asks;
     stats.asked_queue_frames += queued;

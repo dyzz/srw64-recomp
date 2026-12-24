@@ -37,6 +37,33 @@ int main() {
         assert(device_pending < srw64_audio_queue_limit(44100));
     }
 
+    // Android's normal track: 20 ms at a time, handed over in callbacks of 1024 (or 2048),
+    // each taken from the queue whole, while every seventh buffer of the game is a VI late.
+    // The least the queue holds after a callback: the low-latency track's 256 keep 311
+    // frames; 1024 kept 76, and ran dry on a phone, until the extra lead.
+    const auto margin = [](size_t callback, size_t extra) {
+        const size_t chunk = callback * 44100 / 48000;
+        size_t queue = 0, taken = 0, least = SIZE_MAX;
+        int length = 992;
+        for (int vi = 0; vi < 36000; ++vi) {
+            const size_t due = size_t(vi + 1) * 735 / 882 * 882;
+            const bool late = vi % 7 == 0;
+            if (!late) queue += length;
+            for (; taken + chunk <= due; taken += chunk) queue -= std::min(queue, chunk);
+            if (vi > 60) least = std::min(least, queue);
+            if (late) queue += length;
+            assert(queue < srw64_audio_queue_limit(44100, extra));
+            length = game_frames(srw64_audio_feedback_frames(queue, 44100, extra));
+        }
+        return least;
+    };
+    assert(srw64_audio_extra_lead(256, 48000, 44100) == 0);
+    assert(srw64_audio_extra_lead(512, 44100, 44100) == 0);
+    assert(margin(256, 0) >= 300);
+    assert(margin(1024, 0) < 100);
+    for (size_t callback : {size_t(1024), size_t(2048)})
+        assert(margin(callback, srw64_audio_extra_lead(callback, 48000, 44100)) >= 300);
+
     // Bounded capture window. Without one every VI writes, so the caller's own
     // 30-second cap is what limits the file.
     using Action = Srw64AudioCaptureWindow::Action;

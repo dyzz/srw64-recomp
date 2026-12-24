@@ -7,13 +7,23 @@
 // Reserve one VI of output lead, then expose at most one VI to the game. The
 // runtime adds its own smaller lead. This bounds the original signed-halfword
 // length formula without discarding feedback about queued future DMA buffers.
-inline size_t srw64_audio_feedback_frames(size_t queued_frames, uint32_t rate) {
-    const size_t frames_per_vi = rate / 60;
-    return std::min(queued_frames > frames_per_vi ? queued_frames - frames_per_vi : 0,
-                    frames_per_vi);
+//
+// `extra` is held back on top, for a device that takes its sound in callbacks larger than
+// 512 frames (srw64_audio_extra_lead): one of 1024 emptied the queue every two seconds.
+inline size_t srw64_audio_feedback_frames(size_t queued_frames, uint32_t rate, size_t extra = 0) {
+    const size_t frames_per_vi = rate / 60, lead = frames_per_vi + extra;
+    return std::min(queued_frames > lead ? queued_frames - lead : 0, frames_per_vi);
 }
 
-inline size_t srw64_audio_queue_limit(uint32_t rate) { return rate / 10; }
+// Half a callback, for one larger than 512 frames. The callback's size is in frames of the
+// device's rate, the result in the game's.
+inline size_t srw64_audio_extra_lead(size_t callback_frames, uint32_t device_rate, uint32_t rate) {
+    if (!device_rate) return 0;
+    const size_t frames = size_t(uint64_t(callback_frames) * rate / device_rate);
+    return frames > 512 ? frames / 2 : 0;
+}
+
+inline size_t srw64_audio_queue_limit(uint32_t rate, size_t extra = 0) { return rate / 10 + 2 * extra; }
 
 // Tells a device whose callback buffers are too small for it from one that is not playing.
 // A starved device still takes most of the sound, so the queue passes its limit again and

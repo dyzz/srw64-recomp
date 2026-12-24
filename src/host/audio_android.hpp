@@ -10,7 +10,8 @@
 // it will open is opened here first and asked (about 20 ms), and closed unplayed.
 // Measured on the Seeker with a normal track: 3 x 512 frames still lose 8%, 3 x 1024 none.
 namespace srw64::audio_android {
-constexpr int kFast = 256, kSafe = 1024;
+// kLargest is only for a device that starves with kSafe too.
+constexpr int kFast = 256, kSafe = 1024, kLargest = 2048;
 
 inline aaudio_data_callback_result_t silence(AAudioStream*, void*, void*, int32_t) {
     return AAUDIO_CALLBACK_RESULT_STOP;   // never started, so never called
