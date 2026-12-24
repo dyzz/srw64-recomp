@@ -3,6 +3,9 @@
 #include "audio_timing.hpp"
 #include "debug_protocol.hpp"
 #include <SDL.h>
+#ifdef __ANDROID__
+#include "audio_android.hpp"
+#endif
 #include <algorithm>
 #include <chrono>
 #include <cstdio>
@@ -32,11 +35,9 @@ uint32_t rate;
 uint32_t device_rate;
 SDL_AudioStream* converter{};
 #ifdef __ANDROID__
-// SDL's AAudio backend keeps a ring of three callback buffers. A device that denies the
-// fast track even at 48 kHz (AYN Thor) takes about 20 ms, 960 frames, at a time: at 256
-// frames the ring holds 768, every round ran dry and the music stuttered (0.5.5). 512
-// serves that device; one that still starves is reopened at 1024.
-int callback_frames = 512;
+// Asked of Android once, at the first opening (audio_android.hpp). A device that starves
+// all the same, as after a change of output, is reopened with the larger buffers.
+int callback_frames = 0;
 Srw64AudioStarvation starvation;
 #endif
 std::vector<int16_t> converted;
@@ -75,6 +76,7 @@ static void open_device(uint32_t frequency) {
     converter = nullptr;
 #ifdef __ANDROID__
     const uint32_t opened = 48000;
+    if (!callback_frames) callback_frames = srw64::audio_android::callback_frames(int(opened));
 #else
     const uint32_t opened = frequency;
 #endif
@@ -152,8 +154,8 @@ void srw64_queue_audio(int16_t* samples, size_t count) {
         fprintf(stderr, "SRW64_AUDIO_LATENCY_RECOVERY vi=%llu dropped_frames=%zu\n",
                 (unsigned long long)srw64_current_vi(), old_frames);
 #ifdef __ANDROID__
-        if (starvation.recovered(srw64_current_vi()) && callback_frames < 1024) {
-            callback_frames = 1024;
+        if (starvation.recovered(srw64_current_vi()) && callback_frames < srw64::audio_android::kSafe) {
+            callback_frames = srw64::audio_android::kSafe;
             fprintf(stderr, "SRW64_AUDIO_STARVED callback frames now %d\n", callback_frames);
             open_device(rate);
             if (silent) return;

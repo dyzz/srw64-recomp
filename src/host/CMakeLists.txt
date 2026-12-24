@@ -182,7 +182,7 @@ if(SRW64_ENABLE_RT64)
         # SDL's Java glue loads libmain.so and calls its SDL_main.
         add_library(srw64-gfx-host SHARED host.cpp graphics.cpp audio.cpp "${SRW64_BUILD}/audio-probe/audio.cpp" ${SRW64_AUDIO_HLE})
         set_target_properties(srw64-gfx-host PROPERTIES OUTPUT_NAME main)
-        target_link_libraries(srw64-gfx-host PRIVATE android log)
+        target_link_libraries(srw64-gfx-host PRIVATE android log aaudio)
     else()
         add_executable(srw64-gfx-host host.cpp graphics.cpp audio.cpp "${SRW64_BUILD}/audio-probe/audio.cpp" ${SRW64_AUDIO_HLE})
     endif()

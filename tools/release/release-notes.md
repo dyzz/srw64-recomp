@@ -14,7 +14,7 @@ An unofficial native port of **Super Robot Wars 64** with full English, Chinese 
 
 A fix release for every platform. **From 0.5.5, install over it**; the HD pack stays 1.5, with nothing to replace.
 
-- **Android: the music no longer stutters on some devices.** Where Android gives the game no low-latency audio (seen on the AYN Thor), 0.5.5 broke up all sound from the title screen on. The game now uses larger audio buffers and enlarges them again on a device that still cannot keep up. Elsewhere, sound effects come about 10 ms later than in 0.5.5, still sooner than in 0.5.4.1.
+- **Android: the music no longer stutters on some devices.** Where Android gives the game no low-latency audio (seen on the AYN Thor), 0.5.5 broke up all sound from the title screen on. The game now asks for it at the start and uses larger audio buffers where it is denied. Where it is given, sound effects are as quick as in 0.5.5.
 - **Switch: more of the HD pack is used**: the window frames, BANPRESTO, GAME OVER and Sandrock Custom's firing pose are now HD, and the MOD manager's art page no longer says that the pack is missing.
 - **Achievements in RecompLauncher**: No One Left Behind, Endless Waltz, Ugly Duckling and Operation Meteor are now checked by the game itself, as their rules were too long for the launcher.
 
@@ -147,7 +147,7 @@ Please report problems on [GitHub Issues](https://github.com/dyzz/srw64-recomp/i
 
 全平台的修正版。**从 0.5.5 升级直接覆盖安装**；HD 包仍是 1.5，不用换。
 
-- **安卓：修正部分设备上音乐严重卡顿。** 系统不给低延迟音频的设备上（已知有 AYN Thor），0.5.5 从标题画面起所有声音都断断续续。现在音频缓冲改大了，设备仍跟不上时会自动再加大。其他设备上按键音比 0.5.5 晚约 10 毫秒，仍比 0.5.4.1 快。
+- **安卓：修正部分设备上音乐严重卡顿。** 系统不给低延迟音频的设备上（已知有 AYN Thor），0.5.5 从标题画面起所有声音都断断续续。现在启动时先问系统给不给低延迟音频，不给就用更大的音频缓冲。拿得到低延迟音频的设备，按键音和 0.5.5 一样快。
 - **Switch：更多画面用上 HD 包**：窗口边框、BANPRESTO、GAME OVER 和 沙漠特装型的射击姿势现在是高清图，MOD 管理的美术页也不再误报没装 HD 包。
 - **RecompLauncher 的成就**：No One Left Behind、Endless Waltz、Ugly Duckling、Operation Meteor 这四个改由游戏自己判断，它们的规则太长，启动器放不下。
 
