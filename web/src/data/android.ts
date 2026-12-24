@@ -23,8 +23,8 @@ export interface Chip {
   note?: L;
 }
 
-export const asOf = '0.4.8';
-export const updated = '2026-10-18';
+export const asOf = '0.5.5.1';
+export const updated = '2026-12-24';
 
 const same = (s: string): L => ({ zh: s, en: s, ja: s, ko: s });
 const snapdragon = (n: string): L => ({ zh: `骁龙 ${n}`, en: `Snapdragon ${n}`, ja: `Snapdragon ${n}`, ko: `Snapdragon ${n}` });
@@ -53,9 +53,14 @@ export const CHIPS: Chip[] = [
   {
     vendor: 'qualcomm', chip: snapdragon('8 Gen 2'), gpu: 'Adreno 740',
     phones: { zh: '红米 K60 Pro、红米 K70、iQOO Neo9', en: 'Redmi K60 Pro, Redmi K70, iQOO Neo9', ja: 'Redmi K60 Pro、Redmi K70、iQOO Neo9', ko: 'Redmi K60 Pro, Redmi K70, iQOO Neo9' },
-    tested: { zh: '小米 13（安卓 13）、Galaxy S23（安卓 14）', en: 'Xiaomi 13 (Android 13), Galaxy S23 (Android 14)', ja: 'Xiaomi 13（Android 13）、Galaxy S23（Android 14）', ko: 'Xiaomi 13 (Android 13), Galaxy S23 (Android 14)' },
+    tested: { zh: '小米 13（安卓 13）、Galaxy S23（安卓 14）、AYN Thor（安卓 13，玩家）', en: 'Xiaomi 13 (Android 13), Galaxy S23 (Android 14), AYN Thor (Android 13, a player)', ja: 'Xiaomi 13（Android 13）、Galaxy S23（Android 14）、AYN Thor（Android 13、プレイヤー）', ko: 'Xiaomi 13 (Android 13), Galaxy S23 (Android 14), AYN Thor (Android 13, 플레이어)' },
     depth: 'title', status: 'ok', fps: 30,
-    note: { zh: '0.4.0 闪退，0.4.1 起修好。', en: 'Crashed in 0.4.0; fixed since 0.4.1.', ja: '0.4.0 で強制終了、0.4.1 で修正。', ko: '0.4.0에서 강제 종료되었으나 0.4.1부터 수정되었습니다.' },
+    note: {
+      zh: '0.4.0 闪退，0.4.1 起修好。AYN Thor 在 0.5.5 上音乐严重卡顿，0.5.5.1 已修正，还在等玩家确认。',
+      en: 'Crashed in 0.4.0; fixed since 0.4.1. On the AYN Thor the music stuttered badly in 0.5.5; 0.5.5.1 has a fix, not yet confirmed by the player.',
+      ja: '0.4.0 で強制終了、0.4.1 で修正。AYN Thor では 0.5.5 で音楽が激しく途切れました。0.5.5.1 で修正しましたが、プレイヤーの確認待ちです。',
+      ko: '0.4.0에서 강제 종료되었으나 0.4.1부터 수정되었습니다. AYN Thor에서는 0.5.5에서 음악이 심하게 끊겼습니다. 0.5.5.1에서 고쳤으며, 플레이어의 확인을 기다리고 있습니다.',
+    },
   },
   {
     vendor: 'qualcomm', chip: snapdragon('8+ Gen 1'), gpu: 'Adreno 730',
@@ -88,39 +93,39 @@ export const CHIPS: Chip[] = [
     vendor: 'qualcomm', chip: snapdragon('855 / 860'), gpu: 'Adreno 640',
     phones: { zh: '小米 9、红米 K20 Pro、Poco X3 Pro、一加 7', en: 'Xiaomi Mi 9, Redmi K20 Pro, Poco X3 Pro, OnePlus 7', ja: 'Xiaomi Mi 9、Redmi K20 Pro、Poco X3 Pro、OnePlus 7', ko: 'Xiaomi Mi 9, Redmi K20 Pro, Poco X3 Pro, OnePlus 7' },
     tested: { zh: 'Pixel 4（安卓 11）、Poco X3 Pro（安卓 12，玩家）', en: 'Pixel 4 (Android 11), Poco X3 Pro (Android 12, a player)', ja: 'Pixel 4（Android 11）、Poco X3 Pro（Android 12、プレイヤー）', ko: 'Pixel 4 (Android 11), Poco X3 Pro (Android 12, 플레이어)' },
-    depth: 'title', status: 'issue', fps: 30,
+    depth: 'title', status: 'ok', fps: 30,
     note: {
-      zh: '0.4.8 启动即闪退，下一版修好，玩家已用测试版确认。安卓 9、10 的旧驱动编译画面时会崩溃，下一版起会提示升级到安卓 11 以上。',
-      en: 'Crashes at start in 0.4.8; fixed in the next release, confirmed by a player on a test build. On Android 9 and 10 the old driver crashes building the graphics; from the next release the game asks to update to Android 11 or later.',
-      ja: '0.4.8 では起動直後に強制終了します。次のバージョンで修正し、プレイヤーがテスト版で確認済みです。Android 9・10 の古いドライバーは描画の準備中に強制終了するため、次のバージョンからは Android 11 以降へのアップデートを案内します。',
-      ko: '0.4.8에서는 실행 직후 강제 종료됩니다. 다음 버전에서 수정되며, 플레이어가 테스트 빌드로 확인했습니다. Android 9, 10의 구형 드라이버는 그래픽을 준비하는 중에 강제 종료되므로, 다음 버전부터는 Android 11 이상으로 업데이트하라고 안내합니다.',
+      zh: '0.4.8 启动即闪退，0.4.9 起修好，玩家已确认。安卓 9、10 的旧驱动编译画面时会崩溃，会提示升级到安卓 11 以上。',
+      en: 'Crashed at start in 0.4.8; fixed since 0.4.9, confirmed by a player. On Android 9 and 10 the old driver crashes building the graphics, so the game asks to update to Android 11 or later.',
+      ja: '0.4.8 では起動直後に強制終了、0.4.9 で修正し、プレイヤーが確認済みです。Android 9・10 の古いドライバーは描画の準備中に強制終了するため、Android 11 以降へのアップデートを案内します。',
+      ko: '0.4.8에서는 실행 직후 강제 종료되었으나 0.4.9부터 수정되었으며, 플레이어가 확인했습니다. Android 9, 10의 구형 드라이버는 그래픽을 준비하는 중에 강제 종료되므로, Android 11 이상으로 업데이트하라고 안내합니다.',
     },
   },
   {
     vendor: 'qualcomm', chip: snapdragon('778G'), gpu: 'Adreno 642L',
     phones: { zh: '小米 Civi、荣耀 50、Galaxy A52s', en: 'Xiaomi Civi, Honor 50, Galaxy A52s', ja: 'Xiaomi Civi、Honor 50、Galaxy A52s', ko: 'Xiaomi Civi, Honor 50, Galaxy A52s' },
     tested: { zh: 'Galaxy A73（安卓 12）', en: 'Galaxy A73 (Android 12)', ja: 'Galaxy A73（Android 12）', ko: 'Galaxy A73 (Android 12)' },
-    depth: 'title', status: 'issue', fps: 18,
+    depth: 'title', status: 'slow', fps: 18,
     note: {
-      zh: '0.4.8 启动即闪退，下一版修好，但只有 14–22 帧。',
-      en: 'Crashes at start in 0.4.8; fixed in the next release, but runs at only 14–22 FPS.',
-      ja: '0.4.8 では起動直後に強制終了します。次のバージョンで修正しますが、14〜22 FPS しか出ません。',
-      ko: '0.4.8에서는 실행 직후 강제 종료됩니다. 다음 버전에서 수정되지만, 14–22 FPS밖에 나오지 않습니다.',
+      zh: '0.4.8 启动即闪退，0.4.9 起修好，但只有 14–22 帧。',
+      en: 'Crashed at start in 0.4.8; fixed since 0.4.9, but runs at only 14–22 FPS.',
+      ja: '0.4.8 では起動直後に強制終了、0.4.9 で修正しましたが、14〜22 FPS しか出ません。',
+      ko: '0.4.8에서는 실행 직후 강제 종료되었으나 0.4.9부터 수정되었습니다. 다만 14–22 FPS밖에 나오지 않습니다.',
     },
   },
   {
     vendor: 'qualcomm', chip: snapdragon('765G'), gpu: 'Adreno 620',
     phones: { zh: '红米 K30 5G、一加 Nord', en: 'Redmi K30 5G, OnePlus Nord', ja: 'Redmi K30 5G、OnePlus Nord', ko: 'Redmi K30 5G, OnePlus Nord' },
     tested: { zh: 'Pixel 5（安卓 12）', en: 'Pixel 5 (Android 12)', ja: 'Pixel 5（Android 12）', ko: 'Pixel 5 (Android 12)' },
-    depth: 'title', status: 'issue', fps: 30,
-    note: { zh: '0.4.8 启动即闪退，下一版修好。', en: 'Crashes at start in 0.4.8; fixed in the next release.', ja: '0.4.8 では起動直後に強制終了します。次のバージョンで修正。', ko: '0.4.8에서는 실행 직후 강제 종료됩니다. 다음 버전에서 수정됩니다.' },
+    depth: 'title', status: 'ok', fps: 30,
+    note: { zh: '0.4.8 启动即闪退，0.4.9 起修好。', en: 'Crashed at start in 0.4.8; fixed since 0.4.9.', ja: '0.4.8 では起動直後に強制終了、0.4.9 で修正。', ko: '0.4.8에서는 실행 직후 강제 종료되었으나 0.4.9부터 수정되었습니다.' },
   },
   {
     vendor: 'qualcomm', chip: snapdragon('730 / 732G'), gpu: 'Adreno 618',
     phones: { zh: '红米 K20、Poco X3 NFC、Galaxy A71', en: 'Redmi K20, Poco X3 NFC, Galaxy A71', ja: 'Redmi K20、Poco X3 NFC、Galaxy A71', ko: 'Redmi K20, Poco X3 NFC, Galaxy A71' },
     tested: { zh: 'Pixel 4a（安卓 11）', en: 'Pixel 4a (Android 11)', ja: 'Pixel 4a（Android 11）', ko: 'Pixel 4a (Android 11)' },
-    depth: 'title', status: 'issue', fps: 30,
-    note: { zh: '0.4.8 启动即闪退，下一版修好。', en: 'Crashes at start in 0.4.8; fixed in the next release.', ja: '0.4.8 では起動直後に強制終了します。次のバージョンで修正。', ko: '0.4.8에서는 실행 직후 강제 종료됩니다. 다음 버전에서 수정됩니다.' },
+    depth: 'title', status: 'ok', fps: 30,
+    note: { zh: '0.4.8 启动即闪退，0.4.9 起修好。', en: 'Crashed at start in 0.4.8; fixed since 0.4.9.', ja: '0.4.8 では起動直後に強制終了、0.4.9 で修正。', ko: '0.4.8에서는 실행 직후 강제 종료되었으나 0.4.9부터 수정되었습니다.' },
   },
   {
     vendor: 'qualcomm', chip: snapdragon('845 / 670'), gpu: 'Adreno 630 / 615',
@@ -128,10 +133,10 @@ export const CHIPS: Chip[] = [
     tested: { zh: 'Pixel 3、Pixel 3a（安卓 10）', en: 'Pixel 3, Pixel 3a (Android 10)', ja: 'Pixel 3、Pixel 3a（Android 10）', ko: 'Pixel 3, Pixel 3a (Android 10)' },
     depth: 'title', status: 'issue',
     note: {
-      zh: '安卓 10 的驱动在编译画面时崩溃，没法修；下一版起会提示升级到安卓 11 以上。升级过系统的这代手机没测过。',
-      en: 'Android 10’s driver crashes building the graphics, which cannot be worked around; from the next release the game asks to update to Android 11 or later. Phones of this generation on newer Android are untested.',
-      ja: 'Android 10 のドライバーは描画の準備中に強制終了し、回避できません。次のバージョンからは Android 11 以降へのアップデートを案内します。アップデート済みの同世代の端末は未確認です。',
-      ko: 'Android 10의 드라이버는 그래픽을 준비하는 중에 강제 종료되며, 우회할 수 없습니다. 다음 버전부터는 Android 11 이상으로 업데이트하라고 안내합니다. 새 Android로 업데이트한 같은 세대의 기기는 테스트하지 않았습니다.',
+      zh: '安卓 10 的驱动在编译画面时崩溃，没法修，会提示升级到安卓 11 以上。升级过系统的这代手机没测过。',
+      en: 'Android 10’s driver crashes building the graphics, which cannot be worked around, so the game asks to update to Android 11 or later. Phones of this generation on newer Android are untested.',
+      ja: 'Android 10 のドライバーは描画の準備中に強制終了し、回避できないため、Android 11 以降へのアップデートを案内します。アップデート済みの同世代の端末は未確認です。',
+      ko: 'Android 10의 드라이버는 그래픽을 준비하는 중에 강제 종료되며, 우회할 수 없어 Android 11 이상으로 업데이트하라고 안내합니다. 새 Android로 업데이트한 같은 세대의 기기는 테스트하지 않았습니다.',
     },
   },
   {
