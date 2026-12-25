@@ -66,6 +66,16 @@ class RuleTests(unittest.TestCase):
 
     def test_offsets_are_utf16(self):
         self.assertEqual(len(utf16("🔧▶")), 3)
+        # The Japanese original's own line breaks flow on; a choice list's stay.
+        for pages, joined in ((["「宇宙に進出した先住グラドス\n 人は、すでに種としての限界を", " 迎えつつありました。4万年前、\n 彼らは」"],
+                               ("「宇宙に進出した先住グラドス人は、すでに種としての限界を迎えつつありました。4万年前、彼らは」", [28])),
+                              (["敵だと!?\n 敵だ……\n この"], ("敵だと!? 敵だ……この", [])),
+                              (["元気でいるよ\n この戦いが"], ("元気でいるよ この戦いが", [])),
+                              (["奴らがまだ\n 残っている"], ("奴らがまだ残っている", [])),
+                              (["ございますぞ", " どちらに"], ("ございますぞ どちらに", [6])),
+                              (["*  いきますよ\n*  もう少し"], ("*  いきますよ\n*  もう少し", []))):
+            self.assertEqual(joined_record(pages, "ja"), joined)
+        self.assertEqual(joined_record(["第一行\n 第二行"], "zh-Hans"), ("第一行\n 第二行", []))
         self.assertEqual(joined_record(["🔧", "好"], "zh-Hans"), ("🔧好", [2]))
 
     def test_short_last_line(self):

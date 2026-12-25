@@ -14,6 +14,7 @@ Offsets are UTF-16 code units, as in the game.
 from __future__ import annotations
 
 import math
+import string
 from bisect import bisect_right
 from dataclasses import dataclass, field
 from typing import Callable, Sequence
@@ -65,14 +66,36 @@ def utf16(text: str) -> list[str]:
     return [chr(int.from_bytes(data[i:i + 2], "little")) for i in range(0, len(data), 2)]
 
 
+def japanese_gap(before: str, after: str) -> bool:
+    """Whether a line break of the Japanese original becomes a half space (else nothing)."""
+    if not before or not after or after[0] in "」』)）…。、,.!?！？ー":
+        return False
+    if before[-1] in "!?！？":
+        return True
+    word = string.ascii_letters + string.digits
+    if before[-1] in word and after[0] in word:
+        return True
+    if not before.endswith((*"だよねぜぞわ", "です", "ます")) or before.endswith(("まだ", "ただ", "いよいよ", "なぜ")):
+        return False
+    return not "\u3041" <= after[0] <= "\u309f" or after.startswith((
+        "その", "それ", "そう", "そん", "そい", "この", "これ", "ここ", "こっ", "こん", "こち",
+        "あた", "あな", "あの", "あん", "だが", "だから", "でも", "しかし", "もう", "ただ", "いま", "すで", "たとえ"))
+
+
 def joined_record(pages: Sequence[str], locale: str) -> tuple[str, list[int]]:
     """One record's original pages as one text, and where the later pages start.
 
     Chinese and Japanese pages join directly; English ones with a space unless
-    either side is already blank."""
+    either side is already blank. The Japanese original's own line breaks, a
+    newline and a space, flow on; a newline without the space stays."""
     blank = " \n　"
     text, stops = "", []
     for i, part in enumerate(pages):
+        if locale == "ja":
+            while (at := part.find("\n ")) >= 0:
+                part = part[:at] + (" " if japanese_gap(part[:at], part[at + 2:]) else "") + part[at + 2:]
+            if i and part.startswith(" ") and text.endswith(tuple("。、をはがにへ")):
+                part = part[1:]
         if i:
             if locale == "en" and text and part and text[-1] not in blank and part[0] not in blank:
                 text += " "

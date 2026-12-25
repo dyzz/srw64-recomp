@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <deque>
 #include <string>
+#include <string_view>
 #include <vector>
 #include <map>
 #include <memory>
@@ -41,19 +42,53 @@ struct AdvanceProgress {
     bool visible{}, waiting{}, paused{};
     unsigned permille{};
 };
+// Where the Japanese original broke a line, whether the joined text wants a half space there
+// (docs/design/dialogue-typesetting.md §3). The original writes one after ! and ?, and at a
+// line's end it often leaves out the full stop: after a sentence-ending particle, a space
+// keeps the next sentence apart, unless the line broke inside a word (まだ, いよ|いよ, だ|から).
+inline bool japanese_gap(std::u16string_view before,std::u16string_view after) {
+    using namespace std::string_view_literals;
+    if(before.empty() || after.empty())return false;
+    const char16_t last=before.back(),next=after.front();
+    if(u"」』)）…。、,.!?！？ー"sv.find(next)!=std::u16string_view::npos)return false;
+    if(u"!?！？"sv.find(last)!=std::u16string_view::npos)return true;
+    const auto word=[](char16_t c){return (c>=u'0' && c<=u'9') || (c>=u'A' && c<=u'Z') || (c>=u'a' && c<=u'z');};
+    if(word(last) && word(next))return true;
+    if(u"だよねぜぞわ"sv.find(last)==std::u16string_view::npos && !before.ends_with(u"です"sv) && !before.ends_with(u"ます"sv))return false;
+    for(const auto inside:{u"まだ"sv,u"ただ"sv,u"いよいよ"sv,u"なぜ"sv})if(before.ends_with(inside))return false;
+    if(next<u'\u3041' || next>u'\u309f')return true;   // not hiragana: no ending goes on there
+    for(const auto opening:{u"その"sv,u"それ"sv,u"そう"sv,u"そん"sv,u"そい"sv,u"この"sv,u"これ"sv,u"ここ"sv,u"こっ"sv,u"こん"sv,u"こち"sv,
+                            u"あた"sv,u"あな"sv,u"あの"sv,u"あん"sv,u"だが"sv,u"だから"sv,u"でも"sv,u"しかし"sv,u"もう"sv,u"ただ"sv,u"いま"sv,u"すで"sv,u"たとえ"sv})
+        if(after.starts_with(opening))return true;
+    return false;
+}
 // A story record as one text: the original's pages (split at '\f') joined,
 // directly in Chinese and Japanese and with a space in English, and the
-// offsets where the later pages start.
+// offsets where the later pages start. The Japanese original begins every line it
+// goes on in, on a page or on the next, with a space: those lines were cut for its
+// own narrower letters and flow on here, so a word does not end alone on a line. A
+// line break without the space (the choices' lists) stays.
 struct Record {std::u16string text;std::vector<size_t> stops;};
 inline Record joined_record(const std::u16string& pages,const std::string& locale) {
     Record record;
+    const auto style=localization::style(locale);
     const auto blank=[](char16_t c){return c==u' ' || c==u'\n' || c==u'\u3000';};
     size_t start=0;
     for(bool first=true;;first=false) {
         const auto end=pages.find(u'\f',start);
-        const auto part=pages.substr(start,end==std::u16string::npos?std::u16string::npos:end-start);
+        auto part=pages.substr(start,end==std::u16string::npos?std::u16string::npos:end-start);
+        if(style=="ja") {
+            for(auto at=part.find(u"\n ");at!=std::u16string::npos;at=part.find(u"\n ",at)) {
+                const std::u16string_view all=part;
+                const bool gap=japanese_gap(all.substr(0,at),all.substr(at+2));
+                part.replace(at,2,gap?u" ":u"");
+            }
+            // A later page's space sets apart sentences the page before left without a full stop:
+            // not after a full stop or comma, nor after a particle the sentence goes on from.
+            if(!first && part.starts_with(u' ') && !record.text.empty() && std::u16string_view(u"。、をはがにへ").find(record.text.back())!=std::u16string_view::npos)part.erase(0,1);
+        }
         if(!first) {
-            if(localization::style(locale) == "en" && !record.text.empty() && !part.empty() && !blank(record.text.back()) && !blank(part.front()))
+            if(style=="en" && !record.text.empty() && !part.empty() && !blank(record.text.back()) && !blank(part.front()))
                 record.text+=u' ';
             record.stops.push_back(record.text.size());
         }

@@ -323,6 +323,9 @@ int main() {
         const auto zh=joined_record(u"第一页。\f第二页。\f",
             "zh-Hans");
         assert(zh.text==u"第一页。第二页。" && (zh.stops==std::vector<size_t>{4,8}));
+        const auto ja=joined_record(u"「先住グラドス\n 人は、すでに限界を\f 迎えた!?\n 敵だ。いるよ\n この\n*  選ぶ","ja");
+        assert(ja.text==u"「先住グラドス人は、すでに限界を迎えた!? 敵だ。いるよ この\n*  選ぶ");
+        assert(ja.stops==std::vector<size_t>{16});
         const auto en=joined_record(u"Hello.\fWorld\n\fAgain",
             "en");
         assert(en.text==u"Hello. World\nAgain" && (en.stops==std::vector<size_t>{7,13}));
