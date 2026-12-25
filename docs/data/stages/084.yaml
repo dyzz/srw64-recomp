@@ -1,0 +1,152 @@
+scene: 84
+stage: "43"
+title: {en: "A Battle Without Victors", ja: "勝利者のいない戦い", zh: "没有胜利者的战斗"}
+section: "Second half: the OZ line (including with Treize) and the Independence Army line (including fighting alone)"
+page: "https://srw64.dreamquest.club/en/library/stage/84/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 95, columns: 55, rows: 44}
+waves:
+  - name: "Starting units"
+    map: 95
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [6, 14], battleship: true, limit: 0}
+          - {pos: [6, 14], limit: 15}
+        units:
+          - {pos: [38, 3], side: "enemy", pilot: "Quinze", pilot_id: 100, unit: "Libra", unit_id: 149, level: 0}
+          - {pos: [33, 4], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [34, 3], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [35, 4], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [41, 4], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [42, 3], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [43, 4], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [34, 6], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [35, 7], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [36, 6], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [40, 6], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [41, 7], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [42, 6], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [38, 22], side: "third", pilot: "Treize", pilot_id: 103, unit: "Tallgeese II", unit_id: 143, level: 3}
+          - {pos: [33, 23], side: "third", pilot: "Specials", pilot_id: 307, unit: "Taurus", unit_id: 142, level: 1}
+          - {pos: [35, 23], side: "third", pilot: "Specials", pilot_id: 307, unit: "Taurus", unit_id: 142, level: 1}
+          - {pos: [37, 25], side: "third", pilot: "Specials", pilot_id: 307, unit: "Taurus", unit_id: 142, level: 1}
+          - {pos: [39, 25], side: "third", pilot: "Specials", pilot_id: 307, unit: "Taurus", unit_id: 142, level: 1}
+          - {pos: [41, 23], side: "third", pilot: "Specials", pilot_id: 307, unit: "Taurus", unit_id: 142, level: 1}
+          - {pos: [43, 23], side: "third", pilot: "Specials", pilot_id: 307, unit: "Taurus", unit_id: 142, level: 1}
+          - {pos: [52, 10], side: "third", pilot: "Lady", pilot_id: 98, unit: "Wing Gundam", unit_id: 117, level: 0}
+      - condition: "You took the Complete Pacifism route"
+        units:
+          - {pos: [31, 2], side: "enemy", pilot: "Dorothy", pilot_id: 279, unit: "Virgo II", unit_id: 147, level: 3, drop: "Shuffle Crest", drop_id: 7}
+          - {pos: [29, 3], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Mercurius", unit_id: 148, level: 2, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [30, 4], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Vayeate", unit_id: 140, level: 2, drop: "Repair Kit", drop_id: 15}
+          - {pos: [27, 3], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [28, 5], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [30, 6], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [24, 3], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [24, 5], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [26, 5], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [28, 7], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [28, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [30, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+      - condition: "You did not take the Complete Pacifism route"
+        units:
+          - {pos: [29, 3], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Mercurius", unit_id: 148, level: 2, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [30, 4], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Vayeate", unit_id: 140, level: 2, drop: "Repair Kit", drop_id: 15}
+          - {pos: [27, 3], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [28, 5], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [30, 6], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [24, 3], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [24, 5], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [26, 5], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [28, 7], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [28, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [30, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+  - name: "Reinforcements 1"
+    map: 95
+    triggers:
+      - text: "Start of the player phase, turn 3"
+        kind: "turn"
+        turn: 3
+        phase: "player"
+      - text: "7 or fewer third-force units are left"
+        kind: "remaining"
+        side: "third"
+        units_left: 7
+    groups:
+      - units:
+          - {pos: [19, 29], side: "third", pilot: "Jerid", pilot_id: 69, unit: "Baund Doc", unit_id: 317, level: 2, drop: "Anti-Beam Coating", drop_id: 16}
+          - {pos: [17, 30], side: "third", pilot: "Specials", pilot_id: 307, unit: "Baund Doc", unit_id: 105, level: 0}
+          - {pos: [21, 30], side: "third", pilot: "Specials", pilot_id: 307, unit: "Baund Doc", unit_id: 105, level: 0}
+          - {pos: [17, 28], side: "third", pilot: "Specials", pilot_id: 307, unit: "Gabthley", unit_id: 87, level: 0}
+          - {pos: [18, 27], side: "third", pilot: "Specials", pilot_id: 307, unit: "Gabthley", unit_id: 87, level: 0}
+          - {pos: [20, 27], side: "third", pilot: "Specials", pilot_id: 307, unit: "Gabthley", unit_id: 87, level: 0}
+          - {pos: [21, 28], side: "third", pilot: "Specials", pilot_id: 307, unit: "Gabthley", unit_id: 87, level: 0}
+  - name: "Reinforcements 2"
+    map: 95
+    triggers:
+      - text: "Start of the player phase, turn 5"
+        kind: "turn"
+        turn: 5
+        phase: "player"
+      - text: "12 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 12
+      - text: "Quinze is at 99% HP or less"
+        kind: "hp"
+        pilot: "Quinze"
+        pilot_id: 100
+        hp_percent: 99
+      - text: "Treize is shot down or retreats"
+        kind: "downed"
+        pilot: "Treize"
+        pilot_id: 103
+        condition: "Before Reinforcements 3 has arrived"
+    groups:
+      - units:
+          - {pos: [37, 3], side: "enemy", pilot: "Milliardo", pilot_id: 96, unit: "Gundam Epyon", unit_id: 123, level: 3, drop: "Psycoframe", drop_id: 3}
+          - {pos: [40, 3], side: "ally", pilot: "Heero", pilot_id: 95, unit: "Wing Zero", unit_id: 119, level: 0}
+          - {next_to: "your battleship", next_to_id: 21, side: "ally", pilot: "Noin", pilot_id: 269, unit: "Taurus", unit_id: 134, level: 0}
+  - name: "Reinforcements 3"
+    map: 95
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+    groups:
+      - units:
+          - {pos: [50, 17], side: "enemy", pilot: "Haman", pilot_id: 74, unit: "Qubeley", unit_id: 90, level: 5}
+          - {pos: [49, 15], side: "enemy", pilot: "Mashymre", pilot_id: 58, unit: "Hamma-Hamma", unit_id: 107, level: 2}
+          - {pos: [49, 19], side: "enemy", pilot: "Chara", pilot_id: 65, unit: "R-Jarja", unit_id: 76, level: 2}
+          - {pos: [47, 17], side: "enemy", pilot: "Pampa", pilot_id: 221, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [48, 16], side: "enemy", pilot: "Wyme", pilot_id: 222, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [48, 18], side: "enemy", pilot: "Beanne", pilot_id: 223, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [45, 14], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [46, 13], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [46, 15], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [45, 20], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [46, 19], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [46, 21], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [44, 10], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [45, 9], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [45, 11], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [44, 24], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [45, 23], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [45, 25], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+  - name: "Reinforcements 4"
+    map: 95
+    triggers:
+      - text: "15 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 15
+        condition: "After Reinforcements 3 has arrived and Haman is on the map"
+    groups:
+      - units:
+          - {pos: [47, 7], side: "enemy", pilot: "Ple", pilot_id: 54, unit: "Qubeley Mk-II", unit_id: 77, level: 0}

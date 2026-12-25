@@ -1,0 +1,55 @@
+scene: 5
+stage: "3"
+title: {en: "Mycenae and Hyakki", ja: "ミケーネと百鬼", zh: "迈锡尼与百鬼"}
+section: "Stages 1–6: the four protagonists and Real / Super"
+page: "https://srw64.dreamquest.club/en/library/stage/5/"
+objectives:
+  - {win: "Defeat all enemies", lose: "All allies defeated"}
+maps:
+  - {id: 22, columns: 42, rows: 31}
+waves:
+  - name: "Starting units"
+    map: 22
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [16, 8], side: "ally", pilot: "Koji", pilot_id: 196, unit: "Mazinger Z", unit_id: 262, level: 0}
+          - {pos: [16, 6], side: "ally", pilot: "Sayaka", pilot_id: 197, unit: "Aphrodite A", unit_id: 259, level: 1}
+          - {pos: [31, 25], side: "enemy", pilot: "Great General of Darkness", pilot_id: 110, unit: "Mikeros", unit_id: 154, level: 3, drop: "Booster", drop_id: 0}
+          - {pos: [29, 23], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 1}
+          - {pos: [26, 23], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 1}
+          - {pos: [29, 20], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 1}
+          - {pos: [26, 13], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [26, 15], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [28, 13], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [18, 21], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [18, 23], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [20, 21], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+      - heroes: ["brad"]
+        condition: "Hero: Brad"
+        your_units:
+          - {pos: [15, 11], limit: 15}
+      - heroes: ["manami"]
+        condition: "Hero: Manami"
+        your_units:
+          - {pos: [15, 11], limit: 15}
+  - name: "Reinforcements 1"
+    map: 22
+    triggers:
+      - text: "5 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 5
+    groups:
+      - units:
+          - {pos: [6, 4], side: "enemy", pilot: "Dr. Gura", pilot_id: 125, unit: "Combined Hyakki Robot", unit_id: 183, level: 3, drop: "Chobham Armor", drop_id: 11}
+          - {pos: [8, 4], side: "enemy", pilot: "Tekkoki", pilot_id: 129, unit: "Mecha Tekkoki", unit_id: 182, level: 1}
+          - {pos: [6, 6], side: "enemy", pilot: "Boryuki", pilot_id: 130, unit: "Mecha Boryuki", unit_id: 180, level: 1}
+          - {pos: [7, 7], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [9, 7], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [9, 5], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [9, 9], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [11, 7], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [11, 9], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}

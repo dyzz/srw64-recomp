@@ -1,0 +1,60 @@
+scene: 71
+stage: "33"
+title: {en: "The Galactic Empire's Threat", ja: "銀河帝国の脅威", zh: "银河帝国的威胁"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/71/"
+objectives:
+  - {win: "Defeat all enemies except Marg", lose: "Ally battleship destroyed; Marg defeated"}
+maps:
+  - {id: 84, columns: 51, rows: 46}
+waves:
+  - name: "Starting units"
+    map: 84
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [35, 6], battleship: true, limit: 0}
+          - {pos: [35, 6], limit: 15}
+        units:
+          - {pos: [17, 36], side: "enemy", pilot: "Blacky", pilot_id: 119, unit: "Mother Barn", unit_id: 169, level: 1, drop: "Chobham Armor", drop_id: 11}
+          - {pos: [19, 38], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Saucer Beast Gilgil", unit_id: 166, level: 1}
+          - {pos: [15, 38], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Saucer Beast Gosgos", unit_id: 168, level: 1}
+          - {pos: [21, 35], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Barbara", unit_id: 193, level: 1}
+          - {pos: [13, 35], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Gulder", unit_id: 190, level: 1}
+          - {pos: [18, 32], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [21, 33], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [23, 34], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [19, 34], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [16, 32], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [13, 33], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [11, 34], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [15, 34], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [19, 6], side: "enemy", pilot: "Marg", pilot_id: 143, unit: "Ganymedes", unit_id: 337, level: 0}
+          - {pos: [21, 5], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [21, 7], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [26, 6], side: "ally", pilot: "Takeru", pilot_id: 138, unit: "Gaia", unit_id: 185, level: 0}
+  - name: "Reinforcements 1"
+    map: 84
+    triggers:
+      - text: "Blacky is shot down or retreats"
+        kind: "downed"
+        pilot: "Blacky"
+        pilot_id: 119
+    groups:
+      - units:
+          - {pos: [34, 41], side: "enemy", pilot: "Roze", pilot_id: 140, unit: "Zeron", unit_id: 188, level: 2, drop: "Repair Kit", drop_id: 15}
+          - {pos: [36, 41], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Saucer Beast Gilgil", unit_id: 166, level: 1}
+          - {pos: [32, 41], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Saucer Beast Gosgos", unit_id: 168, level: 1}
+          - {pos: [35, 39], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Barbara", unit_id: 193, level: 1}
+          - {pos: [33, 39], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Gulder", unit_id: 190, level: 1}
+          - {pos: [34, 35], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [35, 36], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [33, 36], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [38, 38], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [39, 39], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [37, 39], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [30, 38], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [31, 39], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [29, 39], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}

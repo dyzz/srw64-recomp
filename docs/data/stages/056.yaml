@@ -1,0 +1,153 @@
+scene: 56
+stage: "31"
+title: {en: "Order to Eliminate Treize", ja: "トレーズ抹殺指令", zh: "特列斯抹杀指令"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/56/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Enemy enters the mansion area; ally battleship destroyed"}
+maps:
+  - {id: 32, columns: 48, rows: 42}
+waves:
+  - name: "Starting units"
+    map: 32
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [30, 20], battleship: true, limit: 0}
+          - {pos: [30, 20], limit: 15}
+        units:
+          - {pos: [12, 24], side: "friend", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [15, 28], side: "friend", pilot: "Specials", pilot_id: 306, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [12, 32], side: "friend", pilot: "Specials", pilot_id: 308, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [10, 32], side: "friend", pilot: "Specials", pilot_id: 288, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [12, 30], side: "friend", pilot: "Specials", pilot_id: 288, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [14, 29], side: "friend", pilot: "Specials", pilot_id: 288, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [14, 27], side: "friend", pilot: "Specials", pilot_id: 288, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [12, 26], side: "friend", pilot: "Specials", pilot_id: 288, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [10, 24], side: "friend", pilot: "Specials", pilot_id: 288, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [10, 28], side: "friend", pilot: "Heero", pilot_id: 95, unit: "Aries", unit_id: 319, level: 2}
+          - {pos: [9, 12], side: "enemy", pilot: "Wooder", pilot_id: 220, unit: "Sudori", unit_id: 329, level: 1}
+          - {pos: [11, 13], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [9, 14], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [7, 13], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [35, 35], side: "enemy", pilot: "Bask", pilot_id: 72, unit: "Dogosse Giar", unit_id: 101, level: 1, drop: "Apogee Motor", drop_id: 6}
+          - {pos: [36, 34], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [34, 34], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [37, 36], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [33, 36], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [20, 22], side: "enemy", pilot: "Buran", pilot_id: 75, unit: "Asshimar", unit_id: 83, level: 2}
+          - {pos: [20, 20], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [22, 22], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [27, 27], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [25, 28], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [27, 29], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [21, 36], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [21, 38], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [23, 36], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+  - name: "Reinforcements 1"
+    map: 32
+    triggers:
+      - text: "13 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 13
+    groups:
+      - heroes: ["ark"]
+        condition: "Hero: Ark"
+        units:
+          - {pos: [43, 16], side: "enemy", pilot: "Ehrlich", pilot_id: 29, unit: "Norouz", unit_id: 327, level: 2, drop: "Chobham Armor", drop_id: 11}
+          - {pos: [38, 16], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [38, 18], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [40, 17], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [41, 16], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [42, 19], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [41, 21], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [43, 21], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [43, 18], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+      - heroes: ["selain", "brad"]
+        condition: "Hero: Selain or Brad"
+        units:
+          - {pos: [40, 16], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [41, 15], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [42, 16], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [42, 22], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [43, 21], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [44, 22], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [36, 20], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [37, 19], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [38, 20], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+      - heroes: ["manami"]
+        condition: "Hero: Manami"
+        units:
+          - {pos: [43, 16], side: "enemy", pilot: "Aisha", pilot_id: 32, unit: "Elbulls", unit_id: 37, level: 2, drop: "Chobham Armor", drop_id: 11}
+          - {pos: [38, 16], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [38, 18], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [40, 17], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [41, 16], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [42, 19], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [41, 21], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [43, 21], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [43, 18], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+  - name: "Reinforcements 2"
+    map: 32
+    triggers:
+      - text: "15 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 15
+        condition: "Bask is on the map"
+    groups:
+      - units:
+          - {pos: [22, 32], side: "enemy", pilot: "Gaia", pilot_id: 63, unit: "Dreissen", unit_id: 102, level: 3, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [24, 32], side: "enemy", pilot: "Ortega", pilot_id: 62, unit: "Dreissen", unit_id: 102, level: 3}
+          - {pos: [23, 34], side: "enemy", pilot: "Mash", pilot_id: 78, unit: "Dreissen", unit_id: 102, level: 3}
+          - {pos: [30, 29], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [31, 31], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [29, 31], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [20, 36], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [22, 37], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [19, 38], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+  - name: "Reinforcements 3"
+    map: 32
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+    groups:
+      - units:
+          - {pos: [26, 36], side: "enemy", pilot: "Alex", pilot_id: 99, unit: "Taurus", unit_id: 142, level: 2}
+          - {pos: [31, 30], side: "enemy", pilot: "Mueller", pilot_id: 105, unit: "Taurus", unit_id: 142, level: 2}
+          - {pos: [30, 29], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [30, 31], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [25, 35], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [25, 37], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [17, 34], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [21, 30], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [29, 30], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [24, 36], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [17, 36], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [19, 35], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [23, 31], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [23, 29], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [25, 25], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [27, 25], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [26, 23], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [10, 25], side: "ally", pilot: "Heero", pilot_id: 95, unit: "Gundam Epyon", unit_id: 123, level: 0}
+      - heroes: ["brad"]
+        condition: "Hero: Brad"
+        units:
+          - {pos: [19, 21], side: "enemy", pilot: "Kurtz", pilot_id: 31, unit: "Virose", unit_id: 35, level: 3, drop: "Chobham Armor", drop_id: 11}
+  - name: "Reinforcements 4"
+    map: 32
+    triggers:
+      - text: "The player phase of the turn after all enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+        delay: {turns: 1, phase: "player"}
+    groups:
+      - units:
+          - {pos: [19, 21], side: "enemy", pilot: "Kyral", pilot_id: 10, unit: "Mandala Gundam", unit_id: 17, level: 2}

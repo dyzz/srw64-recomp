@@ -1,0 +1,78 @@
+scene: 19
+stage: "10"
+title: {en: "Break the Vile Trap!", ja: "卑劣な罠を破れ!", zh: "粉碎卑劣的陷阱！"}
+section: "Common route: from Blade of Anguish to Operation Daybreak"
+page: "https://srw64.dreamquest.club/en/library/stage/19/"
+objectives:
+  - {win: "Defeat all enemies; 9 turns pass", lose: "Audhumla destroyed"}
+maps:
+  - {id: 11, columns: 54, rows: 34}
+waves:
+  - name: "Starting units"
+    map: 11
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [18, 10], battleship: true, limit: 0}
+          - {pos: [18, 10], limit: 15}
+        units:
+          - {pos: [46, 15], side: "enemy", pilot: "Buran", pilot_id: 75, unit: "Asshimar", unit_id: 83, level: 3}
+          - {pos: [42, 15], side: "enemy", pilot: "Four", pilot_id: 251, unit: "Psycho Gundam", unit_id: 95, level: 3, drop: "High-Fidelity Radar", drop_id: 10}
+          - {pos: [5, 26], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [7, 26], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [7, 28], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [10, 29], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [12, 29], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [12, 31], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [46, 12], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [47, 11], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [47, 13], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [46, 19], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [47, 18], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [47, 20], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [17, 11], side: "ally", pilot: "Amuro", pilot_id: 36, unit: "Dijeh SE-R", unit_id: 62, level: 1}
+          - {pos: [19, 11], side: "ally", pilot: "Quattro", pilot_id: 39, unit: "Hyaku-Shiki", unit_id: 73, level: 0}
+  - name: "Reinforcements 1"
+    map: 11
+    triggers:
+      - text: "9 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 9
+    groups:
+      - units:
+          - {pos: [21, 4], side: "ally", pilot: "Shinobu", pilot_id: 171, unit: "Eagle Fighter", unit_id: 219, level: 1}
+          - {pos: [20, 4], side: "ally", pilot: "Sara", pilot_id: 168, unit: "Land Cougar", unit_id: 230, level: 0}
+          - {pos: [22, 4], side: "ally", pilot: "Masato", pilot_id: 170, unit: "Land Liger", unit_id: 233, level: 0}
+          - {pos: [21, 5], side: "ally", pilot: "Ryo", pilot_id: 169, unit: "Big Moth", unit_id: 225, level: 0}
+  - name: "Reinforcements 2"
+    map: 11
+    triggers:
+      - text: "5 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 5
+    groups:
+      - units:
+          - {pos: [8, 4], side: "enemy", pilot: "Allenby", pilot_id: 9, unit: "Noble Gundam", unit_id: 6, level: 3}
+          - {pos: [6, 4], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [8, 2], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [10, 4], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [8, 6], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [4, 4], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [8, 8], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [12, 4], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+  - name: "Reinforcements 3"
+    map: 11
+    triggers:
+      - text: "Domon persuades Allenby"
+        kind: "persuaded"
+        pilot: "Allenby"
+        pilot_id: 9
+        by: "Domon"
+        by_id: 4
+    groups:
+      - units:
+          - {next_to: "Allenby", next_to_id: 9, side: "enemy", pilot: "Allenby", pilot_id: 248, unit: "Noble Gundam B", unit_id: 7, level: 3, drop: "Propellant Tank", drop_id: 8}

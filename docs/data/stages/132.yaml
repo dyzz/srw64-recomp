@@ -1,0 +1,105 @@
+scene: 132
+stage: "49"
+title: {en: "The Battle for Axis (Part 2)", ja: "アクシズの攻防 （中）", zh: "阿克西斯攻防战（中）"}
+section: "Second half: the OZ line (including with Treize) and the Independence Army line (including fighting alone)"
+page: "https://srw64.dreamquest.club/en/library/stage/132/"
+objectives:
+  - {win: "Defeat all enemies", lose: "All allies defeated"}
+maps:
+  - {id: 72, columns: 60, rows: 44}
+waves:
+  - name: "Starting units"
+    map: 72
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [26, 5], limit: 15}
+        units:
+          - {pos: [37, 4], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [37, 6], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [38, 5], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [42, 5], side: "enemy", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [50, 14], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Doven Wolf", unit_id: 100, level: 0}
+          - {pos: [53, 14], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Doven Wolf", unit_id: 100, level: 0}
+          - {pos: [51, 13], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [52, 13], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [51, 19], side: "enemy", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [52, 19], side: "enemy", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [6, 21], side: "enemy", pilot: "Glemy", pilot_id: 67, unit: "Quin Mantha", unit_id: 92, level: 3, drop: "High-Fidelity Radar", drop_id: 10}
+          - {pos: [8, 21], side: "enemy", pilot: "Ple-Two", pilot_id: 57, unit: "Quin Mantha", unit_id: 92, level: 1, drop: "Psycoframe", drop_id: 3}
+          - {pos: [6, 28], side: "enemy", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [8, 28], side: "enemy", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [5, 22], side: "enemy", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [7, 23], side: "enemy", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [9, 22], side: "enemy", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+  - name: "Reinforcements 1"
+    map: 72
+    triggers:
+      - text: "One of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 0
+        area: {pos: [50, 18], size: [5, 9]}
+      - text: "One of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 0
+        area: {pos: [47, 25], size: [6, 9]}
+      - text: "One of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 0
+        area: {pos: [52, 25], size: [6, 9]}
+    groups:
+      - units:
+          - {pos: [46, 30], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [48, 31], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [47, 32], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [51, 31], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [52, 32], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [53, 30], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [46, 37], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Doven Wolf", unit_id: 100, level: 0}
+          - {pos: [47, 35], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Doven Wolf", unit_id: 100, level: 0}
+          - {pos: [48, 36], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Doven Wolf", unit_id: 100, level: 0}
+          - {pos: [51, 36], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Doven Wolf", unit_id: 100, level: 0}
+          - {pos: [52, 35], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Doven Wolf", unit_id: 100, level: 0}
+          - {pos: [53, 37], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Doven Wolf", unit_id: 100, level: 0}
+          - {pos: [30, 39], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [32, 39], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [31, 40], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [30, 41], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [32, 41], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [28, 40], side: "enemy", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [48, 3], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [50, 3], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [52, 3], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [49, 2], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Doven Wolf", unit_id: 100, level: 0}
+          - {pos: [51, 2], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Doven Wolf", unit_id: 100, level: 0}
+  - name: "Reinforcements 2"
+    map: 72
+    triggers:
+      - text: "One of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 0
+        area: {pos: [30, 39], size: [9, 4]}
+      - text: "One of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 0
+        area: {pos: [19, 33], size: [9, 9]}
+    groups:
+      - units:
+          - {pos: [7, 32], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Doven Wolf", unit_id: 100, level: 0}
+          - {pos: [7, 35], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Doven Wolf", unit_id: 100, level: 0}
+          - {pos: [6, 36], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Doven Wolf", unit_id: 100, level: 0}
+          - {pos: [8, 36], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Doven Wolf", unit_id: 100, level: 0}
+          - {pos: [11, 39], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Doven Wolf", unit_id: 100, level: 0}
+          - {pos: [11, 41], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Doven Wolf", unit_id: 100, level: 0}
+          - {pos: [8, 39], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [8, 41], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [9, 40], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [6, 33], side: "enemy", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [8, 33], side: "enemy", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}

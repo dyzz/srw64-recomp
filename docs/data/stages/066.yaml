@@ -1,0 +1,111 @@
+scene: 66
+stage: "27"
+title: {en: "What We Fight For", ja: "戦いの意味は", zh: "战斗的意义何在"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/66/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed; Treize's faction wiped out"}
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 42, columns: 44, rows: 34}
+waves:
+  - name: "Starting units"
+    map: 42
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [25, 9], battleship: true, limit: 0}
+          - {pos: [25, 9], limit: 15}
+        units:
+          - {pos: [33, 22], side: "friend", pilot: "Specials", pilot_id: 305, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [33, 24], side: "friend", pilot: "Specials", pilot_id: 306, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [35, 23], side: "friend", pilot: "Specials", pilot_id: 308, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [9, 27], side: "enemy", pilot: "Dr. Gura", pilot_id: 125, unit: "Combined Hyakki Robot", unit_id: 183, level: 3, drop: "Repair Kit", drop_id: 15}
+          - {pos: [13, 28], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Mecha Tekkoki", unit_id: 182, level: 0}
+          - {pos: [8, 23], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Mecha Tekkoki", unit_id: 182, level: 0}
+          - {pos: [11, 28], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Mecha Boryuki", unit_id: 180, level: 0}
+          - {pos: [8, 25], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Mecha Boryuki", unit_id: 180, level: 0}
+          - {pos: [12, 26], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 0}
+          - {pos: [10, 24], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 0}
+          - {pos: [14, 26], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 0}
+          - {pos: [10, 22], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 0}
+  - name: "Reinforcements 1"
+    map: 42
+    triggers:
+      - text: "8 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 8
+    groups:
+      - units:
+          - {pos: [18, 3], side: "ally", pilot: "Koji", pilot_id: 196, unit: "Mazinger Z (JS)", unit_id: 263, level: 0}
+          - {pos: [5, 20], side: "enemy", pilot: "Marquis Janus", pilot_id: 109, unit: "Demonica", unit_id: 304, level: 3, drop: "Bonus +10000", drop_id: 18}
+          - {pos: [4, 18], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Lightwave Beast Pigdron", unit_id: 268, level: 1}
+          - {pos: [5, 15], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 0}
+          - {pos: [7, 16], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 0}
+          - {pos: [6, 17], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 0}
+          - {pos: [7, 19], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 0}
+          - {pos: [7, 21], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 0}
+          - {pos: [6, 23], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 0}
+          - {pos: [7, 24], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 0}
+          - {pos: [5, 25], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 0}
+          - {pos: [4, 22], side: "enemy", pilot: "AI", pilot_id: 359, unit: "Minerva X", unit_id: 264, level: 2, drop: "Psycoframe", drop_id: 3}
+      - heroes: ["ark"]
+        condition: "Hero: Ark"
+        units:
+          - {pos: [31, 27], side: "enemy", pilot: "Ehrlich", pilot_id: 29, unit: "Norouz", unit_id: 327, level: 2, drop: "Hybrid Armor", drop_id: 12}
+          - {pos: [31, 25], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [33, 24], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [33, 26], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [29, 25], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [30, 29], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [28, 29], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [29, 27], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+      - heroes: ["selain"]
+        condition: "Hero: Selain"
+        units:
+          - {pos: [31, 27], side: "enemy", pilot: "Rish", pilot_id: 30, unit: "Sigroon", unit_id: 328, level: 2, drop: "Hybrid Armor", drop_id: 12}
+          - {pos: [31, 25], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [33, 24], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [33, 26], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [29, 25], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [30, 29], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [28, 29], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [29, 27], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+      - heroes: ["brad"]
+        condition: "Hero: Brad"
+        units:
+          - {pos: [29, 25], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [31, 25], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [33, 24], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [33, 26], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [31, 27], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [30, 29], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [28, 29], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [29, 27], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+      - heroes: ["manami"]
+        condition: "Hero: Manami"
+        units:
+          - {pos: [31, 27], side: "enemy", pilot: "Aisha", pilot_id: 32, unit: "Elbulls", unit_id: 37, level: 2, drop: "Hybrid Armor", drop_id: 12}
+          - {pos: [31, 25], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [33, 24], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [33, 26], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [29, 25], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [30, 29], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [28, 29], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [29, 27], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+  - name: "Reinforcements 2"
+    map: 42
+    triggers:
+      - text: "14 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 14
+        heroes: ["brad"]
+        condition: "Hero: Brad and after Reinforcements 1 has arrived"
+    groups:
+      - heroes: ["brad"]
+        units:
+          - {pos: [10, 26], side: "enemy", pilot: "Kurtz", pilot_id: 31, unit: "Virose", unit_id: 35, level: 2, drop: "Hybrid Armor", drop_id: 12}

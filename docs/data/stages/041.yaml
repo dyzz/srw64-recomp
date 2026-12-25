@@ -1,0 +1,116 @@
+scene: 41
+stage: "32"
+title: {en: "Earth Sphere in Chaos", ja: "混沌の地球圏", zh: "混沌的地球圈"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/41/"
+objectives:
+  - {win: "Defeat all enemies within 10 turns", lose: "Ally battleship destroyed; 10 turns pass"}
+maps:
+  - {id: 6, columns: 39, rows: 32}
+waves:
+  - name: "Starting units"
+    map: 6
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [29, 2], side: "ally", pilot: "Takeru", pilot_id: 138, unit: "Gaia", unit_id: 185, level: 0}
+          - {pos: [31, 17], side: "enemy", pilot: "Baren", pilot_id: 142, unit: "Vacuum", unit_id: 192, level: 1}
+  - name: "Reinforcements 1"
+    map: 6
+    triggers:
+      - text: "Baren is shot down or retreats"
+        kind: "downed"
+        pilot: "Baren"
+        pilot_id: 142
+    groups:
+      - your_units:
+          - {pos: [3, 23], battleship: true, limit: 0}
+          - {pos: [3, 23], limit: 15}
+        units:
+          - {pos: [22, 2], side: "enemy", pilot: "Gates", pilot_id: 68, unit: "Baund Doc", unit_id: 318, level: 2, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [24, 2], side: "enemy", pilot: "Rosamia", pilot_id: 252, unit: "Psycho Gundam Mk-II", unit_id: 96, level: 1, drop: "Repair Kit", drop_id: 15}
+          - {pos: [21, 3], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Baund Doc", unit_id: 105, level: 0}
+          - {pos: [25, 3], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Baund Doc", unit_id: 105, level: 0}
+          - {pos: [25, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [26, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [27, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [19, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gabthley", unit_id: 87, level: 0}
+          - {pos: [20, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gabthley", unit_id: 87, level: 0}
+          - {pos: [21, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gabthley", unit_id: 87, level: 0}
+          - {pos: [16, 7], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [17, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [18, 7], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [28, 7], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [29, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [30, 7], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+  - name: "Reinforcements 2"
+    map: 6
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+        condition: "After Reinforcements 1 has arrived"
+      - text: "3 turns after Baren is shot down or retreats"
+        kind: "downed"
+        pilot: "Baren"
+        pilot_id: 142
+        delay: {turns: 3}
+    groups:
+      - heroes: ["selain", "manami"]
+        condition: "Hero: Selain or Manami"
+        units:
+          - {pos: [36, 18], side: "enemy", pilot: "Bask", pilot_id: 72, unit: "Dogosse Giar", unit_id: 101, level: 1, drop: "Magnetic Coating", drop_id: 5}
+          - {pos: [34, 18], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [36, 16], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [36, 20], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [29, 18], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [31, 15], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [31, 17], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [31, 19], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [31, 21], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [33, 16], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [33, 20], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+      - heroes: ["brad"]
+        condition: "Hero: Brad"
+        units:
+          - {pos: [27, 24], side: "enemy", pilot: "Kurtz", pilot_id: 31, unit: "Virose", unit_id: 35, level: 3, drop: "Chobham Armor", drop_id: 11}
+          - {pos: [36, 18], side: "enemy", pilot: "Bask", pilot_id: 72, unit: "Dogosse Giar", unit_id: 101, level: 1, drop: "Magnetic Coating", drop_id: 5}
+          - {pos: [34, 18], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [36, 16], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [36, 20], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [29, 18], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [31, 15], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [31, 17], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [31, 19], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [31, 21], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [33, 16], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [33, 20], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+      - heroes: ["ark"]
+        condition: "Hero: Ark"
+        units:
+          - {pos: [27, 24], side: "enemy", pilot: "Ehrlich", pilot_id: 29, unit: "Norouz", unit_id: 327, level: 3, drop: "Chobham Armor", drop_id: 11}
+          - {pos: [36, 18], side: "enemy", pilot: "Bask", pilot_id: 72, unit: "Dogosse Giar", unit_id: 101, level: 1, drop: "Magnetic Coating", drop_id: 5}
+          - {pos: [34, 18], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [36, 16], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [36, 20], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [29, 18], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [31, 15], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [31, 17], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [31, 19], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [31, 21], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [33, 16], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [33, 20], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+  - name: "Reinforcements 3"
+    map: 6
+    triggers:
+      - text: "The enemy phase 4 turns after Baren is shot down or retreats"
+        kind: "downed"
+        pilot: "Baren"
+        pilot_id: 142
+        delay: {turns: 4, phase: "enemy"}
+    groups:
+      - units:
+          - {pos: [15, 4], side: "enemy", pilot: "Kyral", pilot_id: 10, unit: "Mandala Gundam", unit_id: 17, level: 3}

@@ -1,0 +1,113 @@
+scene: 97
+stage: "44"
+title: {en: "A Future of Life and Death", ja: "生と死の未来", zh: "生与死的未来"}
+section: "Second half: the OZ line (including with Treize) and the Independence Army line (including fighting alone)"
+page: "https://srw64.dreamquest.club/en/library/stage/97/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 104, columns: 54, rows: 40}
+waves:
+  - name: "Starting units"
+    map: 104
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [42, 32], battleship: true, limit: 0}
+          - {pos: [42, 32], limit: 15}
+        units:
+          - {pos: [15, 13], side: "enemy", pilot: "Yazan", pilot_id: 79, unit: "Hambrabi", unit_id: 106, level: 2, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [14, 14], side: "enemy", pilot: "Ramsus", pilot_id: 227, unit: "Hambrabi", unit_id: 106, level: 2}
+          - {pos: [16, 14], side: "enemy", pilot: "Dunkel", pilot_id: 228, unit: "Hambrabi", unit_id: 106, level: 2}
+          - {pos: [24, 11], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [26, 12], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [25, 13], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [23, 13], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [22, 12], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [14, 19], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [16, 20], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [15, 21], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [13, 21], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [12, 20], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [33, 4], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [35, 5], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [34, 6], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [32, 6], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [31, 5], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+  - name: "Reinforcements 1"
+    map: 104
+    triggers:
+      - text: "Start of the enemy phase, turn 3"
+        kind: "turn"
+        turn: 3
+        phase: "enemy"
+      - text: "12 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 12
+    groups:
+      - units:
+          - {pos: [30, 31], side: "enemy", pilot: "Jerid", pilot_id: 69, unit: "Baund Doc", unit_id: 317, level: 2}
+          - {pos: [30, 29], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [32, 30], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [31, 32], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [29, 32], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [28, 30], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [39, 16], side: "enemy", pilot: "Mouar", pilot_id: 77, unit: "Gabthley", unit_id: 87, level: 2, drop: "Repair Kit", drop_id: 15}
+          - {pos: [38, 15], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [40, 15], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [41, 17], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [37, 17], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+  - name: "Reinforcements 2"
+    map: 104
+    triggers:
+      - text: "Jerid is shot down or retreats"
+        kind: "downed"
+        pilot: "Jerid"
+        pilot_id: 69
+        condition: "Mouar has been shot down"
+    groups:
+      - units:
+          - {next_to: "Jerid", next_to_id: 69, side: "enemy", pilot: "Jerid", pilot_id: 69, unit: "Baund Doc", unit_id: 317, level: 2, drop: "Bio-Sensor", drop_id: 4}
+  - name: "Reinforcements 3"
+    map: 104
+    triggers:
+      - text: "Start of the player phase, turn 4"
+        kind: "turn"
+        turn: 4
+        phase: "player"
+      - text: "15 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 15
+        condition: "After Reinforcements 1 has arrived"
+    groups:
+      - units:
+          - {pos: [20, 28], side: "third", pilot: "Wufei", pilot_id: 91, unit: "Altron Gundam", unit_id: 115, level: 3}
+  - name: "Reinforcements 4"
+    map: 104
+    triggers:
+      - text: "10 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 10
+    groups:
+      - units:
+          - {pos: [18, 13], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [19, 15], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [17, 15], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [20, 28], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [21, 30], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [19, 30], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [31, 5], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [32, 7], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [30, 7], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [20, 8], side: "enemy", pilot: "Scirocco", pilot_id: 73, unit: "The-O", unit_id: 81, level: 4, drop: "Shuffle Crest", drop_id: 7}
+          - {pos: [22, 7], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [23, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [20, 10], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [17, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [18, 7], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [20, 20], side: "ally", pilot: "Treize", pilot_id: 103, unit: "Tallgeese II", unit_id: 143, level: 3}

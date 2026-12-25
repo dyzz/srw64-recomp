@@ -1,0 +1,89 @@
+scene: 21
+stage: "12"
+title: {en: "Destiny Astray", ja: "迷走する運命", zh: "迷失的命运"}
+section: "Common route: from Blade of Anguish to Operation Daybreak"
+page: "https://srw64.dreamquest.club/en/library/stage/21/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Giant Robo destroyed"}
+  - {win: "Defeat all enemies", lose: "Albion destroyed"}
+maps:
+  - {id: 15, columns: 47, rows: 27}
+waves:
+  - name: "Starting units"
+    map: 15
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [43, 13], side: "enemy", pilot: "Q Boss", pilot_id: 157, unit: "Ishinryu Akatsuki", unit_id: 215, level: 2}
+          - {pos: [35, 13], side: "ally", pilot: "Daisaku", pilot_id: 156, unit: "Giant Robo", unit_id: 207, level: 1}
+  - name: "Reinforcements 1"
+    map: 15
+    triggers:
+      - text: "Q Boss is shot down or retreats"
+        kind: "downed"
+        pilot: "Q Boss"
+        pilot_id: 157
+    groups:
+      - your_units:
+          - {pos: [7, 13], battleship: true, limit: 0}
+          - {pos: [7, 13], limit: 15}
+        units:
+          - {pos: [9, 13], side: "ally", pilot: "Daisaku", pilot_id: 156, unit: "Giant Robo", unit_id: 207, level: 1}
+          - {pos: [39, 3], side: "enemy", pilot: "Great Marshal of Hell", pilot_id: 111, unit: "Mikeros", unit_id: 154, level: 3, drop: "Chobham Armor", drop_id: 11}
+          - {pos: [37, 3], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 0}
+          - {pos: [39, 5], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 0}
+          - {pos: [32, 13], side: "enemy", pilot: "Gaia", pilot_id: 63, unit: "Dreissen", unit_id: 102, level: 1, drop: "Repair Kit", drop_id: 15}
+          - {pos: [36, 13], side: "enemy", pilot: "Mash", pilot_id: 78, unit: "Dreissen", unit_id: 102, level: 1}
+          - {pos: [34, 13], side: "enemy", pilot: "Ortega", pilot_id: 62, unit: "Dreissen", unit_id: 102, level: 1}
+          - {pos: [40, 21], side: "enemy", pilot: "Gosterro", pilot_id: 218, unit: "Daljan", unit_id: 293, level: 2, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [38, 19], side: "enemy", pilot: "Borne", pilot_id: 215, unit: "Eldarl", unit_id: 276, level: 2}
+          - {pos: [38, 23], side: "enemy", pilot: "Mangelo", pilot_id: 216, unit: "Gasshalan", unit_id: 277, level: 2}
+          - {pos: [36, 21], side: "enemy", pilot: "Getty", pilot_id: 213, unit: "Dankof", unit_id: 282, level: 2}
+          - {pos: [35, 6], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Slomco", unit_id: 280, level: 0}
+          - {pos: [35, 8], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Slomco", unit_id: 280, level: 0}
+          - {pos: [37, 7], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Slomco", unit_id: 280, level: 0}
+          - {pos: [24, 4], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Bullgrenn", unit_id: 285, level: 0}
+          - {pos: [26, 5], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Bullgrenn", unit_id: 285, level: 0}
+          - {pos: [26, 20], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Bullgrenn", unit_id: 285, level: 0}
+          - {pos: [28, 20], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Bullgrenn", unit_id: 285, level: 0}
+  - name: "Reinforcements 2"
+    map: 15
+    triggers:
+      - text: "12 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 12
+        condition: "After Reinforcements 1 has arrived"
+    groups:
+      - units:
+          - {pos: [26, 3], side: "ally", pilot: "Koji", pilot_id: 196, unit: "Mazinger Z (JS)", unit_id: 263, level: 3}
+          - {pos: [25, 2], side: "ally", pilot: "Sayaka", pilot_id: 197, unit: "Diana A", unit_id: 260, level: 2}
+          - {pos: [27, 2], side: "ally", pilot: "Boss", pilot_id: 195, unit: "Boss Borot", unit_id: 261, level: 1}
+  - name: "Reinforcements 3"
+    map: 15
+    triggers:
+      - text: "8 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 8
+        condition: "After Reinforcements 1 has arrived"
+    groups:
+      - condition: "Real-type heroes"
+        units:
+          - {pos: [5, 4], side: "enemy", pilot: "Yazan", pilot_id: 79, unit: "Gaplant", unit_id: 89, level: 3, drop: "Shuffle Crest", drop_id: 7}
+          - {pos: [6, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [8, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [2, 10], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [4, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [8, 4], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [10, 2], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+      - heroes: ["ark"]
+        condition: "Hero: Ark"
+        units:
+          - {pos: [4, 5], side: "enemy", pilot: "Ehrlich", pilot_id: 29, unit: "Norouz", unit_id: 327, level: 3, drop: "Bio-Sensor", drop_id: 4}
+      - heroes: ["selain"]
+        condition: "Hero: Selain"
+        units:
+          - {pos: [4, 5], side: "enemy", pilot: "Rish", pilot_id: 30, unit: "Sigroon", unit_id: 328, level: 3, drop: "Bio-Sensor", drop_id: 4}

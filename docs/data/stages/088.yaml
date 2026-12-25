@@ -1,0 +1,119 @@
+scene: 88
+stage: "48"
+title: {en: "The Battle for Axis (Part 1)", ja: "アクシズの攻防 （前）", zh: "阿克西斯攻防战（上）"}
+section: "Second half: the OZ line (including with Treize) and the Independence Army line (including fighting alone)"
+page: "https://srw64.dreamquest.club/en/library/stage/88/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 100, columns: 60, rows: 45}
+waves:
+  - name: "Starting units"
+    map: 100
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [53, 6], battleship: true, limit: 0}
+          - {pos: [53, 6], limit: 15}
+        units:
+          - {pos: [24, 25], side: "enemy", pilot: "Rakan", pilot_id: 81, unit: "Doven Wolf", unit_id: 100, level: 2, drop: "Magnetic Coating", drop_id: 5}
+          - {pos: [24, 23], side: "enemy", pilot: "Arius", pilot_id: 60, unit: "Bawoo", unit_id: 316, level: 1, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [30, 24], side: "enemy", pilot: "Dale", pilot_id: 224, unit: "Jamru Fin", unit_id: 288, level: 1, drop: "Repair Kit", drop_id: 15}
+          - {pos: [28, 23], side: "enemy", pilot: "Danny", pilot_id: 225, unit: "Jamru Fin", unit_id: 288, level: 1}
+          - {pos: [28, 25], side: "enemy", pilot: "Deune", pilot_id: 226, unit: "Jamru Fin", unit_id: 288, level: 1}
+          - {pos: [20, 20], side: "enemy", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [22, 19], side: "enemy", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [24, 20], side: "enemy", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [20, 28], side: "enemy", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [22, 29], side: "enemy", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [24, 28], side: "enemy", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [26, 22], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Doven Wolf", unit_id: 100, level: 0}
+          - {pos: [26, 24], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Doven Wolf", unit_id: 100, level: 0}
+          - {pos: [26, 26], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Doven Wolf", unit_id: 100, level: 0}
+          - {pos: [16, 24], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [18, 22], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [18, 26], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [26, 19], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [28, 19], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [28, 21], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [26, 29], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [28, 27], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [28, 29], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [50, 38], side: "friend", pilot: "Mashymre", pilot_id: 58, unit: "Zaku III Custom", unit_id: 78, level: 2}
+          - {pos: [53, 35], side: "friend", pilot: "Chara", pilot_id: 65, unit: "Geymalk", unit_id: 94, level: 2}
+          - {pos: [50, 35], side: "friend", pilot: "Illia", pilot_id: 61, unit: "ReGelgu", unit_id: 112, level: 1}
+          - {pos: [48, 33], side: "friend", pilot: "Pampa", pilot_id: 221, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [48, 35], side: "friend", pilot: "Wyme", pilot_id: 222, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [50, 33], side: "friend", pilot: "Beanne", pilot_id: 223, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [44, 37], side: "friend", pilot: "Axis Soldier", pilot_id: 309, unit: "Hamma-Hamma", unit_id: 107, level: 0}
+          - {pos: [44, 39], side: "friend", pilot: "Axis Soldier", pilot_id: 309, unit: "Hamma-Hamma", unit_id: 107, level: 0}
+          - {pos: [45, 32], side: "friend", pilot: "Axis Soldier", pilot_id: 309, unit: "Hamma-Hamma", unit_id: 107, level: 0}
+          - {pos: [47, 30], side: "friend", pilot: "Axis Soldier", pilot_id: 309, unit: "Hamma-Hamma", unit_id: 107, level: 0}
+          - {pos: [52, 29], side: "friend", pilot: "Axis Soldier", pilot_id: 309, unit: "Hamma-Hamma", unit_id: 107, level: 0}
+          - {pos: [54, 29], side: "friend", pilot: "Axis Soldier", pilot_id: 309, unit: "Hamma-Hamma", unit_id: 107, level: 0}
+          - {pos: [41, 34], side: "friend", pilot: "Axis Soldier", pilot_id: 292, unit: "R-Jarja", unit_id: 76, level: 0}
+          - {pos: [41, 36], side: "friend", pilot: "Axis Soldier", pilot_id: 292, unit: "R-Jarja", unit_id: 76, level: 0}
+          - {pos: [49, 26], side: "friend", pilot: "Axis Soldier", pilot_id: 292, unit: "R-Jarja", unit_id: 76, level: 0}
+          - {pos: [51, 26], side: "friend", pilot: "Axis Soldier", pilot_id: 292, unit: "R-Jarja", unit_id: 76, level: 0}
+  - name: "Reinforcements 1"
+    map: 100
+    triggers:
+      - text: "5 or fewer enemies are left (player phase)"
+        kind: "remaining"
+        phase: "player"
+        side: "enemy"
+        units_left: 5
+    groups:
+      - units:
+          - {pos: [22, 22], side: "enemy", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [22, 24], side: "enemy", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [24, 23], side: "enemy", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [24, 19], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [24, 21], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [26, 20], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [24, 25], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [24, 27], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [26, 26], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+  - name: "Story scene"
+    map: 100
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+    groups:
+      - condition: "Mashymre is on the map and Chara is on the map"
+        units:
+          - {pos: [22, 22], side: "enemy", pilot: "Guerrilla", pilot_id: 315, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [22, 24], side: "enemy", pilot: "Guerrilla", pilot_id: 315, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [24, 23], side: "enemy", pilot: "Guerrilla", pilot_id: 315, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [24, 19], side: "enemy", pilot: "Guerrilla", pilot_id: 315, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [24, 21], side: "enemy", pilot: "Guerrilla", pilot_id: 315, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [26, 20], side: "enemy", pilot: "Guerrilla", pilot_id: 315, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [24, 25], side: "enemy", pilot: "Guerrilla", pilot_id: 315, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [24, 27], side: "enemy", pilot: "Guerrilla", pilot_id: 315, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [26, 26], side: "enemy", pilot: "Guerrilla", pilot_id: 315, unit: "Bawoo", unit_id: 316, level: 0}
+      - condition: "Mashymre is on the map and Chara is not on the map"
+        units:
+          - {pos: [22, 22], side: "enemy", pilot: "Guerrilla", pilot_id: 315, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [22, 24], side: "enemy", pilot: "Guerrilla", pilot_id: 315, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [24, 23], side: "enemy", pilot: "Guerrilla", pilot_id: 315, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [24, 19], side: "enemy", pilot: "Guerrilla", pilot_id: 315, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [24, 21], side: "enemy", pilot: "Guerrilla", pilot_id: 315, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [26, 20], side: "enemy", pilot: "Guerrilla", pilot_id: 315, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [24, 25], side: "enemy", pilot: "Guerrilla", pilot_id: 315, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [24, 27], side: "enemy", pilot: "Guerrilla", pilot_id: 315, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [26, 26], side: "enemy", pilot: "Guerrilla", pilot_id: 315, unit: "Bawoo", unit_id: 316, level: 0}
+      - condition: "Mashymre is not on the map and Chara is on the map"
+        units:
+          - {pos: [22, 22], side: "enemy", pilot: "Guerrilla", pilot_id: 315, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [22, 24], side: "enemy", pilot: "Guerrilla", pilot_id: 315, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [24, 23], side: "enemy", pilot: "Guerrilla", pilot_id: 315, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [24, 19], side: "enemy", pilot: "Guerrilla", pilot_id: 315, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [24, 21], side: "enemy", pilot: "Guerrilla", pilot_id: 315, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [26, 20], side: "enemy", pilot: "Guerrilla", pilot_id: 315, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [24, 25], side: "enemy", pilot: "Guerrilla", pilot_id: 315, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [24, 27], side: "enemy", pilot: "Guerrilla", pilot_id: 315, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [26, 26], side: "enemy", pilot: "Guerrilla", pilot_id: 315, unit: "Bawoo", unit_id: 316, level: 0}

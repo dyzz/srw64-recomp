@@ -1,0 +1,92 @@
+scene: 46
+stage: "21"
+title: {en: "A New Path", ja: "新しき道", zh: "新的道路"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/46/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 47, columns: 47, rows: 38}
+waves:
+  - name: "Starting units"
+    map: 47
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [38, 21], battleship: true, limit: 0}
+          - {pos: [38, 21], limit: 15}
+        units:
+          - {pos: [15, 26], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [13, 23], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [13, 29], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [12, 26], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [11, 22], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [11, 30], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [9, 26], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [8, 24], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [8, 28], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [6, 26], side: "enemy", pilot: "Helmut", pilot_id: 176, unit: "Muge Battleship", unit_id: 240, level: 3, drop: "Anti-Beam Coating", drop_id: 16}
+          - {pos: [29, 8], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [26, 9], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [28, 5], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [24, 15], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [21, 15], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [23, 12], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [23, 8], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Bastole", unit_id: 344, level: 0}
+          - {pos: [21, 9], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Bastole", unit_id: 344, level: 0}
+          - {pos: [22, 6], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Bastole", unit_id: 344, level: 0}
+          - {pos: [19, 8], side: "enemy", pilot: "Musy", pilot_id: 193, unit: "Zwarth", unit_id: 320, level: 2}
+          - {pos: [20, 6], side: "enemy", pilot: "Shot", pilot_id: 189, unit: "Spriggan", unit_id: 253, level: 3, drop: "Propellant Tank", drop_id: 8}
+  - name: "Reinforcements 1"
+    map: 47
+    triggers:
+      - text: "Start of the player phase, turn 3"
+        kind: "turn"
+        turn: 3
+        phase: "player"
+      - text: "15 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 15
+    groups:
+      - units:
+          - {pos: [36, 33], side: "enemy", pilot: "Dr. Gura", pilot_id: 125, unit: "Combined Hyakki Robot", unit_id: 183, level: 2, drop: "Mega Booster", drop_id: 1}
+          - {pos: [41, 31], side: "enemy", pilot: "Great General of Darkness", pilot_id: 110, unit: "Great General of Darkness", unit_id: 156, level: 3, drop: "Apogee Motor", drop_id: 6}
+          - {pos: [39, 30], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 0}
+          - {pos: [34, 32], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 0}
+          - {pos: [37, 31], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 0}
+          - {pos: [42, 29], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 0}
+          - {pos: [40, 28], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 0}
+          - {pos: [35, 30], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 0}
+      - heroes: ["brad"]
+        condition: "Hero: Brad and Brad is on the map"
+        units:
+          - {pos: [37, 28], side: "enemy", pilot: "Kurtz", pilot_id: 31, unit: "Virose", unit_id: 35, level: 3, drop: "Repair Kit", drop_id: 15}
+  - name: "Reinforcements 2"
+    map: 47
+    triggers:
+      - text: "Start of the player phase, turn 4"
+        kind: "turn"
+        turn: 4
+        phase: "player"
+      - text: "20 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 20
+        condition: "After Reinforcements 1 has arrived"
+    groups:
+      - units:
+          - {pos: [42, 6], side: "friend", pilot: "Lila", pilot_id: 80, unit: "Gabthley", unit_id: 87, level: 3}
+          - {pos: [40, 5], side: "friend", pilot: "Jerid", pilot_id: 69, unit: "Gabthley", unit_id: 87, level: 3}
+          - {pos: [43, 8], side: "friend", pilot: "Mouar", pilot_id: 77, unit: "Gabthley", unit_id: 87, level: 3}
+          - {pos: [40, 8], side: "friend", pilot: "Kacricon", pilot_id: 64, unit: "Gabthley", unit_id: 87, level: 3}
+      - heroes: ["selain"]
+        condition: "Hero: Selain"
+        units:
+          - {pos: [38, 10], side: "friend", pilot: "Rish", pilot_id: 30, unit: "Sigroon", unit_id: 328, level: 2}
+      - heroes: ["manami"]
+        condition: "Hero: Manami"
+        units:
+          - {pos: [38, 10], side: "friend", pilot: "Aisha", pilot_id: 32, unit: "Elbulls", unit_id: 37, level: 2}

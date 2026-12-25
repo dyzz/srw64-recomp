@@ -1,0 +1,42 @@
+scene: 8
+stage: "5"
+title: {en: "A Man's Pride!? Time to Part Ways", ja: "漢の意地!? 決別のとき", zh: "男子汉的骨气！？诀别之时"}
+section: "Stages 1–6: the four protagonists and Real / Super"
+page: "https://srw64.dreamquest.club/en/library/stage/8/"
+objectives:
+  - {win: "Defeat all enemies", lose: "All allies defeated"}
+maps:
+  - {id: 54, columns: 27, rows: 34}
+waves:
+  - name: "Starting units"
+    map: 54
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [15, 27], limit: 15}
+        units:
+          - {pos: [3, 8], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 1}
+          - {pos: [9, 3], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 1}
+          - {pos: [17, 3], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 1}
+          - {pos: [23, 8], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 1}
+          - {pos: [8, 5], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Skullgunner", unit_id: 279, level: 0}
+          - {pos: [11, 4], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Skullgunner", unit_id: 279, level: 0}
+          - {pos: [15, 4], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Skullgunner", unit_id: 279, level: 0}
+          - {pos: [18, 5], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Skullgunner", unit_id: 279, level: 0}
+          - {pos: [3, 10], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [5, 8], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [21, 8], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [23, 10], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+  - name: "Story scene"
+    map: 54
+    triggers:
+      - text: "All enemies are down"
+        kind: "cleared"
+    groups:
+      - units:
+          - {pos: [18, 20], side: "ally", pilot: "Brad", pilot_id: 27, unit: "Earthgain", unit_id: 34, level: 0}
+          - {pos: [12, 20], side: "ally", pilot: "Kurtz", pilot_id: 31, unit: "Virose", unit_id: 35, level: 0}
+    side_changes:
+      - {pilot: "Kurtz", pilot_id: 31, side: "enemy"}

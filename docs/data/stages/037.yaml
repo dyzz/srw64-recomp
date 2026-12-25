@@ -1,0 +1,87 @@
+scene: 37
+stage: "27"
+title: {en: "Defense of Sweetwater", ja: "スウィートウォーター防衛戦", zh: "甘泉防卫战"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/37/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Enemy enters the colony; ally battleship destroyed"}
+maps:
+  - {id: 77, columns: 55, rows: 42}
+waves:
+  - name: "Starting units"
+    map: 77
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [46, 18], battleship: true, limit: 0}
+          - {pos: [46, 18], limit: 15}
+        units:
+          - {pos: [43, 18], side: "ally", pilot: "Judau", pilot_id: 42, unit: "Zeta Gundam", unit_id: 48, level: 1}
+          - {pos: [45, 18], side: "ally", pilot: "Amuro", pilot_id: 36, unit: "Re-GZ (BWS)", unit_id: 72, level: 0}
+          - {pos: [46, 18], side: "ally", pilot: "Kamille", pilot_id: 38, unit: "Gundam Mk-II", unit_id: 56, level: 0}
+          - {pos: [5, 4], side: "enemy", pilot: "Bask", pilot_id: 72, unit: "Dogosse Giar", unit_id: 101, level: 1, drop: "Chobham Armor", drop_id: 11}
+          - {pos: [7, 6], side: "enemy", pilot: "Yazan", pilot_id: 79, unit: "Hambrabi", unit_id: 106, level: 2, drop: "Magnetic Coating", drop_id: 5}
+          - {pos: [5, 6], side: "enemy", pilot: "Ramsus", pilot_id: 227, unit: "Hambrabi", unit_id: 106, level: 2}
+          - {pos: [7, 4], side: "enemy", pilot: "Dunkel", pilot_id: 228, unit: "Hambrabi", unit_id: 106, level: 2}
+          - {pos: [9, 8], side: "enemy", pilot: "Gosterro", pilot_id: 218, unit: "Daljan", unit_id: 293, level: 2, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [4, 10], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [6, 8], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [6, 10], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [9, 5], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gabthley", unit_id: 87, level: 0}
+          - {pos: [11, 3], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gabthley", unit_id: 87, level: 0}
+          - {pos: [11, 5], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gabthley", unit_id: 87, level: 0}
+          - {pos: [7, 13], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [9, 11], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [9, 13], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [12, 8], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [14, 6], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [14, 8], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+  - name: "Reinforcements 1"
+    map: 77
+    triggers:
+      - text: "Start of the player phase, turn 4"
+        kind: "turn"
+        turn: 4
+        phase: "player"
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+    groups:
+      - units:
+          - {pos: [24, 31], side: "friend", pilot: "Milliardo", pilot_id: 96, unit: "Tallgeese", unit_id: 135, level: 3}
+          - {pos: [25, 32], side: "friend", pilot: "Howard", pilot_id: 250, unit: "Peacemillion", unit_id: 137, level: 0}
+    side_changes:
+      - {pilot: "Rosamia", pilot_id: 59, side: "enemy"}
+  - name: "Reinforcements 2"
+    map: 77
+    triggers:
+      - text: "Start of the player phase, turn 5"
+        kind: "turn"
+        turn: 5
+        phase: "player"
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+    groups:
+      - units:
+          - {pos: [5, 36], side: "enemy", pilot: "Gates", pilot_id: 68, unit: "Baund Doc", unit_id: 318, level: 2, drop: "Shuffle Crest", drop_id: 7}
+          - {pos: [5, 34], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Baund Doc", unit_id: 105, level: 0}
+          - {pos: [7, 36], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Baund Doc", unit_id: 105, level: 0}
+          - {pos: [3, 29], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [5, 29], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [5, 31], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [7, 32], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [9, 32], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [9, 34], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [10, 36], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [12, 36], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [12, 38], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Taurus", unit_id: 142, level: 0}
+      - condition: "Kamille is on the map"
+        units:
+          - {next_to: "Kamille", next_to_id: 38, side: "ally", pilot: "Rosamia", pilot_id: 59, unit: "Baund Doc", unit_id: 105, level: 1}
+    side_changes:
+      - {pilot: "Rosamia", pilot_id: 59, side: "enemy"}

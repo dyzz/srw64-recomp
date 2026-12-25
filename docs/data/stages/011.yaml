@@ -1,0 +1,76 @@
+scene: 11
+stage: "3"
+title: {en: "Time Has Passed", ja: "時は流れた", zh: "时光流逝"}
+section: "Stages 1–6: the four protagonists and Real / Super"
+page: "https://srw64.dreamquest.club/en/library/stage/11/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Shiro's unit destroyed"}
+  - {win: "Defeat all enemies", lose: "Medea destroyed"}
+maps:
+  - {id: 1, columns: 37, rows: 24}
+waves:
+  - name: "Starting units"
+    map: 1
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [21, 5], side: "enemy", pilot: "Aina", pilot_id: 51, unit: "Apsaras II", unit_id: 84, level: 0, drop: "Anti-Beam Coating", drop_id: 16}
+          - {pos: [20, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Zaku II", unit_id: 97, level: 0}
+          - {pos: [20, 8], side: "enemy", pilot: "Specials", pilot_id: 305, unit: "Zaku II", unit_id: 97, level: 0}
+          - {pos: [33, 18], side: "ally", pilot: "Shiro", pilot_id: 43, unit: "Gundam Ez8", unit_id: 74, level: 2}
+  - name: "Reinforcements 1"
+    map: 1
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+    groups:
+      - units:
+          - {pos: [28, 12], side: "ally", pilot: "David", pilot_id: 205, unit: "Doll", unit_id: 269, level: 2}
+          - {pos: [27, 10], side: "ally", pilot: "Roux", pilot_id: 50, unit: "Methuss", unit_id: 65, level: 1}
+          - {pos: [32, 8], side: "enemy", pilot: "Gosterro", pilot_id: 214, unit: "Bullgrenn", unit_id: 285, level: 2, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [3, 15], side: "ally", pilot: "Bright", pilot_id: 46, unit: "Medea", unit_id: 64, level: 2}
+          - {pos: [28, 9], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Braver", unit_id: 286, level: 0}
+          - {pos: [28, 11], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Braver", unit_id: 286, level: 0}
+          - {pos: [30, 9], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Braver", unit_id: 286, level: 0}
+          - {pos: [30, 11], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Braver", unit_id: 286, level: 0}
+          - {pos: [24, 10], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Dotole", unit_id: 284, level: 0}
+          - {pos: [25, 11], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Dotole", unit_id: 284, level: 0}
+          - {pos: [26, 12], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Dotole", unit_id: 284, level: 0}
+          - {pos: [27, 13], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Dotole", unit_id: 284, level: 0}
+          - {pos: [28, 14], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Dotole", unit_id: 284, level: 0}
+      - heroes: ["ark"]
+        condition: "Hero: Ark"
+        your_units:
+          - {pos: [5, 15], limit: 15}
+      - heroes: ["selain"]
+        condition: "Hero: Selain"
+        your_units:
+          - {pos: [5, 15], limit: 15}
+    side_changes:
+      - {pilot: "Shiro", pilot_id: 43, side: "enemy"}
+  - name: "Reinforcements 2"
+    map: 1
+    triggers:
+      - text: "The player phase 3 turns after all enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+        delay: {turns: 3, phase: "player"}
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+    groups:
+      - units:
+          - {pos: [2, 4], side: "enemy", pilot: "Gale", pilot_id: 206, unit: "Greimkaiser", unit_id: 274, level: 2, drop: "Magnetic Coating", drop_id: 5}
+          - {pos: [4, 2], side: "enemy", pilot: "Karla", pilot_id: 209, unit: "Dimarge", unit_id: 283, level: 1}
+          - {pos: [3, 7], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Braver", unit_id: 286, level: 0}
+          - {pos: [5, 5], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Braver", unit_id: 286, level: 0}
+          - {pos: [7, 3], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Braver", unit_id: 286, level: 0}
+          - {pos: [6, 8], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Dotole", unit_id: 284, level: 0}
+          - {pos: [8, 6], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Dotole", unit_id: 284, level: 0}
+          - {pos: [8, 8], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Dotole", unit_id: 284, level: 0}

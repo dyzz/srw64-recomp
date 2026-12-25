@@ -1,0 +1,54 @@
+scene: 131
+stage: "42"
+title: {en: "Even So, Never Give Up (Part 2)", ja: "それでもあきらめずに （後）", zh: "即便如此，也绝不放弃（下）"}
+section: "Second half: the OZ line (including with Treize) and the Independence Army line (including fighting alone)"
+page: "https://srw64.dreamquest.club/en/library/stage/131/"
+objectives:
+  - {win: "Gale's unit enters the Seal area", lose: "Gale's unit destroyed; enemy enters the Seal area"}
+  - {win: "Eiji's unit enters the Seal area", lose: "Eiji's unit destroyed; enemy enters the Seal area"}
+  - {win: "Defeat all enemies; the Seal activates", lose: "All allies defeated; enemy enters the Seal area"}
+maps:
+  - {id: 7, columns: 54, rows: 50}
+waves:
+  - name: "Starting units"
+    map: 7
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - condition: "You persuaded Gale in stage 4"
+        units:
+          - {pos: [32, 37], side: "ally", pilot: "Gale", pilot_id: 206, unit: "Greimkaiser", unit_id: 274, level: 0}
+      - condition: "You did not persuade Gale in stage 4"
+        units:
+          - {pos: [32, 37], side: "ally", pilot: "Eiji", pilot_id: 201, unit: "Layzner", unit_id: 273, level: 0}
+      - your_units:
+          - {pos: [35, 41], limit: 15}
+        units:
+          - {pos: [16, 44], side: "enemy", pilot: "Wahl", pilot_id: 144, unit: "Wahl's Large Ship", unit_id: 195, level: 1, drop: "Repair Kit", drop_id: 15}
+          - {pos: [18, 44], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Vacuum", unit_id: 192, level: 0}
+          - {pos: [16, 42], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Landora", unit_id: 336, level: 0}
+          - {pos: [17, 46], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Curtax", unit_id: 189, level: 0}
+          - {pos: [14, 43], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Gandora", unit_id: 338, level: 0}
+          - {pos: [16, 40], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [18, 39], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [18, 41], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [19, 42], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [20, 39], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [20, 44], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [21, 40], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [21, 42], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [51, 27], side: "enemy", pilot: "Janera", pilot_id: 150, unit: "Saint Magma", unit_id: 300, level: 2, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [2, 25], side: "enemy", pilot: "Warchimedes", pilot_id: 243, unit: "Magma Beast Darkron", unit_id: 299, level: 1}
+          - {pos: [4, 27], side: "enemy", pilot: "Dungele", pilot_id: 242, unit: "Magma Beast Darkron", unit_id: 299, level: 1}
+          - {pos: [49, 25], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Big Sirius", unit_id: 298, level: 0}
+          - {pos: [2, 23], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [4, 23], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [6, 23], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [6, 25], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [6, 27], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [47, 23], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [47, 25], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [47, 27], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [49, 23], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [51, 23], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}

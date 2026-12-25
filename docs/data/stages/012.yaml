@@ -1,0 +1,87 @@
+scene: 12
+stage: "4"
+title: {en: "The Shooting Star the Girl Saw", ja: "少女が見た流星", zh: "少女所见的流星"}
+section: "Stages 1–6: the four protagonists and Real / Super"
+page: "https://srw64.dreamquest.club/en/library/stage/12/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Medea destroyed"}
+maps:
+  - {id: 10, columns: 39, rows: 32}
+  - {id: 66, columns: 20, rows: 15}
+waves:
+  - name: "Starting units"
+    map: 10
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [15, 26], side: "ally", pilot: "Bright", pilot_id: 46, unit: "Medea", unit_id: 64, level: 0}
+          - {pos: [20, 9], side: "enemy", pilot: "Zechs", pilot_id: 101, unit: "Aries", unit_id: 319, level: 3, drop: "Bio-Sensor", drop_id: 4}
+          - {pos: [17, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [19, 7], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [21, 7], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [23, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+      - heroes: ["ark"]
+        condition: "Hero: Ark"
+        your_units:
+          - {pos: [15, 22], limit: 15}
+      - heroes: ["selain"]
+        condition: "Hero: Selain"
+        your_units:
+          - {pos: [15, 22], limit: 15}
+  - name: "Reinforcements 1"
+    map: 10
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+      - text: "Start of the player phase, turn 3"
+        kind: "turn"
+        turn: 3
+        phase: "player"
+    groups:
+      - units:
+          - {pos: [3, 4], side: "enemy", pilot: "Gale", pilot_id: 206, unit: "Greimkaiser", unit_id: 274, level: 2, drop: "High-Fidelity Radar", drop_id: 10}
+          - {pos: [4, 5], side: "enemy", pilot: "Karla", pilot_id: 209, unit: "Dimarge", unit_id: 283, level: 1}
+          - {pos: [8, 7], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Braver", unit_id: 286, level: 0}
+          - {pos: [10, 5], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Braver", unit_id: 286, level: 0}
+          - {pos: [3, 8], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Slomco", unit_id: 280, level: 0}
+          - {pos: [7, 4], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Slomco", unit_id: 280, level: 0}
+          - {pos: [4, 11], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Braver", unit_id: 286, level: 0}
+          - {pos: [6, 9], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Braver", unit_id: 286, level: 0}
+          - {pos: [6, 11], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Dotole", unit_id: 284, level: 0}
+          - {pos: [10, 7], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Dotole", unit_id: 284, level: 0}
+  - name: "Reinforcements 2"
+    map: 10
+    triggers:
+      - text: "Gale is shot down or retreats"
+        kind: "downed"
+        pilot: "Gale"
+        pilot_id: 206
+    groups:
+      - condition: "Real-type heroes"
+        units:
+          - {pos: [2, 22], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [5, 22], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [5, 25], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+      - heroes: ["ark"]
+        condition: "Hero: Ark"
+        units:
+          - {pos: [3, 24], side: "enemy", pilot: "Ehrlich", pilot_id: 29, unit: "Norouz", unit_id: 327, level: 1, drop: "Chobham Armor", drop_id: 11}
+      - heroes: ["selain"]
+        condition: "Hero: Selain"
+        units:
+          - {pos: [3, 24], side: "enemy", pilot: "Rish", pilot_id: 30, unit: "Sigroon", unit_id: 328, level: 1, drop: "Chobham Armor", drop_id: 11}
+  - name: "Story scene"
+    map: 66
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [12, 13], side: "friend", pilot: "Heero", pilot_id: 95, unit: "Wing Gundam (Bird)", unit_id: 118, level: 5}
+          - {pos: [8, 2], side: "enemy", pilot: "Zechs", pilot_id: 101, unit: "Aries", unit_id: 319, level: 5}
+          - {pos: [7, 3], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 2}
+          - {pos: [9, 3], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Aries", unit_id: 319, level: 2}

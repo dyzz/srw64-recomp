@@ -1,0 +1,71 @@
+scene: 64
+stage: "25"
+title: {en: "Distant Peace", ja: "遠き平和", zh: "遥远的和平"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/64/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 41, columns: 44, rows: 34}
+waves:
+  - name: "Starting units"
+    map: 41
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [23, 25], battleship: true, limit: 0}
+          - {pos: [23, 25], limit: 15}
+        units:
+          - {pos: [31, 11], side: "ally", pilot: "Judau", pilot_id: 42, unit: "Gundam Mk-II", unit_id: 56, level: 0}
+          - {pos: [32, 5], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Lightwave Beast Pigdron", unit_id: 268, level: 1}
+          - {pos: [34, 6], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 0}
+          - {pos: [30, 6], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 0}
+          - {pos: [37, 7], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 0}
+          - {pos: [27, 7], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 0}
+          - {pos: [29, 8], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 0}
+          - {pos: [35, 8], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 0}
+          - {pos: [36, 5], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 0}
+          - {pos: [28, 5], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 0}
+  - name: "Reinforcements 1"
+    map: 41
+    triggers:
+      - text: "6 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 6
+    groups:
+      - units:
+          - {pos: [6, 23], side: "enemy", pilot: "Marquis Janus", pilot_id: 109, unit: "Demonica", unit_id: 304, level: 3, drop: "Bonus +10000", drop_id: 18}
+          - {pos: [8, 22], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Lightwave Beast Pigdron", unit_id: 268, level: 1}
+          - {pos: [8, 24], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 0}
+          - {pos: [6, 13], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 0}
+          - {pos: [8, 16], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 0}
+          - {pos: [14, 23], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 0}
+          - {pos: [16, 26], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 0}
+          - {pos: [6, 21], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 0}
+          - {pos: [8, 14], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 0}
+          - {pos: [16, 24], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 0}
+          - {pos: [26, 28], side: "ally", pilot: "Ryoma", pilot_id: 124, unit: "Getter Dragon", unit_id: 174, level: 0}
+          - {pos: [24, 29], side: "ally", pilot: "Koji", pilot_id: 196, unit: "GP02A Physalis", unit_id: 75, level: 0}
+      - heroes: ["brad"]
+        condition: "Hero: Brad and Brad is on the map"
+        units:
+          - {pos: [10, 20], side: "enemy", pilot: "Kurtz", pilot_id: 31, unit: "Virose", unit_id: 35, level: 2, drop: "Chobham Armor", drop_id: 11}
+  - name: "Reinforcements 2"
+    map: 41
+    triggers:
+      - text: "10 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 10
+        condition: "After Reinforcements 1 has arrived and Marquis Janus is on the map"
+    groups:
+      - units:
+          - {pos: [20, 26], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Mecha Tekkoki", unit_id: 182, level: 0}
+          - {pos: [30, 26], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Mecha Tekkoki", unit_id: 182, level: 0}
+          - {pos: [22, 28], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Mecha Gyukenki", unit_id: 181, level: 0}
+          - {pos: [28, 28], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Mecha Gyukenki", unit_id: 181, level: 0}
+          - {pos: [24, 29], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Mecha Boryuki", unit_id: 180, level: 0}
+          - {pos: [26, 29], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Mecha Boryuki", unit_id: 180, level: 0}

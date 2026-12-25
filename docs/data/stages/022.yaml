@@ -1,0 +1,56 @@
+scene: 22
+stage: "12"
+title: {en: "His Name Is Daisaku Kusama", ja: "その名は草間大作", zh: "其名为草间大作"}
+section: "Common route: from Blade of Anguish to Operation Daybreak"
+page: "https://srw64.dreamquest.club/en/library/stage/22/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Giant Robo destroyed"}
+  - {win: "Defeat all enemies", lose: "Albion destroyed"}
+maps:
+  - {id: 15, columns: 47, rows: 27}
+waves:
+  - name: "Starting units"
+    map: 15
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - heroes: ["brad"]
+        condition: "Hero: Brad"
+        units:
+          - {pos: [20, 10], side: "ally", pilot: "Brad", pilot_id: 27, unit: "Earthgain", unit_id: 34, level: 0}
+          - {pos: [22, 10], side: "ally", pilot: "Domon", pilot_id: 4, unit: "Shining Gundam", unit_id: 3, level: 0}
+      - units:
+          - {pos: [43, 13], side: "enemy", pilot: "Q Boss", pilot_id: 157, unit: "Ishinryu Akatsuki", unit_id: 215, level: 1}
+          - {pos: [35, 13], side: "ally", pilot: "Daisaku", pilot_id: 156, unit: "Giant Robo", unit_id: 207, level: 1}
+  - name: "Reinforcements 1"
+    map: 15
+    triggers:
+      - text: "Q Boss is shot down or retreats"
+        kind: "downed"
+        pilot: "Q Boss"
+        pilot_id: 157
+    groups:
+      - your_units:
+          - {pos: [7, 6], battleship: true, limit: 0}
+          - {pos: [7, 6], limit: 15}
+        units:
+          - {pos: [7, 7], side: "ally", pilot: "Daisaku", pilot_id: 156, unit: "Giant Robo", unit_id: 207, level: 1}
+          - {pos: [42, 20], side: "enemy", pilot: "Boryuki", pilot_id: 130, unit: "Mecha Boryuki", unit_id: 180, level: 3, drop: "Hybrid Armor", drop_id: 12}
+          - {pos: [44, 22], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 1}
+          - {pos: [44, 18], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 1}
+          - {pos: [40, 22], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 1}
+          - {pos: [40, 18], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 1}
+          - {pos: [42, 5], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 1}
+          - {pos: [42, 2], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 1}
+          - {pos: [39, 5], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 1}
+          - {pos: [39, 2], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 1}
+          - {pos: [22, 2], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [24, 4], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [26, 2], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [8, 22], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [10, 22], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [10, 24], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [32, 22], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [32, 24], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [34, 22], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}

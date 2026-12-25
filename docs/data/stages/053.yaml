@@ -1,0 +1,83 @@
+scene: 53
+stage: "28"
+title: {en: "The Chaos Never Ends", ja: "混沌は終わらない", zh: "混沌不会终结"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/53/"
+objectives:
+  - {win: "Defeat all enemies", lose: "All allies defeated"}
+maps:
+  - {id: 87, columns: 45, rows: 35}
+  - {id: 115, columns: 54, rows: 48}
+waves:
+  - name: "Starting units"
+    map: 87
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [23, 17], side: "ally", pilot: "Takeru", pilot_id: 138, unit: "Gaia", unit_id: 185, level: 0}
+          - {pos: [24, 11], side: "enemy", pilot: "Baren", pilot_id: 142, unit: "Vacuum", unit_id: 192, level: 1}
+  - name: "Reinforcements 1"
+    map: 115
+    triggers:
+      - text: "Baren is shot down or retreats"
+        kind: "downed"
+        pilot: "Baren"
+        pilot_id: 142
+    groups:
+      - your_units:
+          - {pos: [28, 37], limit: 15}
+        units:
+          - {pos: [24, 33], side: "ally", pilot: "Amuro", pilot_id: 36, unit: "Gundam Spiegel", unit_id: 0, level: 0}
+          - {pos: [37, 6], side: "third", pilot: "Yazan", pilot_id: 79, unit: "Hambrabi", unit_id: 106, level: 2}
+          - {pos: [39, 5], side: "third", pilot: "Ramsus", pilot_id: 227, unit: "Hambrabi", unit_id: 106, level: 2}
+          - {pos: [35, 5], side: "third", pilot: "Dunkel", pilot_id: 228, unit: "Hambrabi", unit_id: 106, level: 2}
+          - {pos: [44, 10], side: "third", pilot: "Gates", pilot_id: 68, unit: "Baund Doc", unit_id: 318, level: 1}
+          - {pos: [44, 8], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [46, 11], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [42, 11], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [30, 14], side: "third", pilot: "Rosamia", pilot_id: 252, unit: "Baund Doc", unit_id: 105, level: 1}
+          - {pos: [30, 12], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [32, 15], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [28, 15], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [39, 18], side: "third", pilot: "Gato", pilot_id: 52, unit: "GP02A Physalis", unit_id: 75, level: 3, drop: "Booster", drop_id: 0}
+          - {pos: [39, 16], side: "third", pilot: "Specials", pilot_id: 289, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [41, 19], side: "third", pilot: "Specials", pilot_id: 289, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [37, 19], side: "third", pilot: "Specials", pilot_id: 289, unit: "Taurus", unit_id: 142, level: 0}
+  - name: "Reinforcements 2"
+    map: 115
+    triggers:
+      - text: "The player phase 4 turns after Baren is shot down or retreats"
+        kind: "downed"
+        pilot: "Baren"
+        pilot_id: 142
+        delay: {turns: 4, phase: "player"}
+      - text: "All third-force units are down"
+        kind: "remaining"
+        side: "third"
+        units_left: 0
+        condition: "After Reinforcements 1 has arrived"
+    groups:
+      - units:
+          - {pos: [12, 3], side: "enemy", pilot: "Blacky", pilot_id: 119, unit: "Mother Barn", unit_id: 169, level: 1, drop: "Hybrid Armor", drop_id: 12}
+          - {pos: [5, 7], side: "enemy", pilot: "Dungele", pilot_id: 242, unit: "Magma Beast Darkron", unit_id: 299, level: 1, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [11, 5], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Saucer Beast Gilgil", unit_id: 166, level: 1}
+          - {pos: [13, 5], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Saucer Beast Gosgos", unit_id: 168, level: 1}
+          - {pos: [7, 7], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Barbara", unit_id: 193, level: 1}
+          - {pos: [6, 9], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Gulder", unit_id: 190, level: 1}
+          - {pos: [16, 6], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [19, 7], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [15, 9], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [18, 10], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [15, 11], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [13, 11], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [15, 13], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [13, 13], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [11, 12], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [10, 14], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [12, 15], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [8, 13], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [8, 16], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [5, 13], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [5, 16], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}

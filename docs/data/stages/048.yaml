@@ -1,0 +1,97 @@
+scene: 48
+stage: "23"
+title: {en: "Humanity's Victory, and Then... (Part 1)", ja: "人類の勝利、そして……（前）", zh: "人类的胜利，而后……（上）"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/48/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Gran-Garan destroyed"}
+  - {win: "Defeat all enemies", lose: "All allies defeated"}
+maps:
+  - {id: 48, columns: 40, rows: 55}
+waves:
+  - name: "Starting units"
+    map: 48
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [29, 27], limit: 15}
+        units:
+          - {pos: [6, 7], side: "enemy", pilot: "Drake", pilot_id: 190, unit: "Will-Wips", unit_id: 251, level: 2, drop: "Chobham Armor", drop_id: 11}
+          - {pos: [8, 5], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Zwarth", unit_id: 254, level: 0}
+          - {pos: [10, 7], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Zwarth", unit_id: 254, level: 0}
+          - {pos: [10, 11], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Zwarth", unit_id: 254, level: 0}
+          - {pos: [8, 9], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Zwarth", unit_id: 254, level: 0}
+          - {pos: [6, 11], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Zwarth", unit_id: 254, level: 0}
+          - {pos: [4, 9], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Zwarth", unit_id: 254, level: 0}
+          - {pos: [8, 45], side: "enemy", pilot: "Tod", pilot_id: 186, unit: "Wryneck", unit_id: 257, level: 4}
+          - {pos: [8, 43], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+          - {pos: [10, 43], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+          - {pos: [10, 45], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+          - {pos: [9, 41], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Leprechaun", unit_id: 258, level: 0}
+          - {pos: [12, 41], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Leprechaun", unit_id: 258, level: 0}
+          - {pos: [12, 44], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Leprechaun", unit_id: 258, level: 0}
+          - {pos: [26, 5], side: "enemy", pilot: "Black Knight", pilot_id: 194, unit: "Gallaba", unit_id: 252, level: 4}
+          - {pos: [24, 6], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+          - {pos: [26, 8], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+          - {pos: [28, 6], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+          - {pos: [23, 8], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Leprechaun", unit_id: 258, level: 0}
+          - {pos: [26, 10], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Leprechaun", unit_id: 258, level: 0}
+          - {pos: [29, 8], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Leprechaun", unit_id: 258, level: 0}
+          - {pos: [20, 30], side: "ally", pilot: "Ciela", pilot_id: 180, unit: "Gran-Garan", unit_id: 243, level: 2}
+          - {pos: [24, 30], side: "ally", pilot: "Elle", pilot_id: 179, unit: "Goraon", unit_id: 244, level: 2}
+          - {pos: [21, 28], side: "ally", pilot: "Show", pilot_id: 181, unit: "Nahel Argama", unit_id: 63, level: 2}
+          - {pos: [23, 28], side: "ally", pilot: "Marvel", pilot_id: 184, unit: "Dijeh SE-R", unit_id: 62, level: 2}
+      - condition: "Garalia joined you in stage 11"
+        units:
+          - {pos: [22, 29], side: "ally", pilot: "Garalia", pilot_id: 185, unit: "Bastole", unit_id: 250, level: 0}
+  - name: "Reinforcements 1"
+    map: 48
+    triggers:
+      - text: "10 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 10
+      - text: "Drake is shot down or retreats"
+        kind: "downed"
+        pilot: "Drake"
+        pilot_id: 190
+    groups:
+      - units:
+          - {pos: [28, 45], side: "enemy", pilot: "Dr. Gura", pilot_id: 125, unit: "Combined Hyakki Robot", unit_id: 183, level: 3, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [28, 48], side: "enemy", pilot: "Great General of Darkness", pilot_id: 110, unit: "Great General of Darkness", unit_id: 156, level: 3, drop: "Repair Kit", drop_id: 15}
+          - {pos: [26, 47], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Mecha Tekkoki", unit_id: 182, level: 0}
+          - {pos: [30, 47], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Lightwave Beast Pigdron", unit_id: 268, level: 1}
+          - {pos: [23, 45], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 0}
+          - {pos: [25, 43], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 0}
+          - {pos: [27, 42], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 0}
+          - {pos: [29, 42], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 0}
+          - {pos: [31, 43], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 0}
+          - {pos: [33, 45], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 0}
+          - {pos: [26, 44], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 0}
+          - {pos: [30, 44], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 0}
+  - name: "Reinforcements 2"
+    map: 48
+    triggers:
+      - text: "Tod is shot down or retreats"
+        kind: "downed"
+        pilot: "Tod"
+        pilot_id: 186
+    groups:
+      - units:
+          - {next_to: "Tod", next_to_id: 186, side: "enemy", pilot: "Tod", pilot_id: 186, unit: "Hyper Wryneck", unit_id: 349, level: 4, drop: "Apogee Motor", drop_id: 6}
+  - name: "Reinforcements 3"
+    map: 48
+    triggers:
+      - text: "Black Knight is shot down or retreats"
+        kind: "downed"
+        pilot: "Black Knight"
+        pilot_id: 194
+    groups:
+      - condition: "Black Knight was fighting Show and Elle is on the map"
+        units:
+          - {pos: [26, 5], side: "enemy", pilot: "Bern", pilot_id: 191, unit: "Gallaba", unit_id: 252, level: 4}
+      - condition: "Black Knight was not fighting Show, or Elle is not on the map"
+        units:
+          - {next_to: "Black Knight", next_to_id: 194, side: "enemy", pilot: "Bern", pilot_id: 191, unit: "Hyper Gallaba", unit_id: 347, level: 4, drop: "Magnetic Coating", drop_id: 5}

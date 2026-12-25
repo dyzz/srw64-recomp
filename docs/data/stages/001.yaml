@@ -1,0 +1,55 @@
+scene: 1
+stage: "1"
+title: {en: "Launch! Simurgh", ja: "出撃!スイームルグ", zh: "出击！灵鸟"}
+section: "Stages 1–6: the four protagonists and Real / Super"
+page: "https://srw64.dreamquest.club/en/library/stage/1/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Protagonist's unit destroyed"}
+maps:
+  - {id: 20, columns: 28, rows: 32}
+waves:
+  - name: "Starting units"
+    map: 20
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [8, 7], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 1}
+          - {pos: [8, 9], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 1}
+          - {pos: [10, 7], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 1}
+          - {pos: [8, 11], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [10, 9], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [12, 7], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [8, 14], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [10, 12], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [10, 14], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [13, 9], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [15, 7], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [15, 9], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [24, 7], side: "ally", pilot: "Manami", pilot_id: 28, unit: "Simurgh", unit_id: 36, level: 0}
+          - {pos: [25, 8], side: "ally", pilot: "Banjo", pilot_id: 165, unit: "Daitarn 3", unit_id: 216, level: 4}
+  - name: "Reinforcements 1"
+    map: 20
+    triggers:
+      - text: "8 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 8
+    groups:
+      - units:
+          - {pos: [14, 23], side: "ally", pilot: "Simone", pilot_id: 204, unit: "Doll", unit_id: 339, level: 2}
+  - name: "Reinforcements 2"
+    map: 20
+    triggers:
+      - text: "6 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 6
+    groups:
+      - units:
+          - {pos: [13, 27], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [14, 26], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [16, 25], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [18, 26], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [19, 27], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}

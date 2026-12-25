@@ -1,0 +1,99 @@
+scene: 74
+stage: "33"
+title: {en: "Fierce Fighting in Space", ja: "激戦の宇宙", zh: "激战的宇宙"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/74/"
+objectives:
+  - {win: "Defeat all enemies", lose: "La Vie en Rose destroyed"}
+  - {win: "Defeat all enemies except Marg", lose: "La Vie en Rose destroyed; Marg defeated"}
+maps:
+  - {id: 84, columns: 51, rows: 46}
+waves:
+  - name: "Starting units"
+    map: 84
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [16, 38], battleship: true, limit: 0}
+          - {pos: [16, 38], limit: 15}
+        units:
+          - {pos: [35, 6], side: "ally", pilot: "Emary", pilot_id: 37, unit: "La Vie en Rose", unit_id: 70, level: 0}
+          - {pos: [32, 19], side: "enemy", pilot: "Blacky", pilot_id: 119, unit: "Mother Barn", unit_id: 169, level: 1, drop: "Chobham Armor", drop_id: 11}
+          - {pos: [34, 20], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Saucer Beast Gilgil", unit_id: 166, level: 1}
+          - {pos: [30, 20], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Saucer Beast Gosgos", unit_id: 168, level: 1}
+          - {pos: [32, 17], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [34, 18], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [32, 21], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [30, 18], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [22, 23], side: "enemy", pilot: "Marg", pilot_id: 143, unit: "Ganymedes", unit_id: 337, level: 0}
+          - {pos: [24, 22], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Barbara", unit_id: 193, level: 1}
+          - {pos: [20, 22], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Gulder", unit_id: 190, level: 1}
+          - {pos: [22, 21], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [24, 24], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [22, 25], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [20, 24], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [17, 29], side: "ally", pilot: "Takeru", pilot_id: 138, unit: "Gaia", unit_id: 185, level: 0}
+  - name: "Reinforcements 1"
+    map: 84
+    triggers:
+      - text: "Blacky is shot down or retreats"
+        kind: "downed"
+        pilot: "Blacky"
+        pilot_id: 119
+    groups:
+      - units:
+          - {pos: [33, 41], side: "enemy", pilot: "Roze", pilot_id: 140, unit: "Zeron", unit_id: 188, level: 2}
+          - {pos: [35, 41], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Saucer Beast Gilgil", unit_id: 166, level: 1}
+          - {pos: [31, 41], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Saucer Beast Gosgos", unit_id: 168, level: 1}
+          - {pos: [34, 39], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Barbara", unit_id: 193, level: 1}
+          - {pos: [32, 39], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Gulder", unit_id: 190, level: 1}
+          - {pos: [33, 37], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [37, 37], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [39, 40], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [37, 39], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [35, 38], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [29, 37], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [27, 40], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [29, 39], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [31, 38], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+  - name: "Reinforcements 2"
+    map: 84
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+    groups:
+      - units:
+          - {pos: [10, 14], side: "enemy", pilot: "Scirocco", pilot_id: 73, unit: "Alexandria", unit_id: 85, level: 4, drop: "Super Alloy Z", drop_id: 13}
+          - {pos: [6, 20], side: "enemy", pilot: "Mouar", pilot_id: 77, unit: "Gabthley", unit_id: 87, level: 2, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [10, 12], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 1}
+          - {pos: [12, 15], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 1}
+          - {pos: [8, 15], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 1}
+          - {pos: [6, 18], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [8, 21], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [4, 21], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [11, 19], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [9, 19], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [11, 17], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+  - name: "Reinforcements 3"
+    map: 84
+    triggers:
+      - text: "6 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 6
+        condition: "After Reinforcements 2 has arrived"
+    groups:
+      - units:
+          - {pos: [10, 41], side: "enemy", pilot: "Yazan", pilot_id: 79, unit: "Hambrabi", unit_id: 106, level: 2, drop: "Repair Kit", drop_id: 15}
+          - {pos: [10, 43], side: "enemy", pilot: "Ramsus", pilot_id: 227, unit: "Hambrabi", unit_id: 106, level: 2}
+          - {pos: [8, 41], side: "enemy", pilot: "Dunkel", pilot_id: 228, unit: "Hambrabi", unit_id: 106, level: 2}
+          - {pos: [8, 37], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gabthley", unit_id: 87, level: 0}
+          - {pos: [10, 37], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gabthley", unit_id: 87, level: 0}
+          - {pos: [10, 39], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gabthley", unit_id: 87, level: 0}
+          - {pos: [12, 41], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gabthley", unit_id: 87, level: 0}
+          - {pos: [14, 41], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gabthley", unit_id: 87, level: 0}
+          - {pos: [14, 43], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gabthley", unit_id: 87, level: 0}

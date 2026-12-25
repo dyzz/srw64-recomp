@@ -1,0 +1,45 @@
+scene: 107
+stage: "25"
+title: {en: "Tallgeese Destroyed", ja: "トールギス破壊", zh: "多鲁基斯被毁"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/107/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 82, columns: 55, rows: 45}
+waves:
+  - name: "Starting units"
+    map: 82
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [24, 33], battleship: true, limit: 0}
+          - {pos: [24, 33], limit: 15}
+        units:
+          - {pos: [33, 23], side: "third", pilot: "Zechs", pilot_id: 101, unit: "Tallgeese", unit_id: 135, level: 4}
+          - {pos: [18, 14], side: "enemy", pilot: "Gosterro", pilot_id: 218, unit: "Daljan", unit_id: 293, level: 3, drop: "Chobham Armor", drop_id: 11}
+          - {pos: [21, 13], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [22, 12], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [20, 12], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [15, 13], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [13, 14], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [15, 15], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [25, 15], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [26, 13], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [24, 13], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [20, 15], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [19, 17], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [17, 16], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [12, 16], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [12, 18], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [10, 17], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+  - name: "Story scene"
+    map: 82
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [34, 23], side: "friend", pilot: "Zechs", pilot_id: 101, unit: "Shuttle", unit_id: 360, level: 4}

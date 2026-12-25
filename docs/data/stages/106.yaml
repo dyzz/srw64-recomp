@@ -1,0 +1,33 @@
+scene: 106
+stage: "55"
+title: {en: "The Future in Our Hands", ja: "未来をこの手に", zh: "将未来握在手中"}
+section: "Finale: Muge space, Earth and the final battle"
+page: "https://srw64.dreamquest.club/en/library/stage/106/"
+objectives:
+  - {win: "Defeat the “Al-E-Quis”", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 112, columns: 46, rows: 34}
+waves:
+  - name: "Starting units"
+    map: 112
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [24, 25], battleship: true, limit: 0}
+          - {pos: [24, 25], limit: 15}
+        units:
+          - {pos: [24, 5], side: "enemy", pilot: "Val-A", pilot_id: 33, unit: "Valdiscuse", unit_id: 39, level: 7}
+          - {pos: [36, 11], side: "enemy", pilot: "Avie-Lu", pilot_id: 34, unit: "Avieslelm", unit_id: 40, level: 5}
+          - {pos: [9, 11], side: "enemy", pilot: "J-Ren", pilot_id: 35, unit: "JClaps", unit_id: 41, level: 3}
+  - name: "Reinforcements 1"
+    map: 112
+    triggers:
+      - text: "All enemies are down"
+        kind: "cleared"
+    groups:
+      - units:
+          - {pos: [24, 5], side: "enemy", pilot: "Val-A", pilot_id: 33, unit: "Valdiscuse", unit_id: 39, level: 7}
+          - {pos: [36, 11], side: "enemy", pilot: "Avie-Lu", pilot_id: 34, unit: "Avieslelm", unit_id: 40, level: 5}
+          - {pos: [9, 11], side: "enemy", pilot: "J-Ren", pilot_id: 35, unit: "JClaps", unit_id: 41, level: 3}

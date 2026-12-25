@@ -1,0 +1,91 @@
+scene: 91
+stage: "36"
+title: {en: "Prelude to Ruin", ja: "破滅への序曲", zh: "毁灭的序曲"}
+section: "Second half: the OZ line (including with Treize) and the Independence Army line (including fighting alone)"
+page: "https://srw64.dreamquest.club/en/library/stage/91/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 101, columns: 50, rows: 44}
+waves:
+  - name: "Starting units"
+    map: 101
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - condition: "You choose “We deal with the enemy for now” and you persuaded Naida in stage 35"
+        units:
+          - {pos: [28, 36], side: "enemy", pilot: "Gorman", pilot_id: 118, unit: "Gingin", unit_id: 332, level: 3, drop: "Booster", drop_id: 0}
+          - {pos: [32, 37], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Saucer Beast Gilgil", unit_id: 166, level: 1}
+          - {pos: [31, 33], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Barbara", unit_id: 193, level: 1}
+          - {pos: [25, 33], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Gulder", unit_id: 190, level: 1}
+          - {pos: [24, 37], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Saucer Beast Gosgos", unit_id: 168, level: 1}
+          - {pos: [38, 31], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [37, 33], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [39, 33], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [33, 26], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [32, 28], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [34, 28], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [27, 26], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [29, 26], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [23, 26], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [22, 28], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [24, 28], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [18, 31], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [17, 33], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [19, 33], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [25, 25], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Saucer Beast Gilgil", unit_id: 166, level: 0}
+          - {pos: [31, 25], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Barbara", unit_id: 193, level: 0}
+          - {pos: [28, 22], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Saucer Beast Gosgos", unit_id: 168, level: 0}
+      - condition: "You choose “We can’t just leave him like this”, or you did not persuade Naida in stage 35"
+        units:
+          - {pos: [18, 36], side: "enemy", pilot: "Gorman", pilot_id: 118, unit: "Gingin", unit_id: 332, level: 3, drop: "Booster", drop_id: 0}
+          - {pos: [15, 37], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Saucer Beast Gilgil", unit_id: 166, level: 1}
+          - {pos: [21, 37], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Saucer Beast Gosgos", unit_id: 168, level: 1}
+          - {pos: [20, 35], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [18, 34], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [16, 35], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [17, 38], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [19, 38], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [22, 27], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Barbara", unit_id: 193, level: 1}
+          - {pos: [23, 25], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [21, 25], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [20, 27], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [24, 27], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [31, 29], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Gulder", unit_id: 190, level: 1}
+          - {pos: [32, 27], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [30, 27], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [29, 29], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [33, 29], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+      - condition: "You choose “We can’t just leave him like this” and you persuaded Naida in stage 35"
+        units:
+          - {pos: [25, 8], side: "ally", pilot: "Duke", pilot_id: 112, unit: "Grendizer", unit_id: 158, level: 0}
+          - {pos: [27, 8], side: "ally", pilot: "Naida", pilot_id: 116, unit: "Double Spazer", unit_id: 163, level: 0}
+      - your_units:
+          - {pos: [26, 7], battleship: true, limit: 0}
+          - {pos: [26, 7], limit: 15}
+  - name: "Reinforcements 1"
+    map: 101
+    triggers:
+      - text: "10 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 10
+    groups:
+      - units:
+          - {pos: [9, 10], side: "enemy", pilot: "Gandal", pilot_id: 117, unit: "Mother Barn", unit_id: 169, level: 1, drop: "Chobham Armor", drop_id: 11}
+          - {pos: [6, 12], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Fuifui", unit_id: 331, level: 1}
+          - {pos: [8, 12], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Callgatti", unit_id: 335, level: 1}
+          - {pos: [11, 12], side: "enemy", pilot: "Roze", pilot_id: 140, unit: "Zeron", unit_id: 188, level: 2, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [11, 9], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Vacuum", unit_id: 192, level: 1}
+          - {pos: [11, 7], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Dozudozu", unit_id: 333, level: 1}
+          - {pos: [14, 15], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [14, 13], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [12, 15], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [8, 17], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [6, 17], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [8, 15], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [16, 9], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [16, 7], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [14, 9], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}

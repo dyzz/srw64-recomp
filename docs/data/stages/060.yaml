@@ -1,0 +1,108 @@
+scene: 60
+stage: "34"
+title: {en: "Scirocco Rises", ja: "シロッコ立つ", zh: "西罗克崛起"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/60/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed; Haman's unit destroyed; Gwadan destroyed"}
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 92, columns: 54, rows: 44}
+waves:
+  - name: "Starting units"
+    map: 92
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [10, 35], battleship: true, limit: 0}
+          - {pos: [10, 35], limit: 15}
+        units:
+          - {pos: [29, 13], side: "friend", pilot: "Haman", pilot_id: 74, unit: "Qubeley", unit_id: 90, level: 5}
+          - {pos: [27, 13], side: "friend", pilot: "Axis Soldier", pilot_id: 310, unit: "Gwadan", unit_id: 93, level: 0}
+          - {pos: [42, 5], side: "enemy", pilot: "Jerid", pilot_id: 69, unit: "Baund Doc", unit_id: 317, level: 2, drop: "Magnetic Coating", drop_id: 5}
+          - {pos: [41, 4], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [39, 4], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [39, 7], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [42, 7], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [17, 8], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [19, 10], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gabthley", unit_id: 87, level: 0}
+          - {pos: [17, 12], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [15, 10], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gabthley", unit_id: 87, level: 0}
+          - {pos: [8, 14], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [10, 16], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [8, 16], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [25, 22], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [26, 24], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [24, 24], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+  - name: "Reinforcements 1"
+    map: 92
+    triggers:
+      - text: "Start of the enemy phase, turn 3"
+        kind: "turn"
+        turn: 3
+        phase: "enemy"
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+    groups:
+      - condition: "Gato joined you in stage 26"
+        units:
+          - {pos: [36, 36], side: "enemy", pilot: "Bask", pilot_id: 72, unit: "Dogosse Giar", unit_id: 101, level: 1, drop: "Hybrid Armor", drop_id: 12}
+          - {pos: [36, 34], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [38, 36], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [34, 36], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [36, 32], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [39, 34], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [33, 34], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [41, 25], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [43, 23], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [43, 27], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [45, 26], side: "enemy", pilot: "Gates", pilot_id: 68, unit: "Baund Doc", unit_id: 318, level: 1, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [45, 24], side: "enemy", pilot: "Rosamia", pilot_id: 252, unit: "Baund Doc", unit_id: 105, level: 1, drop: "Repair Kit", drop_id: 15}
+          - {pos: [26, 36], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [28, 38], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [24, 38], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Byarlant", unit_id: 103, level: 0}
+      - condition: "Gato did not join you in stage 26"
+        units:
+          - {pos: [36, 36], side: "enemy", pilot: "Bask", pilot_id: 72, unit: "Dogosse Giar", unit_id: 101, level: 1, drop: "Hybrid Armor", drop_id: 12}
+          - {pos: [36, 34], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [38, 36], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [34, 36], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [36, 32], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [39, 34], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [33, 34], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [41, 25], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [43, 23], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [43, 27], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [45, 26], side: "enemy", pilot: "Gates", pilot_id: 68, unit: "Baund Doc", unit_id: 318, level: 1, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [45, 24], side: "enemy", pilot: "Rosamia", pilot_id: 252, unit: "Baund Doc", unit_id: 105, level: 1, drop: "Repair Kit", drop_id: 15}
+          - {pos: [26, 36], side: "enemy", pilot: "Gato", pilot_id: 52, unit: "GP02A Physalis", unit_id: 75, level: 3, drop: "High-Fidelity Radar", drop_id: 10}
+          - {pos: [28, 38], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [24, 38], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Byarlant", unit_id: 103, level: 0}
+  - name: "Reinforcements 2"
+    map: 92
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+        condition: "Before Axis Soldier enters the marked area"
+      - text: "10 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 10
+        condition: "After Axis Soldier enters the marked area"
+    groups:
+      - units:
+          - {pos: [43, 28], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [45, 28], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [44, 26], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [49, 24], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [51, 24], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [50, 22], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [45, 20], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [47, 20], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [46, 18], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}

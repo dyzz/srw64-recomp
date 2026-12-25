@@ -1,0 +1,109 @@
+scene: 70
+stage: "32"
+title: {en: "Return to the Battlefield", ja: "戦場に帰る", zh: "重返战场"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/70/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 8, columns: 44, rows: 38}
+waves:
+  - name: "Starting units"
+    map: 8
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [11, 6], battleship: true, limit: 0}
+          - {pos: [11, 6], limit: 15}
+        units:
+          - {pos: [37, 17], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [38, 18], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [36, 18], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [27, 11], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [26, 12], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [28, 12], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [34, 5], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [33, 6], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [35, 6], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [28, 20], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [29, 19], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [29, 21], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+  - name: "Reinforcements 1"
+    map: 8
+    triggers:
+      - text: "8 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 8
+    groups:
+      - units:
+          - {pos: [37, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [38, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [36, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [33, 23], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [34, 24], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [32, 24], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [15, 14], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [16, 15], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [14, 15], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [25, 31], side: "ally", pilot: "Shinobu", pilot_id: 171, unit: "Dancouga", unit_id: 224, level: 2}
+          - {pos: [26, 33], side: "ally", pilot: "Domon", pilot_id: 4, unit: "God Gundam", unit_id: 1, level: 2}
+          - {pos: [24, 33], side: "ally", pilot: "Rain", pilot_id: 7, unit: "Rising Gundam", unit_id: 8, level: 0}
+  - name: "Reinforcements 2"
+    map: 8
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+    groups:
+      - units:
+          - {pos: [6, 22], side: "enemy", pilot: "Dungele", pilot_id: 242, unit: "Magma Beast Darkron", unit_id: 299, level: 1, drop: "Hybrid Armor", drop_id: 12}
+          - {pos: [9, 22], side: "enemy", pilot: "Baren", pilot_id: 142, unit: "Vacuum", unit_id: 192, level: 2, drop: "Booster", drop_id: 0}
+          - {pos: [8, 24], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Saucer Beast Gilgil", unit_id: 166, level: 1}
+          - {pos: [8, 20], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Saucer Beast Gosgos", unit_id: 168, level: 1}
+          - {pos: [5, 24], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Barbara", unit_id: 193, level: 1}
+          - {pos: [5, 20], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Gulder", unit_id: 190, level: 1}
+          - {pos: [12, 23], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [11, 26], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [10, 24], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [9, 26], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [9, 28], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [7, 27], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [12, 21], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [11, 18], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [10, 20], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [9, 16], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [9, 18], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [7, 17], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [17, 33], side: "ally", pilot: "Duke", pilot_id: 112, unit: "Spazer", unit_id: 162, level: 2}
+          - {pos: [18, 34], side: "ally", pilot: "Hikaru", pilot_id: 114, unit: "Marine Spazer", unit_id: 165, level: 0}
+  - name: "Reinforcements 3"
+    map: 8
+    triggers:
+      - text: "Start of the player phase, turn 16"
+        kind: "turn"
+        turn: 16
+        phase: "player"
+    groups:
+      - units:
+          - {pos: [16, 30], side: "ally", pilot: "Chibodee", pilot_id: 13, unit: "Gundam Maxter", unit_id: 9, level: 1}
+          - {pos: [18, 32], side: "ally", pilot: "Sai Saici", pilot_id: 11, unit: "Dragon Gundam", unit_id: 13, level: 1}
+          - {pos: [16, 34], side: "ally", pilot: "George", pilot_id: 12, unit: "Gundam Rose", unit_id: 11, level: 1}
+          - {pos: [14, 32], side: "ally", pilot: "Argo", pilot_id: 8, unit: "Bolt Gundam", unit_id: 15, level: 1}
+  - name: "Story scene"
+    map: 8
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+        condition: "Before Reinforcements 3 has arrived"
+    groups:
+      - units:
+          - {pos: [16, 30], side: "ally", pilot: "Chibodee", pilot_id: 13, unit: "Gundam Maxter", unit_id: 9, level: 1}
+          - {pos: [18, 32], side: "ally", pilot: "Sai Saici", pilot_id: 11, unit: "Dragon Gundam", unit_id: 13, level: 1}
+          - {pos: [16, 34], side: "ally", pilot: "George", pilot_id: 12, unit: "Gundam Rose", unit_id: 11, level: 1}
+          - {pos: [14, 32], side: "ally", pilot: "Argo", pilot_id: 8, unit: "Bolt Gundam", unit_id: 15, level: 1}

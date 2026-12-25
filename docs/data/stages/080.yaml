@@ -1,0 +1,122 @@
+scene: 80
+stage: "38"
+title: {en: "Empress Janera's Human Hunt", ja: "女帝ジャネラの人間狩り", zh: "女帝加涅拉猎杀人类"}
+section: "Second half: the OZ line (including with Treize) and the Independence Army line (including fighting alone)"
+page: "https://srw64.dreamquest.club/en/library/stage/80/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Chizuru defeated"}
+  - {win: "Defeat all enemies", lose: "All allies defeated"}
+maps:
+  - {id: 57, columns: 40, rows: 35}
+waves:
+  - name: "Starting units"
+    map: 57
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [29, 26], side: "ally", pilot: "Hyoma", pilot_id: 145, unit: "Battle Jet", unit_id: 199, level: 0}
+          - {pos: [27, 15], side: "enemy", pilot: "AI", pilot_id: 359, unit: "Super Beast Shishiris Kiba", unit_id: 301, level: 1}
+          - {pos: [31, 15], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Super Beast Shishiris Garo", unit_id: 297, level: 1}
+          - {pos: [29, 8], side: "enemy", pilot: "Janera", pilot_id: 150, unit: "Saint Magma", unit_id: 300, level: 2, drop: "Super Alloy Z", drop_id: 13}
+          - {pos: [29, 29], side: "ally", pilot: "Chizuru", pilot_id: 147, unit: "Battle Marine", unit_id: 201, level: 0}
+  - name: "Reinforcements 1"
+    map: 57
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+      - text: "Start of the player phase, turn 4"
+        kind: "turn"
+        turn: 4
+        phase: "player"
+    groups:
+      - heroes: ["ark"]
+        condition: "Hero: Ark"
+        units:
+          - {pos: [30, 27], side: "ally", pilot: "Ark", pilot_id: 25, unit: "Ashcleef", unit_id: 31, level: 0}
+      - heroes: ["selain"]
+        condition: "Hero: Selain"
+        units:
+          - {pos: [30, 27], side: "ally", pilot: "Selain", pilot_id: 26, unit: "Razgreez", unit_id: 33, level: 0}
+      - heroes: ["brad"]
+        condition: "Hero: Brad"
+        units:
+          - {pos: [30, 27], side: "ally", pilot: "Brad", pilot_id: 27, unit: "Earthgain", unit_id: 34, level: 0}
+      - heroes: ["manami"]
+        condition: "Hero: Manami"
+        units:
+          - {pos: [30, 27], side: "ally", pilot: "Manami", pilot_id: 28, unit: "Simurgh", unit_id: 36, level: 0}
+      - units:
+          - {pos: [28, 25], side: "ally", pilot: "Juzo", pilot_id: 149, unit: "Battle Crasher", unit_id: 197, level: 0}
+          - {pos: [27, 26], side: "ally", pilot: "Daisaku", pilot_id: 146, unit: "Battle Tank", unit_id: 200, level: 0}
+          - {pos: [29, 26], side: "ally", pilot: "Kosuke", pilot_id: 148, unit: "Battle Craft", unit_id: 198, level: 0}
+          - {pos: [26, 27], side: "ally", pilot: "Koji", pilot_id: 196, unit: "Mazinger Z (JS)", unit_id: 263, level: 0}
+          - {pos: [29, 28], side: "ally", pilot: "Sayaka", pilot_id: 197, unit: "Diana A", unit_id: 260, level: 0}
+          - {pos: [28, 29], side: "ally", pilot: "Boss", pilot_id: 195, unit: "Marine Spazer", unit_id: 165, level: 0}
+          - {pos: [28, 27], side: "ally", pilot: "Duke", pilot_id: 112, unit: "Spazer", unit_id: 162, level: 0}
+          - {pos: [27, 28], side: "ally", pilot: "Maria", pilot_id: 113, unit: "Drill Spazer", unit_id: 164, level: 0}
+          - {pos: [15, 3], side: "enemy", pilot: "Warchimedes", pilot_id: 243, unit: "Magma Beast Darkron", unit_id: 299, level: 1, drop: "Chobham Armor", drop_id: 11}
+          - {pos: [14, 4], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Fuifui", unit_id: 331, level: 1}
+          - {pos: [16, 4], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Dozudozu", unit_id: 333, level: 1}
+          - {pos: [10, 5], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [12, 5], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [14, 6], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [16, 6], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [18, 5], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [20, 5], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+      - condition: "Before AI is shot down or retreats, or Janera is on the map"
+        units:
+          - {pos: [30, 14], side: "enemy", pilot: "AI", pilot_id: 359, unit: "Big Sirius", unit_id: 298, level: 1}
+  - name: "Reinforcements 2"
+    map: 57
+    triggers:
+      - text: "Janera is at 30% HP or less"
+        kind: "hp"
+        pilot: "Janera"
+        pilot_id: 150
+        hp_percent: 30
+        condition: "After Reinforcements 1 has arrived"
+      - text: "Janera is shot down or retreats"
+        kind: "downed"
+        pilot: "Janera"
+        pilot_id: 150
+        condition: "After Reinforcements 1 has arrived"
+      - text: "AI is shot down or retreats"
+        kind: "downed"
+        pilot: "AI"
+        pilot_id: 359
+        condition: "After Reinforcements 1 has arrived"
+      - text: "8 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 8
+        condition: "After Reinforcements 1 has arrived"
+    groups:
+      - units:
+          - {pos: [7, 12], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Callgatti", unit_id: 335, level: 1}
+          - {pos: [7, 16], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Vacuum", unit_id: 192, level: 1}
+          - {pos: [9, 9], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [9, 11], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [9, 17], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [9, 19], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [10, 13], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [10, 15], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+  - name: "Reinforcements 3"
+    map: 57
+    triggers:
+      - text: "Start of the player phase, turn 6"
+        kind: "turn"
+        turn: 6
+        phase: "player"
+        condition: "Some enemy units are left"
+      - text: "6 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 6
+        condition: "Some enemy units are left and after Reinforcements 1 has arrived"
+    groups:
+      - units:
+          - {pos: [33, 30], side: "ally", pilot: "Hyoma", pilot_id: 145, unit: "Battle Jet", unit_id: 199, level: 0}

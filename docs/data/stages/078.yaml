@@ -1,0 +1,121 @@
+scene: 78
+stage: "37"
+title: {en: "All-Out Attack on the Cyber Beast Force Base", ja: "獣戦機基地 総攻撃", zh: "兽战机基地 总攻击"}
+section: "Second half: the OZ line (including with Treize) and the Independence Army line (including fighting alone)"
+page: "https://srw64.dreamquest.club/en/library/stage/78/"
+objectives:
+  - {win: "Defeat all enemies; 10 turns pass", lose: "Dancouga destroyed; enemy enters the base area"}
+  - {win: "Defeat all enemies; 10 turns pass", lose: "Enemy enters the base area; ally battleship destroyed"}
+maps:
+  - {id: 55, columns: 50, rows: 35}
+waves:
+  - name: "Starting units"
+    map: 55
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [44, 4], side: "enemy", pilot: "Ivan", pilot_id: 158, unit: "Uranus", unit_id: 212, level: 1, drop: "Repair Kit", drop_id: 15}
+          - {pos: [42, 8], side: "ally", pilot: "Guerrilla", pilot_id: 300, unit: "Zaku II", unit_id: 97, level: 0}
+          - {pos: [44, 8], side: "ally", pilot: "Guerrilla", pilot_id: 302, unit: "Jegan", unit_id: 59, level: 0}
+          - {pos: [37, 4], side: "enemy", pilot: "Q Boss", pilot_id: 157, unit: "Ishinryu Akatsuki", unit_id: 215, level: 1, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [35, 2], side: "enemy", pilot: "AI", pilot_id: 313, unit: "GR2", unit_id: 210, level: 0}
+          - {pos: [39, 2], side: "enemy", pilot: "AI", pilot_id: 313, unit: "GR2", unit_id: 210, level: 0}
+          - {pos: [3, 3], side: "enemy", pilot: "Warchimedes", pilot_id: 243, unit: "Magma Beast Darkron", unit_id: 299, level: 1, drop: "Hybrid Armor", drop_id: 12}
+          - {pos: [3, 5], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Fuifui", unit_id: 331, level: 1}
+          - {pos: [5, 3], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Dozudozu", unit_id: 333, level: 1}
+          - {pos: [19, 2], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Callgatti", unit_id: 335, level: 1}
+          - {pos: [27, 2], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Vacuum", unit_id: 192, level: 1}
+          - {pos: [3, 8], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [6, 6], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [8, 3], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [21, 3], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [23, 4], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [25, 3], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [12, 28], side: "ally", pilot: "Shinobu", pilot_id: 171, unit: "Dancouga", unit_id: 224, level: 0}
+          - {pos: [11, 29], side: "ally", pilot: "Alan", pilot_id: 166, unit: "Black Wing", unit_id: 228, level: 0}
+  - name: "Reinforcements 1"
+    map: 55
+    triggers:
+      - text: "Start of the player phase, turn 3"
+        kind: "turn"
+        turn: 3
+        phase: "player"
+    groups:
+      - heroes: ["ark", "selain"]
+        condition: "Real-type heroes"
+        units:
+          - {pos: [2, 17], side: "enemy", pilot: "Gorman", pilot_id: 118, unit: "Gingin", unit_id: 332, level: 3, drop: "Bio-Sensor", drop_id: 4}
+          - {pos: [4, 16], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Fuifui", unit_id: 331, level: 1}
+          - {pos: [4, 18], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Dozudozu", unit_id: 333, level: 1}
+          - {pos: [3, 14], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Fubifubi", unit_id: 334, level: 1}
+          - {pos: [3, 20], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Vega Beast Kinggori", unit_id: 167, level: 1}
+          - {pos: [5, 12], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [5, 15], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [5, 19], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [5, 22], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+      - heroes: ["brad", "manami"]
+        condition: "Super-type heroes"
+        units:
+          - {pos: [2, 16], side: "enemy", pilot: "Gorman", pilot_id: 118, unit: "Gingin", unit_id: 332, level: 3, drop: "Bio-Sensor", drop_id: 4}
+          - {pos: [2, 18], side: "enemy", pilot: "Kirika", pilot_id: 115, unit: "Zumezume", unit_id: 330, level: 2, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [3, 14], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Fubifubi", unit_id: 334, level: 1}
+          - {pos: [3, 20], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Vega Beast Kinggori", unit_id: 167, level: 1}
+          - {pos: [5, 12], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [5, 15], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [5, 19], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [5, 22], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+      - your_units:
+          - {pos: [28, 27], battleship: true, limit: 0}
+          - {pos: [28, 27], limit: 15}
+  - name: "Reinforcements 2"
+    map: 55
+    triggers:
+      - text: "10 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 10
+    groups:
+      - units:
+          - {pos: [19, 5], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [20, 4], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [21, 5], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [23, 3], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [24, 4], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [25, 3], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [27, 5], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [28, 4], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [29, 5], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [19, 5], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [20, 4], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [21, 5], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [23, 3], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [24, 4], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [25, 3], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [27, 5], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [28, 4], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [29, 5], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+  - name: "Story scene"
+    map: 55
+    triggers:
+      - text: "Start of the player phase, turn 11"
+        kind: "turn"
+        turn: 11
+        phase: "player"
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+        condition: "By turn 8"
+    groups:
+      - units:
+          - {pos: [24, 17], side: "ally", pilot: "Dr. Hazuki", pilot_id: 253, unit: "Gandor", unit_id: 222, level: 0}
+          - {pos: [21, 10], side: "enemy", pilot: "Alberto", pilot_id: 161, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [22, 9], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [22, 11], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [23, 10], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [25, 10], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [26, 9], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [26, 11], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [27, 10], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}

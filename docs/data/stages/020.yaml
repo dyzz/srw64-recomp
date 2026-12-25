@@ -1,0 +1,113 @@
+scene: 20
+stage: "11"
+title: {en: "From Between Sea and Land", ja: "海と大地の狭間より", zh: "来自海与大地之间"}
+section: "Common route: from Blade of Anguish to Operation Daybreak"
+page: "https://srw64.dreamquest.club/en/library/stage/20/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Show defeated"}
+  - {win: "Defeat all enemies", lose: "Audhumla destroyed"}
+maps:
+  - {id: 29, columns: 34, rows: 44}
+waves:
+  - name: "Starting units"
+    map: 29
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [16, 14], side: "ally", pilot: "Show", pilot_id: 181, unit: "Dunbine", unit_id: 247, level: 1}
+          - {pos: [17, 9], side: "enemy", pilot: "Garalia", pilot_id: 185, unit: "Bastole", unit_id: 250, level: 1, drop: "Minovsky Craft", drop_id: 9}
+  - name: "Reinforcements 1"
+    map: 29
+    triggers:
+      - text: "Start of the enemy phase, turn 4"
+        kind: "turn"
+        turn: 4
+        phase: "enemy"
+        unless: ["Does not happen once Show has attacked or countered Garalia"]
+      - text: "Garalia is shot down or retreats"
+        kind: "downed"
+        pilot: "Garalia"
+        pilot_id: 185
+        condition: "Garalia was fighting Show"
+    groups:
+      - your_units:
+          - {pos: [19, 30], battleship: true, limit: 0}
+          - {pos: [19, 30], limit: 15}
+        units:
+          - {pos: [21, 6], side: "enemy", pilot: "Bern", pilot_id: 191, unit: "Zwarth", unit_id: 254, level: 3, drop: "Magnetic Coating", drop_id: 5}
+          - {pos: [13, 3], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [15, 5], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [17, 3], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [19, 5], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [21, 3], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [23, 5], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [25, 3], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [27, 5], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [29, 3], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+    side_changes:
+      - {pilot: "Garalia", pilot_id: 185, side: "ally"}
+  - name: "Reinforcements 2"
+    map: 29
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+        condition: "After Reinforcements 1 has arrived"
+    groups:
+      - units:
+          - {pos: [17, 38], side: "enemy", pilot: "Wooder", pilot_id: 220, unit: "Sudori", unit_id: 329, level: 2}
+          - {pos: [15, 38], side: "enemy", pilot: "Four", pilot_id: 251, unit: "Psycho Gundam", unit_id: 95, level: 3, drop: "Chobham Armor", drop_id: 11}
+          - {pos: [13, 36], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [14, 35], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [15, 36], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [17, 36], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [18, 35], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [19, 36], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [10, 34], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [11, 33], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [12, 34], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [20, 34], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [21, 33], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [22, 34], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+  - name: "Story scene"
+    map: 29
+    triggers:
+      - text: "Kamille persuades Four"
+        kind: "persuaded"
+        pilot: "Four"
+        pilot_id: 251
+        by: "Kamille"
+        by_id: 38
+        condition: "You persuaded Four in stage 10"
+    groups:
+      - condition: "Exactly 2 enemy units are left and Wooder is on the map"
+        units:
+          - {pos: [12, 18], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gaplant", unit_id: 89, level: 1}
+          - {pos: [11, 19], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 1}
+          - {pos: [13, 19], side: "enemy", pilot: "Maganac Soldier", pilot_id: 290, unit: "Gaplant", unit_id: 89, level: 1}
+          - {pos: [9, 20], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [12, 20], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [15, 20], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [8, 21], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [10, 21], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [14, 21], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [16, 21], side: "enemy", pilot: "Grados Soldier", pilot_id: 297, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [9, 22], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [15, 22], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Aries", unit_id: 319, level: 0}
+      - condition: "No enemy units are left and Wooder is on the map, or Wooder has been shot down"
+        units:
+          - {pos: [12, 18], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gaplant", unit_id: 89, level: 1}
+          - {pos: [11, 19], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 1}
+          - {pos: [13, 19], side: "enemy", pilot: "Maganac Soldier", pilot_id: 290, unit: "Gaplant", unit_id: 89, level: 1}
+          - {pos: [9, 20], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [12, 20], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [15, 20], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [8, 21], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [10, 21], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [14, 21], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [16, 21], side: "enemy", pilot: "Grados Soldier", pilot_id: 297, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [9, 22], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [15, 22], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Aries", unit_id: 319, level: 0}

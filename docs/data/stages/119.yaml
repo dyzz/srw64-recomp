@@ -1,0 +1,33 @@
+scene: 119
+title: {en: "Two Great Powers", ja: "2つの大きな力", zh: "两股强大的力量"}
+page: "https://srw64.dreamquest.club/en/library/stage/119/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally unit destroyed"}
+maps:
+  - {id: 52, columns: 50, rows: 42}
+waves:
+  - name: "Starting units"
+    map: 52
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [15, 12], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 1}
+          - {pos: [17, 12], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 1}
+          - {pos: [17, 10], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 1}
+          - {pos: [12, 9], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 1}
+          - {pos: [14, 9], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 1}
+          - {pos: [14, 7], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 1}
+          - {pos: [12, 16], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [12, 14], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [19, 7], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [21, 7], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [15, 15], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [17, 15], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [20, 12], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [20, 10], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [34, 29], side: "ally", pilot: "Shingo", pilot_id: 133, unit: "GoShogun", unit_id: 184, level: 1}
+          - {pos: [32, 27], side: "ally", pilot: "Kappei", pilot_id: 152, unit: "Zambird", unit_id: 202, level: 1}
+          - {pos: [32, 29], side: "ally", pilot: "Uchuta", pilot_id: 151, unit: "Zambull", unit_id: 203, level: 1}
+          - {pos: [34, 27], side: "ally", pilot: "Keiko", pilot_id: 153, unit: "Zambase", unit_id: 204, level: 1}

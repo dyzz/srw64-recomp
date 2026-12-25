@@ -1,0 +1,77 @@
+scene: 99
+stage: "46"
+title: {en: "Haman's Shadow", ja: "ハマーンの影", zh: "哈曼的阴影"}
+section: "Second half: the OZ line (including with Treize) and the Independence Army line (including fighting alone)"
+page: "https://srw64.dreamquest.club/en/library/stage/99/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 50, columns: 46, rows: 43}
+waves:
+  - name: "Starting units"
+    map: 50
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [30, 12], battleship: true, limit: 0}
+          - {pos: [30, 12], limit: 15}
+        units:
+          - {pos: [22, 33], side: "enemy", pilot: "Mashymre", pilot_id: 58, unit: "Hamma-Hamma", unit_id: 107, level: 2, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [24, 33], side: "enemy", pilot: "Illia", pilot_id: 61, unit: "ReGelgu", unit_id: 112, level: 1}
+          - {pos: [23, 31], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [25, 32], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [27, 33], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [19, 33], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [21, 32], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [34, 30], side: "enemy", pilot: "Gato", pilot_id: 52, unit: "Neue Ziel", unit_id: 79, level: 3, drop: "Magnetic Coating", drop_id: 5}
+          - {pos: [31, 30], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [32, 28], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [34, 27], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [36, 28], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [37, 30], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [17, 24], side: "enemy", pilot: "Pampa", pilot_id: 221, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [17, 26], side: "enemy", pilot: "Beanne", pilot_id: 223, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [15, 24], side: "enemy", pilot: "Wyme", pilot_id: 222, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [16, 22], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [19, 22], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [19, 25], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+  - name: "Reinforcements 1"
+    map: 50
+    triggers:
+      - text: "15 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 15
+    groups:
+      - units:
+          - {pos: [11, 14], side: "enemy", pilot: "Chara", pilot_id: 65, unit: "R-Jarja", unit_id: 76, level: 2, drop: "Repair Kit", drop_id: 15}
+          - {pos: [11, 16], side: "enemy", pilot: "Arius", pilot_id: 60, unit: "Bawoo", unit_id: 316, level: 1}
+          - {pos: [14, 15], side: "enemy", pilot: "Dale", pilot_id: 224, unit: "Jamru Fin", unit_id: 288, level: 1}
+          - {pos: [13, 14], side: "enemy", pilot: "Danny", pilot_id: 225, unit: "Jamru Fin", unit_id: 288, level: 1}
+          - {pos: [13, 16], side: "enemy", pilot: "Deune", pilot_id: 226, unit: "Jamru Fin", unit_id: 288, level: 1}
+          - {pos: [12, 13], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [12, 17], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [14, 12], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [14, 18], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [16, 15], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+  - name: "Reinforcements 2"
+    map: 50
+    triggers:
+      - text: "10 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 10
+    groups:
+      - units:
+          - {pos: [42, 25], side: "enemy", pilot: "Glemy", pilot_id: 67, unit: "Bawoo", unit_id: 104, level: 2, drop: "High-Fidelity Radar", drop_id: 10}
+          - {pos: [43, 21], side: "enemy", pilot: "Ple-Two", pilot_id: 57, unit: "Psycho Gundam Mk-II", unit_id: 96, level: 0, drop: "Hybrid Armor", drop_id: 12}
+          - {pos: [38, 24], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [40, 23], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [40, 25], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [41, 21], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [39, 21], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [42, 23], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [38, 26], side: "enemy", pilot: "Rakan", pilot_id: 81, unit: "Doven Wolf", unit_id: 100, level: 2}
+          - {pos: [38, 22], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}

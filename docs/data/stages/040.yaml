@@ -1,0 +1,128 @@
+scene: 40
+stage: "31"
+title: {en: "Its Name Is Epyon", ja: "その名はエピオン", zh: "其名为艾比安"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/40/"
+objectives:
+  - {win: "Defeat all enemies", lose: "All allies defeated"}
+maps:
+  - {id: 32, columns: 48, rows: 42}
+waves:
+  - name: "Starting units"
+    map: 32
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [42, 28], limit: 6}
+        units:
+          - {pos: [17, 25], side: "friend", pilot: "Specials", pilot_id: 305, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [15, 25], side: "friend", pilot: "Specials", pilot_id: 306, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [17, 27], side: "friend", pilot: "Specials", pilot_id: 306, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [28, 7], side: "friend", pilot: "Specials", pilot_id: 306, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [30, 8], side: "friend", pilot: "Specials", pilot_id: 306, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [32, 10], side: "friend", pilot: "Specials", pilot_id: 306, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [33, 12], side: "friend", pilot: "Specials", pilot_id: 306, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [39, 4], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 1}
+          - {pos: [34, 2], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [34, 4], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [35, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [35, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [36, 4], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [37, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [39, 7], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [39, 9], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [41, 9], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [24, 2], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 1}
+          - {pos: [23, 3], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 1}
+          - {pos: [25, 3], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 1}
+          - {pos: [20, 2], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [21, 3], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [22, 4], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [26, 4], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [27, 3], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [28, 2], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+      - heroes: ["ark"]
+        condition: "Hero: Ark"
+        units:
+          - {pos: [39, 29], side: "ally", pilot: "Ark", pilot_id: 25, unit: "Soldifar", unit_id: 30, level: 0}
+          - {pos: [39, 27], side: "ally", pilot: "Duo", pilot_id: 92, unit: "Gundam Deathscythe Hell", unit_id: 128, level: 0}
+          - {pos: [41, 25], side: "ally", pilot: "Koji", pilot_id: 196, unit: "Gundam Spiegel", unit_id: 0, level: 0}
+          - {pos: [43, 25], side: "ally", pilot: "Eiji", pilot_id: 201, unit: "Gundam Spiegel", unit_id: 0, level: 0}
+      - heroes: ["selain"]
+        condition: "Hero: Selain"
+        units:
+          - {pos: [39, 29], side: "ally", pilot: "Selain", pilot_id: 26, unit: "Svanheld", unit_id: 32, level: 0}
+          - {pos: [39, 27], side: "ally", pilot: "Duo", pilot_id: 92, unit: "Gundam Deathscythe Hell", unit_id: 128, level: 0}
+          - {pos: [41, 25], side: "ally", pilot: "Koji", pilot_id: 196, unit: "Gundam Spiegel", unit_id: 0, level: 0}
+          - {pos: [43, 25], side: "ally", pilot: "Eiji", pilot_id: 201, unit: "Gundam Spiegel", unit_id: 0, level: 0}
+      - heroes: ["brad"]
+        condition: "Hero: Brad"
+        units:
+          - {pos: [39, 29], side: "ally", pilot: "Brad", pilot_id: 27, unit: "Earthgain", unit_id: 34, level: 0}
+          - {pos: [39, 27], side: "ally", pilot: "Duo", pilot_id: 92, unit: "Gundam Deathscythe Hell", unit_id: 128, level: 0}
+          - {pos: [41, 25], side: "ally", pilot: "Koji", pilot_id: 196, unit: "Gundam Spiegel", unit_id: 0, level: 0}
+          - {pos: [43, 25], side: "ally", pilot: "Eiji", pilot_id: 201, unit: "Gundam Spiegel", unit_id: 0, level: 0}
+      - heroes: ["manami"]
+        condition: "Hero: Manami"
+        units:
+          - {pos: [39, 29], side: "ally", pilot: "Manami", pilot_id: 28, unit: "Simurgh", unit_id: 36, level: 0}
+          - {pos: [39, 27], side: "ally", pilot: "Duo", pilot_id: 92, unit: "Gundam Deathscythe Hell", unit_id: 128, level: 0}
+          - {pos: [41, 25], side: "ally", pilot: "Koji", pilot_id: 196, unit: "Gundam Spiegel", unit_id: 0, level: 0}
+          - {pos: [43, 25], side: "ally", pilot: "Eiji", pilot_id: 201, unit: "Gundam Spiegel", unit_id: 0, level: 0}
+  - name: "Reinforcements 1"
+    map: 32
+    triggers:
+      - text: "4 or fewer third-force units are left"
+        kind: "remaining"
+        side: "third"
+        units_left: 4
+      - text: "10 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 10
+    groups:
+      - units:
+          - {pos: [11, 10], side: "friend", pilot: "Heero", pilot_id: 95, unit: "Aries", unit_id: 319, level: 3}
+          - {pos: [13, 9], side: "friend", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [13, 11], side: "friend", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [14, 7], side: "friend", pilot: "Specials", pilot_id: 288, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [14, 13], side: "friend", pilot: "Specials", pilot_id: 288, unit: "Marasai", unit_id: 109, level: 0}
+  - name: "Reinforcements 2"
+    map: 32
+    triggers:
+      - text: "9 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 9
+        heroes: ["manami"]
+        condition: "Hero: Manami and Manami is on the map and you have persuaded Aisha twice before"
+    groups:
+      - heroes: ["manami"]
+        units:
+          - {pos: [31, 3], side: "enemy", pilot: "Aisha", pilot_id: 32, unit: "Elbulls", unit_id: 37, level: 3}
+    side_changes:
+      - {pilot: "Aisha", pilot_id: 32, side: "ally"}
+  - name: "Reinforcements 3"
+    map: 32
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+    groups:
+      - units:
+          - {pos: [41, 36], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 1}
+          - {pos: [39, 36], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 1}
+          - {pos: [41, 34], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 1}
+          - {pos: [37, 34], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gabthley", unit_id: 87, level: 1}
+          - {pos: [39, 32], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gabthley", unit_id: 87, level: 1}
+          - {pos: [39, 34], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gabthley", unit_id: 87, level: 1}
+          - {pos: [35, 32], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [35, 34], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [35, 36], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [37, 30], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [39, 30], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [41, 30], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [10, 25], side: "ally", pilot: "Heero", pilot_id: 95, unit: "Gundam Epyon", unit_id: 123, level: 3}

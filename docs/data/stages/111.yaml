@@ -1,0 +1,25 @@
+scene: 111
+title: {en: "GoShogun, Launch!", ja: "ゴーショーグン発進せよ!", zh: "豪将军，出击！"}
+page: "https://srw64.dreamquest.club/en/library/stage/111/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally unit destroyed"}
+maps:
+  - {id: 52, columns: 50, rows: 42}
+waves:
+  - name: "Starting units"
+    map: 52
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [14, 15], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 1}
+          - {pos: [16, 15], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 1}
+          - {pos: [16, 13], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 1}
+          - {pos: [8, 15], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [10, 15], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [10, 13], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [14, 9], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [16, 9], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [16, 7], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [32, 27], side: "ally", pilot: "Shingo", pilot_id: 133, unit: "GoShogun", unit_id: 184, level: 1}

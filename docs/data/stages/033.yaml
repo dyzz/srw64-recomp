@@ -1,0 +1,138 @@
+scene: 33
+stage: "23"
+title: {en: "The Call of Space", ja: "宇宙の呼ぶ声", zh: "宇宙的呼唤"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/33/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Enemy enters the base area; aura ship destroyed"}
+  - {win: "Defeat all enemies", lose: "Enemy enters the base area; all allies defeated"}
+maps:
+  - {id: 25, columns: 38, rows: 48}
+waves:
+  - name: "Starting units"
+    map: 25
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [21, 26], limit: 15}
+        units:
+          - {pos: [22, 2], side: "enemy", pilot: "Death Gaia", pilot_id: 175, unit: "Zan Gaioh", unit_id: 237, level: 3, drop: "Booster", drop_id: 0}
+          - {pos: [20, 2], side: "enemy", pilot: "Shot", pilot_id: 189, unit: "Spriggan", unit_id: 253, level: 4}
+          - {pos: [21, 3], side: "enemy", pilot: "Musy", pilot_id: 193, unit: "Zwarth", unit_id: 320, level: 2}
+          - {pos: [20, 4], side: "enemy", pilot: "Allen", pilot_id: 187, unit: "Leprechaun", unit_id: 258, level: 3}
+          - {pos: [22, 4], side: "enemy", pilot: "Fei", pilot_id: 192, unit: "Leprechaun", unit_id: 258, level: 3}
+          - {pos: [19, 5], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Bastole", unit_id: 250, level: 0}
+          - {pos: [23, 5], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Bastole", unit_id: 250, level: 0}
+          - {pos: [13, 4], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [17, 4], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [25, 4], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [29, 4], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+      - condition: "Garalia joined you in stage 11 and you went to Ciela in stage 16"
+        units:
+          - {pos: [21, 21], side: "ally", pilot: "Ciela", pilot_id: 180, unit: "Gran-Garan", unit_id: 243, level: 0}
+          - {pos: [21, 19], side: "ally", pilot: "Show", pilot_id: 181, unit: "Billbine", unit_id: 248, level: 0}
+          - {pos: [20, 20], side: "ally", pilot: "Marvel", pilot_id: 184, unit: "Dunbine", unit_id: 247, level: 0}
+          - {pos: [22, 20], side: "ally", pilot: "Garalia", pilot_id: 185, unit: "Bastole", unit_id: 250, level: 0}
+      - condition: "Garalia did not join you in stage 11 and you went to Ciela in stage 16"
+        units:
+          - {pos: [21, 21], side: "ally", pilot: "Ciela", pilot_id: 180, unit: "Gran-Garan", unit_id: 243, level: 0}
+          - {pos: [20, 20], side: "ally", pilot: "Show", pilot_id: 181, unit: "Billbine", unit_id: 248, level: 0}
+          - {pos: [22, 20], side: "ally", pilot: "Marvel", pilot_id: 184, unit: "Dunbine", unit_id: 247, level: 0}
+      - condition: "Garalia joined you in stage 11 and you went to Elle in stage 16"
+        units:
+          - {pos: [21, 21], side: "ally", pilot: "Elle", pilot_id: 179, unit: "Goraon", unit_id: 244, level: 0}
+          - {pos: [21, 19], side: "ally", pilot: "Show", pilot_id: 181, unit: "Billbine", unit_id: 248, level: 0}
+          - {pos: [20, 20], side: "ally", pilot: "Marvel", pilot_id: 184, unit: "Dunbine", unit_id: 247, level: 0}
+          - {pos: [22, 20], side: "ally", pilot: "Garalia", pilot_id: 185, unit: "Bastole", unit_id: 250, level: 0}
+      - condition: "Garalia did not join you in stage 11 and you went to Elle in stage 16"
+        units:
+          - {pos: [21, 21], side: "ally", pilot: "Elle", pilot_id: 179, unit: "Goraon", unit_id: 244, level: 0}
+          - {pos: [20, 20], side: "ally", pilot: "Show", pilot_id: 181, unit: "Billbine", unit_id: 248, level: 0}
+          - {pos: [22, 20], side: "ally", pilot: "Marvel", pilot_id: 184, unit: "Dunbine", unit_id: 247, level: 0}
+  - name: "Reinforcements 1"
+    map: 25
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+    groups:
+      - units:
+          - {pos: [34, 41], side: "enemy", pilot: "Shapiro", pilot_id: 174, unit: "Muge Battleship", unit_id: 240, level: 3, drop: "Apogee Motor", drop_id: 6}
+          - {pos: [28, 42], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [28, 40], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [30, 40], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [30, 37], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [33, 37], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [33, 35], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [35, 35], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [32, 41], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [32, 39], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [34, 39], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [4, 41], side: "third", pilot: "Drake", pilot_id: 190, unit: "Will-Wips", unit_id: 251, level: 2, drop: "Magnetic Coating", drop_id: 5}
+          - {pos: [6, 41], side: "third", pilot: "Black Knight", pilot_id: 194, unit: "Gallaba", unit_id: 252, level: 4}
+          - {pos: [4, 39], side: "third", pilot: "Tod", pilot_id: 186, unit: "Wryneck", unit_id: 257, level: 4, drop: "Bio-Sensor", drop_id: 4}
+          - {pos: [2, 39], side: "third", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Zwarth", unit_id: 254, level: 0}
+          - {pos: [2, 37], side: "third", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Zwarth", unit_id: 254, level: 0}
+          - {pos: [6, 43], side: "third", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+          - {pos: [8, 43], side: "third", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+          - {pos: [4, 35], side: "third", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Leprechaun", unit_id: 258, level: 0}
+          - {pos: [6, 37], side: "third", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Leprechaun", unit_id: 258, level: 0}
+          - {pos: [8, 39], side: "third", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Leprechaun", unit_id: 258, level: 0}
+          - {pos: [10, 41], side: "third", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Leprechaun", unit_id: 258, level: 0}
+      - condition: "You went to Elle in stage 16"
+        units:
+          - {pos: [33, 19], side: "ally", pilot: "Ciela", pilot_id: 180, unit: "Gran-Garan", unit_id: 243, level: 0}
+          - {pos: [34, 20], side: "ally", pilot: "Alan", pilot_id: 166, unit: "Black Wing", unit_id: 228, level: 4}
+      - condition: "You went to Ciela in stage 16"
+        units:
+          - {pos: [4, 19], side: "ally", pilot: "Elle", pilot_id: 179, unit: "Goraon", unit_id: 244, level: 0}
+          - {pos: [3, 20], side: "ally", pilot: "Alan", pilot_id: 166, unit: "Black Wing", unit_id: 228, level: 4}
+  - name: "Reinforcements 2"
+    map: 25
+    triggers:
+      - text: "Black Knight is shot down or retreats"
+        kind: "downed"
+        pilot: "Black Knight"
+        pilot_id: 194
+    groups:
+      - units:
+          - {next_to: "Black Knight", next_to_id: 194, side: "third", pilot: "Bern", pilot_id: 191, unit: "Hyper Gallaba", unit_id: 347, level: 4, drop: "High-Fidelity Radar", drop_id: 10}
+  - name: "Story scene"
+    map: 25
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+        condition: "After all third-force units are down and after Reinforcements 1 has arrived"
+      - text: "All third-force units are down"
+        kind: "remaining"
+        side: "third"
+        units_left: 0
+        condition: "After all enemies are down and after Reinforcements 1 has arrived"
+    groups:
+      - condition: "Garalia joined you in stage 11 and you went to Ciela in stage 16"
+        units:
+          - {pos: [21, 21], side: "ally", pilot: "Ciela", pilot_id: 180, unit: "Gran-Garan", unit_id: 243, level: 0}
+          - {pos: [21, 19], side: "ally", pilot: "Show", pilot_id: 181, unit: "Billbine", unit_id: 248, level: 0}
+          - {pos: [20, 20], side: "ally", pilot: "Marvel", pilot_id: 184, unit: "Dunbine", unit_id: 247, level: 0}
+          - {pos: [22, 20], side: "ally", pilot: "Garalia", pilot_id: 185, unit: "Bastole", unit_id: 250, level: 0}
+      - condition: "Garalia did not join you in stage 11 and you went to Ciela in stage 16"
+        units:
+          - {pos: [21, 21], side: "ally", pilot: "Ciela", pilot_id: 180, unit: "Gran-Garan", unit_id: 243, level: 0}
+          - {pos: [20, 20], side: "ally", pilot: "Show", pilot_id: 181, unit: "Billbine", unit_id: 248, level: 0}
+          - {pos: [22, 20], side: "ally", pilot: "Marvel", pilot_id: 184, unit: "Dunbine", unit_id: 247, level: 0}
+      - condition: "Garalia joined you in stage 11 and you went to Elle in stage 16"
+        units:
+          - {pos: [21, 21], side: "ally", pilot: "Elle", pilot_id: 179, unit: "Goraon", unit_id: 244, level: 0}
+          - {pos: [21, 19], side: "ally", pilot: "Show", pilot_id: 181, unit: "Billbine", unit_id: 248, level: 0}
+          - {pos: [20, 20], side: "ally", pilot: "Marvel", pilot_id: 184, unit: "Dunbine", unit_id: 247, level: 0}
+          - {pos: [22, 20], side: "ally", pilot: "Garalia", pilot_id: 185, unit: "Bastole", unit_id: 250, level: 0}
+      - condition: "Garalia did not join you in stage 11 and you went to Elle in stage 16"
+        units:
+          - {pos: [21, 21], side: "ally", pilot: "Elle", pilot_id: 179, unit: "Goraon", unit_id: 244, level: 0}
+          - {pos: [20, 20], side: "ally", pilot: "Show", pilot_id: 181, unit: "Billbine", unit_id: 248, level: 0}
+          - {pos: [22, 20], side: "ally", pilot: "Marvel", pilot_id: 184, unit: "Dunbine", unit_id: 247, level: 0}

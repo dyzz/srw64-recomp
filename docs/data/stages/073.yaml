@@ -1,0 +1,75 @@
+scene: 73
+stage: "35"
+title: {en: "In a World of Endless Strife (Part 1)", ja: "争い絶えない世界で （前）", zh: "在纷争不止的世界里（上）"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/73/"
+objectives:
+  - {win: "Defeat all enemies", lose: "All allies defeated"}
+maps:
+  - {id: 105, columns: 55, rows: 39}
+waves:
+  - name: "Starting units"
+    map: 105
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [13, 4], limit: 8}
+        units:
+          - {pos: [35, 25], side: "enemy", pilot: "Dorothy", pilot_id: 279, unit: "Virgo II", unit_id: 147, level: 3, drop: "Shuffle Crest", drop_id: 7}
+          - {pos: [37, 25], side: "enemy", pilot: "AI", pilot_id: 359, unit: "Mercurius", unit_id: 148, level: 2}
+          - {pos: [35, 27], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Vayeate", unit_id: 140, level: 2}
+          - {pos: [42, 18], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [44, 18], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [42, 20], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [33, 17], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [35, 16], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [36, 18], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [34, 19], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [43, 9], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [45, 8], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [46, 10], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [44, 11], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [27, 29], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [29, 28], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [30, 30], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [28, 31], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+      - heroes: ["brad"]
+        condition: "Hero: Brad"
+        units:
+          - {pos: [20, 9], side: "ally", pilot: "Heero", pilot_id: 95, unit: "Wing Zero", unit_id: 119, level: 0}
+          - {pos: [17, 9], side: "ally", pilot: "Noin", pilot_id: 269, unit: "Taurus", unit_id: 134, level: 0}
+          - {pos: [20, 6], side: "ally", pilot: "Brad", pilot_id: 27, unit: "Gundam Spiegel", unit_id: 0, level: 0}
+      - heroes: ["manami"]
+        condition: "Hero: Manami"
+        units:
+          - {pos: [20, 9], side: "ally", pilot: "Heero", pilot_id: 95, unit: "Wing Zero", unit_id: 119, level: 0}
+          - {pos: [17, 9], side: "ally", pilot: "Noin", pilot_id: 269, unit: "Taurus", unit_id: 134, level: 0}
+          - {pos: [20, 6], side: "ally", pilot: "Manami", pilot_id: 28, unit: "Gundam Spiegel", unit_id: 0, level: 0}
+      - heroes: ["ark"]
+        condition: "Hero: Ark"
+        units:
+          - {pos: [20, 9], side: "ally", pilot: "Heero", pilot_id: 95, unit: "Wing Zero", unit_id: 119, level: 0}
+          - {pos: [17, 9], side: "ally", pilot: "Noin", pilot_id: 269, unit: "Taurus", unit_id: 134, level: 0}
+          - {pos: [20, 6], side: "ally", pilot: "Ark", pilot_id: 25, unit: "Gundam Spiegel", unit_id: 0, level: 0}
+      - heroes: ["selain"]
+        condition: "Hero: Selain"
+        units:
+          - {pos: [20, 9], side: "ally", pilot: "Heero", pilot_id: 95, unit: "Wing Zero", unit_id: 119, level: 0}
+          - {pos: [17, 9], side: "ally", pilot: "Noin", pilot_id: 269, unit: "Taurus", unit_id: 134, level: 0}
+          - {pos: [20, 6], side: "ally", pilot: "Selain", pilot_id: 26, unit: "Gundam Spiegel", unit_id: 0, level: 0}
+  - name: "Reinforcements 1"
+    map: 105
+    triggers:
+      - text: "Mercurius is shot down or retreats"
+        kind: "downed"
+        pilot: "AI"
+        pilot_id: 359
+      - text: "AI is shot down or retreats"
+        kind: "downed"
+        pilot: "AI"
+        pilot_id: 313
+    groups:
+      - units:
+          - {pos: [29, 23], side: "enemy", pilot: "Milliardo", pilot_id: 96, unit: "Gundam Epyon", unit_id: 123, level: 3, drop: "Psycoframe", drop_id: 3}

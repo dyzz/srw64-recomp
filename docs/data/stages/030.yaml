@@ -1,0 +1,185 @@
+scene: 30
+stage: "20"
+title: {en: "Operation Daybreak", ja: "オペレーション・デイブレイク", zh: "破晓作战"}
+section: "Common route: from Blade of Anguish to Operation Daybreak"
+page: "https://srw64.dreamquest.club/en/library/stage/30/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 6, columns: 39, rows: 32}
+waves:
+  - name: "Starting units"
+    map: 6
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [28, 5], battleship: true, limit: 0}
+          - {pos: [28, 5], limit: 15}
+        units:
+          - {pos: [5, 23], side: "enemy", pilot: "Death Gaia", pilot_id: 175, unit: "Zan Gaioh", unit_id: 237, level: 3, drop: "Anti-Beam Coating", drop_id: 16}
+          - {pos: [4, 19], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [4, 21], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [7, 22], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [7, 24], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [9, 24], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [6, 19], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [8, 20], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [9, 22], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [6, 16], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [8, 16], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [8, 18], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [10, 20], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [12, 20], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [12, 22], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+  - name: "Reinforcements 1"
+    map: 6
+    triggers:
+      - text: "Start of the player phase, turn 3"
+        kind: "turn"
+        turn: 3
+        phase: "player"
+    groups:
+      - units:
+          - {pos: [3, 25], side: "enemy", pilot: "Gildrome", pilot_id: 173, unit: "Gilbauer", unit_id: 236, level: 3, drop: "Apogee Motor", drop_id: 6}
+          - {pos: [3, 19], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [3, 21], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [5, 21], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [7, 23], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [7, 25], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [9, 25], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [5, 19], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [7, 21], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [9, 23], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+  - name: "Reinforcements 2"
+    map: 6
+    triggers:
+      - text: "8 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 8
+    groups:
+      - units:
+          - {pos: [35, 18], side: "enemy", pilot: "Shot", pilot_id: 189, unit: "Spriggan", unit_id: 253, level: 4, drop: "Magnetic Coating", drop_id: 5}
+          - {pos: [35, 20], side: "enemy", pilot: "Musy", pilot_id: 193, unit: "Zwarth", unit_id: 320, level: 3}
+          - {pos: [32, 19], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Bastole", unit_id: 250, level: 0}
+          - {pos: [33, 18], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Bastole", unit_id: 250, level: 0}
+          - {pos: [33, 20], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Bastole", unit_id: 250, level: 0}
+          - {pos: [33, 16], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [34, 15], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [34, 17], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [33, 22], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [34, 21], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [34, 23], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+  - name: "Reinforcements 3"
+    map: 6
+    triggers:
+      - text: "7 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 7
+    groups:
+      - units:
+          - {pos: [18, 27], side: "enemy", pilot: "Dr. Gura", pilot_id: 125, unit: "Combined Hyakki Robot", unit_id: 183, level: 3, drop: "Bio-Sensor", drop_id: 4}
+          - {pos: [16, 27], side: "enemy", pilot: "Great General of Darkness", pilot_id: 110, unit: "Great General of Darkness", unit_id: 156, level: 3, drop: "Super Alloy Z", drop_id: 13}
+          - {pos: [13, 28], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 0}
+          - {pos: [21, 28], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 0}
+          - {pos: [15, 26], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 0}
+          - {pos: [19, 26], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 0}
+          - {pos: [13, 26], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 0}
+          - {pos: [21, 26], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 0}
+  - name: "Story scene"
+    map: 6
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+    groups:
+      - heroes: ["ark"]
+        condition: "Hero: Ark"
+        units:
+          - {pos: [15, 4], side: "enemy", pilot: "Zechs", pilot_id: 101, unit: "Tallgeese", unit_id: 135, level: 4}
+          - {pos: [15, 6], side: "enemy", pilot: "Ehrlich", pilot_id: 29, unit: "Norouz", unit_id: 327, level: 3}
+          - {pos: [12, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [13, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [14, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [16, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [17, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [18, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [8, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [9, 7], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [10, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [12, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [13, 9], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [14, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [16, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [17, 9], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [18, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [20, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [21, 7], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [22, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [9, 3], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [10, 4], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [11, 3], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [19, 3], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [20, 4], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [21, 3], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+      - heroes: ["selain"]
+        condition: "Hero: Selain"
+        units:
+          - {pos: [15, 4], side: "enemy", pilot: "Zechs", pilot_id: 101, unit: "Tallgeese", unit_id: 135, level: 4}
+          - {pos: [15, 6], side: "enemy", pilot: "Rish", pilot_id: 30, unit: "Sigroon", unit_id: 328, level: 3}
+          - {pos: [12, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [13, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [14, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [16, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [17, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [18, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [8, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [9, 7], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [10, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [12, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [13, 9], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [14, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [16, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [17, 9], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [18, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [20, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [21, 7], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [22, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [9, 3], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [10, 4], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [11, 3], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [19, 3], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [20, 4], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [21, 3], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+      - heroes: ["brad", "manami"]
+        condition: "Super-type heroes"
+        units:
+          - {pos: [15, 4], side: "enemy", pilot: "Zechs", pilot_id: 101, unit: "Tallgeese", unit_id: 135, level: 4}
+          - {pos: [12, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [13, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [14, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [16, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [17, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [18, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [8, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [9, 7], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [10, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [12, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [13, 9], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [14, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [16, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [17, 9], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [18, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [20, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [21, 7], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [22, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [9, 3], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [10, 4], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [11, 3], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [19, 3], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [20, 4], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [21, 3], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}

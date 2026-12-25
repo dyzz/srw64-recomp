@@ -1,0 +1,53 @@
+scene: 81
+stage: "39"
+title: {en: "Desperate Breakthrough (Part 1)", ja: "決死の突破作戦 （前）", zh: "决死突破作战（上）"}
+section: "Second half: the OZ line (including with Treize) and the Independence Army line (including fighting alone)"
+page: "https://srw64.dreamquest.club/en/library/stage/81/"
+objectives:
+  - {win: "All allies enter the green area", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 58, columns: 35, rows: 40}
+waves:
+  - name: "Starting units"
+    map: 58
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [6, 33], battleship: true, limit: 0}
+          - {pos: [6, 33], limit: 15}
+        units:
+          - {pos: [32, 26], side: "enemy", pilot: "Gorman", pilot_id: 118, unit: "Gingin", unit_id: 332, level: 3, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [16, 4], side: "enemy", pilot: "Blacky", pilot_id: 119, unit: "Mother Barn", unit_id: 169, level: 2, drop: "Repair Kit", drop_id: 15}
+          - {pos: [13, 5], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Saucer Beast Gilgil", unit_id: 166, level: 1}
+          - {pos: [19, 5], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Saucer Beast Gilgil", unit_id: 166, level: 1}
+          - {pos: [15, 6], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Saucer Beast Gosgos", unit_id: 168, level: 1}
+          - {pos: [17, 6], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Saucer Beast Gosgos", unit_id: 168, level: 1}
+          - {pos: [30, 25], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Fuifui", unit_id: 331, level: 1}
+          - {pos: [30, 27], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Fuifui", unit_id: 331, level: 1}
+          - {pos: [31, 23], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Dozudozu", unit_id: 333, level: 1}
+          - {pos: [31, 29], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Dozudozu", unit_id: 333, level: 1}
+          - {pos: [12, 8], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [13, 9], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [14, 8], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [18, 8], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [19, 9], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [20, 8], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [27, 23], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [27, 29], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [28, 22], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [28, 24], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [28, 28], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [28, 30], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+  - name: "Reinforcements 1"
+    map: 58
+    triggers:
+      - text: "Start of the player phase, turn 3"
+        kind: "turn"
+        turn: 3
+        phase: "player"
+        condition: "You have persuaded Tod twice before"
+    groups:
+      - units:
+          - {pos: [26, 31], side: "ally", pilot: "Tod", pilot_id: 186, unit: "Sirbine", unit_id: 245, level: 2}

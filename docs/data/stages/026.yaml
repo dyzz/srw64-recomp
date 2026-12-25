@@ -1,0 +1,418 @@
+scene: 26
+stage: "16"
+title: {en: "The Bloodstained Road", ja: "血塗られた道", zh: "染血之路"}
+section: "Common route: from Blade of Anguish to Operation Daybreak"
+page: "https://srw64.dreamquest.club/en/library/stage/26/"
+objectives:
+  - {win: "Defeat all enemies; rescue the Medea", lose: "Albion destroyed; all Medeas destroyed"}
+  - {win: "Defeat all enemies", lose: "Albion destroyed"}
+maps:
+  - {id: 9, columns: 35, rows: 50}
+  - {id: 62, columns: 36, rows: 50}
+waves:
+  - name: "Starting units"
+    map: 62
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+        condition: "You choose “Head for Ciela”"
+    groups:
+      - your_units:
+          - {pos: [14, 43], battleship: true, limit: 0}
+          - {pos: [14, 43], limit: 15}
+        units:
+          - {pos: [9, 22], side: "ally", pilot: "Ciela", pilot_id: 180, unit: "Gran-Garan", unit_id: 243, level: 0}
+          - {pos: [8, 44], side: "ally", pilot: "Marvel", pilot_id: 184, unit: "Botune", unit_id: 249, level: 0}
+          - {pos: [6, 44], side: "ally", pilot: "Show", pilot_id: 181, unit: "Dunbine", unit_id: 247, level: 0}
+          - {pos: [22, 4], side: "ally", pilot: "Guerrilla", pilot_id: 300, unit: "Medea", unit_id: 64, level: 0}
+          - {pos: [26, 4], side: "ally", pilot: "Guerrilla", pilot_id: 301, unit: "Medea", unit_id: 64, level: 0}
+          - {pos: [24, 6], side: "ally", pilot: "Guerrilla", pilot_id: 302, unit: "Medea", unit_id: 64, level: 0}
+          - {pos: [20, 3], side: "ally", pilot: "Guerrilla", pilot_id: 303, unit: "Jegan", unit_id: 59, level: 0}
+          - {pos: [28, 6], side: "ally", pilot: "Guerrilla", pilot_id: 304, unit: "Jegan", unit_id: 59, level: 0}
+          - {pos: [20, 9], side: "ally", pilot: "Kou", pilot_id: 40, unit: "Jegan", unit_id: 59, level: 0}
+          - {pos: [4, 4], side: "enemy", pilot: "Marquis Janus", pilot_id: 109, unit: "Demonica", unit_id: 304, level: 4, drop: "Bonus +10000", drop_id: 18}
+          - {pos: [2, 6], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 1}
+          - {pos: [6, 2], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 1}
+          - {pos: [4, 6], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 1}
+          - {pos: [6, 4], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 1}
+          - {pos: [4, 9], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 1}
+          - {pos: [9, 4], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 1}
+          - {pos: [6, 7], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 1}
+          - {pos: [7, 6], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 1}
+          - {pos: [17, 5], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [18, 6], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [19, 5], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [29, 5], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [30, 6], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [31, 5], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [7, 10], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [10, 7], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [10, 10], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+  - name: "Starting units"
+    map: 9
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+        condition: "You choose “Head for Elle”"
+    groups:
+      - your_units:
+          - {pos: [14, 43], battleship: true, limit: 0}
+          - {pos: [14, 43], limit: 15}
+        units:
+          - {pos: [7, 32], side: "ally", pilot: "Elle", pilot_id: 179, unit: "Goraon", unit_id: 244, level: 0}
+          - {pos: [8, 44], side: "ally", pilot: "Marvel", pilot_id: 184, unit: "Botune", unit_id: 249, level: 0}
+          - {pos: [6, 44], side: "ally", pilot: "Show", pilot_id: 181, unit: "Dunbine", unit_id: 247, level: 0}
+          - {pos: [22, 4], side: "ally", pilot: "Guerrilla", pilot_id: 300, unit: "Medea", unit_id: 64, level: 0}
+          - {pos: [26, 4], side: "ally", pilot: "Guerrilla", pilot_id: 301, unit: "Medea", unit_id: 64, level: 0}
+          - {pos: [24, 6], side: "ally", pilot: "Guerrilla", pilot_id: 302, unit: "Medea", unit_id: 64, level: 0}
+          - {pos: [20, 3], side: "ally", pilot: "Guerrilla", pilot_id: 303, unit: "Jegan", unit_id: 59, level: 0}
+          - {pos: [28, 6], side: "ally", pilot: "Guerrilla", pilot_id: 304, unit: "Jegan", unit_id: 59, level: 0}
+          - {pos: [20, 9], side: "ally", pilot: "Kou", pilot_id: 40, unit: "Jegan", unit_id: 59, level: 0}
+          - {pos: [4, 4], side: "enemy", pilot: "Marquis Janus", pilot_id: 109, unit: "Demonica", unit_id: 304, level: 4, drop: "Bonus +10000", drop_id: 18}
+          - {pos: [2, 6], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 1}
+          - {pos: [6, 2], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 1}
+          - {pos: [4, 6], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 1}
+          - {pos: [6, 4], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 1}
+          - {pos: [4, 9], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 1}
+          - {pos: [9, 4], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 1}
+          - {pos: [6, 7], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 1}
+          - {pos: [7, 6], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 1}
+          - {pos: [17, 5], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [18, 6], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [19, 5], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [29, 5], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [30, 6], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [31, 5], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [7, 10], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [10, 7], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [10, 10], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+  - name: "Reinforcements 1"
+    map: 62
+    triggers:
+      - text: "Guerrilla enters the marked area"
+        kind: "reach"
+        pilot: "Guerrilla"
+        pilot_id: 300
+        units_needed: 0
+        area: {pos: [20, 44], size: [9, 4]}
+        condition: "You choose “Head for Ciela” and 2 of these have happened (Guerrilla enters the marked area; Guerrilla is shot down or retreats)"
+      - text: "Guerrilla is shot down or retreats"
+        kind: "downed"
+        pilot: "Guerrilla"
+        pilot_id: 300
+        condition: "You choose “Head for Ciela” and 2 of these have happened (Guerrilla enters the marked area; Guerrilla is shot down or retreats)"
+      - text: "Guerrilla enters the marked area"
+        kind: "reach"
+        pilot: "Guerrilla"
+        pilot_id: 301
+        units_needed: 0
+        area: {pos: [20, 44], size: [9, 4]}
+        condition: "You choose “Head for Ciela” and 2 of these have happened (Guerrilla enters the marked area; Guerrilla is shot down or retreats)"
+      - text: "Guerrilla is shot down or retreats"
+        kind: "downed"
+        pilot: "Guerrilla"
+        pilot_id: 301
+        condition: "You choose “Head for Ciela” and 2 of these have happened (Guerrilla enters the marked area; Guerrilla is shot down or retreats)"
+      - text: "Guerrilla enters the marked area"
+        kind: "reach"
+        pilot: "Guerrilla"
+        pilot_id: 302
+        units_needed: 0
+        area: {pos: [20, 44], size: [9, 4]}
+        condition: "You choose “Head for Ciela” and 2 of these have happened (Guerrilla enters the marked area; Guerrilla is shot down or retreats)"
+      - text: "Guerrilla is shot down or retreats"
+        kind: "downed"
+        pilot: "Guerrilla"
+        pilot_id: 302
+        condition: "You choose “Head for Ciela” and 2 of these have happened (Guerrilla enters the marked area; Guerrilla is shot down or retreats)"
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+        condition: "You choose “Head for Ciela”"
+    groups:
+      - heroes: ["ark", "selain", "brad"]
+        condition: "Hero: Ark or Selain or Brad"
+        units:
+          - {pos: [31, 23], side: "enemy", pilot: "Giura", pilot_id: 210, unit: "Dimarge", unit_id: 283, level: 3, drop: "Repair Kit", drop_id: 15}
+          - {pos: [30, 20], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [32, 19], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [32, 21], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [30, 26], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [32, 25], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [32, 27], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+      - heroes: ["manami"]
+        condition: "Hero: Manami"
+        units:
+          - {pos: [31, 23], side: "enemy", pilot: "Aisha", pilot_id: 32, unit: "Elbulls", unit_id: 37, level: 3, drop: "Repair Kit", drop_id: 15}
+          - {pos: [30, 20], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [32, 19], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [32, 21], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [30, 26], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [32, 25], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [32, 27], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+  - name: "Reinforcements 2"
+    map: 9
+    triggers:
+      - text: "Guerrilla enters the marked area"
+        kind: "reach"
+        pilot: "Guerrilla"
+        pilot_id: 300
+        units_needed: 0
+        area: {pos: [20, 44], size: [9, 4]}
+        condition: "You choose “Head for Elle” and 2 of these have happened (Guerrilla enters the marked area; Guerrilla is shot down or retreats)"
+      - text: "Guerrilla is shot down or retreats"
+        kind: "downed"
+        pilot: "Guerrilla"
+        pilot_id: 300
+        condition: "You choose “Head for Elle” and 2 of these have happened (Guerrilla enters the marked area; Guerrilla is shot down or retreats)"
+      - text: "Guerrilla enters the marked area"
+        kind: "reach"
+        pilot: "Guerrilla"
+        pilot_id: 301
+        units_needed: 0
+        area: {pos: [20, 44], size: [9, 4]}
+        condition: "You choose “Head for Elle” and 2 of these have happened (Guerrilla enters the marked area; Guerrilla is shot down or retreats)"
+      - text: "Guerrilla is shot down or retreats"
+        kind: "downed"
+        pilot: "Guerrilla"
+        pilot_id: 301
+        condition: "You choose “Head for Elle” and 2 of these have happened (Guerrilla enters the marked area; Guerrilla is shot down or retreats)"
+      - text: "Guerrilla enters the marked area"
+        kind: "reach"
+        pilot: "Guerrilla"
+        pilot_id: 302
+        units_needed: 0
+        area: {pos: [20, 44], size: [9, 4]}
+        condition: "You choose “Head for Elle” and 2 of these have happened (Guerrilla enters the marked area; Guerrilla is shot down or retreats)"
+      - text: "Guerrilla is shot down or retreats"
+        kind: "downed"
+        pilot: "Guerrilla"
+        pilot_id: 302
+        condition: "You choose “Head for Elle” and 2 of these have happened (Guerrilla enters the marked area; Guerrilla is shot down or retreats)"
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+        condition: "You choose “Head for Elle”"
+    groups:
+      - heroes: ["ark", "selain", "brad"]
+        condition: "Hero: Ark or Selain or Brad"
+        units:
+          - {pos: [31, 23], side: "enemy", pilot: "Giura", pilot_id: 210, unit: "Dimarge", unit_id: 283, level: 3, drop: "Repair Kit", drop_id: 15}
+          - {pos: [30, 20], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [32, 19], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [32, 21], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [30, 26], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [32, 25], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [32, 27], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+      - heroes: ["manami"]
+        condition: "Hero: Manami"
+        units:
+          - {pos: [31, 23], side: "enemy", pilot: "Aisha", pilot_id: 32, unit: "Elbulls", unit_id: 37, level: 3, drop: "Repair Kit", drop_id: 15}
+          - {pos: [30, 20], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [32, 19], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [32, 21], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [30, 26], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [32, 25], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [32, 27], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+  - name: "Reinforcements 3"
+    map: 62
+    triggers:
+      - text: "The player phase of the turn after Guerrilla enters the marked area"
+        kind: "reach"
+        pilot: "Guerrilla"
+        pilot_id: 300
+        units_needed: 0
+        area: {pos: [20, 44], size: [9, 4]}
+        delay: {turns: 1, phase: "player"}
+        heroes: ["brad", "manami"]
+        condition: "Super-type heroes and you choose “Head for Ciela” and 2 of these have happened (Guerrilla enters the marked area; Guerrilla is shot down or retreats)"
+      - text: "The player phase of the turn after Guerrilla is shot down or retreats"
+        kind: "downed"
+        pilot: "Guerrilla"
+        pilot_id: 300
+        delay: {turns: 1, phase: "player"}
+        heroes: ["brad", "manami"]
+        condition: "Super-type heroes and you choose “Head for Ciela” and 2 of these have happened (Guerrilla enters the marked area; Guerrilla is shot down or retreats)"
+      - text: "The player phase of the turn after Guerrilla enters the marked area"
+        kind: "reach"
+        pilot: "Guerrilla"
+        pilot_id: 301
+        units_needed: 0
+        area: {pos: [20, 44], size: [9, 4]}
+        delay: {turns: 1, phase: "player"}
+        heroes: ["brad", "manami"]
+        condition: "Super-type heroes and you choose “Head for Ciela” and 2 of these have happened (Guerrilla enters the marked area; Guerrilla is shot down or retreats)"
+      - text: "The player phase of the turn after Guerrilla is shot down or retreats"
+        kind: "downed"
+        pilot: "Guerrilla"
+        pilot_id: 301
+        delay: {turns: 1, phase: "player"}
+        heroes: ["brad", "manami"]
+        condition: "Super-type heroes and you choose “Head for Ciela” and 2 of these have happened (Guerrilla enters the marked area; Guerrilla is shot down or retreats)"
+      - text: "The player phase of the turn after Guerrilla enters the marked area"
+        kind: "reach"
+        pilot: "Guerrilla"
+        pilot_id: 302
+        units_needed: 0
+        area: {pos: [20, 44], size: [9, 4]}
+        delay: {turns: 1, phase: "player"}
+        heroes: ["brad", "manami"]
+        condition: "Super-type heroes and you choose “Head for Ciela” and 2 of these have happened (Guerrilla enters the marked area; Guerrilla is shot down or retreats)"
+      - text: "The player phase of the turn after Guerrilla is shot down or retreats"
+        kind: "downed"
+        pilot: "Guerrilla"
+        pilot_id: 302
+        delay: {turns: 1, phase: "player"}
+        heroes: ["brad", "manami"]
+        condition: "Super-type heroes and you choose “Head for Ciela” and 2 of these have happened (Guerrilla enters the marked area; Guerrilla is shot down or retreats)"
+      - text: "The player phase of the turn after all enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+        delay: {turns: 1, phase: "player"}
+        heroes: ["brad", "manami"]
+        condition: "Super-type heroes and you choose “Head for Ciela”"
+    groups:
+      - heroes: ["brad", "manami"]
+        condition: "You did not persuade Emma in stage 8"
+        units:
+          - {pos: [27, 5], side: "ally", pilot: "Kamille", pilot_id: 38, unit: "Gundam Mk-II", unit_id: 56, level: 1}
+          - {pos: [29, 6], side: "ally", pilot: "Fa", pilot_id: 45, unit: "Methuss", unit_id: 65, level: 0}
+      - heroes: ["brad", "manami"]
+        condition: "You persuaded Emma in stage 8"
+        units:
+          - {pos: [29, 6], side: "ally", pilot: "Fa", pilot_id: 45, unit: "Methuss", unit_id: 65, level: 0}
+  - name: "Reinforcements 4"
+    map: 9
+    triggers:
+      - text: "The player phase of the turn after Guerrilla enters the marked area"
+        kind: "reach"
+        pilot: "Guerrilla"
+        pilot_id: 300
+        units_needed: 0
+        area: {pos: [20, 44], size: [9, 4]}
+        delay: {turns: 1, phase: "player"}
+        heroes: ["brad", "manami"]
+        condition: "Super-type heroes and you choose “Head for Elle” and 2 of these have happened (Guerrilla enters the marked area; Guerrilla is shot down or retreats)"
+      - text: "The player phase of the turn after Guerrilla is shot down or retreats"
+        kind: "downed"
+        pilot: "Guerrilla"
+        pilot_id: 300
+        delay: {turns: 1, phase: "player"}
+        heroes: ["brad", "manami"]
+        condition: "Super-type heroes and you choose “Head for Elle” and 2 of these have happened (Guerrilla enters the marked area; Guerrilla is shot down or retreats)"
+      - text: "The player phase of the turn after Guerrilla enters the marked area"
+        kind: "reach"
+        pilot: "Guerrilla"
+        pilot_id: 301
+        units_needed: 0
+        area: {pos: [20, 44], size: [9, 4]}
+        delay: {turns: 1, phase: "player"}
+        heroes: ["brad", "manami"]
+        condition: "Super-type heroes and you choose “Head for Elle” and 2 of these have happened (Guerrilla enters the marked area; Guerrilla is shot down or retreats)"
+      - text: "The player phase of the turn after Guerrilla is shot down or retreats"
+        kind: "downed"
+        pilot: "Guerrilla"
+        pilot_id: 301
+        delay: {turns: 1, phase: "player"}
+        heroes: ["brad", "manami"]
+        condition: "Super-type heroes and you choose “Head for Elle” and 2 of these have happened (Guerrilla enters the marked area; Guerrilla is shot down or retreats)"
+      - text: "The player phase of the turn after Guerrilla enters the marked area"
+        kind: "reach"
+        pilot: "Guerrilla"
+        pilot_id: 302
+        units_needed: 0
+        area: {pos: [20, 44], size: [9, 4]}
+        delay: {turns: 1, phase: "player"}
+        heroes: ["brad", "manami"]
+        condition: "Super-type heroes and you choose “Head for Elle” and 2 of these have happened (Guerrilla enters the marked area; Guerrilla is shot down or retreats)"
+      - text: "The player phase of the turn after Guerrilla is shot down or retreats"
+        kind: "downed"
+        pilot: "Guerrilla"
+        pilot_id: 302
+        delay: {turns: 1, phase: "player"}
+        heroes: ["brad", "manami"]
+        condition: "Super-type heroes and you choose “Head for Elle” and 2 of these have happened (Guerrilla enters the marked area; Guerrilla is shot down or retreats)"
+      - text: "The player phase of the turn after all enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+        delay: {turns: 1, phase: "player"}
+        heroes: ["brad", "manami"]
+        condition: "Super-type heroes and you choose “Head for Elle”"
+    groups:
+      - heroes: ["brad", "manami"]
+        condition: "You did not persuade Emma in stage 8"
+        units:
+          - {pos: [27, 5], side: "ally", pilot: "Kamille", pilot_id: 38, unit: "Gundam Mk-II", unit_id: 56, level: 1}
+          - {pos: [29, 6], side: "ally", pilot: "Fa", pilot_id: 45, unit: "Methuss", unit_id: 65, level: 0}
+      - heroes: ["brad", "manami"]
+        condition: "You persuaded Emma in stage 8"
+        units:
+          - {pos: [29, 6], side: "ally", pilot: "Fa", pilot_id: 45, unit: "Methuss", unit_id: 65, level: 0}
+  - name: "Reinforcements 5"
+    map: 62
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+        condition: "You choose “Head for Ciela” and Gyugaki was shot down in stage 15"
+    groups:
+      - units:
+          - {pos: [27, 3], side: "enemy", pilot: "Gyukenki", pilot_id: 128, unit: "Mecha Gyukenki", unit_id: 181, level: 3, drop: "Chobham Armor", drop_id: 11}
+          - {pos: [26, 4], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Mecha Boryuki", unit_id: 180, level: 3}
+          - {pos: [28, 4], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Mecha Boryuki", unit_id: 180, level: 3}
+  - name: "Reinforcements 6"
+    map: 9
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+        condition: "You choose “Head for Elle” and Gyugaki was shot down in stage 15"
+    groups:
+      - units:
+          - {pos: [27, 3], side: "enemy", pilot: "Gyukenki", pilot_id: 128, unit: "Mecha Gyukenki", unit_id: 181, level: 3, drop: "Chobham Armor", drop_id: 11}
+          - {pos: [26, 4], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Mecha Boryuki", unit_id: 180, level: 3}
+          - {pos: [28, 4], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Mecha Boryuki", unit_id: 180, level: 3}
+  - name: "Story scene"
+    map: 62
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+        heroes: ["brad", "manami"]
+        condition: "Super-type heroes and you choose “Head for Ciela” and before Reinforcements 4 has arrived"
+    groups:
+      - heroes: ["brad", "manami"]
+        condition: "You did not persuade Emma in stage 8"
+        units:
+          - {pos: [27, 5], side: "ally", pilot: "Kamille", pilot_id: 38, unit: "Gundam Mk-II", unit_id: 56, level: 1}
+          - {pos: [29, 6], side: "ally", pilot: "Fa", pilot_id: 45, unit: "Methuss", unit_id: 65, level: 0}
+      - heroes: ["brad", "manami"]
+        condition: "You persuaded Emma in stage 8"
+        units:
+          - {pos: [29, 6], side: "ally", pilot: "Fa", pilot_id: 45, unit: "Methuss", unit_id: 65, level: 0}
+  - name: "Story scene"
+    map: 9
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+        heroes: ["brad", "manami"]
+        condition: "Super-type heroes and you choose “Head for Elle” and before Reinforcements 4 has arrived"
+    groups:
+      - heroes: ["brad", "manami"]
+        condition: "You did not persuade Emma in stage 8"
+        units:
+          - {pos: [27, 5], side: "ally", pilot: "Kamille", pilot_id: 38, unit: "Gundam Mk-II", unit_id: 56, level: 1}
+          - {pos: [29, 6], side: "ally", pilot: "Fa", pilot_id: 45, unit: "Methuss", unit_id: 65, level: 0}
+      - heroes: ["brad", "manami"]
+        condition: "You persuaded Emma in stage 8"
+        units:
+          - {pos: [29, 6], side: "ally", pilot: "Fa", pilot_id: 45, unit: "Methuss", unit_id: 65, level: 0}

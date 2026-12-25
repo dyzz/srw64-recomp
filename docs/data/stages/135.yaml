@@ -1,0 +1,128 @@
+scene: 135
+stage: "30"
+title: {en: "Charge! Destroy the Mobile Fortress! (Part 2)", ja: "突入!移動要塞を破壊せよ! （後）", zh: "突入！摧毁移动要塞！（下）"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/135/"
+objectives:
+  - {win: "Generator destroyed", lose: "Ally battleship destroyed"}
+  - {win: "Generator destroyed within the turn limit", lose: "Ally battleship destroyed; turn limit reached"}
+  - {win: "All allies escape within the turn limit", lose: "Ally battleship destroyed; turn limit reached"}
+maps:
+  - {id: 44, columns: 60, rows: 44}
+waves:
+  - name: "Starting units"
+    map: 44
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [9, 9], battleship: true, limit: 0}
+          - {pos: [9, 9], limit: 15}
+        units:
+          - {pos: [30, 21], side: "enemy", pilot: "Emperor Burai", pilot_id: 126, unit: "Combined Hyakki Robot", unit_id: 183, level: 3, drop: "Magnetic Coating", drop_id: 5}
+          - {pos: [9, 34], side: "enemy", pilot: "Dr. Gura", pilot_id: 125, unit: "Combined Hyakki Robot", unit_id: 183, level: 2, drop: "Chobham Armor", drop_id: 11}
+          - {pos: [50, 35], side: "enemy", pilot: "Great Marshal of Hell", pilot_id: 111, unit: "Demonica", unit_id: 304, level: 3, drop: "Bio-Sensor", drop_id: 4}
+          - {pos: [50, 9], side: "enemy", pilot: "Marquis Janus", pilot_id: 109, unit: "Demonica", unit_id: 304, level: 2}
+          - {pos: [27, 21], side: "enemy", pilot: "AI", pilot_id: 287, unit: "MP Great Mazinger", unit_id: 157, level: 0}
+          - {pos: [33, 21], side: "enemy", pilot: "AI", pilot_id: 287, unit: "MP Great Mazinger", unit_id: 157, level: 0}
+          - {pos: [6, 34], side: "enemy", pilot: "AI", pilot_id: 287, unit: "MP Great Mazinger", unit_id: 157, level: 0}
+          - {pos: [12, 34], side: "enemy", pilot: "AI", pilot_id: 287, unit: "MP Great Mazinger", unit_id: 157, level: 0}
+          - {pos: [47, 35], side: "enemy", pilot: "AI", pilot_id: 287, unit: "MP Great Mazinger", unit_id: 157, level: 0}
+          - {pos: [53, 35], side: "enemy", pilot: "AI", pilot_id: 287, unit: "MP Great Mazinger", unit_id: 157, level: 0}
+          - {pos: [47, 6], side: "enemy", pilot: "AI", pilot_id: 287, unit: "MP Great Mazinger", unit_id: 157, level: 0}
+          - {pos: [53, 6], side: "enemy", pilot: "AI", pilot_id: 287, unit: "MP Great Mazinger", unit_id: 157, level: 0}
+  - name: "Reinforcements 1"
+    map: 44
+    triggers:
+      - text: "One of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 0
+        area: {pos: [5, 30], size: [9, 9]}
+        condition: "Before Reinforcements 6 has arrived"
+    groups:
+      - units:
+          - {pos: [9, 32], side: "enemy", pilot: "AI", pilot_id: 287, unit: "MP Great Mazinger", unit_id: 157, level: 0}
+          - {pos: [11, 36], side: "enemy", pilot: "AI", pilot_id: 287, unit: "MP Great Mazinger", unit_id: 157, level: 0}
+          - {pos: [7, 36], side: "enemy", pilot: "AI", pilot_id: 287, unit: "MP Great Mazinger", unit_id: 157, level: 0}
+  - name: "Reinforcements 2"
+    map: 44
+    triggers:
+      - text: "One of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 0
+        area: {pos: [46, 31], size: [9, 9]}
+        condition: "Before Reinforcements 6 has arrived"
+    groups:
+      - units:
+          - {pos: [52, 37], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Lightwave Beast Pigdron", unit_id: 268, level: 0}
+          - {pos: [48, 37], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 0}
+          - {pos: [50, 33], side: "enemy", pilot: "AI", pilot_id: 287, unit: "MP Great Mazinger", unit_id: 157, level: 0}
+  - name: "Reinforcements 3"
+    map: 44
+    triggers:
+      - text: "One of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 0
+        area: {pos: [46, 5], size: [9, 9]}
+        condition: "Before Reinforcements 6 has arrived"
+    groups:
+      - units:
+          - {pos: [48, 11], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 0}
+          - {pos: [52, 11], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 0}
+          - {pos: [50, 7], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 0}
+  - name: "Reinforcements 4"
+    map: 44
+    triggers:
+      - text: "One of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 0
+        area: {pos: [26, 17], size: [9, 9]}
+        condition: "Before Reinforcements 6 has arrived"
+    groups:
+      - units:
+          - {pos: [30, 19], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Mecha Tekkoki", unit_id: 182, level: 0}
+          - {pos: [32, 23], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Mecha Boryuki", unit_id: 180, level: 0}
+          - {pos: [28, 23], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Mecha Gyukenki", unit_id: 181, level: 0}
+  - name: "Reinforcements 5"
+    map: 44
+    triggers:
+      - text: "Marquis Janus is shot down or retreats"
+        kind: "downed"
+        pilot: "Marquis Janus"
+        pilot_id: 109
+    groups:
+      - units:
+          - {next_to: "Marquis Janus", next_to_id: 109, side: "enemy", pilot: "Marquis Janus", pilot_id: 109, unit: "Marquis Janus", unit_id: 155, level: 2}
+  - name: "Reinforcements 6"
+    map: 44
+    triggers:
+      - text: "Great Marshal of Hell is shot down or retreats"
+        kind: "downed"
+        pilot: "Great Marshal of Hell"
+        pilot_id: 111
+        condition: "Before one of your units enters the marked area and 3 of these have happened (Great Marshal of Hell is shot down or retreats; Marquis Janus is shot down or retreats; Dr. Gura is shot down or retreats; Emperor Burai is shot down or retreats)"
+      - text: "Marquis Janus is shot down or retreats"
+        kind: "downed"
+        pilot: "Marquis Janus"
+        pilot_id: 109
+        condition: "Before one of your units enters the marked area and after Reinforcements 5 has arrived and 3 of these have happened (Great Marshal of Hell is shot down or retreats; Marquis Janus is shot down or retreats; Dr. Gura is shot down or retreats; Emperor Burai is shot down or retreats)"
+      - text: "Dr. Gura is shot down or retreats"
+        kind: "downed"
+        pilot: "Dr. Gura"
+        pilot_id: 125
+        condition: "Before one of your units enters the marked area and 3 of these have happened (Great Marshal of Hell is shot down or retreats; Marquis Janus is shot down or retreats; Dr. Gura is shot down or retreats; Emperor Burai is shot down or retreats)"
+      - text: "Emperor Burai is shot down or retreats"
+        kind: "downed"
+        pilot: "Emperor Burai"
+        pilot_id: 126
+        condition: "Before one of your units enters the marked area and 3 of these have happened (Great Marshal of Hell is shot down or retreats; Marquis Janus is shot down or retreats; Dr. Gura is shot down or retreats; Emperor Burai is shot down or retreats)"
+    groups:
+      - units:
+          - {pos: [9, 5], side: "enemy", pilot: "AI", pilot_id: 287, unit: "MP Great Mazinger", unit_id: 157, level: 0}
+          - {pos: [4, 10], side: "enemy", pilot: "AI", pilot_id: 287, unit: "MP Great Mazinger", unit_id: 157, level: 0}
+          - {pos: [14, 10], side: "enemy", pilot: "AI", pilot_id: 287, unit: "MP Great Mazinger", unit_id: 157, level: 0}

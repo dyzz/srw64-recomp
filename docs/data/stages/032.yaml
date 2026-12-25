@@ -1,0 +1,78 @@
+scene: 32
+stage: "22"
+title: {en: "The Battle of Ryozanpaku", ja: "梁山泊の戦い", zh: "梁山泊之战"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/32/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Enemy enters the base area; ally battleship destroyed"}
+maps:
+  - {id: 17, columns: 42, rows: 37}
+waves:
+  - name: "Starting units"
+    map: 17
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [17, 13], battleship: true, limit: 0}
+          - {pos: [17, 13], limit: 15}
+        units:
+          - {pos: [39, 11], side: "enemy", pilot: "Ivan", pilot_id: 158, unit: "Uranus", unit_id: 212, level: 3}
+          - {pos: [38, 10], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Uranus", unit_id: 212, level: 1}
+          - {pos: [38, 12], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Uranus", unit_id: 212, level: 1}
+          - {pos: [36, 10], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Gallop", unit_id: 213, level: 0}
+          - {pos: [36, 12], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Gallop", unit_id: 213, level: 0}
+          - {pos: [37, 9], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Gallop", unit_id: 213, level: 0}
+          - {pos: [37, 13], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Gallop", unit_id: 213, level: 0}
+          - {pos: [4, 4], side: "enemy", pilot: "Q Boss", pilot_id: 157, unit: "Ishinryu Akatsuki", unit_id: 215, level: 2}
+          - {pos: [2, 4], side: "enemy", pilot: "AI", pilot_id: 287, unit: "GR2", unit_id: 210, level: 0}
+          - {pos: [4, 2], side: "enemy", pilot: "AI", pilot_id: 287, unit: "GR2", unit_id: 210, level: 0}
+          - {pos: [2, 6], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Gallop", unit_id: 213, level: 0}
+          - {pos: [4, 6], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Gallop", unit_id: 213, level: 0}
+          - {pos: [6, 2], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Gallop", unit_id: 213, level: 0}
+          - {pos: [6, 4], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Gallop", unit_id: 213, level: 0}
+          - {pos: [15, 2], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Gallop", unit_id: 213, level: 0}
+          - {pos: [16, 3], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Gallop", unit_id: 213, level: 0}
+          - {pos: [17, 2], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Gallop", unit_id: 213, level: 0}
+          - {pos: [30, 2], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Gallop", unit_id: 213, level: 0}
+          - {pos: [30, 4], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Gallop", unit_id: 213, level: 0}
+          - {pos: [32, 4], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Gallop", unit_id: 213, level: 0}
+  - name: "Reinforcements 1"
+    map: 17
+    triggers:
+      - text: "All enemies are down"
+        kind: "cleared"
+    groups:
+      - units:
+          - {pos: [6, 31], side: "enemy", pilot: "Emperor Burai", pilot_id: 126, unit: "Combined Hyakki Robot", unit_id: 183, level: 3, drop: "Chobham Armor", drop_id: 11}
+          - {pos: [8, 31], side: "enemy", pilot: "Tekkoki", pilot_id: 129, unit: "Mecha Tekkoki", unit_id: 182, level: 2, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [5, 30], side: "enemy", pilot: "Great Marshal of Hell", pilot_id: 111, unit: "Demonica", unit_id: 304, level: 3, drop: "Magnetic Coating", drop_id: 5}
+          - {pos: [7, 29], side: "enemy", pilot: "Marquis Janus", pilot_id: 109, unit: "Marquis Janus", unit_id: 155, level: 2, drop: "Repair Kit", drop_id: 15}
+          - {pos: [5, 28], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Lightwave Beast Pigdron", unit_id: 268, level: 1}
+          - {pos: [7, 27], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 0}
+          - {pos: [9, 29], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 0}
+          - {pos: [5, 26], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 0}
+          - {pos: [10, 31], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 0}
+          - {pos: [7, 25], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 0}
+          - {pos: [11, 29], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 0}
+          - {pos: [9, 26], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 0}
+          - {pos: [10, 27], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 0}
+  - name: "Story scene"
+    map: 17
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [6, 34], side: "ally", pilot: "Specials", pilot_id: 288, unit: "Dragon", unit_id: 357, level: 0}
+          - {pos: [8, 34], side: "ally", pilot: "Specials", pilot_id: 289, unit: "Liger", unit_id: 358, level: 0}
+  - name: "Story scene"
+    map: 17
+    triggers:
+      - text: "All enemies are down"
+        kind: "cleared"
+    groups:
+      - units:
+          - {pos: [21, 8], side: "enemy", pilot: "Alberto", pilot_id: 161, unit: "Alberto", unit_id: 211, level: 5}
+          - {pos: [21, 7], side: "third", pilot: "Master", pilot_id: 18, unit: "Master Asia", unit_id: 29, level: 5}

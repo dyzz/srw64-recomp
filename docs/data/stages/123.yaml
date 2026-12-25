@@ -1,0 +1,48 @@
+scene: 123
+stage: "31"
+title: {en: "Together from Here On", ja: "ここより共に", zh: "从此并肩"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/123/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Protagonist's unit destroyed"}
+maps:
+  - {id: 69, columns: 44, rows: 38}
+waves:
+  - name: "Starting units"
+    map: 69
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [8, 20], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [11, 20], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [8, 23], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [15, 21], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gabthley", unit_id: 87, level: 0}
+          - {pos: [12, 24], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gabthley", unit_id: 87, level: 0}
+          - {pos: [27, 15], side: "ally", pilot: "Ark", pilot_id: 25, unit: "Soldifar", unit_id: 30, level: 0}
+  - name: "Reinforcements 1"
+    map: 69
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+        heroes: ["ark"]
+        condition: "Hero: Ark"
+    groups:
+      - heroes: ["ark"]
+        units:
+          - {pos: [10, 6], side: "enemy", pilot: "Bask", pilot_id: 72, unit: "Dogosse Giar", unit_id: 101, level: 1}
+          - {pos: [10, 11], side: "enemy", pilot: "Ehrlich", pilot_id: 29, unit: "Norouz", unit_id: 327, level: 2}
+          - {pos: [9, 9], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [10, 8], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [11, 9], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [8, 4], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [8, 6], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [8, 8], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [12, 4], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [12, 6], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [12, 8], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+    side_changes:
+      - {pilot: "Ehrlich", pilot_id: 29, side: "ally"}

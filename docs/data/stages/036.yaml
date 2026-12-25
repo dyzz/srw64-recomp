@@ -1,0 +1,136 @@
+scene: 36
+stage: "26"
+title: {en: "The End of Ambition", ja: "野望の終焉", zh: "野心的终焉"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/36/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 49, columns: 38, rows: 51}
+  - {id: 78, columns: 50, rows: 40}
+waves:
+  - name: "Starting units"
+    map: 78
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [43, 6], battleship: true, limit: 0}
+          - {pos: [43, 6], limit: 15}
+        units:
+          - {pos: [19, 26], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Battleship", unit_id: 240, level: 1}
+          - {pos: [20, 27], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Battleship", unit_id: 240, level: 1}
+          - {pos: [18, 21], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 1}
+          - {pos: [18, 23], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 1}
+          - {pos: [20, 23], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [23, 26], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [23, 28], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [25, 28], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [22, 20], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [22, 22], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [25, 24], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [27, 24], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [41, 8], side: "ally", pilot: "Shinobu", pilot_id: 171, unit: "Dancouga", unit_id: 224, level: 0}
+  - name: "Reinforcements 1"
+    map: 78
+    triggers:
+      - text: "8 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 8
+    groups:
+      - units:
+          - {pos: [14, 31], side: "enemy", pilot: "Shapiro", pilot_id: 174, unit: "Muge Battleship", unit_id: 240, level: 3}
+          - {pos: [12, 31], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Battleship", unit_id: 240, level: 1}
+          - {pos: [14, 33], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Battleship", unit_id: 240, level: 1}
+          - {pos: [12, 25], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [14, 25], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [14, 27], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [15, 28], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [17, 28], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [17, 30], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [18, 31], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [20, 31], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [20, 33], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [14, 21], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [16, 21], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [16, 23], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [22, 29], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [24, 29], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [24, 31], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+  - name: "Reinforcements 2"
+    map: 78
+    triggers:
+      - text: "Shapiro is shot down or retreats"
+        kind: "downed"
+        pilot: "Shapiro"
+        pilot_id: 174
+    groups:
+      - units:
+          - {next_to: "Shapiro", next_to_id: 174, side: "enemy", pilot: "Shapiro", pilot_id: 174, unit: "Shapiro Battle Mecha", unit_id: 241, level: 3, drop: "Hybrid Armor", drop_id: 12}
+  - name: "Story scene"
+    map: 49
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [18, 22], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [19, 21], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [19, 23], side: "enemy", pilot: "Maganac Soldier", pilot_id: 290, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [25, 21], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [26, 22], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [25, 23], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [21, 22], side: "ally", pilot: "Duo", pilot_id: 92, unit: "Gundam Deathscythe", unit_id: 127, level: 0}
+          - {pos: [23, 22], side: "ally", pilot: "Wufei", pilot_id: 91, unit: "Shenlong Gundam", unit_id: 133, level: 0}
+          - {pos: [22, 20], side: "enemy", pilot: "Hilde", pilot_id: 86, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [21, 20], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [23, 20], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [22, 24], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [23, 24], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [24, 24], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [20, 21], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [20, 22], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [20, 23], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [25, 21], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [25, 22], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [25, 23], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+  - name: "Story scene"
+    map: 78
+    triggers:
+      - text: "8 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 8
+    groups:
+      - units:
+          - {pos: [14, 6], side: "enemy", pilot: "Gildrome", pilot_id: 173, unit: "Gilbauer", unit_id: 236, level: 3}
+          - {pos: [12, 6], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Battleship", unit_id: 240, level: 1}
+          - {pos: [14, 4], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Battleship", unit_id: 240, level: 1}
+          - {pos: [11, 10], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [13, 8], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [13, 10], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [16, 5], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [18, 3], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [18, 5], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [16, 10], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [18, 8], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [18, 10], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [13, 14], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [15, 12], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [15, 14], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [20, 7], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [22, 5], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [22, 7], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+  - name: "Story scene"
+    map: 78
+    triggers:
+      - text: "All third-force units are down"
+        kind: "remaining"
+        side: "third"
+        units_left: 0
+        condition: "After all enemies are down and Sara has been shot down"
+    groups:
+      - units:
+          - {pos: [2, 3], side: "ally", pilot: "Sara", pilot_id: 168, unit: "Land Cougar", unit_id: 230, level: 0}

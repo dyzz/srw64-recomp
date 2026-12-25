@@ -1,0 +1,93 @@
+scene: 67
+stage: "28"
+title: {en: "The Sanc Kingdom Falls", ja: "サンクキングダム、崩壊", zh: "桑古王国，覆灭"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/67/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 43, columns: 44, rows: 39}
+waves:
+  - name: "Starting units"
+    map: 43
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [27, 5], battleship: true, limit: 0}
+          - {pos: [27, 5], limit: 15}
+        units:
+          - {pos: [26, 27], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [28, 25], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [31, 24], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [34, 23], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [37, 23], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [29, 29], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [31, 30], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [32, 28], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [34, 29], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [35, 27], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [9, 10], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [8, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [7, 9], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [7, 11], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [8, 12], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [27, 9], side: "ally", pilot: "Heero", pilot_id: 95, unit: "Gundam Epyon", unit_id: 123, level: 4}
+  - name: "Reinforcements 1"
+    map: 43
+    triggers:
+      - text: "Start of the player phase, turn 3"
+        kind: "turn"
+        turn: 3
+        phase: "player"
+    groups:
+      - condition: "Heero is on the map"
+        units:
+          - {pos: [6, 8], side: "enemy", pilot: "Milliardo", pilot_id: 96, unit: "Wing Zero", unit_id: 119, level: 4}
+      - condition: "Heero has been shot down"
+        units:
+          - {pos: [6, 8], side: "ally", pilot: "Milliardo", pilot_id: 96, unit: "Wing Zero", unit_id: 119, level: 4}
+  - name: "Reinforcements 2"
+    map: 43
+    triggers:
+      - text: "7 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 7
+    groups:
+      - units:
+          - {pos: [26, 31], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [29, 30], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [32, 29], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [35, 28], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [38, 27], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+  - name: "Story scene"
+    map: 43
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+    groups:
+      - units:
+          - {pos: [29, 29], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [23, 29], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [26, 27], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [32, 27], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [35, 29], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [32, 31], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [26, 31], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [20, 31], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [17, 29], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [20, 27], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [10, 21], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [6, 14], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [10, 16], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [14, 23], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [13, 27], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [9, 24], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [6, 19], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [2, 12], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [4, 9], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [8, 10], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}

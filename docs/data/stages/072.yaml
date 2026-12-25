@@ -1,0 +1,155 @@
+scene: 72
+stage: "34"
+title: {en: "White Fang", ja: "ホワイトファング", zh: "白色獠牙"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/72/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 85, columns: 55, rows: 50}
+waves:
+  - name: "Starting units"
+    map: 85
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [35, 16], battleship: true, limit: 0}
+          - {pos: [35, 16], limit: 15}
+        units:
+          - {pos: [35, 25], side: "ally", pilot: "Takeru", pilot_id: 138, unit: "Godmars", unit_id: 187, level: 0}
+          - {pos: [35, 39], side: "enemy", pilot: "Emperor Zuul", pilot_id: 141, unit: "Emperor Zuul", unit_id: 191, level: 0}
+  - name: "Reinforcements 1"
+    map: 85
+    triggers:
+      - text: "Emperor Zuul is shot down or retreats"
+        kind: "downed"
+        pilot: "Emperor Zuul"
+        pilot_id: 141
+    groups:
+      - units:
+          - {next_to: "Emperor Zuul", next_to_id: 141, side: "enemy", pilot: "Emperor Zuul", pilot_id: 141, unit: "Emperor Zuul", unit_id: 191, level: 5, drop: "Super Alloy Z", drop_id: 13}
+          - {pos: [44, 19], side: "third", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [45, 17], side: "third", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [45, 21], side: "third", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [46, 16], side: "third", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [46, 19], side: "third", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [46, 22], side: "third", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [48, 16], side: "third", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [48, 18], side: "third", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [48, 20], side: "third", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [48, 22], side: "third", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [50, 17], side: "third", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [50, 21], side: "third", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+  - name: "Reinforcements 2"
+    map: 85
+    triggers:
+      - text: "Start of the player phase, turn 5"
+        kind: "turn"
+        turn: 5
+        phase: "player"
+      - text: "All third-force units are down"
+        kind: "remaining"
+        side: "third"
+        units_left: 0
+        condition: "After Reinforcements 1 has arrived"
+    groups:
+      - units:
+          - {pos: [35, 45], side: "enemy", pilot: "Dungele", pilot_id: 242, unit: "Magma Beast Darkron", unit_id: 299, level: 1, drop: "Apogee Motor", drop_id: 6}
+          - {pos: [26, 41], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Fuifui", unit_id: 331, level: 1}
+          - {pos: [28, 41], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Dozudozu", unit_id: 333, level: 1}
+          - {pos: [42, 41], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Callgatti", unit_id: 335, level: 1}
+          - {pos: [44, 41], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Vacuum", unit_id: 192, level: 1}
+          - {pos: [35, 33], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [37, 34], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [33, 34], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [43, 38], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [45, 39], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [41, 39], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [27, 38], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [29, 39], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [25, 39], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [35, 43], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [37, 44], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [33, 44], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+  - name: "Reinforcements 3"
+    map: 85
+    triggers:
+      - text: "10 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 10
+        condition: "After Reinforcements 2 has arrived"
+    groups:
+      - units:
+          - {pos: [47, 39], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Saucer Beast Gilgil", unit_id: 166, level: 1}
+          - {pos: [45, 39], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Saucer Beast Gosgos", unit_id: 168, level: 1}
+          - {pos: [44, 38], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Barbara", unit_id: 193, level: 1}
+          - {pos: [48, 38], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Gulder", unit_id: 190, level: 1}
+          - {pos: [45, 37], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [46, 36], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [47, 37], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [25, 39], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Saucer Beast Gilgil", unit_id: 166, level: 1}
+          - {pos: [23, 39], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Saucer Beast Gosgos", unit_id: 168, level: 1}
+          - {pos: [26, 38], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Barbara", unit_id: 193, level: 1}
+          - {pos: [22, 38], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Gulder", unit_id: 190, level: 1}
+          - {pos: [24, 36], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [25, 37], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [23, 37], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+  - name: "Story scene"
+    map: 85
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+        condition: "After all third-force units are down"
+    groups:
+      - units:
+          - {pos: [29, 18], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [30, 20], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [32, 21], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [34, 20], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [36, 19], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [37, 17], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [39, 17], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [40, 14], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [38, 15], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [35, 15], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [33, 13], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [33, 17], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [31, 15], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [28, 20], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [26, 21], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [24, 20], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [22, 19], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [21, 17], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [19, 17], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [18, 14], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [20, 15], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [23, 15], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [26, 13], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [27, 15], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [25, 17], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [11, 13], side: "third", pilot: "Haman", pilot_id: 74, unit: "Qubeley", unit_id: 90, level: 5}
+          - {pos: [14, 15], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [16, 15], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [18, 14], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [17, 11], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [18, 9], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [16, 8], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [13, 10], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [15, 11], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [16, 13], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [13, 13], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [13, 16], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [13, 18], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [12, 20], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [9, 19], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [7, 20], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [6, 18], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [8, 15], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [9, 17], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [11, 18], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [11, 15], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}

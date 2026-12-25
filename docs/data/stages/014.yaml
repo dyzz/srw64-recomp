@@ -1,0 +1,95 @@
+scene: 14
+stage: "6"
+title: {en: "The Magnificent Le Cain", ja: "華麗なるル・カイン", zh: "华丽的鲁·凯恩"}
+section: "Stages 1–6: the four protagonists and Real / Super"
+page: "https://srw64.dreamquest.club/en/library/stage/14/"
+objectives:
+  - {win: "Rescue the guerrilla units", lose: "Medea destroyed"}
+  - {win: "All allies escape to the green area", lose: "Medea destroyed"}
+maps:
+  - {id: 23, columns: 34, rows: 27}
+waves:
+  - name: "Starting units"
+    map: 23
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [21, 11], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Dotole", unit_id: 284, level: 0}
+          - {pos: [24, 9], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Dotole", unit_id: 284, level: 0}
+          - {pos: [24, 11], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Dotole", unit_id: 284, level: 0}
+          - {pos: [21, 5], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Braver", unit_id: 286, level: 0}
+          - {pos: [24, 5], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Braver", unit_id: 286, level: 0}
+          - {pos: [22, 16], side: "friend", pilot: "Guerrilla", pilot_id: 300, unit: "Guntank", unit_id: 58, level: 0}
+          - {pos: [20, 12], side: "friend", pilot: "Guerrilla", pilot_id: 304, unit: "Gundam", unit_id: 55, level: 0}
+          - {pos: [25, 12], side: "friend", pilot: "Guerrilla", pilot_id: 303, unit: "Guncannon", unit_id: 54, level: 0}
+          - {pos: [30, 3], side: "enemy", pilot: "Le Cain", pilot_id: 217, unit: "Zakarl", unit_id: 278, level: 4, drop: "Psycoframe", drop_id: 3}
+          - {pos: [28, 3], side: "enemy", pilot: "Giura", pilot_id: 210, unit: "Dimarge", unit_id: 283, level: 1}
+          - {pos: [30, 5], side: "enemy", pilot: "Karla", pilot_id: 209, unit: "Dimarge", unit_id: 283, level: 1}
+          - {pos: [26, 3], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Braver", unit_id: 286, level: 0}
+          - {pos: [28, 5], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Braver", unit_id: 286, level: 0}
+          - {pos: [30, 7], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Braver", unit_id: 286, level: 0}
+          - {pos: [17, 5], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Dotole", unit_id: 284, level: 0}
+          - {pos: [18, 4], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Dotole", unit_id: 284, level: 0}
+          - {pos: [19, 5], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Dotole", unit_id: 284, level: 0}
+          - {pos: [11, 7], side: "enemy", pilot: "Gosterro", pilot_id: 218, unit: "Daljan", unit_id: 293, level: 0}
+          - {pos: [13, 5], side: "enemy", pilot: "Borne", pilot_id: 215, unit: "Eldarl", unit_id: 276, level: 0}
+          - {pos: [9, 5], side: "enemy", pilot: "Mangelo", pilot_id: 216, unit: "Gasshalan", unit_id: 277, level: 0}
+          - {pos: [11, 3], side: "enemy", pilot: "Getty", pilot_id: 213, unit: "Dankof", unit_id: 282, level: 0}
+          - {pos: [22, 23], side: "ally", pilot: "Bright", pilot_id: 46, unit: "Medea", unit_id: 64, level: 0}
+      - condition: "Real-type heroes"
+        your_units:
+          - {pos: [22, 19], limit: 15}
+  - name: "Reinforcements 1"
+    map: 23
+    triggers:
+      - text: "Start of the player phase, turn 2"
+        kind: "turn"
+        turn: 2
+        phase: "player"
+      - text: "8 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 8
+    groups:
+      - heroes: ["ark"]
+        condition: "Hero: Ark"
+        units:
+          - {pos: [3, 20], side: "enemy", pilot: "Ehrlich", pilot_id: 29, unit: "Norouz", unit_id: 327, level: 1, drop: "Anti-Beam Coating", drop_id: 16}
+          - {pos: [9, 21], side: "enemy", pilot: "Gaia", pilot_id: 63, unit: "Dreissen", unit_id: 102, level: 0, drop: "Booster", drop_id: 0}
+          - {pos: [10, 22], side: "enemy", pilot: "Ortega", pilot_id: 62, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [8, 22], side: "enemy", pilot: "Mash", pilot_id: 78, unit: "Dreissen", unit_id: 102, level: 0}
+      - heroes: ["selain"]
+        condition: "Hero: Selain"
+        units:
+          - {pos: [3, 20], side: "enemy", pilot: "Rish", pilot_id: 30, unit: "Sigroon", unit_id: 328, level: 1, drop: "Anti-Beam Coating", drop_id: 16}
+          - {pos: [9, 21], side: "enemy", pilot: "Gaia", pilot_id: 63, unit: "Dreissen", unit_id: 102, level: 0, drop: "Booster", drop_id: 0}
+          - {pos: [10, 22], side: "enemy", pilot: "Ortega", pilot_id: 62, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [8, 22], side: "enemy", pilot: "Mash", pilot_id: 78, unit: "Dreissen", unit_id: 102, level: 0}
+  - name: "Story scene"
+    map: 23
+    triggers:
+      - text: "Le Cain is at 50% HP or less"
+        kind: "hp"
+        pilot: "Le Cain"
+        pilot_id: 217
+        hp_percent: 50
+      - text: "Le Cain is shot down or retreats"
+        kind: "downed"
+        pilot: "Le Cain"
+        pilot_id: 217
+    groups:
+      - units:
+          - {pos: [8, 18], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Bullgrenn", unit_id: 285, level: 0}
+          - {pos: [8, 20], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Bullgrenn", unit_id: 285, level: 0}
+          - {pos: [10, 20], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Bullgrenn", unit_id: 285, level: 0}
+          - {pos: [10, 22], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Bullgrenn", unit_id: 285, level: 0}
+          - {pos: [12, 22], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Bullgrenn", unit_id: 285, level: 0}
+          - {pos: [7, 23], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Bullgrenn", unit_id: 285, level: 0}
+          - {pos: [11, 4], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Slomco", unit_id: 280, level: 0}
+          - {pos: [13, 5], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Slomco", unit_id: 280, level: 0}
+          - {pos: [15, 6], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Slomco", unit_id: 280, level: 0}
+          - {pos: [17, 6], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Slomco", unit_id: 280, level: 0}
+          - {pos: [19, 5], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Slomco", unit_id: 280, level: 0}
+          - {pos: [21, 4], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Slomco", unit_id: 280, level: 0}

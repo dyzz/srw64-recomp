@@ -1,0 +1,34 @@
+scene: 118
+title: {en: "Rendezvous", ja: "合流", zh: "会合"}
+page: "https://srw64.dreamquest.club/en/library/stage/118/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally unit destroyed"}
+maps:
+  - {id: 114, columns: 56, rows: 50}
+waves:
+  - name: "Starting units"
+    map: 114
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [15, 12], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 1}
+          - {pos: [17, 12], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 1}
+          - {pos: [17, 10], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 1}
+          - {pos: [12, 9], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 1}
+          - {pos: [14, 9], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 1}
+          - {pos: [14, 7], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 1}
+          - {pos: [12, 16], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Skullgunner", unit_id: 279, level: 0}
+          - {pos: [12, 14], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Skullgunner", unit_id: 279, level: 0}
+          - {pos: [19, 7], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Skullgunner", unit_id: 279, level: 0}
+          - {pos: [21, 7], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Skullgunner", unit_id: 279, level: 0}
+          - {pos: [15, 15], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [17, 15], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [20, 12], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [20, 10], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [30, 29], side: "ally", pilot: "Seabook", pilot_id: 41, unit: "F91", unit_id: 42, level: 1}
+          - {pos: [34, 25], side: "ally", pilot: "Cecily", pilot_id: 230, unit: "Vigna-Ghina", unit_id: 289, level: 0}
+          - {pos: [32, 27], side: "ally", pilot: "Kappei", pilot_id: 152, unit: "Zambird", unit_id: 202, level: 1}
+          - {pos: [32, 29], side: "ally", pilot: "Uchuta", pilot_id: 151, unit: "Zambull", unit_id: 203, level: 1}
+          - {pos: [34, 27], side: "ally", pilot: "Keiko", pilot_id: 153, unit: "Zambase", unit_id: 204, level: 1}

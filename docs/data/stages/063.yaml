@@ -1,0 +1,143 @@
+scene: 63
+stage: "24"
+title: {en: "Purification", ja: "浄化", zh: "净化"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/63/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Gran-Garan destroyed"}
+maps:
+  - {id: 24, columns: 44, rows: 50}
+waves:
+  - name: "Starting units"
+    map: 24
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - condition: "When Drake fell to 30% HP in stage 23, Allen and Fei were not on the map"
+        units:
+          - {pos: [22, 8], side: "enemy", pilot: "Drake", pilot_id: 190, unit: "Will-Wips", unit_id: 251, level: 1, drop: "Anti-Beam Coating", drop_id: 16}
+          - {pos: [16, 8], side: "enemy", pilot: "Black Knight", pilot_id: 194, unit: "Gallaba", unit_id: 252, level: 2}
+          - {pos: [28, 8], side: "enemy", pilot: "Tod", pilot_id: 186, unit: "Wryneck", unit_id: 257, level: 2}
+          - {pos: [14, 9], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Zwarth", unit_id: 254, level: 0}
+          - {pos: [16, 11], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Zwarth", unit_id: 254, level: 0}
+          - {pos: [18, 9], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Zwarth", unit_id: 254, level: 0}
+          - {pos: [26, 9], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+          - {pos: [28, 11], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+          - {pos: [30, 9], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+          - {pos: [20, 10], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Leprechaun", unit_id: 258, level: 0}
+          - {pos: [22, 12], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Leprechaun", unit_id: 258, level: 0}
+          - {pos: [24, 10], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Leprechaun", unit_id: 258, level: 0}
+      - condition: "When Drake fell to 30% HP in stage 23, Allen was on the map and Fei was not on the map"
+        units:
+          - {pos: [22, 8], side: "enemy", pilot: "Drake", pilot_id: 190, unit: "Will-Wips", unit_id: 251, level: 1, drop: "Anti-Beam Coating", drop_id: 16}
+          - {pos: [16, 8], side: "enemy", pilot: "Black Knight", pilot_id: 194, unit: "Gallaba", unit_id: 252, level: 2}
+          - {pos: [28, 8], side: "enemy", pilot: "Tod", pilot_id: 186, unit: "Wryneck", unit_id: 257, level: 2}
+          - {pos: [22, 12], side: "enemy", pilot: "Allen", pilot_id: 187, unit: "Leprechaun", unit_id: 258, level: 1}
+          - {pos: [14, 9], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Zwarth", unit_id: 254, level: 0}
+          - {pos: [16, 11], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Zwarth", unit_id: 254, level: 0}
+          - {pos: [18, 9], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Zwarth", unit_id: 254, level: 0}
+          - {pos: [26, 9], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+          - {pos: [28, 11], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+          - {pos: [30, 9], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+          - {pos: [20, 10], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Leprechaun", unit_id: 258, level: 0}
+          - {pos: [24, 10], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Leprechaun", unit_id: 258, level: 0}
+      - condition: "When Drake fell to 30% HP in stage 23, Fei was on the map and Allen was not on the map"
+        units:
+          - {pos: [22, 8], side: "enemy", pilot: "Drake", pilot_id: 190, unit: "Will-Wips", unit_id: 251, level: 1, drop: "Anti-Beam Coating", drop_id: 16}
+          - {pos: [16, 8], side: "enemy", pilot: "Black Knight", pilot_id: 194, unit: "Gallaba", unit_id: 252, level: 2}
+          - {pos: [28, 8], side: "enemy", pilot: "Tod", pilot_id: 186, unit: "Wryneck", unit_id: 257, level: 2}
+          - {pos: [22, 12], side: "enemy", pilot: "Fei", pilot_id: 192, unit: "Leprechaun", unit_id: 258, level: 1}
+          - {pos: [14, 9], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Zwarth", unit_id: 254, level: 0}
+          - {pos: [16, 11], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Zwarth", unit_id: 254, level: 0}
+          - {pos: [18, 9], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Zwarth", unit_id: 254, level: 0}
+          - {pos: [26, 9], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+          - {pos: [28, 11], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+          - {pos: [30, 9], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+          - {pos: [20, 10], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Leprechaun", unit_id: 258, level: 0}
+          - {pos: [24, 10], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Leprechaun", unit_id: 258, level: 0}
+      - condition: "When Drake fell to 30% HP in stage 23, Allen and Fei were on the map"
+        units:
+          - {pos: [22, 8], side: "enemy", pilot: "Drake", pilot_id: 190, unit: "Will-Wips", unit_id: 251, level: 1, drop: "Anti-Beam Coating", drop_id: 16}
+          - {pos: [16, 8], side: "enemy", pilot: "Black Knight", pilot_id: 194, unit: "Gallaba", unit_id: 252, level: 2}
+          - {pos: [28, 8], side: "enemy", pilot: "Tod", pilot_id: 186, unit: "Wryneck", unit_id: 257, level: 2}
+          - {pos: [20, 10], side: "enemy", pilot: "Allen", pilot_id: 187, unit: "Leprechaun", unit_id: 258, level: 1}
+          - {pos: [24, 10], side: "enemy", pilot: "Fei", pilot_id: 192, unit: "Leprechaun", unit_id: 258, level: 1}
+          - {pos: [14, 9], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Zwarth", unit_id: 254, level: 0}
+          - {pos: [16, 11], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Zwarth", unit_id: 254, level: 0}
+          - {pos: [18, 9], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Zwarth", unit_id: 254, level: 0}
+          - {pos: [26, 9], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+          - {pos: [28, 11], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+          - {pos: [30, 9], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+          - {pos: [22, 12], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Leprechaun", unit_id: 258, level: 0}
+      - your_units:
+          - {pos: [22, 42], limit: 15}
+        units:
+          - {pos: [26, 40], side: "ally", pilot: "Ciela", pilot_id: 180, unit: "Gran-Garan", unit_id: 243, level: 0}
+          - {pos: [18, 40], side: "ally", pilot: "Elle", pilot_id: 179, unit: "Goraon", unit_id: 244, level: 0}
+          - {pos: [24, 36], side: "ally", pilot: "Show", pilot_id: 181, unit: "Billbine", unit_id: 248, level: 0}
+          - {pos: [20, 36], side: "ally", pilot: "Marvel", pilot_id: 184, unit: "Dunbine", unit_id: 247, level: 0}
+      - condition: "Garalia joined you in stage 11"
+        units:
+          - {pos: [22, 37], side: "ally", pilot: "Garalia", pilot_id: 185, unit: "Bastole", unit_id: 250, level: 0}
+  - name: "Reinforcements 1"
+    map: 24
+    triggers:
+      - text: "7 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 7
+    groups:
+      - units:
+          - {pos: [7, 25], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+          - {pos: [9, 26], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+          - {pos: [10, 28], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+          - {pos: [7, 27], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Zwarth", unit_id: 254, level: 0}
+          - {pos: [8, 28], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Zwarth", unit_id: 254, level: 0}
+  - name: "Reinforcements 2"
+    map: 24
+    triggers:
+      - text: "6 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 6
+        condition: "After Reinforcements 1 has arrived"
+    groups:
+      - units:
+          - {pos: [38, 26], side: "enemy", pilot: "Shot", pilot_id: 189, unit: "Spriggan", unit_id: 253, level: 2, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [37, 27], side: "enemy", pilot: "Musy", pilot_id: 193, unit: "Zwarth", unit_id: 320, level: 1, drop: "Repair Kit", drop_id: 15}
+          - {pos: [36, 29], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+          - {pos: [34, 27], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+          - {pos: [32, 28], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Zwarth", unit_id: 254, level: 0}
+          - {pos: [33, 25], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Zwarth", unit_id: 254, level: 0}
+          - {pos: [34, 23], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+          - {pos: [36, 22], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Zwarth", unit_id: 254, level: 0}
+          - {pos: [39, 21], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+          - {pos: [38, 23], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Zwarth", unit_id: 254, level: 0}
+          - {pos: [40, 25], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Zwarth", unit_id: 254, level: 0}
+          - {pos: [36, 25], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+  - name: "Reinforcements 3"
+    map: 24
+    triggers:
+      - text: "Tod is shot down or retreats"
+        kind: "downed"
+        pilot: "Tod"
+        pilot_id: 186
+    groups:
+      - units:
+          - {next_to: "Tod", next_to_id: 186, side: "enemy", pilot: "Tod", pilot_id: 186, unit: "Hyper Wryneck", unit_id: 349, level: 2, drop: "High-Fidelity Radar", drop_id: 10}
+  - name: "Reinforcements 4"
+    map: 24
+    triggers:
+      - text: "Black Knight is shot down or retreats"
+        kind: "downed"
+        pilot: "Black Knight"
+        pilot_id: 194
+    groups:
+      - condition: "Black Knight was fighting Show and Elle is on the map"
+        units:
+          - {next_to: "Black Knight", next_to_id: 194, side: "enemy", pilot: "Black Knight", pilot_id: 194, unit: "Hyper Gallaba", unit_id: 347, level: 2, drop: "Mega Booster", drop_id: 1}
+          - {next_to: "Black Knight", next_to_id: 194, side: "enemy", pilot: "Bern", pilot_id: 191, unit: "Gallaba", unit_id: 252, level: 2}
+      - condition: "Black Knight was not fighting Show, or Elle has been shot down"
+        units:
+          - {next_to: "Black Knight", next_to_id: 194, side: "enemy", pilot: "Bern", pilot_id: 191, unit: "Hyper Gallaba", unit_id: 347, level: 2, drop: "Mega Booster", drop_id: 1}

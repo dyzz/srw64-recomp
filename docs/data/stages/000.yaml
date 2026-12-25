@@ -1,0 +1,48 @@
+scene: 0
+stage: "1"
+title: {en: "Fight! Hot-Blooded Fighters", ja: "戦え!熱き血のファイターたち", zh: "战斗吧！热血的斗士们"}
+section: "Stages 1–6: the four protagonists and Real / Super"
+page: "https://srw64.dreamquest.club/en/library/stage/0/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Protagonist's unit destroyed"}
+maps:
+  - {id: 5, columns: 42, rows: 35}
+waves:
+  - name: "Starting units"
+    map: 5
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [22, 12], side: "friend", pilot: "Guerrilla", pilot_id: 301, unit: "Guntank", unit_id: 58, level: 0}
+          - {pos: [20, 11], side: "friend", pilot: "Guerrilla", pilot_id: 302, unit: "Zaku II", unit_id: 97, level: 0}
+          - {pos: [21, 5], side: "enemy", pilot: "Great General of Darkness", pilot_id: 110, unit: "Mikeros", unit_id: 154, level: 3, drop: "Booster", drop_id: 0}
+          - {pos: [25, 8], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 1}
+          - {pos: [17, 8], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 1}
+          - {pos: [20, 9], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [21, 8], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [22, 9], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [15, 11], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [17, 14], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [21, 16], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [25, 14], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [27, 11], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [27, 28], side: "ally", pilot: "Brad", pilot_id: 27, unit: "Earthgain", unit_id: 34, level: 0}
+          - {pos: [25, 28], side: "ally", pilot: "Kurtz", pilot_id: 31, unit: "Virose", unit_id: 35, level: 0}
+  - name: "Reinforcements 1"
+    map: 5
+    triggers:
+      - text: "6 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 6
+    groups:
+      - units:
+          - {pos: [17, 10], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [18, 9], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [19, 10], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [23, 10], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [24, 9], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [25, 10], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [3, 14], side: "ally", pilot: "Banjo", pilot_id: 165, unit: "Daitarn 3", unit_id: 216, level: 4}

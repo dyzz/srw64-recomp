@@ -1,0 +1,167 @@
+scene: 103
+stage: "51"
+title: {en: "Char's Rebellion", ja: "シャアの反乱", zh: "夏亚的叛乱"}
+section: "Finale: Muge space, Earth and the final battle"
+page: "https://srw64.dreamquest.club/en/library/stage/103/"
+objectives:
+  - {win: "Ally enters 5th Luna; defeat all enemies", lose: "Ally battleship destroyed"}
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 109, columns: 55, rows: 45}
+waves:
+  - name: "Starting units"
+    map: 109
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [48, 23], battleship: true, limit: 0}
+          - {pos: [48, 23], limit: 15}
+        units:
+          - {pos: [18, 24], side: "enemy", pilot: "Gyunei", pilot_id: 66, unit: "Jagd Doga", unit_id: 111, level: 3, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [15, 21], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Psycho Gundam", unit_id: 95, level: 0}
+          - {pos: [15, 25], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Psycho Gundam", unit_id: 95, level: 0}
+          - {pos: [16, 23], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Psycho Gundam", unit_id: 95, level: 0}
+          - {pos: [20, 21], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Zeong", unit_id: 99, level: 0}
+          - {pos: [20, 23], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Zeong", unit_id: 99, level: 0}
+          - {pos: [20, 25], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Zeong", unit_id: 99, level: 0}
+          - {pos: [18, 22], side: "enemy", pilot: "Rezin", pilot_id: 82, unit: "Geara Doga", unit_id: 315, level: 3, drop: "Repair Kit", drop_id: 15}
+          - {pos: [19, 17], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [19, 19], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [21, 18], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [19, 27], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [19, 29], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [21, 28], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [22, 22], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [22, 24], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [24, 23], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+  - name: "Reinforcements 1"
+    map: 109
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+      - text: "Start of the player phase, turn 4"
+        kind: "turn"
+        turn: 4
+        phase: "player"
+      - text: "Start of the enemy phase, turn 4"
+        kind: "turn"
+        turn: 4
+        phase: "enemy"
+      - text: "One of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 0
+        area: {pos: [16, 23], size: [2, 2]}
+        condition: "No enemy units are left and before the player phase of turn 2 starts"
+      - text: "One of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 0
+        area: {pos: [18, 23], size: [2, 2]}
+        condition: "No enemy units are left and after the player phase of turn 2 starts"
+      - text: "One of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 0
+        area: {pos: [20, 23], size: [2, 2]}
+        condition: "No enemy units are left and after the player phase of turn 3 starts"
+      - text: "One of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 0
+        area: {pos: [22, 23], size: [2, 2]}
+        condition: "No enemy units are left and after the player phase of turn 4 starts"
+      - text: "One of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 0
+        area: {pos: [24, 23], size: [2, 2]}
+        condition: "No enemy units are left and after the player phase of turn 5 starts"
+      - text: "One of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 0
+        area: {pos: [26, 23], size: [2, 2]}
+        condition: "No enemy units are left and after the player phase of turn 6 starts"
+      - text: "One of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 0
+        area: {pos: [28, 23], size: [2, 2]}
+        condition: "No enemy units are left and after the player phase of turn 7 starts"
+      - text: "One of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 0
+        area: {pos: [30, 23], size: [2, 2]}
+        condition: "No enemy units are left and after the player phase of turn 8 starts"
+      - text: "One of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 0
+        area: {pos: [32, 23], size: [2, 2]}
+        condition: "No enemy units are left and after the player phase of turn 9 starts"
+    groups:
+      - condition: "You took the Independence Army route"
+        units:
+          - {pos: [31, 3], side: "enemy", pilot: "Char", pilot_id: 70, unit: "Sazabi", unit_id: 98, level: 5, drop: "Psycoframe", drop_id: 3}
+          - {pos: [33, 3], side: "enemy", pilot: "Milliardo", pilot_id: 96, unit: "Tallgeese III", unit_id: 136, level: 4, drop: "High-Fidelity Radar", drop_id: 10}
+          - {pos: [29, 5], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Jagd Doga", unit_id: 111, level: 0}
+          - {pos: [32, 6], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Jagd Doga", unit_id: 111, level: 0}
+          - {pos: [35, 5], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Jagd Doga", unit_id: 111, level: 0}
+          - {pos: [26, 7], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [28, 7], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [28, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [30, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [34, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [36, 7], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [36, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [38, 7], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+      - condition: "You took the OZ route"
+        units:
+          - {pos: [31, 3], side: "enemy", pilot: "Char", pilot_id: 70, unit: "Sazabi", unit_id: 98, level: 5, drop: "Psycoframe", drop_id: 3}
+          - {pos: [33, 3], side: "enemy", pilot: "Gato", pilot_id: 52, unit: "Neue Ziel", unit_id: 79, level: 4, drop: "High-Fidelity Radar", drop_id: 10}
+          - {pos: [29, 5], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Jagd Doga", unit_id: 111, level: 0}
+          - {pos: [32, 6], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Jagd Doga", unit_id: 111, level: 0}
+          - {pos: [35, 5], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Jagd Doga", unit_id: 111, level: 0}
+          - {pos: [26, 7], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [28, 7], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [28, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [30, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [34, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [36, 7], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [36, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [38, 7], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+      - condition: "You took the Complete Pacifism route"
+        units:
+          - {pos: [31, 3], side: "enemy", pilot: "Char", pilot_id: 70, unit: "Sazabi", unit_id: 98, level: 5, drop: "Psycoframe", drop_id: 3}
+          - {pos: [33, 3], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Rewloola", unit_id: 113, level: 0}
+          - {pos: [29, 5], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Jagd Doga", unit_id: 111, level: 0}
+          - {pos: [32, 6], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Jagd Doga", unit_id: 111, level: 0}
+          - {pos: [35, 5], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Jagd Doga", unit_id: 111, level: 0}
+          - {pos: [26, 7], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [28, 7], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [28, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [30, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [34, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [36, 7], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [36, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [38, 7], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+  - name: "Reinforcements 2"
+    map: 109
+    triggers:
+      - text: "Start of the player phase, turn 8"
+        kind: "turn"
+        turn: 8
+        phase: "player"
+    groups:
+      - condition: "You persuaded Mashymre in stage 48"
+        units:
+          - {pos: [7, 23], side: "ally", pilot: "Mashymre", pilot_id: 58, unit: "Zaku III Custom", unit_id: 78, level: 2}
+      - condition: "You persuaded Chara in stage 48"
+        units:
+          - {pos: [7, 23], side: "ally", pilot: "Chara", pilot_id: 246, unit: "Geymalk", unit_id: 94, level: 2}

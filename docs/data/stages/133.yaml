@@ -1,0 +1,78 @@
+scene: 133
+stage: "50"
+title: {en: "The Battle for Axis (Part 3)", ja: "アクシズの攻防 （後）", zh: "阿克西斯攻防战（下）"}
+section: "Second half: the OZ line (including with Treize) and the Independence Army line (including fighting alone)"
+page: "https://srw64.dreamquest.club/en/library/stage/133/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 100, columns: 60, rows: 45}
+waves:
+  - name: "Starting units"
+    map: 100
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [22, 23], battleship: true, limit: 0}
+          - {pos: [22, 23], limit: 15}
+        units:
+          - {pos: [56, 24], side: "enemy", pilot: "Haman", pilot_id: 74, unit: "Qubeley", unit_id: 90, level: 5, drop: "Haro", drop_id: 2}
+          - {pos: [52, 24], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "ReGelgu", unit_id: 112, level: 1}
+          - {pos: [55, 21], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "ReGelgu", unit_id: 112, level: 1}
+          - {pos: [55, 27], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "ReGelgu", unit_id: 112, level: 1}
+          - {pos: [47, 14], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [50, 15], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [51, 18], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [47, 34], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [50, 33], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [51, 30], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [47, 19], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Hamma-Hamma", unit_id: 107, level: 0}
+          - {pos: [48, 22], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Hamma-Hamma", unit_id: 107, level: 0}
+          - {pos: [50, 21], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Hamma-Hamma", unit_id: 107, level: 0}
+          - {pos: [47, 29], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Hamma-Hamma", unit_id: 107, level: 0}
+          - {pos: [48, 26], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Hamma-Hamma", unit_id: 107, level: 0}
+          - {pos: [50, 27], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Hamma-Hamma", unit_id: 107, level: 0}
+          - {pos: [43, 11], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "R-Jarja", unit_id: 76, level: 0}
+          - {pos: [44, 13], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "R-Jarja", unit_id: 76, level: 0}
+          - {pos: [46, 12], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "R-Jarja", unit_id: 76, level: 0}
+          - {pos: [43, 37], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "R-Jarja", unit_id: 76, level: 0}
+          - {pos: [44, 35], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "R-Jarja", unit_id: 76, level: 0}
+          - {pos: [46, 36], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "R-Jarja", unit_id: 76, level: 0}
+  - name: "Reinforcements 1"
+    map: 100
+    triggers:
+      - text: "15 or fewer enemies are left (player phase)"
+        kind: "remaining"
+        phase: "player"
+        side: "enemy"
+        units_left: 15
+    groups:
+      - units:
+          - {pos: [5, 21], side: "third", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [6, 22], side: "third", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [7, 23], side: "third", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [5, 27], side: "third", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [6, 26], side: "third", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [7, 25], side: "third", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+  - name: "Reinforcements 2"
+    map: 100
+    triggers:
+      - text: "13 or fewer enemies are left (player phase)"
+        kind: "remaining"
+        phase: "player"
+        side: "enemy"
+        units_left: 13
+    groups:
+      - units:
+          - {pos: [52, 24], side: "enemy", pilot: "Gato", pilot_id: 52, unit: "Neue Ziel", unit_id: 79, level: 3, drop: "Super Alloy Z", drop_id: 13}
+          - {pos: [50, 21], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "ReGelgu", unit_id: 112, level: 1}
+          - {pos: [50, 24], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "ReGelgu", unit_id: 112, level: 1}
+          - {pos: [50, 27], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "ReGelgu", unit_id: 112, level: 1}
+          - {pos: [48, 19], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [47, 21], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [48, 23], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [48, 25], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [47, 27], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [48, 29], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Ga-Zowmn", unit_id: 287, level: 1}

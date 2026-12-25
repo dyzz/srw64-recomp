@@ -1,0 +1,109 @@
+scene: 128
+stage: "29"
+title: {en: "OZ Divided (Part 2)", ja: "OZ分裂 （後）", zh: "OZ分裂（下）"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/128/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 6, columns: 39, rows: 32}
+waves:
+  - name: "Starting units"
+    map: 6
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [32, 18], battleship: true, limit: 0}
+          - {pos: [32, 18], limit: 15}
+        units:
+          - {pos: [10, 21], side: "enemy", pilot: "Sijima", pilot_id: 16, unit: "Cobra Gundam", unit_id: 19, level: 2}
+          - {pos: [10, 25], side: "enemy", pilot: "Markiroot", pilot_id: 17, unit: "Zeus Gundam", unit_id: 20, level: 2}
+          - {pos: [5, 23], side: "enemy", pilot: "Buran", pilot_id: 75, unit: "Asshimar", unit_id: 83, level: 3}
+          - {pos: [3, 23], side: "enemy", pilot: "Wooder", pilot_id: 220, unit: "Sudori", unit_id: 329, level: 1}
+          - {pos: [5, 21], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [5, 25], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [7, 23], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [8, 18], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [8, 20], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [8, 26], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [8, 28], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [9, 19], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [9, 27], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [11, 22], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [11, 24], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [12, 23], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+  - name: "Reinforcements 1"
+    map: 6
+    triggers:
+      - text: "Start of the enemy phase, turn 2"
+        kind: "turn"
+        turn: 2
+        phase: "enemy"
+      - text: "10 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 10
+    groups:
+      - units:
+          - {pos: [3, 22], side: "enemy", pilot: "Four", pilot_id: 251, unit: "Psycho Gundam", unit_id: 95, level: 4, drop: "Hybrid Armor", drop_id: 12}
+  - name: "Reinforcements 2"
+    map: 6
+    triggers:
+      - text: "Start of the player phase, turn 3"
+        kind: "turn"
+        turn: 3
+        phase: "player"
+        condition: "You persuaded Four in stage 10 and 11"
+      - text: "8 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 8
+        condition: "You persuaded Four in stage 10 and 11"
+    groups:
+      - units:
+          - {pos: [25, 25], side: "ally", pilot: "Kamille", pilot_id: 38, unit: "Zeta Gundam", unit_id: 48, level: 0}
+  - name: "Reinforcements 3"
+    map: 6
+    triggers:
+      - text: "Kamille persuades Four"
+        kind: "persuaded"
+        pilot: "Four"
+        pilot_id: 251
+        by: "Kamille"
+        by_id: 38
+        condition: "You persuaded Four in stage 10 and 11"
+    groups:
+      - units:
+          - {next_to: "Kamille", next_to_id: 38, side: "enemy", pilot: "Jerid", pilot_id: 69, unit: "Byarlant", unit_id: 103, level: 3, drop: "Propellant Tank", drop_id: 8}
+  - name: "Reinforcements 4"
+    map: 6
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+      - text: "Start of the player phase, turn 7"
+        kind: "turn"
+        turn: 7
+        phase: "player"
+    groups:
+      - units:
+          - {pos: [17, 6], side: "enemy", pilot: "Allenby", pilot_id: 248, unit: "Noble Gundam B", unit_id: 7, level: 3, drop: "Booster", drop_id: 0}
+          - {pos: [13, 4], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gabthley", unit_id: 87, level: 0}
+          - {pos: [14, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gabthley", unit_id: 87, level: 0}
+          - {pos: [15, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gabthley", unit_id: 87, level: 0}
+          - {pos: [19, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gabthley", unit_id: 87, level: 0}
+          - {pos: [20, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gabthley", unit_id: 87, level: 0}
+          - {pos: [21, 4], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gabthley", unit_id: 87, level: 0}
+  - name: "Story scene"
+    map: 6
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+    groups:
+      - units:
+          - {pos: [3, 23], side: "enemy", pilot: "Wong", pilot_id: 14, unit: "Shuttle", unit_id: 360, level: 0}

@@ -1,0 +1,96 @@
+scene: 17
+stage: "9"
+title: {en: "Soldiers of Sorrow", ja: "哀・戦士たち", zh: "哀·战士们"}
+section: "Common route: from Blade of Anguish to Operation Daybreak"
+page: "https://srw64.dreamquest.club/en/library/stage/17/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Audhumla destroyed"}
+maps:
+  - {id: 18, columns: 36, rows: 32}
+  - {id: 67, columns: 30, rows: 26}
+waves:
+  - name: "Starting units"
+    map: 18
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [6, 25], battleship: true, limit: 0}
+          - {pos: [6, 25], limit: 15}
+        units:
+          - {pos: [29, 4], side: "enemy", pilot: "Great General of Darkness", pilot_id: 110, unit: "Mikeros", unit_id: 154, level: 4, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [31, 6], side: "enemy", pilot: "Dr. Gura", pilot_id: 125, unit: "Combined Hyakki Robot", unit_id: 183, level: 4, drop: "Repair Kit", drop_id: 15}
+          - {pos: [21, 6], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 2}
+          - {pos: [29, 14], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 2}
+          - {pos: [20, 7], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [22, 7], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [28, 13], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [28, 15], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [12, 9], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [14, 9], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [27, 21], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [27, 23], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+  - name: "Reinforcements 1"
+    map: 18
+    triggers:
+      - text: "8 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 8
+        condition: "Dr. Gura is on the map or has been shot down"
+    groups:
+      - units:
+          - {pos: [3, 12], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 2}
+          - {pos: [3, 16], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 2}
+          - {pos: [32, 13], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 2}
+          - {pos: [32, 17], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 2}
+          - {pos: [5, 9], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 1}
+          - {pos: [5, 11], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 1}
+          - {pos: [5, 17], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 1}
+          - {pos: [5, 19], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 1}
+          - {pos: [28, 10], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 1}
+          - {pos: [28, 12], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 1}
+          - {pos: [28, 18], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 1}
+          - {pos: [28, 20], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 1}
+  - name: "Story scene"
+    map: 67
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [23, 6], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [22, 7], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [24, 7], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [22, 23], side: "third", pilot: "Heero", pilot_id: 95, unit: "Wing Gundam (Bird)", unit_id: 118, level: 4}
+          - {pos: [17, 4], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 1}
+          - {pos: [15, 7], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Aries", unit_id: 319, level: 1}
+          - {pos: [19, 7], side: "enemy", pilot: "Maganac Soldier", pilot_id: 290, unit: "Aries", unit_id: 319, level: 1}
+          - {pos: [17, 6], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Aries", unit_id: 319, level: 1}
+  - name: "Story scene"
+    map: 18
+    triggers:
+      - text: "8 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 8
+        condition: "Dr. Gura is on the map or has been shot down"
+    groups:
+      - units:
+          - {pos: [7, 5], side: "enemy", pilot: "Tekkoki", pilot_id: 129, unit: "Mecha Tekkoki", unit_id: 182, level: 1}
+          - {pos: [5, 5], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 2}
+          - {pos: [5, 7], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 2}
+          - {pos: [7, 3], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 2}
+          - {pos: [9, 3], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 2}
+  - name: "Story scene"
+    map: 18
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+        condition: "Bright has been shot down"
+    groups:
+      - units:
+          - {pos: [27, 17], side: "ally", pilot: "Bright", pilot_id: 46, unit: "Audhumla", unit_id: 52, level: 0}

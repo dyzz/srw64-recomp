@@ -1,0 +1,104 @@
+scene: 55
+stage: "30"
+title: {en: "A Heart Within the Fist", ja: "その拳に心宿して", zh: "心寄此拳"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/55/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Domon defeated"}
+maps:
+  - {id: 53, columns: 38, rows: 50}
+waves:
+  - name: "Starting units"
+    map: 53
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [12, 6], side: "third", pilot: "Ivan", pilot_id: 158, unit: "Uranus", unit_id: 212, level: 3, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [10, 8], side: "third", pilot: "AI", pilot_id: 287, unit: "GR2", unit_id: 210, level: 0}
+          - {pos: [14, 8], side: "third", pilot: "AI", pilot_id: 287, unit: "GR2", unit_id: 210, level: 0}
+          - {pos: [12, 9], side: "third", pilot: "AI", pilot_id: 287, unit: "Ishinryu Akatsuki", unit_id: 215, level: 0}
+          - {pos: [34, 14], side: "third", pilot: "AI", pilot_id: 287, unit: "Ishinryu Akatsuki", unit_id: 215, level: 0}
+          - {pos: [32, 12], side: "third", pilot: "AI", pilot_id: 287, unit: "Ishinryu Akatsuki", unit_id: 215, level: 0}
+          - {pos: [32, 14], side: "third", pilot: "Q Boss", pilot_id: 157, unit: "Ishinryu Akatsuki", unit_id: 215, level: 2, drop: "Repair Kit", drop_id: 15}
+          - {pos: [14, 40], side: "third", pilot: "AI", pilot_id: 287, unit: "Ishinryu Akatsuki", unit_id: 215, level: 0}
+          - {pos: [12, 38], side: "third", pilot: "AI", pilot_id: 287, unit: "Ishinryu Akatsuki", unit_id: 215, level: 0}
+          - {pos: [14, 38], side: "third", pilot: "AI", pilot_id: 287, unit: "GR2", unit_id: 210, level: 0}
+          - {pos: [24, 27], side: "ally", pilot: "Domon", pilot_id: 4, unit: "Domon Kasshu", unit_id: 5, level: 0}
+          - {pos: [26, 25], side: "ally", pilot: "Chibodee", pilot_id: 13, unit: "Gundam Maxter", unit_id: 9, level: 0}
+          - {pos: [22, 25], side: "ally", pilot: "Sai Saici", pilot_id: 11, unit: "Dragon Gundam", unit_id: 13, level: 0}
+          - {pos: [22, 29], side: "ally", pilot: "George", pilot_id: 12, unit: "Gundam Rose", unit_id: 11, level: 0}
+          - {pos: [26, 29], side: "ally", pilot: "Argo", pilot_id: 8, unit: "Bolt Gundam", unit_id: 15, level: 0}
+  - name: "Reinforcements 1"
+    map: 53
+    triggers:
+      - text: "All third-force units are down"
+        kind: "remaining"
+        side: "third"
+        units_left: 0
+    groups:
+      - units:
+          - {pos: [27, 34], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [27, 36], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [29, 35], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [32, 28], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [34, 27], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [34, 29], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [14, 8], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [12, 10], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [10, 8], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [15, 25], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Navy", unit_id: 23, level: 0}
+          - {pos: [17, 24], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Navy", unit_id: 23, level: 0}
+          - {pos: [17, 22], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Navy", unit_id: 23, level: 0}
+          - {pos: [25, 18], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Navy", unit_id: 23, level: 0}
+          - {pos: [23, 16], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Navy", unit_id: 23, level: 0}
+          - {pos: [21, 18], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Navy", unit_id: 23, level: 0}
+  - name: "Reinforcements 2"
+    map: 53
+    triggers:
+      - text: "10 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 10
+        condition: "After Reinforcements 1 has arrived"
+    groups:
+      - your_units:
+          - {pos: [25, 7], limit: 8}
+        units:
+          - {pos: [6, 21], side: "enemy", pilot: "Kyoji", pilot_id: 15, unit: "Devil Gundam", unit_id: 303, level: 3, drop: "Super Alloy Z", drop_id: 13}
+          - {next_to: "Kyoji", next_to_id: 15, side: "enemy", pilot: "Master", pilot_id: 18, unit: "Master Gundam", unit_id: 27, level: 5}
+          - {pos: [24, 24], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 1}
+          - {pos: [25, 23], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 1}
+          - {pos: [23, 23], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 1}
+          - {pos: [20, 30], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 1}
+          - {pos: [20, 32], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 1}
+          - {pos: [18, 31], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 1}
+          - {pos: [7, 12], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 1}
+          - {pos: [8, 10], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 1}
+          - {pos: [6, 10], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 1}
+          - {pos: [12, 24], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 1}
+          - {pos: [13, 26], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 1}
+          - {pos: [11, 26], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 1}
+          - {pos: [23, 9], side: "ally", pilot: "Shinobu", pilot_id: 171, unit: "Dancouga", unit_id: 224, level: 0}
+  - name: "Reinforcements 3"
+    map: 53
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+        condition: "After Reinforcements 1 has arrived"
+    groups:
+      - units:
+          - {pos: [11, 20], side: "enemy", pilot: "Master", pilot_id: 18, unit: "Master Gundam", unit_id: 27, level: 5, drop: "Shuffle Crest", drop_id: 7}
+          - {pos: [11, 12], side: "ally", pilot: "Domon", pilot_id: 4, unit: "God Gundam", unit_id: 1, level: 0}
+  - name: "Story scene"
+    map: 53
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [24, 27], side: "ally", pilot: "Domon", pilot_id: 4, unit: "Domon Kasshu", unit_id: 5, level: 0}
+          - {next_to: "Domon", next_to_id: 4, side: "ally", pilot: "Schwarz", pilot_id: 3, unit: "Gundam Spiegel", unit_id: 0, level: 0}

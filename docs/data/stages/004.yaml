@@ -1,0 +1,37 @@
+scene: 4
+stage: "2"
+title: {en: "Koji's Fury: Mazinger Rises!", ja: "怒りの甲児 魔神立つ!", zh: "愤怒的甲儿 魔神崛起！"}
+section: "Stages 1–6: the four protagonists and Real / Super"
+page: "https://srw64.dreamquest.club/en/library/stage/4/"
+objectives:
+  - {win: "Defeat all enemies", lose: "All allies defeated"}
+maps:
+  - {id: 21, columns: 31, rows: 25}
+waves:
+  - name: "Starting units"
+    map: 21
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [10, 12], side: "ally", pilot: "Koji", pilot_id: 196, unit: "Mazinger Z", unit_id: 262, level: 0}
+          - {pos: [3, 12], side: "enemy", pilot: "Great Marshal of Hell", pilot_id: 111, unit: "Mikeros", unit_id: 154, level: 3, drop: "Hybrid Armor", drop_id: 12}
+          - {pos: [5, 8], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 1}
+          - {pos: [5, 16], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 1}
+          - {pos: [8, 6], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [8, 18], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [12, 6], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [12, 18], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [15, 8], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [15, 16], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [16, 10], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [16, 14], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+      - heroes: ["brad"]
+        condition: "Hero: Brad"
+        your_units:
+          - {pos: [28, 9], limit: 15}
+      - heroes: ["manami"]
+        condition: "Hero: Manami"
+        your_units:
+          - {pos: [27, 10], limit: 15}

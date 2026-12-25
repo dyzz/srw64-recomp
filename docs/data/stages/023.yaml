@@ -1,0 +1,54 @@
+scene: 23
+stage: "13"
+title: {en: "Town of Betrayal", ja: "裏切りの町", zh: "背叛之镇"}
+section: "Common route: from Blade of Anguish to Operation Daybreak"
+page: "https://srw64.dreamquest.club/en/library/stage/23/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Albion destroyed"}
+maps:
+  - {id: 12, columns: 44, rows: 37}
+waves:
+  - name: "Starting units"
+    map: 12
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [24, 5], battleship: true, limit: 0}
+          - {pos: [24, 5], limit: 15}
+        units:
+          - {pos: [13, 27], side: "enemy", pilot: "Marquis Janus", pilot_id: 109, unit: "Demonica", unit_id: 304, level: 3, drop: "Bonus +10000", drop_id: 18}
+          - {pos: [17, 22], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 1}
+          - {pos: [17, 32], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 1}
+          - {pos: [31, 22], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 1}
+          - {pos: [31, 32], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 1}
+          - {pos: [7, 6], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 1}
+          - {pos: [41, 6], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 1}
+          - {pos: [7, 4], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 1}
+          - {pos: [41, 4], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 1}
+          - {pos: [9, 3], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [10, 5], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [9, 7], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [39, 3], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [38, 5], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [39, 7], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [24, 20], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [24, 34], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [35, 27], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+  - name: "Reinforcements 1"
+    map: 12
+    triggers:
+      - text: "10 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 10
+    groups:
+      - units:
+          - {pos: [24, 30], side: "ally", pilot: "Daisaku", pilot_id: 156, unit: "Giant Robo", unit_id: 207, level: 0}
+          - {pos: [25, 29], side: "ally", pilot: "Roux", pilot_id: 50, unit: "Jegan", unit_id: 59, level: 0}
+          - {pos: [24, 26], side: "ally", pilot: "Quatre", pilot_id: 89, unit: "Gundam Sandrock", unit_id: 124, level: 0}
+          - {pos: [26, 28], side: "ally", pilot: "Ryoma", pilot_id: 124, unit: "Getter-1", unit_id: 171, level: 0}
+          - {pos: [22, 28], side: "ally", pilot: "Sara", pilot_id: 168, unit: "Land Cougar", unit_id: 230, level: 0}
+          - {pos: [24, 28], side: "ally", pilot: "Koji", pilot_id: 196, unit: "Zwauth", unit_id: 246, level: 0}
+          - {pos: [23, 29], side: "ally", pilot: "David", pilot_id: 205, unit: "Doll (Flight)", unit_id: 302, level: 0}

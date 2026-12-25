@@ -1,0 +1,52 @@
+scene: 2
+stage: "1"
+title: {en: "Flux", ja: "流転", zh: "流转"}
+section: "Stages 1–6: the four protagonists and Real / Super"
+page: "https://srw64.dreamquest.club/en/library/stage/2/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Protagonist's unit destroyed"}
+maps:
+  - {id: 19, columns: 30, rows: 25}
+waves:
+  - name: "Starting units"
+    map: 19
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+        heroes: ["ark"]
+        condition: "Hero: Ark"
+    groups:
+      - heroes: ["ark"]
+        units:
+          - {pos: [18, 5], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Skullgunner", unit_id: 279, level: 0}
+          - {pos: [20, 7], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Skullgunner", unit_id: 279, level: 0}
+          - {pos: [22, 5], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Skullgunner", unit_id: 279, level: 0}
+          - {pos: [15, 11], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Skullgunner", unit_id: 279, level: 0}
+          - {pos: [25, 11], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Skullgunner", unit_id: 279, level: 0}
+          - {pos: [16, 16], side: "ally", pilot: "Ark", pilot_id: 25, unit: "Soldifar", unit_id: 30, level: 0}
+  - name: "Reinforcements 1"
+    map: 19
+    triggers:
+      - text: "Start of the enemy phase, turn 2"
+        kind: "turn"
+        turn: 2
+        phase: "enemy"
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+    groups:
+      - units:
+          - {pos: [13, 2], side: "enemy", pilot: "Ehrlich", pilot_id: 29, unit: "Norouz", unit_id: 327, level: 3, drop: "Magnetic Coating", drop_id: 5}
+          - {pos: [11, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Tragos", unit_id: 144, level: 0}
+          - {pos: [13, 4], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Tragos", unit_id: 144, level: 0}
+          - {pos: [15, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Tragos", unit_id: 144, level: 0}
+          - {pos: [11, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Zaku II", unit_id: 97, level: 0}
+          - {pos: [13, 9], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Zaku II", unit_id: 97, level: 0}
+          - {pos: [15, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Zaku II", unit_id: 97, level: 0}
+      - heroes: ["ark"]
+        condition: "Hero: Ark"
+        units:
+          - {pos: [6, 18], side: "ally", pilot: "Quattro", pilot_id: 39, unit: "Schuzrum-Dias", unit_id: 60, level: 4}
+          - {pos: [7, 19], side: "ally", pilot: "Apolly", pilot_id: 236, unit: "Schuzrum-Dias", unit_id: 345, level: 2}
+          - {pos: [5, 19], side: "ally", pilot: "Roberto", pilot_id: 237, unit: "Schuzrum-Dias", unit_id: 346, level: 2}

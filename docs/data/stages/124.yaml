@@ -1,0 +1,19 @@
+scene: 124
+stage: "32"
+title: {en: "Time to Settle It", ja: "決着の時", zh: "了断之时"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/124/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Protagonist's unit destroyed"}
+maps:
+  - {id: 68, columns: 32, rows: 26}
+waves:
+  - name: "Starting units"
+    map: 68
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [10, 16], side: "ally", pilot: "Brad", pilot_id: 27, unit: "Earthgain", unit_id: 34, level: 0}
+          - {pos: [10, 10], side: "enemy", pilot: "Kurtz", pilot_id: 31, unit: "Virose", unit_id: 35, level: 2}

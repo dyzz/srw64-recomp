@@ -153,6 +153,7 @@
 | [HD 资产盘点](data/hd-asset-inventory.md) | 全 ROM 逐资源分类与各类现状、战术地图水面等动态效果、每类的阿里云模型选择与费用粗估 |
 | [模型查看器](data/native-model-viewer.md) | 本地模型资源浏览与 5600 验证 |
 | [F3DEX2 指令与组合器](data/gbi-usage.md) | 本作显示列表用到的 F3DEX2/RDP 指令、组合器、RDP 模式与贴图格式，GL 解释器（Vita、Switch）要支持的范围 |
+| [关卡数据（YAML）](data/stages/README.md) | 139 关的胜败条件、初期配置、增援与触发条件、掉落，每关一个文件；与官网关卡地图页同源，由 `web/scripts/export_stage_yaml.mjs` 生成 |
 
 ## 规划与历史实验（design/）
 

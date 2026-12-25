@@ -1,0 +1,72 @@
+scene: 65
+stage: "26"
+title: {en: "The Shooting Star That Never Burns Out", ja: "燃え尽きない流星", zh: "不会燃尽的流星"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/65/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 38, columns: 40, rows: 35}
+waves:
+  - name: "Starting units"
+    map: 38
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [23, 24], battleship: true, limit: 0}
+          - {pos: [23, 24], limit: 15}
+        units:
+          - {pos: [31, 28], side: "ally", pilot: "Quattro", pilot_id: 39, unit: "Hyaku-Shiki", unit_id: 73, level: 0}
+          - {pos: [32, 32], side: "ally", pilot: "Kayra", pilot_id: 238, unit: "Re-GZ (BWS)", unit_id: 72, level: 0}
+          - {pos: [18, 7], side: "enemy", pilot: "Lila", pilot_id: 80, unit: "Gabthley", unit_id: 87, level: 0, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [7, 10], side: "enemy", pilot: "Jerid", pilot_id: 69, unit: "Gabthley", unit_id: 87, level: 0, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [16, 7], side: "enemy", pilot: "Kacricon", pilot_id: 64, unit: "Gabthley", unit_id: 87, level: 0, drop: "Repair Kit", drop_id: 15}
+          - {pos: [9, 9], side: "enemy", pilot: "Mouar", pilot_id: 77, unit: "Gabthley", unit_id: 87, level: 0, drop: "Repair Kit", drop_id: 15}
+          - {pos: [16, 13], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [16, 11], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [14, 12], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [19, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [17, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [10, 10], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [8, 11], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+      - heroes: ["ark"]
+        condition: "Hero: Ark"
+        units:
+          - {pos: [10, 4], side: "enemy", pilot: "Ehrlich", pilot_id: 29, unit: "Norouz", unit_id: 327, level: 2, drop: "Apogee Motor", drop_id: 6}
+          - {pos: [8, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [10, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [12, 3], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [12, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+      - heroes: ["selain"]
+        condition: "Hero: Selain"
+        units:
+          - {pos: [10, 4], side: "enemy", pilot: "Rish", pilot_id: 30, unit: "Sigroon", unit_id: 328, level: 2, drop: "Apogee Motor", drop_id: 6}
+          - {pos: [8, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [10, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [12, 3], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [12, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+      - heroes: ["manami"]
+        condition: "Hero: Manami"
+        units:
+          - {pos: [10, 4], side: "enemy", pilot: "Aisha", pilot_id: 32, unit: "Elbulls", unit_id: 37, level: 2, drop: "Apogee Motor", drop_id: 6}
+          - {pos: [8, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [10, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [12, 3], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [12, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+  - name: "Reinforcements 1"
+    map: 38
+    triggers:
+      - text: "8 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 8
+    groups:
+      - units:
+          - {pos: [12, 25], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [14, 23], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [14, 25], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [12, 23], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [13, 27], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [10, 24], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}

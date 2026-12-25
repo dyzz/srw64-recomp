@@ -1,0 +1,74 @@
+scene: 25
+stage: "15"
+title: {en: "Shapiro, Reborn!", ja: "シャピロ、転生!", zh: "夏比罗，转生！"}
+section: "Common route: from Blade of Anguish to Operation Daybreak"
+page: "https://srw64.dreamquest.club/en/library/stage/25/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Albion destroyed"}
+maps:
+  - {id: 36, columns: 44, rows: 37}
+waves:
+  - name: "Starting units"
+    map: 36
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [22, 18], battleship: true, limit: 0}
+          - {pos: [22, 18], limit: 15}
+        units:
+          - {pos: [35, 30], side: "enemy", pilot: "Dr. Gura", pilot_id: 125, unit: "Combined Hyakki Robot", unit_id: 183, level: 2, drop: "Minovsky Craft", drop_id: 9}
+          - {pos: [29, 30], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [31, 28], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [31, 30], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [33, 26], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [35, 24], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [35, 26], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [33, 28], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Mecha Boryuki", unit_id: 180, level: 0}
+          - {pos: [33, 32], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Mecha Boryuki", unit_id: 180, level: 0}
+          - {pos: [37, 28], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Mecha Boryuki", unit_id: 180, level: 0}
+          - {pos: [36, 31], side: "enemy", pilot: "Gyugaki", pilot_id: 127, unit: "Mecha Gyukenki", unit_id: 181, level: 3, drop: "Repair Kit", drop_id: 15}
+          - {pos: [4, 4], side: "enemy", pilot: "Drake", pilot_id: 190, unit: "Will-Wips", unit_id: 251, level: 1, drop: "High-Fidelity Radar", drop_id: 10}
+          - {pos: [5, 5], side: "enemy", pilot: "Tod", pilot_id: 186, unit: "Vierres", unit_id: 256, level: 2, drop: "Repair Kit", drop_id: 15}
+          - {pos: [7, 7], side: "enemy", pilot: "Allen", pilot_id: 187, unit: "Leprechaun", unit_id: 258, level: 2}
+          - {pos: [7, 3], side: "enemy", pilot: "Jeril", pilot_id: 188, unit: "Leprechaun", unit_id: 258, level: 2}
+          - {pos: [3, 7], side: "enemy", pilot: "Fei", pilot_id: 192, unit: "Leprechaun", unit_id: 258, level: 2}
+          - {pos: [5, 9], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [5, 11], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [7, 9], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [9, 5], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [9, 7], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [11, 5], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [39, 3], side: "enemy", pilot: "Karla", pilot_id: 209, unit: "Dimarge", unit_id: 283, level: 2}
+          - {pos: [33, 3], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [35, 3], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [35, 5], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [37, 7], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [39, 7], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [39, 9], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [19, 15], side: "ally", pilot: "Shinobu", pilot_id: 171, unit: "Dancouga", unit_id: 223, level: 0}
+  - name: "Reinforcements 1"
+    map: 36
+    triggers:
+      - text: "Start of the enemy phase, turn 4"
+        kind: "turn"
+        turn: 4
+        phase: "enemy"
+        heroes: ["brad"]
+        condition: "Hero: Brad"
+    groups:
+      - heroes: ["brad"]
+        units:
+          - {pos: [39, 14], side: "enemy", pilot: "Kurtz", pilot_id: 31, unit: "Virose", unit_id: 35, level: 3, drop: "Propellant Tank", drop_id: 8}
+  - name: "Reinforcements 2"
+    map: 36
+    triggers:
+      - text: "Start of the player phase, turn 5"
+        kind: "turn"
+        turn: 5
+        phase: "player"
+    groups:
+      - units:
+          - {pos: [4, 22], side: "ally", pilot: "Tetsuya", pilot_id: 108, unit: "Great Mazinger", unit_id: 150, level: 2}
+          - {pos: [4, 24], side: "ally", pilot: "Jun", pilot_id: 107, unit: "Venus A", unit_id: 151, level: 1}

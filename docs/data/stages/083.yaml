@@ -1,0 +1,41 @@
+scene: 83
+stage: "41"
+title: {en: "Even So, Never Give Up (Part 1)", ja: "それでもあきらめずに （前）", zh: "即便如此，也绝不放弃（上）"}
+section: "Second half: the OZ line (including with Treize) and the Independence Army line (including fighting alone)"
+page: "https://srw64.dreamquest.club/en/library/stage/83/"
+objectives:
+  - {win: "All allies enter the green area", lose: "8 turns pass; ally battleship destroyed"}
+maps:
+  - {id: 59, columns: 45, rows: 42}
+waves:
+  - name: "Starting units"
+    map: 59
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [42, 18], battleship: true, limit: 0}
+          - {pos: [42, 18], limit: 15}
+        units:
+          - {pos: [17, 18], side: "enemy", pilot: "Gandal", pilot_id: 117, unit: "Mother Barn", unit_id: 169, level: 2, drop: "Repair Kit", drop_id: 15}
+          - {pos: [24, 18], side: "enemy", pilot: "Gorman", pilot_id: 118, unit: "Gingin", unit_id: 332, level: 3, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [21, 18], side: "enemy", pilot: "Blacky", pilot_id: 119, unit: "Mother Barn", unit_id: 169, level: 1}
+          - {pos: [19, 22], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Zumezume", unit_id: 330, level: 0}
+          - {pos: [22, 15], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Vega Beast Kinggori", unit_id: 167, level: 0}
+          - {pos: [23, 20], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Fubifubi", unit_id: 334, level: 0}
+          - {pos: [19, 14], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Dozudozu", unit_id: 333, level: 0}
+          - {pos: [19, 20], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Barbara", unit_id: 193, level: 0}
+          - {pos: [23, 16], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Callgatti", unit_id: 335, level: 0}
+          - {pos: [19, 16], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Gulder", unit_id: 190, level: 0}
+          - {pos: [22, 21], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Vacuum", unit_id: 192, level: 0}
+          - {pos: [19, 12], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [18, 13], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [20, 13], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [18, 15], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [20, 15], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [18, 21], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [20, 21], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [18, 23], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [20, 23], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [19, 24], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}

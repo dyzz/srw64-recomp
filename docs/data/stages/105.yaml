@@ -1,0 +1,287 @@
+scene: 105
+stage: "54"
+title: {en: "Screaming Space", ja: "絶叫の宇宙", zh: "嘶吼的宇宙"}
+section: "Finale: Muge space, Earth and the final battle"
+page: "https://srw64.dreamquest.club/en/library/stage/105/"
+objectives:
+  - {win: "Ra Cailum reaches Axis", lose: "Ra Cailum destroyed; Gandor destroyed; Axis falls"}
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 111, columns: 50, rows: 40}
+  - {id: 156, columns: 50, rows: 40}
+waves:
+  - name: "Starting units"
+    map: 111
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [47, 14], limit: 15}
+        units:
+          - {pos: [7, 13], side: "enemy", pilot: "Char", pilot_id: 70, unit: "Sazabi", unit_id: 98, level: 5, drop: "Haro", drop_id: 2}
+          - {pos: [14, 19], side: "enemy", pilot: "Quess", pilot_id: 55, unit: "Alpha Azieru", unit_id: 82, level: 2, drop: "Booster", drop_id: 0}
+          - {pos: [14, 9], side: "enemy", pilot: "Gyunei", pilot_id: 66, unit: "Jagd Doga", unit_id: 111, level: 3, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [15, 14], side: "enemy", pilot: "Rezin", pilot_id: 82, unit: "Geara Doga", unit_id: 315, level: 3, drop: "Repair Kit", drop_id: 15}
+          - {pos: [10, 16], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Psycho Gundam Mk-II", unit_id: 96, level: 0}
+          - {pos: [10, 18], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Psycho Gundam Mk-II", unit_id: 96, level: 0}
+          - {pos: [12, 17], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Psycho Gundam Mk-II", unit_id: 96, level: 0}
+          - {pos: [17, 12], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Zeong", unit_id: 99, level: 0}
+          - {pos: [17, 16], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Zeong", unit_id: 99, level: 0}
+          - {pos: [19, 14], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Zeong", unit_id: 99, level: 0}
+          - {pos: [15, 7], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [15, 11], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [17, 9], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [10, 10], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Psycho Gundam Mk-II", unit_id: 96, level: 0}
+          - {pos: [10, 12], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Psycho Gundam Mk-II", unit_id: 96, level: 0}
+          - {pos: [12, 11], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Psycho Gundam Mk-II", unit_id: 96, level: 0}
+          - {pos: [15, 17], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Jagd Doga", unit_id: 111, level: 0}
+          - {pos: [15, 21], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Jagd Doga", unit_id: 111, level: 0}
+          - {pos: [17, 19], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Jagd Doga", unit_id: 111, level: 0}
+          - {pos: [19, 8], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [19, 10], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [21, 9], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [19, 18], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [19, 20], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [21, 19], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [47, 14], side: "ally", pilot: "Bright", pilot_id: 46, unit: "La Vie en Rose", unit_id: 70, level: 0}
+          - {pos: [47, 12], side: "ally", pilot: "Dr. Hazuki", pilot_id: 253, unit: "Gandor", unit_id: 222, level: 0}
+          - {pos: [41, 14], side: "ally", pilot: "Amuro", pilot_id: 262, unit: "Nu Gundam", unit_id: 50, level: 0}
+      - condition: "You took the Independence Army route"
+        units:
+          - {pos: [7, 15], side: "enemy", pilot: "Milliardo", pilot_id: 96, unit: "Tallgeese III", unit_id: 136, level: 4, drop: "Shuffle Crest", drop_id: 7}
+      - condition: "You took the OZ route"
+        units:
+          - {pos: [7, 15], side: "enemy", pilot: "Gato", pilot_id: 52, unit: "Neue Ziel", unit_id: 79, level: 4, drop: "Shuffle Crest", drop_id: 7}
+  - name: "Reinforcements 1"
+    map: 111
+    triggers:
+      - text: "Bright enters the marked area"
+        kind: "reach"
+        pilot: "Bright"
+        pilot_id: 46
+        units_needed: 0
+        area: {pos: [14, 13], size: [3, 2]}
+        condition: "Before the player phase of turn 2 starts"
+      - text: "Bright enters the marked area"
+        kind: "reach"
+        pilot: "Bright"
+        pilot_id: 46
+        units_needed: 0
+        area: {pos: [16, 13], size: [3, 2]}
+        condition: "After the player phase of turn 2 starts"
+      - text: "Bright enters the marked area"
+        kind: "reach"
+        pilot: "Bright"
+        pilot_id: 46
+        units_needed: 0
+        area: {pos: [18, 13], size: [3, 2]}
+        condition: "After the player phase of turn 3 starts"
+      - text: "Bright enters the marked area"
+        kind: "reach"
+        pilot: "Bright"
+        pilot_id: 46
+        units_needed: 0
+        area: {pos: [20, 13], size: [3, 2]}
+        condition: "After the player phase of turn 4 starts"
+      - text: "Bright enters the marked area"
+        kind: "reach"
+        pilot: "Bright"
+        pilot_id: 46
+        units_needed: 0
+        area: {pos: [22, 13], size: [3, 2]}
+        condition: "After the player phase of turn 5 starts"
+      - text: "Bright enters the marked area"
+        kind: "reach"
+        pilot: "Bright"
+        pilot_id: 46
+        units_needed: 0
+        area: {pos: [24, 13], size: [3, 2]}
+        condition: "After the player phase of turn 6 starts"
+      - text: "Bright enters the marked area"
+        kind: "reach"
+        pilot: "Bright"
+        pilot_id: 46
+        units_needed: 0
+        area: {pos: [26, 13], size: [3, 2]}
+        condition: "After the player phase of turn 7 starts"
+      - text: "Bright enters the marked area"
+        kind: "reach"
+        pilot: "Bright"
+        pilot_id: 46
+        units_needed: 0
+        area: {pos: [30, 13], size: [3, 2]}
+        condition: "After the player phase of turn 9 starts"
+      - text: "Bright enters the marked area"
+        kind: "reach"
+        pilot: "Bright"
+        pilot_id: 46
+        units_needed: 0
+        area: {pos: [32, 13], size: [2, 2]}
+        condition: "After the player phase of turn 10 starts"
+    groups:
+      - units:
+          - {pos: [21, 13], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 311, unit: "Big Zam", unit_id: 108, level: 1}
+          - {pos: [21, 15], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 311, unit: "Big Zam", unit_id: 108, level: 1}
+          - {pos: [23, 14], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 311, unit: "Big Zam", unit_id: 108, level: 1}
+  - name: "Reinforcements 2"
+    map: 156
+    triggers:
+      - text: "The player phase 2 turns after Bright enters the marked area"
+        kind: "reach"
+        pilot: "Bright"
+        pilot_id: 46
+        units_needed: 0
+        area: {pos: [14, 13], size: [3, 2]}
+        delay: {turns: 2, phase: "player"}
+        condition: "Before the player phase of turn 2 starts"
+      - text: "The player phase 2 turns after Bright enters the marked area"
+        kind: "reach"
+        pilot: "Bright"
+        pilot_id: 46
+        units_needed: 0
+        area: {pos: [16, 13], size: [3, 2]}
+        delay: {turns: 2, phase: "player"}
+        condition: "After the player phase of turn 2 starts"
+      - text: "The player phase 2 turns after Bright enters the marked area"
+        kind: "reach"
+        pilot: "Bright"
+        pilot_id: 46
+        units_needed: 0
+        area: {pos: [18, 13], size: [3, 2]}
+        delay: {turns: 2, phase: "player"}
+        condition: "After the player phase of turn 3 starts"
+      - text: "The player phase 2 turns after Bright enters the marked area"
+        kind: "reach"
+        pilot: "Bright"
+        pilot_id: 46
+        units_needed: 0
+        area: {pos: [20, 13], size: [3, 2]}
+        delay: {turns: 2, phase: "player"}
+        condition: "After the player phase of turn 4 starts"
+      - text: "The player phase 2 turns after Bright enters the marked area"
+        kind: "reach"
+        pilot: "Bright"
+        pilot_id: 46
+        units_needed: 0
+        area: {pos: [22, 13], size: [3, 2]}
+        delay: {turns: 2, phase: "player"}
+        condition: "After the player phase of turn 5 starts"
+      - text: "The player phase 2 turns after Bright enters the marked area"
+        kind: "reach"
+        pilot: "Bright"
+        pilot_id: 46
+        units_needed: 0
+        area: {pos: [24, 13], size: [3, 2]}
+        delay: {turns: 2, phase: "player"}
+        condition: "After the player phase of turn 6 starts"
+      - text: "The player phase 2 turns after Bright enters the marked area"
+        kind: "reach"
+        pilot: "Bright"
+        pilot_id: 46
+        units_needed: 0
+        area: {pos: [26, 13], size: [3, 2]}
+        delay: {turns: 2, phase: "player"}
+        condition: "After the player phase of turn 7 starts"
+      - text: "The player phase 2 turns after Bright enters the marked area"
+        kind: "reach"
+        pilot: "Bright"
+        pilot_id: 46
+        units_needed: 0
+        area: {pos: [30, 13], size: [3, 2]}
+        delay: {turns: 2, phase: "player"}
+        condition: "After the player phase of turn 9 starts"
+      - text: "The player phase 2 turns after Bright enters the marked area"
+        kind: "reach"
+        pilot: "Bright"
+        pilot_id: 46
+        units_needed: 0
+        area: {pos: [32, 13], size: [2, 2]}
+        delay: {turns: 2, phase: "player"}
+        condition: "After the player phase of turn 10 starts"
+    groups:
+      - units:
+          - {pos: [28, 13], side: "ally", pilot: "Bright", pilot_id: 46, unit: "La Vie en Rose", unit_id: 70, level: 0}
+  - name: "Story scene"
+    map: 156
+    triggers:
+      - text: "The player phase 2 turns after Bright enters the marked area"
+        kind: "reach"
+        pilot: "Bright"
+        pilot_id: 46
+        units_needed: 0
+        area: {pos: [14, 13], size: [3, 2]}
+        delay: {turns: 2, phase: "player"}
+        condition: "Before the player phase of turn 2 starts and after Char is shot down or retreats and Amuro is on the map"
+      - text: "The player phase 2 turns after Bright enters the marked area"
+        kind: "reach"
+        pilot: "Bright"
+        pilot_id: 46
+        units_needed: 0
+        area: {pos: [16, 13], size: [3, 2]}
+        delay: {turns: 2, phase: "player"}
+        condition: "After the player phase of turn 2 starts and after Char is shot down or retreats and Amuro is on the map"
+      - text: "The player phase 2 turns after Bright enters the marked area"
+        kind: "reach"
+        pilot: "Bright"
+        pilot_id: 46
+        units_needed: 0
+        area: {pos: [18, 13], size: [3, 2]}
+        delay: {turns: 2, phase: "player"}
+        condition: "After the player phase of turn 3 starts and after Char is shot down or retreats and Amuro is on the map"
+      - text: "The player phase 2 turns after Bright enters the marked area"
+        kind: "reach"
+        pilot: "Bright"
+        pilot_id: 46
+        units_needed: 0
+        area: {pos: [20, 13], size: [3, 2]}
+        delay: {turns: 2, phase: "player"}
+        condition: "After Char is shot down or retreats and after the player phase of turn 4 starts and Amuro is on the map"
+      - text: "The player phase 2 turns after Bright enters the marked area"
+        kind: "reach"
+        pilot: "Bright"
+        pilot_id: 46
+        units_needed: 0
+        area: {pos: [22, 13], size: [3, 2]}
+        delay: {turns: 2, phase: "player"}
+        condition: "After Char is shot down or retreats and after the player phase of turn 5 starts and Amuro is on the map"
+      - text: "The player phase 2 turns after Bright enters the marked area"
+        kind: "reach"
+        pilot: "Bright"
+        pilot_id: 46
+        units_needed: 0
+        area: {pos: [24, 13], size: [3, 2]}
+        delay: {turns: 2, phase: "player"}
+        condition: "After Char is shot down or retreats and after the player phase of turn 6 starts and Amuro is on the map"
+      - text: "The player phase 2 turns after Bright enters the marked area"
+        kind: "reach"
+        pilot: "Bright"
+        pilot_id: 46
+        units_needed: 0
+        area: {pos: [26, 13], size: [3, 2]}
+        delay: {turns: 2, phase: "player"}
+        condition: "After Char is shot down or retreats and after the player phase of turn 7 starts and Amuro is on the map"
+      - text: "The player phase 2 turns after Bright enters the marked area"
+        kind: "reach"
+        pilot: "Bright"
+        pilot_id: 46
+        units_needed: 0
+        area: {pos: [30, 13], size: [3, 2]}
+        delay: {turns: 2, phase: "player"}
+        condition: "After Char is shot down or retreats and after the player phase of turn 9 starts and Amuro is on the map"
+      - text: "The player phase 2 turns after Bright enters the marked area"
+        kind: "reach"
+        pilot: "Bright"
+        pilot_id: 46
+        units_needed: 0
+        area: {pos: [32, 13], size: [2, 2]}
+        delay: {turns: 2, phase: "player"}
+        condition: "After Char is shot down or retreats and after the player phase of turn 10 starts and Amuro is on the map"
+    groups:
+      - units:
+          - {pos: [41, 12], side: "third", pilot: "Specials", pilot_id: 289, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [41, 14], side: "third", pilot: "Specials", pilot_id: 307, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [42, 11], side: "third", pilot: "Specials", pilot_id: 308, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [42, 15], side: "third", pilot: "Axis Soldier", pilot_id: 309, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [43, 10], side: "third", pilot: "Axis Soldier", pilot_id: 310, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [43, 16], side: "third", pilot: "AI", pilot_id: 313, unit: "Taurus", unit_id: 142, level: 0}

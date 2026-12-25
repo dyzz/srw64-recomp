@@ -1,0 +1,103 @@
+scene: 31
+stage: "21"
+title: {en: "Farewell, Warrior", ja: "さらば戦士よ", zh: "永别了，战士"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/31/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 16, columns: 45, rows: 37}
+waves:
+  - name: "Starting units"
+    map: 16
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [12, 19], battleship: true, limit: 0}
+          - {pos: [12, 19], limit: 15}
+        units:
+          - {pos: [37, 31], side: "enemy", pilot: "Helmut", pilot_id: 176, unit: "Muge Battleship", unit_id: 240, level: 2, drop: "Anti-Beam Coating", drop_id: 16}
+          - {pos: [39, 29], side: "enemy", pilot: "Drake", pilot_id: 190, unit: "Will-Wips", unit_id: 251, level: 1, drop: "Mega Booster", drop_id: 1}
+          - {pos: [35, 27], side: "enemy", pilot: "Allen", pilot_id: 187, unit: "Leprechaun", unit_id: 258, level: 3}
+          - {pos: [37, 27], side: "enemy", pilot: "Jeril", pilot_id: 188, unit: "Leprechaun", unit_id: 258, level: 3}
+          - {pos: [35, 29], side: "enemy", pilot: "Fei", pilot_id: 192, unit: "Leprechaun", unit_id: 258, level: 3}
+          - {pos: [31, 31], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Bastole", unit_id: 250, level: 0}
+          - {pos: [33, 29], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Bastole", unit_id: 250, level: 0}
+          - {pos: [37, 25], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Bastole", unit_id: 250, level: 0}
+          - {pos: [39, 23], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Bastole", unit_id: 250, level: 0}
+          - {pos: [29, 27], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [31, 25], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [33, 23], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [35, 21], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Drumlo", unit_id: 255, level: 0}
+          - {pos: [27, 32], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [29, 30], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [38, 21], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [40, 19], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [37, 29], side: "enemy", pilot: "Black Knight", pilot_id: 194, unit: "Zwarth", unit_id: 254, level: 4, drop: "Propellant Tank", drop_id: 8}
+  - name: "Reinforcements 1"
+    map: 16
+    triggers:
+      - text: "Jeril is shot down or retreats"
+        kind: "downed"
+        pilot: "Jeril"
+        pilot_id: 188
+      - text: "Drake is at 50% HP or less"
+        kind: "hp"
+        pilot: "Drake"
+        pilot_id: 190
+        hp_percent: 50
+        condition: "Jeril is on the map"
+      - text: "Helmut is at 50% HP or less"
+        kind: "hp"
+        pilot: "Helmut"
+        pilot_id: 176
+        hp_percent: 50
+        condition: "Jeril is on the map"
+      - text: "Drake is shot down or retreats"
+        kind: "downed"
+        pilot: "Drake"
+        pilot_id: 190
+        condition: "Jeril is on the map"
+      - text: "Helmut is shot down or retreats"
+        kind: "downed"
+        pilot: "Helmut"
+        pilot_id: 176
+        condition: "Jeril is on the map"
+    groups:
+      - units:
+          - {next_to: "Jeril", next_to_id: 188, side: "enemy", pilot: "Jeril", pilot_id: 188, unit: "Hyper Leprechaun", unit_id: 350, level: 3, drop: "Repair Kit", drop_id: 15}
+  - name: "Reinforcements 2"
+    map: 16
+    triggers:
+      - text: "All enemies are down"
+        kind: "cleared"
+    groups:
+      - units:
+          - {pos: [4, 10], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gaplant", unit_id: 89, level: 2}
+          - {pos: [6, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gaplant", unit_id: 89, level: 2}
+          - {pos: [6, 10], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gaplant", unit_id: 89, level: 2}
+          - {pos: [7, 7], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [9, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [9, 7], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [2, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [4, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [4, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [5, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [7, 3], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [7, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [13, 3], side: "enemy", pilot: "Zechs", pilot_id: 101, unit: "Tallgeese", unit_id: 135, level: 3}
+          - {pos: [15, 3], side: "enemy", pilot: "Noin", pilot_id: 97, unit: "Aries", unit_id: 319, level: 2}
+          - {pos: [34, 8], side: "enemy", pilot: "Avie-Lu", pilot_id: 34, unit: "Avieslelm", unit_id: 40, level: 0, drop: "Apogee Motor", drop_id: 6}
+  - name: "Story scene"
+    map: 16
+    triggers:
+      - text: "Avie-Lu is shot down or retreats"
+        kind: "downed"
+        pilot: "Avie-Lu"
+        pilot_id: 34
+    groups:
+      - units:
+          - {next_to: "Avie-Lu", next_to_id: 34, side: "enemy", pilot: "Avie-Lu", pilot_id: 34, unit: "Avieslelm", unit_id: 40, level: 0}
+          - {next_to: "your battleship", next_to_id: 21, side: "ally", pilot: "Ryoma", pilot_id: 124, unit: "Getter-1", unit_id: 171, level: 0}

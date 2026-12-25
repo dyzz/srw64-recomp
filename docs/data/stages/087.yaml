@@ -1,0 +1,72 @@
+scene: 87
+stage: "47"
+title: {en: "Ambition", ja: "野心", zh: "野心"}
+section: "Second half: the OZ line (including with Treize) and the Independence Army line (including fighting alone)"
+page: "https://srw64.dreamquest.club/en/library/stage/87/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 98, columns: 55, rows: 44}
+waves:
+  - name: "Starting units"
+    map: 98
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [9, 27], battleship: true, limit: 0}
+          - {pos: [9, 27], limit: 15}
+        units:
+          - {pos: [9, 33], side: "ally", pilot: "Emary", pilot_id: 37, unit: "La Vie en Rose", unit_id: 70, level: 0}
+          - {pos: [47, 7], side: "enemy", pilot: "Gato", pilot_id: 52, unit: "Neue Ziel", unit_id: 79, level: 3, drop: "Hybrid Armor", drop_id: 12}
+          - {pos: [48, 9], side: "enemy", pilot: "Mashymre", pilot_id: 58, unit: "Zaku III Custom", unit_id: 78, level: 2, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [45, 6], side: "enemy", pilot: "Chara", pilot_id: 65, unit: "Geymalk", unit_id: 94, level: 2, drop: "Repair Kit", drop_id: 15}
+          - {pos: [45, 9], side: "enemy", pilot: "Illia", pilot_id: 61, unit: "ReGelgu", unit_id: 112, level: 1}
+          - {pos: [43, 11], side: "enemy", pilot: "Pampa", pilot_id: 221, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [43, 9], side: "enemy", pilot: "Wyme", pilot_id: 222, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [45, 11], side: "enemy", pilot: "Beanne", pilot_id: 223, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [37, 8], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Hamma-Hamma", unit_id: 107, level: 0}
+          - {pos: [37, 10], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Hamma-Hamma", unit_id: 107, level: 0}
+          - {pos: [39, 10], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Hamma-Hamma", unit_id: 107, level: 0}
+          - {pos: [39, 13], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Hamma-Hamma", unit_id: 107, level: 0}
+          - {pos: [39, 15], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Hamma-Hamma", unit_id: 107, level: 0}
+          - {pos: [41, 15], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Hamma-Hamma", unit_id: 107, level: 0}
+          - {pos: [44, 15], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Hamma-Hamma", unit_id: 107, level: 0}
+          - {pos: [44, 17], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Hamma-Hamma", unit_id: 107, level: 0}
+          - {pos: [46, 17], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Hamma-Hamma", unit_id: 107, level: 0}
+          - {pos: [28, 6], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "R-Jarja", unit_id: 76, level: 0}
+          - {pos: [29, 8], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "R-Jarja", unit_id: 76, level: 0}
+          - {pos: [30, 6], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "R-Jarja", unit_id: 76, level: 0}
+          - {pos: [36, 16], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "R-Jarja", unit_id: 76, level: 0}
+          - {pos: [36, 18], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "R-Jarja", unit_id: 76, level: 0}
+          - {pos: [38, 18], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "R-Jarja", unit_id: 76, level: 0}
+          - {pos: [46, 25], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "R-Jarja", unit_id: 76, level: 0}
+          - {pos: [48, 24], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "R-Jarja", unit_id: 76, level: 0}
+          - {pos: [48, 26], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "R-Jarja", unit_id: 76, level: 0}
+          - {pos: [7, 9], side: "third", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [9, 7], side: "third", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [9, 9], side: "third", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [11, 5], side: "third", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [13, 3], side: "third", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [13, 5], side: "third", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+  - name: "Reinforcements 1"
+    map: 98
+    triggers:
+      - text: "Start of the player phase, turn 6"
+        kind: "turn"
+        turn: 6
+        phase: "player"
+      - text: "12 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 12
+    groups:
+      - units:
+          - {pos: [12, 8], side: "third", pilot: "Ple-Two", pilot_id: 57, unit: "Quin Mantha", unit_id: 92, level: 1, drop: "Magnetic Coating", drop_id: 5}
+          - {pos: [7, 9], side: "third", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [9, 7], side: "third", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [9, 9], side: "third", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [11, 5], side: "third", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [13, 3], side: "third", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [13, 5], side: "third", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}

@@ -1,0 +1,101 @@
+scene: 52
+stage: "28"
+title: {en: "The Nightmare Returns", ja: "再び訪れた悪夢", zh: "再度来临的噩梦"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/52/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 50, columns: 46, rows: 43}
+waves:
+  - name: "Starting units"
+    map: 50
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [31, 11], side: "ally", pilot: "Takeru", pilot_id: 138, unit: "Gaia", unit_id: 185, level: 0}
+          - {pos: [30, 12], side: "enemy", pilot: "Baren", pilot_id: 142, unit: "Vacuum", unit_id: 192, level: 1}
+  - name: "Reinforcements 1"
+    map: 50
+    triggers:
+      - text: "Baren is shot down or retreats"
+        kind: "downed"
+        pilot: "Baren"
+        pilot_id: 142
+    groups:
+      - your_units:
+          - {pos: [27, 10], battleship: true, limit: 0}
+          - {pos: [27, 10], limit: 15}
+        units:
+          - {pos: [5, 18], side: "enemy", pilot: "Blacky", pilot_id: 119, unit: "Mother Barn", unit_id: 169, level: 1, drop: "Booster", drop_id: 0}
+          - {pos: [9, 18], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [8, 20], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [8, 16], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [7, 18], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [6, 21], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [6, 15], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [11, 27], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Saucer Beast Gilgil", unit_id: 166, level: 1}
+          - {pos: [11, 29], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Saucer Beast Gosgos", unit_id: 168, level: 1}
+          - {pos: [12, 26], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [13, 27], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [14, 28], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [13, 29], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [12, 30], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [6, 6], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Barbara", unit_id: 193, level: 1}
+          - {pos: [6, 8], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Gulder", unit_id: 190, level: 1}
+          - {pos: [7, 5], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [8, 6], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [9, 7], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [8, 8], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [7, 9], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+  - name: "Reinforcements 2"
+    map: 50
+    triggers:
+      - text: "Blacky is shot down or retreats"
+        kind: "downed"
+        pilot: "Blacky"
+        pilot_id: 119
+    groups:
+      - units:
+          - {pos: [42, 22], side: "third", pilot: "Alex", pilot_id: 99, unit: "Taurus", unit_id: 142, level: 2}
+          - {pos: [43, 20], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [41, 21], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [40, 23], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [41, 19], side: "third", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [39, 19], side: "third", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [39, 21], side: "third", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [34, 28], side: "third", pilot: "Mueller", pilot_id: 105, unit: "Taurus", unit_id: 142, level: 2}
+          - {pos: [37, 28], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [34, 26], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [31, 28], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [36, 26], side: "third", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [34, 24], side: "third", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [32, 26], side: "third", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+  - name: "Reinforcements 3"
+    map: 50
+    triggers:
+      - text: "8 or fewer third-force units are left"
+        kind: "remaining"
+        side: "third"
+        units_left: 8
+        condition: "After Reinforcements 2 has arrived"
+    groups:
+      - units:
+          - {pos: [15, 30], side: "third", pilot: "Scirocco", pilot_id: 73, unit: "Messala", unit_id: 110, level: 4, drop: "Hybrid Armor", drop_id: 12}
+          - {pos: [15, 32], side: "third", pilot: "Jerid", pilot_id: 69, unit: "Gabthley", unit_id: 87, level: 2, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [13, 30], side: "third", pilot: "Mouar", pilot_id: 77, unit: "Gabthley", unit_id: 87, level: 2, drop: "Repair Kit", drop_id: 15}
+          - {pos: [13, 32], side: "third", pilot: "Specials", pilot_id: 307, unit: "Alexandria", unit_id: 85, level: 0}
+          - {pos: [18, 31], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [19, 32], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [27, 32], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [14, 27], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [13, 28], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [13, 26], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [19, 29], side: "third", pilot: "Specials", pilot_id: 289, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [20, 30], side: "third", pilot: "Specials", pilot_id: 289, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [17, 30], side: "third", pilot: "Specials", pilot_id: 289, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [16, 26], side: "third", pilot: "Specials", pilot_id: 289, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [15, 28], side: "third", pilot: "Specials", pilot_id: 289, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [15, 25], side: "third", pilot: "Specials", pilot_id: 289, unit: "Taurus", unit_id: 142, level: 0}

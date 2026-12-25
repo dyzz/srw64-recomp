@@ -1,0 +1,84 @@
+scene: 7
+stage: "5"
+title: {en: "The Day the Shooting Star Fell", ja: "流星が落ちた日", zh: "流星坠落之日"}
+section: "Stages 1–6: the four protagonists and Real / Super"
+page: "https://srw64.dreamquest.club/en/library/stage/7/"
+objectives:
+  - {win: "Defeat all enemies", lose: "All allies defeated"}
+maps:
+  - {id: 27, columns: 35, rows: 34}
+  - {id: 65, columns: 20, rows: 15}
+waves:
+  - name: "Starting units"
+    map: 27
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [19, 13], side: "enemy", pilot: "Specials", pilot_id: 305, unit: "Tragos", unit_id: 144, level: 0}
+          - {pos: [21, 11], side: "enemy", pilot: "Specials", pilot_id: 305, unit: "Tragos", unit_id: 144, level: 0}
+          - {pos: [23, 13], side: "enemy", pilot: "Specials", pilot_id: 305, unit: "Tragos", unit_id: 144, level: 0}
+          - {pos: [13, 12], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [14, 13], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [15, 12], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [18, 15], side: "enemy", pilot: "Specials", pilot_id: 305, unit: "Zaku II", unit_id: 97, level: 0}
+          - {pos: [22, 15], side: "enemy", pilot: "Specials", pilot_id: 305, unit: "Zaku II", unit_id: 97, level: 0}
+          - {pos: [18, 11], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [23, 11], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [20, 18], side: "friend", pilot: "Quatre", pilot_id: 89, unit: "Gundam Sandrock", unit_id: 124, level: 5}
+          - {pos: [21, 19], side: "friend", pilot: "Rasid", pilot_id: 87, unit: "Maganac", unit_id: 139, level: 2}
+          - {pos: [17, 19], side: "friend", pilot: "Maganac Soldier", pilot_id: 290, unit: "Maganac", unit_id: 138, level: 1}
+          - {pos: [19, 19], side: "friend", pilot: "Maganac Soldier", pilot_id: 290, unit: "Maganac", unit_id: 138, level: 1}
+          - {pos: [23, 19], side: "friend", pilot: "Maganac Soldier", pilot_id: 290, unit: "Maganac", unit_id: 138, level: 1}
+      - heroes: ["brad"]
+        condition: "Hero: Brad"
+        your_units:
+          - {pos: [13, 26], limit: 15}
+      - heroes: ["manami"]
+        condition: "Hero: Manami"
+        your_units:
+          - {pos: [14, 25], limit: 15}
+  - name: "Reinforcements 1"
+    map: 27
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+    groups:
+      - units:
+          - {pos: [17, 8], side: "enemy", pilot: "Gaia", pilot_id: 63, unit: "Dreissen", unit_id: 102, level: 3, drop: "Magnetic Coating", drop_id: 5}
+          - {pos: [16, 7], side: "enemy", pilot: "Ortega", pilot_id: 62, unit: "Dreissen", unit_id: 102, level: 3}
+          - {pos: [18, 7], side: "enemy", pilot: "Mash", pilot_id: 78, unit: "Dreissen", unit_id: 102, level: 3}
+          - {pos: [25, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [25, 9], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [28, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [23, 9], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [26, 11], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [22, 7], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [28, 11], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+  - name: "Story scene"
+    map: 65
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - heroes: ["brad"]
+        condition: "Hero: Brad"
+        units:
+          - {pos: [13, 5], side: "ally", pilot: "Banjo", pilot_id: 165, unit: "Daitarn 3", unit_id: 216, level: 0}
+          - {pos: [11, 5], side: "ally", pilot: "Brad", pilot_id: 27, unit: "Earthgain", unit_id: 34, level: 0}
+          - {pos: [13, 10], side: "ally", pilot: "Kurtz", pilot_id: 31, unit: "Virose", unit_id: 35, level: 0}
+          - {pos: [14, 6], side: "ally", pilot: "Koji", pilot_id: 196, unit: "Mazinger Z", unit_id: 262, level: 0}
+          - {pos: [14, 8], side: "ally", pilot: "Sayaka", pilot_id: 197, unit: "Aphrodite A", unit_id: 259, level: 0}
+          - {pos: [9, 4], side: "ally", pilot: "Roux", pilot_id: 50, unit: "Jegan", unit_id: 59, level: 0}
+      - heroes: ["manami"]
+        condition: "Hero: Manami"
+        units:
+          - {pos: [11, 6], side: "ally", pilot: "Manami", pilot_id: 28, unit: "Simurgh", unit_id: 36, level: 0}
+          - {pos: [13, 5], side: "ally", pilot: "Banjo", pilot_id: 165, unit: "Daitarn 3", unit_id: 216, level: 0}
+          - {pos: [11, 8], side: "ally", pilot: "Simone", pilot_id: 204, unit: "Doll", unit_id: 339, level: 0}
+          - {pos: [14, 6], side: "ally", pilot: "Koji", pilot_id: 196, unit: "Mazinger Z", unit_id: 262, level: 0}
+          - {pos: [14, 8], side: "ally", pilot: "Sayaka", pilot_id: 197, unit: "Aphrodite A", unit_id: 259, level: 0}
+          - {pos: [9, 4], side: "ally", pilot: "Roux", pilot_id: 50, unit: "Jegan", unit_id: 59, level: 0}

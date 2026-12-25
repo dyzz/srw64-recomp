@@ -1,0 +1,89 @@
+scene: 24
+stage: "14"
+title: {en: "Shock at Victoria", ja: "衝撃のビクトリア", zh: "震撼的维多利亚"}
+section: "Common route: from Blade of Anguish to Operation Daybreak"
+page: "https://srw64.dreamquest.club/en/library/stage/24/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Albion destroyed"}
+maps:
+  - {id: 8, columns: 44, rows: 38}
+waves:
+  - name: "Starting units"
+    map: 8
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [23, 6], battleship: true, limit: 0}
+          - {pos: [23, 6], limit: 15}
+        units:
+          - {pos: [36, 19], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [36, 21], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [36, 23], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [41, 21], side: "enemy", pilot: "Bask", pilot_id: 72, unit: "Alexandria", unit_id: 85, level: 0, drop: "Shuffle Crest", drop_id: 7}
+          - {pos: [39, 21], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gaplant", unit_id: 89, level: 2}
+          - {pos: [41, 19], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gaplant", unit_id: 89, level: 2}
+          - {pos: [41, 23], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gaplant", unit_id: 89, level: 2}
+          - {pos: [37, 11], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [37, 14], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [40, 11], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [33, 10], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [35, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [35, 10], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [39, 13], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Tragos", unit_id: 144, level: 0}
+          - {pos: [39, 16], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Tragos", unit_id: 144, level: 0}
+          - {pos: [39, 19], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Tragos", unit_id: 144, level: 0}
+  - name: "Reinforcements 1"
+    map: 8
+    triggers:
+      - text: "Start of the player phase, turn 5"
+        kind: "turn"
+        turn: 5
+        phase: "player"
+      - text: "8 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 8
+    groups:
+      - units:
+          - {pos: [6, 3], side: "enemy", pilot: "Zechs", pilot_id: 101, unit: "Tallgeese", unit_id: 135, level: 3, drop: "Booster", drop_id: 0}
+          - {pos: [7, 4], side: "enemy", pilot: "Lila", pilot_id: 80, unit: "Gaplant", unit_id: 89, level: 3}
+          - {pos: [8, 2], side: "enemy", pilot: "Jerid", pilot_id: 69, unit: "Gaplant", unit_id: 89, level: 2}
+          - {pos: [5, 5], side: "enemy", pilot: "Kacricon", pilot_id: 64, unit: "Gaplant", unit_id: 89, level: 2}
+          - {pos: [6, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [9, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [11, 3], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 1}
+          - {pos: [6, 10], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [8, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [8, 10], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [11, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [13, 3], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [13, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+  - name: "Reinforcements 2"
+    map: 8
+    triggers:
+      - text: "10 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 10
+        condition: "After Reinforcements 1 has arrived"
+    groups:
+      - units:
+          - {pos: [41, 30], side: "enemy", pilot: "Aina", pilot_id: 51, unit: "Apsaras II", unit_id: 84, level: 0, drop: "High-Fidelity Radar", drop_id: 10}
+          - {pos: [38, 27], side: "enemy", pilot: "Specials", pilot_id: 306, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [38, 30], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [41, 27], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+  - name: "Reinforcements 3"
+    map: 8
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+        condition: "After Reinforcements 1 has arrived"
+    groups:
+      - units:
+          - {pos: [27, 32], side: "enemy", pilot: "Tekkoki", pilot_id: 129, unit: "Mecha Tekkoki", unit_id: 182, level: 3, drop: "Hybrid Armor", drop_id: 12}
+          - {pos: [24, 30], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 0}
+          - {pos: [30, 30], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 0}

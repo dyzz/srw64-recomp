@@ -1,0 +1,101 @@
+scene: 28
+stage: "18"
+title: {en: "Reunion with My Master", ja: "再会、我が師よ", zh: "重逢，我的师父"}
+section: "Common route: from Blade of Anguish to Operation Daybreak"
+page: "https://srw64.dreamquest.club/en/library/stage/28/"
+objectives:
+  - {win: "Defeat all enemies", lose: "All allies defeated"}
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 14, columns: 42, rows: 38}
+waves:
+  - name: "Starting units"
+    map: 14
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [12, 15], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [17, 14], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [18, 13], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [18, 15], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [2, 4], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [4, 2], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [4, 4], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [28, 4], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [29, 5], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [30, 4], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [16, 2], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [17, 4], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [18, 2], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [37, 3], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [37, 5], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [39, 5], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [17, 29], side: "ally", pilot: "Domon", pilot_id: 4, unit: "Shining Gundam", unit_id: 3, level: 0}
+          - {pos: [15, 28], side: "ally", pilot: "Heero", pilot_id: 95, unit: "Wing Gundam", unit_id: 117, level: 0}
+          - {pos: [19, 28], side: "ally", pilot: "Duo", pilot_id: 92, unit: "Gundam Deathscythe", unit_id: 127, level: 0}
+          - {pos: [20, 29], side: "ally", pilot: "Trowa", pilot_id: 93, unit: "Gundam Heavyarms", unit_id: 130, level: 0}
+          - {pos: [14, 29], side: "ally", pilot: "Wufei", pilot_id: 91, unit: "Shenlong Gundam", unit_id: 133, level: 0}
+          - {pos: [19, 30], side: "ally", pilot: "Eiji", pilot_id: 201, unit: "Layzner", unit_id: 273, level: 0}
+          - {pos: [17, 31], side: "ally", pilot: "Quatre", pilot_id: 89, unit: "Gundam Sandrock", unit_id: 124, level: 0}
+      - heroes: ["ark"]
+        condition: "Hero: Ark"
+        units:
+          - {pos: [15, 30], side: "ally", pilot: "Ark", pilot_id: 25, unit: "Soldifar", unit_id: 30, level: 0}
+      - heroes: ["selain"]
+        condition: "Hero: Selain"
+        units:
+          - {pos: [15, 30], side: "ally", pilot: "Selain", pilot_id: 26, unit: "Svanheld", unit_id: 32, level: 0}
+      - heroes: ["brad"]
+        condition: "Hero: Brad"
+        units:
+          - {pos: [15, 30], side: "ally", pilot: "Brad", pilot_id: 27, unit: "Earthgain", unit_id: 34, level: 0}
+      - heroes: ["manami"]
+        condition: "Hero: Manami"
+        units:
+          - {pos: [15, 30], side: "ally", pilot: "Manami", pilot_id: 28, unit: "Simurgh", unit_id: 36, level: 0}
+  - name: "Reinforcements 1"
+    map: 14
+    triggers:
+      - text: "8 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 8
+    groups:
+      - your_units:
+          - {pos: [36, 32], battleship: true, limit: 0}
+          - {pos: [36, 32], limit: 15}
+  - name: "Reinforcements 2"
+    map: 14
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+        condition: "After Reinforcements 1 has arrived"
+    groups:
+      - units:
+          - {pos: [4, 4], side: "enemy", pilot: "Le Cain", pilot_id: 217, unit: "Zakarl", unit_id: 278, level: 4, drop: "Minovsky Craft", drop_id: 9}
+          - {pos: [39, 2], side: "enemy", pilot: "Gosterro", pilot_id: 218, unit: "Daljan", unit_id: 293, level: 2, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [37, 2], side: "enemy", pilot: "Borne", pilot_id: 215, unit: "Eldarl", unit_id: 276, level: 2}
+          - {pos: [37, 4], side: "enemy", pilot: "Mangelo", pilot_id: 216, unit: "Gasshalan", unit_id: 277, level: 2}
+          - {pos: [39, 4], side: "enemy", pilot: "Getty", pilot_id: 213, unit: "Dankof", unit_id: 282, level: 2}
+          - {pos: [2, 7], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Slomco", unit_id: 280, level: 1}
+          - {pos: [2, 9], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Slomco", unit_id: 280, level: 1}
+          - {pos: [4, 7], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Slomco", unit_id: 280, level: 1}
+          - {pos: [7, 2], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Slomco", unit_id: 280, level: 1}
+          - {pos: [9, 2], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Slomco", unit_id: 280, level: 1}
+          - {pos: [7, 4], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Slomco", unit_id: 280, level: 1}
+          - {pos: [5, 9], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Bullgrenn", unit_id: 285, level: 0}
+          - {pos: [5, 11], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Bullgrenn", unit_id: 285, level: 0}
+          - {pos: [7, 9], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Bullgrenn", unit_id: 285, level: 0}
+          - {pos: [9, 5], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Bullgrenn", unit_id: 285, level: 0}
+          - {pos: [9, 7], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Bullgrenn", unit_id: 285, level: 0}
+          - {pos: [11, 5], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Bullgrenn", unit_id: 285, level: 0}
+          - {pos: [32, 4], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [33, 2], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [34, 4], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [37, 7], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [37, 9], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [39, 8], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}

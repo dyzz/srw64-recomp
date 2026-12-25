@@ -1,0 +1,55 @@
+scene: 3
+stage: "1"
+title: {en: "Amid the Gunsmoke", ja: "硝煙の中で", zh: "硝烟之中"}
+section: "Stages 1–6: the four protagonists and Real / Super"
+page: "https://srw64.dreamquest.club/en/library/stage/3/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Protagonist's unit destroyed"}
+maps:
+  - {id: 0, columns: 38, rows: 32}
+waves:
+  - name: "Starting units"
+    map: 0
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [2, 18], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [6, 17], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [10, 16], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [14, 17], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Skullgunner", unit_id: 279, level: 0}
+          - {pos: [18, 18], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Skullgunner", unit_id: 279, level: 0}
+          - {pos: [20, 21], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Skullgunner", unit_id: 279, level: 0}
+          - {pos: [21, 25], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [20, 29], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Small Fighter", unit_id: 239, level: 0}
+          - {pos: [8, 25], side: "ally", pilot: "Selain", pilot_id: 26, unit: "Svanheld", unit_id: 32, level: 0}
+  - name: "Reinforcements 1"
+    map: 0
+    triggers:
+      - text: "5 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 5
+    groups:
+      - units:
+          - {pos: [33, 23], side: "enemy", pilot: "Rish", pilot_id: 30, unit: "Sigroon", unit_id: 328, level: 3, drop: "Magnetic Coating", drop_id: 5}
+          - {pos: [31, 22], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Tragos", unit_id: 144, level: 0}
+          - {pos: [31, 24], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Tragos", unit_id: 144, level: 0}
+          - {pos: [29, 23], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Tragos", unit_id: 144, level: 0}
+          - {pos: [25, 23], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Zaku II", unit_id: 97, level: 0}
+          - {pos: [27, 21], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Zaku II", unit_id: 97, level: 0}
+          - {pos: [27, 25], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Zaku II", unit_id: 97, level: 0}
+  - name: "Reinforcements 2"
+    map: 0
+    triggers:
+      - text: "10 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 10
+        condition: "After Reinforcements 1 has arrived"
+    groups:
+      - units:
+          - {pos: [17, 10], side: "ally", pilot: "Quattro", pilot_id: 39, unit: "Schuzrum-Dias", unit_id: 60, level: 4}
+          - {pos: [18, 9], side: "ally", pilot: "Apolly", pilot_id: 236, unit: "Schuzrum-Dias", unit_id: 345, level: 2}
+          - {pos: [16, 9], side: "ally", pilot: "Roberto", pilot_id: 237, unit: "Schuzrum-Dias", unit_id: 346, level: 2}

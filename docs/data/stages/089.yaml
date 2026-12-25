@@ -1,0 +1,63 @@
+scene: 89
+stage: "51"
+title: {en: "Nightmare, Once More", ja: "悪夢、再来", zh: "噩梦，再临"}
+section: "Second half: the OZ line (including with Treize) and the Independence Army line (including fighting alone)"
+page: "https://srw64.dreamquest.club/en/library/stage/89/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 99, columns: 55, rows: 44}
+waves:
+  - name: "Starting units"
+    map: 99
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [15, 37], battleship: true, limit: 0}
+          - {pos: [15, 37], limit: 15}
+        units:
+          - {pos: [45, 6], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Battleship", unit_id: 240, level: 1}
+          - {pos: [45, 9], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Battleship", unit_id: 240, level: 1}
+          - {pos: [48, 9], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Battleship", unit_id: 240, level: 1}
+          - {pos: [40, 8], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 1}
+          - {pos: [42, 7], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 1}
+          - {pos: [43, 9], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 1}
+          - {pos: [45, 11], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [46, 14], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [47, 12], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [40, 11], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [42, 12], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [43, 14], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [36, 10], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [36, 12], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [38, 12], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [42, 16], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [42, 18], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [44, 18], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [47, 7], side: "enemy", pilot: "Gildrome", pilot_id: 173, unit: "Gilbauer", unit_id: 236, level: 3, drop: "Repair Kit", drop_id: 15}
+  - name: "Reinforcements 1"
+    map: 99
+    triggers:
+      - text: "Start of the player phase, turn 5"
+        kind: "turn"
+        turn: 5
+        phase: "player"
+      - text: "8 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 8
+    groups:
+      - units:
+          - {pos: [37, 7], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 1}
+          - {pos: [38, 5], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 1}
+          - {pos: [38, 9], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 1}
+          - {pos: [39, 7], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 1}
+          - {pos: [44, 7], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 1}
+          - {pos: [45, 9], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 1}
+          - {pos: [47, 10], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [45, 16], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [47, 15], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [47, 17], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [49, 16], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}

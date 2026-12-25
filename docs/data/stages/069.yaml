@@ -1,0 +1,96 @@
+scene: 69
+stage: "31"
+title: {en: "Dark Clouds over the Earth Sphere", ja: "地球圏を覆う暗雲", zh: "笼罩地球圈的乌云"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/69/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 45, columns: 38, rows: 44}
+waves:
+  - name: "Starting units"
+    map: 45
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [22, 20], side: "ally", pilot: "Takeru", pilot_id: 138, unit: "Gaia", unit_id: 185, level: 0}
+          - {pos: [20, 18], side: "enemy", pilot: "Baren", pilot_id: 142, unit: "Vacuum", unit_id: 192, level: 0, drop: "Hybrid Armor", drop_id: 12}
+  - name: "Reinforcements 1"
+    map: 45
+    triggers:
+      - text: "Baren is shot down or retreats"
+        kind: "downed"
+        pilot: "Baren"
+        pilot_id: 142
+    groups:
+      - your_units:
+          - {pos: [30, 30], battleship: true, limit: 0}
+          - {pos: [30, 30], limit: 15}
+        units:
+          - {pos: [4, 4], side: "enemy", pilot: "Yazan", pilot_id: 79, unit: "Hambrabi", unit_id: 106, level: 2, drop: "Repair Kit", drop_id: 15}
+          - {pos: [4, 6], side: "enemy", pilot: "Ramsus", pilot_id: 227, unit: "Hambrabi", unit_id: 106, level: 2}
+          - {pos: [6, 4], side: "enemy", pilot: "Dunkel", pilot_id: 228, unit: "Hambrabi", unit_id: 106, level: 2}
+          - {pos: [7, 7], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [5, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [8, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [9, 22], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [10, 25], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [12, 23], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [18, 14], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [16, 15], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [15, 13], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [16, 12], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [18, 12], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [14, 37], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [13, 39], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [11, 38], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [12, 36], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [33, 10], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [34, 12], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [35, 10], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+  - name: "Reinforcements 2"
+    map: 45
+    triggers:
+      - text: "The player phase 2 turns after Baren is shot down or retreats"
+        kind: "downed"
+        pilot: "Baren"
+        pilot_id: 142
+        delay: {turns: 2, phase: "player"}
+      - text: "7 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 7
+        condition: "After Reinforcements 1 has arrived"
+    groups:
+      - heroes: ["selain"]
+        condition: "Hero: Selain"
+        units:
+          - {pos: [10, 39], side: "enemy", pilot: "Rish", pilot_id: 30, unit: "Sigroon", unit_id: 328, level: 2}
+      - heroes: ["manami"]
+        condition: "Hero: Manami and Manami is on the map and you have persuaded Aisha twice before"
+        units:
+          - {pos: [10, 39], side: "ally", pilot: "Aisha", pilot_id: 32, unit: "Elbulls", unit_id: 37, level: 2}
+    side_changes:
+      - {pilot: "Aisha", pilot_id: 32, side: "ally"}
+  - name: "Reinforcements 3"
+    map: 45
+    triggers:
+      - text: "The player phase 4 turns after Baren is shot down or retreats"
+        kind: "downed"
+        pilot: "Baren"
+        pilot_id: 142
+        delay: {turns: 4, phase: "player"}
+      - text: "5 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 5
+        condition: "After Reinforcements 1 has arrived"
+    groups:
+      - units:
+          - {pos: [31, 11], side: "ally", pilot: "Hyoma", pilot_id: 145, unit: "Battle Jet", unit_id: 199, level: 0}
+          - {pos: [33, 12], side: "ally", pilot: "Juzo", pilot_id: 149, unit: "Battle Crasher", unit_id: 197, level: 0}
+          - {pos: [29, 12], side: "ally", pilot: "Daisaku", pilot_id: 146, unit: "Battle Tank", unit_id: 200, level: 0}
+          - {pos: [29, 10], side: "ally", pilot: "Chizuru", pilot_id: 147, unit: "Battle Marine", unit_id: 201, level: 0}
+          - {pos: [33, 10], side: "ally", pilot: "Kosuke", pilot_id: 148, unit: "Battle Craft", unit_id: 198, level: 0}

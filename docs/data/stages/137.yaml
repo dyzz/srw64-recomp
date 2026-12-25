@@ -1,0 +1,168 @@
+scene: 137
+stage: "41"
+title: {en: "Fist of Despair and Sorrow (Part 2)", ja: "絶望と悲しみの拳 （後）", zh: "绝望与悲伤之拳（下）"}
+section: "Second half: the OZ line (including with Treize) and the Independence Army line (including fighting alone)"
+page: "https://srw64.dreamquest.club/en/library/stage/137/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Domon's unit destroyed; ally battleship destroyed"}
+maps:
+  - {id: 56, columns: 54, rows: 50}
+waves:
+  - name: "Starting units"
+    map: 56
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [45, 11], battleship: true, limit: 0}
+          - {pos: [45, 11], limit: 10}
+        units:
+          - {pos: [22, 30], side: "enemy", pilot: "Markiroot", pilot_id: 17, unit: "Zeus Gundam", unit_id: 20, level: 3, drop: "Repair Kit", drop_id: 15}
+          - {pos: [27, 20], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [28, 22], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [26, 22], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [23, 15], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [24, 17], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [22, 17], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [19, 12], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [21, 11], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [17, 11], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [30, 10], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Navy", unit_id: 23, level: 0}
+          - {pos: [32, 7], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Navy", unit_id: 23, level: 0}
+          - {pos: [26, 10], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Navy", unit_id: 23, level: 0}
+          - {pos: [21, 32], side: "enemy", pilot: "Sijima", pilot_id: 16, unit: "Cobra Gundam", unit_id: 19, level: 3, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [33, 31], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [34, 33], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [32, 33], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [26, 29], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [27, 31], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [25, 31], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [25, 40], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [27, 39], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [23, 39], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [46, 38], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Navy", unit_id: 23, level: 0}
+          - {pos: [48, 34], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Navy", unit_id: 23, level: 0}
+          - {pos: [42, 38], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Navy", unit_id: 23, level: 0}
+          - {pos: [39, 19], side: "ally", pilot: "Domon", pilot_id: 4, unit: "God Gundam", unit_id: 1, level: 0}
+          - {pos: [38, 18], side: "ally", pilot: "Rain", pilot_id: 7, unit: "Rising Gundam", unit_id: 8, level: 0}
+          - {pos: [40, 18], side: "ally", pilot: "Schwarz", pilot_id: 3, unit: "Gundam Spiegel", unit_id: 0, level: 0}
+          - {pos: [41, 19], side: "ally", pilot: "Chibodee", pilot_id: 13, unit: "Gundam Maxter", unit_id: 9, level: 0}
+          - {pos: [40, 20], side: "ally", pilot: "Sai Saici", pilot_id: 11, unit: "Dragon Gundam", unit_id: 13, level: 0}
+          - {pos: [38, 20], side: "ally", pilot: "George", pilot_id: 12, unit: "Gundam Rose", unit_id: 11, level: 0}
+          - {pos: [37, 19], side: "ally", pilot: "Argo", pilot_id: 8, unit: "Bolt Gundam", unit_id: 15, level: 0}
+  - name: "Reinforcements 1"
+    map: 56
+    triggers:
+      - text: "12 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 12
+        condition: "Allenby is on the map, or you did not persuade Allenby in stage 29 or 32"
+    groups:
+      - units:
+          - {pos: [30, 24], side: "enemy", pilot: "Allenby", pilot_id: 248, unit: "Noble Gundam B", unit_id: 7, level: 4, drop: "Propellant Tank", drop_id: 8}
+  - name: "Reinforcements 2"
+    map: 56
+    triggers:
+      - text: "10 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 10
+    groups:
+      - units:
+          - {pos: [41, 40], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [40, 38], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [39, 40], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [30, 41], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [28, 42], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [26, 41], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [19, 18], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [20, 20], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [18, 20], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [19, 12], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [17, 13], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [15, 12], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+  - name: "Reinforcements 3"
+    map: 56
+    triggers:
+      - text: "6 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 6
+        condition: "After Reinforcements 2 has arrived"
+    groups:
+      - units:
+          - {pos: [9, 40], side: "enemy", pilot: "Kyoji", pilot_id: 15, unit: "Devil Gundam", unit_id: 303, level: 3, drop: "High-Fidelity Radar", drop_id: 10}
+          - {pos: [7, 38], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [9, 38], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [11, 37], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [12, 38], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [11, 40], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [11, 42], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [9, 34], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [9, 36], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [11, 35], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [13, 40], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [14, 38], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [15, 40], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+  - name: "Reinforcements 4"
+    map: 56
+    triggers:
+      - text: "Domon and Kyoji have fought"
+        kind: "fought"
+        pilots: ["Domon", "Kyoji"]
+        pilot_ids: [4, 15]
+        condition: "Kyoji is on the map and Domon is on the map"
+    groups:
+      - units:
+          - {pos: [12, 34], side: "enemy", pilot: "Master", pilot_id: 18, unit: "Master Gundam", unit_id: 27, level: 4, drop: "Shuffle Crest", drop_id: 7}
+  - name: "Reinforcements 5"
+    map: 56
+    triggers:
+      - text: "Kyoji is shot down or retreats"
+        kind: "downed"
+        pilot: "Kyoji"
+        pilot_id: 15
+        condition: "Before Reinforcements 4 has arrived"
+    groups:
+      - units:
+          - {pos: [12, 34], side: "enemy", pilot: "Master", pilot_id: 18, unit: "Master Gundam", unit_id: 27, level: 4, drop: "Shuffle Crest", drop_id: 7}
+  - name: "Reinforcements 6"
+    map: 56
+    triggers:
+      - text: "Master is shot down or retreats"
+        kind: "downed"
+        pilot: "Master"
+        pilot_id: 18
+    groups:
+      - condition: "After Rain persuades Allenby, or Allenby is not on the map and you persuaded Allenby in stage 29 or 32"
+        units:
+          - {pos: [15, 26], side: "enemy", pilot: "Wong", pilot_id: 14, unit: "Devil Gundam", unit_id: 303, level: 2, drop: "Super Alloy Z", drop_id: 13}
+          - {pos: [11, 27], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [12, 28], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [13, 27], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [17, 27], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [18, 28], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [19, 27], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [10, 23], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [11, 24], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [12, 23], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [18, 23], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [19, 24], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [20, 23], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+      - condition: "Before Rain persuades Allenby and Allenby is on the map, or before Rain persuades Allenby and you did not persuade Allenby in stage 29 or 32"
+        units:
+          - {pos: [15, 26], side: "enemy", pilot: "Allenby", pilot_id: 248, unit: "Devil Gundam", unit_id: 303, level: 4, drop: "Super Alloy Z", drop_id: 13}
+          - {pos: [11, 27], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [12, 28], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [13, 27], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [17, 27], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [18, 28], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [19, 27], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Army", unit_id: 21, level: 0}
+          - {pos: [10, 23], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [11, 24], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [12, 23], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [18, 23], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [19, 24], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}
+          - {pos: [20, 23], side: "enemy", pilot: "Zombie Soldier", pilot_id: 299, unit: "Death Birdy", unit_id: 22, level: 0}

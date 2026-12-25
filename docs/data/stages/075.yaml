@@ -1,0 +1,102 @@
+scene: 75
+stage: "34"
+title: {en: "The Man Back from Jupiter", ja: "木星帰りの男", zh: "从木星归来的男人"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/75/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed; Haman's unit destroyed; Gwadan destroyed"}
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 86, columns: 49, rows: 44}
+waves:
+  - name: "Starting units"
+    map: 86
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [22, 19], battleship: true, limit: 0}
+          - {pos: [22, 19], limit: 15}
+        units:
+          - {pos: [25, 31], side: "friend", pilot: "Axis Soldier", pilot_id: 310, unit: "Gwadan", unit_id: 93, level: 0}
+          - {pos: [25, 29], side: "friend", pilot: "Haman", pilot_id: 74, unit: "Qubeley", unit_id: 90, level: 5}
+          - {pos: [40, 29], side: "enemy", pilot: "Jerid", pilot_id: 69, unit: "Baund Doc", unit_id: 317, level: 2, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [42, 30], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gabthley", unit_id: 87, level: 1}
+          - {pos: [40, 31], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gabthley", unit_id: 87, level: 1}
+          - {pos: [38, 30], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gabthley", unit_id: 87, level: 1}
+          - {pos: [33, 26], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [34, 28], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [32, 28], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [36, 35], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [37, 37], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [35, 37], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+  - name: "Reinforcements 1"
+    map: 86
+    triggers:
+      - text: "5 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 5
+    groups:
+      - units:
+          - {pos: [26, 8], side: "enemy", pilot: "Bask", pilot_id: 72, unit: "Dogosse Giar", unit_id: 101, level: 2, drop: "Bonus +10000", drop_id: 18}
+          - {pos: [26, 6], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Byarlant", unit_id: 103, level: 1}
+          - {pos: [28, 9], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Byarlant", unit_id: 103, level: 1}
+          - {pos: [24, 9], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Byarlant", unit_id: 103, level: 1}
+          - {pos: [32, 10], side: "enemy", pilot: "Gates", pilot_id: 68, unit: "Baund Doc", unit_id: 318, level: 2}
+          - {pos: [33, 12], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [31, 12], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [20, 10], side: "enemy", pilot: "Rosamia", pilot_id: 252, unit: "Baund Doc", unit_id: 105, level: 2}
+          - {pos: [21, 12], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [19, 12], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [26, 12], side: "enemy", pilot: "Gato", pilot_id: 52, unit: "GP02A Physalis", unit_id: 75, level: 3, drop: "Shuffle Crest", drop_id: 7}
+          - {pos: [27, 14], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [25, 14], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+  - name: "Reinforcements 2"
+    map: 86
+    triggers:
+      - text: "Axis Soldier enters the marked area"
+        kind: "reach"
+        pilot: "Axis Soldier"
+        pilot_id: 310
+        units_needed: 0
+        area: {pos: [8, 41], size: [2, 1]}
+        condition: "Bask is on the map"
+    groups:
+      - units:
+          - {pos: [33, 30], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [34, 31], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [32, 31], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [27, 33], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [28, 34], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [26, 34], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [32, 35], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [33, 36], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [31, 36], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+  - name: "Reinforcements 3"
+    map: 86
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+    groups:
+      - units:
+          - {pos: [10, 11], side: "enemy", pilot: "Dungele", pilot_id: 242, unit: "Magma Beast Darkron", unit_id: 299, level: 2, drop: "Apogee Motor", drop_id: 6}
+          - {pos: [7, 15], side: "enemy", pilot: "Marg", pilot_id: 143, unit: "Ganymedes", unit_id: 337, level: 3, drop: "High-Fidelity Radar", drop_id: 10}
+          - {pos: [15, 12], side: "enemy", pilot: "Roze", pilot_id: 140, unit: "Zeron", unit_id: 188, level: 2}
+          - {pos: [12, 10], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Saucer Beast Gilgil", unit_id: 166, level: 1}
+          - {pos: [8, 12], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Saucer Beast Gosgos", unit_id: 168, level: 1}
+          - {pos: [12, 13], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Barbara", unit_id: 193, level: 1}
+          - {pos: [10, 14], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Gulder", unit_id: 190, level: 1}
+          - {pos: [13, 18], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [11, 17], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [14, 16], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [16, 15], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [14, 14], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [17, 13], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [8, 18], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [6, 17], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [9, 16], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [18, 36], side: "ally", pilot: "Duo", pilot_id: 92, unit: "Gundam Deathscythe Hell", unit_id: 128, level: 0}

@@ -1,0 +1,124 @@
+scene: 86
+stage: "45"
+title: {en: "Decisive Battle Zone (Part 1)", ja: "決戦宙域 （前）", zh: "决战宙域（上）"}
+section: "Second half: the OZ line (including with Treize) and the Independence Army line (including fighting alone)"
+page: "https://srw64.dreamquest.club/en/library/stage/86/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 97, columns: 35, rows: 60}
+waves:
+  - name: "Starting units"
+    map: 97
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [17, 53], battleship: true, limit: 0}
+          - {pos: [17, 53], limit: 15}
+        units:
+          - {pos: [17, 4], side: "enemy", pilot: "Emperor Zuul", pilot_id: 141, unit: "Wahl's Large Ship", unit_id: 195, level: 5}
+          - {pos: [15, 6], side: "enemy", pilot: "Wahl", pilot_id: 144, unit: "Wahl's Large Ship", unit_id: 195, level: 1, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [19, 6], side: "enemy", pilot: "Janera", pilot_id: 150, unit: "Saint Magma", unit_id: 300, level: 2, drop: "Repair Kit", drop_id: 15}
+          - {pos: [18, 10], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Big Sirius", unit_id: 298, level: 0}
+          - {pos: [13, 8], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Ganymedes", unit_id: 337, level: 0}
+          - {pos: [17, 8], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Ganymedes", unit_id: 337, level: 0}
+          - {pos: [21, 8], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Ganymedes", unit_id: 337, level: 0}
+          - {pos: [11, 11], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Gandora", unit_id: 338, level: 0}
+          - {pos: [13, 13], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Curtax", unit_id: 189, level: 0}
+          - {pos: [23, 11], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Zumezume", unit_id: 330, level: 0}
+          - {pos: [16, 10], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Vega Beast Kinggori", unit_id: 167, level: 0}
+          - {pos: [21, 13], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Fubifubi", unit_id: 334, level: 0}
+          - {pos: [15, 48], side: "ally", pilot: "Mashymre", pilot_id: 58, unit: "Hamma-Hamma", unit_id: 107, level: 2}
+          - {pos: [19, 48], side: "ally", pilot: "Chara", pilot_id: 246, unit: "R-Jarja", unit_id: 76, level: 2}
+  - name: "Reinforcements 1"
+    map: 97
+    triggers:
+      - text: "One of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 0
+        area: {pos: [2, 12], size: [9, 9]}
+        condition: "Before Reinforcements 3 has arrived"
+      - text: "One of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 0
+        area: {pos: [11, 12], size: [9, 9]}
+        condition: "Before Reinforcements 3 has arrived"
+      - text: "One of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 0
+        area: {pos: [20, 12], size: [9, 9]}
+        condition: "Before Reinforcements 3 has arrived"
+      - text: "One of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 0
+        area: {pos: [29, 12], size: [9, 9]}
+        condition: "Before Reinforcements 3 has arrived"
+      - text: "One of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 0
+        area: {pos: [2, 20], size: [9, 9]}
+        condition: "Before Reinforcements 3 has arrived"
+      - text: "One of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 0
+        area: {pos: [11, 20], size: [9, 9]}
+        condition: "Before Reinforcements 3 has arrived"
+      - text: "One of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 0
+        area: {pos: [20, 20], size: [9, 9]}
+        condition: "Before Reinforcements 3 has arrived"
+      - text: "One of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 0
+        area: {pos: [29, 20], size: [4, 9]}
+        condition: "Before Reinforcements 3 has arrived"
+    groups:
+      - units:
+          - {pos: [29, 18], side: "enemy", pilot: "Gorman", pilot_id: 118, unit: "Gingin", unit_id: 332, level: 3, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [30, 19], side: "enemy", pilot: "Dungele", pilot_id: 242, unit: "Magma Beast Darkron", unit_id: 299, level: 1}
+          - {pos: [28, 20], side: "enemy", pilot: "Wufei", pilot_id: 91, unit: "Altron Gundam", unit_id: 115, level: 2}
+          - {pos: [27, 18], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Landora", unit_id: 336, level: 0}
+          - {pos: [30, 21], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Vacuum", unit_id: 192, level: 0}
+          - {pos: [25, 19], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Callgatti", unit_id: 335, level: 0}
+          - {pos: [26, 21], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Dozudozu", unit_id: 333, level: 0}
+          - {pos: [27, 22], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Fuifui", unit_id: 331, level: 0}
+          - {pos: [29, 23], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Saucer Beast Gosgos", unit_id: 168, level: 0}
+  - name: "Reinforcements 2"
+    map: 97
+    triggers:
+      - text: "10 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 10
+    groups:
+      - units:
+          - {pos: [7, 25], side: "enemy", pilot: "Gandal", pilot_id: 117, unit: "Mother Barn", unit_id: 169, level: 2, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [7, 27], side: "enemy", pilot: "Blacky", pilot_id: 119, unit: "Mother Barn", unit_id: 169, level: 1}
+          - {pos: [9, 25], side: "enemy", pilot: "Warchimedes", pilot_id: 243, unit: "Magma Beast Darkron", unit_id: 299, level: 1}
+          - {pos: [7, 30], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Gulder", unit_id: 190, level: 0}
+          - {pos: [12, 25], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Gulder", unit_id: 190, level: 0}
+          - {pos: [9, 29], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Barbara", unit_id: 193, level: 0}
+          - {pos: [11, 27], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Barbara", unit_id: 193, level: 0}
+          - {pos: [9, 31], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Saucer Beast Gilgil", unit_id: 166, level: 0}
+          - {pos: [13, 27], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Saucer Beast Gilgil", unit_id: 166, level: 0}
+  - name: "Reinforcements 3"
+    map: 97
+    triggers:
+      - text: "Emperor Zuul is shot down or retreats"
+        kind: "downed"
+        pilot: "Emperor Zuul"
+        pilot_id: 141
+    groups:
+      - units:
+          - {next_to: "Emperor Zuul", next_to_id: 141, side: "enemy", pilot: "Emperor Zuul", pilot_id: 141, unit: "Emperor Zuul", unit_id: 191, level: 5, drop: "Super Alloy Z", drop_id: 13}

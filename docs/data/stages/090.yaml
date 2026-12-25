@@ -1,0 +1,122 @@
+scene: 90
+stage: "52"
+title: {en: "The Last Roar", ja: "最後の咆哮", zh: "最后的咆哮"}
+section: "Finale: Muge space, Earth and the final battle"
+page: "https://srw64.dreamquest.club/en/library/stage/90/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 60, columns: 50, rows: 40}
+  - {id: 64, columns: 50, rows: 40}
+  - {id: 99, columns: 55, rows: 44}
+waves:
+  - name: "Starting units"
+    map: 60
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [34, 33], limit: 15}
+        units:
+          - {pos: [34, 33], side: "ally", pilot: "Bright", pilot_id: 46, unit: "Nahel Argama", unit_id: 63, level: 0}
+          - {pos: [25, 6], side: "enemy", pilot: "Death Gaia", pilot_id: 175, unit: "Zan Gaioh", unit_id: 237, level: 3}
+          - {pos: [22, 4], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Battleship", unit_id: 240, level: 1}
+          - {pos: [28, 4], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Battleship", unit_id: 240, level: 1}
+          - {pos: [15, 5], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [16, 7], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [17, 5], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [21, 7], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [24, 10], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [26, 10], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [29, 7], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [33, 5], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [34, 7], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [35, 5], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [17, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [18, 11], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [19, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [31, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [32, 11], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [33, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [32, 29], side: "ally", pilot: "Banjo", pilot_id: 165, unit: "Daitarn 3", unit_id: 216, level: 0}
+          - {pos: [36, 29], side: "ally", pilot: "Shinobu", pilot_id: 171, unit: "Dancouga", unit_id: 224, level: 0}
+  - name: "Reinforcements 1"
+    map: 60
+    triggers:
+      - text: "10 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 10
+    groups:
+      - units:
+          - {pos: [23, 3], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [24, 2], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [24, 4], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [26, 2], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [26, 4], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [27, 3], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+  - name: "Reinforcements 2"
+    map: 60
+    triggers:
+      - text: "Death Gaia is shot down or retreats"
+        kind: "downed"
+        pilot: "Death Gaia"
+        pilot_id: 175
+    groups:
+      - units:
+          - {next_to: "Death Gaia", next_to_id: 175, side: "enemy", pilot: "Death Gaia", pilot_id: 175, unit: "Zan Gaioh", unit_id: 237, level: 3, drop: "Psycoframe", drop_id: 3}
+  - name: "Reinforcements 3"
+    map: 64
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+    groups:
+      - units:
+          - {pos: [25, 6], side: "enemy", pilot: "Emperor Muge", pilot_id: 177, unit: "Muge Zorbados Castle", unit_id: 305, level: 4}
+          - {pos: [22, 4], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Battleship", unit_id: 240, level: 2}
+          - {pos: [28, 4], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Battleship", unit_id: 240, level: 2}
+          - {pos: [15, 5], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [17, 5], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [21, 7], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [24, 10], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [26, 10], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [29, 7], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [33, 5], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [35, 5], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [17, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [18, 11], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [19, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [31, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [32, 11], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [33, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Terminator Police", unit_id: 281, level: 0}
+  - name: "Reinforcements 4"
+    map: 64
+    triggers:
+      - text: "Emperor Muge is shot down or retreats"
+        kind: "downed"
+        pilot: "Emperor Muge"
+        pilot_id: 177
+    groups:
+      - units:
+          - {pos: [5, 8], side: "enemy", pilot: "Avie-Lu", pilot_id: 34, unit: "Avieslelm", unit_id: 40, level: 0, drop: "Super Alloy New Z", drop_id: 14}
+  - name: "Story scene"
+    map: 99
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [13, 25], side: "ally", pilot: "Bright", pilot_id: 46, unit: "Nahel Argama", unit_id: 63, level: 0}
+          - {pos: [8, 25], side: "ally", pilot: "Dr. Hazuki", pilot_id: 253, unit: "Gandor", unit_id: 222, level: 0}
+  - name: "Story scene"
+    map: 60
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [9, 6], side: "ally", pilot: "Bright", pilot_id: 46, unit: "Nahel Argama", unit_id: 63, level: 0}
+          - {pos: [9, 6], side: "enemy", pilot: "Emperor Muge", pilot_id: 177, unit: "Muge Zorbados Castle", unit_id: 305, level: 4}

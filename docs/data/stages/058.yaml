@@ -1,0 +1,114 @@
+scene: 58
+title: {en: "Eternal Four (Unused)", ja: "永遠のフォウ(ボツ)", zh: "永远的凤（废案）"}
+page: "https://srw64.dreamquest.club/en/library/stage/58/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 52, columns: 50, rows: 42}
+waves:
+  - name: "Starting units"
+    map: 52
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [5, 4], battleship: true, limit: 0}
+          - {pos: [42, 31], limit: 15}
+        units:
+          - {pos: [42, 31], side: "ally", pilot: "Bright", pilot_id: 46, unit: "Waverider", unit_id: 49, level: 0}
+  - name: "Reinforcements 1"
+    map: 52
+    triggers:
+      - text: "Start of the player phase, turn 3"
+        kind: "turn"
+        turn: 3
+        phase: "player"
+      - text: "15 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 15
+    groups:
+      - units:
+          - {pos: [47, 7], side: "third", pilot: "Bask", pilot_id: 72, unit: "Dogosse Giar", unit_id: 101, level: 1, drop: "Apogee Motor", drop_id: 6}
+          - {pos: [43, 5], side: "third", pilot: "Lila", pilot_id: 80, unit: "Gabthley", unit_id: 87, level: 2, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [43, 7], side: "third", pilot: "Jerid", pilot_id: 69, unit: "Gabthley", unit_id: 87, level: 2}
+          - {pos: [41, 5], side: "third", pilot: "Kacricon", pilot_id: 64, unit: "Gabthley", unit_id: 87, level: 2}
+          - {pos: [49, 11], side: "third", pilot: "Yazan", pilot_id: 79, unit: "Gaplant", unit_id: 89, level: 1, drop: "Repair Kit", drop_id: 15}
+          - {pos: [47, 11], side: "third", pilot: "Ramsus", pilot_id: 227, unit: "Gaplant", unit_id: 89, level: 1}
+          - {pos: [49, 13], side: "third", pilot: "Dunkel", pilot_id: 228, unit: "Gaplant", unit_id: 89, level: 1}
+          - {pos: [45, 9], side: "third", pilot: "Rosamia", pilot_id: 252, unit: "Gaplant", unit_id: 89, level: 1}
+          - {pos: [39, 7], side: "third", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [39, 9], side: "third", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [41, 9], side: "third", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [45, 13], side: "third", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [45, 15], side: "third", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [47, 15], side: "third", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+      - heroes: ["brad"]
+        condition: "Hero: Brad and Brad is on the map"
+        units:
+          - {pos: [49, 5], side: "third", pilot: "Bask", pilot_id: 72, unit: "Dogosse Giar", unit_id: 101, level: 1, drop: "Apogee Motor", drop_id: 6}
+          - {pos: [43, 5], side: "third", pilot: "Lila", pilot_id: 80, unit: "Gabthley", unit_id: 87, level: 2, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [43, 7], side: "third", pilot: "Jerid", pilot_id: 69, unit: "Gabthley", unit_id: 87, level: 2}
+          - {pos: [41, 5], side: "third", pilot: "Kacricon", pilot_id: 64, unit: "Gabthley", unit_id: 87, level: 2}
+          - {pos: [49, 11], side: "third", pilot: "Yazan", pilot_id: 79, unit: "Gaplant", unit_id: 89, level: 1, drop: "Repair Kit", drop_id: 15}
+          - {pos: [47, 11], side: "third", pilot: "Ramsus", pilot_id: 227, unit: "Gaplant", unit_id: 89, level: 1}
+          - {pos: [49, 13], side: "third", pilot: "Dunkel", pilot_id: 228, unit: "Gaplant", unit_id: 89, level: 1}
+          - {pos: [45, 9], side: "third", pilot: "Rosamia", pilot_id: 252, unit: "Gaplant", unit_id: 89, level: 1}
+          - {pos: [47, 7], side: "third", pilot: "Kurtz", pilot_id: 31, unit: "Virose", unit_id: 35, level: 2, drop: "Chobham Armor", drop_id: 11}
+          - {pos: [39, 7], side: "third", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [39, 9], side: "third", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [41, 9], side: "third", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [45, 13], side: "third", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [45, 15], side: "third", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [47, 15], side: "third", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+      - heroes: ["brad"]
+        condition: "Hero: Brad and Brad has been shot down"
+        units:
+          - {pos: [49, 5], side: "third", pilot: "Bask", pilot_id: 72, unit: "Dogosse Giar", unit_id: 101, level: 1, drop: "Apogee Motor", drop_id: 6}
+          - {pos: [43, 5], side: "third", pilot: "Lila", pilot_id: 80, unit: "Gabthley", unit_id: 87, level: 2, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [43, 7], side: "third", pilot: "Jerid", pilot_id: 69, unit: "Gabthley", unit_id: 87, level: 2}
+          - {pos: [41, 5], side: "third", pilot: "Kacricon", pilot_id: 64, unit: "Gabthley", unit_id: 87, level: 2}
+          - {pos: [49, 11], side: "third", pilot: "Yazan", pilot_id: 79, unit: "Gaplant", unit_id: 89, level: 1, drop: "Repair Kit", drop_id: 15}
+          - {pos: [47, 11], side: "third", pilot: "Ramsus", pilot_id: 227, unit: "Gaplant", unit_id: 89, level: 1}
+          - {pos: [49, 13], side: "third", pilot: "Dunkel", pilot_id: 228, unit: "Gaplant", unit_id: 89, level: 1}
+          - {pos: [45, 9], side: "third", pilot: "Rosamia", pilot_id: 252, unit: "Gaplant", unit_id: 89, level: 1}
+          - {pos: [39, 7], side: "third", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [39, 9], side: "third", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [41, 9], side: "third", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [45, 13], side: "third", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [45, 15], side: "third", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [47, 15], side: "third", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+  - name: "Reinforcements 2"
+    map: 52
+    triggers:
+      - text: "Start of the player phase, turn 4"
+        kind: "turn"
+        turn: 4
+        phase: "player"
+      - text: "20 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 20
+        condition: "After Reinforcements 1 has arrived"
+    groups:
+      - units:
+          - {pos: [49, 5], side: "third", pilot: "Bask", pilot_id: 72, unit: "Dogosse Giar", unit_id: 101, level: 1, drop: "Apogee Motor", drop_id: 6}
+          - {pos: [43, 5], side: "third", pilot: "Lila", pilot_id: 80, unit: "Gabthley", unit_id: 87, level: 2, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [43, 7], side: "third", pilot: "Jerid", pilot_id: 69, unit: "Gabthley", unit_id: 87, level: 2}
+          - {pos: [41, 5], side: "third", pilot: "Kacricon", pilot_id: 64, unit: "Gabthley", unit_id: 87, level: 2}
+          - {pos: [49, 11], side: "third", pilot: "Yazan", pilot_id: 79, unit: "Gaplant", unit_id: 89, level: 1, drop: "Repair Kit", drop_id: 15}
+          - {pos: [47, 11], side: "third", pilot: "Ramsus", pilot_id: 227, unit: "Gaplant", unit_id: 89, level: 1}
+          - {pos: [49, 13], side: "third", pilot: "Dunkel", pilot_id: 228, unit: "Gaplant", unit_id: 89, level: 1}
+          - {pos: [45, 9], side: "third", pilot: "Rosamia", pilot_id: 252, unit: "Gaplant", unit_id: 89, level: 1}
+          - {pos: [47, 7], side: "third", pilot: "Aisha", pilot_id: 32, unit: "Elbulls", unit_id: 37, level: 2, drop: "Chobham Armor", drop_id: 11}
+          - {pos: [39, 7], side: "third", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [39, 9], side: "third", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [41, 9], side: "third", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [45, 13], side: "third", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [45, 15], side: "third", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [47, 15], side: "third", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+      - heroes: ["selain"]
+        condition: "Hero: Selain"
+        units:
+          - {pos: [12, 31], side: "ally", pilot: "Kayra", pilot_id: 238, unit: "Waverider", unit_id: 49, level: 0}

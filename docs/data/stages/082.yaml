@@ -1,0 +1,76 @@
+scene: 82
+stage: "41"
+title: {en: "Warped Space", ja: "ゆがむ宇宙", zh: "扭曲的宇宙"}
+section: "Second half: the OZ line (including with Treize) and the Independence Army line (including fighting alone)"
+page: "https://srw64.dreamquest.club/en/library/stage/82/"
+objectives:
+  - {win: "Defeat all enemies; 10 turns pass", lose: "Enemy reaches the Seal; ally battleship destroyed"}
+maps:
+  - {id: 7, columns: 54, rows: 50}
+waves:
+  - name: "Starting units"
+    map: 7
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [27, 16], battleship: true, limit: 0}
+          - {pos: [27, 16], limit: 15}
+        units:
+          - {pos: [37, 44], side: "enemy", pilot: "Gandal", pilot_id: 117, unit: "Mother Barn", unit_id: 169, level: 2, drop: "Repair Kit", drop_id: 15}
+          - {pos: [4, 27], side: "enemy", pilot: "Blacky", pilot_id: 119, unit: "Mother Barn", unit_id: 169, level: 1}
+          - {pos: [4, 24], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Zumezume", unit_id: 330, level: 0}
+          - {pos: [34, 44], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Vega Beast Kinggori", unit_id: 167, level: 0}
+          - {pos: [37, 41], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Fubifubi", unit_id: 334, level: 0}
+          - {pos: [7, 27], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Dozudozu", unit_id: 333, level: 0}
+          - {pos: [16, 41], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Zumezume", unit_id: 330, level: 0}
+          - {pos: [46, 27], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Vega Beast Kinggori", unit_id: 167, level: 0}
+          - {pos: [49, 24], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Fubifubi", unit_id: 334, level: 0}
+          - {pos: [19, 44], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Dozudozu", unit_id: 333, level: 0}
+          - {pos: [19, 41], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [34, 41], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [46, 24], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+  - name: "Reinforcements 1"
+    map: 7
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+      - text: "Start of the player phase, turn 2"
+        kind: "turn"
+        turn: 2
+        phase: "player"
+    groups:
+      - units:
+          - {pos: [50, 27], side: "enemy", pilot: "Janera", pilot_id: 150, unit: "Saint Magma", unit_id: 300, level: 2, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [47, 25], side: "enemy", pilot: "Warchimedes", pilot_id: 243, unit: "Magma Beast Darkron", unit_id: 299, level: 1}
+          - {pos: [48, 24], side: "enemy", pilot: "Dungele", pilot_id: 242, unit: "Magma Beast Darkron", unit_id: 299, level: 1}
+          - {pos: [46, 23], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Big Sirius", unit_id: 298, level: 0}
+          - {pos: [46, 27], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Big Sirius", unit_id: 298, level: 0}
+          - {pos: [50, 23], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Big Sirius", unit_id: 298, level: 0}
+          - {pos: [44, 21], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [44, 24], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [47, 21], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+  - name: "Reinforcements 2"
+    map: 7
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+      - text: "Start of the player phase, turn 4"
+        kind: "turn"
+        turn: 4
+        phase: "player"
+    groups:
+      - units:
+          - {pos: [3, 26], side: "enemy", pilot: "Wahl", pilot_id: 144, unit: "Wahl's Large Ship", unit_id: 195, level: 1, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [4, 27], side: "enemy", pilot: "Gorman", pilot_id: 118, unit: "Gingin", unit_id: 332, level: 3, drop: "Repair Kit", drop_id: 15}
+          - {pos: [3, 23], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Gulder", unit_id: 190, level: 0}
+          - {pos: [7, 23], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Callgatti", unit_id: 335, level: 0}
+          - {pos: [7, 27], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Vacuum", unit_id: 192, level: 0}
+          - {pos: [6, 21], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [9, 21], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [9, 24], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}

@@ -1,0 +1,55 @@
+scene: 141
+stage: "46"
+title: {en: "Decisive Battle Zone (Part 2)", ja: "決戦宙域 （後）", zh: "决战宙域（下）"}
+section: "Second half: the OZ line (including with Treize) and the Independence Army line (including fighting alone)"
+page: "https://srw64.dreamquest.club/en/library/stage/141/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 97, columns: 35, rows: 60}
+waves:
+  - name: "Starting units"
+    map: 97
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [17, 7], battleship: true, limit: 0}
+          - {pos: [17, 7], limit: 15}
+        units:
+          - {pos: [17, 54], side: "enemy", pilot: "Haman", pilot_id: 74, unit: "Qubeley", unit_id: 90, level: 5, drop: "Psycoframe", drop_id: 3}
+          - {pos: [17, 52], side: "enemy", pilot: "Gato", pilot_id: 52, unit: "Neue Ziel", unit_id: 79, level: 3, drop: "Apogee Motor", drop_id: 6}
+          - {pos: [14, 52], side: "enemy", pilot: "Illia", pilot_id: 61, unit: "ReGelgu", unit_id: 112, level: 1}
+          - {pos: [20, 52], side: "enemy", pilot: "Rakan", pilot_id: 81, unit: "Doven Wolf", unit_id: 100, level: 2, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [17, 50], side: "enemy", pilot: "Arius", pilot_id: 60, unit: "Bawoo", unit_id: 316, level: 1}
+          - {pos: [17, 48], side: "enemy", pilot: "Ple-Two", pilot_id: 57, unit: "Psycho Gundam Mk-II", unit_id: 96, level: 0, drop: "Bio-Sensor", drop_id: 4}
+          - {pos: [17, 44], side: "enemy", pilot: "Dale", pilot_id: 224, unit: "Jamru Fin", unit_id: 288, level: 1}
+          - {pos: [16, 46], side: "enemy", pilot: "Danny", pilot_id: 225, unit: "Jamru Fin", unit_id: 288, level: 1}
+          - {pos: [18, 46], side: "enemy", pilot: "Deune", pilot_id: 226, unit: "Jamru Fin", unit_id: 288, level: 1}
+          - {pos: [13, 49], side: "enemy", pilot: "Mashymre", pilot_id: 58, unit: "Hamma-Hamma", unit_id: 107, level: 2}
+          - {pos: [21, 49], side: "enemy", pilot: "Chara", pilot_id: 65, unit: "R-Jarja", unit_id: 76, level: 2}
+          - {pos: [15, 43], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [17, 41], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [19, 43], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [9, 46], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [11, 48], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [13, 46], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [21, 46], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [23, 48], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [25, 46], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+  - name: "Reinforcements 1"
+    map: 97
+    triggers:
+      - text: "Haman is at 30% HP or less"
+        kind: "hp"
+        pilot: "Haman"
+        pilot_id: 74
+        hp_percent: 30
+      - text: "Haman is shot down or retreats"
+        kind: "downed"
+        pilot: "Haman"
+        pilot_id: 74
+    groups:
+      - units:
+          - {pos: [28, 29], side: "enemy", pilot: "J-Ren", pilot_id: 35, unit: "JClaps", unit_id: 41, level: 0, drop: "I-Field Barrier", drop_id: 17}

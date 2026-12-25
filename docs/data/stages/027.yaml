@@ -1,0 +1,75 @@
+scene: 27
+stage: "17"
+title: {en: "Ideals, Shattered", ja: "理想、潰えて", zh: "理想，破灭"}
+section: "Common route: from Blade of Anguish to Operation Daybreak"
+page: "https://srw64.dreamquest.club/en/library/stage/27/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 30, columns: 44, rows: 37}
+waves:
+  - name: "Starting units"
+    map: 30
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [15, 30], battleship: true, limit: 0}
+          - {pos: [15, 30], limit: 15}
+        units:
+          - {pos: [34, 28], side: "ally", pilot: "Heero", pilot_id: 95, unit: "Wing Gundam", unit_id: 117, level: 2}
+          - {pos: [33, 29], side: "ally", pilot: "Trowa", pilot_id: 93, unit: "Gundam Heavyarms", unit_id: 130, level: 2}
+          - {pos: [35, 29], side: "ally", pilot: "Wufei", pilot_id: 91, unit: "Shenlong Gundam", unit_id: 133, level: 2}
+          - {pos: [38, 5], side: "enemy", pilot: "Dr. Gura", pilot_id: 125, unit: "Combined Hyakki Robot", unit_id: 183, level: 2, drop: "Chobham Armor", drop_id: 11}
+          - {pos: [32, 7], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Mecha Boryuki", unit_id: 180, level: 0}
+          - {pos: [36, 11], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Mecha Boryuki", unit_id: 180, level: 0}
+          - {pos: [32, 9], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Mecha Gyukenki", unit_id: 181, level: 0}
+          - {pos: [34, 11], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Mecha Gyukenki", unit_id: 181, level: 0}
+          - {pos: [36, 7], side: "enemy", pilot: "Giura", pilot_id: 210, unit: "Dimarge", unit_id: 283, level: 3, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [34, 5], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [34, 7], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [36, 9], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [38, 9], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+  - name: "Reinforcements 1"
+    map: 30
+    triggers:
+      - text: "7 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 7
+    groups:
+      - units:
+          - {pos: [20, 4], side: "enemy", pilot: "Zechs", pilot_id: 101, unit: "Tallgeese", unit_id: 135, level: 3, drop: "Bio-Sensor", drop_id: 4}
+          - {pos: [22, 4], side: "enemy", pilot: "Noin", pilot_id: 97, unit: "Aries", unit_id: 319, level: 2}
+          - {pos: [21, 7], side: "enemy", pilot: "Lila", pilot_id: 80, unit: "Gaplant", unit_id: 89, level: 3}
+          - {pos: [22, 6], side: "enemy", pilot: "Jerid", pilot_id: 69, unit: "Gaplant", unit_id: 89, level: 2}
+          - {pos: [20, 6], side: "enemy", pilot: "Kacricon", pilot_id: 64, unit: "Gaplant", unit_id: 89, level: 2}
+          - {pos: [18, 10], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [24, 10], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [16, 9], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [18, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [24, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [26, 9], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+  - name: "Reinforcements 2"
+    map: 30
+    triggers:
+      - text: "6 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 6
+    groups:
+      - units:
+          - {pos: [38, 31], side: "enemy", pilot: "Great General of Darkness", pilot_id: 110, unit: "Mikeros", unit_id: 154, level: 3, drop: "Hybrid Armor", drop_id: 12}
+          - {pos: [36, 33], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 0}
+          - {pos: [40, 29], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 0}
+          - {pos: [36, 31], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 0}
+          - {pos: [38, 29], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 0}
+          - {pos: [34, 33], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 0}
+          - {pos: [40, 27], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 0}
+          - {pos: [34, 31], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 0}
+          - {pos: [38, 27], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 0}
+          - {pos: [32, 31], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [34, 29], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [38, 25], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [36, 27], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}

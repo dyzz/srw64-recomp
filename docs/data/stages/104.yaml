@@ -1,0 +1,181 @@
+scene: 104
+stage: "52"
+title: {en: "Terror! Devil Axis Activates! (Part 1)", ja: "恐怖!デビルアクシズ始動! （前）", zh: "恐怖！恶魔阿克西斯启动！（上）"}
+section: "Finale: Muge space, Earth and the final battle"
+page: "https://srw64.dreamquest.club/en/library/stage/104/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 110, columns: 50, rows: 40}
+waves:
+  - name: "Starting units"
+    map: 110
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - condition: "You took the Independence Army route"
+        units:
+          - {pos: [13, 7], side: "enemy", pilot: "Char", pilot_id: 70, unit: "Sazabi", unit_id: 98, level: 5, drop: "I-Field Barrier", drop_id: 17}
+          - {pos: [15, 16], side: "enemy", pilot: "Quess", pilot_id: 55, unit: "Jagd Doga", unit_id: 80, level: 2, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [19, 12], side: "enemy", pilot: "Gyunei", pilot_id: 66, unit: "Jagd Doga", unit_id: 111, level: 3, drop: "Repair Kit", drop_id: 15}
+          - {pos: [19, 16], side: "enemy", pilot: "Rezin", pilot_id: 82, unit: "Geara Doga", unit_id: 315, level: 3, drop: "Repair Kit", drop_id: 15}
+          - {pos: [10, 10], side: "enemy", pilot: "Milliardo", pilot_id: 96, unit: "Tallgeese III", unit_id: 136, level: 4, drop: "Mega Booster", drop_id: 1}
+          - {pos: [15, 12], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Devil Axis", unit_id: 38, level: 0}
+          - {pos: [11, 16], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Psycho Gundam", unit_id: 95, level: 0}
+          - {pos: [13, 10], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Psycho Gundam", unit_id: 95, level: 0}
+          - {pos: [19, 8], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Psycho Gundam", unit_id: 95, level: 0}
+          - {pos: [10, 13], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Zeong", unit_id: 99, level: 0}
+          - {pos: [17, 14], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Zeong", unit_id: 99, level: 0}
+          - {pos: [16, 7], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Zeong", unit_id: 99, level: 0}
+          - {pos: [11, 20], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [13, 20], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [13, 18], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [17, 18], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [21, 18], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [21, 14], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [21, 10], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [23, 10], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [23, 8], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [15, 24], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [17, 24], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [17, 22], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [19, 20], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [23, 20], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [23, 16], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [25, 14], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [27, 14], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [27, 12], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+      - condition: "You took the Complete Pacifism route"
+        units:
+          - {pos: [11, 8], side: "enemy", pilot: "Char", pilot_id: 70, unit: "Sazabi", unit_id: 98, level: 5, drop: "Psycoframe", drop_id: 3}
+          - {pos: [15, 16], side: "enemy", pilot: "Quess", pilot_id: 55, unit: "Jagd Doga", unit_id: 80, level: 2, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [19, 12], side: "enemy", pilot: "Gyunei", pilot_id: 66, unit: "Jagd Doga", unit_id: 111, level: 3, drop: "Repair Kit", drop_id: 15}
+          - {pos: [19, 16], side: "enemy", pilot: "Rezin", pilot_id: 82, unit: "Geara Doga", unit_id: 315, level: 3, drop: "Repair Kit", drop_id: 15}
+          - {pos: [15, 12], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Devil Axis", unit_id: 38, level: 0}
+          - {pos: [11, 16], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Psycho Gundam", unit_id: 95, level: 0}
+          - {pos: [13, 10], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Psycho Gundam", unit_id: 95, level: 0}
+          - {pos: [19, 8], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Psycho Gundam", unit_id: 95, level: 0}
+          - {pos: [10, 13], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Zeong", unit_id: 99, level: 0}
+          - {pos: [17, 14], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Zeong", unit_id: 99, level: 0}
+          - {pos: [16, 7], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Zeong", unit_id: 99, level: 0}
+          - {pos: [17, 18], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [21, 18], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [21, 14], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [11, 20], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 311, unit: "Doven Wolf", unit_id: 100, level: 0}
+          - {pos: [13, 20], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 311, unit: "Doven Wolf", unit_id: 100, level: 0}
+          - {pos: [13, 18], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 311, unit: "Doven Wolf", unit_id: 100, level: 0}
+          - {pos: [21, 10], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 311, unit: "Doven Wolf", unit_id: 100, level: 0}
+          - {pos: [23, 10], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 311, unit: "Doven Wolf", unit_id: 100, level: 0}
+          - {pos: [23, 8], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 311, unit: "Doven Wolf", unit_id: 100, level: 0}
+          - {pos: [17, 24], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [17, 22], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [19, 22], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [21, 22], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [21, 20], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [23, 18], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [25, 18], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [25, 16], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [25, 14], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [27, 14], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+      - condition: "You took the OZ route"
+        units:
+          - {pos: [13, 7], side: "enemy", pilot: "Char", pilot_id: 70, unit: "Sazabi", unit_id: 98, level: 5, drop: "Psycoframe", drop_id: 3}
+          - {pos: [15, 16], side: "enemy", pilot: "Quess", pilot_id: 55, unit: "Jagd Doga", unit_id: 80, level: 2, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [19, 12], side: "enemy", pilot: "Gyunei", pilot_id: 66, unit: "Jagd Doga", unit_id: 111, level: 3, drop: "Repair Kit", drop_id: 15}
+          - {pos: [19, 16], side: "enemy", pilot: "Rezin", pilot_id: 82, unit: "Geara Doga", unit_id: 315, level: 3, drop: "Repair Kit", drop_id: 15}
+          - {pos: [10, 10], side: "enemy", pilot: "Gato", pilot_id: 52, unit: "Neue Ziel", unit_id: 79, level: 4, drop: "Mega Booster", drop_id: 1}
+          - {pos: [15, 12], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Devil Axis", unit_id: 38, level: 0}
+          - {pos: [11, 16], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Psycho Gundam", unit_id: 95, level: 0}
+          - {pos: [13, 10], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Psycho Gundam", unit_id: 95, level: 0}
+          - {pos: [19, 8], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Psycho Gundam", unit_id: 95, level: 0}
+          - {pos: [10, 13], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Zeong", unit_id: 99, level: 0}
+          - {pos: [17, 14], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Zeong", unit_id: 99, level: 0}
+          - {pos: [16, 7], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Zeong", unit_id: 99, level: 0}
+          - {pos: [11, 20], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [13, 20], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [13, 18], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [17, 18], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [21, 18], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [21, 14], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [21, 10], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [23, 10], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [23, 8], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [15, 24], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [17, 24], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [17, 22], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [19, 20], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [23, 20], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [23, 16], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [25, 14], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [27, 14], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [27, 12], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+      - your_units:
+          - {pos: [43, 33], battleship: true, limit: 0}
+          - {pos: [43, 33], limit: 15}
+        units:
+          - {pos: [40, 30], side: "ally", pilot: "Amuro", pilot_id: 262, unit: "Nu Gundam", unit_id: 50, level: 0}
+  - name: "Reinforcements 1"
+    map: 110
+    triggers:
+      - text: "10 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 10
+    groups:
+      - units:
+          - {pos: [7, 28], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Jagd Doga", unit_id: 111, level: 0}
+          - {pos: [9, 28], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Jagd Doga", unit_id: 111, level: 0}
+          - {pos: [9, 30], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Jagd Doga", unit_id: 111, level: 0}
+          - {pos: [32, 6], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Jagd Doga", unit_id: 111, level: 0}
+          - {pos: [32, 8], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Jagd Doga", unit_id: 111, level: 0}
+          - {pos: [34, 8], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Jagd Doga", unit_id: 111, level: 0}
+          - {pos: [8, 24], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [10, 24], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [10, 26], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [11, 27], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [13, 27], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [13, 29], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [28, 7], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [28, 9], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [30, 9], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [31, 10], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [31, 12], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+          - {pos: [33, 12], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 293, unit: "Geara Doga", unit_id: 91, level: 0}
+  - name: "Reinforcements 2"
+    map: 110
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+    groups:
+      - units:
+          - {pos: [7, 28], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Jagd Doga", unit_id: 111, level: 0}
+          - {pos: [9, 28], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Jagd Doga", unit_id: 111, level: 0}
+          - {pos: [9, 30], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Jagd Doga", unit_id: 111, level: 0}
+          - {pos: [32, 6], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Jagd Doga", unit_id: 111, level: 0}
+          - {pos: [32, 8], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Jagd Doga", unit_id: 111, level: 0}
+          - {pos: [34, 8], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Jagd Doga", unit_id: 111, level: 0}
+          - {pos: [8, 24], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Zeong", unit_id: 99, level: 0}
+          - {pos: [10, 24], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [10, 26], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Zeong", unit_id: 99, level: 0}
+          - {pos: [11, 27], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Zeong", unit_id: 99, level: 0}
+          - {pos: [13, 27], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [13, 29], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Zeong", unit_id: 99, level: 0}
+          - {pos: [28, 7], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Zeong", unit_id: 99, level: 0}
+          - {pos: [28, 9], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [30, 9], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Zeong", unit_id: 99, level: 0}
+          - {pos: [31, 10], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Zeong", unit_id: 99, level: 0}
+          - {pos: [31, 12], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [33, 12], side: "enemy", pilot: "Neo Zeon Soldier", pilot_id: 312, unit: "Zeong", unit_id: 99, level: 0}
+          - {pos: [26, 20], side: "friend", pilot: "Rasid", pilot_id: 87, unit: "Maganac", unit_id: 139, level: 1}
+          - {pos: [26, 22], side: "friend", pilot: "Maganac Soldier", pilot_id: 290, unit: "Maganac", unit_id: 138, level: 0}
+          - {pos: [26, 24], side: "friend", pilot: "Maganac Soldier", pilot_id: 290, unit: "Maganac", unit_id: 138, level: 0}
+          - {pos: [28, 20], side: "friend", pilot: "Maganac Soldier", pilot_id: 290, unit: "Maganac", unit_id: 138, level: 0}
+          - {pos: [30, 20], side: "friend", pilot: "Maganac Soldier", pilot_id: 290, unit: "Maganac", unit_id: 138, level: 0}
+          - {pos: [28, 24], side: "friend", pilot: "Maganac Soldier", pilot_id: 290, unit: "Maganac", unit_id: 138, level: 0}
+          - {pos: [30, 22], side: "friend", pilot: "Maganac Soldier", pilot_id: 290, unit: "Maganac", unit_id: 138, level: 0}
+      - condition: "Kyral was shot down by Domon in stage 31 or 32"
+        units:
+          - {pos: [28, 22], side: "ally", pilot: "Kyral", pilot_id: 10, unit: "Mandala Gundam", unit_id: 17, level: 2}

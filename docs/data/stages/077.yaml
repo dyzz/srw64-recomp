@@ -1,0 +1,70 @@
+scene: 77
+stage: "36"
+title: {en: "Galactic Empire Vanguard Fleet", ja: "銀河帝国軍先遣艦隊", zh: "银河帝国军先遣舰队"}
+section: "Second half: the OZ line (including with Treize) and the Independence Army line (including fighting alone)"
+page: "https://srw64.dreamquest.club/en/library/stage/77/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 94, columns: 48, rows: 44}
+waves:
+  - name: "Starting units"
+    map: 94
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [9, 35], battleship: true, limit: 0}
+          - {pos: [9, 35], limit: 15}
+        units:
+          - {pos: [21, 4], side: "enemy", pilot: "Blacky", pilot_id: 119, unit: "Mother Barn", unit_id: 169, level: 1, drop: "Chobham Armor", drop_id: 11}
+          - {pos: [19, 6], side: "enemy", pilot: "Marg", pilot_id: 143, unit: "Ganymedes", unit_id: 337, level: 2, drop: "Psycoframe", drop_id: 3}
+          - {pos: [23, 6], side: "enemy", pilot: "Roze", pilot_id: 140, unit: "Zeron", unit_id: 188, level: 2, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [34, 8], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Saucer Beast Gilgil", unit_id: 166, level: 1}
+          - {pos: [8, 8], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Saucer Beast Gosgos", unit_id: 168, level: 1}
+          - {pos: [27, 10], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Barbara", unit_id: 193, level: 1}
+          - {pos: [15, 10], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Gulder", unit_id: 190, level: 1}
+          - {pos: [7, 9], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [9, 9], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [14, 11], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [16, 11], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [26, 11], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [28, 11], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [33, 9], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [35, 9], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [19, 14], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [23, 14], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [18, 16], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [20, 15], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [21, 16], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [22, 15], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [24, 16], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+      - condition: "You choose “Have Takeru hit him with a shockwave” and you persuaded Naida in stage 35"
+        units:
+          - {pos: [8, 34], side: "ally", pilot: "Duke", pilot_id: 112, unit: "Grendizer", unit_id: 158, level: 0}
+          - {pos: [10, 34], side: "ally", pilot: "Naida", pilot_id: 116, unit: "Double Spazer", unit_id: 163, level: 0}
+  - name: "Reinforcements 1"
+    map: 94
+    triggers:
+      - text: "10 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 10
+    groups:
+      - units:
+          - {pos: [44, 18], side: "enemy", pilot: "Gandal", pilot_id: 117, unit: "Mother Barn", unit_id: 169, level: 1, drop: "Booster", drop_id: 0}
+          - {pos: [44, 16], side: "enemy", pilot: "Dungele", pilot_id: 242, unit: "Magma Beast Darkron", unit_id: 299, level: 1, drop: "Repair Kit", drop_id: 15}
+          - {pos: [42, 19], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Fuifui", unit_id: 331, level: 1}
+          - {pos: [42, 15], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Dozudozu", unit_id: 333, level: 1}
+          - {pos: [40, 18], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Callgatti", unit_id: 335, level: 1}
+          - {pos: [40, 16], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Vacuum", unit_id: 192, level: 1}
+          - {pos: [36, 17], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [37, 12], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [37, 22], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [38, 16], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [38, 18], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [39, 11], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [39, 13], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [39, 21], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [39, 23], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}

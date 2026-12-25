@@ -1,0 +1,156 @@
+scene: 35
+stage: "25"
+title: {en: "Fierce Battle! La Vie en Rose", ja: "激闘!ラビアンローズ", zh: "激斗！玫瑰人生号"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/35/"
+objectives:
+  - {win: "Defeat all enemies", lose: "La Vie en Rose destroyed"}
+  - {win: "Defeat all enemies", lose: "La Vie en Rose destroyed; Argama destroyed"}
+maps:
+  - {id: 76, columns: 55, rows: 42}
+waves:
+  - name: "Starting units"
+    map: 76
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [34, 16], side: "ally", pilot: "Emary", pilot_id: 37, unit: "La Vie en Rose", unit_id: 70, level: 0}
+      - heroes: ["brad", "manami"]
+        condition: "Super-type heroes"
+        units:
+          - {pos: [42, 7], side: "enemy", pilot: "Gaia", pilot_id: 63, unit: "Dreissen", unit_id: 102, level: 3, drop: "Repair Kit", drop_id: 15}
+          - {pos: [42, 5], side: "enemy", pilot: "Ortega", pilot_id: 62, unit: "Dreissen", unit_id: 102, level: 3}
+          - {pos: [44, 7], side: "enemy", pilot: "Mash", pilot_id: 78, unit: "Dreissen", unit_id: 102, level: 3}
+          - {pos: [42, 11], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gabthley", unit_id: 87, level: 0}
+          - {pos: [44, 11], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gabthley", unit_id: 87, level: 0}
+          - {pos: [38, 5], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [38, 7], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [33, 6], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [35, 6], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [35, 8], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [41, 14], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [43, 14], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [43, 16], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+      - heroes: ["ark"]
+        condition: "Hero: Ark"
+        units:
+          - {pos: [40, 9], side: "enemy", pilot: "Ehrlich", pilot_id: 29, unit: "Norouz", unit_id: 327, level: 4, drop: "Magnetic Coating", drop_id: 5}
+          - {pos: [42, 7], side: "enemy", pilot: "Gaia", pilot_id: 63, unit: "Dreissen", unit_id: 102, level: 3, drop: "Repair Kit", drop_id: 15}
+          - {pos: [42, 5], side: "enemy", pilot: "Ortega", pilot_id: 62, unit: "Dreissen", unit_id: 102, level: 3}
+          - {pos: [44, 7], side: "enemy", pilot: "Mash", pilot_id: 78, unit: "Dreissen", unit_id: 102, level: 3}
+          - {pos: [42, 11], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gabthley", unit_id: 87, level: 0}
+          - {pos: [44, 11], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gabthley", unit_id: 87, level: 0}
+          - {pos: [38, 5], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [38, 7], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [33, 6], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [35, 6], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [35, 8], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [41, 14], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [43, 14], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [43, 16], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [16, 33], side: "ally", pilot: "Amuro", pilot_id: 36, unit: "Dijeh SE-R", unit_id: 62, level: 0}
+          - {pos: [17, 34], side: "ally", pilot: "Kamille", pilot_id: 38, unit: "Zeta Gundam", unit_id: 48, level: 0}
+          - {pos: [15, 32], side: "ally", pilot: "Ark", pilot_id: 25, unit: "Soldifar", unit_id: 30, level: 0}
+          - {pos: [15, 34], side: "ally", pilot: "Eiji", pilot_id: 201, unit: "Layzner", unit_id: 273, level: 0}
+      - heroes: ["selain"]
+        condition: "Hero: Selain"
+        units:
+          - {pos: [40, 9], side: "enemy", pilot: "Rish", pilot_id: 30, unit: "Sigroon", unit_id: 328, level: 4, drop: "Magnetic Coating", drop_id: 5}
+          - {pos: [42, 7], side: "enemy", pilot: "Gaia", pilot_id: 63, unit: "Dreissen", unit_id: 102, level: 3, drop: "Repair Kit", drop_id: 15}
+          - {pos: [42, 5], side: "enemy", pilot: "Ortega", pilot_id: 62, unit: "Dreissen", unit_id: 102, level: 3}
+          - {pos: [44, 7], side: "enemy", pilot: "Mash", pilot_id: 78, unit: "Dreissen", unit_id: 102, level: 3}
+          - {pos: [42, 11], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gabthley", unit_id: 87, level: 0}
+          - {pos: [44, 11], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gabthley", unit_id: 87, level: 0}
+          - {pos: [38, 5], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [38, 7], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [33, 6], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [35, 6], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [35, 8], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [41, 14], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [43, 14], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [43, 16], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [16, 33], side: "ally", pilot: "Amuro", pilot_id: 36, unit: "Dijeh SE-R", unit_id: 62, level: 0}
+          - {pos: [17, 34], side: "ally", pilot: "Kamille", pilot_id: 38, unit: "Zeta Gundam", unit_id: 48, level: 0}
+          - {pos: [15, 32], side: "ally", pilot: "Selain", pilot_id: 26, unit: "Svanheld", unit_id: 32, level: 0}
+          - {pos: [15, 34], side: "ally", pilot: "Eiji", pilot_id: 201, unit: "Layzner", unit_id: 273, level: 0}
+      - heroes: ["brad"]
+        condition: "Hero: Brad"
+        units:
+          - {pos: [16, 33], side: "ally", pilot: "Amuro", pilot_id: 36, unit: "Dijeh SE-R", unit_id: 62, level: 0}
+          - {pos: [17, 34], side: "ally", pilot: "Kamille", pilot_id: 38, unit: "Zeta Gundam", unit_id: 48, level: 0}
+          - {pos: [15, 32], side: "ally", pilot: "Brad", pilot_id: 27, unit: "Earthgain", unit_id: 34, level: 0}
+          - {pos: [15, 34], side: "ally", pilot: "Eiji", pilot_id: 201, unit: "Layzner", unit_id: 273, level: 0}
+      - heroes: ["manami"]
+        condition: "Hero: Manami"
+        units:
+          - {pos: [16, 33], side: "ally", pilot: "Amuro", pilot_id: 36, unit: "Dijeh SE-R", unit_id: 62, level: 0}
+          - {pos: [17, 34], side: "ally", pilot: "Kamille", pilot_id: 38, unit: "Zeta Gundam", unit_id: 48, level: 0}
+          - {pos: [15, 32], side: "ally", pilot: "Manami", pilot_id: 28, unit: "Simurgh", unit_id: 36, level: 0}
+          - {pos: [15, 34], side: "ally", pilot: "Eiji", pilot_id: 201, unit: "Layzner", unit_id: 273, level: 0}
+  - name: "Reinforcements 1"
+    map: 76
+    triggers:
+      - text: "Start of the player phase, turn 2"
+        kind: "turn"
+        turn: 2
+        phase: "player"
+      - text: "10 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 10
+    groups:
+      - units:
+          - {next_to: "Emary", next_to_id: 37, side: "ally", pilot: "Kayra", pilot_id: 238, unit: "Re-GZ (BWS)", unit_id: 72, level: 0}
+  - name: "Reinforcements 2"
+    map: 76
+    triggers:
+      - text: "Start of the player phase, turn 4"
+        kind: "turn"
+        turn: 4
+        phase: "player"
+      - text: "5 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 5
+    groups:
+      - your_units:
+          - {pos: [10, 35], limit: 15}
+        units:
+          - {pos: [10, 35], side: "ally", pilot: "Bright", pilot_id: 46, unit: "Waverider", unit_id: 49, level: 0}
+  - name: "Reinforcements 3"
+    map: 76
+    triggers:
+      - text: "Start of the enemy phase, turn 4"
+        kind: "turn"
+        turn: 4
+        phase: "enemy"
+      - text: "4 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 4
+    groups:
+      - units:
+          - {pos: [19, 22], side: "enemy", pilot: "Jerid", pilot_id: 69, unit: "Gabthley", unit_id: 87, level: 3, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [21, 22], side: "enemy", pilot: "Mouar", pilot_id: 77, unit: "Gabthley", unit_id: 87, level: 2}
+          - {pos: [19, 24], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [20, 25], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [21, 24], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [17, 26], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [18, 25], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [19, 26], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [21, 26], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [22, 25], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+          - {pos: [23, 26], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Marasai", unit_id: 109, level: 0}
+  - name: "Reinforcements 4"
+    map: 76
+    triggers:
+      - text: "Jerid is shot down or retreats"
+        kind: "downed"
+        pilot: "Jerid"
+        pilot_id: 69
+        condition: "Mouar has been shot down"
+    groups:
+      - units:
+          - {next_to: "Jerid", next_to_id: 69, side: "enemy", pilot: "Jerid", pilot_id: 69, unit: "Gabthley", unit_id: 87, level: 3}

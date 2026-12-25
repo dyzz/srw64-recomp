@@ -1,0 +1,121 @@
+scene: 44
+stage: "34"
+title: {en: "Enter! Super Electromagnetic Robo", ja: "登場!超電磁ロボ", zh: "登场！超电磁机器人"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/44/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Argama destroyed"}
+  - {win: "Rescue Beauty and Reika within 10 turns", lose: "Argama destroyed; 10 turns pass"}
+maps:
+  - {id: 35, columns: 54, rows: 42}
+  - {id: 73, columns: 20, rows: 15}
+waves:
+  - name: "Starting units"
+    map: 35
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [47, 6], limit: 15}
+        units:
+          - {pos: [8, 31], side: "enemy", pilot: "Marquis Janus", pilot_id: 109, unit: "Demonica", unit_id: 304, level: 3, drop: "Bonus +10000", drop_id: 18}
+          - {pos: [6, 29], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Mikeros", unit_id: 154, level: 0}
+          - {pos: [10, 29], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Mikeros", unit_id: 154, level: 0}
+          - {pos: [8, 27], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Lightwave Beast Pigdron", unit_id: 268, level: 1}
+          - {pos: [12, 18], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 0}
+          - {pos: [15, 20], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 0}
+          - {pos: [24, 19], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 0}
+          - {pos: [24, 21], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 0}
+          - {pos: [28, 25], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 0}
+          - {pos: [30, 25], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 0}
+          - {pos: [41, 19], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 0}
+          - {pos: [41, 21], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 0}
+          - {pos: [47, 6], side: "ally", pilot: "Bright", pilot_id: 46, unit: "Argama", unit_id: 51, level: 0}
+  - name: "Reinforcements 1"
+    map: 35
+    triggers:
+      - text: "5 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 5
+    groups:
+      - units:
+          - {pos: [36, 35], side: "ally", pilot: "Banjo", pilot_id: 165, unit: "Daitarn 3", unit_id: 216, level: 3}
+          - {pos: [39, 35], side: "ally", pilot: "Hyoma", pilot_id: 145, unit: "Combattler V", unit_id: 196, level: 0}
+          - {pos: [12, 21], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Lightwave Beast Pigdron", unit_id: 268, level: 1}
+          - {pos: [9, 22], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 0}
+          - {pos: [12, 24], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 0}
+          - {pos: [18, 15], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 0}
+          - {pos: [21, 15], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 0}
+          - {pos: [31, 29], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 0}
+          - {pos: [33, 29], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 0}
+          - {pos: [44, 26], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 0}
+          - {pos: [44, 31], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 0}
+  - name: "Reinforcements 2"
+    map: 35
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+    groups:
+      - units:
+          - {pos: [11, 35], side: "ally", pilot: "Bright", pilot_id: 46, unit: "Argama", unit_id: 51, level: 0}
+          - {pos: [7, 4], side: "enemy", pilot: "Jerid", pilot_id: 69, unit: "Byarlant", unit_id: 103, level: 3, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [6, 2], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 1}
+          - {pos: [8, 2], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 1}
+          - {pos: [4, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gabthley", unit_id: 87, level: 1}
+          - {pos: [6, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gabthley", unit_id: 87, level: 1}
+          - {pos: [8, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gabthley", unit_id: 87, level: 1}
+          - {pos: [10, 6], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Gabthley", unit_id: 87, level: 1}
+          - {pos: [7, 10], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [9, 10], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [10, 9], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [12, 9], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [13, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [15, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Taurus", unit_id: 142, level: 0}
+  - name: "Reinforcements 3"
+    map: 35
+    triggers:
+      - text: "Jerid is shot down or retreats"
+        kind: "downed"
+        pilot: "Jerid"
+        pilot_id: 69
+    groups:
+      - units:
+          - {pos: [29, 10], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [28, 11], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [29, 12], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [29, 19], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [28, 20], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [29, 21], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [44, 4], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [44, 6], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [44, 8], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [46, 3], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [46, 5], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [46, 8], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [47, 6], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [48, 8], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [49, 6], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+  - name: "Story scene"
+    map: 73
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - units:
+          - {pos: [15, 3], side: "ally", pilot: "Guerrilla", pilot_id: 300, unit: "Shuttle", unit_id: 360, level: 3}
+          - {pos: [15, 6], side: "ally", pilot: "Hyoma", pilot_id: 145, unit: "Battle Jet", unit_id: 199, level: 0}
+          - {pos: [14, 7], side: "ally", pilot: "Juzo", pilot_id: 149, unit: "Battle Crasher", unit_id: 197, level: 0}
+          - {pos: [16, 7], side: "ally", pilot: "Daisaku", pilot_id: 146, unit: "Battle Tank", unit_id: 200, level: 0}
+          - {pos: [13, 8], side: "ally", pilot: "Chizuru", pilot_id: 147, unit: "Battle Marine", unit_id: 201, level: 0}
+          - {pos: [17, 8], side: "ally", pilot: "Kosuke", pilot_id: 148, unit: "Battle Craft", unit_id: 198, level: 0}
+          - {pos: [17, 5], side: "ally", pilot: "Banjo", pilot_id: 165, unit: "Daitarn 3", unit_id: 216, level: 3}
+          - {pos: [4, 2], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [4, 5], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [4, 8], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [5, 3], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [5, 7], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [6, 5], side: "enemy", pilot: "Specials", pilot_id: 289, unit: "Aries", unit_id: 319, level: 0}

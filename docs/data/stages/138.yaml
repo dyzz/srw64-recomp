@@ -1,0 +1,238 @@
+scene: 138
+stage: "43"
+title: {en: "Showdown! Face-Off with Emperor Zuul! (Part 2)", ja: "決戦!皇帝ズールとの対決! （後）", zh: "决战！对决祖鲁皇帝！（下）"}
+section: "Second half: the OZ line (including with Treize) and the Independence Army line (including fighting alone)"
+page: "https://srw64.dreamquest.club/en/library/stage/138/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 97, columns: 35, rows: 60}
+waves:
+  - name: "Starting units"
+    map: 97
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [20, 53], battleship: true, limit: 0}
+          - {pos: [20, 53], limit: 15}
+        units:
+          - {pos: [17, 5], side: "enemy", pilot: "Wahl", pilot_id: 144, unit: "Wahl's Large Ship", unit_id: 195, level: 1}
+          - {pos: [15, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Big Sirius", unit_id: 298, level: 0}
+          - {pos: [19, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Vega Beast Kinggori", unit_id: 167, level: 0}
+          - {pos: [21, 7], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Fubifubi", unit_id: 334, level: 0}
+          - {pos: [13, 7], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Ganymedes", unit_id: 337, level: 0}
+          - {pos: [8, 37], side: "enemy", pilot: "Janera", pilot_id: 150, unit: "Saint Magma", unit_id: 300, level: 2, drop: "Psycoframe", drop_id: 3}
+          - {pos: [8, 39], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Big Sirius", unit_id: 298, level: 0}
+          - {pos: [10, 38], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Vega Beast Kinggori", unit_id: 167, level: 0}
+          - {pos: [6, 38], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Zumezume", unit_id: 330, level: 0}
+          - {pos: [5, 36], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Gandora", unit_id: 338, level: 0}
+          - {pos: [8, 35], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Curtax", unit_id: 189, level: 0}
+          - {pos: [11, 36], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Ganymedes", unit_id: 337, level: 0}
+          - {pos: [11, 40], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [8, 41], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [5, 40], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [19, 26], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Wahl's Large Ship", unit_id: 195, level: 1}
+          - {pos: [22, 27], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Ganymedes", unit_id: 337, level: 0}
+          - {pos: [21, 29], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [17, 29], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [16, 27], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Ganymedes", unit_id: 337, level: 0}
+          - {pos: [19, 28], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Fubifubi", unit_id: 334, level: 0}
+          - {pos: [16, 47], side: "ally", pilot: "Takeru", pilot_id: 138, unit: "Godmars", unit_id: 187, level: 0}
+  - name: "Reinforcements 1"
+    map: 97
+    triggers:
+      - text: "Start of the player phase, turn 2"
+        kind: "turn"
+        turn: 2
+        phase: "player"
+        condition: "You choose “We should cooperate with Haman”"
+    groups:
+      - units:
+          - {pos: [31, 37], side: "friend", pilot: "Haman", pilot_id: 74, unit: "Qubeley", unit_id: 90, level: 5}
+          - {pos: [28, 37], side: "friend", pilot: "Mashymre", pilot_id: 58, unit: "Hamma-Hamma", unit_id: 107, level: 2}
+          - {pos: [27, 35], side: "friend", pilot: "Wyme", pilot_id: 222, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [27, 33], side: "friend", pilot: "Pampa", pilot_id: 221, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [29, 33], side: "friend", pilot: "Beanne", pilot_id: 223, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [31, 34], side: "friend", pilot: "Chara", pilot_id: 65, unit: "R-Jarja", unit_id: 76, level: 2}
+  - name: "Reinforcements 2"
+    map: 97
+    triggers:
+      - text: "11 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 11
+      - text: "Wahl is shot down or retreats"
+        kind: "downed"
+        pilot: "Wahl"
+        pilot_id: 144
+    groups:
+      - units:
+          - {pos: [5, 15], side: "enemy", pilot: "Gandal", pilot_id: 117, unit: "Mother Barn", unit_id: 169, level: 2, drop: "Apogee Motor", drop_id: 6}
+          - {pos: [9, 15], side: "enemy", pilot: "Blacky", pilot_id: 119, unit: "Mother Barn", unit_id: 169, level: 1}
+          - {pos: [7, 16], side: "enemy", pilot: "Warchimedes", pilot_id: 243, unit: "Magma Beast Darkron", unit_id: 299, level: 1}
+          - {pos: [4, 17], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Gulder", unit_id: 190, level: 0}
+          - {pos: [6, 18], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Barbara", unit_id: 193, level: 0}
+          - {pos: [5, 20], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Saucer Beast Gilgil", unit_id: 166, level: 0}
+          - {pos: [9, 20], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Saucer Beast Gilgil", unit_id: 166, level: 0}
+          - {pos: [8, 18], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Barbara", unit_id: 193, level: 0}
+          - {pos: [10, 17], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Gulder", unit_id: 190, level: 0}
+  - name: "Reinforcements 3"
+    map: 97
+    triggers:
+      - text: "10 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 10
+        condition: "Before Reinforcements 1 has arrived or Emperor Zuul and Takeru fight or Emperor Zuul is shot down or retreats"
+    groups:
+      - units:
+          - {pos: [23, 21], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Ganymedes", unit_id: 337, level: 0}
+          - {pos: [22, 19], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Saucer Beast Gilgil", unit_id: 166, level: 0}
+          - {pos: [24, 19], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Saucer Beast Gilgil", unit_id: 166, level: 0}
+          - {pos: [21, 20], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Barbara", unit_id: 193, level: 0}
+          - {pos: [25, 20], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Barbara", unit_id: 193, level: 0}
+          - {pos: [20, 22], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [22, 23], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [24, 23], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [26, 22], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+  - name: "Reinforcements 4"
+    map: 97
+    triggers:
+      - text: "Wahl is shot down or retreats"
+        kind: "downed"
+        pilot: "Wahl"
+        pilot_id: 144
+    groups:
+      - units:
+          - {next_to: "Wahl", next_to_id: 144, side: "enemy", pilot: "Emperor Zuul", pilot_id: 141, unit: "Emperor Zuul", unit_id: 191, level: 5, drop: "Super Alloy Z", drop_id: 13}
+  - name: "Reinforcements 5"
+    map: 97
+    triggers:
+      - text: "Janera is shot down or retreats"
+        kind: "downed"
+        pilot: "Janera"
+        pilot_id: 150
+        condition: "You choose “We should not cooperate with Haman” and 2 of these have happened (Janera is shot down or retreats; Reinforcements 4 has arrived; Emperor Zuul and Takeru fight; Emperor Zuul is shot down or retreats) and 3 of these have happened (Gandal is shot down or retreats; Warchimedes is shot down or retreats; Blacky is shot down or retreats)"
+      - text: "Gandal is shot down or retreats"
+        kind: "downed"
+        pilot: "Gandal"
+        pilot_id: 117
+        condition: "You choose “We should not cooperate with Haman” and 3 of these have happened (Janera is shot down or retreats; Reinforcements 4 has arrived; Emperor Zuul and Takeru fight; Emperor Zuul is shot down or retreats) and 2 of these have happened (Gandal is shot down or retreats; Warchimedes is shot down or retreats; Blacky is shot down or retreats)"
+      - text: "Warchimedes is shot down or retreats"
+        kind: "downed"
+        pilot: "Warchimedes"
+        pilot_id: 243
+        condition: "You choose “We should not cooperate with Haman” and 3 of these have happened (Janera is shot down or retreats; Reinforcements 4 has arrived; Emperor Zuul and Takeru fight; Emperor Zuul is shot down or retreats) and 2 of these have happened (Gandal is shot down or retreats; Warchimedes is shot down or retreats; Blacky is shot down or retreats)"
+      - text: "Blacky is shot down or retreats"
+        kind: "downed"
+        pilot: "Blacky"
+        pilot_id: 119
+        condition: "You choose “We should not cooperate with Haman” and 3 of these have happened (Janera is shot down or retreats; Reinforcements 4 has arrived; Emperor Zuul and Takeru fight; Emperor Zuul is shot down or retreats) and 2 of these have happened (Gandal is shot down or retreats; Warchimedes is shot down or retreats; Blacky is shot down or retreats)"
+      - text: "Emperor Zuul and Takeru fight"
+        kind: "fighting"
+        pilots: ["Emperor Zuul", "Takeru"]
+        pilot_ids: [141, 138]
+        condition: "You choose “We should not cooperate with Haman” and Emperor Zuul is on the map and 2 of these have happened (Janera is shot down or retreats; Reinforcements 4 has arrived; Emperor Zuul and Takeru fight; Emperor Zuul is shot down or retreats) and 3 of these have happened (Gandal is shot down or retreats; Warchimedes is shot down or retreats; Blacky is shot down or retreats)"
+      - text: "Emperor Zuul is shot down or retreats"
+        kind: "downed"
+        pilot: "Emperor Zuul"
+        pilot_id: 141
+        condition: "You choose “We should not cooperate with Haman” and after Reinforcements 4 has arrived and 2 of these have happened (Janera is shot down or retreats; Reinforcements 4 has arrived; Emperor Zuul and Takeru fight; Emperor Zuul is shot down or retreats) and 3 of these have happened (Gandal is shot down or retreats; Warchimedes is shot down or retreats; Blacky is shot down or retreats)"
+    groups:
+      - units:
+          - {pos: [31, 37], side: "third", pilot: "Haman", pilot_id: 74, unit: "Qubeley", unit_id: 90, level: 5, drop: "Mega Booster", drop_id: 1}
+          - {pos: [28, 37], side: "third", pilot: "Mashymre", pilot_id: 58, unit: "Hamma-Hamma", unit_id: 107, level: 2}
+          - {pos: [27, 35], side: "third", pilot: "Wyme", pilot_id: 222, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [27, 33], side: "third", pilot: "Pampa", pilot_id: 221, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [29, 33], side: "third", pilot: "Beanne", pilot_id: 223, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [31, 34], side: "third", pilot: "Chara", pilot_id: 65, unit: "R-Jarja", unit_id: 76, level: 2}
+          - {pos: [29, 35], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Gwadan", unit_id: 93, level: 0}
+          - {pos: [25, 37], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [25, 35], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [29, 31], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [31, 31], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+  - name: "Reinforcements 6"
+    map: 97
+    triggers:
+      - text: "Janera is shot down or retreats"
+        kind: "downed"
+        pilot: "Janera"
+        pilot_id: 150
+        condition: "You choose “We should cooperate with Haman” and 2 of these have happened (Janera is shot down or retreats; Reinforcements 4 has arrived; Emperor Zuul and Takeru fight; Emperor Zuul is shot down or retreats) and 3 of these have happened (Gandal is shot down or retreats; Warchimedes is shot down or retreats; Blacky is shot down or retreats)"
+      - text: "Gandal is shot down or retreats"
+        kind: "downed"
+        pilot: "Gandal"
+        pilot_id: 117
+        condition: "You choose “We should cooperate with Haman” and 3 of these have happened (Janera is shot down or retreats; Reinforcements 4 has arrived; Emperor Zuul and Takeru fight; Emperor Zuul is shot down or retreats) and 2 of these have happened (Gandal is shot down or retreats; Warchimedes is shot down or retreats; Blacky is shot down or retreats)"
+      - text: "Warchimedes is shot down or retreats"
+        kind: "downed"
+        pilot: "Warchimedes"
+        pilot_id: 243
+        condition: "You choose “We should cooperate with Haman” and 3 of these have happened (Janera is shot down or retreats; Reinforcements 4 has arrived; Emperor Zuul and Takeru fight; Emperor Zuul is shot down or retreats) and 2 of these have happened (Gandal is shot down or retreats; Warchimedes is shot down or retreats; Blacky is shot down or retreats)"
+      - text: "Blacky is shot down or retreats"
+        kind: "downed"
+        pilot: "Blacky"
+        pilot_id: 119
+        condition: "You choose “We should cooperate with Haman” and 3 of these have happened (Janera is shot down or retreats; Reinforcements 4 has arrived; Emperor Zuul and Takeru fight; Emperor Zuul is shot down or retreats) and 2 of these have happened (Gandal is shot down or retreats; Warchimedes is shot down or retreats; Blacky is shot down or retreats)"
+      - text: "Emperor Zuul and Takeru fight"
+        kind: "fighting"
+        pilots: ["Emperor Zuul", "Takeru"]
+        pilot_ids: [141, 138]
+        condition: "You choose “We should cooperate with Haman” and Emperor Zuul is on the map and 2 of these have happened (Janera is shot down or retreats; Reinforcements 4 has arrived; Emperor Zuul and Takeru fight; Emperor Zuul is shot down or retreats) and 3 of these have happened (Gandal is shot down or retreats; Warchimedes is shot down or retreats; Blacky is shot down or retreats)"
+      - text: "Emperor Zuul is shot down or retreats"
+        kind: "downed"
+        pilot: "Emperor Zuul"
+        pilot_id: 141
+        condition: "You choose “We should cooperate with Haman” and after Reinforcements 4 has arrived and 2 of these have happened (Janera is shot down or retreats; Reinforcements 4 has arrived; Emperor Zuul and Takeru fight; Emperor Zuul is shot down or retreats) and 3 of these have happened (Gandal is shot down or retreats; Warchimedes is shot down or retreats; Blacky is shot down or retreats)"
+      - text: "Haman is at 30% HP or less"
+        kind: "hp"
+        pilot: "Haman"
+        pilot_id: 74
+        hp_percent: 30
+        condition: "You choose “We should not cooperate with Haman”"
+      - text: "All third-force units are down"
+        kind: "remaining"
+        side: "third"
+        units_left: 0
+        condition: "After Reinforcements 5 has arrived"
+    groups:
+      - units:
+          - {pos: [6, 13], side: "enemy", pilot: "J-Ren", pilot_id: 35, unit: "JClaps", unit_id: 41, level: 4, drop: "I-Field Barrier", drop_id: 17}
+  - name: "Story scene"
+    map: 97
+    triggers:
+      - text: "Janera is shot down or retreats"
+        kind: "downed"
+        pilot: "Janera"
+        pilot_id: 150
+        condition: "You choose “We should cooperate with Haman” and Haman is not on the map and 2 of these have happened (Janera is shot down or retreats; Reinforcements 4 has arrived; Emperor Zuul and Takeru fight; Emperor Zuul is shot down or retreats) and 3 of these have happened (Gandal is shot down or retreats; Warchimedes is shot down or retreats; Blacky is shot down or retreats)"
+      - text: "Gandal is shot down or retreats"
+        kind: "downed"
+        pilot: "Gandal"
+        pilot_id: 117
+        condition: "You choose “We should cooperate with Haman” and Haman is not on the map and 3 of these have happened (Janera is shot down or retreats; Reinforcements 4 has arrived; Emperor Zuul and Takeru fight; Emperor Zuul is shot down or retreats) and 2 of these have happened (Gandal is shot down or retreats; Warchimedes is shot down or retreats; Blacky is shot down or retreats)"
+      - text: "Warchimedes is shot down or retreats"
+        kind: "downed"
+        pilot: "Warchimedes"
+        pilot_id: 243
+        condition: "You choose “We should cooperate with Haman” and Haman is not on the map and 3 of these have happened (Janera is shot down or retreats; Reinforcements 4 has arrived; Emperor Zuul and Takeru fight; Emperor Zuul is shot down or retreats) and 2 of these have happened (Gandal is shot down or retreats; Warchimedes is shot down or retreats; Blacky is shot down or retreats)"
+      - text: "Blacky is shot down or retreats"
+        kind: "downed"
+        pilot: "Blacky"
+        pilot_id: 119
+        condition: "You choose “We should cooperate with Haman” and Haman is not on the map and 3 of these have happened (Janera is shot down or retreats; Reinforcements 4 has arrived; Emperor Zuul and Takeru fight; Emperor Zuul is shot down or retreats) and 2 of these have happened (Gandal is shot down or retreats; Warchimedes is shot down or retreats; Blacky is shot down or retreats)"
+      - text: "Emperor Zuul and Takeru fight"
+        kind: "fighting"
+        pilots: ["Emperor Zuul", "Takeru"]
+        pilot_ids: [141, 138]
+        condition: "You choose “We should cooperate with Haman” and Emperor Zuul is on the map and Haman is not on the map and 2 of these have happened (Janera is shot down or retreats; Reinforcements 4 has arrived; Emperor Zuul and Takeru fight; Emperor Zuul is shot down or retreats) and 3 of these have happened (Gandal is shot down or retreats; Warchimedes is shot down or retreats; Blacky is shot down or retreats)"
+      - text: "Emperor Zuul is shot down or retreats"
+        kind: "downed"
+        pilot: "Emperor Zuul"
+        pilot_id: 141
+        condition: "You choose “We should cooperate with Haman” and after Reinforcements 4 has arrived and Haman is not on the map and 2 of these have happened (Janera is shot down or retreats; Reinforcements 4 has arrived; Emperor Zuul and Takeru fight; Emperor Zuul is shot down or retreats) and 3 of these have happened (Gandal is shot down or retreats; Warchimedes is shot down or retreats; Blacky is shot down or retreats)"
+    groups:
+      - units:
+          - {pos: [31, 37], side: "friend", pilot: "Haman", pilot_id: 74, unit: "Gwadan", unit_id: 93, level: 5}

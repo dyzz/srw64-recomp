@@ -1,0 +1,144 @@
+scene: 57
+stage: "32"
+title: {en: "Storm of Kilimanjaro", ja: "キリマンジャロの嵐", zh: "乞力马扎罗的风暴"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/57/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 51, columns: 52, rows: 40}
+waves:
+  - name: "Starting units"
+    map: 51
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [8, 32], battleship: true, limit: 0}
+          - {pos: [8, 32], limit: 15}
+        units:
+          - {pos: [32, 10], side: "enemy", pilot: "Sijima", pilot_id: 16, unit: "Cobra Gundam", unit_id: 19, level: 2, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [34, 11], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [32, 12], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [30, 11], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [24, 10], side: "enemy", pilot: "Markiroot", pilot_id: 17, unit: "Zeus Gundam", unit_id: 20, level: 2, drop: "Repair Kit", drop_id: 15}
+          - {pos: [26, 11], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [24, 12], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [22, 11], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [28, 13], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [30, 14], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [28, 15], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [26, 14], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [14, 15], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [16, 17], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [12, 17], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [31, 22], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [33, 24], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [29, 24], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+  - name: "Reinforcements 1"
+    map: 51
+    triggers:
+      - text: "Start of the enemy phase, turn 2"
+        kind: "turn"
+        turn: 2
+        phase: "enemy"
+      - text: "15 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 15
+    groups:
+      - units:
+          - {pos: [36, 32], side: "ally", pilot: "Zechs", pilot_id: 286, unit: "Wing Zero", unit_id: 119, level: 3}
+          - {pos: [36, 34], side: "ally", pilot: "Noin", pilot_id: 269, unit: "Taurus", unit_id: 134, level: 1}
+          - {pos: [38, 33], side: "ally", pilot: "Quatre", pilot_id: 89, unit: "Gundam Sandrock Kai", unit_id: 126, level: 3}
+  - name: "Reinforcements 2"
+    map: 51
+    triggers:
+      - text: "Start of the enemy phase, turn 3"
+        kind: "turn"
+        turn: 3
+        phase: "enemy"
+        condition: "You persuaded Four in stage 10 and 11"
+      - text: "11 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 11
+        condition: "You persuaded Four in stage 10 and 11"
+      - text: "10 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 10
+        condition: "You did not persuade Four in stage 10 and 11"
+    groups:
+      - units:
+          - {pos: [23, 5], side: "enemy", pilot: "Four", pilot_id: 251, unit: "Psycho Gundam", unit_id: 95, level: 2, drop: "Hybrid Armor", drop_id: 12}
+  - name: "Reinforcements 3"
+    map: 51
+    triggers:
+      - text: "11 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 11
+        condition: "You persuaded Four in stage 10 and 11"
+      - text: "Start of the player phase, turn 4"
+        kind: "turn"
+        turn: 4
+        phase: "player"
+        condition: "You persuaded Four in stage 10 and 11"
+    groups:
+      - units:
+          - {pos: [9, 15], side: "ally", pilot: "Kamille", pilot_id: 38, unit: "Zeta Gundam", unit_id: 48, level: 0}
+  - name: "Reinforcements 4"
+    map: 51
+    triggers:
+      - text: "Start of the player phase, turn 5"
+        kind: "turn"
+        turn: 5
+        phase: "player"
+      - text: "15 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 15
+        condition: "After Reinforcements 5 has arrived"
+    groups:
+      - units:
+          - {pos: [46, 22], side: "ally", pilot: "Henken", pilot_id: 49, unit: "Audhumla", unit_id: 52, level: 0}
+          - {pos: [45, 25], side: "ally", pilot: "Hyoma", pilot_id: 145, unit: "Battle Jet", unit_id: 199, level: 0}
+          - {pos: [46, 26], side: "ally", pilot: "Juzo", pilot_id: 149, unit: "Battle Crasher", unit_id: 197, level: 0}
+          - {pos: [46, 24], side: "ally", pilot: "Daisaku", pilot_id: 146, unit: "Battle Tank", unit_id: 200, level: 0}
+          - {pos: [47, 27], side: "ally", pilot: "Chizuru", pilot_id: 147, unit: "Battle Marine", unit_id: 201, level: 0}
+          - {pos: [47, 23], side: "ally", pilot: "Kosuke", pilot_id: 148, unit: "Battle Craft", unit_id: 198, level: 0}
+  - name: "Reinforcements 5"
+    map: 51
+    triggers:
+      - text: "10 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 10
+    groups:
+      - units:
+          - {pos: [15, 13], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [17, 15], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [13, 15], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [35, 17], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [37, 19], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [33, 19], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Byarlant", unit_id: 103, level: 0}
+          - {pos: [5, 21], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [6, 23], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [5, 25], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [4, 23], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Asshimar", unit_id: 83, level: 0}
+          - {pos: [35, 13], side: "enemy", pilot: "Allenby", pilot_id: 248, unit: "Noble Gundam B", unit_id: 7, level: 3, drop: "Booster", drop_id: 0}
+          - {pos: [30, 7], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [34, 7], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [32, 8], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [32, 6], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [39, 8], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [43, 8], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [41, 9], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [41, 7], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [28, 9], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [29, 8], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [30, 10], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [26, 10], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [27, 8], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}

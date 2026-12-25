@@ -1,0 +1,111 @@
+scene: 101
+stage: "48"
+title: {en: "Lives, Scattered", ja: "生命、散って", zh: "生命，凋零"}
+section: "Second half: the OZ line (including with Treize) and the Independence Army line (including fighting alone)"
+page: "https://srw64.dreamquest.club/en/library/stage/101/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 108, columns: 60, rows: 45}
+waves:
+  - name: "Starting units"
+    map: 108
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [38, 35], battleship: true, limit: 0}
+          - {pos: [38, 35], limit: 15}
+        units:
+          - {pos: [10, 25], side: "enemy", pilot: "Glemy", pilot_id: 67, unit: "Quin Mantha", unit_id: 92, level: 3, drop: "Super Alloy Z", drop_id: 13}
+          - {pos: [10, 22], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [12, 23], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [12, 27], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [10, 28], side: "enemy", pilot: "Arius", pilot_id: 60, unit: "Bawoo", unit_id: 316, level: 1}
+          - {pos: [14, 29], side: "enemy", pilot: "Rakan", pilot_id: 81, unit: "Doven Wolf", unit_id: 100, level: 2}
+          - {pos: [16, 29], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Doven Wolf", unit_id: 100, level: 0}
+          - {pos: [17, 31], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Doven Wolf", unit_id: 100, level: 0}
+          - {pos: [15, 31], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Doven Wolf", unit_id: 100, level: 0}
+          - {pos: [15, 19], side: "enemy", pilot: "Danny", pilot_id: 225, unit: "Jamru Fin", unit_id: 288, level: 1}
+          - {pos: [17, 19], side: "enemy", pilot: "Dale", pilot_id: 224, unit: "Jamru Fin", unit_id: 288, level: 1}
+          - {pos: [16, 21], side: "enemy", pilot: "Deune", pilot_id: 226, unit: "Jamru Fin", unit_id: 288, level: 1}
+          - {pos: [14, 21], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [11, 19], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [9, 18], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [9, 20], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [11, 31], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [9, 32], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [9, 30], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [18, 23], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [19, 25], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [18, 27], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [16, 27], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [17, 25], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [16, 23], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [40, 12], side: "friend", pilot: "Chara", pilot_id: 65, unit: "Geymalk", unit_id: 94, level: 2}
+          - {pos: [41, 13], side: "friend", pilot: "Gato", pilot_id: 52, unit: "Neue Ziel", unit_id: 79, level: 3}
+          - {pos: [36, 17], side: "friend", pilot: "Axis Soldier", pilot_id: 309, unit: "Hamma-Hamma", unit_id: 107, level: 0}
+          - {pos: [36, 15], side: "friend", pilot: "Axis Soldier", pilot_id: 309, unit: "Hamma-Hamma", unit_id: 107, level: 0}
+          - {pos: [38, 17], side: "friend", pilot: "Axis Soldier", pilot_id: 309, unit: "Hamma-Hamma", unit_id: 107, level: 0}
+          - {pos: [41, 17], side: "friend", pilot: "Axis Soldier", pilot_id: 292, unit: "R-Jarja", unit_id: 76, level: 0}
+          - {pos: [42, 15], side: "friend", pilot: "Axis Soldier", pilot_id: 292, unit: "R-Jarja", unit_id: 76, level: 0}
+          - {pos: [40, 15], side: "friend", pilot: "Axis Soldier", pilot_id: 292, unit: "R-Jarja", unit_id: 76, level: 0}
+          - {pos: [36, 12], side: "friend", pilot: "Axis Soldier", pilot_id: 292, unit: "R-Jarja", unit_id: 76, level: 0}
+          - {pos: [38, 11], side: "friend", pilot: "Axis Soldier", pilot_id: 292, unit: "R-Jarja", unit_id: 76, level: 0}
+          - {pos: [38, 13], side: "friend", pilot: "Axis Soldier", pilot_id: 292, unit: "R-Jarja", unit_id: 76, level: 0}
+  - name: "Reinforcements 1"
+    map: 108
+    triggers:
+      - text: "10 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 10
+    groups:
+      - units:
+          - {pos: [23, 34], side: "enemy", pilot: "Ple-Two", pilot_id: 57, unit: "Quin Mantha", unit_id: 92, level: 0, drop: "Shuffle Crest", drop_id: 7}
+          - {pos: [26, 34], side: "enemy", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [27, 36], side: "enemy", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [24, 36], side: "enemy", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [20, 34], side: "enemy", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [19, 36], side: "enemy", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [22, 36], side: "enemy", pilot: "Ple Clone", pilot_id: 314, unit: "MP Qubeley", unit_id: 114, level: 0}
+          - {pos: [23, 31], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Doven Wolf", unit_id: 100, level: 0}
+          - {pos: [25, 32], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Doven Wolf", unit_id: 100, level: 0}
+          - {pos: [21, 32], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Doven Wolf", unit_id: 100, level: 0}
+  - name: "Reinforcements 2"
+    map: 108
+    triggers:
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+    groups:
+      - units:
+          - {pos: [20, 5], side: "enemy", pilot: "Haman", pilot_id: 74, unit: "Qubeley", unit_id: 90, level: 5, drop: "Haro", drop_id: 2}
+          - {pos: [18, 6], side: "enemy", pilot: "Mashymre", pilot_id: 58, unit: "Zaku III Custom", unit_id: 78, level: 2}
+          - {pos: [22, 6], side: "enemy", pilot: "Illia", pilot_id: 61, unit: "ReGelgu", unit_id: 112, level: 1}
+          - {pos: [20, 9], side: "enemy", pilot: "Pampa", pilot_id: 221, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [21, 8], side: "enemy", pilot: "Wyme", pilot_id: 222, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [19, 8], side: "enemy", pilot: "Beanne", pilot_id: 223, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [28, 7], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Hamma-Hamma", unit_id: 107, level: 0}
+          - {pos: [29, 5], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Hamma-Hamma", unit_id: 107, level: 0}
+          - {pos: [27, 5], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Hamma-Hamma", unit_id: 107, level: 0}
+          - {pos: [12, 7], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Hamma-Hamma", unit_id: 107, level: 0}
+          - {pos: [11, 5], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Hamma-Hamma", unit_id: 107, level: 0}
+          - {pos: [13, 5], side: "enemy", pilot: "Axis Soldier", pilot_id: 309, unit: "Hamma-Hamma", unit_id: 107, level: 0}
+          - {pos: [20, 13], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "R-Jarja", unit_id: 76, level: 0}
+          - {pos: [19, 12], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "R-Jarja", unit_id: 76, level: 0}
+          - {pos: [21, 12], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "R-Jarja", unit_id: 76, level: 0}
+          - {pos: [25, 11], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "R-Jarja", unit_id: 76, level: 0}
+          - {pos: [26, 10], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "R-Jarja", unit_id: 76, level: 0}
+          - {pos: [24, 10], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "R-Jarja", unit_id: 76, level: 0}
+          - {pos: [15, 11], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "R-Jarja", unit_id: 76, level: 0}
+          - {pos: [14, 10], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "R-Jarja", unit_id: 76, level: 0}
+          - {pos: [16, 10], side: "enemy", pilot: "Axis Soldier", pilot_id: 292, unit: "R-Jarja", unit_id: 76, level: 0}
+      - condition: "Gato is on the map"
+        units:
+          - {pos: [15, 9], side: "enemy", pilot: "Gato", pilot_id: 52, unit: "Neue Ziel", unit_id: 79, level: 3, drop: "Apogee Motor", drop_id: 6}
+      - condition: "Chara is on the map"
+        units:
+          - {pos: [25, 9], side: "enemy", pilot: "Chara", pilot_id: 65, unit: "Geymalk", unit_id: 94, level: 2}

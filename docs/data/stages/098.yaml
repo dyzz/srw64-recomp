@@ -1,0 +1,139 @@
+scene: 98
+stage: "45"
+title: {en: "Vortex of Space", ja: "宇宙の渦", zh: "宇宙的漩涡"}
+section: "Second half: the OZ line (including with Treize) and the Independence Army line (including fighting alone)"
+page: "https://srw64.dreamquest.club/en/library/stage/98/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 105, columns: 55, rows: 39}
+waves:
+  - name: "Starting units"
+    map: 105
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [25, 30], battleship: true, limit: 0}
+          - {pos: [25, 30], limit: 15}
+        units:
+          - {pos: [46, 8], side: "enemy", pilot: "Specials", pilot_id: 307, unit: "Libra", unit_id: 149, level: 0}
+          - {pos: [43, 11], side: "enemy", pilot: "Yazan", pilot_id: 79, unit: "Hambrabi", unit_id: 106, level: 2}
+          - {pos: [43, 9], side: "enemy", pilot: "Ramsus", pilot_id: 227, unit: "Hambrabi", unit_id: 106, level: 2}
+          - {pos: [45, 11], side: "enemy", pilot: "Dunkel", pilot_id: 228, unit: "Hambrabi", unit_id: 106, level: 2}
+          - {pos: [39, 5], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [41, 4], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [41, 6], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [49, 15], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [48, 13], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [50, 13], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [37, 17], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [39, 15], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [40, 17], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [37, 14], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [38, 10], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [39, 12], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [39, 8], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [40, 10], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [44, 16], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [42, 15], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [46, 15], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+          - {pos: [44, 14], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo", unit_id: 146, level: 0}
+      - condition: "Gato joined you in stage 26"
+        units:
+          - {pos: [8, 7], side: "third", pilot: "Chara", pilot_id: 65, unit: "R-Jarja", unit_id: 76, level: 2}
+          - {pos: [6, 9], side: "third", pilot: "Mashymre", pilot_id: 58, unit: "Hamma-Hamma", unit_id: 107, level: 2}
+          - {pos: [9, 10], side: "third", pilot: "Gato", pilot_id: 52, unit: "GP02A Physalis", unit_id: 75, level: 3, drop: "Chobham Armor", drop_id: 11}
+          - {pos: [13, 8], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [11, 8], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [8, 14], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [7, 12], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [16, 9], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [8, 17], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [13, 14], side: "third", pilot: "Pampa", pilot_id: 221, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [11, 14], side: "third", pilot: "Wyme", pilot_id: 222, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [13, 12], side: "third", pilot: "Beanne", pilot_id: 223, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [16, 12], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [16, 15], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [14, 17], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [11, 17], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+      - condition: "Gato did not join you in stage 26"
+        units:
+          - {pos: [8, 7], side: "third", pilot: "Chara", pilot_id: 65, unit: "R-Jarja", unit_id: 76, level: 2}
+          - {pos: [6, 9], side: "third", pilot: "Mashymre", pilot_id: 58, unit: "Hamma-Hamma", unit_id: 107, level: 2}
+          - {pos: [9, 10], side: "third", pilot: "Gato", pilot_id: 52, unit: "Neue Ziel", unit_id: 79, level: 3, drop: "Chobham Armor", drop_id: 11}
+          - {pos: [13, 8], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [11, 8], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [8, 14], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [7, 12], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [16, 9], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [8, 17], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [13, 14], side: "third", pilot: "Pampa", pilot_id: 221, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [11, 14], side: "third", pilot: "Wyme", pilot_id: 222, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [13, 12], side: "third", pilot: "Beanne", pilot_id: 223, unit: "Ga-Zowmn", unit_id: 287, level: 1}
+          - {pos: [16, 12], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [16, 15], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [14, 17], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Dreissen", unit_id: 102, level: 0}
+          - {pos: [11, 17], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+  - name: "Reinforcements 1"
+    map: 105
+    triggers:
+      - text: "Start of the enemy phase, turn 3"
+        kind: "turn"
+        turn: 3
+        phase: "enemy"
+      - text: "17 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 17
+      - text: "12 or fewer third-force units are left"
+        kind: "remaining"
+        side: "third"
+        units_left: 12
+    groups:
+      - units:
+          - {pos: [41, 20], side: "ally", pilot: "Kamille", pilot_id: 38, unit: "Gundam Spiegel", unit_id: 0, level: 0}
+          - {pos: [30, 4], side: "ally", pilot: "Quattro", pilot_id: 39, unit: "Gundam Spiegel", unit_id: 0, level: 0}
+          - {pos: [34, 6], side: "third", pilot: "Haman", pilot_id: 74, unit: "Qubeley", unit_id: 90, level: 5, drop: "Hybrid Armor", drop_id: 12}
+          - {pos: [44, 15], side: "enemy", pilot: "Scirocco", pilot_id: 73, unit: "The-O", unit_id: 81, level: 5, drop: "Psycoframe", drop_id: 3}
+  - name: "Reinforcements 2"
+    map: 105
+    triggers:
+      - text: "15 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 15
+    groups:
+      - units:
+          - {pos: [45, 27], side: "enemy", pilot: "Jerid", pilot_id: 69, unit: "Baund Doc", unit_id: 317, level: 2}
+          - {pos: [45, 30], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [43, 31], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [42, 28], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [43, 25], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [46, 24], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [49, 25], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+          - {pos: [48, 27], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Virgo II", unit_id: 147, level: 0}
+  - name: "Reinforcements 3"
+    map: 105
+    triggers:
+      - text: "10 or fewer third-force units are left"
+        kind: "remaining"
+        side: "third"
+        units_left: 10
+    groups:
+      - units:
+          - {pos: [6, 29], side: "third", pilot: "Glemy", pilot_id: 67, unit: "Bawoo", unit_id: 104, level: 2, drop: "Booster", drop_id: 0}
+          - {pos: [7, 30], side: "third", pilot: "Ple", pilot_id: 54, unit: "Qubeley Mk-II", unit_id: 77, level: 2, drop: "Magnetic Coating", drop_id: 5}
+          - {pos: [9, 27], side: "third", pilot: "Dale", pilot_id: 224, unit: "Jamru Fin", unit_id: 288, level: 1}
+          - {pos: [9, 29], side: "third", pilot: "Danny", pilot_id: 225, unit: "Jamru Fin", unit_id: 288, level: 1}
+          - {pos: [7, 27], side: "third", pilot: "Deune", pilot_id: 226, unit: "Jamru Fin", unit_id: 288, level: 1}
+          - {pos: [11, 25], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [9, 25], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [11, 27], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [7, 24], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [5, 23], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [5, 25], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [12, 29], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [13, 31], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}
+          - {pos: [11, 31], side: "third", pilot: "Axis Soldier", pilot_id: 292, unit: "Bawoo", unit_id: 316, level: 0}

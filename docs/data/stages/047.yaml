@@ -1,0 +1,85 @@
+scene: 47
+stage: "22"
+title: {en: "For a United Earth Sphere", ja: "地球圏統一のために", zh: "为了统一地球圈"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/47/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+  - {win: "Defeat all enemies within 5 turns", lose: "Ally battleship destroyed; 5 turns pass"}
+maps:
+  - {id: 46, columns: 49, rows: 40}
+waves:
+  - name: "Starting units"
+    map: 46
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [40, 31], limit: 15}
+        units:
+          - {pos: [40, 31], side: "ally", pilot: "Bright", pilot_id: 46, unit: "Gundam Spiegel", unit_id: 0, level: 0}
+          - {pos: [29, 17], side: "enemy", pilot: "Helmut", pilot_id: 176, unit: "Muge Battleship", unit_id: 240, level: 3, drop: "Booster", drop_id: 0}
+          - {pos: [28, 19], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [31, 17], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [34, 16], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [32, 19], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [27, 22], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [30, 21], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [3, 8], side: "enemy", pilot: "Gildrome", pilot_id: 173, unit: "Muge Battleship", unit_id: 240, level: 3, drop: "Apogee Motor", drop_id: 6}
+          - {pos: [8, 5], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [8, 3], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [6, 5], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [12, 6], side: "enemy", pilot: "Guerrilla", pilot_id: 301, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [10, 8], side: "enemy", pilot: "Guerrilla", pilot_id: 302, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [6, 12], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [6, 10], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [4, 12], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [8, 17], side: "enemy", pilot: "Guerrilla", pilot_id: 300, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [6, 28], side: "enemy", pilot: "Shot", pilot_id: 189, unit: "Spriggan", unit_id: 253, level: 2, drop: "Magnetic Coating", drop_id: 5}
+          - {pos: [6, 30], side: "enemy", pilot: "Musy", pilot_id: 193, unit: "Zwarth", unit_id: 320, level: 1}
+          - {pos: [8, 25], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Bastole", unit_id: 344, level: 0}
+          - {pos: [11, 27], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Bastole", unit_id: 344, level: 0}
+          - {pos: [9, 28], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Bastole", unit_id: 344, level: 0}
+          - {pos: [9, 30], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Bastole", unit_id: 344, level: 0}
+          - {pos: [11, 31], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Bastole", unit_id: 344, level: 0}
+          - {pos: [8, 33], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Bastole", unit_id: 344, level: 1}
+      - condition: "You went to Ciela in stage 16"
+        units:
+          - {pos: [44, 25], side: "ally", pilot: "Ciela", pilot_id: 180, unit: "Gran-Garan", unit_id: 243, level: 0}
+      - condition: "You went to Elle in stage 16"
+        units:
+          - {pos: [44, 25], side: "ally", pilot: "Elle", pilot_id: 179, unit: "Goraon", unit_id: 244, level: 0}
+  - name: "Reinforcements 1"
+    map: 46
+    triggers:
+      - text: "10 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 10
+    groups:
+      - units:
+          - {pos: [26, 7], side: "enemy", pilot: "Drake", pilot_id: 190, unit: "Will-Wips", unit_id: 251, level: 2, drop: "Bio-Sensor", drop_id: 4}
+          - {pos: [29, 7], side: "enemy", pilot: "Fei", pilot_id: 192, unit: "Leprechaun", unit_id: 258, level: 2}
+          - {pos: [28, 9], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Leprechaun", unit_id: 258, level: 0}
+          - {pos: [26, 10], side: "enemy", pilot: "Allen", pilot_id: 187, unit: "Leprechaun", unit_id: 258, level: 2}
+          - {pos: [24, 9], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Leprechaun", unit_id: 258, level: 0}
+          - {pos: [23, 7], side: "enemy", pilot: "Jeril", pilot_id: 188, unit: "Leprechaun", unit_id: 258, level: 2}
+          - {pos: [37, 11], side: "enemy", pilot: "Tod", pilot_id: 186, unit: "Wryneck", unit_id: 257, level: 4}
+          - {pos: [38, 13], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Zwarth", unit_id: 254, level: 0}
+          - {pos: [36, 14], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Zwarth", unit_id: 254, level: 0}
+          - {pos: [35, 12], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Zwarth", unit_id: 254, level: 0}
+          - {pos: [18, 11], side: "enemy", pilot: "Black Knight", pilot_id: 194, unit: "Gallaba", unit_id: 252, level: 4}
+          - {pos: [20, 12], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+          - {pos: [19, 14], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+          - {pos: [17, 13], side: "enemy", pilot: "Byston Well Soldier", pilot_id: 291, unit: "Vierres", unit_id: 256, level: 0}
+  - name: "Reinforcements 2"
+    map: 46
+    triggers:
+      - text: "Jeril is shot down or retreats"
+        kind: "downed"
+        pilot: "Jeril"
+        pilot_id: 188
+    groups:
+      - units:
+          - {next_to: "Jeril", next_to_id: 188, side: "enemy", pilot: "Jeril", pilot_id: 188, unit: "Hyper Leprechaun", unit_id: 350, level: 2, drop: "High-Fidelity Radar", drop_id: 10}

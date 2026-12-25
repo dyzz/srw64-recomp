@@ -1,0 +1,92 @@
+scene: 96
+stage: "42"
+title: {en: "Showdown! Face-Off with Emperor Zuul! (Part 1)", ja: "決戦!皇帝ズールとの対決! （前）", zh: "决战！对决祖鲁皇帝！（上）"}
+section: "Second half: the OZ line (including with Treize) and the Independence Army line (including fighting alone)"
+page: "https://srw64.dreamquest.club/en/library/stage/96/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 102, columns: 55, rows: 45}
+waves:
+  - name: "Starting units"
+    map: 102
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [17, 29], battleship: true, limit: 0}
+          - {pos: [17, 29], limit: 15}
+        units:
+          - {pos: [46, 5], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Fubifubi", unit_id: 334, level: 0}
+          - {pos: [48, 7], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Dozudozu", unit_id: 333, level: 0}
+          - {pos: [46, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Vega Beast Kinggori", unit_id: 167, level: 0}
+          - {pos: [44, 7], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Zumezume", unit_id: 330, level: 0}
+          - {pos: [46, 7], side: "enemy", pilot: "Emperor Zuul", pilot_id: 141, unit: "Wahl's Large Ship", unit_id: 195, level: 3}
+          - {pos: [47, 15], side: "enemy", pilot: "Blacky", pilot_id: 119, unit: "Mother Barn", unit_id: 169, level: 1, drop: "Repair Kit", drop_id: 15}
+          - {pos: [47, 17], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Gandora", unit_id: 338, level: 0}
+          - {pos: [45, 15], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Curtax", unit_id: 189, level: 0}
+          - {pos: [38, 6], side: "enemy", pilot: "Gandal", pilot_id: 117, unit: "Mother Barn", unit_id: 169, level: 1, drop: "Magnetic Coating", drop_id: 5}
+          - {pos: [38, 8], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Vacuum", unit_id: 192, level: 0}
+          - {pos: [36, 6], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Landora", unit_id: 336, level: 0}
+          - {pos: [40, 13], side: "enemy", pilot: "Dungele", pilot_id: 242, unit: "Magma Beast Darkron", unit_id: 299, level: 1, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [38, 15], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [38, 13], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [40, 15], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [33, 14], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [33, 12], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [35, 14], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [39, 20], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [41, 20], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [39, 18], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [23, 24], side: "ally", pilot: "Takeru", pilot_id: 138, unit: "Godmars", unit_id: 187, level: 0}
+  - name: "Reinforcements 1"
+    map: 102
+    triggers:
+      - text: "10 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 10
+    groups:
+      - units:
+          - {pos: [42, 31], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Vacuum", unit_id: 192, level: 0}
+          - {pos: [40, 32], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Landora", unit_id: 336, level: 0}
+          - {pos: [42, 33], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Curtax", unit_id: 189, level: 0}
+          - {pos: [44, 32], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Gandora", unit_id: 338, level: 0}
+          - {pos: [22, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Zumezume", unit_id: 330, level: 0}
+          - {pos: [24, 10], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Vega Beast Kinggori", unit_id: 167, level: 0}
+          - {pos: [26, 9], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Fubifubi", unit_id: 334, level: 0}
+          - {pos: [24, 8], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Dozudozu", unit_id: 333, level: 0}
+          - {pos: [19, 14], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [18, 12], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [17, 15], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [31, 26], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [32, 28], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [30, 28], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [45, 18], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [46, 20], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [44, 20], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [46, 29], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [44, 29], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [43, 31], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [45, 32], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Vacuum", unit_id: 192, level: 0}
+          - {pos: [46, 31], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Landora", unit_id: 336, level: 0}
+          - {pos: [17, 26], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [19, 26], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [20, 28], side: "enemy", pilot: "Vega Soldier", pilot_id: 295, unit: "Minifo", unit_id: 170, level: 0}
+          - {pos: [18, 29], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Curtax", unit_id: 189, level: 0}
+          - {pos: [17, 28], side: "enemy", pilot: "Gishin Soldier", pilot_id: 294, unit: "Gandora", unit_id: 338, level: 0}
+          - {pos: [31, 32], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Vega Beast Kinggori", unit_id: 167, level: 0}
+          - {pos: [33, 33], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Zumezume", unit_id: 330, level: 0}
+          - {pos: [32, 35], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Fubifubi", unit_id: 334, level: 0}
+          - {pos: [30, 34], side: "enemy", pilot: "AI", pilot_id: 313, unit: "Dozudozu", unit_id: 333, level: 0}
+  - name: "Reinforcements 2"
+    map: 102
+    triggers:
+      - text: "Emperor Zuul is shot down or retreats"
+        kind: "downed"
+        pilot: "Emperor Zuul"
+        pilot_id: 141
+    groups:
+      - units:
+          - {next_to: "Emperor Zuul", next_to_id: 141, side: "enemy", pilot: "Emperor Zuul", pilot_id: 141, unit: "Emperor Zuul", unit_id: 191, level: 3, drop: "Mega Booster", drop_id: 1}

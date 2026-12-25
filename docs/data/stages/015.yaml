@@ -1,0 +1,168 @@
+scene: 15
+stage: "7"
+title: {en: "Blade of Anguish", ja: "苦しみの刃", zh: "苦痛之刃"}
+section: "Common route: from Blade of Anguish to Operation Daybreak"
+page: "https://srw64.dreamquest.club/en/library/stage/15/"
+objectives:
+  - {win: "3 or more units enter the green area", lose: "All allies defeated"}
+  - {win: "3 or more units enter the green area", lose: "Audhumla destroyed"}
+  - {win: "Sudori destroyed", lose: "Audhumla destroyed; Sudori retreats"}
+  - {win: "Sudori destroyed", lose: "All allies defeated; Sudori retreats"}
+  - {win: "Defeat all enemies", lose: "All allies defeated"}
+  - {win: "Defeat all enemies", lose: "Audhumla destroyed"}
+maps:
+  - {id: 3, columns: 37, rows: 40}
+waves:
+  - name: "Starting units"
+    map: 3
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [29, 3], limit: 15}
+        units:
+          - {pos: [12, 27], side: "enemy", pilot: "Bask", pilot_id: 72, unit: "Alexandria", unit_id: 85, level: 0, drop: "Mega Booster", drop_id: 1}
+          - {pos: [12, 25], side: "enemy", pilot: "Zechs", pilot_id: 101, unit: "Aries", unit_id: 319, level: 5, drop: "Shuffle Crest", drop_id: 7}
+          - {pos: [10, 27], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Marasai", unit_id: 109, level: 2}
+          - {pos: [14, 27], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Marasai", unit_id: 109, level: 2}
+          - {pos: [25, 20], side: "enemy", pilot: "Walker", pilot_id: 106, unit: "Aries", unit_id: 319, level: 3}
+          - {pos: [23, 23], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Marasai", unit_id: 109, level: 2}
+          - {pos: [27, 23], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Marasai", unit_id: 109, level: 2}
+          - {pos: [17, 16], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Tragos", unit_id: 144, level: 1}
+          - {pos: [19, 18], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Tragos", unit_id: 144, level: 1}
+          - {pos: [21, 16], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Tragos", unit_id: 144, level: 1}
+          - {pos: [25, 16], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Zaku II", unit_id: 97, level: 0}
+          - {pos: [27, 18], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Zaku II", unit_id: 97, level: 0}
+          - {pos: [29, 16], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Zaku II", unit_id: 97, level: 0}
+      - heroes: ["ark", "selain"]
+        condition: "Real-type heroes"
+        your_units:
+          - {pos: [29, 3], battleship: true, limit: 0}
+  - name: "Reinforcements 1"
+    map: 3
+    triggers:
+      - text: "10 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 10
+    groups:
+      - units:
+          - {pos: [19, 31], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Slomco", unit_id: 280, level: 2}
+          - {pos: [21, 33], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Slomco", unit_id: 280, level: 2}
+          - {pos: [23, 31], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Slomco", unit_id: 280, level: 2}
+          - {pos: [23, 27], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Dimarge", unit_id: 283, level: 1}
+          - {pos: [25, 25], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Dimarge", unit_id: 283, level: 1}
+          - {pos: [27, 27], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Dimarge", unit_id: 283, level: 1}
+          - {pos: [16, 24], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Braver", unit_id: 286, level: 0}
+          - {pos: [18, 22], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Braver", unit_id: 286, level: 0}
+          - {pos: [20, 24], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Braver", unit_id: 286, level: 0}
+  - name: "Reinforcements 2"
+    map: 3
+    triggers:
+      - text: "Walker is shot down or retreats"
+        kind: "downed"
+        pilot: "Walker"
+        pilot_id: 106
+    groups:
+      - units:
+          - {pos: [14, 29], side: "enemy", pilot: "Gosterro", pilot_id: 218, unit: "Daljan", unit_id: 293, level: 3, drop: "Chobham Armor", drop_id: 11}
+          - {pos: [14, 33], side: "enemy", pilot: "Borne", pilot_id: 215, unit: "Eldarl", unit_id: 276, level: 3}
+          - {pos: [10, 33], side: "enemy", pilot: "Mangelo", pilot_id: 216, unit: "Gasshalan", unit_id: 277, level: 3}
+          - {pos: [10, 29], side: "enemy", pilot: "Getty", pilot_id: 213, unit: "Dankof", unit_id: 282, level: 3}
+  - name: "Reinforcements 3"
+    map: 3
+    triggers:
+      - text: "Start of the player phase, turn 4"
+        kind: "turn"
+        turn: 4
+        phase: "player"
+      - text: "3 of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 3
+        area: {pos: [16, 19], size: [5, 5]}
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+    groups:
+      - units:
+          - {pos: [12, 16], side: "friend", pilot: "Heero", pilot_id: 95, unit: "Wing Gundam", unit_id: 117, level: 6}
+          - {pos: [14, 14], side: "friend", pilot: "Duo", pilot_id: 92, unit: "Gundam Deathscythe", unit_id: 127, level: 4}
+          - {pos: [27, 31], side: "friend", pilot: "Trowa", pilot_id: 93, unit: "Gundam Heavyarms", unit_id: 130, level: 6}
+          - {pos: [30, 28], side: "friend", pilot: "Quatre", pilot_id: 89, unit: "Gundam Sandrock", unit_id: 124, level: 4}
+          - {pos: [29, 30], side: "friend", pilot: "Rasid", pilot_id: 87, unit: "Maganac", unit_id: 139, level: 3}
+          - {pos: [28, 33], side: "friend", pilot: "Maganac Soldier", pilot_id: 290, unit: "Maganac", unit_id: 138, level: 2}
+          - {pos: [32, 29], side: "friend", pilot: "Maganac Soldier", pilot_id: 290, unit: "Maganac", unit_id: 138, level: 2}
+  - name: "Reinforcements 4"
+    map: 3
+    triggers:
+      - text: "3 of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 3
+        area: {pos: [16, 19], size: [5, 5]}
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+    groups:
+      - units:
+          - {pos: [8, 30], side: "enemy", pilot: "Specials", pilot_id: 308, unit: "Sudori", unit_id: 329, level: 3}
+      - condition: "Heero has been shot down"
+        units:
+          - {pos: [4, 22], side: "third", pilot: "Heero", pilot_id: 95, unit: "Wing Gundam", unit_id: 117, level: 6}
+  - name: "Reinforcements 5"
+    map: 3
+    triggers:
+      - text: "Specials is shot down or retreats"
+        kind: "downed"
+        pilot: "Specials"
+        pilot_id: 308
+        condition: "After Reinforcements 4 has arrived"
+    groups:
+      - units:
+          - {pos: [16, 27], side: "enemy", pilot: "Emma", pilot_id: 265, unit: "Gundam Mk-II", unit_id: 88, level: 3}
+          - {pos: [18, 25], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 2}
+          - {pos: [18, 29], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 2}
+          - {pos: [20, 27], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 2}
+          - {pos: [12, 25], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Marasai", unit_id: 109, level: 1}
+          - {pos: [12, 29], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Marasai", unit_id: 109, level: 1}
+          - {pos: [14, 27], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Marasai", unit_id: 109, level: 1}
+  - name: "Reinforcements 6"
+    map: 3
+    triggers:
+      - text: "Specials enters the marked area"
+        kind: "reach"
+        pilot: "Specials"
+        pilot_id: 308
+        units_needed: 0
+        area: {pos: [7, 2], size: [3, 1]}
+        heroes: ["brad", "manami"]
+        condition: "Super-type heroes"
+    groups:
+      - heroes: ["brad", "manami"]
+        units:
+          - {pos: [29, 3], side: "ally", pilot: "Guerrilla", pilot_id: 302, unit: "Audhumla", unit_id: 52, level: 0}
+  - name: "Story scene"
+    map: 3
+    triggers:
+      - text: "2 turns after Specials is shot down or retreats"
+        kind: "downed"
+        pilot: "Specials"
+        pilot_id: 308
+        delay: {turns: 2}
+        condition: "After Reinforcements 4 has arrived"
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+        condition: "After Reinforcements 4 has arrived"
+    groups:
+      - units:
+          - {pos: [20, 20], side: "third", pilot: "Wufei", pilot_id: 91, unit: "Shenlong Gundam", unit_id: 133, level: 6}
+      - heroes: ["brad", "manami"]
+        condition: "Super-type heroes"
+        units:
+          - {pos: [29, 3], side: "ally", pilot: "Guerrilla", pilot_id: 302, unit: "Audhumla", unit_id: 52, level: 0}

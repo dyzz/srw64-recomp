@@ -1,0 +1,78 @@
+scene: 10
+stage: "2"
+title: {en: "Swarm of Killing Machines", ja: "群がる殺人機", zh: "蜂拥而至的杀人机器"}
+section: "Stages 1–6: the four protagonists and Real / Super"
+page: "https://srw64.dreamquest.club/en/library/stage/10/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Medea destroyed"}
+maps:
+  - {id: 4, columns: 31, rows: 38}
+waves:
+  - name: "Starting units"
+    map: 4
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - condition: "Real-type heroes"
+        units:
+          - {pos: [14, 30], side: "ally", pilot: "Bright", pilot_id: 46, unit: "Medea", unit_id: 64, level: 2}
+          - {pos: [13, 8], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [14, 7], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [15, 8], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [4, 18], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Skullgunner", unit_id: 279, level: 0}
+          - {pos: [4, 20], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Skullgunner", unit_id: 279, level: 0}
+          - {pos: [5, 19], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Skullgunner", unit_id: 279, level: 0}
+          - {pos: [13, 14], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Skullgunner", unit_id: 279, level: 0}
+          - {pos: [14, 15], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Skullgunner", unit_id: 279, level: 0}
+          - {pos: [15, 14], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Skullgunner", unit_id: 279, level: 0}
+          - {pos: [25, 21], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Skullgunner", unit_id: 279, level: 0}
+          - {pos: [26, 20], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Skullgunner", unit_id: 279, level: 0}
+          - {pos: [26, 22], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Skullgunner", unit_id: 279, level: 0}
+          - {pos: [20, 28], side: "ally", pilot: "Eiji", pilot_id: 201, unit: "Layzner", unit_id: 273, level: 2}
+      - heroes: ["ark"]
+        condition: "Hero: Ark"
+        your_units:
+          - {pos: [14, 28], limit: 15}
+      - heroes: ["selain"]
+        condition: "Hero: Selain"
+        your_units:
+          - {pos: [14, 28], limit: 15}
+  - name: "Reinforcements 1"
+    map: 4
+    triggers:
+      - text: "Start of the player phase, turn 4"
+        kind: "turn"
+        turn: 4
+        phase: "player"
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+    groups:
+      - units:
+          - {pos: [12, 5], side: "enemy", pilot: "Gale", pilot_id: 206, unit: "Greimkaiser", unit_id: 274, level: 2, drop: "Repair Kit", drop_id: 15}
+          - {pos: [16, 5], side: "enemy", pilot: "Karla", pilot_id: 209, unit: "Dimarge", unit_id: 283, level: 1}
+          - {pos: [11, 7], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Dotole", unit_id: 284, level: 0}
+          - {pos: [13, 7], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Dotole", unit_id: 284, level: 0}
+          - {pos: [15, 7], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Dotole", unit_id: 284, level: 0}
+          - {pos: [17, 7], side: "enemy", pilot: "Grados Soldier", pilot_id: 296, unit: "Dotole", unit_id: 284, level: 0}
+  - name: "Reinforcements 2"
+    map: 4
+    triggers:
+      - text: "Start of the player phase, turn 6"
+        kind: "turn"
+        turn: 6
+        phase: "player"
+        heroes: ["ark"]
+        condition: "Hero: Ark and you choose “Let me think about it a little longer” and after Reinforcements 1 has arrived"
+      - text: "6 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 6
+        heroes: ["ark"]
+        condition: "Hero: Ark and you choose “Let me think about it a little longer” and after Reinforcements 1 has arrived"
+    groups:
+      - heroes: ["ark"]
+        units:
+          - {pos: [14, 28], side: "ally", pilot: "Ark", pilot_id: 25, unit: "Soldifar", unit_id: 30, level: 0}

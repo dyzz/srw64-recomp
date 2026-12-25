@@ -1,0 +1,74 @@
+scene: 68
+stage: "29"
+title: {en: "Charge! Destroy the Mobile Fortress! (Part 1)", ja: "突入!移動要塞を破壊せよ! （前）", zh: "突入！摧毁移动要塞！（上）"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/68/"
+objectives:
+  - {win: "Defeat all enemies", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 40, columns: 44, rows: 38}
+waves:
+  - name: "Starting units"
+    map: 40
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [7, 30], battleship: true, limit: 0}
+          - {pos: [7, 30], limit: 15}
+        units:
+          - {pos: [21, 5], side: "enemy", pilot: "Great General of Darkness", pilot_id: 110, unit: "Demonica", unit_id: 304, level: 3}
+          - {pos: [22, 7], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 0}
+          - {pos: [20, 7], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 0}
+          - {pos: [19, 5], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 0}
+          - {pos: [23, 5], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 0}
+          - {pos: [27, 18], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Lightwave Beast Pigdron", unit_id: 268, level: 1}
+          - {pos: [28, 20], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 0}
+          - {pos: [26, 20], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 0}
+          - {pos: [25, 18], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 0}
+          - {pos: [29, 18], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 0}
+          - {pos: [8, 13], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Lightwave Beast Pigdron", unit_id: 268, level: 1}
+          - {pos: [9, 15], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 0}
+          - {pos: [7, 15], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 0}
+          - {pos: [6, 13], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 0}
+          - {pos: [10, 13], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Gratonios", unit_id: 265, level: 0}
+  - name: "Reinforcements 1"
+    map: 40
+    triggers:
+      - text: "Great General of Darkness is shot down or retreats"
+        kind: "downed"
+        pilot: "Great General of Darkness"
+        pilot_id: 110
+    groups:
+      - units:
+          - {next_to: "Great General of Darkness", next_to_id: 110, side: "enemy", pilot: "Great General of Darkness", pilot_id: 110, unit: "Great General of Darkness", unit_id: 156, level: 3, drop: "Mega Booster", drop_id: 1}
+  - name: "Reinforcements 2"
+    map: 40
+    triggers:
+      - text: "8 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 8
+    groups:
+      - condition: "Great General of Darkness is on the map"
+        units:
+          - {pos: [29, 11], side: "enemy", pilot: "AI", pilot_id: 287, unit: "MP Great Mazinger", unit_id: 157, level: 0}
+          - {pos: [27, 11], side: "enemy", pilot: "AI", pilot_id: 287, unit: "MP Great Mazinger", unit_id: 157, level: 0}
+          - {pos: [26, 10], side: "enemy", pilot: "AI", pilot_id: 287, unit: "MP Great Mazinger", unit_id: 157, level: 0}
+          - {pos: [30, 10], side: "enemy", pilot: "AI", pilot_id: 287, unit: "MP Great Mazinger", unit_id: 157, level: 0}
+          - {pos: [19, 28], side: "enemy", pilot: "AI", pilot_id: 287, unit: "MP Great Mazinger", unit_id: 157, level: 0}
+          - {pos: [21, 28], side: "enemy", pilot: "AI", pilot_id: 287, unit: "MP Great Mazinger", unit_id: 157, level: 0}
+          - {pos: [22, 29], side: "enemy", pilot: "AI", pilot_id: 287, unit: "MP Great Mazinger", unit_id: 157, level: 0}
+          - {pos: [18, 29], side: "enemy", pilot: "AI", pilot_id: 287, unit: "MP Great Mazinger", unit_id: 157, level: 0}
+      - condition: "Great General of Darkness has been shot down, or Great General of Darkness is on the map and Boss has been shot down"
+        units:
+          - {pos: [28, 10], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 0}
+          - {pos: [29, 12], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 0}
+          - {pos: [27, 12], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 0}
+          - {pos: [19, 27], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 0}
+          - {pos: [20, 29], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 0}
+          - {pos: [18, 29], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 0}
+          - {pos: [10, 9], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Zugal", unit_id: 153, level: 0}
+          - {pos: [11, 11], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Dante", unit_id: 266, level: 0}
+          - {pos: [9, 11], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Battle Beast Obelius", unit_id: 152, level: 0}

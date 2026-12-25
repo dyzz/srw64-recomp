@@ -1,0 +1,31 @@
+scene: 6
+stage: "4"
+title: {en: "Fierce! Onslaught of the Elbulls", ja: "苛烈!猛攻のエルブルス", zh: "激烈！凤翼的猛攻"}
+section: "Stages 1–6: the four protagonists and Real / Super"
+page: "https://srw64.dreamquest.club/en/library/stage/6/"
+objectives:
+  - {win: "Defeat all enemies", lose: "All allies defeated"}
+maps:
+  - {id: 22, columns: 42, rows: 31}
+waves:
+  - name: "Starting units"
+    map: 22
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [15, 13], limit: 15}
+        units:
+          - {pos: [38, 12], side: "enemy", pilot: "Aisha", pilot_id: 32, unit: "Elbulls", unit_id: 37, level: 3, drop: "Booster", drop_id: 0}
+          - {pos: [37, 10], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [36, 12], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [37, 14], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Aries", unit_id: 319, level: 0}
+          - {pos: [30, 10], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Tragos", unit_id: 144, level: 0}
+          - {pos: [31, 11], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Tragos", unit_id: 144, level: 0}
+          - {pos: [29, 12], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Tragos", unit_id: 144, level: 0}
+          - {pos: [24, 9], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Zaku II", unit_id: 97, level: 0}
+          - {pos: [26, 10], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Zaku II", unit_id: 97, level: 0}
+          - {pos: [28, 11], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Zaku II", unit_id: 97, level: 0}
+          - {pos: [27, 14], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Zaku II", unit_id: 97, level: 0}
+          - {pos: [25, 16], side: "enemy", pilot: "Specials", pilot_id: 288, unit: "Zaku II", unit_id: 97, level: 0}

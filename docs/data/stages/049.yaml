@@ -1,0 +1,206 @@
+scene: 49
+stage: "26"
+title: {en: "The Moon Is Hell!", ja: "月は地獄だ!", zh: "月球是地狱！"}
+section: "Route split: OZ, Independence Army and Complete Pacifism"
+page: "https://srw64.dreamquest.club/en/library/stage/49/"
+objectives:
+  - {win: "Defeat all enemies; battleship reaches the Moon base", lose: "Ally battleship destroyed"}
+maps:
+  - {id: 49, columns: 38, rows: 51}
+waves:
+  - name: "Starting units"
+    map: 49
+    triggers:
+      - text: "At the start of the stage"
+        kind: "start"
+    groups:
+      - your_units:
+          - {pos: [29, 43], limit: 15}
+        units:
+          - {pos: [7, 31], side: "third", pilot: "Bask", pilot_id: 72, unit: "Dogosse Giar", unit_id: 101, level: 2, drop: "Chobham Armor", drop_id: 11}
+          - {pos: [8, 32], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [6, 32], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [9, 30], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [5, 30], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [3, 31], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [11, 31], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [29, 43], side: "ally", pilot: "Bright", pilot_id: 46, unit: "Gundam Spiegel", unit_id: 0, level: 0}
+          - {pos: [24, 15], side: "enemy", pilot: "Helmut", pilot_id: 176, unit: "Muge Battleship", unit_id: 240, level: 3, drop: "Propellant Tank", drop_id: 8}
+          - {pos: [27, 16], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [26, 19], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [22, 19], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [21, 16], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [24, 17], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [10, 18], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Battleship", unit_id: 240, level: 1}
+          - {pos: [13, 19], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [12, 22], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [8, 22], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [7, 19], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [10, 20], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [29, 42], side: "ally", pilot: "Shinobu", pilot_id: 171, unit: "Dancouga", unit_id: 224, level: 0}
+  - name: "Reinforcements 1"
+    map: 49
+    triggers:
+      - text: "Start of the enemy phase, turn 1"
+        kind: "turn"
+        turn: 1
+        phase: "enemy"
+      - text: "11 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 11
+    groups:
+      - units:
+          - {pos: [15, 43], side: "third", pilot: "Yazan", pilot_id: 79, unit: "Hambrabi", unit_id: 106, level: 2}
+          - {pos: [14, 45], side: "third", pilot: "Ramsus", pilot_id: 227, unit: "Hambrabi", unit_id: 106, level: 2}
+          - {pos: [16, 45], side: "third", pilot: "Dunkel", pilot_id: 228, unit: "Hambrabi", unit_id: 106, level: 2}
+          - {pos: [13, 44], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [12, 46], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [18, 46], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [17, 44], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+  - name: "Reinforcements 2"
+    map: 49
+    triggers:
+      - text: "4 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 4
+    groups:
+      - units:
+          - {pos: [19, 15], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [21, 13], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [17, 13], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [23, 18], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [25, 16], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [21, 16], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [15, 18], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [17, 16], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [13, 16], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+  - name: "Reinforcements 3"
+    map: 49
+    triggers:
+      - text: "10 or fewer third-force units are left"
+        kind: "remaining"
+        side: "third"
+        units_left: 10
+        condition: "After Reinforcements 1 has arrived"
+    groups:
+      - heroes: ["ark", "selain", "brad"]
+        condition: "Hero: Ark or Selain or Brad"
+        units:
+          - {pos: [14, 32], side: "third", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [16, 33], side: "third", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [18, 32], side: "third", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [14, 35], side: "third", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [16, 36], side: "third", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [18, 35], side: "third", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+      - heroes: ["manami"]
+        condition: "Hero: Manami"
+        units:
+          - {pos: [16, 31], side: "third", pilot: "Aisha", pilot_id: 32, unit: "Elbulls", unit_id: 37, level: 2, drop: "Magnetic Coating", drop_id: 5}
+          - {pos: [14, 32], side: "third", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [16, 33], side: "third", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [18, 32], side: "third", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [14, 35], side: "third", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [16, 36], side: "third", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+          - {pos: [18, 35], side: "third", pilot: "AI", pilot_id: 287, unit: "Taurus", unit_id: 142, level: 0}
+  - name: "Reinforcements 4"
+    map: 49
+    triggers:
+      - text: "Start of the player phase, turn 3"
+        kind: "turn"
+        turn: 3
+        phase: "player"
+      - text: "5 or fewer enemies are left"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 5
+    groups:
+      - heroes: ["ark"]
+        condition: "Hero: Ark"
+        units:
+          - {pos: [33, 9], side: "third", pilot: "Lila", pilot_id: 80, unit: "Gabthley", unit_id: 87, level: 2}
+          - {pos: [35, 10], side: "third", pilot: "Kacricon", pilot_id: 64, unit: "Gabthley", unit_id: 87, level: 1}
+          - {pos: [31, 10], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [33, 11], side: "third", pilot: "Ehrlich", pilot_id: 29, unit: "Norouz", unit_id: 327, level: 2, drop: "Magnetic Coating", drop_id: 5}
+          - {pos: [32, 13], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [35, 13], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+      - heroes: ["selain"]
+        condition: "Hero: Selain"
+        units:
+          - {pos: [33, 9], side: "third", pilot: "Lila", pilot_id: 80, unit: "Gabthley", unit_id: 87, level: 2}
+          - {pos: [35, 10], side: "third", pilot: "Kacricon", pilot_id: 64, unit: "Gabthley", unit_id: 87, level: 1}
+          - {pos: [31, 10], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [33, 11], side: "third", pilot: "Rish", pilot_id: 30, unit: "Sigroon", unit_id: 328, level: 2, drop: "Magnetic Coating", drop_id: 5}
+          - {pos: [32, 13], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [35, 13], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+      - heroes: ["brad", "manami"]
+        condition: "Super-type heroes"
+        units:
+          - {pos: [33, 9], side: "third", pilot: "Lila", pilot_id: 80, unit: "Gabthley", unit_id: 87, level: 2}
+          - {pos: [31, 10], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [33, 11], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [35, 10], side: "third", pilot: "Kacricon", pilot_id: 64, unit: "Gabthley", unit_id: 87, level: 1}
+          - {pos: [32, 13], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [35, 13], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+  - name: "Reinforcements 5"
+    map: 49
+    triggers:
+      - text: "Helmut is shot down or retreats"
+        kind: "downed"
+        pilot: "Helmut"
+        pilot_id: 176
+    groups:
+      - units:
+          - {pos: [30, 4], side: "third", pilot: "Scirocco", pilot_id: 73, unit: "Alexandria", unit_id: 85, level: 4, drop: "Shuffle Crest", drop_id: 7}
+          - {pos: [30, 6], side: "third", pilot: "Jerid", pilot_id: 69, unit: "Gabthley", unit_id: 87, level: 2}
+          - {pos: [28, 3], side: "third", pilot: "Mouar", pilot_id: 77, unit: "Gabthley", unit_id: 87, level: 1}
+          - {pos: [28, 5], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [30, 2], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+          - {pos: [32, 4], side: "third", pilot: "Specials", pilot_id: 289, unit: "Gaplant", unit_id: 89, level: 0}
+  - name: "Reinforcements 6"
+    map: 49
+    triggers:
+      - text: "One of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 0
+        area: {pos: [2, 2], size: [9, 9]}
+      - text: "One of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 0
+        area: {pos: [12, 2], size: [9, 9]}
+      - text: "One of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 0
+        area: {pos: [2, 12], size: [9, 9]}
+      - text: "One of your units enters the marked area"
+        kind: "reach"
+        side: "ally"
+        units_needed: 0
+        area: {pos: [12, 12], size: [9, 9]}
+      - text: "All enemies are down"
+        kind: "remaining"
+        side: "enemy"
+        units_left: 0
+    groups:
+      - units:
+          - {pos: [13, 6], side: "enemy", pilot: "Shapiro", pilot_id: 174, unit: "Muge Battleship", unit_id: 240, level: 3, drop: "Bio-Sensor", drop_id: 4}
+          - {pos: [11, 4], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Battleship", unit_id: 240, level: 1}
+          - {pos: [15, 4], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Muge Battleship", unit_id: 240, level: 1}
+          - {pos: [8, 7], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [9, 5], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [11, 6], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [15, 6], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [17, 5], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [18, 7], side: "enemy", pilot: "Muge Soldier", pilot_id: 298, unit: "Zei-Fer", unit_id: 238, level: 0}
+          - {pos: [7, 6], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [10, 8], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [11, 10], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [12, 8], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [14, 8], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [15, 10], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [16, 8], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
+          - {pos: [19, 6], side: "enemy", pilot: "AI", pilot_id: 287, unit: "Terminator Police", unit_id: 281, level: 0}
