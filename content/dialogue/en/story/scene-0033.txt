@@ -413,7 +413,7 @@ we need to make our presence known to the whole world.”
 # 审校：用户确认：直引号→弯引号
 > 「“兜甲児と仲間たち”っての
 >  イカスだろ」
-“‘Koji Kabuto and Friends.’ Pretty cool, huh?”
+“‘Koji Kabuto and Friends.’ Pretty groovy, huh?”
 
 @24018 Simone · シモーヌ
 > 「…………」
@@ -427,7 +427,7 @@ we need to make our presence known to the whole world.”
 # 审校：全局：弯撇号／弯引号
 > 「まったく、ほんとにしょうがないわね。
 >  だいたいイカスはないんじゃない?」
-“Honestly, you’re really hopeless. And ‘cool’? I don’t think so.”
+“Honestly, you’re really hopeless. And ‘groovy’? I don’t think so.”
 
 @24021 Tetsuya · 鉄也
 # 审校：全局：弯撇号／弯引号

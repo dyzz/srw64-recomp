@@ -290,7 +290,7 @@ sunk during the One Year War?”
 “No, Brigadier General Blex faked that.
 ---
 >  ラビアンローズは暗礁宙域にいる」
-La Vie en Rose is in the shoal zone.”
+La Vie en Rose is in the Shoal Zone.”
 
 @30431 David · デビッド
 # 审校：全局：弯撇号／弯引号
@@ -313,7 +313,7 @@ La Vie en Rose is in the shoal zone.”
 @30434 Kenji · ケンジ
 > 「暗礁宙域は広大だ。うかつに
 >  入りこむと、かなり危険なことになる」
-“The shoal zone is vast. If you blunder into it, things can get very dangerous.”
+“The Shoal Zone is vast. If you blunder into it, things can get very dangerous.”
 
 @30435 Jun · ジュン
 > 「へぇ、そういうものか」
@@ -545,7 +545,7 @@ they’ll never be our allies for good. That much is certain.”
 # 审校：全局：弯撇号／弯引号
 > 「あまり、せかさないであげて。
 >  暗礁宙域で航行を誤ると
-“Don’t rush them so much. One wrong turn in the shoal zone,
+“Don’t rush them so much. One wrong turn in the Shoal Zone,
 ---
 >  二度と出られなくなるかも
 >  知れないの
@@ -564,7 +564,7 @@ We need to go carefully.”
 # 审校：全局：弯撇号／弯引号
 > 「だが、暗礁宙域というのは
 >  視界が悪いと聞いていたが
-“I’d heard visibility was bad in the shoal zone, but
+“I’d heard visibility was bad in the Shoal Zone, but
 ---
 >  これほどとはな。こんなところで
 >  襲撃でもされたら

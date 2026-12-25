@@ -328,7 +328,7 @@ of the Earth attack force.”
 # 审校：全局：弯撇号／弯引号
 > 「キャンベル星人? 南原博士が
 >  いってた奴らか……」
-“Campbellian? You’re the ones Doctor Nambara mentioned...”
+“Campbellian? You’re the ones Dr. Nambara mentioned...”
 
 @40296 Janera · ジャネラ
 # 审校：全局：弯撇号／弯引号

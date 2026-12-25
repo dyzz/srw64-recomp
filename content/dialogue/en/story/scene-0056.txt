@@ -3659,12 +3659,12 @@ you were so... Master... why? Why...)
 “It’s probably a Gishin psychic! They took his brother, and Takeru
 ---
 >  それを追ってガイヤーで……」
-went after them in the Gaia...”
+went after them in Gaia...”
 
 @37218 Beltorchika · ベルトーチカ
 # 审校：全局：弯撇号／弯引号
 > 「アムロ、ガイヤーが飛んでいくわ」
-“Amuro, the Gaia’s taking off.”
+“Amuro, Gaia’s taking off.”
 
 @37219 Amuro · アムロ
 > 「タケルの奴め。ブライト、誰かにあとを
@@ -3675,7 +3675,7 @@ went after them in the Gaia...”
 # 审校：全局机械：?!/Gaia/Virose/Professor/Banjo
 > 「そうだな。よし、ゲッターチームと
 >  藤原忍にガイヤーを追わせる
-“Right. All right, have the Getter Team and Shinobu Fujiwara chase the Gaia.
+“Right. All right, have the Getter Team and Shinobu Fujiwara chase Gaia.
 ---
 >  特尉、残りの連中に艦内に
 >  敵がいないか調べさせてくれ」

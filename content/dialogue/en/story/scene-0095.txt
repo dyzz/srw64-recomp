@@ -288,10 +288,10 @@ Never mind that, keep the computed data coming my way.”
 # 审校：全局：弯撇号／弯引号
 > 「しかし、ゲッターGと真ゲッターの
 >  増幅炉を直結して、実験を
-“Still, linking Getter G’s and Shin Getter’s amplifier reactors directly
+“Still, linking Getter G’s and Shin Getter’s amplification reactors directly
 ---
 >  再開するとはな……」
-to restart the experiment...”
+to restart the experiment... who’d have thought.”
 
 @45066 Tetsuya · 鉄也
 # 审校：全局：弯撇号／弯引号
@@ -470,7 +470,7 @@ Shin Getter is starting up!”
 “Shin Getter has awakened... All right, now we can give those Galactic Empire
 ---
 >  一泡吹かせてやれるぜ!」
-bastards a real beating!”
+bastards a nasty surprise!”
 
 @45094 Dr. Saotome · 早乙女博士
 # 审校：いかん 是制止
@@ -536,7 +536,7 @@ Shin Getter wants us to pilot it. Let us do this, Doctor.
 ---
 >  俺たちだって、昔の俺たちとは
 >  違います!」
-We’re not who we used to be either!”
+We’re not who we used to be!”
 
 @45103 Dr. Saotome · 早乙女博士
 > 「……わかった、好きにせい! ただし、
@@ -1023,7 +1023,7 @@ exactly why I...”
 @45181 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
 > 「……終わったか……」
-“...Is it over...”
+“...It’s over...”
 
 @45182 Master · マスター
 > 「いや、まだ1匹残っておる!」

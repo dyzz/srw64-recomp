@@ -557,7 +557,7 @@ To avenge that defeat on Earth! To wipe away that humiliation!”
 # 检查提示：未用必用译名：ムゲゾルバドス→Muge Zorbados
 > 「ああ、屈辱を晴らすのは僕たちの
 >  方だ。今こそお前たちムゲゾルバドス
-“Yeah, but we’re the ones who’ll wipe away the humiliation. Now we’ll defeat you Muge Zorbados
+“That’s right, we’re the ones with a humiliation to wipe away. Now we’ll defeat you Muge Zorbados
 ---
 >  を倒し、地球圏の平和を
 >  とりもどす! みんな、行くぞ!」
@@ -573,7 +573,7 @@ and restore peace to the Earth Sphere! Everyone, let’s go!”
 ambitions of the Muge Zorbados Empire. If you do not fear the radiance of this sun,
 ---
 >  かかってこい!」
-then come at us!”
+then come at me!”
 
 @42861 Shinobu · 忍
 # 审校：全局：弯撇号／弯引号
@@ -667,7 +667,7 @@ Fight him head-on, and he will only drain our power.”
 @42878 Garrison · ギャリソン
 > 「どうやらこの“赤い宇宙”の
 >  中では
-“It seems that within this ‘Red Universe’,
+“It seems that within this ‘Red Universe,’
 ---
 >  そのような仕組みになって
 >  おるようですな」

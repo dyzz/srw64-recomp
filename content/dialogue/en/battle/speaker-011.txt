@@ -234,7 +234,7 @@
 @17226 Sai Saici · サイ・サイシー
 # 触发：使用〈宝華教典・十絶陣〉（低优先，可能被通用台词顶掉）
 > 「宝華教典………十絶陣!!」
-“Hoka Kyoten... Juuzetsujin!!”
+“Hoka Kyoten... Juzetsujin!!”
 ---
 > 「たああぁぁぁーっ!!」
 “Taaahhh!!”
@@ -245,7 +245,7 @@
 “Here I gooo!!”
 ---
 > 「宝華教典、十絶陣!!」
-“Hoka Kyoten, Juuzetsujin!!”
+“Hoka Kyoten, Juzetsujin!!”
 
 @17228 Sai Saici · サイ・サイシー
 # 触发：剧情标志 45 = 3，使用〈真・流星胡蝶剣〉（对话第 1/2 句）

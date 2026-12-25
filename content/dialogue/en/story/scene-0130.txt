@@ -115,7 +115,7 @@ want to fight.”
 # 审校：全局：弯撇号／弯引号
 > 「マーグ……隊長が……。だめだっ!
 >  私はズール皇帝の兵士
-“Marg... the Captain... No! I am a soldier of Emperor Zuul,
+“Marg... the Commander... No! I am a soldier of Emperor Zuul,
 ---
 >  皇帝の命のままに動く道具だ。
 >  戦って、お前を倒す以外の道は

@@ -4,7 +4,7 @@
 # 审校：全局：弯撇号／弯引号
 > 「……キリー・ギャグレー作、
 >  『ブロンクスの狼』、第1章
-“...Chapter 1 of ‘The Wolf of the Bronx’, by Killy Gagley.
+“...Chapter 1 of ‘The Wolf of the Bronx,’ by Killy Gagley.
 ---
 >  ……俺には何もなかった。親も
 >  兄弟も友だちも何もなかった

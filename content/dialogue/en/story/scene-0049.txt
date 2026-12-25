@@ -2023,7 +2023,7 @@ while we go chase after that bastard Muge, Captain?”
 # 审校：全局：弯撇号／弯引号
 > 「ああ。帝国軍の捕虜となっていた
 >  連中を解放したんだが、その中の
-“Yeah. We freed the people the Imperial army had taken prisoner, and it’s one of
+“Yeah. We freed the people the Imperial Army had taken prisoner, and it’s one of
 ---
 >  1人がな」
 them.”
@@ -2178,7 +2178,7 @@ one that Amuro and the others brought, is it?”
 ---
 >  接収されていた機体らしい。
 >  基地の格納庫で見つけたそうだ」
-Imperial army had seized it. They found it in the base’s hangar, apparently.”
+Imperial Army had seized it. They found it in the base’s hangar, apparently.”
 
 @33748 Kou · コウ
 # 审校：全局：弯撇号／弯引号
@@ -2251,7 +2251,7 @@ but you won’t fool me. Remember that!”
 @33757 Bright · ブライト
 # 审校：全局：帝国軍 Imperial 大写统一
 > 「帝国軍は敗退させたが……」
-“We drove off the Imperial army, but...”
+“We drove off the Imperial Army, but...”
 
 @33758 Quattro · クワトロ
 > 「ああ。こちらの作戦は失敗だったな」

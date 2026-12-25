@@ -700,7 +700,7 @@ by people who came from the Star World.”
 # 检查提示：未用必用译名：ドレイク軍→Drake Army
 > 「ドレイクの軍がそちらにつきました。
 >  彼らはドレイク軍とも
-“Drake’s army has joined the invaders. The resistance is fighting
+“Drake’s army has joined the invaders. The Resistance is fighting
 ---
 >  戦っているのです」
 Drake’s army as well.”

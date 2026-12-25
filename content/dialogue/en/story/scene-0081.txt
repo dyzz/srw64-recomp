@@ -2134,7 +2134,7 @@ what needs doing.”
 
 @40714 Tod · トッド
 > 「ウソはないだろう、ミ・フェラリオの……」
-“What do you mean, ‘no way’, you little Mi Ferario...”
+“What do you mean, ‘no way,’ you little Mi Ferario...”
 
 @40715 Chum · チャム
 # 审校：全局：弯撇号／弯引号

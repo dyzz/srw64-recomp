@@ -1736,7 +1736,7 @@ That single instant of Meikyou-Shisui...!”
 # 审校：“真のスーパーモード”应译为“the true Super Mode”，初稿漏译了“真の”对应的“true”。
 > 「おお……できたぞ。それこそまさしく……
 >  真のスーパーモードだ……」
-“Ohh... He did it. This is truly... the real Super Mode...”
+“Ohh... He did it. This is truly... the true Super Mode...”
 
 @36500 Domon · ドモン
 # 审校：呼应 36485 的 not ready
@@ -2660,7 +2660,7 @@ it’s all over now.”
 # 审校：全局：弯撇号／弯引号
 > 「フッ、当然だ。人類の滅びを
 >  防ぐために戦うのが
-“Hmph, of course not. Fighting to prevent humanity’s destruction
+“Hmph, of course. Fighting to prevent humanity’s destruction
 ---
 >  シャッフルの紋章を持つ者の
 >  義務だ。同行させてもらう」
@@ -2705,7 +2705,7 @@ would be cut in half.”
 # 审校：全局：弯撇号／弯引号
 > 「フッ、当然だ。人類の滅びを
 >  防ぐために戦うのが
-“Hmph, of course not. Fighting to prevent humanity’s destruction
+“Hmph, of course. Fighting to prevent humanity’s destruction
 ---
 >  シャッフルの紋章を持つ者の
 >  義務だ。同行させてもらう」

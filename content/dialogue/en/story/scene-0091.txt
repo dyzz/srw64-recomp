@@ -2367,7 +2367,7 @@ She still loves you even now.”
 # 审校：全局：弯撇号／弯引号
 > 「悪いのはズールだ。銀河帝国なん
 >  だ。だからこそ、俺たちは奴らと
-“Zuul’s the one to blame. The Galactic Empire. That’s exactly why we’ve got to
+“Zuul’s the one to blame. Him and the Galactic Empire. That’s exactly why we’ve got to
 ---
 >  戦わなくちゃいけない。そうだろう、
 >  デューク?」
@@ -2544,7 +2544,7 @@ you’re saying you can’t fight?!”
 # 审校：全局：弯撇号／弯引号
 > 「悪いのはズールだ。銀河帝国なん
 >  だ。だからこそ、俺たちは奴らと
-“Zuul’s the one to blame. The Galactic Empire. That’s exactly why we’ve got to
+“Zuul’s the one to blame. Him and the Galactic Empire. That’s exactly why we’ve got to
 ---
 >  戦わなくちゃいけない。そうだろう、
 >  デューク?」
@@ -2717,7 +2717,7 @@ you’re saying you can’t fight?!”
 # 审校：全局：弯撇号／弯引号
 > 「悪いのはズールだ。銀河帝国なん
 >  だ。だからこそ、俺たちは奴らと
-“Zuul’s the one to blame. The Galactic Empire. That’s exactly why we’ve got to
+“Zuul’s the one to blame. Him and the Galactic Empire. That’s exactly why we’ve got to
 ---
 >  戦わなくちゃいけない。そうだろう、
 >  デューク?」
@@ -2890,7 +2890,7 @@ She still loves you even now.”
 # 审校：全局：弯撇号／弯引号
 > 「悪いのはズールだ。銀河帝国なん
 >  だ。だからこそ、俺たちは奴らと
-“Zuul’s the one to blame. The Galactic Empire. That’s exactly why we’ve got to
+“Zuul’s the one to blame. Him and the Galactic Empire. That’s exactly why we’ve got to
 ---
 >  戦わなくちゃいけない。そうだろう、
 >  デューク?」
@@ -3219,7 +3219,7 @@ want to fight.”
 # 审校：全局：弯撇号／弯引号
 > 「マーグ……隊長が……。だめだっ!
 >  私はズール皇帝の兵士
-“Marg... the Captain... No! I am a soldier of Emperor Zuul,
+“Marg... the Commander... No! I am a soldier of Emperor Zuul,
 ---
 >  皇帝の命のままに動く道具だ。
 >  戦って、お前を倒す以外の道は
@@ -3867,7 +3867,7 @@ battle machine that does nothing but fight. But... I have to go back all the sam
 # 审校：全局：弯撇号／弯引号
 > 「ダメだ! 君は帝国軍にもどっちゃ
 >  いけない! ロゼ、自分の命を
-“No! You can’t go back to the Imperial army! Roze, don’t throw your
+“No! You can’t go back to the Imperial Army! Roze, don’t throw your
 ---
 >  無駄にするな!」
 life away!”
@@ -3890,7 +3890,7 @@ I’m sure Marg would feel the same.”
 # 审校：“もどる場所”理解偏
 > 「話は聞いていたけど、君が帝国
 >  軍にいるべき人には思えないな
-“I heard the whole story, but you don’t seem like someone who belongs in the Imperial army.
+“I heard the whole story, but you don’t seem like someone who belongs in the Imperial Army.
 ---
 >  もどる場所っていったって、
 >  洗脳されて自分の意思を

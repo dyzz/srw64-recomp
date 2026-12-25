@@ -298,7 +298,7 @@ He’s waxing the Simurgh.”
 @17447 Garrison · ギャリソン
 > 「どうやら帝国軍がこの近くに
 >  きているようですな」
-“It appears the Imperial army is approaching this area.”
+“It appears the Imperial Army is approaching this area.”
 
 @17448 Manami · マナミ（本话主角）
 > 「なんですって!?」
@@ -311,7 +311,7 @@ He’s waxing the Simurgh.”
 
 @17450 Lawrence · ローレンス
 > 「やはり帝国軍のようでございます」
-“It appears to be the Imperial army, as I suspected.”
+“It appears to be the Imperial Army, as I suspected.”
 
 @17451 Banjo · 万丈
 # 审校：全局：弯撇号／弯引号
@@ -344,7 +344,7 @@ We’ve had a few reports like that lately, haven’t we, Garrison?”
 ---
 >  一環として、そのような作戦が
 >  とられることがあるようですな」
-as part of the Imperial army’s guerrilla hunts.”
+as part of the Imperial Army’s guerrilla hunts.”
 
 @17455 Manami · マナミ（本话主角）
 # 审校：全局：弯撇号／弯引号
@@ -487,7 +487,7 @@ bad, but that’s why I’ve got pursuers on my tail.”
 @17473 Garrison · ギャリソン
 > 「確認いたしました。
 >  帝国軍部隊が接近中
-“Confirmed. An Imperial army unit is approaching.
+“Confirmed. An Imperial Army unit is approaching.
 ---
 >  もう少しで接触します」
 We will make contact shortly.”
@@ -566,7 +566,7 @@ No point in dawdling and letting the enemy find us.”
 ---
 >  治安部隊なんかじゃなくて
 >  組織的なレジスタンスに対応する
-organized Resistance, instead of the riot-control security forces they’ve used
+organized resistance, instead of the riot-control security forces they’ve used
 ---
 >  ちゃんとした部隊を編成している
 >  みたいね。それから、ここしばらくの

@@ -1308,7 +1308,7 @@ a shock to him. Best to leave him alone for a while.”
 
 @22783 Ark · アーク（按段落 3DD1）
 > 「どうしたんです、沙羅さん?」
-“What’s wrong with Miss Sara?”
+“What’s wrong with Sara?”
 
 @22784 Shinobu · 忍
 # 审校：全局：弯撇号／弯引号
@@ -1565,7 +1565,7 @@ And we will need your skills as well.”
 # 审校：全局：帝国軍 Imperial 大写统一
 > 「シャピロ殿か。さすがに帝国軍との
 >  交渉はお見事でしたな。しかし
-“Lord Shapiro. Your negotiations with the Imperial army were truly splendid. However,
+“Lord Shapiro. Your negotiations with the Imperial Army were truly splendid. However,
 ---
 >  ル・カイン閣下がなくなられては
 >  少々動きづらいのではないですかな?」

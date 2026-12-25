@@ -926,7 +926,7 @@ but wasn’t Treize gonna let it slide?”
 ---
 >  確認されている。大事な作戦の
 >  前に、OZの将兵にいらぬ不安を
-has entered the shoal zone. On the eve of a major operation, I won’t have OZ’s officers and men
+has entered the Shoal Zone. On the eve of a major operation, I won’t have OZ’s officers and men
 ---
 >  抱かせたくない。それに……」
 troubled by needless worry. And besides...”
@@ -972,7 +972,7 @@ We’ll take the job.”
 @33184 Lady · レディ
 > 「すまん。ゼクスの向かった
 >  暗礁宙域には、帝国軍の
-“My thanks. Imperial forces also seem to be lurking in the shoal zone
+“My thanks. Imperial forces also seem to be lurking in the Shoal Zone
 ---
 >  部隊も潜伏しているようだ。
 >  注意してくれ」
@@ -1001,7 +1001,7 @@ Zechs headed into. Be careful.”
 @33189 Treize · トレーズ
 > 「{HeroMech}が暗礁宙域に
 >  入ったゼクスを追ったというのか?」
-“{HeroMech} followed Zechs into the shoal zone, you say?”
+“{HeroMech} followed Zechs into the Shoal Zone, you say?”
 
 @33190 Specials · スペシャルズ
 # 审校：全局：弯撇号／弯引号
@@ -1353,7 +1353,7 @@ Hurry up and get lost!”
 ---
 >  問題なんだ。暗礁宙域で
 >  帝国と交戦しての戦死ならば
-not the facts. If he was killed fighting the Empire in the shoal zone,
+not the facts. If he was killed fighting the Empire in the Shoal Zone,
 ---
 >  問題ないさ」
 that’s no problem at all.”

@@ -301,13 +301,13 @@ A pleasure to make your acquaintance.”
 @17386 Kurtz · カーツ（本话主角的对手）
 > 「『武機覇拳流』
 >  {PartnerFull}だ」
-“‘Buki Haken-ryu’, {PartnerFull}.”
+“‘Buki Haken-ryu,’ {PartnerFull}.”
 
 @17387 Brad · ブラッド（本话主角）
 # 审校：回敬加里森刚说的“万丈大人／Master Banjo”
 > 「『武機覇拳流』
 >  {HeroFull}
-“‘Buki Haken-ryu’, {HeroFull}.
+“‘Buki Haken-ryu,’ {HeroFull}.
 ---
 >  礼はいわないぜ、
 >  万丈様とやら」

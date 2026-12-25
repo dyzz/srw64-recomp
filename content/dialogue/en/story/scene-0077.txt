@@ -1241,7 +1241,7 @@ She still loves you even now.”
 # 审校：全局：弯撇号／弯引号
 > 「悪いのはズールだ。銀河帝国なん
 >  だ。だからこそ、俺たちは奴らと
-“Zuul’s the one to blame. The Galactic Empire. That’s exactly why we’ve got to
+“Zuul’s the one to blame. Him and the Galactic Empire. That’s exactly why we’ve got to
 ---
 >  戦わなくちゃいけない。そうだろう、
 >  デューク?」
@@ -1380,7 +1380,7 @@ you’re saying you can’t fight?!”
 # 审校：全局：弯撇号／弯引号
 > 「悪いのはズールだ。銀河帝国なん
 >  だ。だからこそ、俺たちは奴らと
-“Zuul’s the one to blame. The Galactic Empire. That’s exactly why we’ve got to
+“Zuul’s the one to blame. Him and the Galactic Empire. That’s exactly why we’ve got to
 ---
 >  戦わなくちゃいけない。そうだろう、
 >  デューク?」
@@ -1517,7 +1517,7 @@ you’re saying you can’t fight?!”
 # 审校：全局：弯撇号／弯引号
 > 「悪いのはズールだ。銀河帝国なん
 >  だ。だからこそ、俺たちは奴らと
-“Zuul’s the one to blame. The Galactic Empire. That’s exactly why we’ve got to
+“Zuul’s the one to blame. Him and the Galactic Empire. That’s exactly why we’ve got to
 ---
 >  戦わなくちゃいけない。そうだろう、
 >  デューク?」
@@ -1654,7 +1654,7 @@ She still loves you even now.”
 # 审校：全局：弯撇号／弯引号
 > 「悪いのはズールだ。銀河帝国なん
 >  だ。だからこそ、俺たちは奴らと
-“Zuul’s the one to blame. The Galactic Empire. That’s exactly why we’ve got to
+“Zuul’s the one to blame. Him and the Galactic Empire. That’s exactly why we’ve got to
 ---
 >  戦わなくちゃいけない。そうだろう、
 >  デューク?」
@@ -3252,7 +3252,7 @@ while you can.”
 ---
 >  受けました。そして支配、レジスタン
 >  ス……暗闇と恐怖の3年が過ぎ
-Then came occupation, Resistance... three years of darkness and fear went by
+Then came occupation, resistance... three years of darkness and fear went by
 ---
 >  ……それに続く戦乱……。
 >  帝国は地球を去り、すべては

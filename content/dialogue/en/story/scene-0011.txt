@@ -1237,7 +1237,7 @@ made it worthwhile. And though it was by chance, we rescued Second Lieutenant Am
 # 审校：全局：弯撇号／弯引号
 > 「へぇ、じゃ、あなたたちは、あの
 >  最初に帝国軍に襲われた
-“Wow, so you’re survivors from Mars, the place the Imperial army
+“Wow, so you’re survivors from Mars, the place the Imperial Army
 ---
 >  火星の生き残りなんだ?」
 attacked first?”

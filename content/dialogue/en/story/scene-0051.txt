@@ -135,7 +135,7 @@ Doesn’t matter how many of those they build, they’re nothing to be scared of
 # 审校：全局：Dr. Hasan／Barge 拼写统一
 > 「うむ。バルジにいる間に少々
 >  調べさせてもらった」
-“Indeed. I did a little investigating while I was in Barge.”
+“Indeed. I did a little investigating while I was at Barge.”
 
 @34284 Alan · アラン
 > 「フッ、あいかわらず抜け目がないな」
@@ -1233,7 +1233,7 @@ to care about is purging anyone who opposes them.”
 faction. Of course, having come this far, I’d also like to settle things with the
 ---
 >  ケリもつけたいってのもありますが」
-Imperial army.”
+Imperial Army.”
 
 @34449 Quattro · クワトロ
 # 审校：全局：弯撇号／弯引号
@@ -2155,7 +2155,7 @@ a little different, though.”
 ---
 >  ジャミトフ閣下は、地球の重力
 >  に魂をひかれている人々を
-His Excellency Jamitov intends to use the Romefeller Foundation itself,
+His Excellency Jamitov intended to use the Romefeller Foundation itself,
 ---
 >  根絶やしにするために、その人々
 >  自身、つまりロームフェラ財団を
@@ -2167,14 +2167,14 @@ wipe them out. On an Earth already devastated by the Empire’s invasion,
 ---
 >  地球で、さらに戦争を継続させ
 >  る。そうして地上を徹底的に
-he’ll keep the war going. Drive the surface into utter ruin,
+he would keep the war going. Drive the surface into utter ruin,
 ---
 >  窮乏に追いこめば、地球上の
 >  人間は死滅するな。そうすれば
-and the humans on Earth will die out. Then
+and the humans on Earth would die out. Then
 ---
 >  地球は自然の手に、もどるだろう」
-Earth will return to nature’s hands.”
+Earth would return to nature’s hands.”
 
 @34591 Mouar · マウアー
 # 审校：全局：弯撇号／弯引号

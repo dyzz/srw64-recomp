@@ -775,7 +775,7 @@ opposed to OZ came over to us, design data and all.”
 # 审校：全局：弯撇号／弯引号
 > 「なるほどな。それで合点がいった。
 >  で、あれのパイロットはどこだ?」
-“I see. That explains it. So, where’s the pilot for that thing?”
+“I see. That explains it. So, who’s piloting that thing?”
 
 @31740 Alan · アラン
 > 「パイロットは君だ、{HeroName}」
@@ -958,7 +958,7 @@ That’s also where we got the God and the Rising.”
 # 审校：全局：弯撇号／弯引号
 > 「なるほどな。それで合点がいった。
 >  で、あれのパイロットはどこだ?」
-“I see. That explains it. So, where’s the pilot for that thing?”
+“I see. That explains it. So, who’s piloting that thing?”
 
 @31762 Alan · アラン
 > 「パイロットは君だ、{HeroName}」

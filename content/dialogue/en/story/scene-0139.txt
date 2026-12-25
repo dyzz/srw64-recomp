@@ -791,7 +791,7 @@ travel between the Muge universe and ours impossible is beyond us.”
 # 检查提示：未用必用译名：ゾルバドス軍→Zorbados Army
 > 「そう、ゾルバドス軍の襲来を防ぐ
 >  手だてがない代わりに、我々もまた
-“Right. Though we have no means of stopping the Zorbados Army’s attacks, by the same token,
+“Right. We have no means of stopping the Zorbados Army’s attacks, but by the same token,
 ---
 >  必要な手段を講じることができ
 >  れば、ムゲの宇宙へと到達できる」
@@ -1027,7 +1027,7 @@ What’s up, Eiji?”
 @48336 Eiji · エイジ
 > 「いや……本当にそこまでする必要が
 >  あるのかと思って」
-“No... I was just wondering if we really need to go that far.”
+“Nothing... I was just wondering if we really need to go that far.”
 
 @48337 Anna · アンナ
 > 「エイジ……」
@@ -1145,7 +1145,7 @@ hyperspace and make our way to the Muge universe.”
 ---
 >  必要とされる。知っての通り竜の
 >  命、このガンドールのエネルギーは
-energy. As you know, the Dragon’s Life, the Gandor’s energy, is
+energy. As you know, the dragon’s life, the Gandor’s energy, is
 ---
 >  もう残り少ない」
 already running low.”

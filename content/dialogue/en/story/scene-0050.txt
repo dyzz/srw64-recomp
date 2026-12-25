@@ -710,7 +710,7 @@ and refusing to follow orders?”
 “Captain, if we end up fighting Bask’s forces here, we won’t be able to strike
 ---
 >  叩けん。やるしかなかろう」
-the Imperial army. We’ve no choice but to do it.”
+the Imperial Army. We’ve no choice but to do it.”
 
 @33955 Bright · ブライト
 > 「わかっている。バスクめ……
@@ -779,7 +779,7 @@ launch the Mobile Doll Team!”
 ---
 >  考えず、さっさと帝国軍を倒して
 >  しまいなさい! そんなことでは
-needless things and finish off the Imperial army at once!
+needless things and finish off the Imperial Army at once!
 ---
 >  やられてしまいますわよ!」
 Carry on like that and you will be shot down!”
@@ -846,7 +846,7 @@ seize the enemy base. Special Lieutenant Jerid, Special Lieutenant Mouar, I’m 
 ---
 >  気にいらないが、帝国軍は
 >  撃滅する! いくぞマウアー」
-but we’ll wipe out the Imperial army! Let’s go, Mouar.”
+but we’ll wipe out the Imperial Army! Let’s go, Mouar.”
 
 @33977 Mouar · マウアー
 > 「ええ、ジェリド」
@@ -1383,7 +1383,7 @@ dangerous for us too.”
 # 审校：全局：弯撇号／弯引号
 > 「それは帝国軍が相手だったからだ
 >  そいつを連中もわかってるのさ」
-“That’s because we were fighting the Imperial army. They know that.”
+“That’s because we were fighting the Imperial Army. They know that.”
 
 @34067 Quattro · クワトロ
 # 审校：全局：弯撇号／弯引号
@@ -1440,7 +1440,7 @@ dangerous for us too.”
 # 审校：全局：弯撇号／弯引号
 > 「それはわからん。が、ここで拘束されて
 >  みろ。帝国軍の追撃はおろか
-“I can’t say. But let them detain us here, and forget pursuing the Imperial army,
+“I can’t say. But let them detain us here, and forget pursuing the Imperial Army,
 ---
 >  我々は2度とこれだけの部隊は
 >  編成できないだろう。そうなれば
@@ -1462,7 +1462,7 @@ all we could do is sit back and watch things unfold.”
 # 检查提示：未用必用译名：ムゲ帝国→Muge Empire
 > 「我々がここまでムゲ帝国軍や
 >  化け物どもと、わたりあってこれたのは
-“What I mean is, we’ve held our own against the Muge Imperial army and those monsters this far
+“What I mean is, we’ve held our own against the Muge Imperial Army and those monsters this far
 ---
 >  個人の能力もさることながら、
 >  その強力なロボット兵器群による
@@ -1618,7 +1618,7 @@ with something?”
 ---
 >  決まっていることも、シャピロと
 >  帝国軍を追撃することくらいだ
-we’ve settled on is going after Shapiro and the Imperial army.
+we’ve settled on is going after Shapiro and the Imperial Army.
 ---
 >  そのあとのことは考えちゃいない。
 >  ……いや、違うな。想定はしている
