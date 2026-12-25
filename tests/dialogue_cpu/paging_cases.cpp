@@ -77,6 +77,7 @@ int main(int argc,char** argv) {
                 "closing mark at the end takes half width). "
                 "The ranking picks page ends from these; expected is what the game lays out."},
             {"fonts",{{"zh-Hans",{"HarmonyOS_Sans_SC.ttf","SRW64Symbols.ttf","SRW64Prompts.ttf"}},
+                {"ja",{"SRW64SansJP.ttf","HarmonyOS_Sans_SC.ttf","SRW64Symbols.ttf","SRW64Prompts.ttf"}},
                 {"en",{"HarmonyOS_Sans_Condensed.ttf","HarmonyOS_Sans_SC.ttf","SRW64Symbols.ttf","SRW64Prompts.ttf"}}}},
             {"marks",{{"sentence_end",dialogue::utf8(std::u16string(text::sentence_end_marks))},
                 {"comma",dialogue::utf8(std::u16string(text::comma_marks))},

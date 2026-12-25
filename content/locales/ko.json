@@ -415,7 +415,7 @@
     "settings_hint_pad": "{L} / {R} 분류 · {DPad} 선택 · {A} 결정 · {B} 닫기",
     "settings_presets": "프리셋",
     "settings_about_version": "버전 {version}",
-    "settings_about_font": "사용 글꼴",
+    "settings_about_font": "사용 글꼴. 일본어에는 Noto Sans JP의 서브셋(SIL Open Font License 1.1, SRW64 Sans JP로 이름 변경)을 사용합니다.",
     "settings_about_prompts_title": "버튼 아이콘: PromptFont",
     "settings_about_prompts": "조작 안내의 버튼 아이콘은 Yukari 'Shinmera' Hafner의 PromptFont(shinmera.com/promptfont)를 바탕으로 제작되었습니다. SRW64 Prompts 폰트로 수정했으며 SIL 오픈 폰트 라이선스를 따릅니다.",
     "settings_about_korean_title": "한국어 번역: 테오 (jung5441)",

@@ -414,7 +414,7 @@
     "settings_hint_pad": "{L} / {R} 切換分類   ·   {DPad} 選擇   ·   {A} 確定   ·   {B} 關閉",
     "settings_presets": "預設",
     "settings_about_version": "版本 {version}",
-    "settings_about_font": "介面與對白使用 HarmonyOS Sans 字型，按其許可原樣隨本軟體分發。",
+    "settings_about_font": "介面與對白使用 HarmonyOS Sans 字型，按其許可原樣隨本軟體分發。日文使用 Noto Sans JP 的子集（SIL Open Font License 1.1，改名為 SRW64 Sans JP）。",
     "settings_about_prompts_title": "按鍵圖示：PromptFont",
     "settings_about_prompts": "提示欄的按鍵圖示取自 Yukari 「Shinmera」 Hafner 的 PromptFont（shinmera.com/promptfont），按 SIL 開放字型許可證改編為 SRW64 Prompts 字型。",
     "settings_about_korean_title": "韓文翻譯：테오 (jung5441)",

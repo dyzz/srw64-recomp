@@ -47,7 +47,7 @@ MODS = {
     'ko': '새 MOD 설치 중(음성 팩은 몇 분 걸릴 수 있음)',
 }
 # Each language's face for the strip (Hangul from Droid Sans Fallback, as in the game).
-FONTS = {'zh-Hant': 'HarmonyOS_Sans_TC.ttf', 'ko': 'DroidSansFallback.ttf'}
+FONTS = {'zh-Hant': 'HarmonyOS_Sans_TC.ttf', 'ja': 'SRW64SansJP.ttf', 'ko': 'DroidSansFallback.ttf'}
 # A language without its own wordmark shows the one it stands on (Korean on English,
 # docs/design/korean.md): steam_art.py draws en, ja, zh-Hans and zh-Hant only.
 LOGO_FALLBACK = {'ko': 'en'}

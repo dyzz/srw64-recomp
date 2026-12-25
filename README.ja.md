@@ -318,7 +318,7 @@ scripts/Play\ SRW64\ Native.command --language ja     # プレイ
 [N64Recomp](https://github.com/N64Recomp/N64Recomp)、
 [N64ModernRuntime](https://github.com/N64Recomp/N64ModernRuntime)、[RT64](https://github.com/rt64/rt64) を基にしています。
 そのほかの出典と固定したリビジョンは[出典記録](docs/guide/provenance.md)にあります。UI とセリフには HarmonyOS Sans
-フォントをライセンスに従い改変せずに同梱し（`content/fonts`）、ボタンアイコンは Yukari “Shinmera” Hafner の PromptFont を
+フォントをライセンスに従い改変せずに同梱し（`content/fonts`）、日本語の表示には Noto Sans JP のサブセット（SIL Open Font License）を使い、ボタンアイコンは Yukari “Shinmera” Hafner の PromptFont を
 SIL Open Font License に従って改変したものです。
 韓国語訳と韓国語タイトルロゴは [테오（jung5441）](https://github.com/jung5441) によるもので、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) で提供されています。
 韓国語の文字には Droid Sans Fallback（Apache License 2.0）と、Nanum Brush Script・Gmarket Sans のサブセット（SIL Open Font License、SRW64 Brush KO・SRW64 Banner KO に改名）を使用しています。

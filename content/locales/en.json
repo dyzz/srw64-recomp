@@ -414,7 +414,7 @@
     "settings_hint_pad": "{L} / {R} Category   ·   {DPad} Select   ·   {A} Confirm   ·   {B} Close",
     "settings_presets": "Presets",
     "settings_about_version": "Version {version}",
-    "settings_about_font": "The interface and dialogue use the HarmonyOS Sans typeface, distributed unmodified with this software under its license.",
+    "settings_about_font": "The interface and dialogue use the HarmonyOS Sans typeface, distributed unmodified with this software under its license. Japanese uses a subset of Noto Sans JP (SIL Open Font License 1.1), renamed SRW64 Sans JP.",
     "settings_about_prompts_title": "Button icons: PromptFont",
     "settings_about_prompts": "The button icons in the hints come from PromptFont by Yukari “Shinmera” Hafner (shinmera.com/promptfont), adapted as the SRW64 Prompts font under the SIL Open Font License.",
     "settings_about_korean_title": "Korean translation: 테오 (jung5441)",

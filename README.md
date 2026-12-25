@@ -374,7 +374,8 @@ Built on [N64Recomp](https://github.com/N64Recomp/N64Recomp),
 [N64ModernRuntime](https://github.com/N64Recomp/N64ModernRuntime) and
 [RT64](https://github.com/rt64/rt64); further sources and pinned revisions are listed in
 [provenance](docs/guide/provenance.md). The interface and dialogue use the HarmonyOS Sans
-fonts, distributed unmodified under their licence (`content/fonts`), and button icons
+fonts, distributed unmodified under their licence (`content/fonts`), a subset of Noto Sans JP for
+Japanese (SIL Open Font License), and button icons
 adapted from Yukari “Shinmera” Hafner’s PromptFont under the SIL Open Font License.
 The Korean translation and Korean title logo are by [테오 (jung5441)](https://github.com/jung5441),
 licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the Korean text uses

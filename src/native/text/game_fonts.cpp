@@ -13,7 +13,8 @@ std::filesystem::path utf8_path(const char* value) {
     return std::filesystem::path(std::u8string(reinterpret_cast<const char8_t*>(value)));
 }
 // The packaged fonts (tools/content/prepare_fonts.py): the variable HarmonyOS
-// Sans faces (TC first for Traditional Chinese, SC behind it for kana) and the symbol font. Launchers always point SRW64_FONT_DIR at them;
+// Sans faces (TC first for Traditional Chinese, SC behind it for kana), SRW64 Sans JP for
+// Japanese (Noto Sans JP: SC has no Japanese kanji forms) and the symbol font. Launchers always point SRW64_FONT_DIR at them;
 // a missing file is an error, never a silent switch to a system font.
 struct PackageFonts {std::string fallback;std::vector<std::filesystem::path> text;std::filesystem::path title;};
 std::mutex package_mutex;
@@ -38,7 +39,11 @@ std::vector<FontSource> packaged(const std::filesystem::path& dir,const std::str
     // SRW64Prompts holds the hints' button icons in the Private Use Area (text/button_prompts.hpp).
     if(locale=="en")names={"HarmonyOS_Sans_Condensed.ttf","HarmonyOS_Sans_SC.ttf","SRW64Symbols.ttf","SRW64Prompts.ttf"};
     else if(locale=="zh-Hant")names={"HarmonyOS_Sans_TC.ttf","HarmonyOS_Sans_SC.ttf","SRW64Symbols.ttf","SRW64Prompts.ttf"};
+    // tools/content/build_japanese_font.py; SC behind it for a character outside its subset.
+    else if(locale=="ja")names={"SRW64SansJP.ttf","HarmonyOS_Sans_SC.ttf","SRW64Symbols.ttf","SRW64Prompts.ttf"};
     else names={"HarmonyOS_Sans_SC.ttf","SRW64Symbols.ttf","SRW64Prompts.ttf"};
+    // The symbol and prompt fonts have one weight.
+    const auto weighed=[&](const std::string& name) {return name=="SRW64Symbols.ttf" || name=="SRW64Prompts.ttf"?0:weight;};
     std::vector<FontSource> sources;
     // Each file is looked for once: every text layout asks for the fonts, and on the Switch a
     // lookup is a request to the SD card's file system (a stack sampled in the world map's
@@ -48,13 +53,12 @@ std::vector<FontSource> packaged(const std::filesystem::path& dir,const std::str
     for(const auto& name:names) {
         const auto path=dir/name;
         std::lock_guard lock(checked_mutex);
-        if(checked.contains(path)){sources.push_back({path,0,name.starts_with("SRW64")?0:weight});continue;}
+        if(checked.contains(path)){sources.push_back({path,0,weighed(name)});continue;}
         if(!std::filesystem::is_regular_file(path))
             throw std::runtime_error("Missing font "+path.string()+": run tools/content/prepare_fonts.py "
                 "(HarmonyOS Sans 2.040 comes from https://developer.huawei.com/consumer/cn/design/resource/)");
         checked.insert(path);
-        // The symbol and prompt fonts have one weight.
-        sources.push_back({path,0,name.starts_with("SRW64")?0:weight});
+        sources.push_back({path,0,weighed(name)});
     }
     return sources;
 }

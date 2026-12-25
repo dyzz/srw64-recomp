@@ -40,6 +40,8 @@ htmlcov/
 # Our own symbol font (DejaVu triangles + a drawn wrench) ships from the repository.
 !/content/fonts/SRW64Symbols.ttf
 !/content/fonts/SRW64Prompts.ttf
+# The Japanese text face, modified from Noto Sans JP (tools/content/build_japanese_font.py).
+!/content/fonts/SRW64SansJP.ttf
 # Chapter title card brush fonts (tools/content/build_title_fonts.py).
 !/content/fonts/SRW64ChapterTitle.ttf
 !/content/fonts/MaShanZheng-Regular.ttf

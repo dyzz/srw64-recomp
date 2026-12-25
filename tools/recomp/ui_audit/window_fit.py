@@ -43,7 +43,7 @@ LINES = 1295
 # ui_text.cpp label_style: size, smallest size, narrowest squeeze; kInset.
 SIZE = {'en': 12.0, 'zh-Hans': 12.5, 'ja': 12.5}
 CONDENSE, SHRINK, INSET = .7, 1.5, 1
-FONT = {'en': 'HarmonyOS_Sans_Condensed.ttf', 'zh-Hans': 'HarmonyOS_Sans_SC.ttf', 'ja': 'HarmonyOS_Sans_SC.ttf'}
+FONT = {'en': 'HarmonyOS_Sans_Condensed.ttf', 'zh-Hans': 'HarmonyOS_Sans_SC.ttf', 'ja': 'SRW64SansJP.ttf'}
 # menu_widen.cpp: scene -> rows top..bottom, stretched column, shifted columns, delta.
 WIDEN = {**{s: (0, 176, 16, 32, 48, 16) for s in range(1161, 1172)}, 1177: (32, 176, 80, 96, 112, 8), 1329: (32, 64, 80, 96, 112, 8)}
 # The unit command menu (801CA4D8): the frame at X+8, labels at X+0x12, the dark panel to the

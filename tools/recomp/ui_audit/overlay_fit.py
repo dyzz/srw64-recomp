@@ -23,7 +23,7 @@ from PIL import ImageFont  # noqa: E402
 
 FONTS = ROOT / 'build/fonts'
 # locale: font, smallest size (the label size less 1.5), narrowest squeeze
-STYLE = {'zh-Hans': ('HarmonyOS_Sans_SC.ttf', 11.0, .7), 'ja': ('HarmonyOS_Sans_SC.ttf', 11.0, .7),
+STYLE = {'zh-Hans': ('HarmonyOS_Sans_SC.ttf', 11.0, .7), 'ja': ('SRW64SansJP.ttf', 11.0, .7),
          'en': ('HarmonyOS_Sans_Condensed.ttf', 10.5, .8)}
 
 

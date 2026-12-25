@@ -358,7 +358,7 @@ scripts/Play\ SRW64\ Native.command --language ko     # 플레이
 [N64ModernRuntime](https://github.com/N64Recomp/N64ModernRuntime),
 [RT64](https://github.com/rt64/rt64)를 바탕으로 만들었습니다. 그 밖의 출처와 고정한
 리비전은 [출처 기록](docs/guide/provenance.md)에 있습니다. 인터페이스와 대사에는 HarmonyOS
-Sans 글꼴을 라이선스에 따라 수정 없이 동봉했고(`content/fonts`), 버튼 아이콘은 Yukari
+Sans 글꼴을 라이선스에 따라 수정 없이 동봉했고(`content/fonts`), 일본어에는 Noto Sans JP의 서브셋(SIL Open Font License)을 쓰며, 버튼 아이콘은 Yukari
 “Shinmera” Hafner의 PromptFont를 SIL Open Font License에 따라 고쳐 썼습니다.
 한국어 번역과 한국어 타이틀 로고는 [테오(jung5441)](https://github.com/jung5441)의
 작업이며, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)으로 제공됩니다. 한국어

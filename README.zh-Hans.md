@@ -301,7 +301,7 @@ scripts/Play\ SRW64\ Native.command --language zh-Hans  # 开始游戏
 本项目基于 [N64Recomp](https://github.com/N64Recomp/N64Recomp)、
 [N64ModernRuntime](https://github.com/N64Recomp/N64ModernRuntime) 与 [RT64](https://github.com/rt64/rt64)；
 其他来源与固定版本见[来源记录](docs/guide/provenance.md)。界面与对白使用 HarmonyOS Sans 字体，按其许可原样随软件分发
-（`content/fonts`）；按键图标改编自 Yukari “Shinmera” Hafner 的 PromptFont（SIL 开放字体许可证）。
+（`content/fonts`）；日文使用 Noto Sans JP 的子集（SIL 开放字体许可证）；按键图标改编自 Yukari “Shinmera” Hafner 的 PromptFont（SIL 开放字体许可证）。
 韩文翻译与韩文标题 logo 由 [테오（jung5441）](https://github.com/jung5441) 制作，以 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授权；
 韩文使用 Droid Sans Fallback（Apache License 2.0）以及 Nanum Brush Script、Gmarket Sans 的子集（SIL 开放字体许可证，改名为 SRW64 Brush KO、SRW64 Banner KO）。
 

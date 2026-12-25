@@ -54,7 +54,7 @@ class SharedCaseTests(unittest.TestCase):
     def test_cases_cover_ranking_and_forcing(self):
         names = [case["name"] for case in CASES["cases"]]
         self.assertTrue(any("forced" in name for name in names))
-        self.assertEqual({case["locale"] for case in CASES["cases"]}, {"zh-Hans", "en"})
+        self.assertEqual({case["locale"] for case in CASES["cases"]}, {"zh-Hans", "en", "ja"})
         self.assertTrue(any(len(case["expected"]["pages"]) > 1 for case in CASES["cases"]))
 
 

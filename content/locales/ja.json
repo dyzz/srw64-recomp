@@ -414,7 +414,7 @@
     "settings_hint_pad": "{L} / {R} カテゴリ切替   ·   {DPad} 選択   ·   {A} 決定   ·   {B} 閉じる",
     "settings_presets": "プリセット",
     "settings_about_version": "バージョン {version}",
-    "settings_about_font": "UI とセリフには HarmonyOS Sans フォントを使用しています。ライセンスに従い、改変せずに同梱しています。",
+    "settings_about_font": "UI とセリフには HarmonyOS Sans フォントを使用しています。ライセンスに従い、改変せずに同梱しています。日本語の表示には Noto Sans JP のサブセット（SIL Open Font License 1.1、SRW64 Sans JP に改名）を使用しています。",
     "settings_about_prompts_title": "ボタンアイコン：PromptFont",
     "settings_about_prompts": "ヒントのボタンアイコンは Yukari “Shinmera” Hafner による PromptFont（shinmera.com/promptfont）を SIL Open Font License に従い SRW64 Prompts フォントとして改変したものです。",
     "settings_about_korean_title": "韓国語翻訳：테오 (jung5441)",

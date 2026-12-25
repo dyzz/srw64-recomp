@@ -41,6 +41,23 @@ class FontPackageTests(unittest.TestCase):
             for name in ("ProtestRevolution-Regular.ttf", "LICENSE-ProtestRevolution.txt"):
                 self.assertEqual((out / name).read_bytes(), (FONTS.MANIFEST.parent / name).read_bytes())
 
+    def test_japanese_face_takes_the_same_room_as_harmonyos_sans(self):
+        try:
+            from fontTools.ttLib import TTFont
+        except ImportError:
+            self.skipTest("fontTools required")
+        with TTFont(ROOT / "content/fonts/SRW64SansJP.ttf", lazy=True) as japanese, \
+                TTFont(ROOT / "content/fonts/HarmonyOS_Sans_SC.ttf", lazy=True) as chinese:
+            for field in ("ascent", "descent", "lineGap"):
+                self.assertEqual(getattr(japanese["hhea"], field), getattr(chinese["hhea"], field), field)
+            axis = japanese["fvar"].axes[0]
+            self.assertEqual((axis.axisTag, axis.minValue, axis.defaultValue, axis.maxValue), ("wght", 400, 400, 700))
+            cmap = japanese.getBestCmap()
+            for char in "「」（）、。あア亜直今海真戦":
+                self.assertEqual(japanese["hmtx"][cmap[ord(char)]][0], 1000, char)
+            # Not the Reserved Font Name of its source, and not taken for the original.
+            self.assertEqual(japanese["name"].getDebugName(1), "SRW64 Sans JP")
+
     @unittest.skipUnless(FONTS.ARCHIVE.is_file() and (ROOT / "content/fonts/SRW64Symbols.ttf").is_file(),
                          "Official HarmonyOS Sans archive required")
     def test_prepare_extracts_checked_files(self):

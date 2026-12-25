@@ -31,7 +31,7 @@
 |---|---|---|
 | 中文 | HarmonyOS Sans SC，Regular（400） | `HarmonyOS_Sans_SC.ttf`，20.6 MB |
 | 英文 | HarmonyOS Sans Condensed，Regular（400），缺字由 SC 补 | `HarmonyOS_Sans_Condensed.ttf`，0.3 MB |
-| 日文 | 暂用 HarmonyOS Sans SC | 同中文 |
+| 日文 | SRW64 Sans JP（改自 Noto Sans JP），Regular（400），缺字由 SC 补 | `SRW64SansJP.ttf`，3.7 MB |
 
 2026-09-24 起打包 HarmonyOS Sans 2.040（`9029cb9`）。两个文件都是可变字体（字重 40–900），正文用默认的 Regular 实例；标题菜单和章节标题卡用同一文件的 Bold 实例。换版后 30 个分页用例的换行、页界和行距都没变，只有字形细节变了：“——”连成一个字形，英文 Th 连字，中文弯引号宽度差 0.03 em。
 
@@ -50,7 +50,12 @@
     - 许可说明在 `content/fonts/LICENSE-SRW64Symbols.txt`，测试在 `tests/test_symbol_font.py`。
   - 2026-09-28 起符号字体后面再接一个按键图标字体 `content/fonts/SRW64Prompts.ttf`：从 PromptFont（SIL OFL）取 57 个手柄按键与键盘键图标，挪到私用区 U+E800 起，提示词条里的 `{A}`、`{Esc}` 这类记号换成这些字符（见 [Steam Deck 键位与按键图标](steam-deck-controls.md#按键图标)）。台词正文不用私用区，排版与分页不受影响。
   - 英文台词里个别未译的“射”“格”由 SC 补上。
-- **日文写法。** SC 按简体中文写法画汉字，比如“直、骨、今、令、次、具”和日文写法不同。现在日文模式用的 Arial Unicode 也不是标准日文写法，所以暂不单独配日文字体；以后需要时再给日文加一款日文字体。
+- **日文写法。** SC 按简体中文写法画汉字，比如“直、骨、今、令、次、具”和日文写法不同。起初日文也用 SC；2026-12-25 起日文的对白和界面全部改用 `SRW64SansJP.ttf`（玩家在 issue 44 里指出）。SC 没有日文写法的替换表，鸿蒙的许可又不允许改字体，所以另配一款：
+  - 由 `tools/content/build_japanese_font.py` 从 Google Fonts 的官方 Noto Sans JP（SIL OFL 1.1）生成，同样输入得到同样字节。收 JIS X 0208 全部字符、ASCII、Latin-1 和常用标点；字重留 400–700，默认 Regular（原文件默认是 Thin）。
+  - 行高参数改成和鸿蒙一样，文字不会上下移动。
+  - 只留英文字母的字偶间距。Noto 给假名也配了字距，会让行文疏密不匀，断行也跟着变；鸿蒙的假名是一字一格。
+  - 左括号「『（ 两款字体都占一整个字：鸿蒙字体表里写的是半宽，排版时由 calt 换成整宽，只看字宽表会误判。
+  - 对照：全部 33,628 条日文剧情对白、13 号字，总页数从 48,785 变成 48,789，14 条的翻页位置有变，行距不变。
 - **字偶间距。** 三款字体都有字偶间距数据，HarfBuzz 默认会用上，不用改代码。
 - **SC 没有标点半宽功能（halt）。** 行末标点压半宽（见第 7 条）只能由原生自己算。
 - **许可：HarmonyOS Sans 字体许可协议，不是开源许可。**

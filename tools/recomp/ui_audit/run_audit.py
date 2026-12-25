@@ -92,7 +92,7 @@ class Text:
         from PIL import ImageFont
         fonts = ROOT / 'build/fonts'
         sc = ImageFont.truetype(str(fonts / 'HarmonyOS_Sans_SC.ttf'), 100)
-        self.fonts = {'zh-Hans': sc, 'ja': sc, 'zh-Hant': ImageFont.truetype(str(fonts / 'HarmonyOS_Sans_TC.ttf'), 100),
+        self.fonts = {'zh-Hans': sc, 'ja': ImageFont.truetype(str(fonts / 'SRW64SansJP.ttf'), 100), 'zh-Hant': ImageFont.truetype(str(fonts / 'HarmonyOS_Sans_TC.ttf'), 100),
                       'zh-Hant-HK': ImageFont.truetype(str(fonts / 'HarmonyOS_Sans_TC.ttf'), 100),
                       'en': ImageFont.truetype(str(fonts / 'HarmonyOS_Sans_Condensed.ttf'), 100),
                       'ko': ImageFont.truetype(str(fonts / 'DroidSansFallback.ttf'), 100)}
