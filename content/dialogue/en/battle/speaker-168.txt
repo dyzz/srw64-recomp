@@ -103,7 +103,7 @@
 # 触发：重伤（剩余 HP 不足 30%）（通用，2/7）
 # 审校：补全省略
 > 「くっ! ダメージが!」
-“Ngh! The damage’s too much!”
+“Ngh! I’ve taken too much damage!”
 
 @9411 Sara · 沙羅
 # 触发：重伤（剩余 HP 不足 30%）（通用，3/7）
@@ -147,7 +147,7 @@
 @9418 Sara · 沙羅
 # 触发：中伤（剩余 HP 30–90%）（通用，3/7）
 > 「くっ!! やったねっ!!」
-“Ngh!! You got me!!”
+“Ngh!! You’ll pay for that!!”
 
 @9419 Sara · 沙羅
 # 触发：中伤（剩余 HP 30–90%）（通用，4/7）

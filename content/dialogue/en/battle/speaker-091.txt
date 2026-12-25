@@ -167,7 +167,7 @@
 # 审校：全局机械统一（引号／撇号／?!／啧／诱饵／奥拉力）
 > 「うおおっ! ま、まだだっ!
 >  まだ決着はついていないっ!」
-“Whoa! N-not yet! It’s not over yet!”
+“Guhh! N-not yet! It’s not over yet!”
 
 @6176 Wufei · 五飛
 # 触发：重伤（剩余 HP 不足 30%）（通用，6/7）

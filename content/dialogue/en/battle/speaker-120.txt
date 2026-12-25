@@ -246,7 +246,7 @@
 # 触发：使用〈大雪山おろし二段返し〉（对话第 2/2 句）
 > 「大雪山おろし、
 >  二段返しじゃーい!!」
-“Daisetsuzan Oroshi, second round!!”
+“Daisetsuzan Oroshi, Two-Step!!”
 
 @15253 Benkei · ベンケイ
 # 触发：使用〈大雪山おろし二段返し〉（对话第 1/2 句）
@@ -258,7 +258,7 @@
 # 触发：使用〈大雪山おろし二段返し〉（对话第 2/2 句）
 > 「大雪山おろし、
 >  二段返しじゃーい!!」
-“Daisetsuzan Oroshi, second round!!”
+“Daisetsuzan Oroshi, Two-Step!!”
 
 @15255 Benkei · ベンケイ
 # 触发：使用〈大雪山おろし二段返し〉（对话第 1/2 句）
@@ -270,13 +270,13 @@
 # 触发：使用〈大雪山おろし二段返し〉（对话第 2/2 句）
 > 「大雪山おろし、
 >  二段返しじゃーい!!」
-“Daisetsuzan Oroshi, second round!!”
+“Daisetsuzan Oroshi, Two-Step!!”
 
 @15257 Benkei · ベンケイ
 # 触发：使用〈大雪山おろし二段返し〉
 > 「大雪山おろし、
 >  二段返しぃぃぃーっ!!」
-“Daisetsuzan Oroshi, second rooound!!”
+“Daisetsuzan Oroshi, Two-Steeeep!!”
 
 @15258 Benkei · ベンケイ
 # 触发：使用〈大雪山おろし二段返し〉（对话第 1/2 句）
@@ -287,4 +287,4 @@
 # 触发：使用〈大雪山おろし二段返し〉（对话第 2/2 句）
 > 「大雪山おろし、
 >  二段返しじゃーいっ!!」
-“Daisetsuzan Oroshi, second round!!”
+“Daisetsuzan Oroshi, Two-Step!!”

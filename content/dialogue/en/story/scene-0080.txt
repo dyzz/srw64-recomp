@@ -246,7 +246,7 @@ While we are on Earth, I must teach them properly how to take their prey.”
 # 审校：长定语直译，理顺
 > 「遊びなどではないわ! このキバとガロの
 >  親たちは我が帝国の戦力として
-“It is no game! Fang and Garo’s parents fight for our empire,
+“It is no game! Kiba and Garo’s parents fight for our empire,
 ---
 >  他の星系で存分に暴れておる。
 >  この子たちも早く1人前に
@@ -265,7 +265,7 @@ come into their own soon as well.”
 # 审校：英文语气
 > 「ならぬ! 今日も訓練にでるのじゃ
 >  キバ、ガロ、ついてまいれ」
-“Out of the question! We go out for training again today. Fang, Garo, follow me.”
+“Out of the question! We go out for training again today. Kiba, Garo, follow me.”
 
 @40287 Warchimedes · ワルキメデス
 > 「ジャネラ様にも困ったものだ……」
@@ -308,7 +308,7 @@ I can’t just leave them. Take this!”
 # 审校：全局：弯撇号／弯引号
 > 「シシリスの調教の邪魔をするのは
 >  何者じゃ!」
-“Who dares interfere with Sishiris’s training?!”
+“Who dares interfere with Shishiris’s training?!”
 
 @40293 Hyoma · 豹馬
 # 审校：全局：弯撇号／弯引号
@@ -345,7 +345,7 @@ of the Earth attack force.”
 # 审校：英文去掉 splendidly 直译
 > 「……葵豹馬か。フフフ、おもしろい。
 >  新しい獲物じゃ。キバよ、ガロよ
-“...Hyoma Aoi. Heh heh heh, how amusing. Fresh prey. Fang, Garo,
+“...Hyoma Aoi. Heh heh heh, how amusing. Fresh prey. Kiba, Garo,
 ---
 >  あやつが次の獲物じゃ。
 >  みごと、狩ってみせい」
@@ -365,7 +365,7 @@ that one is your next quarry. Show me a fine hunt.”
 @40301 Janera · ジャネラ
 # 审校：全局：弯撇号／弯引号
 > 「フフフ、キバよガロよ、その調子じゃ」
-“Heh heh heh, Fang, Garo, that’s the way.”
+“Heh heh heh, Kiba, Garo, that’s the way.”
 
 @40302 Hyoma · 豹馬
 > 「うぅ……しまった……体が……」
@@ -398,7 +398,7 @@ that one is your next quarry. Show me a fine hunt.”
 # 审校：精读：キバ 名字／词条／自称
 > 「邪魔をするでない! さぁ、キバよ
 >  ガロよ! 早く獲物にとどめを!」
-“Do not interfere! Now, Fang, Garo! Finish off your prey, quickly!”
+“Do not interfere! Now, Kiba, Garo! Finish off your prey, quickly!”
 
 @40309 Chizuru · ちずる
 # 审校：“来瞄准我”生硬
@@ -445,7 +445,7 @@ be here any minute. Until then, even on my own...!”
 # 审校：英文更自然
 > 「ええい、愚か者! 遊んでおるから
 >  そうなるのじゃ! キバよ、
-“Bah, you fool! That’s what happens when you play around! Fang,
+“Bah, you fool! That’s what happens when you play around! Kiba,
 ---
 >  一度戻るがよい!」
 fall back for now!”
@@ -454,7 +454,7 @@ fall back for now!”
 # 审校：精读：キバ 名字／词条／自称
 > 「なんと情けない。キバ、ガロ、このまま
 >  終わらせてはならんぞ!
-“How pathetic. Fang, Garo, you must not let it end like this!
+“How pathetic. Kiba, Garo, you must not let it end like this!
 ---
 >  戻ってもう一度やるのじゃ!」
 Go back and do it again!”
@@ -472,7 +472,7 @@ fall back for now!”
 # 审校：精读：キバ 名字／词条／自称
 > 「なんと情けない。キバ、ガロ、このまま
 >  終わらせてはならんぞ!
-“How pathetic. Fang, Garo, you must not let it end like this!
+“How pathetic. Kiba, Garo, you must not let it end like this!
 ---
 >  戻ってもう一度やるのじゃ!」
 Go back and do it again!”
@@ -493,7 +493,7 @@ Go back and do it again!”
 # 审校：拟声词统一（Kuh→Ngh、Uwah→Waah、切→啧）
 > 「ええい、キバ、ガロ、なにをしておる。
 >  そやつは、放っておいて早く豹馬を
-“Bah, Fang, Garo, what are you doing? Ignore that one and finish Hyoma
+“Bah, Kiba, Garo, what are you doing? Ignore that one and finish Hyoma
 ---
 >  やるのじゃ!!」
 off, now!!”
@@ -511,7 +511,7 @@ off, now!!”
 # 审校：拟声词统一（Kuh→Ngh、Uwah→Waah、切→啧）
 > 「ええい、キバ、なにをしておる。
 >  そやつは、放っておいて早く豹馬を
-“Bah, Fang, what are you doing? Ignore that one and finish Hyoma
+“Bah, Kiba, what are you doing? Ignore that one and finish Hyoma
 ---
 >  やるのじゃ!!」
 off, now!!”
@@ -520,7 +520,7 @@ off, now!!”
 # 审校：精读：キバ 名字／词条／自称
 > 「キバ、ガロ、なにをしておる。早く
 >  もう1度豹馬を狩りにいかぬか!」
-“Fang, Garo, what are you doing? Get back out there and hunt Hyoma again!”
+“Kiba, Garo, what are you doing? Get back out there and hunt Hyoma again!”
 
 @40325 Chizuru · ちずる
 > 「ああっ……みんな、よく……」
@@ -580,7 +580,7 @@ off, now!!”
 # 审校：精读：キバ 名字／词条／自称
 > 「おのれ、こざかしい地球人どもめ。
 >  キバ、ガロ!」
-“Curse you, you impudent Earthlings. Fang, Garo!”
+“Curse you, you impudent Earthlings. Kiba, Garo!”
 
 @40337 Koji · 甲児
 > 「な……なんだぁ!?」
@@ -723,7 +723,7 @@ to me. All forces, don’t let a single Earthling leave alive!”
 # 审校：英文 surely 生硬
 > 「おのれ、シシリス・キバ、ガロの仇は
 >  必ずうってくれようぞ! 覚えておれ!」
-“Curse you! I swear I shall avenge Sishiris, Fang, and Garo! Mark my words!”
+“Curse you! I swear I shall avenge my Shishiris, Kiba and Garo! Mark my words!”
 
 @40363 Hyoma · 豹馬
 # 审校：全局：弯撇号／弯引号
@@ -864,7 +864,7 @@ That guy’s always like that.”
 “It’s all right... Once we rejoin the main force, you’ll have to get
 ---
 >  みてもらわなくちゃね」
-checked out by Hasan or Sally.”
+checked out by Dr. Hasan or Sally.”
 
 @40389 Hyoma · 豹馬
 # 审校：全局：弯撇号／弯引号

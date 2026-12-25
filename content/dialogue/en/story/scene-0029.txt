@@ -45,18 +45,18 @@ believe in your own justice, it shouldn’t matter in the least.”
 ---
 >  いっていたな。あの連中の様子は
 >  普通ではなかった」
-something about DG cells. Those guys weren’t acting normal.”
+something about DG Cells. Those guys weren’t acting normal.”
 
 @22581 Bright · ブライト
 > 「DG細胞? なんだそれは」
-“DG cells? What are those?”
+“DG Cells? What are those?”
 
 @22582 Ginrei · 銀鈴
 # 审校：全局：弯撇号／弯引号
 # 检查提示：未用必用译名：デビルガンダム→Dark Gundam
 > 「レインに聞いたのですが、
 >  デビルガンダム細胞のことだそうです
-“Rain told me about them. It stands for Devil Gundam cells.
+“Rain told me about them. It stands for Devil Gundam Cells.
 ---
 >  デビルガンダムの機能
 >  “自己増殖”に関わるもので
@@ -112,7 +112,7 @@ Did you get some rest?”
 # 审校：去掉“As expected of”日语腔
 > 「さすがですね……俺はまだまだ修業が
 >  足りないようです」
-“That’s you all over, Master... I’ve still got a long way to go in my training.”
+“You put me to shame, Master... I’ve still got a long way to go in my training.”
 
 @22589 Koji · 甲児
 > 「うわっ、マジだぜ。
@@ -217,7 +217,7 @@ is all I can manage.”
 # 审校：全局：弯撇号／弯引号
 > 「……あれは……マスター? こんなときに
 >  どこへ行くというの……?」
-“...That’s... Master? Where is he going at a time like this...?”
+“...That’s... Master Asia? Where is he going at a time like this...?”
 
 @22606 Astonaige · アストナージ
 # 审校：全局：弯撇号／弯引号
@@ -345,7 +345,7 @@ after all?!”
 
 @22630 Chibodee · チボデー
 > 「なら、試してみろよ!」
-“Then try and prove it!”
+“Then try me and find out!”
 
 @22631 Domon · ドモン
 > 「目を覚ませジョルジュ!!」
@@ -447,7 +447,7 @@ What’s going on?!”
 
 @22649 Domon · ドモン
 > 「レイン!? なぜそんなところに?」
-“Rain?! What are you doing here?”
+“Rain?! What are you doing there?”
 
 @22650 Rain · レイン
 > 「ドモン! あのガンダムには、あなたの
@@ -869,7 +869,7 @@ Undefeated of the East, Master Asia, I will not let you have your way!!”
 # 审校：“end at this level”“就会完蛋的男人”直译
 > 「どうしたどうした、ドモン・カッシュ!
 >  貴様はしょせん、この程度のことで
-“What’s wrong, what’s wrong, Domon Kasshu! Is this all it takes to finish you?
+“What’s the matter, Domon Kasshu?! Is this all it takes to finish you?
 ---
 >  終わってしまう男だったのか!?」
 Is that the kind of man you are?!”
@@ -922,7 +922,7 @@ and get Master back!!”
 
 @22718 Master · マスター
 > 「ドモンよ、ワシはあきらめんぞ」
-“Domon, I will not give up.”
+“Domon, I shall not give up.”
 
 @22719 Schwarz · シュバルツ
 # 审校：“we meet again”时态错，また会おう是后会有期
@@ -1308,7 +1308,7 @@ a shock to him. Best to leave him alone for a while.”
 
 @22783 Ark · アーク（按段落 3DD1）
 > 「どうしたんです、沙羅さん?」
-“What is it, Sara?”
+“What’s wrong with Miss Sara?”
 
 @22784 Shinobu · 忍
 # 审校：全局：弯撇号／弯引号
@@ -1559,7 +1559,7 @@ And we will need your skills as well.”
 # 审校：原文「あてにしたかいもある」是“值得指望”之意，现有译文“that is exactly why we placed our hopes in you”语气稍弱，改为更贴合夏比罗自负口吻的“it was worth placing our hopes in you”。
 > 「それでこそショット殿をあてにしたかいも
 >  あるというものですな」
-“And that is exactly why it was worth placing our hopes in you, Lord Shot.”
+“Then we were right to place our hopes in you, Lord Shot.”
 
 @22820 Shot · ショット
 # 审校：全局：帝国軍 Imperial 大写统一

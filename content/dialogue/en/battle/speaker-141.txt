@@ -111,7 +111,7 @@
 @7160 Emperor Zuul · ズール皇帝
 # 触发：重伤（剩余 HP 不足 30%）（通用，4/4）
 > 「ぬうぅぅ許さん、許さんぞ!!」
-“Ngh, unforgivable, unforgivable!!”
+“Ngh, I will never forgive you, never!!”
 
 @7161 Emperor Zuul · ズール皇帝
 # 触发：中伤（剩余 HP 30–90%）（通用，1/7）
@@ -132,7 +132,7 @@
 @7164 Emperor Zuul · ズール皇帝
 # 触发：中伤（剩余 HP 30–90%）（通用，4/7）
 > 「おおぉっ!?」
-“Oooh?!”
+“Gwooh?!”
 
 @7165 Emperor Zuul · ズール皇帝
 # 触发：中伤（剩余 HP 30–90%）（通用，5/7）
@@ -198,7 +198,7 @@
 # 触发：弹药／EN 不足，无法反击（通用，1/1）
 # 审校：帝王腔
 > 「ばかな!? このワシがっ!」
-“Impossible?! Not I!”
+“Impossible?! How could I...!”
 
 @7177 Emperor Zuul · ズール皇帝
 # 触发：射程外，无法反击（通用，1/1）

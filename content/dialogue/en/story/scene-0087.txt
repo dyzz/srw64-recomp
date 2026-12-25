@@ -525,7 +525,7 @@ Our priority now is to crush these people!”
 
 @42181 Ple-Two · プルツー
 > 「くっ……またあいつか!」
-“Ngh... That guy again!”
+“Ngh... Him again!”
 
 @42182 Judau · ジュドー
 # 审校：全局：弯撇号／弯引号
@@ -552,11 +552,11 @@ Our priority now is to crush these people!”
 # 审校：全局：弯撇号／弯引号
 > 「そうだろ? お前は、
 >  長い眠りの間に
-“Am I wrong? During that long sleep, you were made into a puppet that does whatever others think.
+“Am I wrong? During that long sleep, you were made into a puppet
 ---
 >  他人の考えに従うようにつくられた
 >  人形だって、なぜ気づかないの!?」
-Why can’t you see that?!”
+that follows other people’s will. Why can’t you see that?!”
 
 @42187 Ple-Two · プルツー
 # 审校：全局：弯撇号／弯引号

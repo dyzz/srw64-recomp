@@ -571,11 +571,11 @@ Didn’t you hear what Captain Bright said?”
 ---
 >  少し調子に乗りすぎなの
 >  ではなくて? ハマーンのこともそうだけど
-aren’t you getting a little too full of yourself? That goes for the Haman thing too,
+aren’t you getting a little too full of yourself? It’s the same with the Haman thing.
 ---
 >  そういうのってね、いざという時に
 >  まわりの人間を殺すことになるのよ」
-but that kind of attitude gets the people around you killed when it counts.”
+When it counts, that kind of attitude gets the people around you killed.”
 
 @38429 Judau · ジュドー
 > 「なんでそうなるんだよ!?」
@@ -718,11 +718,11 @@ in Special Colonel Scirocco’s hands, and it seems they could not touch it.”
 @38448 Wahl · ワール
 > 「ガンダル殿、地球人勢力の
 >  調査報告以来、マーズに
-“Lord Gandal, since your report on the Earthling forces, you seem to have made no progress
+“Lord Gandal, since your report on the Earthling forces, you seem to have made no headway
 ---
 >  関しても、地球に関しても、
 >  成果があがっていないようだな」
-on either Mars or Earth.”
+against either Mars or Earth.”
 
 @38449 Gandal · ガンダル
 > 「ワール総司令官、地球人
@@ -740,7 +740,7 @@ I had been watching how things unfolded. I intend to begin the attack shortly.�
 @38450 Wahl · ワール
 > 「ガンダル殿、陛下はマーズを倒せぬ
 >  以上、地球攻略は
-“Lord Gandal, His Majesty says that since Mars cannot be defeated,
+“Lord Gandal, His Majesty says that if you cannot even defeat Mars,
 ---
 >  先遣艦隊には果たせぬであろうと
 >  おおせだ」
@@ -968,20 +968,20 @@ On the honor of the advance fleet’s commander, I will crush them all!”
 # 审校：全局：弯撇号／弯引号
 > 「キュベレイ……ハマーンかよ。
 >  頼むからファンネル使うときは
-“The Qubeley... so it’s Haman. Just please, when you use those Funnels,
+“The Qubeley... So it’s Haman. Come on, when you use your Funnels,
 ---
 >  ちゃんと狙ってくれよな。
 >  後ろから撃たれるのは、ごめんだぜ」
-aim properly, all right? I don’t want to get shot in the back.”
+at least aim properly. I don’t wanna get shot in the back.”
 
 @38481 Haman · ハマーン
 # 审校：たのもしい 误作 admirable，句子生硬
 > 「フッ、そんなことはせんよ、少年。
 >  よけいなことを気にしている
-“Hmph, I would do no such thing, boy. Though if you can spare the attention
+“Heh, I would do no such thing, boy. Still, it’s reassuring that you can spare
 ---
 >  余裕があるのは、たのもしいがな」
-to worry about trifles like that, I find it reassuring.”
+the attention to worry about trifles.”
 
 @38482 Koji · 甲児
 > 「ちっ」
@@ -1026,10 +1026,10 @@ Was he brainwashed after all?!”
 # 审校：全局：弯撇号／弯引号
 > 「あれは……グレンダイザー。
 >  ガンダル司令のいっていたことは
-“That’s... Grendizer. What Commander Gandal said
+“That’s... Grendizer. So what Commander Gandal said was
 ---
 >  本当だった………」
-was true...”
+true...”
 
 @38490 Maria · マリア
 > 「……兄さん」
@@ -1185,11 +1185,11 @@ What’s happened to me...?!”
 # 审校：L2 与 L22 是同一句日文，译文应保持一致；L22 已用 “stole”，L2 也改为 “stole” 以统一。
 > 「……ああ……そうか、俺は
 >  ズール皇帝に過去を奪われたのだ
-“...Ah... I see. Emperor Zuul stole my past from me.
+“...Yeah... I see. Emperor Zuul stole my past from me.
 ---
 >  そして俺は、ズールの意のままに
 >  戦う男にされてしまった……」
-And he turned me into a man who fights only as Zuul wills...”
+And he turned me into a man who fights at Zuul’s command...”
 
 @38518 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
@@ -1294,11 +1294,11 @@ What’s happened to me...?!”
 # 审校：L22 与 L2 是同一句日文，译文应保持一致；L2 已用 “stole”，L22 也改为 “stole” 以统一。
 > 「……ああ……そうか、俺は
 >  ズール皇帝に過去を奪われたのだ
-“...Ah... I see. Emperor Zuul stole my past from me.
+“...Yeah... I see. Emperor Zuul stole my past from me.
 ---
 >  そして俺は、ズールの意のままに
 >  戦う男にされてしまった……」
-And he turned me into a man who fights only as Zuul wills...”
+And he turned me into a man who fights at Zuul’s command...”
 
 @38538 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
@@ -1322,7 +1322,7 @@ And he turned me into a man who fights only as Zuul wills...”
 
 @38542 Marg · マーグ
 > 「うわあぁぁぁぁぁーっ!?」
-“Waaaaaaah?!”
+“Waaaaaaaah?!”
 
 @38543 Roze · ロゼ
 > 「くっ……ばかな……」
@@ -1347,7 +1347,7 @@ And he turned me into a man who fights only as Zuul wills...”
 ---
 >  ズールと同じわけではない。
 >  俺はそう信じて……しん……じて………」
-is like Zuul. I believed that... I belie...ved...”
+is like Zuul. I believe that... I be...lieve...”
 
 @38548 Takeru · タケル
 > 「兄さん……?
@@ -1414,11 +1414,11 @@ What’s happened to me...?!”
 @38560 Marg · マーグ
 > 「……ああ……そうか、俺は
 >  ズール皇帝に過去を奪われたのだ
-“...Ah... I see. Emperor Zuul took my past from me.
+“...Yeah... I see. Emperor Zuul stole my past from me.
 ---
 >  そして俺は、ズールの意のままに
 >  戦う男にされてしまった……」
-And he turned me into a man who fights only as Zuul wills it...”
+And he turned me into a man who fights at Zuul’s command...”
 
 @38561 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
@@ -1428,7 +1428,7 @@ And he turned me into a man who fights only as Zuul wills it...”
 
 @38562 Marg · マーグ
 > 「ああ……わかったよマーズ」
-“Right... All right, Mars.”
+“Yeah... All right, Mars.”
 
 @38563 Marg · マーグ
 > 「く…………」
@@ -1504,11 +1504,11 @@ What’s happened to me...?!”
 @38577 Marg · マーグ
 > 「……ああ……そうか、俺は
 >  ズール皇帝に過去を奪われたのだ
-“...Yeah... I see. Emperor Zuul took my past from me.
+“...Yeah... I see. Emperor Zuul stole my past from me.
 ---
 >  そして俺は、ズールの意のままに
 >  戦う男にされてしまった……」
-And I was made into a man who fights just as Zuul wills it...”
+And he turned me into a man who fights at Zuul’s command...”
 
 @38578 Takeru · タケル
 > 「兄さん!」
@@ -1658,7 +1658,7 @@ I thought I’d never see you again.”
 # 审校：全局：弯撇号／弯引号
 > 「僕もだよナイーダ。よく生きていて
 >  くれた。君はフリード星の首都が
-“So did I, Naida. I’m glad you survived. I thought you had died when the Fleed
+“So did I, Naida. I’m so glad you’re alive. I thought you’d died when the Fleed
 ---
 >  総攻撃を受けた時に、死んで
 >  しまったと思っていたんだ。しかし……
@@ -1684,7 +1684,7 @@ thank goodness. Naida, you don’t belong over there. Come over to our side.”
 @38606 Gandal · ガンダル
 > 「く、くそう……
 >  もう一歩のところで……おのれぇっ!!」
-“D-damn it... Just one more step... Curse you!!”
+“D-damn it... I was so close... Curse you!!”
 
 @38607 Gandal · ガンダル
 # 审校：“做个了断”与原意“这次是最后”不符
@@ -1699,7 +1699,7 @@ This time you’re finished!”
 # 审校：全局：弯撇号／弯引号
 > 「ガンダル! 貴様は絶対に
 >  許さんぞ!」
-“Gandal! I’ll make you pay for this!”
+“Gandal! I’ll never let you get away with this!”
 
 @38609 Marg · マーグ
 > 「死ね、マーズ!!」
@@ -1824,7 +1824,7 @@ I cannot allow this! I must go down to Earth!”
 
 @38626 Scirocco · シロッコ
 > 「しかし……」
-“But...”
+“However...”
 
 @38627 Dermail · デルマイユ
 # 审校：全局：弯撇号／弯引号
@@ -1849,22 +1849,22 @@ full-scale invasion is yet to come.”
 # 审校：全局：弯撇号／弯引号
 > 「だが、そのおかげで財団は
 >  トレーズ派の方を頼りに
-“But thanks to that, the Foundation has begun to rely on the Treize faction!
+“But because of it, the Foundation has begun leaning on the Treize faction!
 ---
 >  しはじめておる! いいかシロッコ。
 >  ワシが財団を抑えている間に
-Listen, Scirocco. While I hold the Foundation in check,
+Listen, Scirocco. While I hold the Foundation in check, wipe out
 ---
 >  トレーズ派の連中を
 >  一掃してしまえ! ビルゴⅡがあれば
-wipe out the Treize faction! With the Virgo II,
+the Treize faction! Did you not say it was possible with the Virgo II?!
 ---
 >  可能だといったではないか!
 >  それとも貴様ごときでは
-you said it could be done! Or are you telling me someone like you
+Or is it beyond the likes of you
 ---
 >  やはり無理だというのか!?」
-can’t manage it after all?!”
+after all?!”
 
 @38630 Scirocco · シロッコ
 # 审校：补全整条台词的外层引号
@@ -1917,11 +1917,11 @@ serves no purpose. Simply remove the shuttle from the MDs’ identification code
 # 审校：全局：弯撇号／弯引号
 > 「まもなく大気圏突入ですな。
 >  しかしデルマイユ公、シロッコ特佐は
-“We’ll be entering the atmosphere soon. But Duke Dermail,
+“We’ll be entering the atmosphere shortly. But Duke Dermail, shouldn’t you
 ---
 >  あまり信用せぬほうが
 >  よろしいのではありませんか?」
-might it not be wise to be wary of Special Colonel Scirocco?”
+be a little less trusting of Special Colonel Scirocco?”
 
 @38636 Dermail · デルマイユ
 # 审校：全局：弯撇号／弯引号
@@ -1952,11 +1952,11 @@ we will have no need for human soldiers.”
 @38640 Specials · スペシャルズ
 > 「トレーズ派の
 >  パトロール部隊1個小隊です
-“A platoon of Treize faction patrol units is
+“A Treize-faction patrol, one platoon.
 ---
 >  接近してきます。
 >  MDを起動させますか?」
-approaching. Shall we activate the MDs?”
+Closing in. Shall we activate the MDs?”
 
 @38641 Tubarov · ツバロフ
 > 「ビルゴⅡだったな?
@@ -2046,7 +2046,7 @@ Rather odd, for an accident.”
 # 审校：全局：弯撇号／弯引号
 > 「なるほど……パプティマス・シロッコか。
 >  ……無茶をする」
-“I see... Paptimus Scirocco. ...A rash move.”
+“I see... Paptimus Scirocco. ...How reckless.”
 
 @38653 Lady · レディ
 # 审校：全局：弯撇号／弯引号
@@ -2163,25 +2163,25 @@ are those bastards gonna show up?!”
 # 审校：精读：去破折号
 > 「レインさん、マーグは、
 >  兄さんは大丈夫ですか!?」
-“Rain, how is Marg, my brother?! Is he all right?!”
+“Rain, is Marg... is my brother all right?!”
 
 @38668 Rain · レイン
 # 审校：全局：弯撇号／弯引号
 > 「命に別状はないわ。ただ、かなりの
 >  重傷よ。早くちゃんとした施設に
-“His life isn’t in danger. But the wounds are severe. It’d be best to get him
+“His life isn’t in danger, but he’s badly hurt. We should get him to a proper facility
 ---
 >  預けた方がいいわね。このまま
 >  同行させるのは危ないわよ」
-to a proper facility soon. It’s dangerous to keep bringing him along like this.”
+as soon as possible. Taking him along with us is too risky.”
 
 @38669 Takeru · タケル
 > 「そうですか……いまは大丈夫ですか?」
-“I see... Is he all right for now?”
+“I see... Can I see him now?”
 
 @38670 Rain · レイン
 > 「ええ、ハサン先生がいるわ。どうぞ」
-“Yes, Doctor Hasan is with him. Go on in.”
+“Yes, Dr. Hasan is with him. Go ahead.”
 
 @38671 Hasan · ハサン
 # 审校：全局：弯撇号／弯引号
@@ -2219,7 +2219,7 @@ to a proper facility soon. It’s dangerous to keep bringing him along like this
 
 @38678 Takeru · タケル
 > 「なんだって!? でもあの女は……」
-“What?! But that woman is...”
+“What?! But that woman...”
 
 @38679 Marg · マーグ
 # 审校：star 应为 planet
@@ -2246,7 +2246,7 @@ is like Zuul. I believe that.”
 @38682 Takeru · タケル
 # 审校：“想办法试试的”啰嗦
 > 「わかったよ、兄さん。なんとかやってみる」
-“I understand, brother. I’ll see what I can do.”
+“All right, brother. I’ll see what I can do.”
 
 @38683 Marg · マーグ
 > 「ああ……頼む……」
@@ -2259,7 +2259,7 @@ is like Zuul. I believe that.”
 @38685 Hasan · ハサン
 > 「眠ったようだな。
 >  心も体も休息を求めているんだ
-“He seems to have fallen asleep. His mind and body are asking for rest.
+“He’s fallen asleep. His body and mind both need rest.
 ---
 >  今日はこのくらいにしておきなさい」
 That’s enough for today.”
@@ -2272,25 +2272,25 @@ That’s enough for today.”
 # 审校：精读：去破折号
 > 「レインさん、マーグは、
 >  兄さんは大丈夫ですか!?」
-“Rain, how is Marg, my brother?! Is he all right?!”
+“Rain, is Marg... is my brother all right?!”
 
 @38688 Rain · レイン
 # 审校：全局：弯撇号／弯引号
 > 「命に別状はないわ。ただ、かなりの
 >  重傷よ。早くちゃんとした施設に
-“His life isn’t in danger. But the wounds are severe. It’d be best to get him
+“His life isn’t in danger, but he’s badly hurt. We should get him to a proper facility
 ---
 >  預けた方がいいわね。このまま
 >  同行させるのは危ないわよ」
-to a proper facility soon. It’s dangerous to keep bringing him along like this.”
+as soon as possible. Taking him along with us is too risky.”
 
 @38689 Takeru · タケル
 > 「そうですか……いまは大丈夫ですか?」
-“I see... Is he all right for now?”
+“I see... Can I see him now?”
 
 @38690 Rain · レイン
 > 「ええ、ハサン先生がいるわ。どうぞ」
-“Yes, Doctor Hasan is with him. Go on in.”
+“Yes, Dr. Hasan is with him. Go ahead.”
 
 @38691 Hasan · ハサン
 # 审校：全局：弯撇号／弯引号
@@ -2332,7 +2332,7 @@ Otherwise, this will just keep happening over and over.”
 # 审校：“祖鲁我们一定会打倒给你看”语序别扭
 > 「……わかったよ、兄さん。
 >  ズールは俺たちが必ず倒してみせる」
-“...I understand, brother. We’ll bring Zuul down. I promise.”
+“...All right, brother. We’ll take Zuul down, I promise.”
 
 @38697 Marg · マーグ
 # 审校：全局：弯撇号／弯引号
@@ -2350,13 +2350,13 @@ Otherwise, this will just keep happening over and over.”
 
 @38700 Takeru · タケル
 > 「わかってるよ! わかってるけど……」
-“I know! I know, but still...”
+“I know! I know, but...”
 
 @38701 Anna · アンナ
 # 审校：will surely be sad 生硬
 > 「でも、あなたがそれでは
 >  きっとマーグさんは悲しむわ」
-“But seeing you like this would make Marg sad, I’m sure.”
+“But I’m sure Marg would be sad to see you like this.”
 
 @38702 Takeru · タケル
 > 「アンナ……?」
@@ -2366,15 +2366,15 @@ Otherwise, this will just keep happening over and over.”
 # 审校：全局：弯撇号／弯引号
 > 「だって、マーグさんの体はなくなって
 >  しまっても、きっと心はあなたの中に
-“Because even if Marg’s body is gone, his heart surely lives on
+“Because even if Marg’s body is gone, I know his heart lives on inside you.
 ---
 >  生きているもの。生まれた時に
 >  2つに分かれてしまった命が、また
-inside you. The life that was split in two when you were born has become
+The life that was split in two when you were born has become one again
 ---
 >  あなたの中で1つになったんだって、
 >  私、そう思う」
-one again inside you. That’s what I believe.”
+inside you. That’s what I believe.”
 
 @38704 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
@@ -2385,10 +2385,10 @@ one again inside you. That’s what I believe.”
 # 审校：全局：弯撇号／弯引号
 > 「さっすがアンナ、いいこというじゃない。
 >  そうよ、タケル。だから、これからはもっと
-“That’s our Anna, what a nice thing to say. That’s right, Takeru. So from now on, you’ve got to
+“That’s our Anna, always saying the right thing. That’s right, Takeru. So from now on, you’ve got to
 ---
 >  がんばらなくっちゃね」
-work even harder.”
+try even harder.”
 
 @38706 Mika · ミカ
 > 「……でも、あの人どうするのかしら……」
@@ -2396,11 +2396,11 @@ work even harder.”
 
 @38707 Takeru · タケル
 > 「あの人?」
-“She?”
+“Her?”
 
 @38708 Mika · ミカ
 > 「あのロゼって女の人」
-“That Roze woman.”
+“That woman, Roze.”
 
 @38709 Takeru · タケル
 > 「……どうだっていいさ。あいつはマーグを
@@ -2410,11 +2410,11 @@ work even harder.”
 @38710 Mika · ミカ
 > 「うん……でもなんだかあの人、
 >  苦しそうな気がしたから
-“Yeah... but somehow she seemed to be suffering,
+“Yeah... but somehow she seemed to be in pain,
 ---
 >  自分の言葉を自分に
 >  いい聞かせているような気がして……」
-like she was trying to convince herself with her own words...”
+like she was saying those things just to convince herself...”
 
 @38711 Takeru · タケル
 > 「…………」
@@ -2431,13 +2431,13 @@ like she was trying to convince herself with her own words...”
 
 @38714 Takeru · タケル
 > 「わかってるよ! わかってるけど……」
-“I know! I know, but still...”
+“I know! I know, but...”
 
 @38715 Anna · アンナ
 # 审校：will surely be sad 生硬
 > 「でも、あなたがそれでは
 >  きっとマーグさんは悲しむわ」
-“But seeing you like this would make Marg sad, I’m sure.”
+“But I’m sure Marg would be sad to see you like this.”
 
 @38716 Takeru · タケル
 > 「アンナ……?」
@@ -2447,15 +2447,15 @@ like she was trying to convince herself with her own words...”
 # 审校：全局：弯撇号／弯引号
 > 「だって、マーグさんの体はなくなって
 >  しまっても、きっと心はあなたの中に
-“Because even if Marg’s body is gone, his heart surely lives on
+“Because even if Marg’s body is gone, I know his heart lives on inside you.
 ---
 >  生きているもの。生まれた時に
 >  2つに分かれてしまった命が、また
-inside you. The life that was split in two when you were born has become
+The life that was split in two when you were born has become one again
 ---
 >  あなたの中で1つになったんだって、
 >  私、そう思う」
-one again inside you. That’s what I believe.”
+inside you. That’s what I believe.”
 
 @38718 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
@@ -2466,10 +2466,10 @@ one again inside you. That’s what I believe.”
 # 审校：全局：弯撇号／弯引号
 > 「さっすがアンナ、いいこというじゃない。
 >  そうよ、タケル。だから、これからはもっと
-“That’s our Anna, what a nice thing to say. That’s right, Takeru. So from now on, you’ve got to
+“That’s our Anna, always saying the right thing. That’s right, Takeru. So from now on, you’ve got to
 ---
 >  がんばらなくっちゃいけないんだから」
-work even harder.”
+try even harder.”
 
 @38720 Takeru · タケル
 # 审校：“然后，一定要守住”接不上
@@ -2514,49 +2514,49 @@ tell me what happened after the Galactic Empire invaded?”
 # 审校：ええ 译作“好”不对，“豚鼠”不口语
 > 「ええ……まさに地獄としかいいようが
 >  ありませんでした
-“Yes... it was nothing short of hell.
+“Yes... there’s no other word for it but hell.
 ---
 >  わずかに生き残った人々に
 >  残された道は、強制労働と
-The only paths left to the few survivors were forced labor or
+The few who survived were left with nothing but forced labor, or
 ---
 >  実験用のモルモット。そして……
 >  やがて訪れる絶望への死
-being guinea pigs for experiments. And then... death in despair, sooner or later.
+serving as guinea pigs for experiments. And then... death in despair, sooner or later.
 ---
 >  私たちは何度も脱出を試みて
 >  そのつど捕まった……」
-We tried to escape many times, and each time we were caught...”
+We tried to escape again and again, and each time we were caught...”
 
 @38726 Hikaru · ひかる
 > 「まぁ、なんてひどい……」
-“My, how terrible...”
+“Oh, how terrible...”
 
 @38727 Koji · 甲児
 # 审校：what a thing to do 生硬
 > 「オレたちが負けたら
 >  地球人もそうなるってことか
-“So if we lose, Earthlings will end up the same way.
+“So if we lose, that’s what happens to Earthlings too, huh.
 ---
 >  くそっ、銀河帝国め
 >  なんてことをしやがるッ!」
-Damn it, how could the Galactic Empire do something like that?!”
+Damn that Galactic Empire, how could they?!”
 
 @38728 Daisuke · 大介
 # 审校：全局：弯撇号／弯引号
 > 「ナイーダ……大丈夫だ。ここにいる
 >  人たちはみんないい人たちばかりだ
-“Naida... it’s all right. Everyone here is kind.
+“Naida... it’s all right. Everyone here is a good person.
 ---
 >  君の傷ついた心もやがていやされ、
 >  昔の君に戻ることができるよ」
-In time your wounded heart will heal, and you’ll be yourself again.”
+In time your wounded heart will heal, and you’ll be your old self again.”
 
 @38729 Banjo · 万丈
 # 审校：全局：弯撇号／弯引号
 > 「その通り。君さえよければ
 >  いつまでだっていてくれていい
-“Exactly. If you’d like, you’re welcome to stay as long as you want.
+“Exactly. If you’d like, you can stay as long as you want.
 ---
 >  きれいな女性は大歓迎だ」
 Beautiful women are always welcome.”
@@ -2573,10 +2573,10 @@ Beautiful women are always welcome.”
 # 审校：全局：弯撇号／弯引号
 > (デューク……あなたが好きだったのよ……
 >  片時も
-(Duke... I loved you... I couldn’t
+(Duke... I loved you... so much I couldn’t forget you for even a moment.
 ---
 >  忘れられなかったくらいなのに……)
-forget you even for a moment...)
+And yet...)
 
 @38733 Ark · アーク（按段落 3DD1）
 # 审校：全局：弯撇号／弯引号
@@ -2660,7 +2660,7 @@ Holding the moon should put them at an advantage, and yet...”
 I don’t know how many fleets are coming, but the fewer places
 ---
 >  少ない方が有利だ」
-we have to defend, the better.”
+there are to defend, the better.”
 
 @38745 Show · ショウ
 # 审校：全局：Dr. Hasan／Barge 拼写统一

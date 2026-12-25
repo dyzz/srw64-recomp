@@ -53,7 +53,7 @@
 # 审校：全局机械统一（引号／撇号／?!／啧／诱饵／奥拉力）
 # 检查提示：未用必用译名：マリアルイゼ→Maria Louise
 > 「マ、マリアルイゼ様……」
-“L-lady Maria Louise...”
+“L-Lady Maria Louise...”
 
 @12909 George · ジョルジュ
 # 触发：重伤（剩余 HP 不足 30%）（通用，1/5）
@@ -205,7 +205,7 @@
 @17245 George · ジョルジュ
 # 触发：使用〈シュバリエサーベル〉（低优先，可能被通用台词顶掉）
 > 「この剣が受けられますか!?」
-“Can you take this sword?!”
+“Can you withstand this blade?!”
 
 @17246 George · ジョルジュ
 # 触发：使用〈ローゼスビット〉
@@ -333,26 +333,26 @@
 # 审校：全局机械统一（引号／撇号／?!／啧／诱饵／奥拉力）
 > 「くっ……しかし私は負けない!
 >  ゆくぞガンダムロォォォズ!」
-“Ngh... but I won’t lose! Here I go, Gundam Rose!”
+“Ngh... but I won’t lose! Let’s go, Gundam Rose!”
 
 @17267 George · ジョルジュ
 # 触发：重伤（剩余 HP 不足 30%），乘坐〈ガンダムローズS〉
 # 审校：全局机械统一（引号／撇号／?!／啧／诱饵／奥拉力）
 > 「くっ……しかし私は負けない!
 >  ゆくぞガンダムロォォォズ!」
-“Ngh... but I won’t lose! Here I go, Gundam Rose!”
+“Ngh... but I won’t lose! Let’s go, Gundam Rose!”
 
 @17268 George · ジョルジュ
 # 触发：中伤（剩余 HP 30–90%），乘坐〈ガンダムローズ〉
 # 审校：全局机械统一（引号／撇号／?!／啧／诱饵／奥拉力）
 > 「ガ、ガンダムローズが……」
-“G-gundam Rose is...”
+“G-Gundam Rose is...”
 
 @17269 George · ジョルジュ
 # 触发：中伤（剩余 HP 30–90%），乘坐〈ガンダムローズS〉
 # 审校：全局机械统一（引号／撇号／?!／啧／诱饵／奥拉力）
 > 「ガ、ガンダムローズが……」
-“G-gundam Rose is...”
+“G-Gundam Rose is...”
 
 @17270 George · ジョルジュ
 # 触发：攻击无效（护罩／装甲），乘坐〈ガンダムローズ〉

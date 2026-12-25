@@ -72,11 +72,11 @@ to survive but to side with the Empire. That’s what Earth has really become.�
 ---
 >  許せないのは、そういう人たちを
 >  利用する帝国だし、
-What I can’t forgive is the Empire for using people like that,
+It’s the Empire I can’t forgive, for using people like that,
 ---
 >  自分たちのことしか考えない
 >  ロームフェラだわ」
-and Romefeller for only thinking about themselves.”
+and Romefeller, for only thinking about themselves.”
 
 @21356 David · デビッド
 # 审校：全局：弯撇号／弯引号
@@ -89,15 +89,15 @@ and Romefeller for only thinking about themselves.”
 # 检查提示：未用必用译名：聖女隊→Saints
 > 「よ、あんたら聞いたかい? なんでもいま
 >  北米あたりじゃ今度のレジスタンス
-“Hey, you guys hear? Word is that up in North America, protesting the latest Resistance
+“Hey, you guys hear? Word is there’s a group up in North America called the ‘Saints of Cusco,’
 ---
 >  掃討作戦に反発して、
 >  “クスコの聖女隊”ってのが
-sweep, a group called the ‘Saints of Cusco’
+running an anti-war campaign to protest
 ---
 >  不戦運動をしてるんだってさ。
 >  よく殺されないもんだよな」
-is running an anti-war campaign. Amazing they haven’t been killed yet.”
+this latest Resistance sweep. Amazing they haven’t been killed yet.”
 
 @21358 Anna · アンナ
 > 「すごいわ、噂は本当だったのね」
@@ -259,11 +259,11 @@ so I let him go and find out.”
 # 检查提示：未用必用译名：アイナ・サハリン→Aina Sakhalin
 > (ん……? 中に写真が入ってたのか
 >  男と一緒の写真!?
-(Hm...? There was a photo inside? A photo of her with a man?!
+(Hm...? There’s a photo inside? She’s with a man?!
 ---
 >  アイナ・サハリン……恋人がいたのか。
 >  ……いたって……おかしくないよな)
-Aina Sakhalin... so she had a lover. ...Well... that’s not... strange, I guess.)
+Aina Sakhalin... so she has a lover. ...Not that... there’s anything strange about that.)
 
 @21385 Quatre · カトル
 # 审校：全局：弯撇号／弯引号
@@ -312,7 +312,7 @@ All right, men, get to it!”
 # 审校：全局：弯撇号／弯引号
 > 「各地のレジスタンスをほぼ掃討した
 >  ことで帝国の動きが活発になって
-“With the resistance nearly wiped out everywhere, the Empire has
+“With the Resistance nearly wiped out everywhere, the Empire has
 ---
 >  きています。今回の作戦での
 >  貢献があったとして、スペシャルズは
@@ -514,7 +514,7 @@ don’t you?”
 @21422 Noin · ノイン
 > 「レジスタンスの破壊工作と
 >  思われます!」
-“It appears to be sabotage by the resistance!”
+“It appears to be sabotage by the Resistance!”
 
 @21423 Bask · バスク
 > 「なんだと!? ならば貴様はこんな
@@ -610,12 +610,12 @@ We’ll hit the enemy base too!”
 @21440 Wufei · 五飛
 # 审校：全局：弯撇号／弯引号
 > 「レジスタンスか……あとはまかせるとしよう」
-“The resistance... I’ll leave the rest to them.”
+“The Resistance... I’ll leave the rest to them.”
 
 @21441 Bask · バスク
 > 「ばかな! トレーズなどにまかせておくから
 >  こんなことになったのだ。迎撃せい!!」
-“Impossible! This is what comes of leaving things to the likes of Treize. Intercept them!!”
+“Ridiculous! This is what comes of leaving things to the likes of Treize. Intercept them!!”
 
 @21442 Noin · ノイン
 # 审校：全局：弯撇号／弯引号
@@ -649,7 +649,7 @@ We’ll hit the enemy base too!”
 # 审校：全局：弯撇号／弯引号
 > 「ムダに戦艦を失うよりは、ご退場
 >  願った方がよかろう?」
-“Better to make your exit than lose a battleship for nothing, wouldn’t you say?”
+“Better to have him bow out than lose a battleship for nothing, wouldn’t you say?”
 
 @21448 Lila · ライラ
 # 审校：全局：弯撇号／弯引号
@@ -725,7 +725,7 @@ can do.”
 # 审校：全局：弯撇号／弯引号
 > 「ムダに戦艦を失うよりは、ご退場
 >  願った方がよかろう?」
-“Better to make your exit than lose a battleship for nothing, wouldn’t you say?”
+“Better to have him bow out than lose a battleship for nothing, wouldn’t you say?”
 
 @21461 Lila · ライラ
 # 审校：全局：弯撇号／弯引号
@@ -755,7 +755,7 @@ can do.”
 @21465 Jerid · ジェリド
 # 审校：全局：弯撇号／弯引号
 > 「カミーユ、今度こそ仕留めてやる!」
-“Kamille, this time I’ll finish you off!”
+“Kamille, this time I’ll finish you for sure!”
 
 @21466 Kamille · カミーユ
 # 审校：全局：弯撇号／弯引号
@@ -791,7 +791,7 @@ What should we do?”
 # 审校：全局：弯撇号／弯引号
 > 「このまま去るわけにはいかないでしょう。
 >  レジスタンスの迎撃に加わります」
-“We can hardly leave now. I will join in intercepting the resistance.”
+“We can hardly leave now. I will join in intercepting the Resistance.”
 
 @21472 Specials · スペシャルズ
 > 「よろしいのですか? ミノフスキークラフト
@@ -1201,11 +1201,11 @@ why have you left her alone until now?! Capture her at once!”
 # 审校：全局：弯撇号／弯引号
 > 「先のレジスタンス掃討作戦の際
 >  もれるはずのない極秘情報が
-“During the recent resistance sweep, top-secret information that should never
+“During the recent Resistance sweep, top-secret information that should never
 ---
 >  奴らに入手された。そのためレジスタ
 >  ンスどもの重要人物を捕らえる
-have leaked fell into their hands. As a result, we failed to capture the resistance’s
+have leaked fell into their hands. As a result, we failed to capture the Resistance’s
 ---
 >  ことができなかった上に、奴らの中で
 >  もっとも戦闘力の高い部隊を
@@ -1448,7 +1448,7 @@ came together.”
 @21580 Aina · アイナ
 > 「ええ。シロー……どうして、私に恋人
 >  がいると、思ったのですか?」
-“Yes. Shiro... Why did you think I had a lover?”
+“I did. Shiro... What made you think I had one?”
 
 @21581 Shiro · シロー
 > 「いや……あの時計に入っている

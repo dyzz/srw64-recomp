@@ -134,7 +134,7 @@ the professor and that case.”
 # 审校：全局：弯撇号／弯引号
 > 「ほう? まだ逃げようというのですか。
 >  わたしはそのケースだけでも
-“Oh? Still trying to run? I’d be perfectly happy
+“Oh? Still trying to run, are you? Though I’d be quite satisfied
 ---
 >  手に入ればいいのですがねぇ」
 with just that case, you know.”
@@ -154,7 +154,7 @@ with just that case, you know.”
 
 @20834 Q Boss · Qボス
 > 「な、なんだ!?」
-“W-What?!”
+“W-what is this?!”
 
 @20835 Daisaku · 大作
 > 「銀鈴さんたちは、そのまま
@@ -338,7 +338,7 @@ Did Ginrei and the others reach you safely?”
 “Yes. We’ve learned that the Empire has launched a large-scale
 ---
 >  という情報を入手したのだ」
-operation to wipe out the resistance.”
+operation to wipe out the Resistance.”
 
 @20865 Quattro · クワトロ
 # 审校：全局：弯撇号／弯引号
@@ -368,7 +368,7 @@ with some rather special abilities.”
 # 审校：全局：弯撇号／弯引号
 > 「世界各地でレジスタンスの拠点
 >  と思われる地域に一斉に攻撃
-“Attacks will be launched simultaneously on suspected resistance
+“Attacks will be launched simultaneously on suspected Resistance
 ---
 >  が行われる。残念だが警告は、
 >  もう間にあわないだろう。君たちの

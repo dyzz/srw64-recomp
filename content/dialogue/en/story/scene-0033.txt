@@ -249,17 +249,17 @@ with Banjo and the other Aura Ship.”
 # 审校：全局机械：破折号→省略号/Foundation/撇号/Ciela
 > 「新ゲッターの訓練ですよ。
 >  それより紹介します、車弁慶です」
-“I’ve been training with the new Getter. More importantly, let me introduce you. This is Benkei Kuruma.”
+“Training with the new Getter. Anyway, let me introduce someone. This is Benkei Kuruma.”
 
 @23993 Benkei · ベンケイ
 # 审校：全局：弯撇号／弯引号
 > 「よろしく頼んます。
 >  よぉ、それよりも少し休ませてくれよ
-“Nice to meet ya. Hey, more importantly, let me rest a bit.
+“Nice to meet ya. Now how about lettin’ me take a breather?
 ---
 >  もう腹がへって
 >  これ以上は動けないぜ」
-I’m so hungry I can’t move another inch.”
+I’m starving and I can’t move another inch.”
 
 @23994 Hayato · ハヤト
 # 审校：In exchange 直译
@@ -286,7 +286,7 @@ But it’s back to special training this afternoon.”
 ---
 >  技も覚えさせなきゃならないし、
 >  つきあうこっちも大変ですよ」
-We’ve got to teach him the moves too. It’s rough on us, keeping up with him.”
+We’ve got to teach him the moves, and that’s tough on us too.”
 
 @23998 Koji · 甲児
 # 审校：全局：弯撇号／弯引号
@@ -320,13 +320,13 @@ lend a hand with the special training too.”
 # 审校：全局：弯撇号／弯引号
 > 「最初の頃は、甲児くんもちゃんと
 >  マジンガーを動かせなかったものね」
-“When you started out, you couldn’t even move Mazinger properly either, Koji.”
+“At first, you couldn’t pilot Mazinger properly either, Koji.”
 
 @24002 Koji · 甲児
 # 审校：unnecessary stuff 直译
 > 「なんだよ、よけいなこというなよ、
 >  さやかさん」
-“Hey, nobody asked you, Sayaka.”
+“Hey, you didn’t need to bring that up, Sayaka.”
 
 @24003 Ryoma · リョウ
 > 「ははははっ。じゃ甲児くん、
@@ -351,7 +351,7 @@ or Karaba anymore, are we?”
 @24005 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
 > 「そうなるな」
-“That’s right.”
+“I suppose not.”
 
 @24006 Roux · ルー
 # 审校：全局：弯撇号／弯引号
@@ -365,7 +365,7 @@ or Karaba anymore, are we?”
 @24008 Roux · ルー
 # 审校：全局：弯撇号／弯引号
 > 「あたしたちの部隊の名前ですよ」
-“Our unit’s name, of course.”
+“For our unit, of course.”
 
 @24009 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
@@ -374,7 +374,7 @@ or Karaba anymore, are we?”
 
 @24010 Roux · ルー
 > 「えーっ」
-“Whaaat?”
+“Aww!”
 
 @24011 Amuro · アムロ
 > 「いいじゃないかブライト。士気が
@@ -398,7 +398,7 @@ we need to make our presence known to the whole world.”
 @24014 Roux · ルー
 > 「ってわけで、あたしたちの部隊の
 >  名前を決めたいと思うんだけど」
-“So, I’d like us to come up with a name for our unit.”
+“So, let’s come up with a name for our unit.”
 
 @24015 Koji · 甲児
 # 审校：全局：弯撇号／弯引号
@@ -432,7 +432,7 @@ we need to make our presence known to the whole world.”
 @24021 Tetsuya · 鉄也
 # 审校：全局：弯撇号／弯引号
 > 「みんな、バカはほっとこうぜ」
-“Everyone, let’s just ignore the idiot.”
+“Let’s just ignore the idiot, everyone.”
 
 @24022 Shinobu · 忍
 > 「そうだな……獣戦機隊はどうだ」
@@ -525,7 +525,7 @@ We’ve got to get ready to head into space, you know.”
 @24038 Beltorchika · ベルトーチカ
 # 审校：全局：弯撇号／弯引号
 > 「ねぇアムロ、何かいい名前はないの?」
-“Hey, Amuro, can’t you think of a good name?”
+“Hey, Amuro, got any good names?”
 
 @24039 Amuro · アムロ
 # 审校：用户确认：直引号→弯引号
@@ -540,7 +540,7 @@ We’ve got to get ready to head into space, you know.”
 @24041 Roux · ルー
 # 审校：全局：弯撇号／弯引号
 > 「音は悪くないと思うんですけど……」
-“It sounds nice, I think, but...”
+“It doesn’t sound bad, I suppose...”
 
 @24042 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
@@ -589,7 +589,7 @@ It’s the title of a poem I heard a long time ago.”
 # 审校：全局：弯撇号／弯引号
 > 「へぇ、マーチウィンドか。
 >  いいんじゃないか? 俺はそれでいいぜ」
-“Oh, March Wind, huh? That’s not bad. I’m fine with it.”
+“March Wind, huh? Not bad. Works for me.”
 
 @24049 Manami · マナミ（按段落 3DD4）
 # 审校：全局：弯撇号／弯引号
@@ -607,24 +607,24 @@ It’s the title of a poem I heard a long time ago.”
 # 审校：全局：弯撇号／弯引号
 > 「マーチウィンドか……
 >  私は気に入らないな、そういうのは」
-“March Wind, huh... I don’t care for names like that.”
+“March Wind, huh... I don’t care for that sort of thing.”
 
 @24052 Brad · ブラッド（按段落 3DD3）
 # 审校：全局：弯撇号／弯引号
 > 「マーチウィンドだぁ?
 >  俺はヤダぜ、そんなの」
-“March Wind? No way, I don’t want that.”
+“March Wind? No way, not that.”
 
 @24053 Manami · マナミ（按段落 3DD4）
 # 审校：全局：弯撇号／弯引号
 > 「マーチウィンド? うーん、
 >  もう少し別の名称がいいわね」
-“March Wind? Hmm, I’d prefer something else.”
+“March Wind? Hmm, I’d prefer a different name.”
 
 @24054 Amuro · アムロ
 > 「なら、君は
 >  どんな呼び名がいいんだい?」
-“Then what kind of name would you like?”
+“Then what would you like to call it?”
 
 @24055 Ark · アーク（按段落 3DD1）
 > 「そうですね……{HeroMech}なんて
@@ -634,7 +634,7 @@ It’s the title of a poem I heard a long time ago.”
 @24056 Selain · セレイン（按段落 3DD2）
 > 「そうだな……{HeroMech}と
 >  いうのはどうです?」
-“Let me think... how about {HeroMech}?”
+“Let’s see... how about {HeroMech}?”
 
 @24057 Brad · ブラッド（按段落 3DD3）
 # 审校：全局：弯撇号／弯引号
@@ -955,7 +955,7 @@ that’d be awful, right? Or the ship losing its air while you’re asleep...”
 @24106 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
 > 「どうかしたのか、{HeroNick}?」
-“What’s wrong, {HeroNick}?”
+“What’s the matter, {HeroNick}?”
 
 @24107 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
@@ -1068,7 +1068,7 @@ Route clear, no abnormalities at the target facility.”
 # 审校：全局：弯撇号／弯引号
 > 「何を感じているのかはわからんが……
 >  いや、艦長
-“I don’t know what he’s sensing, but... No, Captain.
+“I don’t know what he’s sensing, but... Never mind. Captain,
 ---
 >  私は少し様子を見てこよう」
 I’ll go have a look around.”
@@ -1214,7 +1214,7 @@ We can operate them. We’re sorry about the Brigadier General, but
 ---
 >  我々もその遺志を継ぐ者として
 >  努力したいと思います」
-as heirs to his will, we intend to do our part.”
+we mean to carry on his ideals and do our part.”
 
 @24149 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
@@ -1225,7 +1225,7 @@ as heirs to his will, we intend to do our part.”
 @24150 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
 > 「わかった。アムロ・レイだ。よろしく」
-“Understood. I’m Amuro Ray. Nice to meet you.”
+“Got it. I’m Amuro Ray. Nice to meet you.”
 
 @24151 Kenji · ケンジ
 # 审校：全局：弯撇号／弯引号
@@ -1241,7 +1241,7 @@ I look forward to working with you, Captain Amuro Ray.”
 # 审校：全局：弯撇号／弯引号
 > 「アムロでいい。来てくれ、
 >  他のクルーに紹介しよう」
-“Just Amuro is fine. Come on, I’ll introduce you to the rest of the crew.”
+“Just Amuro is fine. Come on, let me introduce you to the rest of the crew.”
 
 @24153 Ryo · 亮
 # 审校：全局：弯撇号／弯引号
@@ -1417,7 +1417,7 @@ And for that, I cannot afford not to fight here.”
 @24179 Shot · ショット
 > 「すまんな、ミュージィ。
 >  スプリガンで奴らを倒せば
-“Forgive me, Musy. If we defeat them with the Spriggan,
+“My thanks, Musy. If we defeat them with the Spriggan,
 ---
 >  帝国やドレイクに
 >  恩を売ることができる」
@@ -1584,7 +1584,7 @@ Splendid.”
 @24207 Shapiro · シャピロ
 > 「しょせんは奴らなど、この俺の
 >  野望のための捨て石にすぎん
-“Those fools are nothing but stepping stones for my ambition.
+“Those fools are nothing but pawns to be sacrificed for my ambition.
 ---
 >  俺はこの宇宙の神となる男なのだ
 >  クククククッ」

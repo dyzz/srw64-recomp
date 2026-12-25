@@ -604,7 +604,7 @@ quite a bit. We should be grateful to her.”
 # 审校：全局：弯撇号／弯引号
 > 「ピースクラフトでいる限りは、完全
 >  平和主義から離れられないからさ
-“As long as she’s a Peacecraft, she can’t step away from total pacifism.
+“As long as she’s a Peacecraft, she can’t step away from complete pacifism.
 ---
 >  それではこちらもやりづらい」
 And that would make things hard for us, too.”
@@ -1314,7 +1314,7 @@ home for us.”
 # 审校：人名按词表统一
 > 「すまないな、チャム。もうしばらく、
 >  君たちの力を貸してくれ」
-“Sorry, Chum. Lend us your strength a while longer.”
+“Sorry, Chum. Lend us your strength a little longer.”
 
 @49053 Chum · チャム
 # 审校：全局：弯撇号／弯引号
@@ -1808,7 +1808,7 @@ it does not matter who the enemy is.”
 # 审校：英文衔接
 > 「きつい言い方だが、
 >  それでは君が、死ぬぞ」
-“I know that sounds harsh, but if you go in like that, you’ll get yourself killed.”
+“This may sound harsh, but if you go in like that, you’ll get yourself killed.”
 
 @49118 Manami · マナミ（按段落 3DD4）
 # 审校：英文衔接
@@ -2006,7 +2006,7 @@ Milliardo Peacecraft?!”
 @49150 Kou · コウ
 # 审校：原文是感叹对方还活着，用“so you were alive”更贴合惊讶语气。
 > 「アナベル・ガトー……生きていたのか!」
-“Anavel Gato... so you were alive!”
+“Anavel Gato... so you’re alive!”
 
 @49151 Char · シャア
 > 「ギュネイ、作戦は成功だ。
@@ -2140,7 +2140,7 @@ even knowing that, the people on the surface
 ---
 >  宇宙へあがる決断ができずにいる。
 >  だから、決断させてやろうというのだ」
-still can’t bring themselves to leave for space. So I will make the decision for them.”
+still can’t bring themselves to leave for space. So I will force them to decide.”
 
 @49174 Amuro · アムロ
 # 审校：英文语气：陈述事实而非疑问
@@ -2270,7 +2270,7 @@ either!”
 @49195 Kamille · カミーユ
 # 审校：英文直译
 > 「勝手なことをッ!! 沈めぇっ!」
-“You’re so selfish!! Go down!”
+“How selfish can you be?! Go down!”
 
 @49196 Milliardo · ミリアルド
 # 审校：英文语序
@@ -2466,7 +2466,7 @@ Retreat!”
 “Blast, I can’t push any further. Very well, the operation succeeded.
 ---
 >  撤退する!」
-I’m retreating!”
+We’re withdrawing!”
 
 @49227 Gato · ガトー
 # 审校：「敵に回った」应译为“turned against us”而非“turned enemy”，更符合Gato的军人语气。
@@ -2925,7 +2925,7 @@ we’ll still have options...”
 
 @49279 Bunny · バニー
 > 「月に確認してみます?」
-“Want me to check with the Moon?”
+“Want me to check with the moon?”
 
 @49280 Chibodee · チボデー
 # 审校：全局：弯撇号／弯引号
@@ -3070,7 +3070,7 @@ what happens if we win, right? I hate that kind of thing.”
 # 审校：会议名称统一
 > 「まさか。月にいっていただいている。
 >  代表者会議は中止となったが
-“Of course not. She’s gone to the Moon. The representatives’ conference was called off,
+“Of course not. She’s gone to the moon. The representatives’ conference was called off,
 ---
 >  まだ財団の本拠の移転先の
 >  交渉が残っているからな」
@@ -3141,7 +3141,7 @@ what happens if we win, right? I hate that kind of thing.”
 @49306 Noin · ノイン
 # 审校：全局：弯撇号／弯引号
 > 「むろんだ。月にいっていただいている」
-“Of course not. She’s gone to the Moon.”
+“Of course not. She’s gone to the moon.”
 
 @49307 Beltorchika · ベルトーチカ
 # 审校：全局：弯撇号／弯引号
@@ -3285,7 +3285,7 @@ Wouldn’t you people know better than we do?”
 ---
 >  我々のフォン・ブラウン工場は、
 >  月の裏表で
-our Von Braun factory are on opposite sides of the Moon,
+our Von Braun factory are on opposite sides of the moon,
 ---
 >  まったく別組織なんですから。何を
 >  やってるかなんて私らにもわかりません」

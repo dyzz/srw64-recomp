@@ -76,13 +76,13 @@
 # 审校：全局机械统一（引号／撇号／?!／啧／诱饵／奥拉力）
 > 「くっ……若僧に親の気持ちがわかって
 >  たまるかっ!」
-“Hmph... What would a whelp like you know of a parent’s feelings?!”
+“Guh... What would a whelp like you know of a parent’s feelings?!”
 
 @10015 Gyukenki · 牛剣鬼
 # 触发：中伤（剩余 HP 30–90%）（通用，1/4）
 # 审校：全局机械统一（引号／撇号／?!／啧／诱饵／奥拉力）
 > 「くっ……なかなかやるではないか!」
-“Hmph... You’re not half bad!”
+“Guh... You’re not half bad!”
 
 @10016 Gyukenki · 牛剣鬼
 # 触发：中伤（剩余 HP 30–90%）（通用，2/4）

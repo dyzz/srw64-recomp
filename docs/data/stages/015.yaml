@@ -6,8 +6,8 @@ page: "https://srw64.dreamquest.club/en/library/stage/15/"
 objectives:
   - {win: "3 or more units enter the green area", lose: "All allies defeated"}
   - {win: "3 or more units enter the green area", lose: "Audhumla destroyed"}
-  - {win: "Sudori destroyed", lose: "Audhumla destroyed; Sudori retreats"}
-  - {win: "Sudori destroyed", lose: "All allies defeated; Sudori retreats"}
+  - {win: "Destroy the Sudori", lose: "Audhumla destroyed; Sudori retreats"}
+  - {win: "Destroy the Sudori", lose: "All allies defeated; Sudori retreats"}
   - {win: "Defeat all enemies", lose: "All allies defeated"}
   - {win: "Defeat all enemies", lose: "Audhumla destroyed"}
 maps:

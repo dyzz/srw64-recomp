@@ -359,7 +359,7 @@ This could turn into a long haul.”
 # 审校：全局：弯撇号／弯引号
 > 「メールストローだろ。
 >  手紙と関係あるんじゃねえのか?」
-“It’s Maelstrom, right? Maybe it’s got something to do with mail?”
+“It’s ‘Mail-straw,’ right? Maybe it’s got something to do with letters?”
 
 @46601 Sara · 沙羅
 # 审校：全局：弯撇号／弯引号
@@ -599,7 +599,7 @@ Mashymre, show Major Gato to his quarters.”
 @46634 Haman · ハマーン
 > 「なに、気にすることはない。
 >  月で救助されてのち
-“Think nothing of it. After you were rescued on the Moon,
+“Think nothing of it. After you were rescued on the moon,
 ---
 >  OZに参加していたが、
 >  戦死したと聞いていたのだ。まさか
@@ -1735,7 +1735,7 @@ who would understand you.”
 # 审校：全局：弯撇号／弯引号
 > 「プル? 敵のニュータイプに引かれて、
 >  暗示が解けるのか!? やらせん!」
-“Ple? The enemy Newtype is drawing her in, and the suggestion is wearing off?! I won’t allow it!”
+“Ple? Is that enemy Newtype drawing her in and breaking the hypnosis?! I won’t allow it!”
 
 @46807 Ple · プル
 > 「なに!? や、やめて……
@@ -1749,7 +1749,7 @@ who would understand you.”
 @46809 Glemy · グレミー
 > 「プルは私の大事な手駒だ。
 >  連れていかせるわけには、いかん!」
-“Ple is my precious pawn. I cannot let you take her away!”
+“Ple is a vital pawn of mine. I cannot let you take her away!”
 
 @46810 Ple · プル
 > 「ジュドー! あたしと遊んでくれるの!?」
@@ -2238,7 +2238,7 @@ didn’t you three sense anything?!”
 “We’ve been over it again and again, Bright. ...He’s
 ---
 >  俺たちの前から姿を消したんだ」
-vanished from our lives.”
+disappeared on us.”
 
 @46893 Shinobu · 忍
 # 审校：全局：弯撇号／弯引号
@@ -2352,7 +2352,7 @@ I don’t think we can rebuild the Earth Sphere...”
 withdrawn to Axis for now. Let’s gather the remaining ships
 ---
 >  月へ向かおう」
-and head for the Moon.”
+and head for the moon.”
 
 @46908 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
@@ -2501,7 +2501,7 @@ everyone’s unease here. Her heart is in turmoil.)
 # 审校：全局：弯撇号／弯引号
 > 「なんでもないよ、ほら、
 >  お姉ちゃんと遊んできな」
-“It’s nothing. Come on, go play with your big sister.”
+“It’s nothing. Go on, go play with Four.”
 
 @46932 Four · フォウ
 # 审校：全局：弯撇号／弯引号
@@ -2691,10 +2691,10 @@ this never would have...”
 # 审校：原意是千鹤让大作他们瞒着豹马
 > 「やめてください! ちずるさんが
 >  豹馬さんたちには……
-“Please stop! Chizuru didn’t want Hyoma and the others...
+“Please stop! It was Chizuru...
 ---
 >  黙っててほしいっていったんです!」
-she asked us not to tell you!”
+She asked us not to tell you and the others, Hyoma!”
 
 @46962 Hyoma · 豹馬
 > 「お前も知ってたのか……」
@@ -2724,7 +2724,7 @@ If you need one, you can have my heart!”
 # 审校：全局：弯撇号／弯引号
 > 「そんなものはいらんよ。しかし、手術は
 >  絶対に必要だな
-“I don’t need that. But surgery is absolutely necessary.
+“That won’t be necessary. But surgery is a must.
 ---
 >  人工弁膜を移植しなければ
 >  ならんだろう」
@@ -2746,7 +2746,7 @@ but this ship doesn’t carry artificial valves. Fortunately, we’re headed
 ---
 >  向かっている。月につきしだい、
 >  手術はできるだろう。安心しなさい」
-for the Moon. Once we reach it, the surgery can be done. Rest easy.”
+for the moon. Once we reach it, the surgery can be done. Rest easy.”
 
 @46968 Hyoma · 豹馬
 > 「…………」

@@ -92,7 +92,7 @@ I, Marg, will eliminate you!”
 @31646 Takeru · タケル
 > 「マーグ……兄さん!? いったい
 >  どうしたっていうんだ、マーグ!
-“Marg... brother?! What on earth happened to you, Marg?!
+“Marg... brother?! What’s gotten into you, Marg?!
 ---
 >  俺の兄は、そんな男じゃなかった」
 My brother was never that kind of man!”
@@ -101,7 +101,7 @@ My brother was never that kind of man!”
 # 审校：全局：弯撇号／弯引号
 > 「兄だって!? ハハハハハッ、俺は
 >  ひとりだ。弟をもった覚えはない」
-“Brother?! Hahahahaha, I have no family. I don’t recall ever having a little brother.”
+“Brother?! Hahahahaha! I stand alone. I don’t recall ever having a brother.”
 
 @31648 Takeru · タケル
 > 「マーグッ!!」
@@ -124,12 +124,12 @@ My brother was never that kind of man!”
 @31652 Marg · マーグ
 > 「そうか……ならば、
 >  奴らを全滅させるだけのことだ」
-“I see... Then I’ll simply annihilate them.”
+“I see... Then we simply wipe them all out.”
 
 @31653 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
 > 「あれは……まさかマーグ……兄さん!?」
-“That’s... no, it can’t be, Marg... brother?!”
+“That’s... it can’t be, Marg... brother?!”
 
 @31654 Marg · マーグ
 # 审校：全局：弯撇号／弯引号
@@ -150,7 +150,7 @@ by order of Emperor Zuul, I, Marg, will eliminate you!”
 # 审校：全局：弯撇号／弯引号
 > 「兄だって!? ハハハハハッ、俺は
 >  ひとりだ。弟をもった覚えはない」
-“Brother?! Hahahahaha, I have no family. I don’t recall ever having a little brother.”
+“Brother?! Hahahahaha! I stand alone. I don’t recall ever having a brother.”
 
 @31657 Takeru · タケル
 > 「マーグッ!!」
@@ -181,7 +181,7 @@ by order of Emperor Zuul, I, Marg, will eliminate you!”
 
 @31663 Takeru · タケル
 > 「マーグ、やめろぉぉーっ!」
-“Marg, stop it!!”
+“Marg, stoooop!”
 
 @31664 Takeru · タケル
 > 「くっ……マーグ!」
@@ -230,16 +230,16 @@ to His Majesty Emperor Zuul!”
 # 审校：玛古被洗脑后语气应更正式，将“don't”和“can't”改为“do not”和“cannot”以贴合其被操控后的冷静口吻。
 > 「わからない……なぜかあいつの
 >  ことが気になる。マーズのことが
-“I do not understand... For some reason, I cannot stop thinking about him. About Mars.
+“I don’t know... for some reason I can’t get him out of my head. Mars.
 ---
 >  俺とそっくりの顔。しかも俺のことを
 >  兄と呼ぶ……」
-A face just like mine. And he calls me brother...”
+He has a face just like mine. And he calls me brother...”
 
 @31673 Roze · ロゼ
 > (いけない……洗脳が弱まって
 >  いる……?)
-(No... is the brainwashing wearing off...?)
+(No... Is the brainwashing wearing off...?)
 
 @31674 Roze · ロゼ
 # 审校：隊長统一
@@ -248,16 +248,16 @@ A face just like mine. And he calls me brother...”
 
 @31675 Marg · マーグ
 > 「目……?」
-“My eyes...?”
+“Eyes...?”
 
 @31676 Marg · マーグ
 > 「う……」
-“Ugh...”
+“Ngh...”
 
 @31677 Roze · ロゼ
 > 「マーズはあなたの敵、銀河帝国の
 >  敵。マーズを倒すのがあなたの使命
-“Mars is your enemy, the enemy of the Galactic Empire. It is your mission to defeat Mars.
+“Mars is your enemy, the enemy of the Galactic Empire. Defeating Mars is your mission.
 ---
 >  マーズを倒すのよ」
 Defeat Mars.”
@@ -274,7 +274,7 @@ Defeat Mars.”
 @31680 Wahl · ワール
 > 「はっ、先遣艦隊は苦戦している
 >  模様です。マーズもいまだ
-“Yes, sir. The advance fleet appears to be struggling. Mars is still
+“Yes, Your Majesty. The advance fleet appears to be struggling. Mars is still
 ---
 >  健在であります」
 alive and well.”
@@ -385,7 +385,7 @@ Please do not worry. Well then... I am off.”
 @31694 Treize · トレーズ
 > 「歴史はやはり我々人類に過
 >  酷な方向へと流れているようだね」
-“So history is flowing in a harsh direction for humanity after all.”
+“It seems history is taking a cruel course for humanity after all.”
 
 @31695 Lady · レディ
 # 审校：全局：弯撇号／弯引号
@@ -496,7 +496,7 @@ to La Vie en Rose.”
 @31705 Henken · ヘンケン
 > 「アシュクリーフ? それもアナハイムで
 >  つくったMSか?」
-“The Ashcleef? Is that another MS Anaheim built?”
+“The Ashcleef? Is that another mobile suit Anaheim built?”
 
 @31706 Chan · チェーン
 # 审校：全局：弯撇号／弯引号
@@ -533,15 +533,15 @@ Though the D.P.S. control system is a little scary.”
 # 审校：全局：弯撇号／弯引号
 > 「月面制圧時にOZが入手した
 >  そうです。ただ適応できるパイロットが
-“I hear OZ got hold of it when they took the moon. But they couldn’t find
+“Apparently OZ got hold of it when they took the moon. But they couldn’t find a pilot who could
 ---
 >  見つからなくて、未完成機として
 >  放置されていたところを、アナハイムが
-a pilot who could handle it, so it was left sitting unfinished, and that’s when Anaheim
+handle it, so it was left sitting unfinished until Anaheim
 ---
 >  買い取ったらしいですよ。
 >  そうですよね、オクトバーさん」
-apparently bought it. Isn’t that right, October?”
+bought it. Right, October?”
 
 @31709 October · オクトバー
 > 「ええ。我々は{HeroMech}の
@@ -579,27 +579,27 @@ test data for the new technology.”
 # 审校：Chan 对 October 说话应保持礼貌，原文为敬体，译文过于随意。
 > 「オクトバーさん、νガンダムの調整は
 >  どうなっているんです?」
-“October, how’s the tuning on the Nu Gundam coming along?”
+“October, how are the adjustments on the Nu Gundam coming along?”
 
 @31715 October · オクトバー
 # 审校：全局：弯撇号／弯引号
 > 「まだ時間がかかります。兵装も
 >  一部が取りつけられていません
-“It’ll still take time. Some of the armaments haven’t even been mounted yet.
+“It still needs more time. Some of the weapons aren’t even installed yet.
 ---
 >  実戦に出すのは無理ですね」
-It’s nowhere near ready for combat.”
+It’s in no shape for combat.”
 
 @31716 Chan · チェーン
 # 审校：全局：弯撇号／弯引号
 > 「そんな、いま渡せなかったら次は
 >  いつになるかわからないんですよ!?」
-“But if we can’t hand it over now, who knows when the next chance will be?!”
+“But if we can’t hand it over now, who knows when we’ll get another chance?!”
 
 @31717 October · オクトバー
 # 审校：英文更自然
 > 「無理なものは無理ですよ」
-“It just can’t be done.”
+“It can’t be done, and that’s that.”
 
 @31718 Chan · チェーン
 # 审校：全局：弯撇号／弯引号
@@ -620,22 +620,22 @@ Please send over the rest of the data.”
 # 审校：全局：弯撇号／弯引号
 > 「アムロ……大尉が待ってるんです!
 >  あとは私と彼で完成させるわ」
-“Amuro... the Captain is waiting! I’ll finish it with him.”
+“Amuro... the Captain is waiting! He and I will finish it ourselves.”
 
 @31721 October · オクトバー
 # 审校：全局：弯撇号／弯引号
 > 「どうなっても知りませんよ」
-“Don’t blame me if anything happens.”
+“Don’t blame me if anything goes wrong.”
 
 @31722 Chan · チェーン
 # 审校：全局：弯撇号／弯引号
 > 「大丈夫です! ヘンケン中佐、
 >  ネェルアーガマの発進準備
-“It’ll be fine! Lieutenant Colonel Henken, please get the Nahel Argama
+“It’ll be fine! Lieutenant Colonel Henken, please hurry and get the Nahel Argama
 ---
 >  急いでもらってください。私はνを
 >  搬入させます」
-ready to launch, and hurry. I’ll have the Nu loaded aboard.”
+ready for launch. I’ll have the Nu loaded aboard.”
 
 @31723 Henken · ヘンケン
 > 「あ、ああ」
@@ -669,28 +669,28 @@ send it to La Vie en Rose. In exchange, send me the combat data as it comes in.�
 # 审校：全局：弯撇号／弯引号
 > 「ん? なんだ、
 >  見たことのない機体があるな
-“Hm? What’s that? A machine I’ve never seen before.
+“Hm? There’s a unit here I’ve never seen before.
 ---
 >  私の機体に似ているようだが……?」
-Looks similar to mine...?”
+It looks a lot like mine...?”
 
 @31729 Rish · リッシュ（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
 > 「どれ…………おいおい、
 >  ありゃ“TYPE33”じゃねぇのか?」
-“Let’s see... Whoa, whoa, isn’t that a ‘TYPE33’?”
+“Let’s see... Hey, hey, isn’t that a ‘TYPE33’?”
 
 @31730 Selain · セレイン（按段落 3DD2）
 > 「……TYPE33? おい言え、
 >  なんだそれは」
-“...TYPE33? Out with it, what is that?”
+“...TYPE33? Out with it. What is it?”
 
 @31731 Rish · リッシュ（按段落 3DD2）
 # 审校：破折号
 # 检查提示：未用必用译名：ヴァルキュリア・シリーズ→Valkyrie Series
 > 「まだ帝国がいた頃に、
 >  月のZ&R社で開発していた
-“Back when the Empire was still around, Z&R on the moon was working on it.
+“Back when the Empire was still around, Z&R on the moon was developing it.
 ---
 >  ヴァルキュリア・シリーズの新型だ」
 A new model in the Valkyrie Series.”
@@ -703,7 +703,7 @@ A new model in the Valkyrie Series.”
 # 审校：全局：弯撇号／弯引号
 > 「ああ、お前のが3機だけ作られた
 >  試作型の“TYPE27”
-“Yeah, yours is the ‘TYPE27,’ a prototype; only three were ever built.
+“Yeah. Yours is the ‘TYPE27,’ a prototype; only three were ever built.
 ---
 >  俺のがその正式型の
 >  “TYPE28”
@@ -715,23 +715,23 @@ The ‘TYPE33’ is a heavy-armored machine based on
 ---
 >  ベースにした重装機だ。
 >  だが“TYPE29”以降は
-a redesign of the ‘TYPE28.’ But from the ‘TYPE29’ on,
+a redesign of the ‘TYPE28.’ But the ‘TYPE29’ and beyond
 ---
 >  設計段階でOZのクーデターが
 >  起きちまったから
-OZ pulled its coup while they were still on the drawing board,
+were never built, as far as I know, since OZ’s coup
 ---
 >  作られてないはずなんだが」
-so none of them should exist.”
+hit while they were still at the design stage.”
 
 @31734 Alan · アラン
 # 审校：破折号
 > 「その通り。あれは我々で製作した
 >  いわば“TYPE33改”とでも
-“Exactly. That’s one we built ourselves. You might call it a ‘TYPE33 Kai,’
+“Exactly. We built that one ourselves. Call it a
 ---
 >  いうべきものだ」
-if you like.”
+‘TYPE33 Kai,’ if you like.”
 
 @31735 Selain · セレイン（按段落 3DD2）
 > 「アラン、どういうことだ」
@@ -759,17 +759,17 @@ That’s also where we got the God and the Rising.”
 # 审校：全局：弯撇号／弯引号
 > 「それでは帝国の機体が存在する
 >  理由になっていない」
-“That still doesn’t explain why there’s an Imperial machine.”
+“That still doesn’t explain why there’s an Imperial unit.”
 
 @31738 Alan · アラン
 # 审校：全局：弯撇号／弯引号
 > 「それは簡単だ。OZが月面を
 >  制圧したとき、OZに反対する
-“That’s simple. When OZ seized the lunar surface, the Z&R engineers who opposed
+“Simple. When OZ took the lunar surface, Z&R engineers
 ---
 >  Z&Rの技術者が設計データ
 >  ごと我々のもとへやってきたのだ」
-OZ came to us, design data and all.”
+opposed to OZ came over to us, design data and all.”
 
 @31739 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
@@ -786,17 +786,17 @@ OZ came to us, design data and all.”
 # 检查提示：未用必用译名：スヴァンヒルド→Svanheld
 > 「私はスヴァンヒルドを
 >  降りるつもりはない
-“I have no intention of leaving the Svanheld.
+“I have no intention of giving up the Svanheld.
 ---
 >  あれには私の癖が記録されている。
 >  いまさら他の機体になど移れない」
-My habits are recorded in it. I can’t switch to another machine now.”
+It’s learned all my habits. I can’t switch to another unit now.”
 
 @31742 Astonaige · アストナージ
 # 审校：全局：弯撇号／弯引号
 > 「だからこそ、あれには
 >  お前が乗ってくれないと困るんだよ」
-“That’s exactly why we need you in that thing.”
+“That’s exactly why we need you to pilot that one.”
 
 @31743 Selain · セレイン（按段落 3DD2）
 > 「アストナージ?」
@@ -806,14 +806,14 @@ My habits are recorded in it. I can’t switch to another machine now.”
 # 审校：全局：弯撇号／弯引号
 > 「アランが改良型だといっただろう。
 >  あれは、お前の操縦データをもとに
-“Alan said it was an improved model, didn’t he? It was developed by running
+“Alan said it was an improved model, didn’t he? It was developed through
 ---
 >  シミュレーションして開発されたんだ。
 >  お前の癖は全部知っているし
 simulations based on your piloting data. It knows all your habits,
 ---
 >  お前でなければ使いこなせないんだよ」
-and no one but you can handle it.”
+and nobody but you could handle it.”
 
 @31745 Selain · セレイン（按段落 3DD2）
 > 「いつの間にそんなことを……アストナージ
@@ -824,10 +824,10 @@ and no one but you can handle it.”
 # 审校：全局：弯撇号／弯引号
 > 「ははっ、まぁいいじゃないか。
 >  それより、せっかく持ってきたんだ
-“Haha, now, now, no harm done. Anyway, we went to the trouble of bringing it here,
+“Haha, well, no harm done, is there? More importantly, we went to the trouble of bringing it here.
 ---
 >  乗ってくれるだろうな?」
-so you’ll fly it, won’t you?”
+You’ll pilot it, won’t you?”
 
 @31747 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
@@ -854,7 +854,7 @@ so you’ll fly it, won’t you?”
 @31751 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
 > 「ああ。で、あれの名前は?」
-“Yeah. So, what’s that one called?”
+“Right. So, what’s it called?”
 
 @31752 Alan · アラン
 # 审校：全局：弯撇号／弯引号
@@ -867,11 +867,11 @@ so you’ll fly it, won’t you?”
 # 审校：全局：弯撇号／弯引号
 > 「ん? なんだ、見たことのない
 >  機体があるな。ジャネット
-“Hm? What’s this, there’s a machine I’ve never seen before. Janet,
+“Hm? There’s a unit here I’ve never seen before. Janet,
 ---
 >  私の機体に似ているようだが、
 >  あれは何だ?」
-it looks like my machine, but what is that?”
+it looks a lot like mine. What is it?”
 
 @31754 Janet · ジャネット
 # 审校：全局：弯撇号／弯引号
@@ -882,7 +882,7 @@ it looks like my machine, but what is that?”
 ---
 >  新型のヴァルキュリアだって。
 >  スヴァンヒルドの後継機ね」
-They say it’s a new model Valkyrie. The Svanheld’s successor.”
+Supposedly it’s a new Valkyrie. The successor to the Svanheld.”
 
 @31755 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
@@ -893,10 +893,10 @@ They say it’s a new model Valkyrie. The Svanheld’s successor.”
 @31756 Alan · アラン
 > 「その通り。あれは我々で製作した
 >  ヴァルキュリア
-“Exactly. That is a Valkyrie we built ourselves,
+“Exactly. That is the Valkyrie we built,
 ---
 >  “TYPE33改”ラーズグリーズだ」
-the ‘TYPE33 Kai’ Razgreez.”
+the ‘TYPE33 Kai,’ the Razgreez.”
 
 @31757 Selain · セレイン（按段落 3DD2）
 > 「“TYPE33改”?
@@ -908,15 +908,15 @@ the ‘TYPE33 Kai’ Razgreez.”
 # 检查提示：未用必用译名：スヴァンヒルド→Svanheld
 > 「“TYPE33”というのは、
 >  もともと帝国がZ&R社で
-“‘TYPE33’ was originally a heavy machine the Empire had Z&R
+“The ‘TYPE33’ was originally a heavy unit the Empire had Z&R
 ---
 >  地球環境用に設計させていた
 >  重装機だ。君のスヴァンヒルドは
-design for Earth’s environment. Your Svanheld is
+design for Earth conditions. Your Svanheld is the prototype
 ---
 >  試作型の“TYPE27”だから
 >  その直系といっていい
-the prototype ‘TYPE27,’ so you could call it a direct descendant.
+‘TYPE27,’ so you could call it a direct descendant.
 ---
 >  OZの月面制圧後、
 >  OZに反抗するZ&Rの
@@ -924,17 +924,17 @@ After OZ seized the lunar surface, Z&R engineers who resisted OZ
 ---
 >  技術者が、設計データごと
 >  我々のもとへやってきた
-came to us with the design data in hand.
+came to us, design data and all.
 ---
 >  そのデータをもとに開発したのが、
 >  あの“TYPE33改”だ」
-What we developed from that data is that ‘TYPE33 Kai.’”
+And that ‘TYPE33 Kai’ is what we built from that data.”
 
 @31759 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
 > 「しかし、よくそんな余裕が
 >  あったものだな」
-“I’m surprised you had the resources to spare.”
+“Still, I’m surprised you could spare the resources.”
 
 @31760 Alan · アラン
 # 审校：全局：弯撇号／弯引号
@@ -969,17 +969,17 @@ That’s also where we got the God and the Rising.”
 # 检查提示：未用必用译名：スヴァンヒルド→Svanheld
 > 「私はスヴァンヒルドを
 >  降りるつもりはない
-“I have no intention of leaving the Svanheld.
+“I have no intention of giving up the Svanheld.
 ---
 >  あれには私の癖が記録されている。
 >  いまさら他の機体になど移れない」
-My habits are recorded in it. I can’t switch to another machine now.”
+It’s learned all my habits. I can’t switch to another unit now.”
 
 @31764 Astonaige · アストナージ
 # 审校：全局：弯撇号／弯引号
 > 「だからこそ、あれには
 >  お前が乗ってくれないと困るんだよ」
-“That’s exactly why we need you to pilot it.”
+“That’s exactly why we need you to pilot that one.”
 
 @31765 Selain · セレイン（按段落 3DD2）
 > 「アストナージ?」
@@ -989,14 +989,14 @@ My habits are recorded in it. I can’t switch to another machine now.”
 # 审校：全局：弯撇号／弯引号
 > 「アランが改良型だといっただろう。
 >  あれは、お前の操縦データをもとに
-“Alan said it was an improved model, didn’t he? It was developed by running
+“Alan said it was an improved model, didn’t he? It was developed through
 ---
 >  シミュレーションして開発されたんだ
 >  お前の癖は全部知っているし
 simulations based on your piloting data. It knows all your habits,
 ---
 >  お前でなければ使いこなせないんだよ」
-and no one but you can handle it.”
+and nobody but you could handle it.”
 
 @31767 Selain · セレイン（按段落 3DD2）
 > 「いつの間にそんなことを……アストナージ
@@ -1007,10 +1007,10 @@ and no one but you can handle it.”
 # 审校：全局：弯撇号／弯引号
 > 「ははっ、まぁいいじゃないか。
 >  それより、せっかく持ってきたんだ
-“Haha, now, now, no harm done. Anyway, we went to the trouble of bringing it here,
+“Haha, well, no harm done, is there? More importantly, we went to the trouble of bringing it here.
 ---
 >  乗ってくれるだろうな?」
-so you’ll fly it, won’t you?”
+You’ll pilot it, won’t you?”
 
 @31769 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号

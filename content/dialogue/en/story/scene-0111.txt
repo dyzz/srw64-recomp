@@ -75,13 +75,13 @@ for future generations is of vital importance to mankind.”
 @50813 Remy · レミー
 > 「そのことを知るためにも早く
 >  レジスタンス部隊と合流しないとね」
-“And to find that out, we need to link up with the resistance force fast.”
+“And to find that out, we need to link up with the Resistance force fast.”
 
 @50814 Killy · キリー
 # 审校：全局：弯撇号／弯引号
 > 「ん……あれじゃないのか?
 >  噂のレジスタンス部隊とやらは」
-“Hmm... isn’t that them? The resistance force we’ve heard about.”
+“Hmm... isn’t that them? The Resistance force we’ve heard about.”
 
 @50815 Remy · レミー
 # 审校：全局：弯撇号／弯引号
@@ -98,7 +98,7 @@ for future generations is of vital importance to mankind.”
 @50817 Shingo · 真吾
 # 审校：全局：弯撇号／弯引号
 > 「そんじゃ、出撃しますか」
-“Then let’s head out.”
+“Well then, let’s launch.”
 
 @50818 Shingo · 真吾
 > 「ゴーショーグン、ゴー!」
@@ -156,7 +156,7 @@ So I have to take my time with it...”
 # 审校：全局：弯撇号／弯引号
 > 「レジスタンス部隊が見えてきたわ。
 >  合流するわよ」
-“The resistance force is in sight. Let’s link up with them.”
+“The Resistance force is in sight. Let’s link up with them.”
 
 @50828 Killy · キリー
 # 审校：全局：弯撇号／弯引号

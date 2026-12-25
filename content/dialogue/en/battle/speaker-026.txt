@@ -138,7 +138,7 @@
 # 触发：重伤（剩余 HP 不足 30%）（通用，2/7）
 # 审校：全局机械统一（引号／撇号／?!／啧／诱饵／奥拉力）
 > 「あぅっ! も、もたない!?」
-“Agh! I-It’s not going to hold?!”
+“Agh! I-it’s not going to hold?!”
 
 @11403 Selain · セレイン
 # 触发：重伤（剩余 HP 不足 30%）（通用，3/7）
@@ -202,7 +202,7 @@
 # 触发：中伤（剩余 HP 30–90%）（通用，6/7）
 # 审校：全局机械：?!/Gaia/Virose/Professor/Banjo
 > 「なに!? あたったのか!?」
-“What?! It hit?!”
+“What?! I’m hit?!”
 
 @11414 Selain · セレイン
 # 触发：中伤（剩余 HP 30–90%）（通用，7/7）
@@ -271,7 +271,7 @@
 @11426 Selain · セレイン
 # 触发：回避（通用，5/13）
 > 「甘いッ!」
-“Too slow!”
+“Too easy!”
 
 @11427 Selain · セレイン
 # 触发：回避（通用，6/13）
@@ -359,7 +359,7 @@
 @11442 Selain · セレイン
 # 触发：射程外，无法反击（通用，1/2）
 > 「射程距離外? よくやる」
-“Out of range? Nice try.”
+“Out of range? Not bad.”
 
 @11443 Selain · セレイン
 # 触发：射程外，无法反击（通用，2/2）
@@ -403,4 +403,4 @@
 “Convergent Charged Particle Cannon, stand by.”
 ---
 > 「シュート!!」
-“Shoot!!”
+“Fire!!”

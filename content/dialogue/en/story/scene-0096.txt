@@ -1005,7 +1005,7 @@ intention of continuing the fight.”
 # 审校：“なーに”在此是轻松否定对方担忧，不是疑问“What're you talking about?”，改为“Nah”更贴合语气。
 > 「なーに、ズールさえ倒しちまえば、
 >  あとは説得してなんとかできるって」
-“Nah, once we take out Zuul, we can just talk the rest into surrendering.”
+“Nah, with Zuul gone, we can just talk the rest into surrendering.”
 
 @45347 Reika · レイカ
 > 「えっ!? これは……。

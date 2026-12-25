@@ -63,7 +63,7 @@
 @19276 Lady · レディ
 > 「くっ、なぜレジスタンスがここへ!?
 >  そいつらを止めろ!」
-“Ngh, why is the resistance here?! Stop them!”
+“Ngh, why is the Resistance here?! Stop them!”
 
 @19277 Relena · リリーナ
 > 「ん…………ここは……」
@@ -158,7 +158,7 @@ Your true name is Relena Peacecraft...
 ---
 >  かつて完全平和主義を唱えた
 >  ピースクラフト家のご息女です
-You are the daughter of the Peacecraft family, who once advocated total pacifism.
+You are the daughter of the Peacecraft family, who once advocated complete pacifism.
 ---
 >  しかしお父上は暗殺され、逃げ
 >  延びた私はあなたを娘として……』」
@@ -196,7 +196,7 @@ If the imperial high command and the Specials’ top brass really are gathering
 ---
 >  集まるというのが本当ならば、これは
 >  チャンスとみるべきだろうが……」
-to deal with the resistance, we should treat it as an opportunity, but...”
+to deal with the Resistance, we should treat it as an opportunity, but...”
 
 @19294 Apolly · アポリー
 # 审校：全局：弯撇号／弯引号
@@ -275,11 +275,11 @@ We shall have to await further investigation, I should think.”
 # 审校：“cleverly increased”过于直白，改为“discreetly amplified”更符合 Lady 作为严厉军官的措辞。
 > 「帝国とスペシャルズの上層部
 >  すべてがニューエドワーズ基地に
-“I have discreetly amplified the information suggesting that the imperial and Specials high commands
+“I have discreetly stepped up the flow of reports that the entire high command of the Empire and the Specials
 ---
 >  集まるという情報量を、巧妙に
 >  増加させておきました」
-are all gathering at New Edwards Base.”
+will be gathering at New Edwards Base.”
 
 @19306 Treize · トレーズ
 # 审校：全局：弯撇号／弯引号
@@ -486,7 +486,7 @@ both of them seem to be wavering.”
 @19342 Roux · ルー
 # 审校：全局：弯撇号／弯引号
 > 「もー、バッチリですよ」
-“Geez, I’m all set already.”
+“I’m all set already.”
 
 @19343 Selain · セレイン（按段落 3DD2）
 > 「ニューエドワーズの襲撃、決まったと
@@ -502,7 +502,7 @@ both of them seem to be wavering.”
 @19345 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
 > 「ガルダが? よく手に入ったものですね」
-“The Garuda? I’m surprised they got their hands on one.”
+“A Garuda? I’m surprised they got their hands on one.”
 
 @19346 Apolly · アポリー
 # 审校：全局：弯撇号／弯引号
@@ -586,7 +586,7 @@ gathering at this base, so it’s heavily guarded.”
 # 审校：全局：弯撇号／弯引号
 > 「あったりまえだぜ。オレたちだっていつまで
 >  も、ちまちまやってるわけにはいかねぇんだ」
-“Of course we are! We can’t keep playing small forever.”
+“Of course we are! We can’t keep up this small-time stuff forever.”
 
 @19360 David · デビッド
 # 审校：全局：弯撇号／弯引号
@@ -596,7 +596,7 @@ gathering at this base, so it’s heavily guarded.”
 
 @19361 Brad · ブラッド（按段落 3DD3）
 > 「フッ、腕がなるぜ」
-“Heh, my fists are itching.”
+“Heh, I’m itching for a fight.”
 
 @19362 Simone · シモーヌ
 > 「あんたたちねぇ……。ま、いいわ」
@@ -818,7 +818,7 @@ we’ll end up surrounded by reinforcements from the other bases. Everyone, hurr
 # 审校：全局：弯撇号／弯引号
 > 「反帝国のレジスタンスの襲撃です
 >  会談は中断です」
-“It’s an attack by the anti-Imperial resistance. The talks are suspended.”
+“It’s an attack by the anti-Imperial Resistance. The talks are suspended.”
 
 @19398 Noventa · ノベンタ
 # 审校：全局：弯撇号／弯引号
@@ -837,7 +837,7 @@ I refuse to see it as an obstacle to peace and to winning self-rule.”
 @19399 Treize · トレーズ
 > 「お気持ちはよくわかります。レジスタン
 >  スは早急に排除せねばなりません」
-“I understand perfectly how you feel. We must eliminate the resistance at once.”
+“I understand perfectly how you feel. We must eliminate the Resistance at once.”
 
 @19400 Noventa · ノベンタ
 # 审校：全局：弯撇号／弯引号
@@ -860,7 +860,7 @@ Eliminate them, and what’s left of this Earth?
 ---
 >  グレスコ総督もレジスタンスたちの説
 >  得に意義を見いだして
-Even Governor Gresco sees the value in winning the resistance over,
+Even Governor Gresco sees the value in winning the Resistance over,
 ---
 >  下さっているのだぞ!?」
 don’t you understand?!”
@@ -934,7 +934,7 @@ For the soldiers who come after!”
 “The idiot pushed in too deep. Special Lieutenant Emma, where is Le Cain’s personal
 ---
 >  死鬼隊とやらはどうしたか!?」
-Shikitai unit, or whatever they call it?!”
+Demon Death Platoon, or whatever they call it?!”
 
 @19412 Emma · エマ
 # 审校：全局：弯撇号／弯引号
@@ -954,7 +954,7 @@ Shikitai unit, or whatever they call it?!”
 “The idiot pushed in too deep. Special Lieutenant Emma, where is Le Cain’s personal
 ---
 >  死鬼隊とやらはどうしたか!?」
-Shikitai unit, or whatever they call it?!”
+Demon Death Platoon, or whatever they call it?!”
 
 @19415 Emma · エマ
 # 审校：全局：弯撇号／弯引号
@@ -982,10 +982,10 @@ Shikitai unit, or whatever they call it?!”
 # 审校：“先来的客人”“别的类似的家伙”是直译；两处英文统一
 > 「おっと、先客がいたようだな。ありゃ
 >  レジスタンスの連中か……ん?
-“Whoa, looks like we’ve got company already. Is that the resistance bunch... Hm?
+“Whoa, looks like somebody beat us here. Is that the Resistance bunch... Hm?
 ---
 >  おいおい、ほかにも似たようなのがいるぜ」
-Hey hey, there are more like me over here.”
+Hey, hey, there are more machines like mine out there.”
 
 @19420 Apolly · アポリー
 # 审校：全局：弯撇号／弯引号
@@ -1004,13 +1004,13 @@ came down in Operation M as well...”
 
 @19422 Heero · ヒイロ
 > 「地球解放戦線機構か……」
-“The Liberation Front of the Earth organization, huh...”
+“The Liberation Front of the Earth...”
 
 @19423 Quatre · カトル
 # 审校：全局：弯撇号／弯引号
 > 「見てよトロワ! レジスタンスも
 >  他のガンダムも、きっとみんな目的は
-“Look, Trowa! The resistance and the other Gundams... I’m sure they all share
+“Look, Trowa! The Resistance and the other Gundams... I’m sure they all share
 ---
 >  一緒だよ!」
 the same goal!”
@@ -1019,7 +1019,7 @@ the same goal!”
 # 审校：全局：弯撇号／弯引号
 > 「なんであろうと、邪魔になるなら
 >  排除するだけだ……」
-“Whatever it is, if it gets in my way, I’ll just eliminate it...”
+“Whoever they are, if they get in my way, I’ll just eliminate them...”
 
 @19425 Quatre · カトル
 # 审校：全局：弯撇号／弯引号
@@ -1082,10 +1082,10 @@ wrap this up.”
 # 审校：“先来的客人”“别的类似的家伙”是直译；两处英文统一
 > 「おっと、先客がいたようだな。ありゃ
 >  レジスタンスの連中か……ん?
-“Whoa, looks like we’ve got company already. Is that the resistance bunch... Hm?
+“Whoa, looks like somebody beat us here. Is that the Resistance bunch... Hm?
 ---
 >  おいおい、ほかにも似たようなのがいるぜ」
-Hey hey, there are more like me over here.”
+Hey, hey, there are more machines like mine out there.”
 
 @19435 Apolly · アポリー
 # 审校：全局：弯撇号／弯引号
@@ -1104,13 +1104,13 @@ came down in Operation M as well...”
 
 @19437 Heero · ヒイロ
 > 「地球解放戦線機構か……」
-“The Liberation Front of the Earth organization, huh...”
+“The Liberation Front of the Earth...”
 
 @19438 Quatre · カトル
 # 审校：全局：弯撇号／弯引号
 > 「見てよトロワ! レジスタンスも
 >  他のガンダムも、きっとみんな目的は
-“Look, Trowa! The resistance and the other Gundams... I’m sure they all share
+“Look, Trowa! The Resistance and the other Gundams... I’m sure they all share
 ---
 >  一緒だよ!」
 the same goal!”
@@ -1119,7 +1119,7 @@ the same goal!”
 # 审校：全局：弯撇号／弯引号
 > 「なんであろうと、邪魔になるなら
 >  排除するだけだ……」
-“Whatever it is, if it gets in my way, I’ll just eliminate it...”
+“Whoever they are, if they get in my way, I’ll just eliminate them...”
 
 @19440 Quatre · カトル
 # 审校：全局：弯撇号／弯引号
@@ -1202,7 +1202,7 @@ wrap this up.”
 @19453 Bright · ブライト
 > 「あいつ……あんな機体で
 >  まだやる気なのか!?」
-“That guy... He’s still going to fight in a machine like that?!”
+“He’s still going to fight... in a machine like that?!”
 
 @19454 Banjo · 万丈
 > 「なんだ!? あの機体で
@@ -1229,13 +1229,13 @@ wrap this up.”
 # 审校：全局：弯撇号／弯引号
 > 「我々もあれを叩くぞ!
 >  逃がしてはこの作戦は失敗だ!」
-“We’ll hit that too! If it escapes, this operation fails!”
+“We’re going after it too! If it escapes, this operation fails!”
 
 @19459 Banjo · 万丈
 # 审校：全局：弯撇号／弯引号
 > 「みんな、僕たちもあれを叩く。
 >  逃げられてはこの作戦は失敗だ!」
-“Everyone, we’ll hit that too. If it gets away, this operation fails!”
+“Everyone, we’re going after it too. If it gets away, this operation fails!”
 
 @19460 Reika · レイカ
 # 审校：丽香是干练职业女性，原文为命令式，译文应更干脆有力。
@@ -1262,7 +1262,7 @@ wrap this up.”
 
 @19465 Duo · デュオ
 > 「やった! あいつ、やりやがったぜ!」
-“He did it! That guy actually pulled it off!”
+“He did it! He actually pulled it off!”
 
 @19466 Noventa · ノベンタ
 # 审校：诺本塔口吻应更庄重，不用缩写。
@@ -1274,7 +1274,7 @@ wrap this up.”
 # 审校：全局：弯撇号／弯引号
 > 「なんてことを! 全機、レジスタンスを
 >  逃がすな!」
-“What have you done?! All units, don’t let the resistance escape!”
+“What have you done?! All units, don’t let the Resistance escape!”
 
 @19468 Wufei · 五飛
 # 审校：“are you still not tired of”“neatly played”不像台词
@@ -1353,7 +1353,7 @@ that boy said.”
 @19480 Banjo · 万丈
 > 「く……スペシャルズめ……。みんな、
 >  撤退だ!」
-“Ngh... those Specials... Everyone, retreat!”
+“Ngh... damn those Specials... Everyone, retreat!”
 
 @19481 Heero · ヒイロ
 # 审校：与 19504 统一
@@ -1388,7 +1388,7 @@ Do not let them escape!”
 # 审校：全局：弯撇号／弯引号
 > 「エマ特尉、汚名返上のチャンス
 >  をやる。追撃隊の指揮をまかせる
-“Special Lieutenant Emma, I’m giving you a chance to clear your name. You’ll
+“Special Lieutenant Emma, I’m giving you a chance to redeem yourself. You’ll
 ---
 >  奴らを逃がすな!」
 command the pursuit force. Don’t let them escape!”
@@ -1491,7 +1491,7 @@ that boy said.”
 @19503 Banjo · 万丈
 > 「く……スペシャルズめ……。みんな、
 >  撤退だ!」
-“Ngh... those Specials... Everyone, retreat!”
+“Ngh... damn those Specials... Everyone, retreat!”
 
 @19504 Heero · ヒイロ
 # 审校：全局：弯撇号／弯引号
@@ -1527,7 +1527,7 @@ Do not let them escape!”
 # 审校：全局：弯撇号／弯引号
 > 「エマ特尉、汚名返上のチャンス
 >  をやる。追撃隊の指揮をまかせる
-“Special Lieutenant Emma, I’m giving you a chance to clear your name. You’ll
+“Special Lieutenant Emma, I’m giving you a chance to redeem yourself. You’ll
 ---
 >  奴らを逃がすな!」
 command the pursuit force. Don’t let them escape!”
@@ -1595,7 +1595,7 @@ but so be it.”
 # 审校：全局：弯撇号／弯引号
 > 「スードリを逃したのか!?
 >  くっ、作戦は失敗か……」
-“You let Sudori get away?! Ngh, so the operation has failed...”
+“You let the Sudori get away?! Ngh, so the operation has failed...”
 
 @19522 Garrison · ギャリソン
 # 审校：管家对万丈的称呼应为“Master Banjo”，而非“Lord Banjo”。
@@ -1835,10 +1835,10 @@ What on earth is going on?”
 # 审校：全局：弯撇号／弯引号
 > 「ブライトさんなら大丈夫。しかし解
 >  放戦線でも事態は深刻だと
-“You’ll be fine, Bright. But so the Liberation Front
+“You’ll be fine, Bright. So even the Liberation Front
 ---
 >  考えているわけか……」
-sees the situation as serious too...”
+sees the situation as serious, then...”
 
 @19561 Quattro · クワトロ
 # 审校：全局：弯撇号／弯引号
@@ -1848,15 +1848,15 @@ sees the situation as serious too...”
 ---
 >  イゴール将軍はそれを憂慮している
 >  のだ。一部では我々が
-General Igor are worried about it. Some are even saying that in pushing too hard
+General Igor are worried about it. Some are even saying we’re so bent
 ---
 >  異星人との徹底抗戦を求め
 >  すぎるあまり犠牲をかえりみない
-for all-out war with the aliens, we’re heedless of the cost,
+on all-out resistance to the aliens that we’d start a war
 ---
 >  戦争を引き起こそうとしていると
 >  いう意見も出てきている」
-and are dragging everyone into a war.”
+without a thought for the sacrifices.”
 
 @19562 Banjo · 万丈
 # 审校：全局：弯撇号／弯引号
@@ -1891,10 +1891,10 @@ and the Liberation Front.”
 # 审校：全局：弯撇号／弯引号
 > 「こちらこそ。レイカ、みんなを集めてくれ
 >  解放戦線から加わった人たちを
-“Likewise. Reika, gather everyone. Our new people from the Liberation Front
+“Likewise. Reika, gather everyone. I want to introduce
 ---
 >  みんなに紹介しよう」
-need introductions.”
+the people joining us from the Liberation Front.”
 
 @19567 Reika · レイカ
 # 审校：全局：弯撇号／弯引号

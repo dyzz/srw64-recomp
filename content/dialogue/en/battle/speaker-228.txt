@@ -48,7 +48,7 @@
 # 审校：全局机械统一（引号／撇号／?!／啧／诱饵／奥拉力）
 > 「うあぁっ! ヤ、ヤザン隊長!
 >  これ以上は!」
-“Uwaaah! C-commander Yazan! I can’t take any more!”
+“Uwaaah! C-Commander Yazan! I can’t take any more!”
 
 @8878 Dunkel · ダンケル
 # 触发：重伤（剩余 HP 不足 30%）（通用，2/3）
@@ -109,7 +109,7 @@
 # 触发：回避（通用，3/4）
 # 审校：抽检：回避台词“甘いな”译作“Too naive!”是典型机翻，语境是嫌对方攻击太嫩。
 > 「甘いなっ!」
-“Too slow!”
+“Nice try!”
 
 @8889 Dunkel · ダンケル
 # 触发：回避（通用，4/4）

@@ -134,7 +134,7 @@ to the Queen of Byston Well as well.”
 # 审校：全局：弯撇号／弯引号
 > 「彼だって、こうなる可能性は
 >  考えてたでしょう
-“He must have known this could happen too.
+“He must have known this could happen, too.
 ---
 >  あなたが悪いんじゃないんだから」
 It’s not your fault.”
@@ -147,11 +147,11 @@ It’s not your fault.”
 # 审校：全局：弯撇号／弯引号
 > 「そうそう。まったくドモンといい
 >  あんたといい、単純な奴に限って
-“Exactly. Honestly, you and Domon both, it’s always the simple types
+“That’s right. Honestly, you and Domon both, it’s always the simple types
 ---
 >  ショック受けると
 >  ズーンと沈んじゃうんだから
-who sink like a stone the moment something hits them hard.
+who sink like a stone the moment something hits them.
 ---
 >  もっとシャキッとしなさいよ」
 Pull yourself together already.”
@@ -164,18 +164,18 @@ Pull yourself together already.”
 # 审校：全局：弯撇号／弯引号
 > 「ははっ、ガラじゃないけどさ。
 >  {PartnerName}と仲間として
-“Haha, not really my style, but the only ones who’ve fought alongside {PartnerName}
+“Haha, it’s not like me, but... The ones who fought alongside {PartnerName}
 ---
 >  戦ったことがあるのは、お前の他には
 >  俺とさやかさんとルーくらいだからな
-as comrades are you, me, Sayaka, and Roux.
+as comrades are pretty much just you, me, Sayaka, and Roux.
 ---
 >  万丈も気にしてたぜ」
 Banjo was worried about you too.”
 
 @37276 Brad · ブラッド（按段落 3DD3）
 > 「すまん……お前たち……」
-“Sorry... all of you...”
+“Thanks... all of you...”
 
 @37277 Koji · 甲児
 # 审校：全局：弯撇号／弯引号
@@ -192,7 +192,7 @@ Banjo was worried about you too.”
 # 审校：全局：弯撇号／弯引号
 > 「ならいいんだけど。あ、そうそう、
 >  アストナージさんが
-“Good, then. Oh, right, Astonaige said he wants to talk
+“Good, then. Oh, right, Astonaige said he wanted to talk to you
 ---
 >  回収したヴァイローズの件で
 >  話があるっていってたわよ」
@@ -228,7 +228,7 @@ but what do you want to do?”
 @37284 Brad · ブラッド（按段落 3DD3）
 > ({PartnerNick}…………師匠……
 >  これで……これでよかったのですか……)
-({PartnerNick}... Master... was this... was this the right thing to do...)
+({PartnerNick}... Master... Was this... was this the right thing to do...)
 
 @37285 Astonaige · アストナージ
 > 「おい、{HeroNick}」
@@ -262,15 +262,15 @@ keep fighting. With your soul beside me... in this Super Earthgain...)
 @37290 Shirley · シャリー
 # 审校：改成招呼语气
 > 「ああ、来たわね。アストナージさん」
-“Oh, you’re here. Astonaige!”
+“Oh, there you are. Astonaige!”
 
 @37291 Astonaige · アストナージ
 > 「悪いな、休んでるとこ呼び出して。
 >  ちょっと
-“Sorry to drag you out while you were resting. There’s just
+“Sorry for calling you out while you were resting. There’s something I
 ---
 >  確認したいことがあったもんでね」
-something I wanted to check with you.”
+wanted to check with you.”
 
 @37292 Manami · マナミ（按段落 3DD4）
 > 「なにかしら?」
@@ -501,7 +501,7 @@ you have it.”
 # 检查提示：未用必用译名：スイームルグ→Simurgh
 > 「あたしの……新しいスイームルグ……。
 >  すごいわ。{PartnerNick}のエルブルスが
-“My... new Simurgh... Amazing. {PartnerNick}’s Elbulls
+“My... my new Simurgh... Amazing. So {PartnerNick}’s Elbulls
 ---
 >  あたしのスイームルグに新しい力をくれ
 >  たのね……」
@@ -512,10 +512,10 @@ gave my Simurgh new power...”
 # 检查提示：未用必用译名：スイームルグ→Simurgh
 > 「そう、言葉通りにね。これでスイーム
 >  ルグは単体で飛行が可能になり
-“Yes, quite literally. Now the Simurgh can fly on its own,
+“That’s right, quite literally. Now the Simurgh can fly on its own,
 ---
 >  すべての装備がパワーアップしたわよ」
-and all its equipment has been powered up.”
+and every piece of equipment has been upgraded.”
 
 @37321 Manami · マナミ（按段落 3DD4）
 # 审校：全局：弯撇号／弯引号
@@ -531,10 +531,10 @@ and all its equipment has been powered up.”
 # 检查提示：未用必用译名：スイームルグ→Simurgh
 > 「この新しいスイームルグの名前よ。
 >  華麗とか、輝かしいとか
-“The name for the new Simurgh. It means gorgeous, radiant,
+“The name for this new Simurgh. It means gorgeous, or radiant,
 ---
 >  すてきなって意味よ」
-wonderful.”
+or wonderful.”
 
 @37324 Shirley · シャリー
 # 审校：全局：弯撇号／弯引号
@@ -713,13 +713,13 @@ we begin the second attack. Everyone, get some rest.”
 
 @37355 Kamille · カミーユ
 > 「フォウ! フォウ、会いたかった……」
-“Four! Four, I wanted to see you...”
+“Four! Four, I’ve missed you so much...”
 
 @37356 Four · フォウ
 # 审校：全局：弯撇号／弯引号
 > 「カミーユッ! 必ず
 >  会いに来てくれるって、思ってたよ」
-“Kamille! I knew you’d come to see me for sure.”
+“Kamille! I just knew you’d come to see me.”
 
 @37357 Four · フォウ
 # 审校：全局：弯撇号／弯引号
@@ -754,11 +754,11 @@ we begin the second attack. Everyone, get some rest.”
 # 审校：陈述句误加问号
 > 「でも変だ。おフロに入るまで、カミーユ
 >  のこと忘れてたんだよ? なんでだろうね」
-“Isn’t that weird? Until I got in the bath, I’d forgotten all about you, Kamille. Why do you think that is?”
+“It’s weird, though. I’d forgotten all about you, Kamille, until I got in the bath. I wonder why.”
 
 @37364 Kamille · カミーユ
 > 「僕のこと、キライになったんだろう」
-“You must have started hating me.”
+“Maybe you started to hate me.”
 
 @37365 Four · フォウ
 # 审校：全局：弯撇号／弯引号
@@ -774,13 +774,13 @@ my head goes empty, and a different me slips inside. So...”
 # 审校：全局：弯撇号／弯引号
 > 「だめだ。フォウは
 >  あのマシーンに乗っちゃいけない」
-“No. Four, you can’t ride that machine.”
+“No. Four, you can’t get in that machine.”
 
 @37367 Four · フォウ
 # 审校：全局：弯撇号／弯引号
 > 「うん、カミーユがそうしろっていうんなら、
 >  もう乗らない
-“Okay. If you say so, Kamille, I won’t ride it anymore.
+“Okay. If you say so, Kamille, I won’t get in it anymore.
 ---
 >  ……ねぇカミーユ……あなた、
 >  あたしの敵じゃないよね?」
@@ -1155,7 +1155,7 @@ Kamille, you bastard, you’ve got some nerve!!”
 
 @37429 Jerid · ジェリド
 > 「待て! カミーユッ!!」
-“Wait! Kamille!!”
+“Hold it, Kamille!!”
 
 @37430 Manami · マナミ（按段落 3DD4）
 # 审校：全局：弯撇号／弯引号
@@ -1192,7 +1192,7 @@ judgment by the hand of God!”
 # 审校：补主语
 > 「君の記憶を
 >  {HeroMech}で治す」
-“I’ll use the {HeroMech} to get your memories back.”
+“To the {HeroMech}. We’ll get your memories back there.”
 
 @37437 Four · フォウ
 > 「記憶? あたしの記憶……?」
@@ -1365,7 +1365,7 @@ It’s me, Kamille! Don’t you recognize me?!”
 # 审校：“トレーズ派”按词表 Treize 处理为“the Treize faction”，比“Treize's faction”更自然。
 > 「カミーユ・ビダンは{HeroMech}の
 >  戦闘パイロットだ
-“Kamille Bidan is the combat pilot of the {HeroMech}.
+“Kamille Bidan is a combat pilot of the {HeroMech}.
 ---
 >  トレーズ派の中核の戦士として
 >  認知されている」
@@ -1493,7 +1493,7 @@ can you take the Z out in a carrier?”
 @37492 Four · フォウ
 # 审校：全局：弯撇号／弯引号
 > 「出てきたか、Z」
-“So, the Z shows itself.”
+“So you’ve shown yourself, Z.”
 
 @37493 Amuro · アムロ
 > 「カミーユ、離れていろ!」
@@ -1581,11 +1581,11 @@ I’m Chizuru Nambara of the Combattler team. Pleased to meet you.”
 # 审校：全局：弯撇号／弯引号
 > 「ちぇっ、ちずるのやつ、
 >  ひとりでいい格好しやがって
-“Tch, that Chizuru, hogging all the good lines for herself.
+“Tch, Chizuru’s trying to look good all by herself.
 ---
 >  葵豹馬だ。
 >  ま、ひとつよろしく頼むぜ」
-I’m Hyoma Aoi. Well, nice to be working with you.”
+I’m Hyoma Aoi. Glad to be on board.”
 
 @37510 Juzo · 十三
 # 审校：关西腔人物太生硬
@@ -1851,7 +1851,7 @@ and I’ll take it back with these fists!”
 @37555 Four · フォウ
 > 「ハエがちょこまかと……
 >  うぅ……頭が……!」
-“This fly keeps buzzing around... ugh... my head...!”
+“Pesky fly, flitting around... Ugh... my head...!”
 
 @37556 Kamille · カミーユ
 # 审校：mustn't生硬
@@ -1870,7 +1870,7 @@ Answer me, Four!”
 # 审校：全局：弯撇号／弯引号
 > 「フォウ、気がついたのか?
 >  よし、コクピットをあけるんだ
-“Four, are you back to yourself? Good, open the cockpit.
+“Four, are you yourself again? Good, open the cockpit.
 ---
 >  サイコガンダムにいてはいけない。はやく!」
 You can’t stay in the Psycho Gundam. Hurry!”
@@ -1912,7 +1912,7 @@ You can’t stay in the Psycho Gundam. Hurry!”
 @37566 Four · フォウ
 > 「カミーユ・ビダンは{HeroMech}の
 >  戦闘パイロットだ
-“Kamille Bidan is the combat pilot of the {HeroMech}.
+“Kamille Bidan is a combat pilot of the {HeroMech}.
 ---
 >  トレーズ派の中核の戦士として
 >  認知されている」
@@ -1942,7 +1942,7 @@ He is recognized as a core warrior of the Treize faction.”
 @37571 Four · フォウ
 > 「カミーユ・ビダンは{HeroMech}の
 >  戦闘パイロットだ
-“Kamille Bidan is the combat pilot of the {HeroMech}.
+“Kamille Bidan is a combat pilot of the {HeroMech}.
 ---
 >  トレーズ派の中核の戦士として
 >  認知されている」
@@ -2121,7 +2121,7 @@ I want them treated as such.”
 ---
 >  会えるわ。本当に……あなたの
 >  中へ入ることができるんだから……)
-Because now... I can truly be inside you...)
+Because now... I can truly become a part of you...)
 
 @37600 Kamille · カミーユ
 # 审校：全局：弯撇号／弯引号
@@ -2171,7 +2171,7 @@ This can’t be true! Foouuuuuur!!”
 # 审校：全局：弯撇号／弯引号
 > 「フォウ、君の記憶は
 >  きっと取りもどすよ」
-“Four, I’m sure we’ll get your memories back.”
+“Four, I’ll get your memories back, no matter what.”
 
 @37609 Four · フォウ
 # 审校：全局：弯撇号／弯引号
@@ -2218,7 +2218,7 @@ there’s still the matter of the drugs. Have Dr. Hasan examine her.”
 # 审校：全局：弯撇号／弯引号
 > 「ああ……そうでなくては、人の未来に
 >  期待など持てんよ……」
-“Yes... Otherwise, there’d be no hope for humanity’s future...”
+“Yes... otherwise, we could hardly hold out any hope for humanity’s future...”
 
 @37616 Fa · ファ
 > 「……カミーユ……」
@@ -2611,7 +2611,7 @@ It’d be best to let her sleep a while longer.”
 # 审校：全局：弯撇号／弯引号
 > 「フッ、気にするな。
 >  俺とお前の仲じゃないか」
-“Heh, don’t mention it. After all we’ve been through?”
+“Heh, don’t mention it. No need for that between us.”
 
 @37681 Allenby · アレンビー
 > 「ドモン……」

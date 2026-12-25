@@ -330,7 +330,7 @@ So they’ve summoned the generals from the Asteroid Frontline Base...”
 # 审校：与 21836 同一句口号措辞统一
 > 「すぐれた者によるよりよき指導、
 >  それに従う無垢なる従順……
-“Wise guidance by the superior, and the innocent obedience of those who follow...
+“Better guidance from the superior, and innocent obedience from those who follow...
 ---
 >  私の理想とした国家の建設は
 >  夢で終わらせはせん……」
@@ -384,7 +384,7 @@ If you are called a Saint, then for my father’s sake... and for mine,
 pray. That the superior may be blessed... For a pitiful man
 ---
 >  哀れな男のために……祈ってくれ!」
-who laid hands on his own father... pray!”
+who killed his own father... pray!”
 
 @22111 Roanne · ロアン
 # 审校：全局：弯撇号／弯引号
@@ -1345,7 +1345,7 @@ then turn this situation around!”
 # 审校：閣下 统一 His Excellency
 # 检查提示：未用必用译名：ル・カイン→Le Cain
 > 「ル、ル・カイン閣下アァァァーッ!!」
-“Y-Your Excellency!!”
+“L-Lord Le Caaain!!”
 
 @22247 Zechs · ゼクス
 # 审校：全局：弯撇号／弯引号
@@ -1454,7 +1454,7 @@ Roanne Demitrich.”
 
 @22264 Roanne · ロアン
 > 「はっ?」
-“Huh?”
+“Sir?”
 
 @22265 Le Cain · ル・カイン
 # 审校：全局：弯撇号／弯引号
@@ -1622,7 +1622,7 @@ a fleeting dream to you all. Until I return, I shall leave your life in your han
 @22289 Alan · アラン
 > 「クッ……ばかな!
 >  なぜル・カインを逃がした!?
-“Ngh... impossible! Why did you let Le Cain escape?!
+“Ngh... damn it! Why did you let Le Cain escape?!
 ---
 >  奴は親衛隊と合流して、
 >  最後の戦いに望むつもりだぞ」

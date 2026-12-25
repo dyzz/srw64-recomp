@@ -35,7 +35,7 @@ Something may be up, but either way, we won’t last long without resupply.”
 # 审校：全局：弯撇号／弯引号
 > 「そういう仕事のために、
 >  ここにいるのですからね」
-“That’s exactly why I’m here, after all.”
+“That’s the kind of work I’m here for, after all.”
 
 @20049 Amuro · アムロ
 > 「ベルトーチカ……」
@@ -45,7 +45,7 @@ Something may be up, but either way, we won’t last long without resupply.”
 # 审校：全局：弯撇号／弯引号
 > 「ちゃんと補給をして戦わなければ、
 >  帝国を地球から
-“If we don’t resupply properly and keep fighting, we’ll never
+“If we don’t get properly resupplied before we fight, we’ll never
 ---
 >  追い出すことなんて、
 >  できないでしょう?」
@@ -132,13 +132,13 @@ Captain Amuro sure works fast.”
 @20062 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
 > 「…………ベルトーチカ、同情ならいい」
-“...Beltorchika, if it’s pity, I don’t need it.”
+“...Beltorchika, I don’t need your pity.”
 
 @20063 Beltorchika · ベルトーチカ
 # 审校：全局：弯撇号／弯引号
 > 「あたしは、
 >  それほど鈍くないといったでしょ?
-“I told you, I’m not that dense, didn’t I?
+“Didn’t I tell you? I’m not that dense.
 ---
 >  女の愛撫で男を
 >  奮い立たせることができるのなら
@@ -226,15 +226,15 @@ changed much since before the occupation.”
 # 审校：全局：弯撇号／弯引号
 > 「ネオホンコンは地球人の
 >  行政官がいる
-“Neo Hong Kong has an Earthling administrator.
+“Neo Hong Kong is a special administrative region with an
 ---
 >  特別行政区なのさ。例の
 >  ロームフェラ財団がらみらしいんだがな
-It’s a special administrative zone. Seems the Romefeller Foundation is involved.
+Earthling administrator. Something to do with the Romefeller Foundation, apparently.
 ---
 >  ま、ロームフェラも少なくとも1つは、
 >  いいことをしたってわけだ」
-Well, I suppose even Romefeller has done at least one good thing.”
+Well, I guess Romefeller’s done at least one good thing.”
 
 @20078 Roux · ルー
 # 审校：原文“アムロさんたち”指阿姆罗等人，初稿“you and the others”把说话对象弄混了，改为“Amuro and the others”。
@@ -542,10 +542,10 @@ but we have no pilot for it.”
 ---
 >  もう二度と会えないかもしれないって
 >  思ってた……うぅっ……
-I thought I might never see you again... ugh...
+I thought I might never see you again... ohh...
 ---
 >  ごめんなさい……やだ、みっともないわ」
-I’m sorry... ugh, look at me.”
+I’m sorry... oh no, just look at me.”
 
 @20134 David · デビッド
 # 审校：全局：弯撇号／弯引号
@@ -558,7 +558,7 @@ I’m sorry... ugh, look at me.”
 # 检查提示：未用必用译名：トレーズ→Treize
 > (レジスタンスどもめ、
 >  ここで始末をつけてやるぞ
-(These resistance dogs... I’ll finish them off right here.
+(These Resistance dogs... I’ll finish them off right here.
 ---
 >  この程度のことでトレーズ様の
 >  お手を、わずらわせるわけにはいかん)
@@ -588,15 +588,15 @@ That’ll only invite suspicion, whether you deserve it or not.”
 # 审校：去掉 it can't be helped
 > 「いやいや、そんなつもりはありませんよ。
 >  よろしい、そこまでおっしゃるのなら
-“No, no, that’s not my intention at all. Very well, if you insist that much,
+“No, no, nothing of the sort. Very well, if you insist,
 ---
 >  しかたありませんな。
 >  私の実験部隊でアウドムラを
-so be it. I’ll have my experimental unit strike
+I suppose I have no choice. I’ll have my experimental unit strike the Audhumla.
 ---
 >  叩くとしましょう。トレーズ特佐には
 >  よろしくお伝えいただきたい」
-the Audhumla. Please give my regards to Special Colonel Treize.”
+Do give my regards to Special Colonel Treize.”
 
 @20139 Lady · レディ
 # 审校：更像口语
@@ -622,11 +622,11 @@ Incidentally, have you seen to that matter?”
 # 审校：全局：弯撇号／弯引号
 > 「これは先生。
 >  聞いていらしたとはお人が悪い
-“Ah, Master. Listening in? How very wicked of you.
+“Ah, Master. Eavesdropping? How wicked of you.
 ---
 >  もちろんですとも。
 >  そちらのほうはよろしく頼みましたよ」
-Of course I have. I’ll be counting on you for your part as well.”
+Of course. I’ll leave your end of things to you, then.”
 
 @20143 ???
 > 「フフフフフ、まかせておけ」
@@ -680,7 +680,7 @@ You can handle it, can’t you?”
 
 @20151 Kamille · カミーユ
 > 「何を?」
-“Do what?”
+“What is it?”
 
 @20152 Four · フォウ
 > 「キスして……」
@@ -759,7 +759,7 @@ I want to know who I was. That’s what I was looking for.”
 # 审校：獣戦機 是四架机，统一为 Beast Fighters
 > 「艦長、獣戦機は
 >  調整が終了していない
-“Captain, the Beast Fighters aren’t done being tuned.
+“Captain, we’re still tuning the Beast Fighters.
 ---
 >  すまないが少し待ってくれ」
 Sorry, but give us a little more time.”
@@ -840,16 +840,16 @@ bring my memories back to me!”
 # 检查提示：未用必用译名：獣戦機隊→Cyber Beast Force
 > 「ああ。獣戦機隊に野性を
 >  しばる理性はいらねぇってな!
-“Yeah. The Cyber Beast Force doesn’t need reason to chain down its wild instincts!
+“Yeah. The Cyber Beast Force doesn’t need reason chaining down its wild side!
 ---
 >  わかったら、腹くくって見物してな!」
-Got it? Then sit tight and watch!”
+Got it? Then brace yourself and watch!”
 
 @20181 Ryo · 亮
 # 审校：全局：弯撇号／弯引号
 > 「フッ、あいかわらずの単細胞ぶりだな
 >  威勢だけでは戦いには勝てんぞ」
-“Hmph, as simple-minded as ever. Bluster alone won’t win a fight.”
+“Hmph, as simple-minded as ever. Bravado alone won’t win a fight.”
 
 @20182 Shinobu · 忍
 # 审校：全局：弯撇号／弯引号
@@ -860,7 +860,7 @@ Got it? Then sit tight and watch!”
 # 审校：全局：弯撇号／弯引号
 > 「まぁまぁ忍。いいじゃないか亮、
 >  それでこそ忍っていうもんだろ」
-“Now, now, Shinobu. Lighten up, Ryo. That’s what makes him Shinobu.”
+“Now, now, Shinobu. Come on, Ryo, let it go... that’s what makes Shinobu Shinobu.”
 
 @20184 Sara · 沙羅
 # 审校：全局：弯撇号／弯引号
@@ -887,7 +887,7 @@ The enemy’s right in front of us! Doctor, can’t we launch yet?!”
 # 审校：全局：弯撇号／弯引号
 > 「へっ、やけにのんびりした
 >  出撃じゃねぇか」
-“Heh, that’s one awfully laid-back launch.”
+“Heh, that’s one awfully leisurely launch.”
 
 @20188 Sara · 沙羅
 # 审校：全局：弯撇号／弯引号
@@ -1047,7 +1047,7 @@ The lab said if I defeated the Resistance, they’d give me my memories back.”
 “Then stop being my enemy! Be kind to me!
 ---
 >  いじめられるの……嫌なの……」
-I don’t want... to be picked on...”
+I don’t want... to be hurt...”
 
 @20216 Kamille · カミーユ
 > 「フォウ!」
@@ -1164,7 +1164,7 @@ I’m sorry, but there’s no way to save her right now.”
 
 @20235 Domon · ドモン
 > 「し、しかし!」
-“B-but still!”
+“B-but!”
 
 @20236 Amuro · アムロ
 # 审校：“fulfilling your purpose”“没达成目的就死”生硬
@@ -1184,7 +1184,7 @@ I’m sorry, but there’s no way to save her right now.”
 # 审校：全局：弯撇号／弯引号
 > 「カミーユ!? やっぱりあなたも、
 >  あたしをいじめにきたのね!?
-“Kamille?! So you came to pick on me too, didn’t you?!
+“Kamille?! So you came to torment me too, didn’t you?!
 ---
 >  キライだぁぁっ!!」
 I hate you!!”
@@ -1196,7 +1196,7 @@ I hate you!!”
 @20241 Four · フォウ
 > 「くっ……気持ちが悪い……。
 >  こんな敵がいるのか……」
-“Ngh... this feeling is sickening... What kind of enemy is this...?”
+“Ngh... this feels awful... Is there really an enemy like this...?”
 
 @20242 Quattro · クワトロ
 # 审校：全局：弯撇号／弯引号
@@ -1512,10 +1512,10 @@ She’ll be more use than someone who knows nothing.”
 # 审校：全局：弯撇号／弯引号
 > 「それはひどいおっしゃりようですな。
 >  あれはまだまだ実験段階だと
-“That’s a harsh way to put it. I believe I told you that one is still
+“That’s rather harsh. I believe I told you they’re still
 ---
 >  申し上げておいたはずですよ」
-very much in the experimental stage.”
+in the experimental stage.”
 
 @20296 Lady · レディ
 # 审校：全局：弯撇号／弯引号

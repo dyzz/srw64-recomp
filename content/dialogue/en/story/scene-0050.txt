@@ -11,12 +11,12 @@
 @33844 Luna · ルーナ
 > 「地球人の艦隊が要塞を発し
 >  て、この月へと向かっているようです」
-“The Earthling fleet has left the fortress and appears to be heading for the Moon.”
+“The Earthling fleet has left the fortress and appears to be heading for the moon.”
 
 @33845 Shapiro · シャピロ
 > 「そろそろ、くるころだと思っていた。
 >  用意は万全だ」
-“I was expecting them about now. We are fully prepared.”
+“I expected them about now. We are fully prepared.”
 
 @33846 Luna · ルーナ
 > 「地球人たちも必死の様子。
@@ -27,11 +27,11 @@
 # 审校：全局：弯撇号／弯引号
 > 「フッ、そんなものはゴミのようなものだ。
 >  もっとも“奴ら”が出てくれば
-“Heh, that lot is so much garbage. Granted, if ‘they’ show up,
+“Hmph, such a force is mere garbage. Of course, if ‘they’ show up,
 ---
 >  少しは違ってくるが、それでも
 >  わが軍の勝利はゆるぎはせん」
-it may be a little different, but even then, our victory is assured.”
+it will make some difference, but even then our victory is assured.”
 
 @33848 Luna · ルーナ
 > 「…………あれは……」
@@ -52,10 +52,10 @@ Lord Shapiro?”
 @33851 Shapiro · シャピロ
 > 「何を祈るかだと? フッ、神になろう
 >  という私に星くずなどに祈ることなど
-“What would I wish for? Heh, I am to become a god. I have no need
+“What would I wish for? Hmph, I intend to become a god. I have nothing to wish
 ---
 >  何もない」
-to pray to specks of stardust.”
+upon a speck of stardust.”
 
 @33852 Luna · ルーナ
 # 审校：精读：与 33433 同句统一，去掉多出的 my lord
@@ -79,15 +79,15 @@ stardust...”
 # 审校：全局：弯撇号／弯引号
 > (モビルドールの生産工場か……すで
 >  にかなりの数がロールアウトしているな
-(A Mobile Doll production plant... A considerable number have already rolled out.
+(A Mobile Doll production plant... Quite a number have already rolled out.
 ---
 >  月基地攻略に参加しない
 >  機体……OZの地球圏支配の
-Machines not taking part in the moon base assault... Machines meant for
+Machines not taking part in the moon base assault... units meant for OZ’s
 ---
 >  ために使われる機体か。ならば、
 >  工場ごと破壊する……)
-OZ’s domination of the Earth Sphere. Then I’ll destroy the whole plant...)
+domination of the Earth Sphere. Then I’ll destroy the whole factory...)
 
 @33856 Specials · スペシャルズ
 > 「こっちだ!」
@@ -95,7 +95,7 @@ OZ’s domination of the Earth Sphere. Then I’ll destroy the whole plant...)
 
 @33857 Specials · スペシャルズ
 > 「いたぞ! 捕まえろ!!」
-“There he is! Seize him!!”
+“There he is! Get him!!”
 
 @33858 Heero · ヒイロ
 > 「フン、遅いな……」
@@ -108,7 +108,7 @@ OZ’s domination of the Earth Sphere. Then I’ll destroy the whole plant...)
 
 @33860 Specials · スペシャルズ
 > 「ぎゃああぁーっ!」
-“Gyaaaah!”
+“Gyaaaaah!”
 
 @33861 Heero · ヒイロ
 > 「エネルギーパイプはどこだ……」
@@ -144,18 +144,18 @@ I will kill you.”
 # 审校：全局：弯撇号／弯引号
 > 「ここがサイド7か。
 >  宇宙港も意外に人が多いが
-“So this is Side 7. The spaceport’s busier than I figured, but
+“So this is Side 7. The spaceport’s got more people than I expected, but it
 ---
 >  思ったよりも平和そうなんだな。
 >  中じゃモビルドールの大量生産が
-it looks a lot more peaceful than I thought. Word is they’ve started mass-producing
+seems more peaceful than I thought. Word is they’ve started mass-producing
 ---
 >  開始されているって話だが……
 >  まったく、ここの連中は自分たちが
-Mobile Dolls inside... Jeez, do these people even get
+Mobile Dolls inside... Sheesh, do these people even know what they’re
 ---
 >  何をやらされてるか、わかってんのかね」
-what they’re being made to do?”
+being made to do?”
 
 @33868 Hilde · ヒルデ
 > 「ちょっとあなた」
@@ -215,7 +215,7 @@ then fight with OZ.”
 @33877 Duo · デュオ
 # 审校：全局：弯撇号／弯引号
 > 「そいつはいいや。ま、考えさせてもらうよ」
-“That’s a good one. Well, I’ll give it some thought.”
+“Now there’s an idea. Well, I’ll give it some thought.”
 
 @33878 Shinobu · 忍
 > 「アポロ作戦が発令された。
@@ -296,7 +296,7 @@ fight left in them than we expected. Lose your cool and you’ll get hurt.”
 # 审校：全局：弯撇号／弯引号
 > 「だけど、沙羅の気持ちもわかるけど
 >  気負いすぎるのはよくないんじゃないか」
-“But I get how Sara feels. Still, I don’t think getting too worked up is a good idea.”
+“I get how Sara feels, but I don’t think getting too worked up is a good idea.”
 
 @33891 Shinobu · 忍
 # 审校：全局：弯撇号／弯引号
@@ -368,15 +368,15 @@ If need be, we’ll crush them too.”
 # 审校：全局：弯撇号／弯引号
 > 「承知しております。が、帝国さえ
 >  排除することができれば、奴らを
-“Of course. But once the Empire is out of the way,
+“I’m well aware. But once we’ve eliminated the Empire, there’ll be no need
 ---
 >  使う必要もありますまい」
-we’ll have no further use for them.”
+to keep using them.”
 
 @33902 Jamitov · ジャミトフ
 # 审校：全局：弯撇号／弯引号
 > 「それは、そうだがな」
-“True enough, but...”
+“True enough, I suppose.”
 
 @33903 Bask · バスク
 # 审校：全局：弯撇号／弯引号
@@ -399,11 +399,11 @@ we’ll have no further use for them.”
 # 审校：全局：弯撇号／弯引号
 > 「フッフッフッ、待ちかねたぞ
 >  地球人どもめ。今度こそ
-“Heh heh heh, I’ve been waiting for you, Earthlings! This time
+“Heh heh heh, I’ve been waiting for this, you Earthlings. This time,
 ---
 >  貴様らに敗北の苦汁をなめさせ
 >  てやるわ! よーし、出撃するぞ!!」
-I’ll make you taste the bitter dregs of defeat! All right, let’s move out!!”
+I’ll make you taste the bitterness of defeat! All right, we sortie!!”
 
 @33907 Shapiro · シャピロ
 > 「待て、ヘルマット」
@@ -422,10 +422,10 @@ I’ll make you taste the bitter dregs of defeat! All right, let’s move out!!�
 # 审校：全局：弯撇号／弯引号
 > 「なんだと!? それでは奴らが、この
 >  月面まで来てしまうではないか!
-“What?! Then they’ll get all the way to the lunar surface!
+“What?! Then they’ll reach the lunar surface!
 ---
 >  そんなことはせずとも、この俺が」
-You don’t need to do that, I can...”
+There’s no need for such tricks. I alone can...”
 
 @33911 Shapiro · シャピロ
 # 审校：全局：弯撇号／弯引号
@@ -436,7 +436,7 @@ You don’t need to do that, I can...”
 # 审校：全局：弯撇号／弯引号
 > 「くっ……わかった! 俺は戦艦で
 >  待機している!」
-“Ngh... Fine! I’ll wait on the battleship!”
+“Ngh... Fine! I’ll wait aboard the battleship!”
 
 @33913 Shapiro · シャピロ
 # 审校：全局：弯撇号／弯引号
@@ -457,11 +457,11 @@ then strike the enemy on the lunar surface, in two stages...?”
 @33915 Shapiro · シャピロ
 > 「黙れルーナ。口だしは無用だ。
 >  この俺の作戦通りにやれば
-“Silence, Luna. I don’t need your advice. Follow my plan,
+“Silence, Luna. Keep your opinions to yourself. If all goes according to my plan,
 ---
 >  奴らにとってこの月は地獄と化す
 >  だろう。クククククッ」
-and this moon will become hell for them. Kukukukuku.”
+this moon will become a living hell for them. Heh heh heh heh.”
 
 @33916 Luna · ルーナ
 > 「………………」
@@ -662,7 +662,7 @@ I shoot down!”
 # 审校：全局：弯撇号／弯引号
 > 「フン、もとレジスタンスの連中か。
 >  トレーズの直属部隊だったというが
-“Hmph, the former resistance lot, huh. I hear they were Treize’s own unit,
+“Hmph, the former Resistance lot, huh. I hear they were Treize’s own unit,
 ---
 >  本当に役に立つんだろうな」
 but are they actually any use?”
@@ -701,7 +701,7 @@ a record in battle. Or are you Treize’s rebels after all,
 ---
 >  反乱分子であって、命令には
 >  従えないというのか」
-and unable to follow orders?”
+and refusing to follow orders?”
 
 @33954 Quattro · クワトロ
 # 审校：全局：弯撇号／弯引号
@@ -737,7 +737,7 @@ the Imperial army. We’ve no choice but to do it.”
 @33959 Bask · バスク
 # 审校：全局：弯撇号／弯引号
 > 「かまわん、出させい!」
-“I don’t care, launch them!”
+“No matter. Send them out!”
 
 @33960 Bask · バスク
 > 「くっ……ヤザンめ、突っこみすぎおって。
@@ -889,7 +889,7 @@ but we’ll wipe out the Imperial army! Let’s go, Mouar.”
 @33985 Shapiro · シャピロ
 # 审校：原文“口ほどにもない”是对已败退的 Hellmat 的评价，用过去时更自然。
 > 「くっ……ヘルマットめ、口ほどにもない!」
-“Ngh... Helmut, you were all talk!”
+“Ngh... Helmut, you’re all talk!”
 
 @33986 Luna · ルーナ
 > 「どうなさるのですか!?」
@@ -908,7 +908,7 @@ but we’ll wipe out the Imperial army! Let’s go, Mouar.”
 @33989 Shapiro · シャピロ
 > 「ヘルマットへのせめてもの手向けだ。
 >  奴の部隊の残りを投入しろ」
-“Consider it a parting gift for Helmut. Throw in the rest of his forces.”
+“Consider it a parting gift for Helmut. Throw in the rest of his unit.”
 
 @33990 Shapiro · シャピロ
 # 审校：全局：弯撇号／弯引号
@@ -926,14 +926,14 @@ here, in one fell swoop!”
 @33992 Shinobu · 忍
 > 「ヘッ、ようやく出やがったな、
 >  あの野郎」
-“Heh, so the bastard finally showed himself.”
+“Heh, so the bastard’s finally shown himself.”
 
 @33993 Shapiro · シャピロ
 # 审校：全局：弯撇号／弯引号
 # 检查提示：未用必用译名：獣戦機隊→Cyber Beast Force
 > 「獣戦機隊か。よくもここまで
 >  戦い続けてこれたものだ」
-“The Cyber Beast Force. I’m impressed you’ve lasted this long.”
+“The Cyber Beast Force. I’m surprised you’ve managed to keep fighting this long.”
 
 @33994 Shinobu · 忍
 # 审校：全局：弯撇号／弯引号
@@ -960,7 +960,7 @@ I who am to become the god of this universe?”
 @33997 Sara · 沙羅
 > 「なんだって!?
 >  シャピロ、あんたどこまで……!!」
-“What?! Shapiro, how far will you go...?!”
+“What?! Shapiro, just how far will you...!!”
 
 @33998 Shapiro · シャピロ
 > 「さらばだ、我が古き友たちよ。この
@@ -971,13 +971,13 @@ I who am to become the god of this universe?”
 # 审校：全局：弯撇号／弯引号
 > 「バ……バカな!? こんなことはありえん
 >  はずだ……!!」
-“Th-This can’t be?! This shouldn’t be possible...!!”
+“Im-impossible?! This cannot be happening...!!”
 
 @34000 Luna · ルーナ
 # 审校：全局：弯撇号／弯引号
 > 「シャピロ様、ひとまずここは撤退
 >  いたしましょう! もうこれ以上は
-“Lord Shapiro, let us withdraw for now! We cannot hold out
+“Lord Shapiro, let us withdraw for now! We can’t hold out
 ---
 >  持ちこたえられません!」
 any longer!”
@@ -986,7 +986,7 @@ any longer!”
 # 审校：全局：弯撇号／弯引号
 > 「おのれ、おのれぇぇぇぇぇーっ!!
 >  貴様ら、このままでは済まさんぞ!!」
-“Curse you, curse youuuu!! You lot won’t get away with this!!”
+“Curse you, curse youuuuu!! You won’t get away with this!!”
 
 @34002 Bask · バスク
 > 「よーし、あとは簡単だ。残った敵を
@@ -1168,7 +1168,7 @@ take my leave now.”
 # 审校：精读：総帥
 > 「トレーズ総帥は自らその地位を
 >  降りられました。にも関わらず、それに
-“Supreme Commander Treize stepped down of his own accord. And yet they cling
+“Supreme Commander Treize stepped down of his own accord. And yet his followers cling
 ---
 >  固執し、あまつさえ命令拒否を
 >  する。これはどう考えても尋常とは
@@ -1278,7 +1278,7 @@ once again.”
 @34047 Schwarz · シュバルツ
 # 审校：全局：弯撇号／弯引号
 > 「話はあとだ」
-“We’ll talk later.”
+“The explanation can wait.”
 
 @34048 Show · ショウ
 # 审校：全局：弯撇号／弯引号
@@ -1801,7 +1801,7 @@ now, I just don’t like it.”
 # 审校：全局：弯撇号／弯引号
 > 「{HeroMech}は何をしようとして
 >  いる? 俺の感想はともかくとして
-“What’s {HeroMech} trying to do? Whatever I think of it,
+“What’s the {HeroMech} trying to do? Whatever I think of it,
 ---
 >  財団の連中とOZが地球圏を
 >  再統一しようとしてるってのは
@@ -1899,7 +1899,7 @@ are we talking about?”
 ---
 >  だが、{HeroMech}の中には、
 >  そう考える奴はいるかもしれない」
-But there may be some in {HeroMech} who think that way.”
+But there may be some in the {HeroMech} who think that way.”
 
 @34137 Show · ショウ
 # 审校：全局：弯撇号／弯引号
@@ -2105,7 +2105,7 @@ Don’t expect a warm welcome, though.”
 # 审校：“其他家伙”指他谎称的内应
 > 「行ったか……。へっ、ホントに他の連
 >  中なんてのがいりゃ、楽だったんだがな
-“She’s gone... Heh, if those ‘others’ really existed, this’d be a lot easier.
+“They’re gone... Heh, if those ‘others’ really existed, this’d be a lot easier.
 ---
 >  逃げてよ、生きのびろよ……」
 Run. Survive...”
@@ -2202,7 +2202,7 @@ There’s no turning back now.”
 @34186 Quattro · クワトロ
 # 审校：全局：弯撇号／弯引号
 > 「准将とは連絡がとれんか……」
-“I take it we can’t reach the Brigadier General...”
+“So we can’t reach the Brigadier General...”
 
 @34187 Alan · アラン
 # 审校：全局：弯撇号／弯引号
@@ -2236,13 +2236,13 @@ What makes you think General Igor knows anything?”
 
 @34192 Shinobu · 忍
 > 「なんだよ、そりゃ」
-“What the hell is that?”
+“What the hell’s that?”
 
 @34193 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
 > 「ラビアンローズ……ドック艦だな。
 >  しかし1年戦争で大破したのでは
-“La Vie en Rose... the dock ship. But wasn’t it wrecked
+“La Vie en Rose... that’s a dock ship. But wasn’t it heavily damaged
 ---
 >  なかったのか?」
 in the One Year War?”
@@ -2251,7 +2251,7 @@ in the One Year War?”
 # 审校：准将 统一 Brigadier General
 > 「いや、あれはブレックス准将の
 >  偽装だ。ラビアンローズは
-“No, that was a cover set up by Brigadier General Blex. La Vie en Rose is
+“No, that was a cover story by Brigadier General Blex. La Vie en Rose is
 ---
 >  暗礁宙域にいる」
 in the Shoal Zone.”
@@ -2263,7 +2263,7 @@ in the Shoal Zone.”
 @34196 David · デビッド
 > 「なんだ、なら探しにいけばいいじゃないか
 >  そいつと合流することができりゃ
-“What, then we just go look for it. If we can link up with it,
+“Well then, let’s just go find it. If we can link up with it,
 ---
 >  補給もできるんでしょう?」
 we can resupply, right?”
@@ -2272,7 +2272,7 @@ we can resupply, right?”
 # 审校：全局：弯撇号／弯引号
 > 「そうだ。だが、我々も現在はどこに
 >  いるかはわからん」
-“That’s right. But we don’t even know where it is right now.”
+“Yes. But we don’t know where it is right now either.”
 
 @34198 Jun · ジュン
 # 审校：指的是拉维安罗斯
@@ -2291,13 +2291,13 @@ if we go in carelessly, it could get very dangerous.”
 
 @34200 Jun · ジュン
 > 「へぇ、そういうものか」
-“Huh, I didn’t know that.”
+“Huh, so that’s how it is.”
 
 @34201 Alan · アラン
 # 审校：全局：弯撇号／弯引号
 > 「まあいい。ともかく連絡がつけられるか
 >  やってみよう」
-“Well, all right. Anyway, let’s see if we can make contact.”
+“Well, never mind. In any case, let’s see if we can make contact.”
 
 @34202 Kamille · カミーユ
 > 「どうでした?」
@@ -2323,12 +2323,12 @@ if we go in carelessly, it could get very dangerous.”
 ---
 >  開発させていた機体が、
 >  ラビアンローズにあるそうだ」
-had a mobile suit developed, and it’s apparently at La Vie en Rose.”
+commissioned a unit, and apparently it’s at La Vie en Rose.”
 
 @34206 Shinobu · 忍
 > 「戦力の増強もできるってわけだな。
 >  そいつは都合がいいぜ」
-“So we get reinforcements too. Now that’s convenient.”
+“So we get more firepower too. Nice timing.”
 
 @34207 Bright · ブライト
 > 「よし、とりあえず我々はラビアンローズ
@@ -2403,23 +2403,23 @@ so I worked so hard...”
 @34221 Arthur · アーサー
 # 审校：全局：弯撇号／弯引号
 > 「え? なになに? みんなどうしたんだ?」
-“Huh? What, what? What’s with everybody?”
+“Huh? What, what? What’s wrong with everyone?”
 
 @34222 Bright · ブライト
 > 「……貴様ら、何をみている!
 >  さっさと作業にかかれ!」
-“...You lot, what are you staring at?! Get to work, now!”
+“...What are you all staring at?! Get to work, now!”
 
 @34223 Rain · レイン
 > 「はい、すみません。ほらみんな、さっさと
 >  いらっしゃい」
-“Yes, sorry. Come on, everyone, this way.”
+“Yes, sorry. Come along, everyone, quickly now.”
 
 @34224 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
 > 「Zガンダムにリ・ガズィか。しかし、よく
 >  これだけのものがつくれたものだな」
-“The Zeta Gundam and the Re-GZ. Still, it’s amazing they managed to build all this.”
+“A Zeta Gundam and a Re-GZ. Still, it’s amazing they managed to build all this.”
 
 @34225 ???
 > 「アナハイム・エレクトロニクスとのパイプが
@@ -2452,7 +2452,7 @@ a crew member of La Vie en Rose.”
 # 审校：全局：弯撇号／弯引号
 > 「知ってます、アムロ・レイ特尉。
 >  私、ずっとお会いしたいと
-“I know who you are, Special Lieutenant Amuro Ray. I’ve always wanted
+“I know. Special Lieutenant Amuro Ray. I’ve always wanted
 ---
 >  思っていたんですよ」
 to meet you.”
@@ -2460,7 +2460,7 @@ to meet you.”
 @34230 Amuro · アムロ
 > 「ははは、実物を見てがっかりしたん
 >  じゃないか」
-“Ha ha ha, I bet the real thing was a letdown.”
+“Hahaha, I bet I’m a letdown in person.”
 
 @34231 Chan · チェーン
 > 「そんなことないです。
@@ -2495,10 +2495,10 @@ in exchange for combat data.”
 # 审校：全局：弯撇号／弯引号
 > 「解放戦線にか? 帝国軍や
 >  ロームフェラに協力する裏でか
-“The Liberation Front? While helping the Imperial Army and Romefeller behind the scenes?
+“The Liberation Front? Behind the backs of the Imperial Army and Romefeller, while working with them too?
 ---
 >  まるっきり死の商人だな」
-They’re merchants of death, pure and simple.”
+They’re nothing but merchants of death.”
 
 @34237 Chan · チェーン
 # 审校：全局：弯撇号／弯引号
@@ -2520,13 +2520,13 @@ is at least one of their reasons.”
 
 @34240 Chan · チェーン
 > 「なにって……あなたは?」
-“What do you mean, what? ...And who are you?”
+“What do you mean...? Who are you?”
 
 @34241 Beltorchika · ベルトーチカ
 # 审校：全局：弯撇号／弯引号
 > 「ベルトーチカ・イルマ、アーガマのクルーよ
 >  あんまりアムロにちょっかい出さないで」
-“Beltorchika Irma, Argama crew. Don’t get too cozy with Amuro.”
+“Beltorchika Irma, crew of the Argama. Don’t get too cozy with Amuro.”
 
 @34242 Chan · チェーン
 # 审校：全局：弯撇号／弯引号
@@ -2604,7 +2604,7 @@ A new Gundam. You can’t do that, can you?”
 @34255 Shingo · 真吾
 # 审校：全局：弯撇号／弯引号
 > 「チャンスがあるのは、お前だけじゃないぜ」
-“You’re not the only one with a shot.”
+“You’re not the only one with a chance, you know.”
 
 @34256 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
@@ -2626,7 +2626,7 @@ A new Gundam. You can’t do that, can you?”
 # 审校：笑声后应加感叹号以匹配原文「ハハハハハハッ」的爆发感，同时“修業が足りん”改为更符合 Schwarz 严肃口吻的“lack training”。
 > 「ハハハハハハッ、修業が足りんぞ
 >  ドモン!!」
-“Ha ha ha ha ha ha! You still lack training, Domon!!”
+“Hahahahahaha, your training is lacking, Domon!!”
 
 @34260 Sai Saici · サイ・サイシー
 # 审校：全局：弯撇号／弯引号

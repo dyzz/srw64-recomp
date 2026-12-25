@@ -317,7 +317,7 @@ to here.”
 ---
 >  じっとしてるからそんなこと考えるんだ。
 >  整備でも手伝ってこよう」
-You only think like that because you’re sitting still. I’ll go lend a hand with maintenance.”
+You only think like that because you’re sitting still. Let’s go lend a hand with maintenance.”
 
 @40968 David · デビッド
 # 审校：全局：弯撇号／弯引号
@@ -534,7 +534,7 @@ gave you courage, I hardly approve of deceiving people.”
 ---
 >  信じましょう。ここまで戦い続けて
 >  きた、あたしたちの力を」
-Let us believe in our own strength, the strength that has carried us this far.”
+Let’s believe in our own strength, the strength that has carried us this far.”
 
 @41004 Ryoma · リョウ
 # 审校：全局：弯撇号／弯引号
@@ -633,10 +633,10 @@ I would never have used the ‘Grados Crest.’”
 # 审校：全局：刻印＝Crest
 > 「それで、今まで
 >  “グラドスの刻印”のことを
-“So that is why you kept the ‘Grados Crest’
+“So that’s why you kept the ‘Grados Crest’ a secret
 ---
 >  秘密になさっていたのですね?」
-a secret all this time?”
+all this time?”
 
 @41019 Julia · ジュリア
 # 审校：英文去套话
@@ -662,12 +662,12 @@ who left this Crest behind.”
 @41020 Bunny · バニー
 > 「艦長、衛星軌道上のグワダン
 >  から通信です」
-“Captain, we have a communication from the Gwadan in satellite orbit.”
+“Captain, we have a transmission from the Gwadan in satellite orbit.”
 
 @41021 Quattro · クワトロ
 > 「グワダン……ハマーンか。
 >  どういうつもりだ……?」
-“The Gwadan... Haman? What does she want...?”
+“The Gwadan... Haman. What is she up to...?”
 
 @41022 Bright · ブライト
 > 「バニー、メインスクリーンに出してくれ」
@@ -725,7 +725,7 @@ Now then, members of the {HeroMech}, I wish you success in your operation.”
 @41029 Quattro · クワトロ
 > 「……いまだグワダン1隻しか出さずに、
 >  よくいう」
-“...Big words, from someone who’s still sent nothing but the Gwadan.”
+“...Big words, from someone who’s sent nothing but the Gwadan.”
 
 @41030 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号

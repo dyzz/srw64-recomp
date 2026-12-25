@@ -131,7 +131,7 @@ a prisoner of the aliens...”
 ---
 >  感心していたのだ。さすがは
 >  “ソロモンの悪夢”と呼ばれた
-that you made it back alive at all. Just what I would expect of the man called
+that you made it back alive at all. You truly are the man they call
 ---
 >  アナベル・ガトー少佐だとな」
 the ‘Nightmare of Solomon,’ Major Anavel Gato.”
@@ -216,10 +216,10 @@ called the Psycho Gundam.”
 # 审校：全局：弯撇号／弯引号
 > 「お前が組織しているという
 >  ニュータイプ部隊ならば、どうだ?
-“What about this Newtype Corps you’re organizing?
+“What of this Newtype Corps you are said to be organizing?
 ---
 >  プルだけではないのだろう?」
-It’s not just Ple, is it?”
+Ple is not the only one, is she?”
 
 @41788 Glemy · グレミー
 # 审校：全局：弯撇号／弯引号
@@ -476,7 +476,7 @@ More importantly, you said your name’s Roux, right?”
 
 @41825 Chara · キャラ
 > 「グレミーの坊やが、よろしくってさ」
-“Young Master Glemy says hello.”
+“Our boy Glemy hopes you’ll be nice to him.”
 
 @41826 Roux · ルー
 # 审校：精读：よろしくしてやる
@@ -691,7 +691,7 @@ If we waste time, Haman’s plan to split the enemy will be for nothing.”
 # 审校：Emperor Zuul's voice requires no contractions and a grand, cold tone; the existing translation uses contractions, so they are removed.
 > 「うろたえるでない。このワシが負けるなど
 >  ありえんのだ。返り討ちにしてくれるわ」
-“Do not panic. There is no possibility that I could lose. I shall crush them.”
+“Do not panic. It is impossible for me to lose. I shall crush them.”
 
 @41859 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
@@ -951,7 +951,7 @@ You could never defeat me!”
 # 审校：精读：破折号
 > (マーズ……マーズよ。お前はいま、
 >  ズールを倒し、生き抜くことだけを
-(Mars... Mars, my boy. Right now, you think only of defeating Zuul and surviving.
+(Mars... Oh, Mars. Right now, you think only of defeating Zuul and surviving.
 ---
 >  考えている。だが、生きるということは
 >  死を知るということ、命をかける
@@ -1158,7 +1158,7 @@ That will end it all!”
 
 @41931 Reika · レイカ
 > 「しつこいわね、まだやるつもりなの!?」
-“How persistent. They still intend to fight?!”
+“They don’t know when to quit. They still want to fight?!”
 
 @41932 Bright · ブライト
 # 审校：精读：甘かった

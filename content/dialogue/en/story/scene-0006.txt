@@ -60,10 +60,10 @@ so I do not know what became of it.”
 @17893 Koji · 甲児
 > 「おっいたいた。みんな、
 >  なんかギャリソンさんが
-“Oh, there you are. Hey everyone, Mr. Garrison says
+“Oh, there you are. Hey everyone, Mr. Garrison’s
 ---
 >  来てくれっていってるぜ」
-he wants you to come.”
+asking for you.”
 
 @17894 Banjo · 万丈
 # 审校：全局：弯撇号／弯引号
@@ -318,7 +318,7 @@ With those traitors who hunt down their fellow Earthlings without a second thoug
 ---
 >  アナタがそうやってレジスタンスと
 >  一緒になって邪魔をするから、
-Because you keep siding with the resistance and getting in the way,
+Because you keep siding with the Resistance and getting in the way,
 ---
 >  {PartnerSurname}の家までもあらぬ疑いを
 >  かけられるはめになったのです!」
@@ -597,27 +597,27 @@ there’s no telling what she’ll do.”
 # 检查提示：未用必用译名：地球解放戦線→Liberation Front of the Earth
 > 「それが、
 >  地球解放戦線機構の
-“Well, sir, a telegram has arrived from General Igor of the Liberation Front of the Earth.
+“Well, sir, a telegram has arrived from
 ---
 >  イゴール将軍よりの電文で
 >  親書を持ったスタッフを1人
-He has sent a staff member carrying a personal letter
+General Igor of the Liberation Front of the Earth.
 ---
 >  こちらに向かわせたとの事です」
-our way.”
+He has sent a staff member our way with a personal letter.”
 
 @17969 Banjo · 万丈
 # 审校：全局：弯撇号／弯引号
 > 「イゴール将軍が? そうか、
 >  アランのことは知らないのだったな
-“General Igor? I see... so he doesn’t know about Alan yet.
+“General Igor? Oh, right, he doesn’t know about Alan.
 ---
 >  しかし、この時期に僕たちに
 >  接触してくるとは……
-But to make contact with us at a time like this...
+Still, to make contact with us at a time like this...
 ---
 >  で、いつごろここへ着くと?」
-So, when will he arrive here?”
+So, when will they arrive here?”
 
 @17970 Garrison · ギャリソン
 > 「おそらく数日は、かかるものと

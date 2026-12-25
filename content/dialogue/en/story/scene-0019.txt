@@ -28,7 +28,7 @@ Romefeller’s Wong. I doubt he’ll just let us pass.”
 # 审校：原文是疑问句“行くのかい?”，初稿译成陈述句，改为疑问语气。
 > 「……君がルオ商会へ
 >  交渉に行くのかい?」
-“...Are you going to negotiate with the Luo Company?”
+“...You’re going to negotiate with the Luo Company?”
 
 @20304 Beltorchika · ベルトーチカ
 # 审校：全局：弯撇号／弯引号
@@ -44,7 +44,7 @@ Romefeller’s Wong. I doubt he’ll just let us pass.”
 # 审校：全局：弯撇号／弯引号
 > 「ちゃんと補給をして戦わなければ、
 >  帝国を地球から
-“Without proper supplies to fight with, we’ll never
+“If we don’t get properly resupplied before we fight, we’ll never
 ---
 >  追い出すことなんて、
 >  できないでしょう?」
@@ -53,7 +53,7 @@ drive the Empire off the Earth, will we?”
 @20307 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
 > 「……君は戦うことがイヤなのだろう?」
-“...You don’t like fighting, do you?”
+“...You hate fighting, don’t you?”
 
 @20308 Beltorchika · ベルトーチカ
 # 审校：全局：弯撇号／弯引号
@@ -111,7 +111,7 @@ You just have to wake up. Then you’ll be your old self again.”
 # 审校：全局：弯撇号／弯引号
 > 「あらら、あんなところでキスなんか
 >  されてたら、エレベーター使えないわね」
-“Oh my, if they’re going to kiss right there, we can’t use the elevator.”
+“Oh my, with them kissing right there, we can’t use the elevator.”
 
 @20316 Masato · 雅人
 # 审校：雅人中意的是贝尔托琪卡，him 错，且与场景18同句统一
@@ -126,7 +126,7 @@ Captain Amuro sure works fast.”
 # 审校：全局：弯撇号／弯引号
 > 「なにいってんのよ。ほら、
 >  いつまでものぞいてないの。行くわよ」
-“What are you talking about? Come on, quit peeking. Let’s go.”
+“Oh, please. Come on, quit peeping. Let’s go.”
 
 @20318 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
@@ -137,15 +137,15 @@ Captain Amuro sure works fast.”
 # 审校：全局：弯撇号／弯引号
 > 「あたしは、それほど鈍くないと
 >  いったでしょ?
-“I told you, I’m not that dense, didn’t I?
+“Didn’t I tell you? I’m not that dense.
 ---
 >  女の愛撫で男を
 >  奮い立たせることができるのなら
-If a woman’s caress can rouse a man to action,
+If a woman’s touch can rouse a man to action,
 ---
 >  女はそれをすることもあるのよ。
 >  なぜだと思う?」
-then sometimes a woman will do just that. Why do you think she does?”
+then a woman will do it. Why do you think that is?”
 
 @20320 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
@@ -160,7 +160,7 @@ then sometimes a woman will do just that. Why do you think she does?”
 ---
 >  でも、だめだとわかったら捨てるわ。
 >  同情なんかしているヒマなんてない」
-But if you turn out to be no good, I’ll drop you. I don’t have time to waste on pity.”
+But if I find out you’re no good, I’ll dump you. I don’t have time to waste on pity.”
 
 @20322 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
@@ -212,7 +212,7 @@ But if you turn out to be no good, I’ll drop you. I don’t have time to waste
 # 审校：全局：弯撇号／弯引号
 > 「ああ。今の地球で唯一、
 >  占領前と
-“Yeah. It’s the only city on Earth right now that hasn’t
+“Yeah. It’s the only city on Earth that hasn’t
 ---
 >  あまり変わらない街だからな、ここは」
 changed much since before the occupation.”
@@ -340,24 +340,24 @@ He’s not a bad guy, so go easy on him.”
 
 @20350 Dr. Hazuki · 葉月博士
 > 「搬入は進んでいるか?」
-“How’s the unloading coming along?”
+“How’s the unloading going?”
 
 @20351 Masato · 雅人
 > 「葉月博士!? どうしてここに?」
-“Dr. Hazuki?! Why are you here?”
+“Dr. Hazuki?! What are you doing here?”
 
 @20352 Dr. Hazuki · 葉月博士
 # 审校：同 20112，与场景18统一
 > 「どうしてもこうしてもあるか。お前たちが
 >  ルオ商会と接触すると聞いて
-“Never mind why. When I heard you were making contact with the Luo Company,
+“Never mind why. When I heard you’d be meeting with the Luo Company,
 ---
 >  解放戦線で開発した新型を
 >  運び込んでもらったのだ
 I had them bring in the new model the Liberation Front developed.
 ---
 >  ところで藤原はまだ見つからんのか?」
-By the way, still no sign of Fujiwara?”
+By the way, is there still no sign of Fujiwara?”
 
 @20353 Masato · 雅人
 # 审校：全局：弯撇号／弯引号
@@ -496,7 +496,7 @@ It’ll take a while yet, though.”
 # 检查提示：未用必用译名：トレーズ→Treize
 > (レジスタンスどもめ、
 >  ここで始末をつけてやるぞ
-(You Resistance vermin, I’ll finish you off right here.
+(These Resistance dogs... I’ll finish them off right here.
 ---
 >  この程度のことでトレーズ様の
 >  お手を、わずらわせるわけにはいかん)
@@ -506,21 +506,21 @@ I can’t trouble His Excellency with something this trivial.)
 # 审校：机械统一：特佐 保留为特殊部队军衔（用户 2026-09-26 定）
 > 「しかしレディ・アン特佐、確かに
 >  おっしゃるとおり研究所のいくつかは
-“Now, Special Colonel Lady Une, it is true, as you say, that several of the laboratories are
+“Now, Special Colonel Lady Une, it is true that several of the laboratories are
 ---
 >  私の管理下にありますが、
 >  まだまだデータを集めているところでして」
-under my management, but we are still gathering data.”
+under my management, as you say, but we are still collecting data.”
 
 @20376 Lady · レディ
 # 审校：全局：弯撇号／弯引号
 > 「出し惜しみするおつもりか、
 >  ウォン行政官?
-“Do you intend to hold back on me, Administrator Wong?
+“Do you intend to hold out on me, Administrator Wong?
 ---
 >  それでは、ない腹も
 >  さぐられるというものだぞ」
-If so, you’ll only invite suspicion.”
+That’ll only invite suspicion, whether you deserve it or not.”
 
 @20377 Wong · ウォン
 # 审校：同 20138
@@ -647,7 +647,7 @@ streets turned into a sea of flames, you will disarm without resistance.”
 
 @20393 Bright · ブライト
 > 「ばかな……連中は正気か!?」
-“Impossible... are they insane?!”
+“Outrageous... are they insane?!”
 
 @20394 Banjo · 万丈
 # 审校：全局：弯撇号／弯引号
@@ -743,7 +743,7 @@ There’s an enemy who gives off a feeling like this...? It’s sickening.”
 @20411 Quattro · クワトロ
 > 「……むう……なんだ、
 >  このプレッシャーは!?」
-“...Hmm... what is this pressure?!”
+“...Ngh... what is this pressure?!”
 
 @20412 Amuro · アムロ
 > 「これは……あの黒いマシーンか!」
@@ -758,7 +758,7 @@ There’s an enemy who gives off a feeling like this...? It’s sickening.”
 # 审校：统一 Beast Fighters 大小写
 > 「艦長、獣戦機は
 >  調整が終了していない
-“Captain, the Beast Fighters haven’t finished their adjustments yet.
+“Captain, we’re still tuning the Beast Fighters.
 ---
 >  すまないが少し待ってくれ」
 Sorry, but give us a little time.”
@@ -787,7 +787,7 @@ Sorry, but give us a little time.”
 @20419 Shinobu · 忍
 # 审校：原文不是问句
 > 「沙羅か。すまねぇ、またせたな!」
-“Sara? Sorry I kept you waiting!”
+“Sara, huh? Sorry, I kept you waiting!”
 
 @20420 Dr. Hazuki · 葉月博士
 # 审校：全局：弯撇号／弯引号
@@ -799,11 +799,11 @@ Sorry, but give us a little time.”
 # 审校：全局：弯撇号／弯引号
 > 「へっ、心配すんな葉月さんよ。
 >  俺はきっちり思い出したからな」
-“Heh, don’t you worry, Dr. Hazuki. I remember it all perfectly now.”
+“Heh, quit worrying, Dr. Hazuki. I remember now, clear as day.”
 
 @20422 Dr. Hazuki · 葉月博士
 > 「思い出した?」
-“You remember?”
+“You remembered?”
 
 @20423 Shinobu · 忍
 # 审校：同 20180
@@ -819,12 +819,12 @@ Got it? Then brace yourself and watch!”
 # 审校：全局：弯撇号／弯引号
 > 「フッ、あいかわらずの単細胞ぶりだな
 >  威勢だけでは戦いには勝てんぞ」
-“Hmph, as single-celled as ever. Bravado alone won’t win a fight.”
+“Hmph, as simple-minded as ever. Bravado alone won’t win a fight.”
 
 @20425 Shinobu · 忍
 # 审校：全局：弯撇号／弯引号
 > 「なんだと亮、てめえっ!」
-“What’d you say, Ryo?! You bastard!”
+“What’d you say, Ryo, you bastard?!”
 
 @20426 Masato · 雅人
 # 审校：全局：弯撇号／弯引号
@@ -862,13 +862,13 @@ The enemy’s right in front of us! Doctor, can’t we launch yet?!”
 @20431 Sara · 沙羅
 # 审校：全局：弯撇号／弯引号
 > 「忍っ、ぼけっとしてんじゃないよ!」
-“Shinobu! Don’t just stand there spacing out!”
+“Shinobu, don’t just stand there spacing out!”
 
 @20432 Shinobu · 忍
 # 审校：全局：弯撇号／弯引号
 > 「いわれるまでもねぇ。いくぞ、亮、
 >  雅人、沙羅
-“You don’t have to tell me. Let’s go, Ryo, Masato, Sara.
+“Don’t have to tell me. Let’s go, Ryo, Masato, Sara.
 ---
 >  アグレッシブ・モードじゃ話にならねぇ。
 >  合体するぞ!」
@@ -877,7 +877,7 @@ Aggressive Mode won’t cut it. We’re combining!”
 @20433 Masato · 雅人
 # 审校：全局：弯撇号／弯引号
 > 「へへっ、そうこなくっちゃ!」
-“Heh heh, now that’s what I wanted to hear!”
+“Heh heh, now that’s what I want to hear!”
 
 @20434 Sara · 沙羅
 # 审校：全局：弯撇号／弯引号
@@ -893,7 +893,7 @@ Aggressive Mode won’t cut it. We’re combining!”
 @20436 Shinobu · 忍
 > 「キーワード、
 >  D・A・N・C・O・U・G・A……」
-“Keyword: D-A-N-C-O-U-G-A...”
+“Keyword, D-A-N-C-O-U-G-A...”
 
 @20437 Shinobu · 忍
 # 审校：口头禅与场景18统一
@@ -926,11 +926,11 @@ Aggressive Mode won’t cut it. We’re combining!”
 # 审校：全局：弯撇号／弯引号
 > 「しかたがなかったのよ。
 >  軍の施設で育てられたあたしには
-“I had no choice. I was raised in a military facility, so I
+“I had no choice. I was raised in a military facility, so
 ---
 >  他にどうすることもできなかったんだから
 >  でもドモン、あなたに会えてよかった
-couldn’t do anything else. But Domon, I’m so glad to see you.
+there was nothing else I could do. But Domon, I’m glad I got to see you.
 ---
 >  お願い、一緒に連れていって」
 Please, take me with you.”
@@ -943,12 +943,12 @@ Please, take me with you.”
 # 审校：全局：弯撇号／弯引号
 > 「おやおや、これはいけません。
 >  バーサーカーシステムを起動しろ!」
-“Oh dear, oh dear, this won’t do. Activate the Berserker System!”
+“Oh dear, this won’t do. Activate the Berserker System!”
 
 @20445 Allenby · アレンビー
 > 「うあぁぁぁ……やめて! お願いだから
 >  システムを切って! ドモン、助けて!」
-“Uwaaah... stop! Please, turn the system off! Domon, help me!”
+“Uwaaah... stop! Please, turn off the system! Domon, help me!”
 
 @20446 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
@@ -963,7 +963,7 @@ Please, take me with you.”
 ---
 >  残念だが今、
 >  彼女を救うのは無理だ」
-I’m sorry, but right now there’s no way to save her.”
+I’m sorry, but there’s no way to save her right now.”
 
 @20448 Domon · ドモン
 > 「し、しかし!」
@@ -1068,7 +1068,7 @@ I hate men who cower, but I don’t care for warmongers either...”
 # 审校：“忍你也来得好”不通；去掉 as expected
 > 「ご苦労さま。さすがだね、アムロ
 >  大尉。忍くんもよく来てくれた」
-“Good work. Just what I’d expect, Captain Amuro. And Shinobu, glad you made it.”
+“Good work. You’re as good as they say, Captain Amuro. And Shinobu, glad you made it.”
 
 @20469 Shinobu · 忍
 # 审校：全局：弯撇号／弯引号
@@ -1143,7 +1143,7 @@ in the experimental stage.”
 # 审校：全局：弯撇号／弯引号
 > 「ふん、では追撃隊は出せない
 >  というのだな」
-“Hmph. So you’re telling me you can’t send a pursuit force.”
+“Hmph. So you’re saying you can’t send a pursuit force, then.”
 
 @20481 Wong · ウォン
 # 审校：全局：弯撇号／弯引号
@@ -1163,11 +1163,11 @@ overextend myself. I do hope you’ll appreciate my position.”
 # 审校：全局：弯撇号／弯引号
 > 「どちらでも同じことだ。まぁよい、
 >  追撃隊はこちらで手配する
-“It comes to the same thing. Very well, I’ll arrange the pursuit force
+“It amounts to the same thing. Very well, I’ll arrange the pursuit force myself.
 ---
 >  ただし、
 >  多少の兵は出してもらうぞ」
-myself. But you will provide some troops.”
+However, you will provide some troops.”
 
 @20483 Wong · ウォン
 > 「それはもちろんですとも」

@@ -454,7 +454,7 @@ Or perhaps you will suppress the rebels yourselves and
 ---
 >  お引き渡し下さいますかな?
 >  完全平和主義国家
-hand them over to us? Using that pride of your nation of total pacifism,
+hand them over to us? Using that pride of your nation of complete pacifism,
 ---
 >  ご自慢の、
 >  あの{HeroMech}を使って」
@@ -864,7 +864,7 @@ launch immediately!”
 @28961 Marquis Janus · ヤヌス侯爵
 > 「見よ! これぞ地獄大元帥より
 >  あずかった、ミネルバXだ!」
-“Behold! This is Minerva X, entrusted to me by Great Marshal of Hell!”
+“Behold! This is Minerva X, entrusted to me by the Great Marshal of Hell!”
 
 @28962 Prof. Yumi · 弓教授
 # 审校：全局：弯撇号／弯引号
@@ -1023,23 +1023,23 @@ using her as they please! Hang on, Minerva X... here I come!”
 # 审校：全局：弯撇号／弯引号
 > 「{PartnerName}……いいだろう、
 >  ここでケリをつけてやる!」
-“{PartnerName}... Fine, I’ll finish this here and now!”
+“{PartnerName}... fine, I’ll settle this here and now!”
 
 @28991 Kurtz · カーツ（按段落 3DD3）
 # 审校：Don’t mock me 直译，卡兹不说俚语
 > 「チッ、奴がいないのか! この俺に
 >  恐れをなしたか!? ふざけおって!」
-“Tch, he’s not here! Does he fear me?! Insolent!”
+“Tch, so he’s not here! Scared of me, is he?! How dare he!”
 
 @28992 Kurtz · カーツ（按段落 3DD3）
 # 审校：全局：弯撇号／弯引号
 > 「ばかな……ばかなばかなばかなぁ!!
 >  この俺が、奴よりも
-“Impossible... impossible, impossible, impossible!! I, inferior to
+“Impossible... impossible, impossible, impossible!! That I, of all people, should be
 ---
 >  劣っているというのかぁぁぁーっ!
 >  認めん! 認められるものかぁっ!!」
-him?! I won’t accept it! I never will!!”
+inferior to him?! I refuse to accept it! I never will!!”
 
 @28993 Brad · ブラッド（按段落 3DD3）
 > 「{PartnerNick}ッ!?」
@@ -1049,11 +1049,11 @@ him?! I won’t accept it! I never will!!”
 # 审校：全局：弯撇号／弯引号
 > 「ばかな……ばかなばかなばかなぁ!!
 >  この俺が、貴様よりも
-“Impossible... impossible, impossible, impossible!! I, inferior to you?!
+“Impossible... impossible, impossible, impossible!! That I, of all people, should be
 ---
 >  劣っているなどと! 認めん!
 >  俺は認めんぞ!
-I won’t accept it! I refuse to accept it!
+inferior to you! I refuse to accept it! I will never accept it!
 ---
 >  貴様などにぃぃぃーっ!!」
 Not to the likes of you!!”
@@ -1089,7 +1089,7 @@ Not to the likes of you!!”
 ---
 >  いまのOZのやってることだ。それが、
 >  あんたがいっていた地球圏のための
-absolute pacifism. Is that part of this fight for the Earth Sphere
+complete pacifism. Is that part of this fight for the Earth Sphere
 ---
 >  戦いってやつの、続きなのか」
 you kept talking about?”
@@ -1125,7 +1125,7 @@ You, a tool for the likes of Jamitov and Bask to use as they please?!”
 @29004 Ehrlich · エルリッヒ（按段落 3DD1）
 > 「……ならばこちらからも聞かせてもらおう
 >  君たちは完全平和という。だが
-“...Then let me ask you something as well. You speak of absolute peace. But
+“...Then let me ask you something as well. You speak of complete peace. But
 ---
 >  これだけすさみきった地球圏で、
 >  そんなことが出来るわけがないとは
@@ -1322,7 +1322,7 @@ I am not permitted to!”
 @29027 Aisha · アイシャ（按段落 3DD4）
 > 「あぁ……お父様……お母様……
 >  申し訳ありません……」
-“Ah... Father... Mother... I am sorry...”
+“Ah... Father... Mother... I am so sorry...”
 
 @29028 Manami · マナミ（按段落 3DD4）
 # 审校：精读：省略号
@@ -1340,7 +1340,7 @@ won’t make anyone happy... You fool...
 @29029 Aisha · アイシャ（按段落 3DD4）
 > 「ああ……これでもう……
 >  終わりですのね……」
-“Ah... so now... it is over...”
+“Ah... so this is... the end, then...”
 
 @29030 Manami · マナミ（按段落 3DD4）
 > 「{PartnerName}!?」
@@ -1353,7 +1353,7 @@ won’t make anyone happy... You fool...
 “It is all right, my lady. It seems Lady {PartnerName}
 ---
 >  無事脱出されたようです」
-has escaped safely.”
+escaped safely.”
 
 @29032 Manami · マナミ（按段落 3DD4）
 > 「……よかった……{PartnerName}。
@@ -1482,11 +1482,11 @@ fight together right away.”
 # 审校：全局：弯撇号／弯引号
 > 「……我々OZが派遣した
 >  治安維持部隊に対して
-“...The attack carried out against the peacekeeping force we OZ dispatched,
+“...The attack on the peacekeeping force dispatched by OZ,
 ---
 >  あろうことかサンクキングダムから
 >  行われた攻撃は
-coming from the Sanc Kingdom of all places, is
+carried out by the Sanc Kingdom, of all places, is
 ---
 >  OZの統治によって世界平和を
 >  実現しようという我々の理想に
@@ -1494,7 +1494,7 @@ a challenge to our ideal of achieving world peace
 ---
 >  対する挑戦である。我々は、
 >  彼らの完全平和主義を
-through OZ’s rule. We deem their absolute pacifism
+through OZ’s rule. We deem their complete pacifism
 ---
 >  ぎまんと見なし、サンクキングダムの
 >  即刻解体を勧告するものである
@@ -1550,7 +1550,7 @@ this must be hard to bear...”
 @29059 Relena · リリーナ
 > 「……この国をつぶすわけには、
 >  まいりません。完全平和主義は
-“...I cannot allow this country to fall. Absolute pacifism is
+“...I cannot allow this country to fall. Complete pacifism is
 ---
 >  今の世界の人たちにとって、
 >  唯一の希望なのです」
@@ -1581,10 +1581,10 @@ do you not? How noble of you. Lady Relena,
 ---
 >  何か力になれることがあったら、
 >  遠慮なくこのドロシーに
-if there is anything I can do to help, do not hesitate to tell
+if there is anything I can do to help, please do not hesitate
 ---
 >  おっしゃって下さいな」
-this Dorothy.”
+to call on your Dorothy.”
 
 @29063 Pagan · パーガン
 > 「…………」
@@ -1733,7 +1733,7 @@ Miss Relena does not want us to.”
 ---
 >  完全平和への希望を
 >  消してしまってはいけないんだ」
-We must not let the hope for absolute peace be extinguished.”
+We must not let the hope for complete peace be extinguished.”
 
 @29077 Noin · ノイン
 # 审校：全局：弯撇号／弯引号
@@ -1886,7 +1886,7 @@ use my Virose.”
 # 审校：全局：弯撇号／弯引号
 > 「彼だって、こうなる可能性は
 >  考えてたでしょう
-“He must have known this could happen.
+“He must have known this could happen, too.
 ---
 >  あなたが悪いんじゃないんだから」
 It’s not your fault.”
@@ -1909,15 +1909,15 @@ It’s not your fault.”
 # 审校：全局：弯撇号／弯引号
 > 「ならいいんだけど。あ、そうそう、
 >  アストナージさんが
-“If you say so. Oh, right, Astonaige said he wants to talk to you
+“Good, then. Oh, right, Astonaige said he wanted to talk to you
 ---
 >  回収したヴァイローズの件で
 >  話があるっていってたわよ」
-about the Virose they recovered.”
+about the Virose we recovered.”
 
 @29107 Brad · ブラッド（按段落 3DD3）
 > 「アストナージ、何の用だ?」
-“Astonaige, what do you want?”
+“Astonaige, what do you need?”
 
 @29108 Astonaige · アストナージ
 # 审校：全局：弯撇号／弯引号

@@ -882,7 +882,7 @@ That will end it all!”
 @46341 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
 > 「ええ……終わったようです」
-“Yeah... it looks like it’s over.”
+“Yes... it seems it is.”
 
 @46342 Haman · ハマーン
 # 审校：As expected of 改写；“如期待般活跃”生硬
@@ -901,7 +901,7 @@ You performed just as I expected. You have my thanks.”
 @46343 Quattro · クワトロ
 > 「お前に礼などいわれる理由はない。
 >  ハマーン」
-“You have no reason to thank me, Haman.”
+“You have no reason to thank us, Haman.”
 
 @46344 Haman · ハマーン
 # 审校：全局：弯撇号／弯引号
@@ -1005,7 +1005,7 @@ And in time, you too will be eliminated. ...A pity.”
 
 @46357 Koji · 甲児
 > 「おい、逃がしちまっていいのかよ!?」
-“Hey, are you just going to let her get away?!”
+“Hey, are we just gonna let her get away?!”
 
 @46358 Treize · トレーズ
 # 审校：全局：弯撇号／弯引号
@@ -1322,7 +1322,7 @@ What the hell are you after?!”
 # 审校：按人设修正语气／称呼（2026-11-01，docs/script/original-characters.md）
 > 「……そろそろ確かめさせて
 >  もらうとしようか」
-“...I suppose it is time I tested you.”
+“...I suppose it’s time I put you to the test.”
 
 @46407 Bright · ブライト
 > 「くっ……やはりやるしかないのか!?
@@ -1392,7 +1392,7 @@ It must finally be over.”
 # 审校：全局：弯撇号／弯引号
 > 「ハマーンの誘いを、断ってしまった
 >  ことだ。残念ながら、確かに
-“Our refusing Haman’s invitation. Regrettably, it is true that
+“That you turned down Haman’s invitation. Regrettably, it is true that
 ---
 >  いまの財団とOZでは、地球圏を
 >  取りまとめていくには苦労するだろう」
@@ -1566,10 +1566,10 @@ the Earth Sphere, but their origins and their aims are a complete unknown... a m
 # 检查提示：未用必用译名：ムゲゾルバドス→Muge Zorbados
 > 「大銀河の意思といっていたわね…
 >  ムゲゾルバドスや銀河帝国とは
-“They said it was the will of the great galaxy... Could they have
+“They said they were the will of the great galaxy... I wonder if they have
 ---
 >  関係ないのかしら」
-nothing to do with Muge Zorbados or the Galactic Empire?”
+any connection to Muge Zorbados or the Galactic Empire.”
 
 @46443 Show · ショウ
 # 审校：英文句尾 I wonder 生硬
@@ -1599,11 +1599,11 @@ somewhere before...”
 # 审校：全局：弯撇号／弯引号
 > 「マリアにいわれて思い出したが、
 >  確かに僕も
-“Hearing Maria say it reminded me. I have heard
+“Now that Maria mentions it, I remember. I have heard
 ---
 >  その言葉を聞いたことがある。
 >  フリード星の古い伝説だ」
-those words before. It’s from an old legend of Planet Fleed.”
+those words before. It’s an old legend of Planet Fleed.”
 
 @46448 Naida · ナイーダ
 # 审校：全局：弯撇号／弯引号
@@ -1697,7 +1697,7 @@ we need to resupply first.”
 # 审校：全局：弯撇号／弯引号
 > 「とはいってもね……
 >  ぐっすり眠れるって感じじゃないわね」
-“Even so... it’s not like we’ll be sleeping soundly.”
+“Even so... it doesn’t feel like we’ll get a good night’s sleep.”
 
 @46461 Uchuta · 宇宙太
 # 审校：全局：弯撇号／弯引号
@@ -1753,7 +1753,7 @@ So, good night...”
 # 审校：全局：弯撇号／弯引号
 > 「いまは勝平のいう通りかもな。
 >  俺たちも休めるだけ休んでおこうぜ」
-“Kappei might have a point for now. Let’s get all the rest we can too.”
+“Maybe Kappei’s got the right idea for now. Let’s get as much rest as we can too.”
 
 @46469 Emary · エマリー
 # 检查提示：未用必用译名：ブライト艦→Bright's ship
@@ -2095,7 +2095,7 @@ All I have to do is grin and bear it myself...”
 ---
 >  ジオン再興のために立たれた。
 >  {HeroMech}がそれを阻止する
-If {HeroMech} moves to stop that...
+If the {HeroMech} moves to stop that...
 ---
 >  ように動くのであれば……私は
 >  これ以上、ここにいるわけにはいかん)
@@ -2137,7 +2137,7 @@ Hey, I said stop!”
 # 审校：全局：弯撇号／弯引号
 > 「……すまんな、アストナージ。この
 >  機体と核弾頭は、いただいていく
-“...Forgive me, Astonaige. I’ll be taking this unit and its nuclear warhead.
+“...Forgive me, Astonaige. I will be taking this unit and its nuclear warhead.
 ---
 >  ジオン再興のために」
 For the restoration of Zeon.”
@@ -2154,7 +2154,7 @@ For the restoration of Zeon.”
 @46536 Rain · レイン
 > 「アストナージさん、コウ、
 >  いそいで退避して!
-“Astonaige, Kou, get clear, quickly!
+“Astonaige, Kou, get clear, quick!
 ---
 >  GP02は外へ
 >  出ようとしているわ!!」
@@ -2178,13 +2178,13 @@ The GP02 is trying to get out!!”
 ---
 >  いったいどうなっている!?
 >  返事をしろ!」
-What in the world is going on?! Answer me!”
+What on earth is going on?! Answer me!”
 
 @46540 Quattro · クワトロ
 # 审校：全局：弯撇号／弯引号
 > (アナベル・ガトー……アクシズに
 >  いくつもりか。ウラキ特尉では
-(Anavel Gato... so he means to go to Axis. Special Lieutenant Uraki
+(Anavel Gato... does he mean to join Axis? Special Lieutenant Uraki
 ---
 >  “ソロモンの悪夢”は
 >  止められまい
@@ -2192,7 +2192,7 @@ won’t be able to stop the ‘Nightmare of Solomon.’
 ---
 >  やっかいな男を、
 >  敵にまわすことになるな……)
-We’ll be making an enemy of a troublesome man...)
+We’ll have a troublesome man for an enemy...)
 
 @46541 Kou · コウ
 # 审校：全局：弯撇号／弯引号
@@ -2204,12 +2204,12 @@ We’ll be making an enemy of a troublesome man...)
 # 审校：机械统一：特尉 保留为特殊部队军衔（用户 2026-09-26 定）
 > 「フッ。ウラキ特尉、残念だが
 >  その腕では、私は止められん!」
-“Hmph. Special Lieutenant Uraki, regrettably, with skill like yours, you cannot stop me!”
+“Hmph. Special Lieutenant Uraki, I am afraid your skills are not enough to stop me!”
 
 @46543 Kou · コウ
 > 「くそおぉぉぉーっ!! ガトー!
 >  なぜだぁっ!!」
-“Damn you...!! Gato! Why?!”
+“Damn youuuu!! Gato! Why?!”
 
 @46544 Gato · ガトー
 > 「たとえ{HeroMech}が
@@ -2232,11 +2232,11 @@ The only one who can bring light to the Earth Sphere is my homeland, Zeon!”
 # 审校：全局：弯撇号／弯引号
 > 「特尉、覚えておけ!
 >  ジオンの再興をはばむ者は
-“Special Lieutenant, remember this! Anyone who stands in the way of Zeon’s restoration
+“Special Lieutenant, remember this! Whoever stands in the way of Zeon’s restoration
 ---
 >  いつか必ず私に
 >  葬り去られるということを!!」
-will one day surely be buried by my hand!!”
+will one day be buried by my hand!!”
 
 @46547 Kou · コウ
 > 「くっ、待て! ガトォォォォォォーッ!!」
@@ -2253,7 +2253,7 @@ risen for the true restoration of Zeon. Why am I here?
 ---
 >  私はこれでよいのか……。私は、
 >  多くの同胞たちの犠牲の上に
-Is this really where I belong...? And yet I stand atop
+Is this truly right...? I, who stand upon
 ---
 >  たっているというのに……)
 the sacrifices of so many of my comrades...)

@@ -511,19 +511,19 @@ Damn it, why... why is it showing me this again...)
 # 审校：全局：弯撇号／弯引号
 > 「俺にもよくわからんのだが、パイロットが
 >  機体のコンピュータシステムに直接
-“I don’t really understand it myself, but apparently the pilot is linked directly to the
+“I don’t really get it either, but apparently the pilot gets linked straight
 ---
 >  リンクされるんだとさ。五感が
 >  擬似的なものに置き変わるとか
-machine’s computer system. Your five senses get replaced by simulated ones, and
+into the unit’s computer. Your five senses get swapped for simulated ones,
 ---
 >  ダイレクトに動作命令を伝達
 >  できるとか。他にもDPSってのがあって
-you can transmit movement commands directly. There’s also something called DPS,
+and you can send it movement commands directly. Then there’s this thing called DPS,
 ---
 >  これは例のゼロシステムみたいなやつだな
 >  ……無理そうなのか?」
-which is like that ZERO System... Is it too much for you?”
+which is kind of like that ZERO System... Too much for you?”
 
 @39284 Ark · アーク（按段落 3DD1）
 # 审校：全局：弯撇号／弯引号
@@ -538,7 +538,7 @@ which is like that ZERO System... Is it too much for you?”
 
 @39286 Ark · アーク（按段落 3DD1）
 > 「わかりました」
-“All right.”
+“Understood.”
 
 @39287 Ehrlich · エルリッヒ（按段落 3DD1）
 # 审校：Ehrlich是冷静有礼的军官，原文“か”是确认语气，改为更符合其沉稳口吻的“is it”而非随意的“huh”。
@@ -592,11 +592,11 @@ My Norouz was built without it.”
 # 审校：全局：弯撇号／弯引号
 > 「そうか。あの機体のデバイスドライバで
 >  何に対応してるのか、わからないのが
-“I see. There were some device drivers in that machine I couldn’t figure out,
+“So that’s it. There were some device drivers on that unit I could never figure out,
 ---
 >  あったけど、そのシステムのためのもの
 >  なのか……」
-so that’s what they were for...”
+so they were for that system...”
 
 @39295 Ehrlich · エルリッヒ（按段落 3DD1）
 # 审校：全局：弯撇号／弯引号
@@ -608,7 +608,7 @@ so that’s what they were for...”
 @39296 Ark · アーク（按段落 3DD1）
 # 审校：全局：弯撇号／弯引号
 > 「ああ、助かります」
-“Yeah, I’d appreciate that.”
+“That’d be a big help, thanks.”
 
 @39297 Chan · チェーン
 > 「あ、エマさん、ヘンケン中佐から、これ」
@@ -674,7 +674,7 @@ the Galactic Empire’s advance fleet. Lieutenant Colonel Henken, I’ll leave t
 @39308 Naida · ナイーダ
 # 审校：「きゃあっ!?」是女性惊叫，应译为自然的英语惊叫“Eek”，而非罗马音“Kyaa”。
 > 「きゃあっ!?」
-“Eek?!”
+“Kyaaah?!”
 
 @39309 Daisuke · 大介
 # 审校：全局：弯撇号／弯引号
@@ -753,16 +753,16 @@ you fled in Grendizer, the sole guardian deity of Planet Fleed. A traitor!”
 # 审校：全局：弯撇号／弯引号
 > 「それは違う! 僕は最後まで戦い
 >  フリード星が全滅したのでやむをえず
-“That’s not true! I fought to the very end, and when Planet Fleed was annihilated, I had no choice
+“That’s not true! I fought to the very end, and only when Fleed was wiped out was I forced
 ---
 >  地球に逃れたのだ」
-but to flee to Earth.”
+to flee to Earth.”
 
 @39322 Naida · ナイーダ
 # 审校：全局：弯撇号／弯引号
 > 「全滅なんかしてないわ。現にあたしは
 >  こうして生きているじゃないの!」
-“It wasn’t annihilated. I’m still alive right here, aren’t I?!”
+“We weren’t wiped out. I’m alive right here, aren’t I?!”
 
 @39323 Daisuke · 大介
 > 「し、しかし……」
@@ -786,15 +786,15 @@ A traitor!”
 # 审校：长句直译，语序乱
 > 「あの日までずっと、私はあなたが好き
 >  だった。愛していたのに。でも、もうだめ
-“Until that day, I loved you. I loved you so much. But it’s over now.
+“I loved you, right up until that day. I truly did. But not anymore.
 ---
 >  裏切り者は絶対に許せないわ。
 >  あなたはそればかりか、絶望の中で
-I can never forgive a traitor. And on top of that, you’re crushing
+I can never forgive a traitor. And what’s more, you’re destroying the one chance
 ---
 >  与えられた、たった1つの生きる
 >  チャンスも、つぶしつつあるのよ!」
-the one chance at life we were given in our despair!”
+at life we were given in our despair!”
 
 @39327 Daisuke · 大介
 > 「生きる……チャンス……?」
@@ -881,12 +881,12 @@ be too much for her.”
 @39342 Benkei · ベンケイ
 # 审校：あれ 指大介的样子，不是玛丽亚
 > 「わかってるよ。あれを見りゃな」
-“I know. Not after seeing that.”
+“I know. Just look at that.”
 
 @39343 Ryoma · リョウ
 # 审校：接上一句
 > 「あれ?」
-“Seeing what?”
+“Look at what?”
 
 @39344 Koji · 甲児
 # 审校：全局：弯撇号／弯引号
@@ -938,7 +938,7 @@ Rain, give him a sedative for now.”
 @39352 Maria · マリア
 > 「甲児、いったい何があったって
 >  いうの!?」
-“Koji, what in the world happened?!”
+“Koji, what on earth happened?!”
 
 @39353 Koji · 甲児
 > 「あ、ああ、実は……」
@@ -1032,11 +1032,11 @@ They’re filthy to the core.”
 @39369 Maria · マリア
 > 「あ、あなた! 兄さんに、なんてこと
 >  いったのよ! あたしもフリード星から
-“You! What did you say to my brother?! I fled Planet Fleed too,
+“You! How could you say that to my brother?! I escaped from Planet Fleed too, so I know
 ---
 >  逃げたから、よく知ってるわ。
 >  兄さんは裏切り者なんかじゃない!」
-so I know the truth. My brother is no traitor!”
+exactly what happened. My brother is no traitor!”
 
 @39370 Koji · 甲児
 # 审校：全局：弯撇号／弯引号
@@ -1160,7 +1160,7 @@ with a shockwave.”
 
 @39387 Takeru · タケル
 > 「あ、ああ、わかった」
-“Uh, yeah, got it.”
+“O-okay, got it.”
 
 @39388 Koji · 甲児
 > 「おい、ちょっと……!?」
@@ -1235,7 +1235,7 @@ She still loves you even now.”
 @39398 Maria · マリア
 > 「兄さんは間違っていないわ!
 >  自信を持って戦ってよ!」
-“You did nothing wrong, brother! Have some confidence and fight!”
+“You haven’t done anything wrong, brother! Believe in yourself and fight!”
 
 @39399 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
@@ -1380,11 +1380,11 @@ you’re saying you can’t fight?!”
 # 审校：全局：弯撇号／弯引号
 > 「悪いのはズールだ。銀河帝国なん
 >  だ。だからこそ、俺たちは奴らと
-“Zuul’s the one to blame. The Galactic Empire. That’s exactly why we’ve
+“Zuul’s the one to blame. The Galactic Empire. That’s exactly why we’ve got to
 ---
 >  戦わなくちゃいけない。そうだろう、
 >  デューク?」
-got to fight them. Right, Duke?”
+fight them. Right, Duke?”
 
 @39420 Daisuke · 大介
 # 审校：缩写
@@ -1517,11 +1517,11 @@ you’re saying you can’t fight?!”
 # 审校：全局：弯撇号／弯引号
 > 「悪いのはズールだ。銀河帝国なん
 >  だ。だからこそ、俺たちは奴らと
-“Zuul’s the one to blame. The Galactic Empire. That’s exactly why we’ve
+“Zuul’s the one to blame. The Galactic Empire. That’s exactly why we’ve got to
 ---
 >  戦わなくちゃいけない。そうだろう、
 >  デューク?」
-got to fight them. Right, Duke?”
+fight them. Right, Duke?”
 
 @39440 Daisuke · 大介
 # 审校：缩写
@@ -1576,7 +1576,7 @@ a slightly weaker Shockwave?”
 
 @39448 Koji · 甲児
 > 「おい、ちょっと……!?」
-“Hey, wait a sec...?!”
+“Hey, wait a second...?!”
 
 @39449 Daisuke · 大介
 > 「うっ……」
@@ -1588,7 +1588,7 @@ a slightly weaker Shockwave?”
 
 @39451 Daisuke · 大介
 > 「ぐあぁぁーッ!?」
-“Gwaaaah?!”
+“Gwaaah?!”
 
 @39452 Daisuke · 大介
 > 「う……な……なにをするんだ……?」
@@ -1611,10 +1611,10 @@ Duke Fleed?”
 # 审校：全局：弯撇号／弯引号
 > 「……たとえ、それが真実だとしても
 >  僕は、僕は故郷を
-“...Even if that’s true, I... I’m still the man who
+“...Even if that’s true, I... I’m still the man who abandoned
 ---
 >  見捨てた男なんだ……」
-abandoned his homeland...”
+his homeland...”
 
 @39455 Manami · マナミ（按段落 3DD4）
 # 审校：全局：弯撇号／弯引号
@@ -1648,17 +1648,17 @@ She still loves you even now.”
 # 审校：全局：弯撇号／弯引号
 > 「そうよ、兄さんは間違っていないわ。
 >  自信を持って戦ってよ!」
-“That’s right. You did nothing wrong, brother. Have some confidence and fight!”
+“That’s right, brother. You did nothing wrong. Believe in yourself and fight!”
 
 @39459 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
 > 「悪いのはズールだ。銀河帝国なん
 >  だ。だからこそ、俺たちは奴らと
-“Zuul’s the one to blame. The Galactic Empire. That’s exactly why we’ve
+“Zuul’s the one to blame. The Galactic Empire. That’s exactly why we’ve got to
 ---
 >  戦わなくちゃいけない。そうだろう、
 >  デューク?」
-got to fight them. Right, Duke?”
+fight them. Right, Duke?”
 
 @39460 Daisuke · 大介
 # 审校：缩写
@@ -1731,7 +1731,7 @@ somewhere. And the enemy’s already right in front of us!”
 ---
 >  この陽子爆弾で少しでも奴らを
 >  倒すわ。みなさん、勝って……そして
-I’ll take out as many of them as I can with this Proton Bomb. Everyone, win... and
+I’ll take out as many of them as I can with this proton bomb. Everyone, win... and
 ---
 >  いつの日か、きっと皇帝ズールを……」
 someday, make sure Emperor Zuul...”
@@ -1763,7 +1763,7 @@ You mustn’t do this, Naida.”
 @39475 Naida · ナイーダ
 > 「あぁデューク、あたしを……あんなにひどい
 >  ことをいった、あたしを許してくれるの?」
-“Oh, Duke... after I said such terrible things to you, will you forgive me?”
+“Oh, Duke... you’d forgive me? After all the terrible things I said?”
 
 @39476 Duke · デューク
 # 审校：The one at fault is 主谓不一致
@@ -1782,11 +1782,11 @@ alongside us.”
 # 审校：avenge the regrets 不通
 > 「デューク……わかったわ。あたしも、
 >  あたしもフリード星の仲間たちの
-“Duke... all right. I’ll fight too, right beside you,
+“Duke... all right. I’ll... I’ll fight alongside you too,
 ---
 >  無念をはらすために、
 >  あなたと一緒に戦うわ!」
-to avenge our fallen people of Planet Fleed!”
+to avenge our fallen comrades of Planet Fleed!”
 
 @39478 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
@@ -1807,7 +1807,7 @@ to avenge our fallen people of Planet Fleed!”
 ---
 >  この陽子爆弾で少しでも奴らを
 >  倒すわ。みなさん、勝って……そして
-I’ll take out as many of them as I can with this Proton Bomb. Everyone, win... and
+I’ll take out as many of them as I can with this proton bomb. Everyone, win... and
 ---
 >  いつの日か、きっと皇帝ズールを……」
 someday, make sure Emperor Zuul...”
@@ -1871,7 +1871,7 @@ Answer me, Marg!!”
 # 审校：全局：弯撇号／弯引号
 > 「ふざけたことを! おかしなことをいって
 >  俺をまどわすつもりか!?」
-“Don’t be ridiculous! Are you trying to confuse me with this nonsense?!”
+“Don’t be ridiculous! Are you trying to confuse me with such nonsense?!”
 
 @39492 Takeru · タケル
 > 「マーグ! 俺を忘れてしまったのか!?」
@@ -1905,7 +1905,7 @@ Answer me, Marg!!”
 # 审校：全局：弯撇号／弯引号
 > 「マーグ……お前が地球に害を
 >  及ぼす以上やむをえない……殺す」
-“Marg... if you’re going to bring harm to Earth, I have no choice... I’ll kill you.”
+“Marg... If you’re going to harm Earth, then I have no choice... I’ll kill you.”
 
 @39499 Marg · マーグ
 # 审校：全局：弯撇号／弯引号
@@ -1927,7 +1927,7 @@ What’s... what’s happened to me...?!”
 
 @39502 Takeru · タケル
 > 「俺が、俺がわかるのか!?」
-“You... you know who I am?!”
+“You... you recognize me?!”
 
 @39503 Marg · マーグ
 # 审校：全局：弯撇号／弯引号
@@ -1941,23 +1941,23 @@ What’s... what’s happened to me...?!”
 
 @39505 Marg · マーグ
 > 「マーズ……何が起こったんだ?」
-“Mars... what happened?”
+“Mars... What happened?”
 
 @39506 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
 > 「兄さん……ようやく思い出してくれた
 >  んだね」
-“Brother... you’ve finally remembered.”
+“Brother... You’ve finally remembered.”
 
 @39507 Marg · マーグ
 # 审校：全局：弯撇号／弯引号
 > 「……ああ……そうか、俺はズール皇帝
 >  に過去を奪われたのだ。そして俺は
-“...Yeah... I see. Emperor Zuul stole my past. And he turned me
+“...Yeah... I see. Emperor Zuul stole my past. And he turned me into
 ---
 >  ズールの意のままに戦う男に
 >  されてしまった……」
-into a man who fights at Zuul’s whim...”
+a man who fights at Zuul’s command...”
 
 @39508 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
@@ -1978,7 +1978,7 @@ into a man who fights at Zuul’s whim...”
 @39511 Takeru · タケル
 # 审校：原文是拖长音的“やめろぉぉぉぉぉっ”，初稿只译成“Stop it!!”，未体现拖长音，改为“Stooooop!!”。
 > 「マーグ!? やめろぉぉぉぉぉっ!!」
-“Marg?! Stooooop!!”
+“Marg?! Stop it!!”
 
 @39512 Marg · マーグ
 # 审校：拟声词统一（Kuh→Ngh、Uwah→Waah、切→啧）
@@ -1987,7 +1987,7 @@ into a man who fights at Zuul’s whim...”
 
 @39513 Roze · ロゼ
 > 「くっ……ばかな……」
-“Ngh... impossible...”
+“Ngh... Impossible...”
 
 @39514 Marg · マーグ
 > 「……うぅ……」
@@ -2001,7 +2001,7 @@ into a man who fights at Zuul’s whim...”
 ---
 >  マーグ、もう誰にも渡さない。
 >  兄さんは俺のものだ」
-Marg, I’ll never hand you over to anyone again. My brother belongs to me.”
+Marg, I won’t let anyone take you from me again. You’re mine, brother.”
 
 @39516 Roze · ロゼ
 > 「マーズッ!!」
@@ -2015,7 +2015,7 @@ Marg, I’ll never hand you over to anyone again. My brother belongs to me.”
 # 审校：全局：弯撇号／弯引号
 > 「マーグ……お前が地球に害を
 >  及ぼす以上やむをえない……殺す」
-“Marg... if you’re going to bring harm to Earth, I have no choice... I’ll kill you.”
+“Marg... If you’re going to harm Earth, then I have no choice... I’ll kill you.”
 
 @39519 Marg · マーグ
 # 审校：全局：弯撇号／弯引号
@@ -2037,7 +2037,7 @@ What’s... what’s happened to me...?!”
 
 @39522 Takeru · タケル
 > 「俺が、俺がわかるのか!?」
-“You... you know who I am?!”
+“You... you recognize me?!”
 
 @39523 Marg · マーグ
 # 审校：全局：弯撇号／弯引号
@@ -2051,12 +2051,12 @@ What’s... what’s happened to me...?!”
 
 @39525 Marg · マーグ
 > 「マーズ……何が起こったんだ?」
-“Mars... what happened?”
+“Mars... What happened?”
 
 @39526 Takeru · タケル
 > 「兄さん……ようやく思い出してくれた
 >  んだね」
-“Brother... you finally remembered.”
+“Brother... You’ve finally remembered.”
 
 @39527 Marg · マーグ
 > 「……ああ……そうか、俺はズール皇帝
@@ -2086,7 +2086,7 @@ a man who fights at Zuul’s command...”
 @39531 Takeru · タケル
 # 审校：同 L27，原文拖长音未体现，改为“Stooooop!!”。
 > 「マーグ!? やめろぉぉぉぉぉっ!!」
-“Marg?! Stooooop!!”
+“Marg?! Stop it!!”
 
 @39532 Marg · マーグ
 # 审校：拟声词统一（Kuh→Ngh、Uwah→Waah、切→啧）
@@ -2095,7 +2095,7 @@ a man who fights at Zuul’s command...”
 
 @39533 Roze · ロゼ
 > 「くっ……ばかな……」
-“Ngh... impossible...”
+“Ngh... Impossible...”
 
 @39534 Takeru · タケル
 > 「貴様ぁぁぁーっ!!」
@@ -2135,7 +2135,7 @@ like Zuul. I believed that... I belie...ved...”
 # 审校：全局：弯撇号／弯引号
 > 「マーグ……お前が地球に害を
 >  及ぼす以上やむをえない……殺す」
-“Marg... if you’re going to bring harm to Earth, I have no choice... I’ll kill you.”
+“Marg... If you’re going to harm Earth, then I have no choice... I’ll kill you.”
 
 @39542 Marg · マーグ
 # 审校：全局：弯撇号／弯引号
@@ -2157,7 +2157,7 @@ What’s... what’s happened to me...?!”
 
 @39545 Takeru · タケル
 > 「俺が、俺がわかるのか!?」
-“You... you know who I am?!”
+“You... you recognize me?!”
 
 @39546 Marg · マーグ
 # 审校：全局：弯撇号／弯引号
@@ -2171,12 +2171,12 @@ What’s... what’s happened to me...?!”
 
 @39548 Marg · マーグ
 > 「マーズ……何が起こったんだ?」
-“Mars... what happened?”
+“Mars... What happened?”
 
 @39549 Takeru · タケル
 > 「兄さん……ようやく思い出してくれた
 >  んだね」
-“Brother... you finally remembered.”
+“Brother... You’ve finally remembered.”
 
 @39550 Marg · マーグ
 > 「……ああ……そうか、俺はズール皇帝
@@ -2195,7 +2195,7 @@ a man who fights at Zuul’s command...”
 
 @39552 Marg · マーグ
 > 「ああ……わかったよマーズ」
-“Yeah... all right, Mars.”
+“Yeah... All right, Mars.”
 
 @39553 Marg · マーグ
 > 「く…………」
@@ -2209,13 +2209,13 @@ a man who fights at Zuul’s command...”
 # 审校：“my little brother” 在临终告别语境中过于亲昵且原文只是“弟”，改为“my brother”更自然。
 > 「ありがとう、マーズ……俺の弟よ。
 >  ぐっ……」
-“Thank you, Mars... my brother. Ngh...”
+“Thank you, Mars... my little brother. Ngh...”
 
 @39556 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
 > 「兄さん、大丈夫か!? 待って
 >  いてくれ、すぐ残りの敵を片づける」
-“Brother, are you all right?! Hang in there, I’ll take care of the rest of them right away.”
+“Brother, are you all right?! Hang on, I’ll take care of the rest of them right away.”
 
 @39557 Marg · マーグ
 > 「……う…………」
@@ -2225,7 +2225,7 @@ a man who fights at Zuul’s command...”
 # 审校：全局：弯撇号／弯引号
 > 「マーグ……お前が地球に害を
 >  及ぼす以上やむをえない……殺す」
-“Marg... if you’re going to threaten Earth, I have no choice... I’ll kill you.”
+“Marg... If you’re going to harm Earth, then I have no choice... I’ll kill you.”
 
 @39559 Marg · マーグ
 # 审校：全局：弯撇号／弯引号
@@ -2247,7 +2247,7 @@ What’s... what’s happened to me...?!”
 
 @39562 Takeru · タケル
 > 「俺が、俺がわかるのか!?」
-“You... you know who I am?!”
+“You... you recognize me?!”
 
 @39563 Marg · マーグ
 # 审校：全局：弯撇号／弯引号
@@ -2261,21 +2261,21 @@ What’s... what’s happened to me...?!”
 
 @39565 Marg · マーグ
 > 「マーズ……何が起こったんだ?」
-“Mars... what happened?”
+“Mars... What happened?”
 
 @39566 Takeru · タケル
 > 「兄さん……ようやく思い出してくれた
 >  んだね」
-“Brother... you finally remembered.”
+“Brother... You’ve finally remembered.”
 
 @39567 Marg · マーグ
 > 「……ああ……そうか、俺はズール皇帝
 >  に過去を奪われたのだ。そして俺は
-“...Yeah... I see. Emperor Zuul stole my past. And then he made me into
+“...Yeah... I see. Emperor Zuul stole my past. And he turned me into
 ---
 >  ズールの意のままに戦う男に
 >  されてしまった……」
-a man who fights at Zuul’s every command...”
+a man who fights at Zuul’s command...”
 
 @39568 Takeru · タケル
 > 「兄さん!」
@@ -2299,7 +2299,7 @@ a man who fights at Zuul’s every command...”
 @39572 Marg · マーグ
 # 审校：拟声词统一（Kuh→Ngh、Uwah→Waah、切→啧）
 > 「うわああぁぁぁぁっ!!」
-“Waaaaaaaaah!!”
+“Waaaaaaaah!!”
 
 @39573 Roze · ロゼ
 # 审校：I won't forgive 日语腔
@@ -2310,15 +2310,15 @@ a man who fights at Zuul’s every command...”
 @39574 Marg · マーグ
 > 「……!? マーズ……俺はいったい、
 >  いったいどうしたと……!?」
-“...?! Mars... what... what’s happened to me...?!”
+“...?! Mars... What... what’s happened to me...?!”
 
 @39575 Takeru · タケル
 > 「貴様、それでも血のかよった
 >  人間か? ズール皇帝が怖くて
-“You bastard, do you even have blood in your veins? Were you so afraid of
+“You bastard, do you even have warm blood in your veins? Are you so afraid of
 ---
 >  人間の心を捨てたのか!?」
-Emperor Zuul that you threw away your humanity?!”
+Emperor Zuul that you threw away your human heart?!”
 
 @39576 Roze · ロゼ
 # 审校：全局：弯撇号／弯引号
@@ -2469,7 +2469,7 @@ we’ve achieved our immediate objective. Let’s pull back.”
 # 审校：全局：弯撇号／弯引号
 > 「そうだな。よし、ラビアンローズと合流
 >  するぞ。お前たちも少し休んでおけ」
-“Right. All right, we’ll rendezvous with La Vie en Rose. You all get some rest too.”
+“Agreed. We’ll rendezvous with La Vie en Rose. You all get some rest too.”
 
 @39598 Takeru · タケル
 # 审校：精读：去破折号
@@ -2490,7 +2490,7 @@ as soon as possible. Taking him along with us is too risky.”
 @39600 Takeru · タケル
 # 审校：原文“いまは大丈夫ですか?”意为现在没事吗，译文“can I see him now?”误解为请求探视，改为“is he all right for now?”更准确。
 > 「そうですか……いまは大丈夫ですか?」
-“I see... Is it all right to see him now?”
+“I see... Can I see him now?”
 
 @39601 Rain · レイン
 # 审校：全局：Dr. Hasan／Barge 拼写统一
@@ -2501,7 +2501,7 @@ as soon as possible. Taking him along with us is too risky.”
 # 审校：全局：弯撇号／弯引号
 > 「ああ、君か。患者は体が弱っとる
 >  あまり無理はさせんようにな」
-“Ah, it’s you. The patient’s very weak, so don’t tire him out.”
+“Ah, it’s you. He’s still very weak, so don’t tire him out.”
 
 @39603 Takeru · タケル
 > 「はい、ありがとうございます」
@@ -2511,7 +2511,7 @@ as soon as possible. Taking him along with us is too risky.”
 # 审校：全局：弯撇号／弯引号
 > 「……マーズか……すまない、一緒に
 >  戦うことはできそうにないな」
-“...Mars...? I’m sorry. Looks like I won’t be fighting alongside you after all.”
+“...Mars, is that you...? Sorry... looks like I won’t be fighting alongside you.”
 
 @39605 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
@@ -2530,7 +2530,7 @@ as soon as possible. Taking him along with us is too risky.”
 @39608 Marg · マーグ
 # 审校：原文“ロゼを、彼女を助けてやってくれ”重复强调，译文“Save Rose. Save that girl.”中“that girl”略显生硬，改为“Save her.”更自然。
 > 「ロゼを、彼女を助けてやってくれ」
-“Help Roze. Please, help her.”
+“Save Roze. Save her, please.”
 
 @39609 Takeru · タケル
 > 「なんだって!? でもあの女は……」
@@ -2553,11 +2553,11 @@ the Empire conquered.”
 @39612 Marg · マーグ
 > 「マーズ、悪いのはズールだ。
 >  銀河帝国の人々すべてが
-“Mars, Zuul is the one to blame. Not everyone in the Galactic Empire is
+“Mars, it’s Zuul who’s to blame. Not everyone in the Galactic Empire
 ---
 >  ズールと同じわけではない。
 >  俺はそう信じている」
-like Zuul. I believe that.”
+is like Zuul. I believe that.”
 
 @39613 Takeru · タケル
 # 审校：manage somehow 生硬
@@ -2604,7 +2604,7 @@ as soon as possible. Taking him along with us is too risky.”
 @39620 Takeru · タケル
 # 审校：原文“いまは大丈夫ですか?”意为现在没事吗，译文“can I see him now?”误解为请求探视，改为“is he all right for now?”更准确。
 > 「そうですか……いまは大丈夫ですか?」
-“I see... Is it all right to see him now?”
+“I see... Can I see him now?”
 
 @39621 Rain · レイン
 # 审校：全局：Dr. Hasan／Barge 拼写统一
@@ -2615,7 +2615,7 @@ as soon as possible. Taking him along with us is too risky.”
 # 审校：全局：弯撇号／弯引号
 > 「ああ、君か。患者は体が弱っとる
 >  あまり無理はさせんようにな」
-“Ah, it’s you. The patient’s very weak, so don’t tire him out.”
+“Ah, it’s you. He’s still very weak, so don’t tire him out.”
 
 @39623 Takeru · タケル
 > 「はい、ありがとうございます」
@@ -2625,7 +2625,7 @@ as soon as possible. Taking him along with us is too risky.”
 # 审校：全局：弯撇号／弯引号
 > 「……マーズか……すまない、一緒に
 >  戦うことはできそうにないな」
-“...Mars...? I’m sorry. Looks like I won’t be fighting alongside you after all.”
+“...Mars, is that you...? Sorry... looks like I won’t be fighting alongside you.”
 
 @39625 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
@@ -2649,7 +2649,7 @@ happening, again and again.”
 # 审校：“祖鲁我们一定会打倒给你看”语序别扭
 > 「……わかったよ、兄さん。ズールは
 >  俺たちが必ず倒してみせる」
-“...I understand, brother. We’ll bring Zuul down. I promise.”
+“...All right, brother. We’ll take Zuul down, I promise.”
 
 @39628 Marg · マーグ
 # 审校：全局：弯撇号／弯引号
@@ -2709,7 +2709,7 @@ try even harder.”
 
 @39637 Mika · ミカ
 > 「……でも、あの人どうするのかしら……」
-“...But what are we going to do about her...?”
+“...But I wonder what she’s going to do now...”
 
 @39638 Takeru · タケル
 > 「あの人?」
@@ -2723,7 +2723,7 @@ try even harder.”
 # 审校：全局：弯撇号／弯引号
 > 「……どうだっていいさ。あいつはマーグを
 >  殺したんだ。もしまた現れたら……」
-“...It doesn’t matter. She killed Marg. If she shows up again...”
+“...Who cares. She killed Marg. If she shows up again...”
 
 @39641 Mika · ミカ
 > 「うん……でもなんだかあの人、苦しそう
@@ -2895,7 +2895,7 @@ controlled or not...”
 # 审校：全局：弯撇号／弯引号
 > 「だからこそだ。僕は、その罪滅ぼしの
 >  ためにも、戦う。戦わなくてはならない」
-“That’s exactly why. To make amends for it, I’ll fight. I have to fight.”
+“That’s exactly why. I’ll fight, if only to atone for it. I have to fight.”
 
 @39669 Maria · マリア
 > 「兄さん……」
@@ -3237,7 +3237,7 @@ while you can.”
 # 审校：全局：弯撇号／弯引号
 > 「これが終わったら、そうするわ。
 >  ありがとう、エイジ」
-“I’ll do that once this is over. Thank you, Eiji.”
+“I will, as soon as I’m done with this. Thank you, Eiji.”
 
 @39714 Eiji · エイジ
 > 「いや……じゃあ、アンナ」
@@ -3252,7 +3252,7 @@ while you can.”
 ---
 >  受けました。そして支配、レジスタン
 >  ス……暗闇と恐怖の3年が過ぎ
-Then came occupation, resistance... three years of darkness and fear went by
+Then came occupation, Resistance... three years of darkness and fear went by
 ---
 >  ……それに続く戦乱……。
 >  帝国は地球を去り、すべては

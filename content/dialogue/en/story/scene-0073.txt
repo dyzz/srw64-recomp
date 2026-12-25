@@ -358,7 +358,7 @@ the future of war you have thrust before humanity.”
 ---
 >  なぜ完全平和主義者であった
 >  あなたが、人類を
-Why would you, once a devoted advocate of total pacifism, now drive
+Why would you, once a devoted advocate of complete pacifism, now drive
 ---
 >  滅亡へ追いやろうとするのか?
 >  それが英雄の本能?
@@ -642,7 +642,7 @@ Oh, Dorothy is simply thrilled.”
 @30936 Quinze · カーンズ
 # 审校：Quinze 对司令用敬语，原译“intend to do”偏生硬，改为更自然的军官敬语问法。
 > 「司令、なにをなさるおつもりです!?」
-“Commander, what are you planning to do?!”
+“Commander, what do you intend to do?!”
 
 @30937 Milliardo · ミリアルド
 > 「MDだけでは、彼らはとめられん」

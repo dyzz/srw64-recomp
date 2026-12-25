@@ -190,7 +190,7 @@ I will now activate the ‘Crest.’ Please evacuate the ruins.”
 @43438 Komei · 孔明
 > 「フフフ、失敗などと、とんでもありま
 >  せん。これでよいのです」
-“Heh heh heh. Failure? Not at all. This is exactly as it should be.”
+“Heh heh, failure? Not at all. This is exactly as it should be.”
 
 @43439 Alberto · アルベルト
 > 「なんだと?」
@@ -219,7 +219,7 @@ All of this is the will of our Big Fire.”
 
 @43443 Anna · アンナ
 > 「みて、光の柱が空へと上っていくわ」
-“Look, a pillar of light is rising into the sky.”
+“Look, the pillar of light is rising into the sky.”
 
 @43444 Daisaku · 大作
 > 「……すごい……」
@@ -227,7 +227,7 @@ All of this is the will of our Big Fire.”
 
 @43445 Duo · デュオ
 > 「ああ、こいつはすげぇや」
-“Yeah, this is incredible.”
+“Yeah, this is something else.”
 
 @43446 Janera · ジャネラ
 # 审校：双重否定绕口；加涅拉自称老身
@@ -293,17 +293,17 @@ to regroup all the same.”
 
 @43452 Gale · ゲイル
 > 「ジュリア……あれで終わったのか?」
-“Julia... is that the end of it?”
+“Julia... Is that the end of it?”
 
 @43453 Julia · ジュリア
 # 审校：刻印＝Crest 统一
 > 「ええ……“グラドスの刻印”は
 >  発動しました。あの柱が宇宙へと
-“Yes... the ‘Grados Crest’ has been activated. Once that pillar
+“Yes... The ‘Grados Crest’ has activated. Once that pillar
 ---
 >  出れば、空間をゆがめる機構が
 >  動き始めます」
-reaches space, the mechanism that warps space will begin to move.”
+reaches space, the mechanism that warps space will begin to operate.”
 
 @43454 Gale · ゲイル
 > 「そうか……」
@@ -318,7 +318,7 @@ reaches space, the mechanism that warps space will begin to move.”
 ---
 >  帰るべき場所を失ったのです。私
 >  たちもゾルバドス星の仲介なくしては
-have lost any home to return to. Without the Zorbados star to mediate,
+have lost any home to return to. Without Planet Zorbados to mediate,
 ---
 >  本星にもどれないでしょう」
 we too will likely be unable to return to our homeworld.”
@@ -327,14 +327,14 @@ we too will likely be unable to return to our homeworld.”
 # 审校：去掉 It cannot be helped；英文措辞
 > 「地球圏に残留することになる、か
 >  しかたあるまい
-“Then we remain in the Earth Sphere. So be it.
+“So they’ll be staying in the Earth Sphere. Nothing for it.
 ---
 >  もしも生き残れるならば、
 >  その者たちの処遇については
 If any of them survive, we must do all we can
 ---
 >  我々が尽力せねばな」
-to see that they are treated well.”
+to see they’re treated well.”
 
 @43457 Julia · ジュリア
 > 「ええ、もちろんです」
@@ -344,12 +344,12 @@ to see that they are treated well.”
 # 审校：聖女＝Saint
 > 「そうか……君は“聖女”だった
 >  のだな」
-“I see... so you were the ‘Saint.’”
+“I see... So you were the ‘Saint.’”
 
 @43459 Julia · ジュリア
 > 「わたくしは人々が望んでいることを
 >  するだけです」
-“I merely do what the people wish for.”
+“I merely do what the people desire.”
 
 @43460 Banjo · 万丈
 # 审校：长定语改短句
@@ -373,11 +373,11 @@ and we’re still surrounded by overwhelming enemy numbers.”
 # 审校：刻印＝Crest 统一
 > 「はい……“グラドスの刻印”は
 >  発動しました。あの柱が宇宙へと
-“Yes... the ‘Grados Crest’ has been activated. Once that pillar
+“Yes... the ‘Grados Crest’ has activated. Once that pillar
 ---
 >  出れば、空間をゆがめる機構が
 >  動き始めます」
-reaches space, the mechanism that warps space will begin to move.”
+reaches space, the mechanism that warps space will begin to operate.”
 
 @43463 Amuro · アムロ
 > 「そうか……」
@@ -424,17 +424,17 @@ residents of the Earth Sphere in time.”
 @43469 Ryoma · リョウ
 # 审校：全局：弯撇号／弯引号
 > 「ああ……そうだな」
-“Yeah... that’s right.”
+“Yeah... you’re right.”
 
 @43470 Banjo · 万丈
 # 审校：全局：弯撇号／弯引号
 > 「そんなことを考えている時じゃない。
 >  まだ銀河帝国軍は、そのまま
-“This isn’t the time to be thinking about that. The Galactic Empire’s forces are
+“This isn’t the time to be thinking about that. The Galactic Empire forces are still
 ---
 >  残っているんだ。戦いに
 >  勝てねば、我々が地球圏から
-still out there. If we don’t win this battle, we’ll be the ones
+right there. If we don’t win this battle, we’ll be the ones
 ---
 >  排除される側にまわることになる」
 driven out of the Earth Sphere.”
@@ -443,11 +443,11 @@ driven out of the Earth Sphere.”
 # 审校：全局：弯撇号／弯引号
 > 「ああ、いわれなくてもわかってるさ。
 >  まだまだ、これからだ
-“I know that without being told. The real fight’s still ahead.
+“Yeah, yeah, I know. This is just the beginning.
 ---
 >  敵の動きはどうなってんだ?
 >  戦闘は停止しているようだけどよ」
-What’s the enemy up to? Looks like the shooting’s stopped, though.”
+So what’s the enemy up to? Looks like the fighting’s stopped.”
 
 @43472 Sally · サリィ
 > 「一部部隊が残留し包囲網
@@ -461,24 +461,24 @@ most of them have started pulling out.”
 # 审校：布莱特对尤莉亚的称呼应去掉 Miss，与 address 及原文无敬称一致。
 > 「ふむ……ジュリアさん、彼らは何が
 >  起こったか理解しているのだろうか?」
-“Hmm... Julia, do they understand what has happened?”
+“Hmm... Miss Julia, do they understand what has happened?”
 
 @43474 Julia · ジュリア
 # 审校：全局：弯撇号／弯引号
 > 「わかりません。銀河帝国と
 >  先住グラドス人は数万年の
-“I don’t know. The Galactic Empire and the ancestral Gradosians must have
+“I cannot say. The Galactic Empire and the ancestral Gradosians must have had contact
 ---
 >  昔に接触したことがあるはずです。
 >  あれが何か、知っていたとしても
-made contact tens of thousands of years ago. It would not be surprising if they knew
+tens of thousands of years ago. It would be no surprise if they knew what it was,
 ---
 >  不思議ではありませんが、実際に
 >  何が起こったかは、彼ら自身が
-what it is, but they will have to see
+but what has actually happened is something they will have to
 ---
 >  確認することになるでしょう」
-for themselves what has actually happened.”
+see for themselves.”
 
 @43475 Bright · ブライト
 # 审校：英文 let us announce to 生硬；中文页首“的”断句
@@ -513,11 +513,11 @@ of the activation of the ‘Grados Crest’ and its effects. It may sap their wi
 # 审校：全局：弯撇号／弯引号
 > 「悪いのはズールだ、そういったのはマーズ
 >  あなたよ。私が呼びかけることで
-“‘Zuul is the one to blame.’ You said that yourself, Mars. If calling out to them gets anyone
+“Zuul is the one to blame. You were the one who said that, Mars. If there are people
 ---
 >  戦いをやめてくれる人がいるのなら、
 >  私はそれでいい」
-to stop fighting, then that’s enough for me.”
+who will stop fighting because I call out to them, then that’s enough for me.”
 
 @43481 Bright · ブライト
 > 「ふむ……頼めるか、ロゼ」
@@ -531,10 +531,10 @@ to stop fighting, then that’s enough for me.”
 # 审校：全局：弯撇号／弯引号
 > 「よし、そういうことなら、帝国軍に
 >  向けて発信する通信文について
-“All right, then let’s work out the message
+“All right, then let’s work out the message we’ll transmit
 ---
 >  検討しよう」
-we’ll send to the Imperial forces.”
+to the Imperial forces.”
 
 @43484 Bright · ブライト
 > 「そうだな。
@@ -562,7 +562,7 @@ And get me Treize, please.”
 # 审校：长定语改短句；英文同步
 > 「奴らに滅ぼされたフリード星の
 >  生き残りである、僕とマリアの
-“Maria and I are survivors of the Planet Fleed they destroyed.
+“Maria and I are survivors of Planet Fleed, which they destroyed.
 ---
 >  言葉なら、より動揺を大きく
 >  できるはずです」
@@ -580,18 +580,18 @@ Coming from us, it should shake them up even more.”
 # 审校：全局：弯撇号／弯引号
 > 「よし、そういうことなら、帝国軍に
 >  向けて発信する通信文について
-“All right, then let’s work out the message
+“All right, then let’s work out the message we’ll transmit
 ---
 >  検討しよう」
-we’ll send to the Imperial forces.”
+to the Imperial forces.”
 
 @43492 Bright · ブライト
 > 「そうだな。
 >  サリィ、敵の監視は続けてくれ
-“Right. Sally, keep watching the enemy.
+“Right. Sally, keep monitoring the enemy.
 ---
 >  それと、トレーズに連絡を頼む」
-And get me Treize, please.”
+And get in touch with Treize.”
 
 @43493 Sally · サリィ
 > 「わかりました」
@@ -600,7 +600,7 @@ And get me Treize, please.”
 @43494 Banjo · 万丈
 > 「さて……あとは敵の動きを待つだけか
 >  うまくいってくれると、いいんだけどね」
-“Well then... now all we can do is wait for the enemy to move. I hope it goes well.”
+“Well... now all we can do is wait for the enemy to move. I just hope this works.”
 
 @43495 Beauty · ビューティ
 # 审校：全局：弯撇号／弯引号
@@ -622,7 +622,7 @@ is overwhelming. We’ll lose.”
 # 审校：全局：弯撇号／弯引号
 > 「まぁ、そうと決まったわけでもないが……
 >  しかし、うまくいくにこしたことはない」
-“Well, it’s not a foregone conclusion... but it’s certainly better if this works.”
+“Well, that’s not a foregone conclusion... but it’s certainly better if it works.”
 
 @43498 Banjo · 万丈
 # 审校：全局：弯撇号／弯引号
@@ -646,7 +646,7 @@ is overwhelming. We’ll lose.”
 # 审校：全局：刻印＝Crest
 > 「これは……
 >  これが刻印の影響なのか……?」
-“This is... Is this the effect of the Crest...?”
+“Is this... is this the effect of the Crest...?”
 
 @43503 Sara · 沙羅
 > 「……空が……なんて光景だい、
@@ -702,7 +702,7 @@ during its Getter Ray experiment.”
 @43513 Hayato · ハヤト
 > 「ああ、こいつはひどいな。どうしたって
 >  いうんです」
-“Yeah, this is bad. What happened?”
+“Damn, this is a mess. What happened here?”
 
 @43514 Dr. Saotome · 早乙女博士
 > 「うむ……あやうくゲッター炉が
@@ -718,11 +718,11 @@ during its Getter Ray experiment.”
 # 审校：全局：弯撇号／弯引号
 > 「……もう大丈夫なようだな。危ない
 >  ところだった。あいつが暴走したら
-“...Looks like it’s stable now. That was close. If it had run wild,
+“...Looks like it’s all right now. That was close. If it had run wild,
 ---
 >  ガンドールも無事ではすまなかった
 >  だろう」
-the Gandor would have been caught in it too.”
+the Gandor wouldn’t have come through unscathed either.”
 
 @43517 Hayato · ハヤト
 > 「原因はわかっているんですか、
@@ -743,12 +743,12 @@ the Gandor would have been caught in it too.”
 # 检查提示：未用必用译名：弓教授→Prof. Yumi
 > 「……これは! バカな、こんなことはあり
 >  えん! 弓教授、このデータは……」
-“...What?! Impossible, this can’t be! Professor Yumi, this data is...”
+“...This is...! Impossible, this can’t be! Professor Yumi, this data is...”
 
 @43521 Prof. Yumi · 弓教授
 > 「暴走直前に、モニターした時の
 >  ものです」
-“It’s what we recorded just before the runaway.”
+“It’s what we recorded just before the reactor ran wild.”
 
 @43522 Benkei · ベンケイ
 # 审校：全局：弯撇号／弯引号
@@ -773,7 +773,7 @@ is having an effect.”
 # 审校：全局：弯撇号／弯引号
 > 「だとすれば……この数値をもとに
 >  計算をやりなおし……いかん!」
-“In that case... if I redo the calculations with these readings... Oh no!”
+“If so... recalculating from these readings... Oh no!”
 
 @43526 Ryoma · リョウ
 > 「こんどは何です」

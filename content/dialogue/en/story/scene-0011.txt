@@ -277,7 +277,7 @@ in good shape and make it through every single battle.”
 ---
 >  乗り出して来ている。
 >  スペシャルズの動きも
-the resistance in earnest. The Specials’ movements are
+the Resistance in earnest. The Specials’ movements are
 ---
 >  気になるところだが……
 >  どうした、{HeroName}」
@@ -373,7 +373,7 @@ we’d never be able to return the Earth Sphere to human hands.
 ---
 >  そういう危機感があったからこそ、
 >  我々のような敗残兵が
-That sense of urgency is exactly why washed-up soldiers like us
+That sense of urgency is exactly why leftovers of a beaten army like us
 ---
 >  いまさらのように戦っている。勝てるか
 >  と聞かれれば、答えようがないが、
@@ -622,7 +622,7 @@ move either...”
 
 @18632 Shiro · シロー
 > 「……なんだ?」
-“...What is it?”
+“...What’s going on?”
 
 @18633 David · デビッド
 # 审校：全局：弯撇号／弯引号

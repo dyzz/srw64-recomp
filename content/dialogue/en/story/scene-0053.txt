@@ -111,7 +111,7 @@ sending MDs down to the surface as well.”
 # 审校：全局：弯撇号／弯引号
 > 「ええ。トレーズ派の兵士は
 >  精鋭ぞろいですが、MDの能力は
-“Yes. Treize’s soldiers are the elite of the elite, but the MDs
+“Yes. Treize’s soldiers are all elite troops, but the MDs
 ---
 >  彼らを上回っています。このままでは
 >  長くはもたないかもしれません」
@@ -209,7 +209,7 @@ We’ll have to find out where Treize is.”
 # 审校：全局：弯撇号／弯引号
 > 「そうだな……。銀鈴、
 >  ブレックス准将や万丈たちの方は
-“Let’s see... Ginrei, how are Brigadier General Blex
+“True... Ginrei, how are Brigadier General Blex
 ---
 >  どうなっている?」
 and Banjo’s group doing?”
@@ -266,7 +266,7 @@ are active in Northern Europe.”
 @35304 Eiji · エイジ
 # 审校：原文是疑问句「姉さんたちが?」，译文用了陈述句“are?”，改为更自然的疑问表达。
 > 「姉さんたちが?」
-“My sisters?”
+“My sister and the others?”
 
 @35305 Ginrei · 銀鈴
 # 审校：全局：弯撇号／弯引号
@@ -313,7 +313,7 @@ where Treize is being held, what’s happening on the ground, that sort of thing
 ---
 >  バルジと月の間でのやりとりが、
 >  かなり多くなっています」
-There’s been a big jump in traffic between Barge and the Moon.”
+There’s been a big jump in traffic between Barge and the moon.”
 
 @35312 Bright · ブライト
 > 「なんだと!?」
@@ -390,7 +390,7 @@ Should we send out a scouting party?”
 # 审校：全局：弯撇号／弯引号
 > 「ふむ……確かに気にはなるな。
 >  よし、偵察隊を編成しよう」
-“Hmm... I am curious about them. All right, let’s put together a scouting party.”
+“Hmm... It does bother me. All right, let’s put together a scouting party.”
 
 @35324 Show · ショウ
 > 「正体不明の艦隊か……
@@ -723,7 +723,7 @@ When it finally shows itself and you face it, in that state you won’t stand a 
 # 审校：全局：弯撇号／弯引号
 > 「黙れ! 俺は奴を倒し、
 >  師匠を取りもどしてみせる!」
-“Silence! I’ll defeat it and get my Master back!”
+“Shut up! I’ll defeat it and get my Master back!”
 
 @35383 Schwarz · シュバルツ
 # 审校：原句绕
@@ -840,7 +840,7 @@ No, that’s crazy. Something like that...)
 
 @35402 ???
 > (現にこうして私が、ここまで来ている)
-(The proof is that I’ve already come this far.)
+(After all, here I am.)
 
 @35403 Takeru · タケル
 > (何だって!? お前は誰だ!)
@@ -891,7 +891,7 @@ His Majesty is most displeased with your acts of rebellion.”
 
 @35412 Takeru · タケル
 > 「黙れ!」
-“Silence!”
+“Shut up!”
 
 @35413 Baren · バレン
 > 「どうしても従う気はないということか?」
@@ -948,7 +948,7 @@ Die, Mars!”
 @35423 Takeru · タケル
 # 审校：拟声词统一（Kuh→Ngh、Uwah→Waah、切→啧）
 > 「あぁぁっ……う……うわあぁぁぁぁーっ!!」
-“Aaaah... ugh... waaaaaaaah!!”
+“Aaaah... u... waaaaaaaah!!”
 
 @35424 Baren · バレン
 # 审校：全局：弯撇号／弯引号
@@ -957,7 +957,7 @@ Die, Mars!”
 
 @35425 Takeru · タケル
 > 「ぐ……な、なんだ!?」
-“Ugh... W-What is this?!”
+“Ngh... W-What is this?!”
 
 @35426 ???
 # 审校：全局机械：?!/Gaia/Virose/Professor/Banjo
@@ -970,7 +970,7 @@ Get into Gaia.)
 
 @35427 Takeru · タケル
 > 「な、なんだこいつ……勝手に……」
-“W-What is this thing... it’s moving by itself...”
+“W-What is this thing... It’s moving on its own...”
 
 @35428 Takeru · タケル
 # 审校：全局机械：?!/Gaia/Virose/Professor/Banjo
@@ -979,13 +979,13 @@ Get into Gaia.)
 “Where am I? What’s happening to me... Gaia?
 ---
 >  これがズールのいっていた……」
-Is this what Zuul was talking about...”
+So this is what Zuul was talking about...”
 
 @35429 Baren · バレン
 # 审校：全局：弯撇号／弯引号
 > 「くっ、ならばガイヤーごと葬り
 >  去ってやる! 観念するがいい!」
-“Gah, then I’ll just destroy Gaia along with you! Give it up!”
+“Tch, then I’ll destroy you along with Gaia! Give it up!”
 
 @35430 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
@@ -1006,7 +1006,7 @@ Is this what Zuul was talking about...”
 # 审校：全局：弯撇号／弯引号
 > 「な……なんだこいつは?
 >  こんなものはデータにないぞ!?」
-“Wh-What is this thing? There’s nothing like this in our data!”
+“W-What is this thing? There’s nothing like this in the data!”
 
 @35434 ???
 # 审校：全局机械：?!/Gaia/Virose/Professor/Banjo
@@ -1021,7 +1021,7 @@ You may call this combined form Godmars.)
 @35435 Takeru · タケル
 > 「な……に? さっきも聞こえた……
 >  誰だ?」
-“Wh-What? That voice again... Who are you?”
+“Wh-what? I heard that voice before... Who are you?”
 
 @35436 ???
 > (マーズ……死ぬな……)
@@ -1039,7 +1039,7 @@ You may call this combined form Godmars.)
 
 @35439 Baren · バレン
 > 「きゃあああぁぁーっ!!」
-“Kyaaaaaah!!”
+“Kyaaaaaaah!!”
 
 @35440 Takeru · タケル
 > 「はあっ……はあっ……はあっ……」
@@ -1199,7 +1199,7 @@ Damn it, fall back!”
 # 审校：全局：弯撇号／弯引号
 > 「くっ、あの艦隊から発した
 >  部隊だというのか
-“Ngh, a unit from that fleet, you say?
+“Ngh, so this unit comes from that fleet?
 ---
 >  このような状況では、いたしかた
 >  あるまい。無念だが、撤退する!」
@@ -1268,7 +1268,7 @@ Who were you fighting?!”
 # 审校：全局：弯撇号／弯引号
 > 「タケル、説明してくれないか
 >  お前が本当に
-“Takeru, explain yourself. If you really are
+“Takeru, will you explain this to us? If you really are
 ---
 >  明神タケルだというのなら、
 >  答えてくれ」
@@ -1547,7 +1547,7 @@ troubles you people wouldn’t understand.”
 
 @35519 Hayato · ハヤト
 > 「はい」
-“Yes.”
+“Yes?”
 
 @35520 Beltorchika · ベルトーチカ
 # 检查提示：未用必用译名：ブライト艦→Bright's ship
@@ -1755,20 +1755,20 @@ for analysis.”
 
 @35554 Quattro · クワトロ
 > 「アーマス・ゲイル、ムゲの士官だよ」
-“Ahmos Gale, an officer of Muge.”
+“Ahmos Gale. He’s a Muge officer.”
 
 @35555 Show · ショウ
 > 「ムゲゾルバドス帝国の?」
-“Of the Muge Zorbados Empire?”
+“You mean the Muge Zorbados Empire?”
 
 @35556 Quattro · クワトロ
 # 审校：全局：弯撇号／弯引号
 > 「そうだ。我々との交戦で
 >  戦死したことになっていたが
-“That’s right. He was reported killed in action against us,
+“That’s right. He was listed as killed in action against us.
 ---
 >  生きていたとはな」
-but I had no idea he’d survived.”
+I never imagined he’d survived.”
 
 @35557 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
@@ -1798,7 +1798,7 @@ but I had no idea he’d survived.”
 # 检查提示：未用必用译名：アーマス・ゲイル→Ahmos Gale
 > 「そうだな……よし。アーマス・ゲイル、
 >  着艦を許可する
-“Very well... All right. Ahmos Gale, you’re cleared to land.
+“True... All right. Ahmos Gale, you’re cleared to land.
 ---
 >  ただし、SPTの
 >  火器管制システムはカットしろ
@@ -1821,7 +1821,7 @@ If we detect any targeting, you’ll be shot down without warning.”
 ---
 >  正直いまだに
 >  信じられない気持ちだよ」
-you people can truly defeat the Imperial army.”
+you people actually beat the Imperial army.”
 
 @35564 Eiji · エイジ
 # 审校：先輩：英文统一直呼 Gale
@@ -1873,13 +1873,13 @@ Eiji, I was wrong. I wanted to apologize to you for that.”
 # 审校：先輩：英文统一直呼 Gale
 > 「ありがとう、アンナ。先輩……
 >  ジュリア姉さんも、地球にいるんです」
-“Thank you, Anna. Gale... my sister Julia is on Earth too.”
+“Thanks, Anna. Gale... Julia is on Earth too.”
 
 @35570 Gale · ゲイル
 # 审校：聖女＝Saint
 > 「“クスコの聖女”だな。会って
 >  話をしたよ。私の復讐のために
-“The ‘Saint of Cusco.’ I met her and we spoke. She told me she challenged
+“The ‘Saint of Cusco,’ yes. I met her and we talked. I hear she challenged
 ---
 >  お前たちに挑んだそうだな。そして
 >  ジュリアもまた、お前たちに敗れた……」
@@ -1892,20 +1892,20 @@ you to avenge me. And Julia, too, was defeated by you...”
 @35572 Gale · ゲイル
 > 「だが、それでよかったのだ。
 >  ジュリアにいわれたよ。私たち2人は
-“But it was for the best. Julia said as much to me. That the two of us
+“But it was for the best. Julia told me that the two of us
 ---
 >  この地球で、新たに生まれたのだと
 >  はじめはジュリアのあまりの変わりように
-were born anew on this Earth. Though at first, I was startled
+have been born anew on this Earth. At first, I was
 ---
 >  驚かされたがね」
-by how much Julia had changed.”
+startled by how much Julia had changed, though.”
 
 @35573 Eiji · エイジ
 # 审校：先輩：英文统一直呼 Gale
 > 「先輩……姉さんに会ったのなら、
 >  どうしてここへ?」
-“Gale... if you saw my sister, why come here?”
+“Gale... if you met my sister, why did you come here?”
 
 @35574 Gale · ゲイル
 # 审校：聖女＝Saint
@@ -1919,7 +1919,7 @@ she works for the weary people of Earth. But I am a soldier.
 ---
 >  彼女たちとともにいるわけには、
 >  いかなかった」
-I could not remain at their side.”
+I couldn’t stay at their side.”
 
 @35575 Eiji · エイジ
 # 审校：先輩：英文统一直呼 Gale
@@ -2010,12 +2010,12 @@ to stop it, though...”
 @35586 Lady · レディ
 > 「バルジへ報告するか……
 >  いや、このまま月へ向かってくれ」
-“Should I report to Barge...? No, continue on to the Moon.”
+“Should I report to Barge...? No, continue on to the moon.”
 
 @35587 Specials · スペシャルズ
 > 「了解しました。
 >  進路を月へ変更します」
-“Understood. Changing course to the Moon.”
+“Understood. Changing course to the moon.”
 
 @35588 Lady · レディ
 # 审校：visited by a nightmare 直译
@@ -2039,29 +2039,29 @@ That, I cannot overlook...)
 # 审校：全局：弯撇号／弯引号
 > 「これはこれはレディ・アン特佐。
 >  トレーズ派の反乱にも加わらず
-“Well, well, Special Colonel Lady Une. Not joining Treize’s rebellion,
+“Well, well, Special Colonel Lady Une. You didn’t join the Treize faction’s rebellion,
 ---
 >  バスク特佐のもとで
 >  偵察任務についておられるとか
-and taking on a reconnaissance mission under Special Colonel Bask, I hear.
+and I hear you’re on a reconnaissance mission under Special Colonel Bask.
 ---
 >  どうやら特佐も
 >  世渡りが上手になられたようですな」
-It seems you’ve learned to look out for yourself, Special Colonel.”
+It seems you’ve learned how to get ahead in the world, Special Colonel.”
 
 @35590 Lady · レディ
 # 审校：全局：弯撇号／弯引号
 # 检查提示：未用必用译名：ツバロフ→Tubarov
 > 「フン、ツバロフ技師長、貴様の
 >  嫌みなど聞いているヒマはない
-“Hmph, Chief Engineer Tubarov, I have no time for your sarcasm.
+“Hmph, Chief Engineer Tubarov, I’ve no time to listen to your sarcasm.
 ---
 >  コロニーを破壊しているという
 >  ガンダムタイプを抑える
-I’m borrowing the Mercurius and Vayeate to stop the Gundam-type
+I’m requisitioning the Mercurius and Vayeate to suppress
 ---
 >  メリクリウスとヴァイエイトを借りるぞ」
-that’s been destroying colonies.”
+the Gundam type that’s destroying colonies.”
 
 @35591 Tubarov · ツバロフ
 # 审校：全局：弯撇号／弯引号
@@ -2117,10 +2117,10 @@ I want you to stop that Gundam.”
 # 审校：全局：弯撇号／弯引号
 > 「……了解だ。だが、
 >  あの機体に耐えうるパイロットが
-“...Understood. But is there a pilot besides me
+“...Understood. But is there another pilot besides me
 ---
 >  俺の他にいるかな」
-who can handle that machine?”
+who could handle that machine?”
 
 @35598 Lady · レディ
 > 「先日とらえたガンダムパイロットを

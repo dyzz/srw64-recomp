@@ -122,7 +122,7 @@ They know the fighting isn’t over yet.”
 # 审校：全局：弯撇号／弯引号
 > 「そういうことになる。
 >  月の残存部隊にも
-“It comes to that, yes. We’ll need the remaining forces on the Moon
+“It comes to that, yes. We’ll need the remaining forces on the moon
 ---
 >  動いてもらわねばならないだろうね」
 to move as well, I suppose.”
@@ -131,7 +131,7 @@ to move as well, I suppose.”
 # 审校：全局：弯撇号／弯引号
 > 「月の? しかし、
 >  アクシズへの対応はどうされるのです」
-“The forces on the Moon? But what will you do about Axis?”
+“The forces on the moon? But what will you do about Axis?”
 
 @45888 Treize · トレーズ
 # 审校：全局：弯撇号／弯引号
@@ -190,7 +190,7 @@ the side with more it can’t bear to lose, is the one forced to struggle harder
 # 审校：全局：弯撇号／弯引号
 > 「レディ・アンと、ご婦人方が、
 >  がんばってくれているようだけどね
-“Lady Une and the ladies seem to be doing their best,
+“Lady Une and the other ladies seem to be doing their best,
 ---
 >  しかし、今の地上は、
 >  ハマーンでもシロッコでも
@@ -444,10 +444,10 @@ The Peacemillion’s a refugee ship these days.”
 # 审校：全局：弯撇号／弯引号
 > 「ちょっとあなたたち、何やってるの!
 >  トロワはまだ調子が
-“Hey, you lot, what do you think you’re doing?! Trowa still hasn’t
+“Hey, you lot, what do you think you’re doing?! Trowa still isn’t
 ---
 >  よくなってはいないんだからッ!」
-recovered!”
+feeling well!”
 
 @45941 Quatre · カトル
 > 「どういうことなんですか?」
@@ -487,13 +487,13 @@ his old friends, but stop putting him through this!”
 # 审校：全局：弯撇号／弯引号
 > 「そんな、トロワが……僕のせいなんだ……
 >  僕の……」
-“No... Trowa... it’s my fault... all mine...”
+“No, Trowa... It’s my fault... Mine...”
 
 @45948 Duo · デュオ
 # 审校：原文“いったいどうなってるんだ?”是问状况，初稿“what's going on here?”已可，但“what the heck”后缺 is，补全并保持口语。
 > 「なんだよ、いったいどうなってるんだ?
 >  おいカトル!?」
-“What the heck is going on here? Hey, Quatre?!”
+“What the hell, what’s going on here? Hey, Quatre?!”
 
 @45949 Heero · ヒイロ
 > 「放っておいてやれ」
@@ -512,7 +512,7 @@ his old friends, but stop putting him through this!”
 @45952 Duo · デュオ
 # 审校：原文“どうするっていわれても……”是“就算你问我怎么办也……”，初稿“when you put it like that”偏离原意，改为更贴切。
 > 「いや、どうするっていわれても……」
-“Well, when you put it like that...”
+“Well, when you put it that way...”
 
 @45953 Noin · ノイン
 > 「……トロワは、カトルに撃墜されて、
@@ -536,15 +536,15 @@ his old friends, but stop putting him through this!”
 @45957 Noin · ノイン
 > 「私はカトルから聞いただけだ。
 >  ヒイロは当事者だがな
-“I only heard it from Quatre. Heero was involved, though.
+“I only heard it from Quatre. Heero was actually there, though.
 ---
 >  ゼロシステムに取りこまれたカトルは、
 >  すべての存在を敵とみなし
-Taken over by the ZERO System, Quatre saw everything as an enemy
+Swallowed by the ZERO System, Quatre saw everyone as an enemy
 ---
 >  コロニーをも破壊した。
 >  ヒイロとトロワはそれを止めに入り……」
-and even destroyed a colony. Heero and Trowa tried to stop him, and...”
+and even destroyed a colony. Heero and Trowa went to stop him, and...”
 
 @45958 Duo · デュオ
 # 审校：全局：弯撇号／弯引号
@@ -559,11 +559,11 @@ he probably couldn’t bring himself to attack Quatre.”
 @45959 Roux · ルー
 # 审校：全局：弯撇号／弯引号
 > 「そんなことがあったなんて……」
-“I can’t believe something like that happened...”
+“I had no idea something like that happened...”
 
 @45960 Duo · デュオ
 > 「そうか……カトルがなぁ……」
-“I see... Quatre, huh...”
+“I see... Quatre, of all people...”
 
 @45961 Noin · ノイン
 > 「トロワが生きていただけでも、
@@ -602,7 +602,7 @@ Even on a good day, leave him alone and he’ll blame himself for everything.”
 # 审校：全局：弯撇号／弯引号
 > 「用意はできたようだな。月からの
 >  先発部隊も到着している」
-“Looks like we’re ready. The advance unit from the Moon has arrived too.”
+“Looks like we’re ready. The advance unit from the moon has arrived too.”
 
 @45967 Bright · ブライト
 > 「そうか。よし、総員、配置につけ!
@@ -825,7 +825,7 @@ And once this battle is over...)
 @46000 Yazan · ヤザン
 > 「フン、ぞろぞろと来やがったな。ラムサス
 >  機械人形どもの調子はどうだ」
-“Hmph, they just keep pouring in. Ramsus, how are the mobile dolls holding up?”
+“Hmph, here they come, a whole crowd of them. Ramsus, how are those mobile dolls doing?”
 
 @46001 Ramsus · ラムサス
 > 「問題ないようです」
@@ -991,13 +991,13 @@ With this, we can launch a surprise attack. Mouar.”
 @46031 Jerid · ジェリド
 > (マウアー……? 俺は……
 >  どうなったんだ……)
-(Mouar...? What... happened to me...)
+(Mouar...? What... happened to me...?)
 
 @46032 Mouar · マウアー
 # 审校：全局：弯撇号／弯引号
 > (ジェリド……大丈夫、あなたは死な
 >  ない。あなたは世界を導いていける)
-(Jerid... it’s all right, you won’t die. You can go on to lead the world.)
+(Jerid... It’s all right, you won’t die. You can go on to lead the world.)
 
 @46033 Jerid · ジェリド
 # 审校：For you to go too 直译
@@ -1020,7 +1020,7 @@ Ugh... my arm won’t move...?”
 @46036 Mouar · マウアー
 # 审校：补句号
 > (ジェリド)
-(Jerid.)
+(Jerid)
 
 @46037 Jerid · ジェリド
 > 「マウアー……?」
@@ -1052,17 +1052,17 @@ Ugh... my arm won’t move...?”
 @46043 Jerid · ジェリド
 > 「マウアァァーッ!
 >  くそぉぉーっ!
-“Mouaaar! Daaamn it!
+“Mouaaar! Damn it all!
 ---
 >  貴様ら!
 >  貴様らはなんでいつもぉぉぉーっ!!」
-You bastards! Why do you bastards always...!!”
+You bastards! Why do you always...!!”
 
 @46044 Mouar · マウアー
 # 审校：全局：弯撇号／弯引号
 > 「くっ……ジェリド……忘れないで。
 >  私は、いつもあなたのそばに……」
-“Ngh... Jerid... don’t forget. I’ll always be by your side...”
+“Ngh... Jerid... Don’t forget. I’ll always be by your side...”
 
 @46045 Kamille · カミーユ
 # 审校：“为什么”问法不顺
@@ -1115,7 +1115,7 @@ He’s a man who can only look down on others. In the end, he only fights for hi
 # 审校：全局：弯撇号／弯引号
 > 「貴様らが正しいのか、
 >  俺が確かめてやる!
-“I’ll find out whether you’re right or I am!
+“I’ll see for myself whether you’re right!
 ---
 >  俺に、正義をみせてみろ!」
 Show me your justice!”
@@ -1203,7 +1203,7 @@ Change this chaotic tide. With your own hands.”
 ---
 >  バルジに特攻。
 >  バルジは大破いたしました!
-and made a suicide attack on Barge. The Barge has been heavily damaged!
+and made a suicide attack on Barge. Barge has been heavily damaged!
 ---
 >  至急、ご指示を願います!」
 We request immediate instructions!”
@@ -1265,7 +1265,7 @@ We’re retreating!”
 ---
 >  バルジに特攻。
 >  バルジは大破いたしました!
-and made a suicide attack on Barge. The Barge has been heavily damaged!
+and made a suicide attack on Barge. Barge has been heavily damaged!
 ---
 >  至急、ご指示を願います!」
 We request immediate instructions!”
@@ -1403,7 +1403,7 @@ Don’t you find that unseemly?”
 # 审校：全局：弯撇号／弯引号
 > 「バルジは大破だ。シロッコの軍は、
 >  リーブラへ撤退している」
-“The Barge is heavily damaged. Scirocco’s forces are retreating to Libra.”
+“Barge is heavily damaged. Scirocco’s forces are retreating to Libra.”
 
 @46101 Amuro · アムロ
 # 审校：机械统一：特佐 保留为特殊部队军衔（用户 2026-09-26 定）
@@ -1660,11 +1660,11 @@ no choice. We go forward... That’s all.”
 # 审校：全局：弯撇号／弯引号
 > 「ここはネェル・アーガマの、
 >  メディカル・ルームよ
-“You’re in the Nahel Argama’s medical bay.
+“This is the Nahel Argama’s medical room.
 ---
 >  あなたは{HeroMech}に
 >  救助されたの」
-You were rescued by {HeroMech}.”
+You were rescued by the {HeroMech}.”
 
 @46132 Wufei · 五飛
 > 「なんだと? この俺が……」
@@ -1673,7 +1673,7 @@ You were rescued by {HeroMech}.”
 @46133 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
 > 「気がついたようだね、五飛」
-“Looks like you’re awake, Wufei.”
+“Looks like you’ve come to, Wufei.”
 
 @46134 Quatre · カトル
 > 「五飛、大丈夫なんですか!?」
@@ -1683,7 +1683,7 @@ You were rescued by {HeroMech}.”
 # 审校：What's the matter 不合语境
 > 「なんだよ、
 >  じゅうぶん元気そうじゃないか」
-“Huh, he looks plenty lively to me.”
+“What’s this? You look plenty healthy to me.”
 
 @46136 Wufei · 五飛
 # 审校：全局：弯撇号／弯引号
@@ -1728,7 +1728,7 @@ Have you forgotten what kind of people make up this unit?”
 ---
 >  俺たちはこれから、月に残存する
 >  ほぼすべての艦艇と合流し
-We’re about to join up with almost every ship left on the Moon
+We’re about to join up with almost every ship left on the moon
 ---
 >  リーブラへ向かう。
 >  一緒にきてくれないか」
@@ -2225,7 +2225,7 @@ We’ll have a troublesome man for an enemy...)
 # 审校：英文语法
 > 「たとえ{HeroMech}が常勝の
 >  強者といえども、OZはこの
-“Even if the {HeroMech} is an ever-victorious champion, OZ is not
+“Even if the {HeroMech} never knows defeat, OZ is not
 ---
 >  地球圏に光をもたらすものではない
 >  トレーズ・クシュリナーダの
@@ -2246,7 +2246,7 @@ is my homeland, Zeon, and Zeon alone!”
 # 审校：机械统一：特尉 保留为特殊部队军衔（用户 2026-09-26 定）
 > 「特尉、覚えておけ!
 >  ジオンの再興をはばむ者は
-“Special Lieutenant, remember this! Whoever stands in the way of Zeon’s revival
+“Special Lieutenant, remember this! Whoever stands in the way of Zeon’s restoration
 ---
 >  いつか必ず私に
 >  葬り去られるということを!!」

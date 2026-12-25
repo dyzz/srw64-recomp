@@ -191,7 +191,7 @@
 # 触发：轻伤（剩余 HP 90% 以上）（通用，6/8）
 # 审校：全局机械统一（引号／撇号／?!／啧／诱饵／奥拉力）
 > 「くっ!! この程度で落ちるものか!」
-“Ngh!! Like this could shoot me down!”
+“Ngh!! It’ll take more than that to bring me down!”
 
 @9880 Ryoma · リョウ
 # 触发：轻伤（剩余 HP 90% 以上）（通用，7/8）
@@ -212,7 +212,7 @@
 @9883 Ryoma · リョウ
 # 触发：回避（通用，2/5）
 > 「あまいぞっ!」
-“Too slow!”
+“Not good enough!”
 
 @9884 Ryoma · リョウ
 # 触发：回避（通用，3/5）
@@ -484,10 +484,10 @@
 # 触发：合体技〈ツインビーム〉：鉄也＋リョウ、リョウ＋鉄也（对话第 3/3 句）
 # 审校：同源同人同译：统一到精读过／多数的版本
 > 「いくぞ、俺たちのパワーを受けてみろ!」
-“Here we go! Take our combined power!”
+“Here we go! Feel our combined power!”
 ---
 > 「ツイィィィン・ビィィィィィィィィムッ!!」
-“Twi-i-i-in Be-e-e-e-e-e-eam!!”
+“Twin Beam!!”
 
 @15181 Ryoma · リョウ
 # 触发：合体技〈ファイナルダイナミックスペシャル〉：甲児＋鉄也、鉄也＋甲児（对话第 1/4 句）

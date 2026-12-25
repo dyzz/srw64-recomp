@@ -30,7 +30,7 @@ now that we know what the Galactic Empire really is.”
 ---
 >  ロームフェラもまだほとんど知らない。
 >  奴らとは何度となく戦闘を
-Romefeller know much about the Galactic Empire yet. Despite having
+Romefeller know much about them yet. Despite having
 ---
 >  行っているにもかかわらず、
 >  常に問答無用の状態でね」
@@ -131,7 +131,7 @@ from your coordinates, there should be a dock ship, La Vie en Rose.”
 @30985 Treize · トレーズ
 > 「先日我々の同志が月から
 >  奪取することに成功した
-“The other day our comrades succeeded in seizing it from the Moon,
+“The other day our comrades succeeded in seizing it from the moon,
 ---
 >  積んであった戦力ごとな。
 >  これも巡り合わせというべきだろう
@@ -189,11 +189,11 @@ should cause less confusion.”
 ---
 >  その1階級上のOZの階級が
 >  適用される。ブライト中佐ならば
-will be assigned the OZ rank one grade above. If you’re Lieutenant Colonel Bright,
+will be assigned the OZ rank one grade above. Lieutenant Colonel Bright, for instance,
 ---
 >  大佐扱いとなり、OZでの階級は
 >  2級特佐となる
-you’ll be treated as a Colonel, and your OZ rank will be Special Colonel 2nd Class.
+will be treated as a Colonel, and his OZ rank will be Special Colonel 2nd Class.
 ---
 >  それ以外の者は、他の志願兵
 >  と同様、特士となる。辞令は
@@ -361,7 +361,7 @@ Their resolve is likely firmer now than ever before.”
 “Their leader is Haman Karn... Even I can’t say
 ---
 >  私にもわからん。わかるはずもない……」
-what she’s thinking. Nor could I...”
+what she’s thinking. There’s no way I could...”
 
 @31013 Bask · バスク
 # 审校：全局：弯撇号／弯引号
@@ -376,7 +376,7 @@ I don’t recall permitting you to act on your own!”
 # 审校：全局：弯撇号／弯引号
 > 「これはバスク特佐。新編成の
 >  部隊なので、能力査定を
-“Special Colonel Bask, this is a newly formed unit, so I am conducting
+“Ah, Special Colonel Bask. This is a newly formed unit, so I am conducting
 ---
 >  行っております。作戦までには
 >  もどりますので、どうかご心配なく」
@@ -429,20 +429,20 @@ What is His Excellency Jamitov thinking, letting him do as he pleases...”
 @31020 Jamitov · ジャミトフ
 > 「木星船団の貴公が、OZに
 >  従うというのか」
-“You, of the Jupiter fleet, would swear loyalty to OZ?”
+“You, of the Jupiter Fleet, would obey OZ?”
 
 @31021 Scirocco · シロッコ
 # 审校：英文语序
 > 「はい。原隊復帰が原則
 >  ですが、連邦軍はすでに
-“Yes. Normally one would return to one’s original unit, but the Federation Forces
+“Yes. In principle we would return to our original unit, but the Federation Forces no longer
 ---
 >  存在しておりません。であれば、
 >  我々の選びうる道はOZしかないと
-no longer exist. That being so, I concluded
+exist. That being so, I concluded that the only path open to us
 ---
 >  考えました」
-that the only path open to us was OZ.”
+is OZ.”
 
 @31022 Jamitov · ジャミトフ
 # 审校：全局：弯撇号／弯引号
@@ -468,7 +468,7 @@ to whom I should swear my loyalty.”
 # 审校：全局：弯撇号／弯引号
 > 「あざとすぎるな。世捨て人のような
 >  男がいう言葉ではない」
-“Too shrewd by half. Hardly the words of a man who lives like a hermit.”
+“Far too calculated. Hardly the words of a man who turned his back on the world.”
 
 @31025 Scirocco · シロッコ
 # 审校：英文句尾悬空
@@ -486,11 +486,11 @@ you found my abilities useful.”
 @31027 Scirocco · シロッコ
 > 「閣下と財団に対しての忠誠を
 >  約し、違約あればこの命を
-“I pledge my loyalty to Your Excellency and the Foundation, and should I break that pledge,
+“I pledge my loyalty to Your Excellency and the Foundation, and should I break it, my life is forfeit.
 ---
 >  差しあげます。この誓約書を
 >  お受けとりください」
-my life is yours. Please accept this written oath.”
+Please accept this written oath.”
 
 @31028 Jamitov · ジャミトフ
 > 「……血判か」
@@ -514,7 +514,7 @@ my life is yours. Please accept this written oath.”
 @31032 Jamitov · ジャミトフ
 > 「木星帰りのパプティマス・シロッコ
 >  危険かもしれんな……」
-“Paptimus Scirocco, fresh from Jupiter... he may be dangerous...”
+“Paptimus Scirocco, back from Jupiter... he may prove dangerous.”
 
 @31033 Takeru · タケル
 > 「……!?」
@@ -532,7 +532,7 @@ my life is yours. Please accept this written oath.”
 @31036 Marg · マーグ
 > (マーズ、出てきてくれ。
 >  お前と話がしたい)
-(Mars, come out. I want to talk with you.)
+(Mars, come out. I want to talk to you.)
 
 @31037 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
@@ -596,11 +596,11 @@ We’re almost done refitting them for space combat.”
 
 @31048 Bunny · バニー
 > 「コールサイン送信します」
-“Transmitting call sign.”
+“Sending our call sign.”
 
 @31049 Bright · ブライト
 > 「よし、接舷用意だ」
-“All right, prepare for docking.”
+“Good, prepare for docking.”
 
 @31050 Emary · エマリー
 # 检查提示：未用必用译名：ブライト艦→Bright's ship
@@ -610,7 +610,7 @@ We’re almost done refitting them for space combat.”
 
 @31051 Bright · ブライト
 > 「エマリー……艦長代理!?」
-“Emary... Acting Captain?!”
+“Emary... acting captain?!”
 
 @31052 Emary · エマリー
 # 审校：全局：弯撇号／弯引号
@@ -709,14 +709,14 @@ Kill Mars and I’ll disarm it. Understood?”
 # 审校：英文病句
 > 「ふん……むっ? あれは……
 >  あれは、まさかグレンダイザー!?
-“Hmph... hm? That’s... could that be Grendizer?!
+“Hmph... Hm? That’s... could that be Grendizer?!
 ---
 >  するとデューク・フリードは
 >  地球へ来ていたのか
 So Duke Fleed has come to Earth.
 ---
 >  おい、ガンダル司令に報告だ」
-Hey, report to Commander Gandal.”
+Hey, report this to Commander Gandal.”
 
 @31069 Vega Soldier · ベガ星兵
 > 「はっ」
@@ -751,7 +751,7 @@ Hey, report to Commander Gandal.”
 # 审校：全局：弯撇号／弯引号
 > (しかし今は戦闘中だ。
 >  俺ひとりで出られる機体はない)
-(But we’re in the middle of a battle. There’s no unit I can take out alone.)
+(But we’re in the middle of battle. There’s no unit I can launch in on my own.)
 
 @31076 Marg · マーグ
 # 审校：全局机械：?!/Gaia/Virose/Professor/Banjo
@@ -815,7 +815,7 @@ remember?!”
 
 @31087 Takeru · タケル
 > 「くそっ!」
-“Damn you!”
+“Damn it!”
 
 @31088 Marg · マーグ
 # 审校：全局：弯撇号／弯引号
@@ -872,7 +872,7 @@ Our father was named Idea, and our mother, Aida.”
 
 @31098 Marg · マーグ
 > 「さぁ……俺と戦えマーズ!」
-“Come... fight me, Mars!”
+“Now... fight me, Mars!”
 
 @31099 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
@@ -1014,7 +1014,7 @@ No matter. This is a fine opportunity. Recall Special Lieutenant Yazan.”
 
 @31126 Marg · マーグ
 > 「…………うっ……」
-“...Ngh...”
+“...Ugh...”
 
 @31127 Takeru · タケル
 > 「大丈夫か」
@@ -1022,13 +1022,13 @@ No matter. This is a fine opportunity. Recall Special Lieutenant Yazan.”
 
 @31128 Marg · マーグ
 > 「ここは……?」
-“Where is this...?”
+“Where am I...?”
 
 @31129 Takeru · タケル
 # 审校：更顺
 > 「俺たち{HeroMech}の戦艦の
 >  メディカルルームだ
-“You’re in the medical bay of our battleship, the {HeroMech}.
+“You’re in the medical bay of our {HeroMech} battleship.
 ---
 >  心配しなくていい」
 Don’t worry.”
@@ -1057,24 +1057,24 @@ fighting the forces that rule Earth, if I recall.”
 @31133 Takeru · タケル
 > 「……オレは、本当にマーズという、
 >  お前たちと同じ星の人間なのか」
-“...Am I really Mars? A person from the same planet as you?”
+“...Am I really this Mars? Am I really from the same planet as you?”
 
 @31134 Marg · マーグ
 # 审校：全局：弯撇号／弯引号
 > 「そうだ。お前は地球人ではない。
 >  そしてお前の本当の名は、マーズだ
-“That’s right. You are not an Earthling. And your true name is Mars,
+“Yes. You are not an Earthling. And your true name is Mars.
 ---
 >  俺の弟よ……」
-my younger brother...”
+My little brother...”
 
 @31135 Takeru · タケル
 > 「俺の……兄……?
 >  では、俺の本当の
-“My... brother...? Then do I have real
+“My... brother...? Then are my real
 ---
 >  父さんと母さんもいるのか!?」
-parents too?!”
+parents out there somewhere too?!”
 
 @31136 Marg · マーグ
 > 「父と母は……死んだ」
@@ -1091,10 +1091,10 @@ parents too?!”
 @31139 Marg · マーグ
 > 「ああ。父と母から受け継いだ
 >  記憶を、お前に伝えよう
-“Yes. I will pass on to you the memories I inherited from our parents.
+“Yes. I will pass on to you the memories I inherited from Father and Mother.
 ---
 >  マーズ、手を出してくれ」
-Mars, give me your hand.”
+Mars, hold out your hand.”
 
 @31140 Takeru · タケル
 > 「手を?」
@@ -1103,10 +1103,10 @@ Mars, give me your hand.”
 @31141 Marg · マーグ
 > 「お前も、もうわかっていると思うが、
 >  俺たちには特殊な能力がある
-“You must already realize this, but we possess a special power.
+“I’m sure you already realize it, but we have special abilities.
 ---
 >  話をするよりも、そのほうが早い」
-This will be faster than talking.”
+This is faster than talking.”
 
 @31142 Takeru · タケル
 > 「……わかった」
@@ -1116,7 +1116,7 @@ This will be faster than talking.”
 # 审校：全局：弯撇号／弯引号
 > (うぅっ、これは……。ギシン星……
 >  父と母……。父が研究した
-(Ngh, this is... The planet Gishin... Father and Mother... The antiproton energy
+(Ugh, what is this... The planet Gishin... Father and Mother... The antiproton energy
 ---
 >  反陽子エネルギー……
 >  そしてガイヤー……
@@ -1124,7 +1124,7 @@ Father researched... and Gaia...
 ---
 >  破壊されるかオレが死ぬと、
 >  反陽子爆弾が爆発する……)
-If it’s destroyed or I die, the antiproton bomb will explode...)
+If Gaia is destroyed or I die, the antiproton bomb goes off...)
 
 @31144 Marg · マーグ
 # 审校：全局：弯撇号／弯引号
@@ -1194,11 +1194,11 @@ I’ve been waiting for the day I could meet you.”
 # 审校：合并：冲突人工取舍
 > 「……マーズ、お前に渡さなくては
 >  ならないものがある。ガイヤー以外の
-“...Mars, there is something I must give you. Besides Gaia, there are
+“...Mars, there is something I must give you. Apart from Gaia,
 ---
 >  5体のロボット、五神ロボは、
 >  父がズールに秘密で送りこんだ
-five robots, the Five God Robots, that Father sent here in secret from Zuul.
+the five robots called the Five God Robots were sent by Father behind Zuul’s back.
 ---
 >  お前の守護神だ。ガイヤーが
 >  危険になると、自動的に
@@ -1206,7 +1206,7 @@ They are your guardian deities. Whenever Gaia is in danger, they automatically
 ---
 >  ガイヤーを守る。反陽子爆弾を
 >  爆発させないように」
-protect Gaia, so the antiproton bomb never goes off.”
+protect Gaia, to keep the antiproton bomb from exploding.”
 
 @31154 Takeru · タケル
 > 「五神ロボ……」
@@ -1224,7 +1224,7 @@ and become Godmars anytime. Use it,
 ---
 >  父の願いであった宇宙の
 >  平和のために、生きぬいてくれ」
-and live on for the sake of the peace in space Father hoped for.”
+and live on, for the peace Father wished for the universe.”
 
 @31156 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
@@ -1234,10 +1234,10 @@ and live on for the sake of the peace in space Father hoped for.”
 @31157 Mika · ミカ
 > 「ほら、ふたりともタケルに謝りなさいよ
 >  宇宙人のスパイとか
-“Come on, you two, apologize to Takeru. Calling him an alien spy
+“Come on, you two, apologize to Takeru. You called him an alien spy
 ---
 >  ひどいこといったんだから」
-and saying all those terrible things.”
+and said all those awful things.”
 
 @31158 Naoto · ナオト
 # 审校：全局：弯撇号／弯引号
@@ -1276,7 +1276,7 @@ and saying all those terrible things.”
 “From the first time we met, I had a feeling you weren’t an Earthling.
 ---
 >  まさかギシン星の……」
-But to think you were from Planet Gishin...”
+To think you were from Planet Gishin...”
 
 @31165 Bright · ブライト
 > 「大介君? 何か知っているのか?」
@@ -1333,7 +1333,7 @@ Marg, Earth needs us.”
 ---
 >  第二の故郷を守るため……。
 >  いや、皇帝ズールを倒すために」
-second home... No, to defeat Emperor Zuul.”
+second homeland... no, to defeat Emperor Zuul.”
 
 @31173 Dermail · デルマイユ
 # 审校：全局：弯撇号／弯引号
@@ -1350,7 +1350,7 @@ and speaks of peace with the rebel forces. Do they truly intend
 to endorse Relena Peacecraft’s
 ---
 >  賛同しようというのか?」
-absolute pacifism?”
+complete pacifism?”
 
 @31174 Dorothy · ドロシー
 # 审校：去掉 It cannot be helped
@@ -1470,7 +1470,7 @@ I am Haman Karn, commander of the Axis Forces.”
 # 审校：全局：弯撇号／弯引号
 > 「いい女じゃん?
 >  女王様って感じ!」
-“She’s a looker, huh? Got that queen vibe!”
+“She’s a looker, huh? Kind of a queen vibe!”
 
 @31189 Sara · 沙羅
 # 审校：見境いがない 是见谁都搭
@@ -1561,15 +1561,15 @@ there is an old acquaintance of mine. ...Isn’t that right, Char Aznable?”
 # 审校：英文更自然
 > 「……申し出は検討させていただく。
 >  我々も人類同士で
-“...We will consider your offer. We have no wish
+“...We will consider your offer. We have no wish to see humans
 ---
 >  敵対することは望んでいない」
-to see humans fighting humans either.”
+fighting each other either.”
 
 @31200 Haman · ハマーン
 > 「結構だ。良い返事を期待
 >  させてもらおう。では、これで失礼する」
-“Very well. I shall look forward to a favorable reply. Then, I will take my leave.”
+“Good. I shall look forward to a favorable reply. Now, if you’ll excuse me.”
 
 @31201 Quattro · クワトロ
 > 「…………」
@@ -1589,16 +1589,16 @@ to see humans fighting humans either.”
 # 审校：“气氛里满满都是内情”生硬
 > 「何だか、めいっぱいワケありって
 >  雰囲気だったわよね
-“Those two definitely have some history, huh?
+“Those two definitely have a lot of history.
 ---
 >  まさか……恋人……」
-Could it be... they were lovers...”
+Could they have been... lovers...”
 
 @31205 Beauty · ビューティ
 # 审校：英文更口语
 > 「ちょっと、いくら何でも
 >  それはないでしょ。考えられる?」
-“Oh, come on, that’s a stretch. Can you picture it?”
+“Oh, come on, there’s no way. Can you picture that?”
 
 @31206 Roux · ルー
 # 审校：全局：弯撇号／弯引号
@@ -1749,7 +1749,7 @@ that’s its standard configuration, right? I hear it’s called the Dendrobium.
 
 @31226 Astonaige · アストナージ
 > 「へえ、さすがに詳しいな」
-“Huh, you really do know your stuff.”
+“Huh, you really know your stuff.”
 
 @31227 Kou · コウ
 > 「MSのことなら、まかせてくださいよ!」
@@ -1770,7 +1770,7 @@ I hear Kamille had a hand in developing it?”
 @31230 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
 > 「しかし、よくこれだけのものがつくれたな」
-“Still, it’s impressive that you managed to build something like this.”
+“Still, it’s amazing you managed to build something like this.”
 
 @31231 ???
 > 「アナハイム・エレクトロニクスとの
@@ -1790,10 +1790,10 @@ we got the GP03 as well. But it was quite a struggle, let me tell you.”
 # 审校：全局：弯撇号／弯引号
 > 「チェーン・アギです。もと連邦の
 >  技術士官で今はラビアンローズの
-“I’m Chan Agi. I used to be a Federation technical officer, and now I’m part of the crew
+“I’m Chan Agi. I used to be a Federation technical officer, and now I’m
 ---
 >  クルーをやっています」
-here on La Vie en Rose.”
+a crew member of La Vie en Rose.”
 
 @31234 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
@@ -1848,7 +1848,7 @@ in exchange for combat data.”
 # 审校：全局：弯撇号／弯引号
 > 「解放戦線にか? 帝国軍や
 >  ロームフェラに協力する裏でか
-“The Liberation Front? While secretly helping the Imperial forces and Romefeller too?
+“The Liberation Front? Behind the backs of the Imperial Army and Romefeller, while working with them too?
 ---
 >  まるっきり死の商人だな」
 They’re nothing but merchants of death.”
@@ -1857,7 +1857,7 @@ They’re nothing but merchants of death.”
 # 审校：全局：弯撇号／弯引号
 > 「あまり気分のいいものじゃないですけど
 >  地球人のためというのも理由の
-“It doesn’t sit well with me either, but I’d like to believe helping the people of Earth
+“It doesn’t sit well with me either, but I’d like to think helping the people of Earth
 ---
 >  1つではあると思いたいですね」
 is at least one of their reasons.”
@@ -1884,7 +1884,7 @@ is at least one of their reasons.”
 @31248 Chan · チェーン
 > 「あなたにそんなこといわれる理由は
 >  ないわ」
-“You have no right to say that to me.”
+“You’ve got no right to say that to me.”
 
 @31249 Beltorchika · ベルトーチカ
 # 审校：更口语
@@ -1895,7 +1895,7 @@ is at least one of their reasons.”
 # 审校：英文句读
 > 「ふうん、そうなの。でも私は、
 >  アムロ大尉のために、一緒にMSを
-“Oh, really? But I can build mobile suits together with Captain Amuro.
+“Oh, really? But I can build mobile suits for Captain Amuro, right alongside him.
 ---
 >  つくれるわ。新しいガンダムを。
 >  あなたには、それはできないでしょう?」
@@ -1918,7 +1918,7 @@ A new Gundam. You can’t do that, can you?”
 @31254 Amuro · アムロ
 > 「ごめん、アストナージを手伝わなくちゃ
 >  いけないんだ」
-“Sorry, I have to go help Astonaige.”
+“Sorry, I’ve got to go help Astonaige.”
 
 @31255 Chan · チェーン
 # 审校：全局：弯撇号／弯引号
@@ -1933,7 +1933,7 @@ A new Gundam. You can’t do that, can you?”
 
 @31257 David · デビッド
 > 「……なんかすげぇもん見ちまったな」
-“...Well, that was something else.”
+“...Man, we just saw something crazy.”
 
 @31258 Boss · ボス
 > 「まったくだわさ」
@@ -1943,7 +1943,7 @@ A new Gundam. You can’t do that, can you?”
 # 审校：全局：弯撇号／弯引号
 > 「ほんとほんと。でもアムロ大尉って
 >  意外に、はっきりしないんだね」
-“Yeah, yeah. But Captain Amuro’s surprisingly indecisive, huh.”
+“Seriously. Who knew Captain Amuro was so wishy-washy?”
 
 @31260 Killy · キリー
 # 审校：全局：弯撇号／弯引号
@@ -1982,16 +1982,16 @@ A new Gundam. You can’t do that, can you?”
 # 审校：全局：弯撇号／弯引号
 > 「ああ。すまない、休憩時間が
 >  あまりないんだ。急いでるから……」
-“Yeah. Sorry, I don’t have much break time. I’m in a hurry, so...”
+“Yeah. Sorry, I don’t have much of a break. I’m in a hurry, so...”
 
 @31267 Sai Saici · サイ・サイシー
 # 审校：全局：弯撇号／弯引号
 > 「まったく、仲のいい兄弟だねぇ。
 >  ……少林寺のアニキたちは
-“Man, you two sure are close. ...I wonder how the guys at the Shaolin Temple are
+“Man, you two sure are close. ...I wonder how the guys back at Shaolin are doing.
 ---
 >  元気かなあ。思いだしちまった」
-doing. Thinking about it got me missing them.”
+Thinking about it got me missing them.”
 
 @31268 Chibodee · チボデー
 # 审校：全局：弯撇号／弯引号
@@ -2006,11 +2006,11 @@ bring it up in front of Domon.”
 # 审校：全局：弯撇号／弯引号
 > 「あっ、そうか………。
 >  そうだよね、アニキは………」
-“Oh, right... Yeah, for big bro, that’s...”
+“Ah, right... Yeah, for big bro, that’s...”
 
 @31270 Takeru · タケル
 > 「うわあああっ!」
-“Waaaaaah!”
+“Waaaaaaah!”
 
 @31271 Chibodee · チボデー
 > 「な、何だあ!?」
@@ -2019,7 +2019,7 @@ bring it up in front of Domon.”
 @31272 Sai Saici · サイ・サイシー
 # 审校：全局：弯撇号／弯引号
 > 「医務室の方だよ!」
-“It’s from the infirmary!”
+“It’s coming from the infirmary!”
 
 @31273 George · ジョルジュ
 # 审校：全局：弯撇号／弯引号
@@ -2034,7 +2034,7 @@ bring it up in front of Domon.”
 # 审校：兄ちゃん 是称呼武
 > 「タケルの兄ちゃん!
 >  大丈夫かい!?」
-“Takeru, man! Are you all right?!”
+“Takeru! Are you okay?!”
 
 @31276 George · ジョルジュ
 > 「何があったのです!?」
@@ -2050,7 +2050,7 @@ bring it up in front of Domon.”
 # 审校：全局：弯撇号／弯引号
 > 「いねえ……!
 >  連れ去られちまったのか!?」
-“He’s gone...! Did they take him?!”
+“He’s not here...! Did they take him?!”
 
 @31279 Takeru · タケル
 > 「兄さん! ………くそっ!」

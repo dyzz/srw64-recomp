@@ -39,7 +39,7 @@ we must hold this position ourselves.”
 # 审校：英文 over 指过程
 > 「もう少しで終わります。準備が
 >  整うまで、守っていてください」
-“It’s almost done. Just hold them off until we’re ready.”
+“It is almost done. Please protect this place until we are ready.”
 
 @48622 Anna · アンナ
 > 「トレーズさん、通信機からノイズしか
@@ -84,7 +84,7 @@ hold this position ourselves.”
 # 审校：英文 over 指过程
 > 「エイジ、もう少しで終わります。
 >  準備が整うまで守っていてください」
-“Eiji, it’s almost done. Just hold them off until we’re ready.”
+“Eiji, it is almost done. Please protect this place until we are ready.”
 
 @48629 Anna · アンナ
 > 「トレーズさん、通信機からノイズしか
@@ -294,7 +294,7 @@ the Earthlings fought over it, it must be some kind of critical device.
 ---
 >  ええい、ブラッキー、陛下の艦隊と
 >  は、まだ連絡がつかないのか!?」
-Enough! Blacky, still no contact with His Majesty’s fleet?!”
+Damn it! Blacky, still no contact with His Majesty’s fleet?!”
 
 @48664 Blacky · ブラッキー
 > 「は、呼び出しを続けているのです
@@ -505,17 +505,17 @@ be driven from the Earth.”
 @48696 Bright · ブライト
 > 「ジュリアさん、あれで終わったのでしょう
 >  か」
-“Julia, is it done?”
+“Miss Julia, is that the end of it?”
 
 @48697 Julia · ジュリア
 # 审校：全局：刻印＝Crest
 > 「はい……“グラドスの刻印”は
 >  発動しました。あの柱が宇宙へと
-“Yes... the ‘Grados Crest’ has been activated. Once that pillar
+“Yes... the ‘Grados Crest’ has activated. Once that pillar
 ---
 >  出れば、空間をゆがめる機構が
 >  動き始めます」
-reaches space, the mechanism that distorts space will begin to move.”
+reaches space, the mechanism that warps space will begin to operate.”
 
 @48698 Amuro · アムロ
 > 「そうか……」
@@ -529,7 +529,7 @@ reaches space, the mechanism that distorts space will begin to move.”
 ---
 >  この星系に来た者たちは、
 >  帰るべき場所を失ったのです
-Those who came to this star system have lost their way home.
+Those who came to this star system have lost any home to return to.
 ---
 >  戦いがどのようになろうとも、
 >  彼らもまたのちの地球圏の
@@ -652,7 +652,7 @@ of what the activation of the ‘Crest’ means?”
 # 审校：全局：弯撇号／弯引号
 > 「そういうことなら、ロゼにやってもらおう。
 >  それがもっとも効果的だろう」
-“In that case, let’s have Roze do it. It’ll hit them hardest coming from her.”
+“In that case, let’s have Roze do it. Coming from her, it’ll hit hardest.”
 
 @48714 Takeru · タケル
 > 「しかし……」
@@ -679,7 +679,7 @@ who will stop fighting because I call out to them, then that’s enough for me.�
 
 @48718 Bright · ブライト
 > 「ふむ……頼めるか、ロゼ」
-“Hmm... Can I leave it to you, Roze?”
+“Hmm... Can I count on you, Roze?”
 
 @48719 Roze · ロゼ
 > 「はい」
@@ -717,11 +717,11 @@ to the Imperial forces.”
 # 审校：精读：Planet Fleed
 > 「奴らに滅ぼされたフリード星の
 >  生き残りである、僕とマリアの
-“If the words come from Maria and me, survivors of Planet Fleed,
+“Maria and I are survivors of Planet Fleed, which they destroyed.
 ---
 >  言葉なら、より動揺を大きく
 >  できるはずです」
-which they destroyed, they should be all the more shaken.”
+Coming from us, it should shake them up even more.”
 
 @48726 Bright · ブライト
 > 「ふむ……頼めるか、デューク、マリア」
@@ -752,7 +752,7 @@ to the Imperial forces.”
 @48731 Banjo · 万丈
 > 「さて……あとは敵の動きを待つだけか
 >  うまくいってくれると、いいんだけどね」
-“Well then... now we just wait for the enemy to move. I hope it goes well.”
+“Well... now all we can do is wait for the enemy to move. I just hope this works.”
 
 @48732 Beauty · ビューティ
 # 审校：全局：弯撇号／弯引号
@@ -764,17 +764,17 @@ to the Imperial forces.”
 # 审校：全局：弯撇号／弯引号
 > 「決まってるでしょ。残った
 >  銀河帝国軍の数だけでも
-“Isn’t it obvious? The Galactic Empire forces left here alone
+“Isn’t it obvious? The Galactic Empire troops still here are enough on their own
 ---
 >  圧倒的だわ。私たちは、
 >  負けるのよ」
-are overwhelming. We lose.”
+to overwhelm us. We’d lose.”
 
 @48734 Amuro · アムロ
 # 审校：英文生硬
 > 「まぁ、そうと決まったわけでもないが……
 >  しかし、うまくいくにこしたことはない」
-“Well, it’s not set in stone... but we’d certainly be better off if it works.”
+“Well, that’s not a foregone conclusion... but it’s certainly better if it works.”
 
 @48735 Banjo · 万丈
 # 审校：全局：弯撇号／弯引号
@@ -836,7 +836,7 @@ in this galaxy.”
 ---
 >  動き始めたではないか。これでは、
 >  我らのしたことは何の意味も
-begun to move. Does that not mean everything we did was
+begun to operate. Does that not mean everything we did was
 ---
 >  なかったのではないのか!?」
 utterly meaningless?!”
@@ -1231,7 +1231,7 @@ that thing would show up now.”
 @48806 Schwarz · シュバルツ
 > 「デビルガンダムを甘く見てはいかん。
 >  お前たち、DG細胞のことを考えて
-“You must not underestimate the Devil Gundam. Think about the DG cells,
+“You must not underestimate the Devil Gundam. Think about the DG Cells,
 ---
 >  みろ。何がおこったとしても不思議
 >  ではあるまい。お前たちごときの
@@ -1380,12 +1380,12 @@ to lose you too.”
 @48831 Dr. Saotome · 早乙女博士
 # 审校：全局：弯撇号／弯引号
 > 「お前たち、近づくんじゃない!」
-“Don’t come any closer, all of you!”
+“You lot, don’t come any closer!”
 
 @48832 Hayato · ハヤト
 > 「ああ、こいつはひどいな。どうしたって
 >  いうんです」
-“Man, what a mess. What happened?”
+“Damn, this is a mess. What happened here?”
 
 @48833 Dr. Saotome · 早乙女博士
 > 「うむ……あやうくゲッター炉が
@@ -1419,14 +1419,14 @@ the Gandor wouldn’t have come through unscathed either.”
 @48838 Prof. Yumi · 弓教授
 > 「早乙女博士、このデータを
 >  見てください」
-“Dr. Saotome, please look at this data.”
+“Dr. Saotome, take a look at this data.”
 
 @48839 Dr. Saotome · 早乙女博士
 # 审校：英文 This is! 不完整
 # 检查提示：未用必用译名：弓教授→Prof. Yumi
 > 「……これは! バカな、こんなことはあり
 >  えん! 弓教授、このデータは……」
-“...This...! Impossible, this can’t be! Professor Yumi, this data is...”
+“...This is...! Impossible, this can’t be! Professor Yumi, this data is...”
 
 @48840 Prof. Yumi · 弓教授
 # 审校：英文生硬
@@ -1447,10 +1447,10 @@ the Gandor wouldn’t have come through unscathed either.”
 @48843 Dr. Yotsuya · 四谷博士
 > 「もしやとは思うが……
 >  “グラドスの刻印”の発動が
-“I may be wrong, but... could the activation of the ‘Grados Crest’ be
+“I may be wrong, but... perhaps the activation of the ‘Grados Crest’
 ---
 >  影響しておるのではないかな」
-having an effect?”
+is having an effect.”
 
 @48844 Dr. Saotome · 早乙女博士
 # 审校：英文 No good 直译
@@ -1466,11 +1466,11 @@ having an effect?”
 # 审校：全局：弯撇号／弯引号
 > 「いまの暴走で、ゲッター線
 >  増幅炉が使えなくなってしまった
-“That surge just now has knocked out the Getter Ray Amplification Reactor.
+“That runaway has knocked out the Getter Ray amplification reactor.
 ---
 >  くそ、これでは実験を続けることが
 >  できん……」
-Damn it, now we can’t continue the experiments...”
+Damn it, now we can’t continue the experiment...”
 
 @48847 Mika · ミカ
 # 审校：全局：弯撇号／弯引号

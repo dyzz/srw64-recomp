@@ -150,7 +150,7 @@ so easily.”
 @44785 Roux · ルー
 # 审校：全局：弯撇号／弯引号
 > 「なによ、それ」
-“What’s that supposed to mean?”
+“What’s that all about?”
 
 @44786 Maria · マリア
 > 「兄さん、どういうことなの?」
@@ -361,7 +361,7 @@ fight to the very end.”
 @44813 Reika · レイカ
 # 审校：英文生硬
 > 「みんな、食事だそうよ」
-“Everyone, dinner’s ready, apparently.”
+“Everyone, they say there’s a meal for us.”
 
 @44814 Ark · アーク（按段落 3DD1）
 > 「食事? どういうことです?」
@@ -395,7 +395,7 @@ fight to the very end.”
 @44820 Maria · マリア
 # 审校：全局：弯撇号／弯引号
 > 「なぁに、それ?」
-“What’s that supposed to mean?”
+“What’s that?”
 
 @44821 Simone · シモーヌ
 # 审校：全局：弯撇号／弯引号
@@ -586,14 +586,14 @@ the same as us?”
 @44851 Eiji · エイジ
 > 「ええ……知っていました。
 >  ご存じのように僕たちは、地球と
-“Yes... I knew. As you know, we are of mixed Earth and
+“Yes... I knew. As you’re aware, we are of mixed Earth and
 ---
 >  グラドスの混血です。この僕と
 >  姉さんの存在が、なによりもそれを
 Grados blood. The very existence of my sister and me
 ---
 >  裏づけています」
-proves it more than anything.”
+proves it beyond doubt.”
 
 @44852 Alan · アラン
 > 「し、しかし……」
@@ -611,11 +611,11 @@ Admiral Gresco to end the fighting. ...You know how that turned out.”
 @44854 Gale · ゲイル
 # 审校：全局：弯撇号／弯引号
 > 「そうか……そうだったのか……」
-“I see... so that’s how it was...”
+“I see... So that’s how it was...”
 
 @44855 Amuro · アムロ
 > 「だが、いったいなぜ……?」
-“But why, exactly...?”
+“But why on earth...?”
 
 @44856 Julia · ジュリア
 # 审校：长定语直译，理顺
@@ -674,32 +674,32 @@ who would inherit their civilization.”
 # 审校：英文语序乱
 > 「そうか……それが今のグラドス人……
 >  つまり先住グラドス人とは違う
-“I see... so that’s what today’s Gradosians are... distinct from the ancestral Gradosians,
+“I see... So that’s the Gradosians of today... a species distinct from the ancestral Gradosians,
 ---
 >  我々地球人類の兄弟種と
 >  いうわけか」
-a brother species to us humans of Earth.”
+and a brother species to us humans of Earth.”
 
 @44861 Julia · ジュリア
 # 审校：多层“的”定语，理顺
 > 「そして、そのとき先住グラドス人
 >  たちは、地球にひとつの機構を
-“And at that time, the ancestral Gradosians installed a mechanism
+“And at that time, the ancestral Gradosians installed a certain mechanism on Earth.
 ---
 >  設置しました。彼らは銀河に
 >  すでに無数の星間文明が
-on Earth. Knowing that countless interstellar civilizations already
+Knowing that countless interstellar civilizations already existed
 ---
 >  存在していることを考慮し、
 >  自分たちの後継者となった種の
-existed in the galaxy, they wanted to protect humanity, brother to the race
+in the galaxy, they sought to protect Earth’s humanity, the sibling of the species
 ---
 >  兄弟である地球人類を、
 >  やがてくる不幸な出会いから
-that had become their heirs, from the unfortunate encounters
+that had succeeded them, from the unfortunate encounters
 ---
 >  守ろうとしたのです」
-that were bound to come.”
+that would one day come.”
 
 @44862 Ark · アーク（按段落 3DD1）
 > 「不幸な……出会い?」
@@ -707,13 +707,13 @@ that were bound to come.”
 
 @44863 Selain · セレイン（按段落 3DD2）
 > 「不幸な出会い……どういうことだ?」
-“Unfortunate encounters... what do you mean?”
+“Unfortunate encounters... What do you mean?”
 
 @44864 Brad · ブラッド（按段落 3DD3）
 # 审校：聖女＝Saint
 > 「聖女さん、頼むぜ、もっと
 >  わかりやすくいってくれないか」
-“Hey, Saint Julia, come on, can’t you explain it a bit more simply?”
+“Saint Julia, come on. Could you put it a little simpler for us?”
 
 @44865 Koji · 甲児
 > 「そ、そうそう」
@@ -744,7 +744,7 @@ might be wiped out through contact with other interstellar species.
 # 审校：全局：弯撇号／弯引号
 > 「そうか……それが“グラドスの
 >  刻印”なんだ」
-“I see... so that’s the ‘Grados Crest.’”
+“I see... So that’s the ‘Grados Crest.’”
 
 @44869 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
@@ -756,13 +756,13 @@ might be wiped out through contact with other interstellar species.
 # 审校：全局：弯撇号／弯引号
 > 「わかったぜ! それが“グラドスの
 >  刻印”ってやつなんだな!?」
-“I get it! So that’s what the ‘Grados Crest’ is, huh?!”
+“Got it! So that’s what the ‘Grados Crest’ is, huh?!”
 
 @44871 Manami · マナミ（按段落 3DD4）
 # 审校：全局：弯撇号／弯引号
 > 「それが“グラドスの刻印”……
 >  そういうことなのね」
-“So that’s the ‘Grados Crest’... I see now.”
+“So that is the ‘Grados Crest’... I see.”
 
 @44872 Treize · トレーズ
 # 审校：英文 your story 直译
@@ -781,11 +781,11 @@ it does.”
 # 审校：“我认知中”生硬
 > 「空間を遮へいするもの、と認識
 >  しております」
-“As I understand it, it shields space itself.”
+“It is my understanding that it seals off space.”
 
 @44874 Quattro · クワトロ
 > 「空間を……?」
-“Shields... space?”
+“Seals off... space?”
 
 @44875 Julia · ジュリア
 > 「それにより、グラドスからも、銀河
@@ -799,18 +799,18 @@ will be able to reach this solar system.”
 # 审校：原文是问句
 # 检查提示：未用必用译名：ムゲゾルバドス帝国→Muge Zorbados Empire
 > 「すると、ムゲゾルバドス帝国もか」
-“Then the Muge Zorbados Empire too?”
+“Then the Muge Zorbados Empire as well?”
 
 @44877 Julia · ジュリア
 # 审校：英文直译
 # 检查提示：未用必用译名：ゾルバドス→Zorbados
 > 「……ゾルバドス星は、そもそもこの
 >  銀河系宇宙にはありません
-“...The planet Zorbados is not in this galaxy at all.
+“...The planet Zorbados is not in this galaxy to begin with.
 ---
 >  異次元にあると聞いております。
 >  それがどのように影響するのか
-I am told it lies in another dimension. What effect the Crest would have on it,
+I am told it exists in another dimension. How it would be affected,
 ---
 >  わたくしにはわかりませんが……」
 I cannot say, but...”
@@ -960,7 +960,7 @@ a miracle.’ Ryo, it’s almost like you knew.”
 
 @44894 Roanne · ロアン
 > 「本当ですよ」
-“Doesn’t it, though?”
+“Isn’t it, though?”
 
 @44895 Ryo · 亮
 > 「いや……これも、偶然だな」
@@ -1213,12 +1213,12 @@ is to be given top priority.”
 # 审校：全局：弯撇号／弯引号
 > 「前に話していたコン・バトラーVの
 >  強化についてなんですけど……」
-“It’s about the Combattler V upgrades I mentioned before...”
+“It’s about the Combattler V upgrades we talked about before...”
 
 @44932 Hyoma · 豹馬
 # 审校：英文中文都生硬
 > 「おっ! どこかパワーアップしたのか!?」
-“Oh! Did something get a power-up?!”
+“Oh! Did it get a power-up?!”
 
 @44933 Kosuke · 小介
 # 审校：全局：弯撇号／弯引号
@@ -1529,7 +1529,7 @@ I expect you to fight with everything you have. That is all.”
 @44978 Bright · ブライト
 > 「総員、第一戦闘配置に
 >  つけ!」
-“All hands, man your first battle stations!”
+“All hands, first battle stations!”
 
 @44979 Eiji · エイジ
 > 「姉さん、上では敵が攻撃を
@@ -1679,7 +1679,7 @@ The Crest’s own guard unit is engaging them now!”
 ---
 >  銀河帝国軍が発見、地下
 >  へ入り始めています!」
-forces have discovered the opened access route and are beginning to enter underground!”
+forces have found the opened access route and are starting to head underground!”
 
 @45000 Bunny · バニー
 > 「遺跡内守備隊より、救援

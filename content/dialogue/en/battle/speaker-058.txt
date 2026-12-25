@@ -192,7 +192,7 @@
 # 触发：回避（通用，2/7）
 # 审校：抽检同类：甘い／効かない 按情境
 > 「甘いな!」
-“Too slow!”
+“How naive!”
 
 @10972 Mashymre · マシュマー
 # 触发：回避（通用，3/7）
@@ -246,17 +246,17 @@
 @16372 Mashymre · マシュマー
 # 触发：使用〈ファンネル／マザーファンネル〉
 > 「行けっ! ファンネルよ!」
-“Go! Funnel!”
+“Go! Funnels!”
 
 @16373 Mashymre · マシュマー
 # 触发：使用〈ファンネル／マザーファンネル〉
 > 「蹴散らせっ! ファンネルッ!!」
-“Scatter them! Funnel!!”
+“Scatter them! Funnels!!”
 
 @16374 Mashymre · マシュマー
 # 触发：使用〈フィンファンネル〉
 > 「蹴散らせっ! ファンネルッ!!」
-“Scatter them! Funnel!!”
+“Scatter them! Funnels!!”
 
 @16375 Mashymre · マシュマー
 # 触发：使用〈ハイメガキャノン〉（低优先，可能被通用台词顶掉）

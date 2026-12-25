@@ -47,7 +47,7 @@
 @10036 Boryuki · 暴竜鬼
 # 触发：攻击（通用，9/9）
 > 「負けた者が邪悪になるのだ!」
-“And whoever loses is evil!”
+“Whoever loses is evil!”
 
 @10037 Boryuki · 暴竜鬼
 # 触发：被击坠（通用，1/2）

@@ -469,7 +469,7 @@ Something interesting may well turn up...”
 @28545 Great General of Darkness · 暗黒大将軍
 > 「地上に続き、月までも失うとはな
 >  ムゲゾルバドスめ、何というふがいなさだ」
-“To lose the Moon after the surface... Muge Zorbados, how utterly pathetic.”
+“To lose the moon after the surface... Muge Zorbados, how utterly pathetic.”
 
 @28546 Great Marshal of Hell · 地獄大元帥
 > 「ドレイクめも敗れおった。
@@ -635,7 +635,7 @@ or return to darkness hangs on this. Go, Marquis Janus!”
 
 @28570 Marquis Janus · ヤヌス侯爵
 > 「ははーっ!」
-“Yes, sir!”
+“As you command!”
 
 @28571 Marquis Janus · ヤヌス侯爵
 > 「……まさか、これほど
@@ -673,11 +673,11 @@ Heh heh, with hardly any guards...”
 # 审校：全局：弯撇号／弯引号
 > 「いやならやめろよ。
 >  そうすりゃ分け前も増える」
-“Don’t like it? Then sit it out. More for the rest of us.”
+“If you don’t like it, quit. More for the rest of us.”
 
 @28576 Mondo · モンド
 > 「そうそう」
-“Yeah, yeah.”
+“Yeah, exactly.”
 
 @28577 Judau · ジュドー
 > 「しっ、静かにしろ」
@@ -686,7 +686,7 @@ Heh heh, with hardly any guards...”
 @28578 Judau · ジュドー
 # 审校：全局：弯撇号／弯引号
 > 「…………よし、いいぞ」
-“...Okay, we’re clear.”
+“...All right, we’re good.”
 
 @28579 Iino · イーノ
 > 「ジュドー……」
@@ -701,7 +701,7 @@ Heh heh, with hardly any guards...”
 @28581 Elle · エル
 # 审校：全局：弯撇号／弯引号
 > 「急がないと、見つかっちゃうよ」
-“Hurry up, or someone’s gonna see us.”
+“We’d better hurry, or we’ll get caught.”
 
 @28582 Iino · イーノ
 > 「わ、わかったよ」
@@ -819,13 +819,13 @@ Once they start up, they’ll be blown to bits...”
 # 审校：全局：弯撇号／弯引号
 > 「……様子がおかしいぜ、あいつ。
 >  ここの人間じゃねえ」
-“...Something’s off about that one. He’s not from here.”
+“...Something’s off about that one. Definitely not from here.”
 
 @28597 Judau · ジュドー
 # 审校：同上，将 she 改为 he。
 > 「ああ。どうやら俺たちと同じ、
 >  MSでもかっぱらいに来たみたいだな」
-“Yeah. Looks like he came to swipe an MS, same as us.”
+“Yeah. Looks like she came to swipe an MS, same as us.”
 
 @28598 Mondo · モンド
 # 审校：全局：弯撇号／弯引号
@@ -925,13 +925,13 @@ Hyakki Corps, Mycenae Corps, begin the attack!”
 # 审校：that one's comrades 生硬
 > 「こ、こら、貴様ら、何をする!
 >  貴様らもあいつの仲間か!?」
-“H-hey, you lot, what do you think you’re doing?! Are you with him too?!”
+“H-hey, you lot, what do you think you’re doing?! Are you with her too?!”
 
 @28615 Judau · ジュドー
 # 审校：that one earlier 生硬
 > 「俺たちゃ別クチだって!
 >  そうそうおっさん、さっきの奴
-“We’re not with him! Oh yeah, old man, that guy from before
+“We’re not with her! Oh yeah, old man, that lady from before
 ---
 >  あそこの赤いのと黒いのになんか
 >  仕掛けてったぜ、気をつけなよ!」
@@ -1198,7 +1198,7 @@ at times like these, one simply must fight. And these are no less than
 ---
 >  反帝国レジスタンスの主力と
 >  なった戦士たち。すてきですわ」
-the warriors who were once the backbone of the anti-Empire resistance. How marvelous.”
+the warriors who were once the backbone of the anti-Empire Resistance. How marvelous.”
 
 @28656 Relena · リリーナ
 # 审校：“他们的存在”直译腔
@@ -1236,10 +1236,10 @@ the warriors who were once the backbone of the anti-Empire resistance. How marve
 # 审校：全局：弯撇号／弯引号
 > 「やはり、奴らか。フン、これでこそ
 >  化け物どもに同行した意味が
-“So it is them. Hmph, this alone made it worth
+“So it’s them after all. Hmph. This alone makes tagging along with those monsters
 ---
 >  あるというもの」
-accompanying those monsters.”
+worth the trouble.”
 
 @28663 Brad · ブラッド（按段落 3DD3）
 > 「{PartnerName}!? ばかな、なぜお前が
@@ -1249,24 +1249,24 @@ accompanying those monsters.”
 @28664 Kurtz · カーツ（按段落 3DD3）
 # 审校：全局：弯撇号／弯引号
 > 「知れたこと。貴様と戦うためよ!」
-“Isn’t it obvious? To fight you!”
+“Isn’t it obvious? So I can fight you!”
 
 @28665 Brad · ブラッド（按段落 3DD3）
 > 「くっ……もうやめろ{PartnerName}! こん
 >  なことをして何の意味があるッ!?」
-“Ngh... Stop this, {PartnerName}! What good does this do?!”
+“Tch... stop this, {PartnerName}! What’s the point of doing this?!”
 
 @28666 Kurtz · カーツ（按段落 3DD3）
 # 审校：全局：弯撇号／弯引号
 > 「俺は貴様を倒せればそれで
 >  かまわん!! いくぞ{HeroName}!!」
-“So long as I defeat you, nothing else matters!! Here I come, {HeroName}!!”
+“Defeating you is all I care about!! Here I come, {HeroName}!!”
 
 @28667 Kurtz · カーツ（按段落 3DD3）
 # 审校：全局：弯撇号／弯引号
 > 「{HeroName}が出ていないという
 >  のか!? これでは話にならん!」
-“{HeroName} isn’t even out here?! Then there’s no point in this!”
+“{HeroName} isn’t out here?! Then this is pointless!”
 
 @28668 Kurtz · カーツ（按段落 3DD3）
 # 审校：精读：拖长音
@@ -1410,11 +1410,11 @@ And I have prepared Your Excellency’s future.”
 @28684 Treize · トレーズ
 > 「レディ、世界から戦いはなくならない
 >  ならば、常に強者が世界を
-“Lady, if war can never be banished from the world, then let the strong
+“Lady, if war can never be banished from the world, then the strong should always rule it.
 ---
 >  治めればいい。人々は強い者に
 >  支配されることに喜びすら感じる
-always rule it. People even take pleasure in being ruled by the strong.
+People even find joy in being ruled by the strong.
 ---
 >  世界は戦ってこそ自然なのだ」
 Struggle is the world’s natural state.”
@@ -1435,7 +1435,7 @@ all people. A man who can build peace across the Earth Sphere from space.”
 
 @28687 Lady · レディ
 > 「閣下がお望みになったことです」
-“It is what Your Excellency wished for.”
+“It is what you wished for, Your Excellency.”
 
 @28688 Treize · トレーズ
 # 审校：全局：弯撇号／弯引号

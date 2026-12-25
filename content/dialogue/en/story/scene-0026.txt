@@ -263,7 +263,7 @@ Father, today I will have my answer.”
 @21830 Gresco · グレスコ
 > 「ル・カインよ。レジスタンス
 >  掃討作戦の成功により
-“Le Cain. I hear that with the success of the resistance sweep operation,
+“Le Cain. I hear that with the success of the Resistance sweep operation,
 ---
 >  反乱勢力の大部分を壊滅
 >  させたと聞く
@@ -398,7 +398,7 @@ the Empire’s attacks. However...”
 # 审校：全局：弯撇号／弯引号
 > 「そうだ。我々が倒れれば、もはや
 >  レジスタンスの再建はできんな
-“That’s right. If we fall, there’ll be no rebuilding the resistance.
+“That’s right. If we fall, there’ll be no rebuilding the Resistance.
 ---
 >  准将もそれをご承知の上で、
 >  我々に独自の判断で行動を
@@ -474,7 +474,7 @@ there’s a good chance that battleship is under attack, isn’t there?”
 @21858 Bright · ブライト
 > 「そうだな。お前たちは
 >  出撃準備をしておいてくれ」
-“Right. You lot, get ready to launch.”
+“Right. All of you, get ready to launch.”
 
 @21859 Shinobu · 忍
 > 「了解だ」
@@ -700,7 +700,7 @@ by people who came from the Star World.”
 # 检查提示：未用必用译名：ドレイク軍→Drake Army
 > 「ドレイクの軍がそちらにつきました。
 >  彼らはドレイク軍とも
-“Drake’s army has joined them. And these people are fighting
+“Drake’s army has joined the invaders. The resistance is fighting
 ---
 >  戦っているのです」
 Drake’s army as well.”
@@ -722,7 +722,7 @@ I will meet with these people.”
 # 审校：全局：弯撇号／弯引号
 > 「……ショウ・ザマ、マーベル・フローズンも
 >  ……よく来てくれました」
-“...Show Zama, Marvel Frozen too... I’m glad you came.”
+“...Show Zama, and you too, Marvel Frozen... I am glad you came.”
 
 @21895 Show · ショウ
 # 审校：全局：弯撇号／弯引号
@@ -758,7 +758,7 @@ I will meet with these people.”
 # 审校：全局：弯撇号／弯引号
 > 「ショウ・ザマ?
 >  聖戦士なのですか!?」
-“Show Zama? You’re a Holy Warrior?!”
+“Show Zama? The Holy Warrior?!”
 
 @21902 Show · ショウ
 > 「エレ様? ご無事ですか?」
@@ -830,7 +830,7 @@ I sense no ill will. You have my permission.”
 # 审校：少尉＝Second Lieutenant（与 Captain/Major/Colonel 同属陆军体系）
 > 「補給部隊を護衛中のコウ・
 >  ウラキ少尉より緊急通信!!
-“An urgent transmission from Second Lieutenant Kou Uraki, escorting the resupply unit!!
+“An urgent transmission from Second Lieutenant Kou Uraki, escorting the supply unit!!
 ---
 >  敵の攻撃を受けている
 >  とのことです!」
@@ -856,12 +856,12 @@ Can you see anything?!”
 # 审校：全局机械：破折号→省略号/Foundation/撇号/Ciela
 > 「……ッ! 来ました、補給部隊の
 >  ミデアと護衛機です!」
-“...! Here they come... the resupply Medeas and their escorts!”
+“...! Here they come... the supply unit’s Medeas and their escorts!”
 
 @21918 Kou · コウ
 > 「くっ、追いつかれた!? こちら補給
 >  部隊のコウ・ウラキ!
-“Ngh, they caught up to us?! This is Kou Uraki of the resupply unit!
+“Ngh, they caught up to us?! This is Kou Uraki of the supply unit!
 ---
 >  頼む、
 >  急いでくれ!」
@@ -869,7 +869,7 @@ Please, hurry!”
 
 @21919 Marvel · マーベル
 > 「ショウ、補給部隊が!!」
-“Show, the resupply unit!!”
+“Show, the supply unit!!”
 
 @21920 Ciela · シーラ
 > 「お行きなさい、ショウ・ザマ。
@@ -1646,7 +1646,7 @@ is that your logic of domination?”
 
 @22042 Karla · カルラ
 > 「ッ!? ル・カイン様おやめください!」
-“Huh?! Lord Le Cain, please stop!”
+“Ah?! Lord Le Cain, please stop!”
 
 @22043 Gresco · グレスコ
 > 「……グッ……あ……ぅル・カイン……」
@@ -1676,7 +1676,7 @@ the truth of my... death... keep it secret, keep it secret...”
 
 @22048 Karla · カルラ
 > 「ッ!? な……なぜ……?」
-“Huh?! Wh... why...?”
+“Ngh?! Wh... why...?”
 
 @22049 Le Cain · ル・カイン
 > 「ち、父上……」

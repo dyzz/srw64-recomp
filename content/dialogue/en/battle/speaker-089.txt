@@ -22,7 +22,7 @@
 @6747 Quatre · カトル
 # 触发：攻击（通用，4/12）
 > 「出てくるから!」
-“Here I come!”
+“You should’ve stayed back!”
 
 @6748 Quatre · カトル
 # 触发：攻击（通用，5/12）

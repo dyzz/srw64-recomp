@@ -183,7 +183,7 @@ that’s awful?! You’d hate it too if Banjo left you behind, right?”
 @45050 Bunny · バニー
 > 「でしょ、でしょ。
 >  もうシャリーたちなんか……」
-“Right? Right? Shirley and the others can just...”
+“Right? Right? And Shirley and the others are already...”
 
 @45051 Beltorchika · ベルトーチカ
 > 「あなたたち、ちゃんと仕事しなさいよ」
@@ -288,16 +288,16 @@ Never mind that, keep the computed data coming my way.”
 # 审校：全局：弯撇号／弯引号
 > 「しかし、ゲッターGと真ゲッターの
 >  増幅炉を直結して、実験を
-“Still, wiring the Getter G’s and Shin Getter’s amplification reactors together
+“Still, linking Getter G’s and Shin Getter’s amplifier reactors directly
 ---
 >  再開するとはな……」
-to restart the experiment... who’d have thought.”
+to restart the experiment...”
 
 @45066 Tetsuya · 鉄也
 # 审校：全局：弯撇号／弯引号
 > 「ゲッターのエネルギーを、真ゲッターに
 >  注ぎこむってわけか。しかし、いま
-“So we’re pumping the Getter’s energy into the Shin Getter. But if anything
+“So we’re pouring the Getter’s energy into Shin Getter. But if anything
 ---
 >  何かあったら、ゲッターは使えんぞ」
 happens now, we won’t have the Getter to fight with.”
@@ -306,11 +306,11 @@ happens now, we won’t have the Getter to fight with.”
 # 审校：全局：弯撇号／弯引号
 > 「その時は、みんなにまかせるさ。俺は、
 >  いや俺たちは、なんとか真ゲッターを
-“If that happens, we’ll leave it to everyone else. I, no, we want to get the Shin Getter
+“If it comes to that, I’ll leave it to everyone else. I... no, we want to get Shin Getter
 ---
 >  動かしたいんだ。真ゲッターのパワーが
 >  あれば、戦いをぐっと有利にできる」
-running somehow. With the Shin Getter’s power, we could really turn the tide.”
+moving, whatever it takes. With Shin Getter’s power, we can really turn the tide.”
 
 @45068 Dr. Saotome · 早乙女博士
 > 「よし……インプット完了じゃ。
@@ -329,7 +329,7 @@ of danger, cut the connection at once. Understood?”
 # 审校：口语化
 > 「うわっ!? こ……こいつはすげえ!
 >  何てぇパワーだ……どんどんゲージが
-“Whoa?! Th-this is incredible! What power... the gauge keeps
+“Whoa?! Th-this is incredible! What power... the gauge just keeps
 ---
 >  上がっていく……」
 climbing...”
@@ -361,13 +361,13 @@ Hayato, that’s enough. Cut the connection.”
 @45075 Dr. Saotome · 早乙女博士
 > 「これは……真ゲッターとゲッターGが、
 >  呼応しあっているのか……!?」
-“Is this... the Shin Getter and the Getter G resonating with each other...?!”
+“Is this... Shin Getter and Getter G resonating with each other...?!”
 
 @45076 Hayato · ハヤト
 # 审校：全局：弯撇号／弯引号
 > 「いかん! 博士、こいつはヤバイ!
 >  制御が、制御がきかねぇ!」
-“This is bad! Doctor, we’re in trouble! I can’t hold it, I’ve lost control!”
+“Damn! Doctor, this is bad! I can’t... I can’t control it!”
 
 @45077 Dr. Saotome · 早乙女博士
 > 「何じゃと!? こっちにまわせ!
@@ -379,13 +379,13 @@ Everyone, get out of here!”
 
 @45078 Hayato · ハヤト
 > 「博士も退避してください!」
-“Doctor, you need to get out too!”
+“Doctor, you need to evacuate too!”
 
 @45079 Dr. Saotome · 早乙女博士
 # 审校：全局：弯撇号／弯引号
 > 「バカもん! ここで暴走させてみろ、
 >  ガンドールごと大爆発だぞ!
-“Don’t be a fool! If it goes berserk here, the whole Gandor will blow sky-high!
+“Don’t be a fool! If it goes berserk here, the whole Gandor blows sky high!
 ---
 >  何としても止めんと……!」
 We have to stop it no matter what...!”
@@ -398,7 +398,7 @@ We have to stop it no matter what...!”
 # 审校：全局：弯撇号／弯引号
 > 「バカなことをぬかすな! だ、だめだ!
 >  間に合わん……!」
-“Don’t talk nonsense! N-no, it’s no good! We won’t make it...!”
+“Don’t talk nonsense! N-no good! We won’t make it...!”
 
 @45082 Ryoma · リョウ
 > 「ハヤト! 早乙女博士!?」
@@ -406,7 +406,7 @@ We have to stop it no matter what...!”
 
 @45083 Dr. Saotome · 早乙女博士
 > 「……う……、うう……」
-“...Ugh... uuu...”
+“...Ugh... nngh...”
 
 @45084 Hayato · ハヤト
 > 「博士! 大丈夫ですか!?」
@@ -444,10 +444,10 @@ O-oh, ohh, this is...!!”
 # 审校：全局：弯撇号／弯引号
 > 「いや……リョウ、見ろ!
 >  真ゲッターが……
-“No... Ryoma, look! The Shin Getter...
+“No... Ryoma, look! Shin Getter is...
 ---
 >  真ゲッターが起動してるぞ!」
-the Shin Getter’s activated!”
+Shin Getter is starting up!”
 
 @45090 Hayato · ハヤト
 > 「何だと!?」
@@ -461,16 +461,16 @@ the Shin Getter’s activated!”
 @45092 Hayato · ハヤト
 > 「真ゲッターが……ゲッターGの命を
 >  吸ったのか……」
-“The Shin Getter... drained the life out of the Getter G...”
+“Shin Getter... did it drain the life from Getter G...?”
 
 @45093 Ryoma · リョウ
 # 检查提示：未用必用译名：銀河帝国→Galactic Empire
 > 「真ゲッターが、目覚めた……。
 >  ようし、これで銀河帝国の奴らに
-“The Shin Getter has awakened... All right, now we can give those Galactic
+“Shin Getter has awakened... All right, now we can give those Galactic Empire
 ---
 >  一泡吹かせてやれるぜ!」
-Empire bastards a nasty surprise!”
+bastards a real beating!”
 
 @45094 Dr. Saotome · 早乙女博士
 # 审校：いかん 是制止
@@ -482,29 +482,29 @@ Empire bastards a nasty surprise!”
 # 审校：全局：弯撇号／弯引号
 > 「どうしてです? 一時はどうなるかと
 >  思ったが、とにかく真ゲッターが
-“Why not? For a while there I thought we were done for, but the Shin Getter
+“Why not? I thought we were done for back there, but at least Shin Getter
 ---
 >  動かせるんだ。良かったじゃないですか」
-works now, doesn’t it? That’s good news.”
+can move now. Isn’t that a good thing?”
 
 @45096 Dr. Saotome · 早乙女博士
 # 审校：全局：弯撇号／弯引号
 > 「いま目の前で起こったことを、
 >  もう忘れたのか! 動いたとはいえ
-“Have you forgotten what just happened before your very eyes?! It may have moved, but
+“Have you already forgotten what just happened before your very eyes?! It may have moved, but
 ---
 >  真ゲッターの正体は、まだほとんど
 >  わかっておらん。危険すぎる!
-we still know next to nothing about what the Shin Getter really is. It’s far too dangerous!
+we still know almost nothing about what Shin Getter really is. It’s far too dangerous!
 ---
 >  こいつを使用する許可などできん!」
-I won’t allow it to be used!”
+I can’t allow you to use this thing!”
 
 @45097 Hayato · ハヤト
 # 审校：全局：弯撇号／弯引号
 > 「ふ……。しかしまあ、動くには動いたん
 >  だ。戦いにはこれで十分でしょう」
-“Heh... Still, it does move. That’s enough for a fight.”
+“Heh... Still, it did move. That’s enough to fight with, isn’t it?”
 
 @45098 Dr. Saotome · 早乙女博士
 > 「お、お前までそんなことを……」
@@ -528,15 +528,15 @@ I won’t allow it to be used!”
 # 审校：全局：弯撇号／弯引号
 > 「大丈夫です、早乙女博士。
 >  俺たちに伝わってくる……
-“It’ll be fine, Dr. Saotome. We can feel it...
+“It’s all right, Dr. Saotome. We can feel it...
 ---
 >  真ゲッターが俺たちに乗れといって
 >  いる。やらせてください、博士
-The Shin Getter wants us to pilot it. Let us do this, Doctor.
+Shin Getter wants us to pilot it. Let us do this, Doctor.
 ---
 >  俺たちだって、昔の俺たちとは
 >  違います!」
-We’re not who we used to be!”
+We’re not who we used to be either!”
 
 @45103 Dr. Saotome · 早乙女博士
 > 「……わかった、好きにせい! ただし、
@@ -550,7 +550,7 @@ We’re not who we used to be!”
 @45105 Ryoma · リョウ
 # 审校：全局：弯撇号／弯引号
 > 「真ゲッターよ、よろしく頼むぜ!」
-“Shin Getter, we’re counting on you!”
+“Shin Getter, I’m counting on you!”
 
 @45106 Rain · レイン
 > 「……ひどい……」
@@ -594,7 +594,7 @@ Man, what’s going to happen to us now?”
 # 审校：全局：弯撇号／弯引号
 > 「そうさ、オイラたちが、これから
 >  どうにかしようってんだろ」
-“That’s right. We’re the ones who are gonna fix things, aren’t we?”
+“Yeah! We’re the ones who are gonna fix it, right?”
 
 @45112 Duo · デュオ
 # 审校：全局：弯撇号／弯引号
@@ -659,7 +659,7 @@ it may sense us and come out to meet us.”
 @45123 Rain · レイン
 # 审校：全局：弯撇号／弯引号
 > 「え? ええ、私はかまわないけど……」
-“Huh? Sure, I don’t mind, but...”
+“Huh? Sure, I don’t mind...”
 
 @45124 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
@@ -682,7 +682,7 @@ it may sense us and come out to meet us.”
 @45127 Schwarz · シュバルツ
 # 审校：全局：弯撇号／弯引号
 > 「くっ……やはり無理か……」
-“Ngh... I knew it was too much...”
+“Ngh... as I feared, it is too much...”
 
 @45128 Rain · レイン
 # 审校：全局：弯撇号／弯引号
@@ -702,7 +702,7 @@ it may sense us and come out to meet us.”
 # 审校：全局：弯撇号／弯引号
 > 「シュバルツ!? その体は……まさか
 >  DG細胞! それに機械……!?」
-“Schwarz?! Your body... Don’t tell me, DG cells! And machinery...?!”
+“Schwarz?! Your body... Don’t tell me, DG Cells! And machinery...?!”
 
 @45132 Schwarz · シュバルツ
 # 审校：全局：弯撇号／弯引号
@@ -745,15 +745,15 @@ And what is this body...?”
 ---
 >  まもなくのことだった。もっとも
 >  最初は、あれをデビルガンダムとは
-Though at first, we didn’t call it the Devil Gundam.
+Though at first, no one called it
 ---
 >  呼んでいなかったがな。すべては、
 >  カーンズが地球へ落とす6体目の
-It all began when Quinze chose it as the sixth Gundam
+the Devil Gundam. It all began when Quinze chose it as the sixth
 ---
 >  ガンダムに、あれを選んだ時に
 >  始まったのだ……」
-to drop onto Earth...”
+Gundam to drop to Earth...”
 
 @45137 Domon · ドモン
 > 「……どこだ、デビルガンダム。
@@ -785,14 +785,14 @@ to drop onto Earth...”
 # 审校：is utter immaturity 直译
 > 「ひさしいな、ドモン。何をほうけておる。
 >  声をかけられるまで、ワシの存在に
-“It has been a long time, Domon. Why do you stand there gaping? Failing to notice me
+“It has been a long time, Domon. Why do you stand there gaping? To not even sense my presence
 ---
 >  気づかぬとは、未熟千万。
 >  そんなことで異星人どもに勝てると
-until I called out... how utterly green. Do you think you can beat the aliens
+until I spoke... how utterly green! Do you truly think you can
 ---
 >  思っているのか」
-like that?”
+defeat the aliens like that?”
 
 @45143 Domon · ドモン
 > 「東方不敗!」
@@ -802,14 +802,14 @@ like that?”
 # 审校：口语化
 > 「そんな未熟者は、異星人に
 >  倒される前に、このワシが
-“A greenhorn like you... before the aliens can finish you,
+“Before the aliens can cut down a greenhorn like you, I
 ---
 >  倒してくれるわ!」
-I will finish you myself!”
+shall do it myself!”
 
 @45145 Domon · ドモン
 > 「なにをぉっ!」
-“What did you say?!”
+“What was that?!”
 
 @45146 Domon · ドモン
 > 「くっ……」
@@ -846,7 +846,7 @@ I will finish you myself!”
 @45153 Master · マスター
 # 审校：“immature fool”过于书面，改为“green fool”更符合宗师呵斥弟子的豪迈口吻。
 > 「ドモン! この未熟者めぇ!!」
-“Domon! You green fool!!”
+“Domon! You immature fool!!”
 
 @45154 Domon · ドモン
 > 「と、東方不敗……」
@@ -855,7 +855,7 @@ I will finish you myself!”
 @45155 Master · マスター
 # 审校：全局：弯撇号／弯引号
 > 「気をぬくな!」
-“Don’t let your guard down!”
+“Stay on your guard!”
 
 @45156 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
@@ -870,7 +870,7 @@ I will finish you myself!”
 # 审校：全局：弯撇号／弯引号
 > 「地下通路か……ガレキにうめられた
 >  ようだな」
-“An underground passage... It appears to be buried in rubble.”
+“An underground passage... It appears the way is buried in rubble.”
 
 @45159 Domon · ドモン
 > 「東方不敗、さっきは、なぜ俺を
@@ -881,29 +881,29 @@ I will finish you myself!”
 # 审校：Master 的 voice 要求无缩写，译文用了 didn't、Don't、we'll，改为完整形式。
 > 「助けたわけではない。あわてるな、こんな
 >  ところでやりあえば、ガレキの下敷きだ
-“I did not save you. Calm yourself. If we fight here, we will both be crushed under the rubble.
+“I did not save you. Calm yourself. Fight here, and we will both be buried under the rubble.
 ---
 >  そんなこともわからんのか。
 >  一時休戦だ、いいな」
-Can you not see even that? A truce, for now. Understood?”
+Can you not see even that? We call a truce for now. Understood?”
 
 @45161 Domon · ドモン
 > 「……どうするつもりだ」
-“...What are you planning?”
+“...What do you intend to do?”
 
 @45162 Master · マスター
 > 「外に出られる場所を探すのだ」
-“We find a way out.”
+“We will find a way out.”
 
 @45163 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
 > 「なぁ、師匠……
 >  あ、いや……東方不敗。なぜ
-“Hey, Master... I mean... Master Asia. Why are
+“Hey, Master... no... Master Asia. Why would they
 ---
 >  あんたが襲われる?
 >  あんた、奴らの仲間だろう」
-they attacking you? You’re one of them, aren’t you?”
+attack you? You’re on their side, aren’t you?”
 
 @45164 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
@@ -959,15 +959,15 @@ one bit since then. You fixate on what is in front of you and lose sight of what
 # 审校：Master 的 voice 要求无缩写，译文用了 wasn't，改为 was not。
 > 「よく見ておけ、ドモン。ネオホンコン、
 >  一年戦争後の地球でもっとも
-“Look well, Domon. Neo Hong Kong, the most prosperous city on Earth
+“Mark it well, Domon. Neo Hong Kong, the most prosperous city on Earth after
 ---
 >  繁栄した街も、もはやこの通りだ。
 >  世界中、いや地球そのものに
-after the One Year War, has come to this. Across the whole world, no, upon the Earth itself,
+the One Year War, has come to this. Across the whole world, no, upon the Earth itself,
 ---
 >  破滅は確実に迫っておる。だがな
 >  それを招いたのは何だ?
-ruin is surely closing in. But what brought it about?
+ruin is closing in, without question. But what brought it on?
 ---
 >  異星人か? いや、そうではない」
 The aliens? No, it was not them.”
@@ -987,7 +987,7 @@ exactly why I...”
 
 @45174 Domon · ドモン
 > 「しまった、まだいたのか!?」
-“Damn, there are more of them?!”
+“Damn, there are still more?!”
 
 @45175 Master · マスター
 # 审校：口语化
@@ -1007,7 +1007,7 @@ exactly why I...”
 @45178 Master · マスター
 # 审校：全局：弯撇号／弯引号
 > 「ドモン、ゆくぞ!」
-“Domon, let’s go!”
+“Domon, with me!”
 
 @45179 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
@@ -1023,7 +1023,7 @@ exactly why I...”
 @45181 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
 > 「……終わったか……」
-“...It’s over...”
+“...Is it over...”
 
 @45182 Master · マスター
 > 「いや、まだ1匹残っておる!」
@@ -1033,7 +1033,7 @@ exactly why I...”
 # 审校：精读：破折号
 > 「ドモン! 石破天驚拳、
 >  今こそ、うってみせい!」
-“Domon! Now is the time! Show me the Sekiha Tenkyoken!”
+“Domon! Now is the time. Show me the Sekiha Tenkyoken!”
 
 @45184 Domon · ドモン
 > 「うおおぉぉぉぉぉぉーっ!!」
@@ -1061,21 +1061,21 @@ I have truly passed it on to you.”
 # 审校：全局：弯撇号／弯引号
 > 「よいか、すべては人間の業の深さ
 >  から発したのだ
-“Listen well. All of this sprang from the depth of mankind’s karma.
+“Listen well. Everything sprang from the depths of humanity’s karma.
 ---
 >  この人類の黄昏の光景を、
 >  胸に刻んでおけ」
-Burn this sight of mankind’s twilight into your heart.”
+Burn this sight of humanity’s twilight into your heart.”
 
 @45189 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
 > 「人類の……黄昏……?」
-“Mankind’s... twilight...?”
+“Humanity’s... twilight...?”
 
 @45190 Master · マスター
 > 「ランタオ島で待っておるぞ、ドモン。
 >  デビルガンダムもな。決着をつけたくば
-“I will be waiting on Lantau Island, Domon. The Devil Gundam too. If you wish to settle this,
+“I shall be waiting on Lantau Island, Domon. As will the Devil Gundam. If you wish to settle this,
 ---
 >  くるがよい」
 then come.”

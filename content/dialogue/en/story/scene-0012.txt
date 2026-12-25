@@ -277,7 +277,7 @@ They’re fast. We might not make it. We’re launching now.”
 ---
 >  レジスタンスへの新兵器の
 >  輸送が目的だと思っていたが
-I assumed it was delivering new weapons to the resistance,
+I assumed it was delivering new weapons to the Resistance,
 ---
 >  乗っているのはそれを操縦する
 >  戦闘パイロットだ」
@@ -372,12 +372,12 @@ the pilot won’t.”
 @18802 Zechs · ゼクス
 # 审校：全局：弯撇号／弯引号
 > 「こんなものか……」
-“Is this all you’ve got...?”
+“I suppose that’s that...”
 
 @18803 Specials · スペシャルズ
 # 审校：全局：弯撇号／弯引号
 > 「特尉、レジスタンスです」
-“Special Lieutenant, it’s the resistance.”
+“Special Lieutenant, it’s the Resistance.”
 
 @18804 Zechs · ゼクス
 # 审校：全局：弯撇号／弯引号
@@ -395,7 +395,7 @@ We’re pulling back.”
 ---
 >  レジスタンスの足止め要請です。
 >  どうしますか」
-requests that we pin down the resistance. What are your orders?”
+requests that we pin down the Resistance. What are your orders?”
 
 @18806 Zechs · ゼクス
 > 「ゲイル中尉か……
@@ -423,7 +423,7 @@ Launch every remaining unit. Assign one to me as well.”
 # 审校：去掉 Can't be helped
 > 「やはり見逃してはもらえないようだ。
 >  やむを得ん、迎撃するぞ」
-“It seems they won’t let us slip away after all. No help for it. We intercept.”
+“It seems they won’t let us slip away after all. We have no choice. Intercept them.”
 
 @18810 Gale · ゲイル
 > 「ご苦労だった、ゼクス特尉。
@@ -448,7 +448,7 @@ Launch every remaining unit. Assign one to me as well.”
 ---
 >  が、そのおかげでレジスタンスを
 >  捕捉できた
-But thanks to that, we’ve cornered the resistance.
+But thanks to that, we’ve cornered the Resistance.
 ---
 >  感謝せねばならんな」
 I suppose I should be grateful.”
@@ -456,13 +456,13 @@ I suppose I should be grateful.”
 @18814 Karla · カルラ
 > 「全機、
 >  レジスタンスを囲い込め!」
-“All units, encircle the resistance!”
+“All units, encircle the Resistance!”
 
 @18815 Gale · ゲイル
 # 审校：全局：弯撇号／弯引号
 > (ジュリア……弟の血にぬれた手で
 >  君を抱くことは許されない
-(Julia... These hands stained with my brother’s blood have no right to hold you.
+(Julia... Hands stained with your brother’s blood have no right to hold you.
 ---
 >  ……さようなら)
 ...Goodbye.)
@@ -518,7 +518,7 @@ I love it just as I love Grados.”
 ---
 >  帝国のやり方は
 >  間違っているんです」
-The Empire is going about this the wrong way.”
+What the Empire is doing is wrong.”
 
 @18822 Gale · ゲイル
 > 「エイジ……覚悟を決めろ!」
@@ -804,7 +804,7 @@ If anything, I’m the one who’s owed.”
 “Tch, they got me... What a fierce woman.
 ---
 >  どうやらマジで惚れそうだぜ
-Swear I’m really starting to fall for her.
+Looks like I’m falling for her for real.
 ---
 >  じゃあな、また会いに来るぜ、
 >  {HeroName}ちゃん」

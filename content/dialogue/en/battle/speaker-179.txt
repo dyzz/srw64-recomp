@@ -9,7 +9,7 @@
 # 触发：攻击（通用，2/2）
 # 审校：三处同句统一
 > 「これ以上やらせてはなりません!」
-“I won’t let you go any further!”
+“We mustn’t let them go any further!”
 
 @12282 Elle · エレ
 # 触发：被击坠（通用，1/1）
@@ -62,7 +62,7 @@
 # 审校：同 12281
 > 「くっ! これ以上やらせては
 >  なりません!」
-“Ngh! I won’t let you go any further!”
+“Ngh! We mustn’t let them go any further!”
 
 @12291 Elle · エレ
 # 触发：中伤（剩余 HP 30–90%）（通用，4/4）
@@ -152,7 +152,7 @@
 # 触发：使用〈フレイボム〉
 # 审校：三处同句统一
 > 「これ以上やらせてはなりません!」
-“I won’t let you go any further!”
+“We mustn’t let them go any further!”
 
 @16912 Elle · エレ
 # 触发：使用〈オーラバルカン〉（低优先，可能被通用台词顶掉）
@@ -229,7 +229,7 @@
 # 触发：副驾驶〈チャム〉，使用〈フレイボム〉（对话第 1/2 句）
 # 审校：三处同句统一
 > 「これ以上やらせてはなりません!」
-“I won’t let you go any further!”
+“We mustn’t let them go any further!”
 
 @16927 Chum · チャム
 # 触发：副驾驶〈チャム〉，使用〈フレイボム〉（对话第 2/2 句）
@@ -348,7 +348,7 @@
 # 审校：全局机械统一（引号／撇号／?!／啧／诱饵／奥拉力）
 > 「ゴラオンのオーラバリアなら
 >  この程度は!」
-“With Goraon’s Aura Barrier, this much is nothing!”
+“With the Goraon’s Aura Barrier, an attack like this is nothing!”
 
 @16947 Chum · チャム
 # 触发：攻击无效（护罩／装甲），副驾驶〈チャム〉（对话第 2/2 句）

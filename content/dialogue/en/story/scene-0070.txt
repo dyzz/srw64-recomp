@@ -407,7 +407,7 @@ Emperor Zuul...”
 # 审校：全局：弯撇号／弯引号
 > 「あ……あれは!? まさか……
 >  まさかそんな……」
-“Wha... that’s...?! It can’t be... it can’t be...”
+“That... that’s...?! No... it can’t be...”
 
 @30159 Hikaru · ひかる
 # 审校：全局：弯撇号／弯引号
@@ -426,10 +426,10 @@ Emperor Zuul...”
 @30162 Daisuke · 大介
 > 「ひかるさん、聞いてくれ。
 >  僕は、今度ばかりは
-“Hikaru, listen to me. This time, it seems I can’t
+“Hikaru, listen to me. This time, I don’t think
 ---
 >  戦わないわけにはいかないようだ」
-avoid fighting.”
+I can avoid fighting.”
 
 @30163 Hikaru · ひかる
 # 审校：全局：弯撇号／弯引号
@@ -440,11 +440,11 @@ avoid fighting.”
 ---
 >  ムゲゾルバドス帝国に
 >  侵略されていたときに聞いたわ
-when the Muge Zorbados Empire was invading,
+back when the Muge Zorbados Empire was invading,
 ---
 >  でも、あのときも結局は
 >  戦わなかったじゃないの」
-but even then, you didn’t end up fighting, did you?”
+but even then you didn’t end up fighting, did you?”
 
 @30164 Daisuke · 大介
 # 审校：全局：弯撇号／弯引号
@@ -500,7 +500,7 @@ I may... never come back.”
 # 审校：全局：弯撇号／弯引号
 > 「……私も行きます。グレンダイザーの
 >  サポートメカも必要でしょう」
-“...I’m coming too. You’ll need Grendizer’s support machines, won’t you?”
+“...I’m coming too. You’ll need a support unit for Grendizer, won’t you?”
 
 @30170 Daisuke · 大介
 > 「だめだ。これは危険なことなんだ」
@@ -510,11 +510,11 @@ I may... never come back.”
 # 审校：全局：弯撇号／弯引号
 > 「とめてもだめよ。今までだって、
 >  ずっと地球のために戦ってきた
-“Don’t try to stop me. There have been people fighting for Earth all this time.
+“Don’t try to stop me. There are people who’ve been fighting for Earth
 ---
 >  人たちがいるんだもの。今からでも
 >  遅くはないわ。私も戦います」
-It’s not too late for me to start. I’ll fight too.”
+all this time. It’s not too late for me to start. I’ll fight too.”
 
 @30172 Daisuke · 大介
 # 审校：全局：弯撇号／弯引号
@@ -525,7 +525,7 @@ It’s not too late for me to start. I’ll fight too.”
 @30173 Hikaru · ひかる
 # 审校：原文「ええ」是肯定回应，初稿译成“I won't.”意思错误，改为“Yes.”。
 > 「ええ」
-“Yes.”
+“I won’t.”
 
 @30174 Alan · アラン
 # 审校：全局：弯撇号／弯引号
@@ -744,7 +744,7 @@ ladies and gentlemen.”
 # 审校：全局：弯撇号／弯引号
 > 「どうやら間に合ったようだなぁ。
 >  パワーアップしたマシンガンパンチを
-“Looks like we made it in time. I’ll give you a taste of my
+“Looks like we made it in time. I’ll give them a taste of my
 ---
 >  おみまいしてやるぜ」
 powered-up Machine Gun Punch.”
@@ -920,7 +920,7 @@ Besides, that robot of his is powerful.”
 ---
 >  ことだ、どうせひとりでやるつもりだったん
 >  だろうが。あんたはカッコつけすぎなんだよ」
-you were probably planning to do it all alone anyway. You just play it too cool.”
+you were probably planning to do it all alone anyway. You try way too hard to look cool.”
 
 @30232 Daisuke · 大介
 > 「甲児くん……」
@@ -1097,11 +1097,11 @@ and they won’t tell us a thing.”
 # 审校：全局：弯撇号／弯引号
 > 「ん? あんな子いたっけ……?
 >  いや様子がおかしい。おい待て!」
-“Hm? Was there a girl like that...? No, something’s off. Hey, wait!”
+“Hm? Did we have a girl like that...? No, something’s off about her. Hey, wait!”
 
 @30259 Maria · マリア
 > 「見つかった!? えい!」
-“He found me?! Hah!”
+“I’ve been spotted?! Hah!”
 
 @30260 Koji · 甲児
 > 「くっ!」
@@ -1110,7 +1110,7 @@ and they won’t tell us a thing.”
 @30261 Erika · エリカ
 # 审校：全局：弯撇号／弯引号
 > 「どうしたの!? 甲児さん!」
-“What’s wrong?! Koji!”
+“What’s wrong, Koji?!”
 
 @30262 Daisuke · 大介
 > 「甲児くん!?」
@@ -1132,7 +1132,7 @@ and they won’t tell us a thing.”
 
 @30266 Maria · マリア
 > 「やぁっ!!」
-“Hah!”
+“Hah!!”
 
 @30267 Daisuke · 大介
 > 「君は誰だ!? 君はいったい……!?」
@@ -1153,7 +1153,7 @@ I’ve come to take back Grendizer!”
 
 @30270 Maria · マリア
 > 「たあっ!」
-“Hyah!”
+“Tah!”
 
 @30271 Daisuke · 大介
 > 「ぐっ……!!」
@@ -1169,12 +1169,12 @@ I’ve come to take back Grendizer!”
 
 @30274 Daisuke · 大介
 > 「マリア……これを……」
-“Maria... take this...”
+“Maria... look at this...”
 
 @30275 Maria · マリア
 # 审校：全局：弯撇号／弯引号
 > 「!! 同じペンダント……まさか」
-“!! The same pendant... It can’t be.”
+“!! The same pendant... it can’t be.”
 
 @30276 Daisuke · 大介
 > 「そうだ、僕がデューク・フリードだ」
@@ -1325,21 +1325,21 @@ to come with us as well. Maria.”
 # 审校：全局：弯撇号／弯引号
 > 「うん。グレース・マリア・フリードです。
 >  あたしも兄さんや皆さんと一緒に
-“Okay. I’m Grace Maria Fleed. Let me fight those devils
+“Yes. I’m Grace Maria Fleed. Let me fight those devils
 ---
 >  あの悪魔たちと戦わせて。
 >  お願い」
-alongside my brother and all of you. Please.”
+together with my brother and all of you. Please.”
 
 @30298 Koji · 甲児
 # 审校：全局：弯撇号／弯引号
 > 「大丈夫だって、マリアちゃん。
 >  ここには戦う意志のある人間を
-“Don’t worry, Maria. Nobody here would turn away
+“It’s all right, Maria. Nobody here would ever throw out
 ---
 >  追い出すような奴はいないよ。
 >  苦しい戦いだけど、これからよろしくな」
-anyone who wants to fight. It’s gonna be a tough fight, but welcome aboard.”
+someone willing to fight. It’s gonna be a tough fight, but welcome aboard.”
 
 @30299 Maria · マリア
 # 审校：全局：弯撇号／弯引号
@@ -1354,13 +1354,13 @@ is it okay?”
 # 审校：全局：弯撇号／弯引号
 > 「大丈夫、大丈夫。あんなの
 >  ケガのうちに入らないさ」
-“Fine, fine. That barely counts as a scratch.”
+“I’m fine, I’m fine. That doesn’t even count as an injury.”
 
 @30301 Boss · ボス
 # 审校：全局：弯撇号／弯引号
 > 「あららら、なんだかいきなり仲良しな
 >  雰囲気だわさ。どーなってるのよ」
-“Whoa, they’re suddenly all chummy. What gives?”
+“Whoa, what’s this? Suddenly those two are awfully chummy. What’s going on?”
 
 @30302 Sayaka · さやか
 > 「……甲児くん、ちょっと」
@@ -1402,11 +1402,11 @@ is it okay?”
 # 审校：全局：弯撇号／弯引号
 > 「なんでもない、なんでもない。
 >  俺、式部雅人、ランドライガーの
-“Nothing, nothing at all. I’m Masato Shikibu, the pilot of the
+“Nothing, nothing. I’m Masato Shikibu, the pilot of the
 ---
 >  パイロットなんだ。よろしくね、マリア。わ
 >  からないことがあったらなんでも聞いてよ」
-Land Liger. Nice to meet you, Maria. If there’s anything you don’t understand, just ask me.”
+Land Liger. Nice to meet you, Maria. If you’ve got any questions, just ask.”
 
 @30311 Maria · マリア
 > 「ちょっと、甲児をどこへ連れて
@@ -1426,7 +1426,7 @@ Land Liger. Nice to meet you, Maria. If there’s anything you don’t understan
 # 审校：全局：弯撇号／弯引号
 > 「へっ、雅人、お前は眼中に
 >  ねぇとさ」
-“Heh, Masato, seems you’re not even on her radar.”
+“Heh, Masato, she doesn’t even know you exist.”
 
 @30315 Masato · 雅人
 # 审校：全局：弯撇号／弯引号
@@ -1541,11 +1541,11 @@ Master Quatre, you just focus on your own battle.”
 @30330 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
 > 「やけに騒がしいが、どうかしたのか?」
-“It’s awfully noisy. Did something happen?”
+“It’s awfully noisy in here. What’s going on?”
 
 @30331 Koji · 甲児
 > 「おっ! 噂のヒロインがご登場だぜ」
-“Oh! The heroine of the hour makes her entrance.”
+“Oh! The heroine of the hour makes her entrance!”
 
 @30332 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
@@ -1557,7 +1557,7 @@ Master Quatre, you just focus on your own battle.”
 # 审校：全局：弯撇号／弯引号
 > 「わりぃわりぃ。たださ、たぶん
 >  口にしないだけでみんな思ってるぜ」
-“Sorry, sorry. It’s just, everyone’s probably thinking it, even if they don’t say it.”
+“My bad, my bad. But come on, everyone’s thinking it, they just don’t say it.”
 
 @30334 Selain · セレイン（按段落 3DD2）
 > 「どういうことだ?」
@@ -1569,7 +1569,7 @@ Master Quatre, you just focus on your own battle.”
 
 @30336 Selain · セレイン（按段落 3DD2）
 > 「アレ……?」
-“That thing...?”
+“That...?”
 
 @30337 Selain · セレイン（按段落 3DD2）
 > 「……ばかな!」
@@ -1579,7 +1579,7 @@ Master Quatre, you just focus on your own battle.”
 # 审校：全局：弯撇号／弯引号
 > 「よぉ、我が愛しの{HeroName}ちゃん
 >  わざわざ出迎えてくれるとは
-“Yo, my darling {HeroName}. Coming out to greet me personally?
+“Yo, my beloved {HeroName}! Coming all the way out to meet me?
 ---
 >  涙がでるほどうれしいねぇ」
 I’m so happy I could cry.”
@@ -1607,15 +1607,15 @@ died back then?!”
 # 审校：痞气口吻，去掉on the wane
 > 「ひどいな、勝手に殺すなよ。
 >  とはいえ、さすがの俺も
-“Harsh. Don’t go killing me off like that. Though, even I gotta admit
+“Harsh, writing me off like that. Still, even I have to admit
 ---
 >  死にかけたのは事実だがな。
 >  お前が誘ってくれたから
-I nearly bit it. But since you invited me,
+I came close to dying. And since you invited me,
 ---
 >  つきかけてた俺の運も、
 >  戻ってきたとみえる」
-seems my luck that was running out came right back.”
+looks like my luck’s come back just as it was running out.”
 
 @30343 Selain · セレイン（按段落 3DD2）
 > 「…………」
@@ -1634,7 +1634,7 @@ seems my luck that was running out came right back.”
 @30346 Quattro · クワトロ
 > 「ああ{HeroNick}、いたのか。
 >  ちょうどいい」
-“Ah, {HeroNick}, there you are. Good timing.”
+“Ah, {HeroNick}, there you are. Perfect timing.”
 
 @30347 Selain · セレイン（按段落 3DD2）
 > 「なにか、クワトロ大尉?」
@@ -1683,11 +1683,11 @@ We could use a skilled pilot. I’m expecting great things.”
 # 审校：全局：弯撇号／弯引号
 > 「あのクワトロ大尉ってのは、
 >  ただ者じゃねぇな
-“That Captain Quattro ain’t no ordinary man.
+“That Captain Quattro’s no ordinary guy.
 ---
 >  だいたいこの部隊ってのは、
 >  よくよく見てみりゃすげぇのばかりだ」
-And this whole unit, when ya look close, is nothin’ but heavy hitters.”
+And when you really look at this outfit, it’s nothin’ but heavy hitters.”
 
 @30355 Selain · セレイン（按段落 3DD2）
 > 「…………」
@@ -1697,13 +1697,13 @@ And this whole unit, when ya look close, is nothin’ but heavy hitters.”
 # 审校：quite a bunch 不达意
 > 「俺もよくこんな連中と戦ってた
 >  もんだな。なぁ{HeroNick}」
-“And I used to go up against these guys, huh? Right, {HeroNick}?”
+“Can’t believe I used to go up against guys like these. Right, {HeroNick}?”
 
 @30357 Selain · セレイン（按段落 3DD2）
 # 审校：be quiet for a while 软
 > 「……なれなれしいぞ、貴様!
 >  それに、少し黙っていろ」
-“...Don’t get familiar with me! And keep quiet for a while.”
+“...Don’t get so familiar! And shut up for a minute.”
 
 @30358 Rish · リッシュ（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号

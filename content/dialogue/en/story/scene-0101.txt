@@ -1226,7 +1226,7 @@ can the Earth Sphere be reborn for the better.”
 # 审校：全局：弯撇号／弯引号
 > 「好きにいってくれるぜ。グレミーの
 >  艦隊とやりあって、そっちだって
-“Talk all you want. After tangling with Glemy’s fleet, you can’t be
+“You’ve got some mouth on you. After tangling with Glemy’s fleet, you can’t be
 ---
 >  無事じゃないはずだ。なら、いま俺た
 >  ちがお前を倒せばそれで終わりだぜ!」
@@ -1353,7 +1353,7 @@ that breeds hatred and feeds it!”
 # 审校：全局：弯撇号／弯引号
 # 检查提示：未用必用译名：プルツー→Ple-Two
 > 「プルツー……かわいそうだけど!」
-“Ple-Two... I’m sorry, but!”
+“Ple-Two... I’m sorry, but I have to!”
 
 @47770 Ple-Two · プルツー
 > 「くっ……お前などにっ!!」
@@ -1363,7 +1363,7 @@ that breeds hatred and feeds it!”
 # 审校：全局：弯撇号／弯引号
 # 检查提示：未用必用译名：プルツー→Ple-Two
 > 「プルツー、止められないのなら、せめて!」
-“Ple-Two, if I can’t stop you, then at least!”
+“Ple-Two, if I can’t stop you, then at least...!”
 
 @47772 Ple-Two · プルツー
 # 审校：与前文“难受”统一
@@ -1483,14 +1483,14 @@ you might even have saved the Earth!”
 # 审校：去掉“这个存在”
 > 「無駄だよ、ジュドー。
 >  アステロイドベルトまで行った人間が
-“It’s pointless, Judau. When people who went as far as the Asteroid Belt
+“It’s no use, Judau. When people who went all the way out to the Asteroid Belt
 ---
 >  もどってくるっていうのはな、人類が
 >  まだ地球という存在に
-come back, it only proves humanity is still
+come back, it’s proof that humanity is still
 ---
 >  縛りつけられている、証拠だろ」
-bound to the Earth.”
+chained to the Earth.”
 
 @47792 Judau · ジュドー
 # 审校：全局：弯撇号／弯引号
@@ -1840,7 +1840,7 @@ is exactly what’s needed at a time like this.”
 @47842 Hyoma · 豹馬
 > 「いや……アラン、いま出ていった部隊
 >  って、どこへ行くんだ?」
-“No... Alan, that unit that just left, where are they headed?”
+“Nothing... Alan, where’s that unit that just left headed?”
 
 @47843 Alan · アラン
 > 「サイド3とアクシズだ。残ったアクシズ
@@ -2353,10 +2353,10 @@ what am I supposed to do then? Lera...)
 # 审校：全局：弯撇号／弯引号
 > 「こんなふうにゆったりと過ごせる日が
 >  くるなんて、ここ数年考えたことが
-“I haven’t imagined a day when we could just relax like this,
+“These past few years, I never once thought a day would come when we could
 ---
 >  なかったわ」
-not in years.”
+relax like this.”
 
 @47913 Seabook · シーブック
 > 「ああ。
@@ -2385,7 +2385,7 @@ we’ve been fighting nonstop...”
 # 审校：全局：弯撇号／弯引号
 > 「大丈夫だよ、みんな元気でいるよ
 >  この戦いが終わったら、また会えるさ」
-“They’re fine, everyone’s doing well. Once this fight is over, we’ll see them again.”
+“Don’t worry, I’m sure they’re all fine. Once this war is over, we’ll see them again.”
 
 @47918 Cecily · セシリー
 # 审校：英文生硬
@@ -2419,10 +2419,10 @@ Garrison is analyzing it now, but...”
 # 审校：去掉 As expected
 > 「間違いないでしょう。
 >  やはり連中は“刻印”の
-“There’s no doubt about it. Just as we feared, the ‘Crest’
+“There’s no doubt about it. Just as we thought, they seem unaffected by the
 ---
 >  影響を受けないようですな」
-doesn’t seem to affect them.”
+‘Crest.’”
 
 @47924 Prof. Yumi · 弓教授
 # 审校：英文长定语

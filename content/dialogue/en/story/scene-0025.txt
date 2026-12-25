@@ -600,7 +600,7 @@ I have no time to waste on the likes of you.”
 # 检查提示：未用必用译名：獣戦機隊→Cyber Beast Force
 > 「それはお前たちの方だろう?
 >  獣戦機隊の諸君
-“That would be you lot, wouldn’t it? Gentlemen of the Cyber Beast Force.
+“That describes you better, doesn’t it, Cyber Beast Force?
 ---
 >  別れの杯を受けてくれ」
 Accept this cup of farewell.”
@@ -856,7 +856,7 @@ of Great Mazinger.”
 
 @21725 Bright · ブライト
 > 「グレートマジンガー? 博士?」
-“Great Mazinger? The Doctor?”
+“Great Mazinger? Doctor?”
 
 @21726 Prof. Yumi · 弓教授
 # 审校：全局：弯撇号／弯引号
@@ -974,7 +974,7 @@ when it causes trouble later.”
 # 审校：全局：弯撇号／弯引号
 > 「おぉぉ、いくらでもよろしくしちゃうだわさ
 >  なぁ兜」
-“Ohhh, I’d be more than happy to get to know her, Koji!”
+“Ohhh, the pleasure’s all mine! Right, Koji?”
 
 @21745 Koji · 甲児
 # 审校：全局：弯撇号／弯引号
@@ -999,7 +999,7 @@ when it causes trouble later.”
 @21749 Sayaka · さやか
 > 「ちょっと、あなたたち。しっかり
 >  聞こえてるんですけど」
-“Hey, you two. We can hear you just fine, you know.”
+“Hey, you two. I can hear every word, you know.”
 
 @21750 Boss · ボス
 # 审校：全局：弯撇号／弯引号

@@ -19,10 +19,10 @@
 # 审校：全局：弯撇号／弯引号
 > 「あーん、心配だわー。
 >  ねえ、本当にそんな大勢で
-“Aww, I’m so worried. Hey, do we really all have to go
+“Aww, I’m so worried. Hey, do that many of you
 ---
 >  行かなくちゃいけないの?」
-in such a big group?”
+really have to go?”
 
 @38129 Banjo · 万丈
 # 审校：全局：弯撇号／弯引号
@@ -80,7 +80,7 @@ Get me the data on the Axis Forces battleship Gwadan too.”
 
 @38138 Quattro · クワトロ
 > 「ああ」
-“Yeah.”
+“Yes.”
 
 @38139 Haman · ハマーン
 # 审校：全局：弯撇号／弯引号
@@ -321,7 +321,7 @@ I’ve seen that with my own eyes these past few years.”
 @38172 Koji · 甲児
 # 审校：全局：弯撇号／弯引号
 > 「ま、そうでなくっちゃやってられねぇや」
-“Well, it’d better be true, or I couldn’t stand doing this.”
+“Well, if it weren’t for that, who could keep this up?”
 
 @38173 Sara · 沙羅
 # 审校：全局：弯撇号／弯引号
@@ -404,7 +404,7 @@ the great cause... Spirits of the fallen,
 when the aliens are driven out, that is when I shall answer your voices. Once more...
 ---
 >  再びジオンの栄光をかかげるために)
-once more, to raise the glory of Zeon)
+once more, to raise the glory of Zeon.)
 
 @38183 Daisaku · 大作
 > 「あの……どうかしたんですか?」
@@ -459,7 +459,7 @@ let us think only of defeating the aliens together.”
 # 审校：全局：弯撇号／弯引号
 > 「は、自分は、ただ敵を倒すまでは
 >  死ねないと……」
-“Sir, I just told myself I couldn’t die until I’d beaten the enemy...”
+“Sir, I just... told myself I couldn’t die until I’d defeated the enemy...”
 
 @38193 Jamitov · ジャミトフ
 # 审校：全局：弯撇号／弯引号
@@ -496,22 +496,22 @@ If you wish to join my forces and take part in our operations, I shall not refus
 # 审校：全局：弯撇号／弯引号
 > 「OZが我らアクシズに従う、の
 >  間違いではないのか?」
-“Do you not mean that OZ is to follow us of Axis?”
+“Don’t you mean that OZ will be following Axis?”
 
 @38199 Jamitov · ジャミトフ
 > 「何を根拠に
 >  それほどの強気でいられる?
-“What gives you the nerve to be so bold?
+“What gives you such confidence?
 ---
 >  貢献しだいでは、サイドの1つも
 >  まかせてやってもよいのだぞ」
-Serve us well, and I might even hand you a Side of your own.”
+Serve us well enough, and I might even let you have one of the Sides.”
 
 @38200 Haman · ハマーン
 # 审校：全局：弯撇号／弯引号
 > 「フッ、そんなものは、実力で手に
 >  入れてみせるよ、ジャミトフ・ハイマン」
-“Hmph. Things like that I can take by force myself, Jamitov Hymem.”
+“Heh, that I will take with my own strength, Jamitov Hymem.”
 
 @38201 Jamitov · ジャミトフ
 > 「何……?」
@@ -543,7 +543,7 @@ and our Mobile Doll Corps?”
 # 审校：“My dear noble”不自然
 > 「勝てるつもりではなく、
 >  勝てるのだよ。貴族どの」
-“I don’t think I can win. I know I will, my noble lord.”
+“It is not a matter of thinking. We will win, my lord.”
 
 @38205 Jerid · ジェリド
 > (この女……)
@@ -553,11 +553,11 @@ and our Mobile Doll Corps?”
 # 审校：全局：弯撇号／弯引号
 > 「アステロイドに逃げこんだ
 >  敗残兵ごときが
-“Nothing but a defeated straggler who fled to the asteroids.
+“Defeated stragglers who fled to an asteroid...
 ---
 >  しょせんは伝統の重さを
 >  理解せぬ、下衆か」
-A vulgar commoner who cannot grasp the weight of tradition, after all.”
+Base rabble after all, with no grasp of the weight of tradition.”
 
 @38207 Jamitov · ジャミトフ
 # 审校：全局：弯撇号／弯引号
@@ -575,7 +575,7 @@ you will die here.”
 
 @38209 Jerid · ジェリド
 > 「させるか!!」
-“Not if I can help it!”
+“Like hell I’ll let you!!”
 
 @38210 Haman · ハマーン
 > 「くっ!」
@@ -594,7 +594,7 @@ you will die here.”
 @38213 Specials · スペシャルズ
 > 「グワダンからの砲撃!
 >  直撃です!!」
-“Fire from the Gwadan! A direct hit!”
+“The Gwadan’s firing on us! Direct hit!!”
 
 @38214 Jamitov · ジャミトフ
 > 「なに!?」
@@ -602,7 +602,7 @@ you will die here.”
 
 @38215 Haman · ハマーン
 > 「フッ」
-“Hmph.”
+“Heh.”
 
 @38216 Jerid · ジェリド
 > 「待て、ハマーン!!」
@@ -616,7 +616,7 @@ you will die here.”
 
 @38218 Bright · ブライト
 > 「何だと!?」
-“What did you say?!”
+“What?!”
 
 @38219 Bunny · バニー
 # 审校：巴妮是在转述信号内容
@@ -626,7 +626,7 @@ you will die here.”
 
 @38220 Alan · アラン
 > 「早すぎるな」
-“Too soon.”
+“That’s too soon.”
 
 @38221 Banjo · 万丈
 # 审校：万丈语气从容带感叹，原文“破廉恥な女だ”是感叹而非陈述，改为感叹句更贴合其口吻。
@@ -686,21 +686,21 @@ All units, launch! Don’t let them sink the Gwadan!”
 
 @38231 Dermail · デルマイユ
 > 「なっ……何だと!?」
-“Wha... What did you say?!”
+“Wh-What?!”
 
 @38232 Scirocco · シロッコ
 # 审校：精读：去破折号
 > 「ハマーンにしてやられました。
 >  あの女、最初からそのつもりだったに
-“Haman got the better of him. That woman intended this from the very start.
+“Haman got the better of us. That woman must have planned this from the very start,
 ---
 >  相違ありません」
-Of that there can be no doubt.”
+without a doubt.”
 
 @38233 Dermail · デルマイユ
 > 「おおぉっ、なんということだ。
 >  ジャミトフ公が死んでしまうなどと……」
-“Ohhh, how terrible. To think Lord Jamitov is dead...”
+“Ohh, how could this happen? Lord Jamitov, dead...”
 
 @38234 Scirocco · シロッコ
 # 审校：全局：弯撇号／弯引号
@@ -799,7 +799,7 @@ I’d appreciate your support in getting the Gwadan off the battle line.”
 @38246 Beauty · ビューティ
 # 审校：全局：弯撇号／弯引号
 > 「まぁ、いい気なもんね」
-“My, aren’t we full of ourselves.”
+“My, she has some nerve.”
 
 @38247 Reika · レイカ
 > 「ホント」
@@ -857,11 +857,11 @@ Curse you, {HeroMech}! Special Lieutenant Gates Capa, can you do it?!”
 
 @38255 Bask · バスク
 > 「アナベル・ガトー、どうか!」
-“Anavel Gato, what say you?!”
+“Anavel Gato, what about you?!”
 
 @38256 Gato · ガトー
 > 「……義は果たさせていただく」
-“...I shall see my duty through.”
+“...I shall fulfill my obligation.”
 
 @38257 Bask · バスク
 # 审校：全局：弯撇号／弯引号
@@ -910,11 +910,11 @@ Curse you, {HeroMech}! Special Lieutenant Gates Capa, can you do it?!”
 
 @38264 Bask · バスク
 > 「アナベル・ガトー、どうか!」
-“Anavel Gato, what say you?!”
+“Anavel Gato, what about you?!”
 
 @38265 Gato · ガトー
 > 「……義は果たさせていただく」
-“...I shall see my duty through.”
+“...I shall fulfill my obligation.”
 
 @38266 Bask · バスク
 # 审校：全局：弯撇号／弯引号
@@ -929,15 +929,15 @@ Curse you, {HeroMech}! Special Lieutenant Gates Capa, can you do it?!”
 @38268 Bask · バスク
 > 「なんだと!? ええい、グワダンを逃した
 >  というのか! ビルゴはどうしたか!!」
-“What?! Gah, you mean the Gwadan got away?! What happened to the Virgo?!”
+“What?! Gah, you mean the Gwadan got away?! What happened to the Virgos?!”
 
 @38269 Specials · スペシャルズ
 > 「はっ、試作型のため
 >  調整に手間どったようですが
-“Yes, sir. Being a prototype, it apparently took a while to tune, but
+“Yes, sir. They’re prototypes, so tuning them apparently took a while, but
 ---
 >  まもなく到着します」
-it will arrive shortly.”
+they’ll be here shortly.”
 
 @38270 Bask · バスク
 # 审校：全局：弯撇号／弯引号
@@ -951,11 +951,11 @@ I’ll lose all face before Scirocco!”
 
 @38271 Specials · スペシャルズ
 > 「ビルゴ、来ました!」
-“The Virgo is here!”
+“The Virgos are here!”
 
 @38272 Bask · バスク
 > 「よぉし、出させろ!」
-“All right, send it out!”
+“All right, send them out!”
 
 @38273 Bask · バスク
 > 「ぬおっ!? バ、バカな……!」
@@ -979,7 +979,7 @@ I’ll lose all face before Scirocco!”
 # 审校：与 L10 同理，“やられた”改为“taken down”，保持同一批内用词一致。
 > 「なに!? やられたというのか、
 >  ロザミア……」
-“What?! You mean they got you, Rosamia...”
+“What?! Rosamia’s been shot down...?”
 
 @38278 Gato · ガトー
 # 审校：“不覚をとった”更自然译为“I was caught off guard”，初稿“I've been caught off guard”时态略别扭。
@@ -989,7 +989,7 @@ I’ll lose all face before Scirocco!”
 
 @38279 Haman · ハマーン
 > 「なに!? バカな、私が……」
-“What?! Impossible, I can’t be...”
+“What?! Impossible... I...”
 
 @38280 Haman · ハマーン
 > 「なんだと!? グワダンが落ちたのか!?」
@@ -999,12 +999,12 @@ I’ll lose all face before Scirocco!”
 # 审校：全局：弯撇号／弯引号
 > 「カミーユ!
 >  貴様から地獄へ送ってやる!」
-“Kamille! I’ll send you straight to hell!”
+“Kamille! I’m sending you to hell first!”
 
 @38282 Kamille · カミーユ
 # 审校：全局：弯撇号／弯引号
 > 「そう簡単にやられるものかよ!」
-“You think I’ll go down that easily?!”
+“Like I’d go down that easily!”
 
 @38283 Jerid · ジェリド
 # 审校：精读：去破折号
@@ -1015,7 +1015,7 @@ I’ll lose all face before Scirocco!”
 # 审校：原文“この私にプレッシャーを与えるだと”带有“竟敢对我施压”的傲慢语气，初稿“You're putting pressure on me”太平淡。
 > 「なんだ!? この私に
 >  プレッシャーを与えるだと!?」
-“What?! You dare pressure me?!”
+“What is this?! Such pressure, and on me?!”
 
 @38285 Bunny · バニー
 # 审校：全局：弯撇号／弯引号
@@ -1294,7 +1294,7 @@ was something Scirocco wanted, then Scirocco is...”
 # 审校：全局：弯撇号／弯引号
 > 「あなたについていくつもりでいるのに、
 >  死にはしないわ」
-“I’m going to follow you, so I’m not about to die.”
+“I mean to stay by your side. I’m not about to die.”
 
 @38323 Emperor Zuul · ズール皇帝
 # 审校：祖尔皇帝对部下的问话应更威严正式，改为“what is the status”以符合暴君口吻。
@@ -1344,19 +1344,19 @@ enhanced. It may be a bit much for the advance fleet...”
 # 审校：全局：弯撇号／弯引号
 > 「うむ。地球の火山活動の
 >  影響でマーズの眠っていたカプセルが
-“Yes. Earth’s volcanic activity led Earthlings to discover the capsule where Mars slept,
+“Indeed. That Earth’s volcanic activity led to the capsule in which Mars slept
 ---
 >  地球人に発見されたこと、
 >  マーズを育てた地球人が地球を
-the Earthlings who raised Mars taught him to love Earth,
+being found by Earthlings, that the Earthlings who raised Mars taught him
 ---
 >  愛する心を教えたこと、そして
 >  ガイヤーを守るロボットの存在
-and then there is the robot that protects Gaia.
+to love the Earth, and that robots exist to protect Gaia...
 ---
 >  これらの1つでもなければ
 >  今ごろは地球など
-Had even one of these not come to pass, Earth would by now
+Had even one of these not come to pass, the Earth would by now
 ---
 >  宇宙のチリとなっておったものをな」
 be nothing but dust in space.”

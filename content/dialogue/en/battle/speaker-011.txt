@@ -73,7 +73,7 @@
 # 触发：被击坠（通用，3/4）
 # 审校：全局机械统一（引号／撇号／?!／啧／诱饵／奥拉力）
 > 「ド、ドモンのアニキ……」
-“D-domon, big bro...”
+“D-Domon... big bro...”
 
 @12877 Sai Saici · サイ・サイシー
 # 触发：被击坠（通用，4/4）
@@ -251,7 +251,7 @@
 # 触发：剧情标志 45 = 3，使用〈真・流星胡蝶剣〉（对话第 1/2 句）
 > 「天に竹林地に少林寺、
 >  目にもの見せるは最終秘伝!」
-“Bamboo grove in the heavens, Shaolin on earth, the final secret I show you!”
+“Bamboo grove in the heavens, Shaolin on earth, now I’ll show you the final secret!”
 
 @17229 Sai Saici · サイ・サイシー
 # 触发：剧情标志 45 = 3，使用〈真・流星胡蝶剣〉（对话第 2/2 句）
@@ -273,7 +273,7 @@
 # 触发：剧情标志 45 = 0，使用〈真・流星胡蝶剣〉（对话第 1/2 句）
 > 「天に竹林地に少林寺、
 >  目にもの見せるは最終秘伝!」
-“Bamboo grove in the heavens, Shaolin on earth, the final secret I show you!”
+“Bamboo grove in the heavens, Shaolin on earth, now I’ll show you the final secret!”
 
 @17233 Sai Saici · サイ・サイシー
 # 触发：剧情标志 45 = 0，使用〈真・流星胡蝶剣〉（对话第 2/2 句）

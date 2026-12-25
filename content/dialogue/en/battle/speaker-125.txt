@@ -99,7 +99,7 @@
 @10147 Dr. Gura · グラー博士
 # 触发：轻伤（剩余 HP 90% 以上）（通用，1/3）
 > 「まったく、うるさい奴らだ」
-“Honestly, what a noisy bunch.”
+“Honestly, what a pesky bunch.”
 
 @10148 Dr. Gura · グラー博士
 # 触发：轻伤（剩余 HP 90% 以上）（通用，2/3）

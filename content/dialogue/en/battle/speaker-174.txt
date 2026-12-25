@@ -8,7 +8,7 @@
 @9502 Shapiro · シャピロ
 # 触发：攻击（通用，2/12）
 > 「これで貴様も終わりだ」
-“You’re finished too.”
+“This is the end for you.”
 
 @9503 Shapiro · シャピロ
 # 触发：攻击（通用，3/12）

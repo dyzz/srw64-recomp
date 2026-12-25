@@ -210,7 +210,7 @@
 # 触发：射程外，无法反击（通用，1/2）
 > 「射程距離外からだと!?
 >  意外とセコい手を使うやつだ」
-“Attacking from out of range?! He plays dirty.”
+“Attacking from out of range?! Didn’t think he’d play this dirty.”
 
 @13935 Neo Zeon Soldier · ネオジオン兵
 # 触发：射程外，无法反击（通用，2/2）

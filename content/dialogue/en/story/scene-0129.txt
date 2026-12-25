@@ -30,7 +30,7 @@
 # 审校：全局：弯撇号／弯引号
 > 「いや、確かにここで間違いないようだ
 >  見ろ」
-“No, this is the place, all right. Look.”
+“No, this is definitely the place. Look.”
 
 @43029 Domon · ドモン
 > 「マーキロット!? シジーマもか!」
@@ -190,15 +190,15 @@ I love Domon too!!”
 # 检查提示：未用必用译名：ノーベルガンダム→Noble Gundam
 > (……これは……以前の時とは違う?
 >  DG細胞がノーベルガンダムの
-(...This is... different from before? The DG Cells are invading the Noble Gundam’s
+(...This... isn’t like last time? The DG Cells have gotten into the Noble Gundam’s
 ---
 >  システムに侵入しているんだわ。
 >  なら、アムロさんがいっていたように
-system. Then, just like Amuro said...
+system. Then, like Amuro said,
 ---
 >  システムだけ停止できれば……
 >  できるの、私に?)
-if I can stop only the system... But can I really pull it off?)
+if I can just shut down the system... can I do it?)
 
 @43057 Allenby · アレンビー
 > 「アタシだって、アタシだってぇぇぇ!!」
@@ -207,7 +207,7 @@ if I can stop only the system... But can I really pull it off?)
 @43058 Rain · レイン
 # 审校：全局：弯撇号／弯引号
 > 「やるしかない! この一矢にかけるわ!」
-“There’s no other way! Everything rides on this one shot!”
+“It’s the only way! I’m staking everything on this one shot!”
 
 @43059 Allenby · アレンビー
 # 审校：全局：弯撇号／弯引号
@@ -235,7 +235,7 @@ no one wants to save people like you more than I do! That’s why...!”
 @43063 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
 > 「アレンビー!? レイン、まさか……」
-“Allenby?! Rain, you don’t mean...”
+“Allenby?! Rain, don’t tell me you...”
 
 @43064 Rain · レイン
 # 审校：全局：弯撇号／弯引号
@@ -281,15 +281,15 @@ I... I loved Domon!”
 # 检查提示：未用必用译名：ノーベルガンダム→Noble Gundam
 > (……これは……以前の時とは違う?
 >  DG細胞がノーベルガンダムの
-(...This is... different from before? The DG Cells are invading the Noble Gundam’s
+(...This... isn’t like last time? The DG Cells have gotten into the Noble Gundam’s
 ---
 >  システムに侵入しているんだわ。
 >  なら、アムロさんがいっていたように
-system. Then, just like Amuro said...
+system. Then, like Amuro said,
 ---
 >  システムだけ停止できれば……
 >  できるの、私に?)
-if I can stop only the system... But can I really pull it off?)
+if I can just shut down the system... can I do it?)
 
 @43071 Allenby · アレンビー
 > 「アタシだって、アタシだってぇぇぇ!!」
@@ -299,7 +299,7 @@ if I can stop only the system... But can I really pull it off?)
 # 审校：全局：弯撇号／弯引号
 > 「やるしかない! この一矢にかけるわ!
 >  この娘を死なせはしない!」
-“There’s no other way! Everything rides on this one shot! I won’t let this girl die!”
+“It’s the only way! I’m staking everything on this one shot! I won’t let this girl die!”
 
 @43073 Allenby · アレンビー
 # 审校：全局：弯撇号／弯引号
@@ -327,7 +327,7 @@ no one wants to save people like you more than I do! That’s why...!”
 @43077 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
 > 「アレンビー!? レインまさか……」
-“Allenby?! Rain, you don’t mean...”
+“Allenby?! Rain, don’t tell me you...”
 
 @43078 Rain · レイン
 # 审校：全局：弯撇号／弯引号
@@ -426,7 +426,7 @@ Without a pilot, without the core, the Devil Gundam can never fully revive!”
 # 审校：全局：弯撇号／弯引号
 > 「何度も苦しめられたけど……
 >  ドモン、これで終わりにするんだ!」
-“You’ve made us suffer again and again, but... Domon, let’s end this now!”
+“It’s made us suffer again and again, but... Domon, let’s end this now!”
 
 @43096 Selain · セレイン（按段落 3DD2）
 > 「デビルガンダムか……化け物め。
@@ -481,10 +481,10 @@ Ready, Domon?”
 # 审校：全局：弯撇号／弯引号
 > 「むっ!? あやつ、
 >  やはり、ワシのにらんだ通りか……
-“Hm?! So that one is... just as I suspected...
+“Hmm?! So I was right about that one after all...
 ---
 >  おのれ、今度は邪魔をさせん!」
-Curse you, I will not let you interfere this time!”
+Curse you, I won’t let you interfere this time!”
 
 @43106 Domon · ドモン
 > 「東方不敗……!」
@@ -495,11 +495,11 @@ Curse you, I will not let you interfere this time!”
 # 检查提示：未用必用译名：デビルガンダム→Dark Gundam
 > 「見ろドモン! デビルガンダムのコアたる
 >  キョウジは、もはや死にかけよ。お前が
-“Look, Domon! Kyoji, the core of the Devil Gundam, is already near death. This is the price of
+“Look, Domon! Kyoji, the core of the Devil Gundam, is already at death’s door. This is
 ---
 >  倒した代償がこれだ! さしもの
 >  デビルガンダムも、パイロットがこれでは
-your victory! With its pilot in this state, even the Devil Gundam is
+the price of your victory! Even the mighty Devil Gundam, with its pilot in this state, is
 ---
 >  鉄くず同然!
 >  ドモンよ、貴様が新たなコアとなって
@@ -612,7 +612,7 @@ go mad, and it became that terrifying Devil Gundam.”
 @43119 Duo · デュオ
 > 「なんだって!? じゃあ、あんたが
 >  デビルガンダムを奪ったってのは……」
-“What?! Then the story that you stole the Devil Gundam was...”
+“What?! Then that story about you stealing the Devil Gundam was...”
 
 @43120 Schwarz · シュバルツ
 > 「でっちあげだ。だまされたのだ、カーンズに
@@ -636,22 +636,22 @@ I was desperately chasing my brother...”
 # 检查提示：未用必用译名：デビルガンダム→Dark Gundam
 > 「根が素直なお前は、ガンダムに
 >  乗せられ、キョウジを追ってくるに
-“Honest at heart as you are, you were certain to be put in a Gundam and sent chasing
+“Honest as you are, I knew they’d put you in a Gundam and send you
 ---
 >  違いない。そう思った。だが相手は
 >  強大で、ムゲ帝国軍もいた
-after Kyoji. Or so I believed. But the enemy was powerful, and the Muge Empire’s
+after Kyoji. That’s what I thought. But the enemy was powerful, and the Muge
 ---
 >  お前が無茶をするのは目に見えて
 >  いた。そこでデビルガンダムに
-forces were there too. It was plain you would do something reckless. So Kyoji,
+Empire’s forces were there too. It was obvious you’d do something reckless. So
 ---
 >  取り込まれたキョウジは、うすれていく
 >  意識の中で私をつくりあげ、
-taken into the Devil Gundam, created me as his consciousness faded,
+Kyoji, swallowed by the Devil Gundam, created me with the last of his fading consciousness,
 ---
 >  お前を守らせようとしたのだ」
-so that I might protect you.”
+so that I could protect you.”
 
 @43123 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
@@ -700,7 +700,7 @@ hold out a little longer, body!”
 
 @43130 Schwarz · シュバルツ
 > 「黙ってみていろ!!」
-“Just shut up and watch!!”
+“Be silent and watch!!”
 
 @43131 Schwarz · シュバルツ
 > 「うおおぉぉぉっ!!」
@@ -738,10 +738,10 @@ hold out a little longer, body!”
 # 检查提示：未用必用译名：デビルガンダム→Dark Gundam
 > 「早く! 私の体ごとコックピットを
 >  吹き飛ばすんだ! デビルガンダムを
-“Hurry! Blow the cockpit away, my body and all! To stop the Devil Gundam,
+“Hurry! Blow the cockpit apart, my body and all! The only way to stop the Devil
 ---
 >  とめるには、キョウジをうつしかない!」
-you have to shoot Kyoji!”
+Gundam is to shoot Kyoji!”
 
 @43139 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
@@ -785,7 +785,7 @@ Please, Domon, deal the Devil Gundam its final blow!!”
 # 审校：全局：弯撇号／弯引号
 > 「よせドモォォンッ! それなくして地球
 >  の、地球の未来はぁぁぁぁぁ!!」
-“Stop it, Domooooon! Without that, Earth’s... Earth’s future will beeee!!”
+“Stop it, Domooooon! Without that, the Earth’s... the Earth’s future is...!!”
 
 @43145 Domon · ドモン
 > 「……兄さん……」
@@ -802,7 +802,7 @@ Please, Domon, deal the Devil Gundam its final blow!!”
 
 @43148 Domon · ドモン
 > 「く……にぃぃぃぃさぁぁぁぁぁぁぁん!!」
-“Ngh... Brooooothaaaaaa!!”
+“Ngh... Brotherrrrrr!!”
 
 @43149 Wong · ウォン
 # 审校：全局：弯撇号／弯引号
@@ -815,11 +815,11 @@ Please, Domon, deal the Devil Gundam its final blow!!”
 # 检查提示：未用必用译名：デビルガンダム→Dark Gundam
 > 「ああ……ワシの……ワシのデビルガンダム
 >  が……許さん、許さんぞ、ドモン!
-“Ahh... My... my Devil Gundam... You’ll pay for this, Domon, you’ll pay!
+“Ahh... My... my Devil Gundam... You will pay for this, Domon, you will pay!
 ---
 >  貴様は自分が何をしたか、
 >  わかっておるのかぁ!!」
-Do you even understand what you’ve done?!”
+Do you even understand what you have done?!”
 
 @43151 Domon · ドモン
 > 「黙れ!! マスターアジア、
@@ -843,7 +843,7 @@ for yourself!!”
 @43154 Master · マスター
 > 「ワシは奴を利用しただけよ。すべては
 >  デビルガンダムのため」
-“I merely used him. Everything was for the Devil Gundam.”
+“I merely used him. All of it was for the Devil Gundam.”
 
 @43155 Domon · ドモン
 > 「ならばなぜデビルガンダムが必要だ!?」
@@ -959,16 +959,16 @@ go mad, and it became that terrifying Devil Gundam.”
 @43171 Duo · デュオ
 > 「なんだって!? じゃあ、あんたが
 >  デビルガンダムを奪ったってのは……」
-“What?! Then that stuff about you stealing the Devil Gundam was...”
+“What?! Then that story about you stealing the Devil Gundam was...”
 
 @43172 Schwarz · シュバルツ
 > 「でっちあげだ。だまされたのだ、カーンズに
 >  奴はオペレーション・メテオの6つめの
-“A fabrication. I was deceived by Quinze. He tried to use the Ultimate Gundam as
+“A frame-up. I was deceived by Quinze. He meant to use the Ultimate Gundam
 ---
 >  ガンダムとして、アルティメットガンダムを
 >  使おうとしたのだ」
-the sixth Gundam of Operation Meteor.”
+as the sixth Gundam of Operation Meteor.”
 
 @43173 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
@@ -984,19 +984,19 @@ I was desperately chasing my brother...”
 # 检查提示：未用必用译名：デビルガンダム→Dark Gundam
 > 「根が素直なお前は、ガンダムに
 >  乗せられ、キョウジを追ってくるに
-“Honest at heart as you are, you were certain to be put in a Gundam and sent chasing after
+“Honest as you are, I knew they’d put you in a Gundam and send you chasing
 ---
 >  違いない。そう思った。だが相手は
 >  強大で、帝国軍もいた。お前が
-Kyoji. Or so I believed. But the enemy was powerful, and the Imperial forces were there too. It was
+after Kyoji. That’s what I thought. But the enemy was powerful, and the Imperial army
 ---
 >  無茶をするのは目に見えていた。
 >  そこでデビルガンダムに取り込まれた
-plain you would do something reckless. So Kyoji, swallowed by the Devil Gundam,
+was there too. It was obvious you’d do something reckless. So Kyoji, swallowed by the
 ---
 >  キョウジは、うすれていく意識の中で
 >  私をつくりあげ、お前を
-created me as his consciousness faded, so that I might
+Devil Gundam, used the last of his fading consciousness to create me, so that I might
 ---
 >  守らせようとしたのだ」
 protect you.”
@@ -1048,7 +1048,7 @@ You still have a long road ahead... Don’t lose, Domon...”
 @43181 Domon · ドモン
 > 「兄さん!? くっ……
 >  キョウジ兄さぁぁぁぁぁんっ!!」
-“Brother?! Ngh... Kyoji, brooooothaaaaaa!!”
+“Brother?! Ngh... Kyoji! Brotherrrrrr!!”
 
 @43182 Rain · レイン
 > 「……ドモン、あのね」
@@ -1083,11 +1083,11 @@ You still have a long road ahead... Don’t lose, Domon...”
 # 检查提示：未用必用译名：デビルガンダム→Dark Gundam
 > 「ああ……ワシの……ワシのデビルガンダム
 >  が……許さん、許さんぞ、ドモン!
-“Ahh... my... my Devil Gundam... You’ll pay for this, Domon, you’ll pay!
+“Ahh... my... my Devil Gundam... You will pay for this, Domon, you will pay!
 ---
 >  貴様は自分たちが何をしたか、
 >  わかっておるのかぁ!!」
-Do you even understand what you’ve done?!”
+Do you even understand what you have all done?!”
 
 @43189 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
@@ -1113,7 +1113,7 @@ for yourself!!”
 @43192 Master · マスター
 > 「ワシは奴を利用しただけよ。すべては
 >  デビルガンダムのため」
-“I merely used him. Everything was for the Devil Gundam.”
+“I merely used him. All of it was for the Devil Gundam.”
 
 @43193 Domon · ドモン
 > 「ならばなぜデビルガンダムが必要だ!?」
@@ -1210,13 +1210,13 @@ I realized it the moment I encountered the Devil Gundam!”
 @43203 Master · マスター
 > 「ならば、貴様の拳をもって
 >  このワシを止めてみせぃ!!」
-“Then try and stop me with those fists of yours!!”
+“Then try and stop me with your fists!!”
 
 @43204 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
 > 「くっ……東方不敗の拳から
 >  深い悲しみが伝わってきた……?
-“Ngh... Master Asia’s fists are filled with deep sorrow...?
+“Ngh... I felt a deep sorrow coming through Master Asia’s fists...?
 ---
 >  なぜだ!?」
 Why?!”
@@ -1247,7 +1247,7 @@ King of Hearts...”
 # 审校：Master 的 voice 要求无缩写，将 really 改为 truly 以贴合其古风口吻。
 > 「フ、ククククッ、まったくこの……
 >  ばか弟子が……だが……見事よな」
-“Heh, heh heh heh... what a foolish pupil you are... but... splendidly done.”
+“Hmph, heh heh heh, you truly are... a foolish pupil... but... splendidly done.”
 
 @43210 Domon · ドモン
 > 「……師匠……?」
@@ -1265,7 +1265,7 @@ King of Hearts...”
 
 @43213 Master · マスター
 > 「ば、ばかな……このワシが……!?」
-“I-impossible... me...?!”
+“I-impossible... me, of all people...?!”
 
 @43214 Domon · ドモン
 > 「……東方不敗……あんたはいったい
@@ -1288,10 +1288,10 @@ was supposed to become a god ruling the universe...”
 # 检查提示：未用必用译名：ウォン・ユンファ→Wong Yun-Fat
 > 「ウォン・ユンファ、財団の幹部が
 >  何を企んだか知らぬが、すべて
-“Wong Yun-Fat, I don’t know what a Foundation executive like you was scheming, but it’s all
+“Wong Yun-Fat, I don’t know what a Foundation executive like you was scheming,
 ---
 >  終わったようだな」
-over now.”
+but it looks like it’s all over now.”
 
 @43217 Wong · ウォン
 # 审校：英文 hegemony 生硬
@@ -1317,10 +1317,10 @@ over now.”
 # 审校：全局：弯撇号／弯引号
 > 「ククククククッ、ただのウォンではない。
 >  今の私は、DG細胞の力を得た
-“Heh heh heh heh heh, I’m no mere Wong. I am now Great Wong,
+“Heh heh heh heh heh, I am no mere Wong. Now I am Great Wong,
 ---
 >  グレート・ウォンだ!!」
-granted the power of the DG cells!!”
+empowered by the DG Cells!!”
 
 @43222 Domon · ドモン
 # 审校：英文 yourself 位置不通
@@ -1382,7 +1382,7 @@ I’ll dispose of you lot, and then I’ll go wipe out those aliens.”
 # 审校：全局：弯撇号／弯引号
 > 「ばかな!? そんなはずはない……
 >  そんなはずはぁぁぁぁっ!!」
-“Impossible?! That can’t be... that can’t beeeee!!”
+“Impossible?! That can’t be... this can’t be happening!!”
 
 @43232 Allenby · アレンビー
 > 「……ドモン……あ……りがと……」
@@ -1402,16 +1402,16 @@ I’ll dispose of you lot, and then I’ll go wipe out those aliens.”
 # 审校：全局：弯撇号／弯引号
 > 「ばかな!? そんなはずはない……
 >  そんなはずはぁぁぁぁっ!!」
-“Impossible?! That can’t be... that can’t beeeee!!”
+“Impossible?! That can’t be... this can’t be happening!!”
 
 @43236 Wong · ウォン
 > 「クククククッ、さぁお行きなさい。
 >  私のかわいいデビル・アレンビーよ!」
-“Heh heh heh heh, now go, my dear Devil Allenby!”
+“Hehehehehe, now go. Go, my dear Devil Allenby!”
 
 @43237 Allenby · アレンビー
 > 「……うおおぉぉぉぉっ!!」
-“...Uwooooooooh!!”
+“...Uwoooooooh!!”
 
 @43238 Domon · ドモン
 > 「アレンビー? アレンビーなのか!?
@@ -1424,11 +1424,11 @@ Answer me, Allenby!!”
 @43239 Rain · レイン
 # 审校：全局：弯撇号／弯引号
 > 「そんな……まさか、DG細胞……?」
-“No... don’t tell me... the DG cells...?”
+“No... it can’t be the DG Cells...?”
 
 @43240 Wong · ウォン
 > 「フフフフッ、さあ、やってしまいたまえ!」
-“Heh heh heh, now, finish them off!”
+“Hehehehe, now, finish them off!”
 
 @43241 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
@@ -1445,7 +1445,7 @@ Answer me, Allenby!!”
 # 审校：全局：弯撇号／弯引号
 > 「ウソでしょう、アレンビー、
 >  あなたまでDG細胞に……」
-“This can’t be... Allenby, the DG cells got you too...”
+“No, Allenby... not you too, taken by the DG Cells...”
 
 @43244 Domon · ドモン
 > 「アレンビィィーッ!!」
@@ -1478,10 +1478,10 @@ core. That is all there is to it.”
 @43249 Master · マスター
 > 「なぁ、ドモンよ……
 >  お前の拳が語っておったわ
-“Domon... your fists spoke to me.
+“You know, Domon... your fists spoke to me.
 ---
 >  人は、そう捨てたものでもないとな」
-They told me people are not so beyond saving after all.”
+They said humanity is not beyond saving after all.”
 
 @43250 Domon · ドモン
 > 「東方不敗……」
@@ -1529,7 +1529,7 @@ But you... right to the end, you were thinking of me...”
 ---
 >  一片たりともDG細胞に
 >  おかされてはおらぬ」
-shred of my body has been tainted by the DG cells.”
+shred of my body has been tainted by the DG Cells.”
 
 @43256 Domon · ドモン
 > 「わかっていた……わかっていたのに……」
@@ -1551,7 +1551,7 @@ a Gundam Fighter, none of this, none of this would have happened...”
 @43259 Master · マスター
 > 「何を泣く……見よドモン、
 >  あの朝日を。美しいなぁ……」
-“Why do you weep... Look, Domon. Look at that sunrise. How beautiful...”
+“Why do you weep...? Look at that sunrise, Domon. How beautiful...”
 
 @43260 Domon · ドモン
 > 「はい、とても美しゅうございます!」
@@ -1639,11 +1639,11 @@ an excuse.”
 @43275 Domon · ドモン
 > 「俺が、俺があんたと、はりあうことばか
 >  り考えて、あんたの話を聞こうとも
-“Because I... because all I could think about was competing with you, I never even tried to hear
+“It’s because I... because all I ever thought about was competing with you, and I never even tried to
 ---
 >  しなかったから……。なのに、あんたは
 >  最後まで俺のことを……」
-you out... But you... right to the end, you were thinking of me...”
+listen... And still, you cared about me to the very end...”
 
 @43276 Master · マスター
 > 「何をいう……しょせんワシは大罪人
@@ -1652,7 +1652,7 @@ you out... But you... right to the end, you were thinking of me...”
 ---
 >  一片たりともDG細胞に
 >  おかされてはおらぬ」
-shred of my body has been tainted by the DG cells.”
+shred of my body has been tainted by the DG Cells.”
 
 @43277 Domon · ドモン
 > 「わかっていた……わかっていたのに……」
@@ -1674,7 +1674,7 @@ a Gundam Fighter, none of this, none of this would have happened...”
 @43280 Master · マスター
 > 「何を泣く……見よドモン、
 >  あの朝日を。美しいなぁ……」
-“Why do you weep... Look, Domon. Look at that sunrise. How beautiful...”
+“Why do you weep...? Look at that sunrise, Domon. How beautiful...”
 
 @43281 Domon · ドモン
 > 「はい、とても美しゅうございます!」
@@ -1743,7 +1743,7 @@ a Gundam Fighter, none of this, none of this would have happened...”
 # 审校：全局：弯撇号／弯引号
 > 「あの姉さんかい? DG細胞ってのに
 >  やられてたんじゃなかったのか?」
-“The gal? Didn’t those DG cell things get her?”
+“That girl? I thought those DG Cell things got her.”
 
 @43295 Rain · レイン
 # 审校：全局：弯撇号／弯引号
@@ -1849,7 +1849,7 @@ but nothing’s finished yet, you hear?”
 @43313 Duo · デュオ
 > (つってもなぁ、表情がうつろなんだよ
 >  なぁ……)
-(Still, his face is totally blank...)
+(He says that, but he looks totally out of it...)
 
 @43314 Rain · レイン
 > 「ドモン……」
@@ -1859,7 +1859,7 @@ but nothing’s finished yet, you hear?”
 # 审校：全局：弯撇号／弯引号
 > 「気がぬけているだけだろう。栄養剤
 >  でも、うっておいてやれ。それで十分だ」
-“He’s just worn out. Give him a nutrient shot. That’ll be enough.”
+“The tension’s gone out of him, that’s all. Give him a nutrient shot. That’ll be enough.”
 
 @43316 Rain · レイン
 # 审校：全局：弯撇号／弯引号

@@ -107,7 +107,7 @@ know that!”
 # 审校：全局：弯撇号／弯引号
 > 「ほほほほほ! ムダなことじゃ。
 >  ミケーネの幹部……」
-“Ho ho ho ho ho! Struggling is futile. A Mycenae executive...”
+“Ho ho ho ho ho! Struggling is futile. A Mycenae officer...”
 
 @38771 Marquis Janus · ヤヌス侯爵
 > 「ヤヌス侯爵とは、わらわのことぞ!」
@@ -149,7 +149,7 @@ found safe.”
 # 审校：全局：弯撇号／弯引号
 > 「まだ艦内にいるはずよ。急いで
 >  探しましょ」
-“She’s got to be somewhere on the ship. Let’s find her, fast.”
+“She should still be aboard. Let’s hurry and find her.”
 
 @38778 Ark · アーク（按段落 3DD1）
 > 「いたな…………
@@ -224,7 +224,7 @@ in the hangar.”
 
 @38788 Marquis Janus · ヤヌス侯爵
 > 「む? ええい、時間をかけすぎたか」
-“Hm? Tch, did I take too long?”
+“Hm? Tch, I’ve taken too long.”
 
 @38789 Ark · アーク（按段落 3DD1）
 # 审校：全局：弯撇号／弯引号
@@ -293,7 +293,7 @@ LERAAAAAA!!”
 
 @38801 Rain · レイン
 > 「いたわ、みんな、こっちよ!!」
-“There you are! Everyone, over here!!”
+“Found them! Everyone, over here!!”
 
 @38802 Marquis Janus · ヤヌス侯爵
 # 审校：全局：弯撇号／弯引号
@@ -467,7 +467,7 @@ Lera?!”
 # 审校：同 38785
 > 「このヤヌス侯爵にそんなものは効かぬ
 >  お前こそ動くでない
-“Toys like that have no effect on Marquis Janus. It is you who should not move.
+“Toys like that do nothing to Marquis Janus. It is you who should not move.
 ---
 >  この小娘の細首など、ひねるのは
 >  簡単ぞ!」
@@ -540,7 +540,7 @@ let you live. I do not need two hostages, after all.”
 # 审校：Lera 的粗口口吻应更直接，将“Damn you”改为“Damn it”更贴合她喊停对方的语气。
 > 「くそっ、やめろ!
 >  やめろ、この化け物!!」
-“Damn it, stop! Stop it, you monster!!”
+“Damn you, stop it! Stop it, you monster!!”
 
 @38843 Marquis Janus · ヤヌス侯爵
 > 「ええい、あばれるでない!」
@@ -548,7 +548,7 @@ let you live. I do not need two hostages, after all.”
 
 @38844 Lera · レラ
 > 「うっ……このぉっ!!」
-“Ugh... you bastard!!”
+“Ngh... you bastard!!”
 
 @38845 Marquis Janus · ヤヌス侯爵
 # 审校：原文“邪魔をするなというておるに”是“我说了别妨碍我”，初稿“stop interfering”可接受，但改为更贴近原文的“not to interfere”。
@@ -580,10 +580,10 @@ Lera?!”
 # 审校：统一侯爵语气，将“I'll”改为“I shall”，并调整第二页表达。
 > 「ええい、もはや作戦の続行はムリか
 >  仕掛け終わった爆弾だけでも
-“Tch, the operation is ruined. At least I shall set off the bombs
+“Tch, the plan is ruined. I shall at least set off
 ---
 >  爆発させてくれるわ!」
-I have already planted!”
+the bombs I have already planted!”
 
 @38850 Rain · レイン
 > 「みんなは敵を追って!」
@@ -621,7 +621,7 @@ I have already planted!”
 # 审校：全局：弯撇号／弯引号
 > 「だめよ{HeroNick}! 下手に動かし
 >  ちゃだめ!
-“No, {HeroNick}! Don’t try to move her!
+“Don’t, {HeroNick}! Don’t try to move her!
 ---
 >  ………………
 ...
@@ -830,7 +830,7 @@ locked up inside the base.”
 
 @38890 Marquis Janus · ヤヌス侯爵
 > 「ヤヌス侯爵とは、わらわのことぞ!!」
-“Marquis Janus is none other than me!!”
+“Marquis Janus is none other than I!!”
 
 @38891 Rain · レイン
 # 审校：全局：弯撇号／弯引号
@@ -908,7 +908,7 @@ must be the infiltrator.”
 
 @38904 Marquis Janus · ヤヌス侯爵
 > 「ヤヌス侯爵とは、わらわのことぞ!!」
-“Marquis Janus is none other than me!!”
+“Marquis Janus is none other than I!!”
 
 @38905 Rain · レイン
 # 审校：全局：弯撇号／弯引号
@@ -988,7 +988,7 @@ found inside the base. We already know you’re the enemy!!”
 
 @38918 Marquis Janus · ヤヌス侯爵
 > 「ヤヌス侯爵とは、わらわのことぞ!!」
-“Marquis Janus is none other than me!!”
+“Marquis Janus is none other than I!!”
 
 @38919 Rain · レイン
 # 审校：全局：弯撇号／弯引号
@@ -1067,7 +1067,7 @@ inside the base.”
 
 @38932 Marquis Janus · ヤヌス侯爵
 > 「ヤヌス侯爵とは、わらわのことぞ!!」
-“Marquis Janus is none other than me!!”
+“Marquis Janus is none other than I!!”
 
 @38933 Rain · レイン
 # 审校：全局：弯撇号／弯引号
@@ -1343,21 +1343,21 @@ go home empty-handed.”
 @38983 Avie-Lu · アヴィ＝ルー
 > 「すごいネ……感じるヨ、お前たちの
 >  力を」
-“Amazing... I can feel it. Your power.”
+“Amazing... I can feel it... your power.”
 
 @38984 Amuro · アムロ
 > 「くっ……なんだ、この強烈な
 >  プレッシャーは!?」
-“Ngh... what is this intense pressure?!”
+“Ngh... What is this intense pressure?!”
 
 @38985 Quattro · クワトロ
 > 「むぅ…………」
-“Hmm...”
+“Mmm...”
 
 @38986 Kamille · カミーユ
 > 「……間違いない……こいつは……
 >  こいつは危険な奴だ……」
-“...No doubt about it... this one... this one is dangerous...”
+“...No doubt about it... This one... this one is dangerous...”
 
 @38987 Bright · ブライト
 > 「敵……なのか……?」
@@ -1382,19 +1382,19 @@ Whose soldier are you?!”
 # 审校：全局：弯撇号／弯引号
 > 「なんだと!? グゥゥッ……なんて
 >  威圧感だ。ただ者ではない
-“What?! Guuuh... what overwhelming pressure. You’re no ordinary foe.
+“What?! Guhh... What overwhelming pressure. You’re no ordinary
 ---
 >  貴様ぁ、いったい何者だ!?」
-You bastard, who the hell are you?!”
+foe... just who are you?!”
 
 @38991 Manami · マナミ（按段落 3DD4）
 > 「な……なんなの、あれは!?」
-“Wh-what in the world is that?!”
+“Wh... what in the world is that?!”
 
 @38992 Lawrence · ローレンス
 > 「お嬢様、スキャンとデータ照合
 >  終了しました」
-“My lady, the scan and data comparison are complete.”
+“My lady, scanning and data comparison are complete.”
 
 @38993 Manami · マナミ（按段落 3DD4）
 # 审校：全局：弯撇号／弯引号
@@ -1447,7 +1447,7 @@ Return to the ship.”
 
 @39000 Bright · ブライト
 > 「な……なんだと!?」
-“Wh-what did you say?!”
+“Wh-what?!”
 
 @39001 Avie-Lu · アヴィ＝ルー
 # 审校：按人设修正语气／称呼（2026-11-01，docs/script/original-characters.md）
@@ -1461,7 +1461,7 @@ Return to the ship.”
 @39003 Eiji · エイジ
 # 审校：全局：弯撇号／弯引号
 > 「そんなばかな!?」
-“How can that be?!”
+“That’s impossible!”
 
 @39004 Avie-Lu · アヴィ＝ルー
 # 审校：nothin' like this 意思反了
@@ -1477,18 +1477,18 @@ C’mon, show me. More, more. Or else you’ll all die, y’know?!”
 @39005 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
 > 「バカな……そんなことが……」
-“Impossible... that can’t be...”
+“Impossible... That can’t be...”
 
 @39006 Koji · 甲児
 # 审校：原文“こんな奴”未明确性别，アヴィ＝ルー性别未核实，初稿 a guy 可能误指，改为 someone 更稳妥。
 > 「くっ……こんな奴といったいどう戦えば
 >  いいんだよ!?」
-“Ngh... just how are we supposed to fight someone like this?!”
+“Ngh... Just how are we supposed to fight something like this?!”
 
 @39007 Avie-Lu · アヴィ＝ルー
 # 审校：全局：弯撇号／弯引号
 > 「サァ、どうしたのサ?」
-“C’mon, what’s the matter?”
+“Come on, what’s the matter?”
 
 @39008 Ryoma · リョウ
 > 「……ハヤト、ムサシ。ゲッターはまだ
@@ -1498,12 +1498,12 @@ C’mon, show me. More, more. Or else you’ll all die, y’know?!”
 @39009 Musashi · ムサシ
 > 「ああ……だがリョウ、いったいどうする
 >  つもりなんだ?」
-“Yeah... but Ryoma, just what are you planning to do?”
+“Yeah... But Ryoma, just what are you planning to do?”
 
 @39010 Hayato · ハヤト
 # 审校：全局：弯撇号／弯引号
 > 「リョウ……お前まさか!」
-“Ryoma... you’re not thinking of...!”
+“Ryoma... You can’t mean...!”
 
 @39011 Ryoma · リョウ
 # 审校：全局：弯撇号／弯引号
@@ -1523,13 +1523,13 @@ Getter and all!”
 # 审校：全局：弯撇号／弯引号
 > 「しかしもう他には方法がない!
 >  大丈夫、ちゃんと脱出しますって」
-“But there’s no other way! Don’t worry, we’ll bail out in time, I promise.”
+“But there’s no other way! Don’t worry, we’ll eject, I promise.”
 
 @39014 Hayato · ハヤト
 # 审校：全局：弯撇号／弯引号
 > 「了解だ、リョウ。やってみる価値は
 >  ある。いいなムサシ」
-“Understood, Ryoma. It’s worth a try. Right, Musashi?”
+“Understood, Ryoma. It’s worth a try. All right, Musashi?”
 
 @39015 Musashi · ムサシ
 # 审校：全局：弯撇号／弯引号
@@ -1545,7 +1545,7 @@ Getter and all!”
 # 审校：全局：弯撇号／弯引号
 # 审校：按人设修正语气／称呼（2026-11-01，docs/script/original-characters.md）
 > 「ククククッ、何をするつもりだイ?」
-“Heh heh heh heh, what’re you planning to do?”
+“Heh heh heh, just what are you planning to do?”
 
 @39018 Ryoma · リョウ
 > 「いまだ、脱出するぞ!」
@@ -1553,7 +1553,7 @@ Getter and all!”
 
 @39019 Hayato · ハヤト
 > 「よし!」
-“Got it!”
+“Right!”
 
 @39020 Musashi · ムサシ
 # 审校：全局：弯撇号／弯引号
@@ -1575,7 +1575,7 @@ Getter and all!”
 # 审校：It can't be helped 日语腔
 > 「なんだって!? しかたがない。ムサシ、
 >  もういい、早く回避しろ!!」
-“What?! No choice, then. Musashi, forget it, get out of there!!”
+“What?! There’s no choice. Musashi, forget it, get clear, now!!”
 
 @39024 Musashi · ムサシ
 # 审校：it's more certain 生硬
@@ -1600,7 +1600,7 @@ somebody’s gotta be at the controls anyway.”
 
 @39028 Avie-Lu · アヴィ＝ルー
 > 「まさかッ!?」
-“No way?!”
+“Impossible!”
 
 @39029 Avie-Lu · アヴィ＝ルー
 > (ムゲゾルバドス帝国と……
@@ -1613,13 +1613,13 @@ not bad... Earthlings, huh, interesting...)
 
 @39030 Bright · ブライト
 > 「なんだ! いったいどうなった!?」
-“What?! What in the world happened?!”
+“What?! What happened?!”
 
 @39031 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
 > 「……あの敵は復活してこないが……
 >  ゲッターが……」
-“...That enemy isn’t regenerating, but... the Getter...”
+“...That enemy isn’t coming back... but the Getter...”
 
 @39032 Sayaka · さやか
 # 审校：全局：弯撇号／弯引号
@@ -1634,7 +1634,7 @@ not bad... Earthlings, huh, interesting...)
 
 @39034 Ryoma · リョウ
 > 「ク……ムサシィィィィィィィィーッッ!!!」
-“Kgh... MUSASHIIIIIIIIII!!!”
+“Ngh... MUSASHIIIIIIIIII!!!”
 
 @39035 Rain · レイン
 > 「…………」
@@ -1924,7 +1924,7 @@ Ngh...”
 @39080 Shinobu · 忍
 > 「……ムサシの奴、つまんねぇこと
 >  しやがってよ」
-“...That idiot Musashi, pulling a stupid stunt like that.”
+“...That Musashi, pulling a stupid stunt like that.”
 
 @39081 Masato · 雅人
 # 审校：全局：弯撇号／弯引号
@@ -1939,7 +1939,7 @@ him, didn’t we?”
 # 审校：全局：弯撇号／弯引号
 > 「やめな、雅人。忍がいってんのは
 >  そんなことじゃないさ」
-“Stop it, Masato. That’s not what Shinobu means.”
+“Cut it out, Masato. That’s not what Shinobu means.”
 
 @39083 Shinobu · 忍
 > 「チッ」
@@ -2130,10 +2130,10 @@ plant in the colonies. What on earth has gotten into you?”
 @39109 Lady · レディ
 > 「MDは万が一、帝国軍との戦い
 >  が長引いた場合、地球の
-“If the war with the Imperial forces drags on, the MDs will be useful
+“Should the worst happen and the war with the Imperial forces drag on,
 ---
 >  戦力として有用です」
-as fighting strength for Earth.”
+the MDs will be useful as fighting strength for Earth.”
 
 @39110 Treize · トレーズ
 > 「ジャミトフやデルマイユは、別のことを
@@ -2150,7 +2150,7 @@ as fighting strength for Earth.”
 # 审校：全局：弯撇号／弯引号
 > 「……なるほど、すべて承知の上と
 >  いうことか。わかった、レディ
-“...I see. So you knew all along. Very well, Lady.
+“...I see. So you’re doing this with your eyes open. Very well, Lady.
 ---
 >  宇宙のことは君にまかせてある。
 >  好きにするといい」
@@ -2436,7 +2436,7 @@ That seems to be the best path.”
 # 审校：全局：弯撇号／弯引号
 > 「チャムもそんなにイヤそうな顔しないで。
 >  もうしばらくあたしたちに力を
-“Don’t look so unhappy, Chum. Lend us your strength a little longer.
+“Don’t look so unhappy, Chum. Lend us your strength a while longer.
 ---
 >  貸してちょうだい。ね?」
 Okay?”
@@ -2489,7 +2489,7 @@ lets me return to Byston Well, then I’ll do it. Is that good enough for you?�
 # 审校：全局：弯撇号／弯引号
 > 「自分の部屋ん中に閉じ
 >  こもってますよ。まったく」
-“He’s shut himself up in his room. Honestly.”
+“Locked away alone in that room. Honestly.”
 
 @39164 Roux · ルー
 # 审校：全局：弯撇号／弯引号
@@ -2504,7 +2504,7 @@ lets me return to Byston Well, then I’ll do it. Is that good enough for you?�
 ---
 >  そんなことでつぶれちまってたら……
 >  戦い抜くことなんか、できやしない」
-If he falls apart over something like this... he’ll never make it through the fight.”
+Anyone who falls apart over something like this... will never make it through the fight.”
 
 @39166 Roux · ルー
 # 审校：全局：弯撇号／弯引号
@@ -2532,17 +2532,17 @@ grieve, can you?”
 
 @39170 Show · ショウ
 > 「俺たちで様子をみてこようか?」
-“Should we go check on him?”
+“Should we go see how things are?”
 
 @39171 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
 > 「いや、今はやめておいた方がいい。
 >  あとで俺とクワトロ特尉で
-“No, it’s better to leave them alone for now. Later, Special Lieutenant Quattro and I will
+“No, it’s better to leave him alone for now. Later, Special Lieutenant Quattro and I will
 ---
 >  話をしておくよ。大丈夫だ。
 >  彼はそれほど弱くはないさ」
-talk to them. They’ll be fine. They’re not that weak.”
+talk to him. He’ll be fine. He’s not that weak.”
 
 @39172 Kamille · カミーユ
 # 审校：全局：弯撇号／弯引号
@@ -2691,7 +2691,7 @@ despite a pacifist father. ...Noin.”
 
 @39194 Zechs · ゼクス
 > 「すまん」
-“Sorry.”
+“Thank you.”
 
 @39195 Treize · トレーズ
 # 审校：全局：弯撇号／弯引号
@@ -2740,11 +2740,11 @@ wholehearted supporters of the Foundation’s course either.”
 @39200 Zechs · ゼクス
 > 「トレーズ。{HeroMech}は帝国
 >  に対するレジスタンスとして
-“Treize. {HeroMech} are the ones who have fought desperately as a
+“Treize. The {HeroMech} fought desperately as a resistance
 ---
 >  死に物狂いで戦ってきた者たちだ
 >  OZの中にあって、戦いの中に
-resistance against the Empire. Here in OZ, I brought my own selfish
+against the Empire. Here in OZ, I brought my own selfish
 ---
 >  勝手な美意識を持ちこんでいた
 >  私は、彼らとともにある資格はない

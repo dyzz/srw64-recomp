@@ -345,7 +345,7 @@ Launch interceptors at once! Recall the group that went into town!”
 # 审校：全局：弯撇号／弯引号
 > 「そいつが黒幕か!? てめぇ、エリカや
 >  ここの人たちに、いったい何を
-“So he’s the one behind this?! What the hell did you do to Erika
+“So that’s who’s behind this?! What the hell did you do to Erika
 ---
 >  しやがったんだ!?」
 and the people here?!”
@@ -899,7 +899,7 @@ For the same reason, there’s no guarantee she won’t help the enemy again.”
 # 审校：全局：弯撇号／弯引号
 > 「俺は構わないと思うぜ。向こうを
 >  裏切ってまで俺たちを助けて
-“I don’t mind. She betrayed them to help us,
+“Fine by me. She betrayed them to help us,
 ---
 >  くれたんだろ? それに人手不足
 >  だってのは、あんたらがいってることだぜ」
@@ -989,7 +989,7 @@ but we can’t take her with us. I’d like you to accept that.”
 # 审校：全局：弯撇号／弯引号
 > 「あたしは構わないと思うわ。
 >  現に彼女は、あたしたちを助けて
-“I don’t mind. She did help us, after all,
+“I don’t see a problem. She did help us, after all,
 ---
 >  くれたわけだし、なんといっても許せない
 >  のは、そんなことをさせた連中だもの」
@@ -1125,7 +1125,7 @@ another attack and keeping a close watch on the area, but...”
 “I just got word from Alan. The Empire has started a large-scale
 ---
 >  始めたんだ」
-operation to wipe out the resistance.”
+operation to wipe out the Resistance.”
 
 @21322 Bright · ブライト
 > 「なんだって!? それで、状況は?」
@@ -1186,7 +1186,7 @@ Captain, what about the Liberation Front?!”
 # 审校：全局：弯撇号／弯引号
 > 「帝国のレジスタンス壊滅作戦
 >  だ。解放戦線もカラバも
-“The Empire launched an operation to crush the resistance. The Liberation Front, Karaba,
+“The Empire launched an operation to crush the Resistance. The Liberation Front, Karaba,
 ---
 >  各地の組織も壊滅的な
 >  打撃を受けた」
@@ -1240,21 +1240,21 @@ if we run into the enemy again.”
 
 @21338 Quatre · カトル
 > 「なんとか連絡はついたよ」
-“I managed to reach them.”
+“I managed to get in touch with them.”
 
 @21339 Bright · ブライト
 > 「あてになるのか? その、マグアナック隊
 >  というのは」
-“Can we count on them? This... Maganac Corps?”
+“Can we count on them? This Maganac Corps, I mean.”
 
 @21340 Quatre · カトル
 > 「はい。彼らの基地は町の地下に
 >  あって発見されずに済んだようです
-“Yes. Their base is under the town, and it seems to have escaped notice.
+“Yes. Their base is under the town, so it seems it escaped detection.
 ---
 >  アルビオンの修理もできるといって
 >  いました」
-They said they can repair the Albion too.”
+They said they can repair the Albion, too.”
 
 @21341 Roux · ルー
 > 「それで、その基地っていうのはどこに
@@ -1263,7 +1263,7 @@ They said they can repair the Albion too.”
 
 @21342 Quatre · カトル
 > 「中東です」
-“The Middle East.”
+“In the Middle East.”
 
 @21343 David · デビッド
 # 审校：全局：弯撇号／弯引号

@@ -182,7 +182,7 @@
 @12547 Black Knight · 黒騎士
 # 触发：回避（通用，1/2）
 > 「見切った!」
-“I saw through it!”
+“I see right through you!”
 
 @12548 Black Knight · 黒騎士
 # 触发：回避（通用，2/2）

@@ -4,7 +4,7 @@
 # 审校：全局：弯撇号／弯引号
 > 「……それじゃあなたたちも
 >  レジスタンス部隊に
-“...So you’re joining up with the resistance
+“...So you’re joining up with the Resistance
 ---
 >  合流するんですか?」
 unit too?”
@@ -65,12 +65,12 @@ Guess my luck hasn’t run out yet.”
 # 审校：全局：弯撇号／弯引号
 > 「あれじゃないか?
 >  レジスタンス部隊ってのは……」
-“Isn’t that them? The resistance unit, I mean...”
+“Isn’t that them? The Resistance unit, I mean...”
 
 @50864 Seabook · シーブック
 # 审校：全局：弯撇号／弯引号
 > 「……違うぞ! あれは敵だ!」
-“...No! That’s the enemy!”
+“...No, that’s not them! That’s the enemy!”
 
 @50865 Killy · キリー
 # 审校：全局：弯撇号／弯引号
@@ -144,12 +144,12 @@ moving out!”
 # 审校：全局：弯撇号／弯引号
 > 「見て、真吾。
 >  あれ、レジスタンス部隊じゃないかしら」
-“Look, Shingo. Isn’t that the resistance unit?”
+“Look, Shingo. Isn’t that the Resistance unit?”
 
 @50878 Shingo · 真吾
 # 审校：全局：弯撇号／弯引号
 > 「……あれがレジスタンス部隊かい?」
-“...So that’s the resistance unit?”
+“...So that’s the Resistance unit?”
 
 @50879 Seabook · シーブック
 # 审校：全局：弯撇号／弯引号

@@ -149,7 +149,7 @@
 # 触发：轻伤（剩余 HP 90% 以上）（通用，5/5）
 # 审校：与上一句区分
 > 「当たっただけだ!」
-“It only grazed me!”
+“It’s just one hit!”
 
 @13768 Axis Soldier · アクシズ兵
 # 触发：回避（通用，1/7）
@@ -221,4 +221,4 @@
 # 触发：射程外，无法反击（通用，2/2）
 # 审校：全局机械：?!/Gaia/Virose/Professor/Banjo
 > 「あんな遠くから攻撃してくるのか!?」
-“He can attack from that far away?!”
+“They can attack from that far away?!”

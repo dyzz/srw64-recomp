@@ -39,7 +39,7 @@ Honestly, at times like this, Roanne’s the one to rely on.”
 ---
 >  なんていっても信用されないかも
 >  知れませんからね。ブライト艦長が
-we support total pacifism. That may be exactly why Captain Bright
+we support complete pacifism. That may be exactly why Captain Bright
 ---
 >  僕たちを代表に選んだのも、
 >  案外それが理由かもしれない」
@@ -137,7 +137,7 @@ for so graciously allowing us into your country.”
 # 检查提示：未用必用译名：地球解放戦線→Liberation Front of the Earth
 > 「いいえ、当然のことです。私たちの
 >  かかげる完全平和主義が
-“Not at all, it is only natural. We cannot yet know how hard the road of total pacifism
+“Not at all, it is only natural. We cannot yet know how hard the road of complete pacifism
 ---
 >  この先いかに厳しいものであるか
 >  予想もつきません。しかし、少しでも
@@ -249,7 +249,7 @@ Thanks to their efforts, Europe is slowly awakening to the ideal
 ---
 >  まとまりつつあります。落ち着いたら
 >  会いに行ってあげて
-of total peace and coming together. When things settle down, please go and see her.
+of complete peace and coming together. When things settle down, please go and see her.
 ---
 >  きっとお喜びになるわ」
 I am sure she will be delighted.”
@@ -272,7 +272,7 @@ I am sure she will be delighted.”
 # 审校：Everyone of the 语法别扭
 > 「{HeroMech}の皆様、
 >  不都合はございませんか?
-“Everyone aboard the {HeroMech}, is everything to your satisfaction?
+“Everyone in {HeroMech}, is everything to your satisfaction?
 ---
 >  かようなへんぴなところに
 >  押しこめてしまって申しわけありません」
@@ -287,7 +287,7 @@ My apologies for confining you to such an out-of-the-way place.”
 ---
 >  戦艦を堂々と持ちこむわけには
 >  いかない。ましてグラン・ガランを
-into a country aiming for total peace. And there’s certainly nowhere
+into a country aiming for complete peace. And there’s certainly nowhere
 ---
 >  隠しておくところなど、
 >  街の中にはありませんからね」
@@ -346,7 +346,7 @@ You’d blow our cover in two seconds.”
 # 审校：口语化
 > 「……その凶暴な顔の
 >  どこが完全平和なのよ
-“...What part of that thuggish mug of yours says ‘total peace’?
+“...What part of that thuggish mug of yours says ‘complete peace’?
 ---
 >  いっちゃなんだけど」
 No offense.”
@@ -379,7 +379,7 @@ Benkei’s every bit as bad as me!”
 ---
 >  どれだけ信用できるか、
 >  俺にはまだわからないんです」
-how far I can trust this ‘total peace’ thing.”
+how far I can trust this ‘complete peace’ thing.”
 
 @28254 Fa · ファ
 > 「カミーユったら! まだいってるの?」
@@ -452,7 +452,7 @@ That much hasn’t changed. They’ll do it their way, and we’ll do ours.”
 # 审校：精读：引号与破折号
 > 「私は、この選択でよかったと思う。
 >  完全平和主義って言葉の
-“I think we made the right choice. ‘Total pacifism’...
+“I think we made the right choice. ‘Complete pacifism’...
 ---
 >  響き、確かに夢みたいだけど……
 >  ジュリアさんやリリーナさんを見てると
@@ -480,7 +480,7 @@ I can feel it. How do I put it... what the future could be, you know?”
 “I don’t know what’s what anymore. I just can’t understand
 ---
 >  よくわかんないよ」
-this total pacifism stuff.”
+this complete pacifism stuff.”
 
 @28267 Ark · アーク（按段落 3DD1）
 > 「レラ……」
@@ -525,7 +525,7 @@ then I’ve got nothing left at all!”
 “I don’t know what’s what anymore. I just can’t understand
 ---
 >  よくわかんないよ」
-this total pacifism stuff.”
+this complete pacifism stuff.”
 
 @28275 Selain · セレイン（按段落 3DD2）
 > 「レラ……」
@@ -618,7 +618,7 @@ working on each unit right now. Go check on them later.”
 # 审校：精读：去破折号
 > 「ご苦労様。大変そうね、
 >  何か手伝うことある?」
-“You’ve been working hard. Looks like a lot... Anything I can help with?”
+“Good work. You’ve really got your hands full. Anything I can help with?”
 
 @28288 Astonaige · アストナージ
 # 审校：全局：弯撇号／弯引号
@@ -830,10 +830,10 @@ One last time, please lend us your strength.”
 # 审校：together in the 不自然
 > 「最後だなんて、おっしゃらないで。
 >  私たち、今はともに
-“Please don’t say this is the last time. Right now, we’re all one crew...
+“Please don’t say this is the last time. Right now, we’re all in this together...
 ---
 >  {HeroMech}ですのよ」
-the {HeroMech}.”
+as {HeroMech}.”
 
 @28313 Elle · エレ
 > 「……ありがとう……。感謝します、
@@ -952,7 +952,7 @@ an opportunity for me...”
 # 审校：全局：弯撇号／弯引号
 > 「ハ……ハハハハッ! みてな、ママ。
 >  こいつらを落としてみせるぜ」
-“Ha... hahahaha! Watch, Mama. I’ll shoot these guys down for you.”
+“Ha... Hahahaha! Watch me, Mama. I’ll shoot these guys down for you.”
 
 @28332 Show · ショウ
 > 「く……トッドォォォッ!!」
@@ -992,13 +992,13 @@ an opportunity for me...”
 
 @28340 Chum · チャム
 > 「ショウ! ショウ! 大丈夫!?」
-“Show! Show! Are you all right?!”
+“Show! Show! Are you okay?!”
 
 @28341 Show · ショウ
 # 审校：全局：弯撇号／弯引号
 > 「す……すまないチャム。
 >  もう大丈夫だ。助かったよ」
-“S... sorry, Chum. I’m all right now. You saved me.”
+“S-Sorry, Chum. I’m all right now. You saved me.”
 
 @28342 Chum · チャム
 > 「よかったぁ……」
@@ -1006,7 +1006,7 @@ an opportunity for me...”
 
 @28343 Tod · トッド
 > 「くっ……こんなことでぇぇーっ!!」
-“Ngh... not like thiiis!!”
+“Ngh... Not like thisss!!”
 
 @28344 Show · ショウ
 > 「トッド!? ハイパー化したのか!?」
@@ -1016,12 +1016,12 @@ an opportunity for me...”
 # 审校：全局：弯撇号／弯引号
 > 「ハ……ハハハハッ! みてな、ママ。
 >  こいつらを落としてみせるぜ」
-“Ha... hahahaha! Watch, Mama. I’ll shoot these guys down for you.”
+“Ha... Hahahaha! Watch me, Mama. I’ll shoot these guys down for you.”
 
 @28346 Black Knight · 黒騎士
 # 审校：ショウ・ザマ应译为 Show Zama，而非仅 Show。
 > 「お……おのれ! おのれショウ・ザマッ!!」
-“D... damn you! Damn you, Show Zama!!”
+“D-Damn you! Damn you, Show Zama!!”
 
 @28347 Show · ショウ
 > 「これで終わりだ、黒騎士!」
@@ -1031,7 +1031,7 @@ an opportunity for me...”
 # 审校：“这股不适感”不像人话
 > 「うっ!? なんだ、この不快感は!?
 >  うおぉぉぉっ!!」
-“Ugh?! What is this sick feeling?! Uwooooh!!”
+“Ugh?! What is this sickening feeling?! Uwooooh!!”
 
 @28349 Show · ショウ
 > 「なに!?」
@@ -1081,12 +1081,12 @@ an opportunity for me...”
 @28358 Chum · チャム
 # 审校：人名按词表统一
 > 「このオーラ力……バーン・バニングス!」
-“This Aura Power... Bern Bunnings!”
+“This aura... Bern Bunnings!”
 
 @28359 Bern · バーン
 # 审校：I... impossible 不通
 > 「バ……バカなッ!? この私が……」
-“Im-Impossible?! Me, of all people...”
+“I-Impossible?! That I, of all people...”
 
 @28360 Show · ショウ
 # 审校：人名按词表统一
@@ -1097,12 +1097,12 @@ an opportunity for me...”
 @28361 Bern · バーン
 > 「く……力と狡猾さだ! さすれば、
 >  勝つ!!」
-“Ngh... power and cunning! With those, I win!!”
+“Ngh... Power and cunning! With those, I win!!”
 
 @28362 Black Knight · 黒騎士
 # 审校：原文为“ショウ・ザマッ”，应使用全名 Show Zama，与词表一致。
 > 「お……おのれ! おのれショウ・ザマッ!!」
-“D... damn you! Damn you, Show Zama!!”
+“D-Damn you! Damn you, Show Zama!!”
 
 @28363 Show · ショウ
 > 「これで終わりだ、黒騎士!」
@@ -1112,7 +1112,7 @@ an opportunity for me...”
 # 审校：同 28348
 > 「うっ!? なんだ、この不快感は!?
 >  うおぉぉぉっ!!」
-“Ugh?! What is this sick feeling?! Uwooooh!!”
+“Ugh?! What is this sickening feeling?! Uwooooh!!”
 
 @28365 Show · ショウ
 > 「なに!?」
@@ -1120,7 +1120,7 @@ an opportunity for me...”
 
 @28366 Chum · チャム
 > 「ハイパー化した!?」
-“He went Hyper?!”
+“He’s gone Hyper?!”
 
 @28367 ???
 # 审校：精读：去破折号
@@ -1131,23 +1131,23 @@ an opportunity for me...”
 @28368 Chum · チャム
 # 审校：人名按词表统一
 > 「このオーラ力……バーン・バニングス!」
-“This Aura Power... Bern Bunnings!”
+“This aura... Bern Bunnings!”
 
 @28369 Show · ショウ
 # 审校：人名按词表统一
 > 「バーンだと!? 貴様……その怨念
 >  で何を手に入れた!!」
-“Bern?! You... what did you gain from all that hatred?!”
+“Bern?! You... What did you gain from all that hatred?!”
 
 @28370 Bern · バーン
 # 审校：Fuh 不是英文笑声
 > 「フ、フハハハハッ! 力と狡猾さだ!
 >  さすれば、勝つ!!」
-“Heh, hahahaha! Power and cunning! With those, I win!!”
+“F-Fuhahahaha! Power and cunning! With those, I win!!”
 
 @28371 Black Knight · 黒騎士
 > 「お……おのれぇぇーっ!!」
-“D... damn youuu!!”
+“D-Damn youuu!!”
 
 @28372 ???
 # 审校：同 28370
@@ -1158,24 +1158,24 @@ an opportunity for me...”
 @28373 Chum · チャム
 # 审校：人名按词表统一
 > 「このオーラ力……バーン・バニングス!」
-“This Aura Power... Bern Bunnings!”
+“This aura... Bern Bunnings!”
 
 @28374 Show · ショウ
 # 审校：人名按词表统一
 > 「バーンだと!? 貴様……その怨念
 >  で何を手に入れた!!」
-“Bern?! You... what did you gain from all that hatred?!”
+“Bern?! You... What did you gain from all that hatred?!”
 
 @28375 Bern · バーン
 # 审校：同 28370
 > 「フ、フハハハハッ! 力と狡猾さだ!
 >  さすれば、勝つ!!」
-“Heh, hahahaha! Power and cunning! With those, I win!!”
+“F-Fuhahahaha! Power and cunning! With those, I win!!”
 
 @28376 Tod · トッド
 > 「く……結局、最後までこれか……
 >  あばよ、ショウ……」
-“Ngh... So in the end, it comes to this... So long, Show...”
+“Ngh... Figures it’d end like this... So long, Show...”
 
 @28377 Show · ショウ
 # 审校：die on your own 语义不清
@@ -1187,7 +1187,7 @@ an opportunity for me...”
 # 审校：let me go easy 不自然
 > 「楽にさせてくれよ……。ショウ……
 >  いい夢を、見させてもらったぜ……」
-“Let me rest... Show... it was a good dream while it lasted...”
+“Just let me rest... Show... thanks for the good dream...”
 
 @28379 Show · ショウ
 # 审校：でたまるか 的语气
@@ -1219,7 +1219,7 @@ an opportunity for me...”
 # 审校：同 28378
 > 「く……こんなところで終わるのか……。
 >  いい夢を、見させてもらったぜ……」
-“Ngh... So this is where it ends... It was a good dream while it lasted...”
+“Ngh... So this is where it ends... Thanks for the good dream...”
 
 @28385 Bern · バーン
 > 「なんだと!?
@@ -1257,16 +1257,16 @@ an opportunity for me...”
 # 审校：全局：Sheela→Ciela / 刻印＝Crest 补漏
 > 「ドレイク、これで終わりだ!
 >  ……シーラ・ラパーナ! 浄化を!!」
-“Drake, this is the end! ...Ciela Lapana! The purification!!”
+“Drake, this is the end! ...Ciela Lapana! Purify!!”
 
 @28392 Ciela · シーラ
 > 「よし! ショウ、よくやってくれました。
 >  皆の者、バイストンウェルへ
-“Good! Show, you did well. Everyone, we return to Byston Well!!
+“Good! Show, you did well. Everyone, we return
 ---
 >  帰還します!! 憎しみの心を
 >  地上に残さぬよう……」
-Let no hatred remain on the surface...”
+to Byston Well!! Let us leave no hatred behind on the surface...”
 
 @28393 Drake · ドレイク
 # 审校：全局：弯撇号／弯引号
@@ -1282,13 +1282,13 @@ Let no hatred remain on the surface...”
 # 审校：全局：Sheela→Ciela / 刻印＝Crest 补漏
 > 「ああ、マーベル。……シーラ・ラパーナ!
 >  浄化を!!」
-“Yeah, Marvel. ...Ciela Lapana! The purification!!”
+“Yeah, Marvel. ...Ciela Lapana! Purify!!”
 
 @28396 Show · ショウ
 # 审校：全局：Sheela→Ciela / 刻印＝Crest 补漏
 > 「ああ、マーベル。……シーラ・ラパーナ!
 >  浄化を!!」
-“Yeah, Marvel. ...Ciela Lapana! The purification!!”
+“Yeah, Marvel. ...Ciela Lapana! Purify!!”
 
 @28397 Ciela · シーラ
 > 「よし! マーベル、よくやってくれました。
@@ -1313,25 +1313,25 @@ Let no hatred remain on the surface...”
 # 审校：Just as expected 日语腔
 > 「さすがだ、ガラリア。
 >  ……シーラ・ラパーナ!! 浄化を!!」
-“That’s Garalia for you. ...Ciela Lapana!! The purification!!”
+“Well done, Garalia. ...Ciela Lapana!! Purify!!”
 
 @28401 Show · ショウ
 # 审校：同 28400
 > 「さすがだ、ガラリア。
 >  ……シーラ・ラパーナ!! 浄化を!!」
-“That’s Garalia for you. ...Ciela Lapana!! The purification!!”
+“Well done, Garalia. ...Ciela Lapana!! Purify!!”
 
 @28402 Ciela · シーラ
 # 审校：补译：原稿空页
 > 「よし! ガラリア、よくやってくれました。
 >  皆の者、バイストンウェルへ
-“Good! Garalia, well done. Everyone, to Byston Well
+“Good! Garalia, you did well. Everyone, we return
 ---
 >  帰還します!!
-we return!!
+to Byston Well!!
 ---
 >  憎しみの心を地上に残さぬよう…」
-Let no hatred be left behind on the surface...”
+Let no hatred remain on the surface...”
 
 @28403 Drake · ドレイク
 # 审校：全局：弯撇号／弯引号
@@ -1344,14 +1344,14 @@ Let no hatred be left behind on the surface...”
 # 检查提示：未用必用译名：ウィル・ウィプス→Will-Wips
 > 「ウィル・ウィプスが落ちた……
 >  シーラ・ラパーナ!! 浄化を!!」
-“The Will-Wips has fallen... Ciela Lapana!! The purification!!”
+“The Will-Wips has fallen... Ciela Lapana!! Purify!!”
 
 @28405 Show · ショウ
 # 审校：全局：Sheela→Ciela / 刻印＝Crest 补漏
 # 检查提示：未用必用译名：ウィル・ウィプス→Will-Wips
 > 「ウィル・ウィプスが落ちた……
 >  シーラ・ラパーナ!! 浄化を!!」
-“The Will-Wips has fallen... Ciela Lapana!! The purification!!”
+“The Will-Wips has fallen... Ciela Lapana!! Purify!!”
 
 @28406 Ciela · シーラ
 > 「よくやってくれました! 皆の者、
@@ -1359,7 +1359,7 @@ Let no hatred be left behind on the surface...”
 “You did well! Everyone, we return to Byston Well!!
 ---
 >  憎しみの心を地上に残さぬよう…」
-Let no hatred remain on the surface...”
+Let us leave no hatred behind on the surface...”
 
 @28407 Bright · ブライト
 # 审校：精读：结巴
@@ -1414,13 +1414,13 @@ Let no hatred remain on the surface...”
 # 审校：全局：Sheela→Ciela / 刻印＝Crest 补漏
 > 「ああ、マーベル。……シーラ・ラパーナ!
 >  浄化を!!」
-“Yeah, Marvel. ...Ciela Lapana! The purification!!”
+“Yeah, Marvel. ...Ciela Lapana! Purify!!”
 
 @28418 Show · ショウ
 # 审校：全局：Sheela→Ciela / 刻印＝Crest 补漏
 > 「ああ、マーベル。……シーラ・ラパーナ!
 >  浄化を!!」
-“Yeah, Marvel. ...Ciela Lapana! The purification!!”
+“Yeah, Marvel. ...Ciela Lapana! Purify!!”
 
 @28419 Ciela · シーラ
 > 「よし! マーベル、よくやってくれました。
@@ -1444,7 +1444,7 @@ Let no hatred remain on the surface...”
 # 审校：同 28400
 > 「さすがだ、ガラリア。
 >  ……シーラ・ラパーナ!! 浄化を!!」
-“That’s Garalia for you. ...Ciela Lapana!! The purification!!”
+“Well done, Garalia. ...Ciela Lapana!! Purify!!”
 
 @28423 Show · ショウ
 # 审校：同 28400
@@ -1456,10 +1456,10 @@ Let no hatred remain on the surface...”
 # 审校：英文第二页凑字重复；中文统一“地上”
 > 「よし! ガラリア、よくやってくれました。
 >  皆の者、バイストンウェルへ
-“Good! Garalia, you did well. Everyone, to Byston Well
+“Good! Garalia, you did well. Everyone, we return
 ---
 >  帰還します!!
-we return!!
+to Byston Well!!
 ---
 >  憎しみの心を地上に残さぬよう…」
 Let no hatred remain on the surface...”
@@ -1542,7 +1542,7 @@ Let no hatred remain on the surface...”
 
 @28441 Roux · ルー
 > 「消えたわ……。敵も、味方も……」
-“They’re gone... Enemies and allies alike...”
+“Vanished... Enemies and allies alike...”
 
 @28442 Kamille · カミーユ
 > 「帰ったんだ。彼らの世界に」
@@ -1887,7 +1887,7 @@ it’s worth nothing.”
 # 审校：统一 total pacifism；中文“……，”标点
 > 「博士、リリーナ代表といってました
 >  が……、完全平和主義の国で
-“Doctor, you said Representative Relena... but I’m surprised a nation of total pacifism
+“Doctor, you said Representative Relena... but I’m surprised a nation of complete pacifism
 ---
 >  ゲッター線や光子力エネルギーの
 >  研究を、よく認めましたね」
@@ -1925,7 +1925,7 @@ True, in a world like this, it never even crossed my mind...”
 # 审校：骨のある＝有骨气；统一 total pacifism；去“呢”
 > 「完全平和主義か……。
 >  案外、俺が考えていたよりも
-“Total pacifism, huh... It might have more backbone to it
+“Complete pacifism, huh... It might have more backbone to it
 ---
 >  骨のある代物かも知れないな……」
 than I gave it credit for...”

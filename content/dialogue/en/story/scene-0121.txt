@@ -4,7 +4,7 @@
 # 审校：全局：弯撇号／弯引号
 > 「……それじゃあなたたちも
 >  レジスタンス部隊に合流するの?」
-“...So you’re joining up with the resistance too?”
+“...So you’re joining up with the Resistance too?”
 
 @50940 Kappei · 勝平
 # 审校：全局：弯撇号／弯引号
@@ -16,17 +16,17 @@
 # 审校：补全整条台词的外层引号
 > 「地球を救うために、
 >  レジスタンス部隊と協力して
-“We were told to work with the resistance
+“He told us to work with the Resistance and fight the enemy
 ---
 >  敵と戦えっていわれたんです」
-and fight the enemy to save the Earth.”
+to save the Earth.”
 
 @50942 Remy · レミー
 # 审校：全局：弯撇号／弯引号
 # 检查提示：未用必用译名：ドクーガ→Docooga
 > 「私たちもレジスタンス部隊に
 >  聞きたいことがあるのよ
-“We’ve got something we want to ask the resistance too...
+“We’ve got something we want to ask the Resistance too...
 ---
 >  ……私たちはドクーガっていう組織を
 >  追っているんだけど、帝国軍と
@@ -41,13 +41,13 @@ working together with the Imperial forces on something.
 We figured if anyone knew something about it,
 ---
 >  あるんじゃないかって……」
-it’d be the resistance...”
+it’d be the Resistance...”
 
 @50943 Cecily · セシリー
 # 审校：补上开头的左双引号和结尾的右双引号。
 > 「私たちもレジスタンス部隊と
 >  合流しろという命令を受けて
-“We received orders to join up with the resistance too,
+“We received orders to join up with the Resistance too,
 ---
 >  動いていたんです」
 so we were on our way.”
@@ -96,7 +96,7 @@ Guess my luck hasn’t run out yet.”
 # 审校：全局：弯撇号／弯引号
 > 「あれじゃないか?
 >  レジスタンス部隊ってのは……」
-“Isn’t that them? The resistance unit...”
+“Isn’t that them? The Resistance unit, I mean...”
 
 @50950 Seabook · シーブック
 # 审校：全局：弯撇号／弯引号
@@ -107,7 +107,7 @@ Guess my luck hasn’t run out yet.”
 # 审校：全局：弯撇号／弯引号
 > 「どうもヤバイみたいよ。敵さん、
 >  俺たちのことに気づいたみたい!」
-“This looks bad. The enemy’s noticed us!”
+“This looks bad. Looks like the enemy’s noticed us!”
 
 @50952 Seabook · シーブック
 # 审校：全局：弯撇号／弯引号
@@ -190,7 +190,7 @@ moving out!”
 @50966 Uchuta · 宇宙太
 # 审校：拟声词统一（Kuh→Ngh、Uwah→Waah、切→啧）
 > 「うわあぁぁっ!」
-“Waaaaah!”
+“Waaaaaaah!”
 
 @50967 Killy · キリー
 # 审校：全局：弯撇号／弯引号
@@ -217,12 +217,12 @@ moving out!”
 # 审校：与 50877 同句统一
 > 「見て、真吾。
 >  あれ、レジスタンス部隊じゃないかしら」
-“Look, Shingo. Isn’t that the resistance unit?”
+“Look, Shingo. Isn’t that the Resistance unit?”
 
 @50972 Shingo · 真吾
 # 审校：全局：弯撇号／弯引号
 > 「……あれがレジスタンス部隊かい?」
-“...So that’s the resistance unit?”
+“...So that’s the Resistance unit?”
 
 @50973 Seabook · シーブック
 # 审校：全局：弯撇号／弯引号

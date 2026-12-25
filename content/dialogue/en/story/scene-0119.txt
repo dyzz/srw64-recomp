@@ -4,19 +4,19 @@
 # 审校：全局：弯撇号／弯引号
 > 「……それじゃあなたたちも
 >  レジスタンス部隊に合流するの?」
-“...So you’re joining up with the resistance forces too?”
+“...So you’re joining up with the Resistance forces too?”
 
 @50912 Kappei · 勝平
 # 审校：全局：弯撇号／弯引号
 > 「そうなんだよね。俺は乗り気じゃ
 >  ないんだけど、じっちゃんのいいつけでね」
-“That’s right. I’m not exactly thrilled about it, but Gramps gave the order.”
+“That’s right. I’m not exactly keen on it, but Gramps gave the order.”
 
 @50913 Keiko · 恵子
 # 审校：“resistance”改为“resistance forces”，与原文“レジスタンス部隊”一致。
 > 「地球を救うために、
 >  レジスタンス部隊と協力して
-“He told us to work with the resistance forces and fight the enemy
+“He told us to work with the Resistance and fight the enemy
 ---
 >  敵と戦えっていわれたんです」
 to save the Earth.”
@@ -26,22 +26,22 @@ to save the Earth.”
 # 检查提示：未用必用译名：ドクーガ→Docooga
 > 「私たちもレジスタンス部隊に
 >  聞きたいことがあるのよ
-“We’ve got questions for the resistance forces too.
+“We’ve got something we want to ask the Resistance too...
 ---
 >  ……私たちはドクーガっていう組織を
 >  追っているんだけど、帝国軍と
-...We’re chasing an organization called Dokuga, and we got word
+We’re chasing an organization called Dokuga, and we got intel that they’re
 ---
 >  共同で何らかの行動を
 >  起こすっていう情報があったのよ
-they’re working with the Imperial army on some kind of operation.
+working together with the Imperial forces on something.
 ---
 >  レジスタンス部隊だったら
 >  何か知っていることが
-We figured the resistance forces might know
+We figured if anyone knew something about it,
 ---
 >  あるんじゃないかって……」
-something about it...”
+it’d be the Resistance...”
 
 @50915 Kappei · 勝平
 # 审校：全局：弯撇号／弯引号
@@ -51,7 +51,7 @@ something about it...”
 ---
 >  部隊を探すの、
 >  あきらめようかって時だったから」
-and we were just about to give up on finding the unit.”
+and we were about to give up on finding the unit.”
 
 @50916 Shingo · 真吾
 > 「俺たちはあらかじめ
@@ -71,7 +71,7 @@ and set a rendezvous point.”
 # 审校：“resistance”改为“resistance forces”，与原文“レジスタンス部隊”一致。
 > 「もうそろそろ合流地点だぜ……あれ
 >  かな? レジスタンス部隊とやらは……」
-“We should be near the rendezvous point... Is that them? The resistance forces or whatever...”
+“We should be near the rendezvous point... Is that them? The Resistance, I mean...”
 
 @50919 Remy · レミー
 # 审校：全局：弯撇号／弯引号
@@ -130,7 +130,7 @@ and set a rendezvous point.”
 @50930 Kappei · 勝平
 > 「そんなバカな……
 >  クソッ、負けるのかよぉ」
-“No way... Damn it, are we gonna lose?”
+“That can’t be... Damn it, are we gonna lose?”
 
 @50931 Keiko · 恵子
 > 「きゃあぁぁぁーっ!!」
@@ -143,7 +143,7 @@ and set a rendezvous point.”
 
 @50933 Kappei · 勝平
 > 「へへーん、ざまぁみろ」
-“Heh heh, serves you right.”
+“Heh, serves you right.”
 
 @50934 Remy · レミー
 # 审校：全局：弯撇号／弯引号
@@ -155,11 +155,11 @@ and set a rendezvous point.”
 # 审校：全局：弯撇号／弯引号
 > 「見て、勝平。
 >  あれ、レジスタンス部隊じゃないかしら」
-“Look, Kappei. Isn’t that the resistance?”
+“Look, Kappei. Isn’t that the Resistance?”
 
 @50936 Kappei · 勝平
 > 「……あれってレジスタンス部隊かい?」
-“...Is that the resistance?”
+“...Is that the Resistance?”
 
 @50937 Shingo · 真吾
 > 「……どうやらそうみたいだ。

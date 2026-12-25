@@ -35,7 +35,7 @@
 @9212 Bask · バスク
 # 触发：被击坠（通用，2/2）
 > 「ぬぅぅぅっ……おのれぇ、よくもよくも!」
-“Nghhh... You fiends, how dare you, how dare you!”
+“Nghhh... Damn you! How dare you, how dare you!”
 
 @9213 Bask · バスク
 # 触发：重伤（剩余 HP 不足 30%）（通用，1/4）
@@ -133,7 +133,7 @@
 # 触发：弹药／EN 不足，无法反击（通用，1/1）
 > 「弾切れだと……ええぃ
 >  何をやっておるか!!」
-“Out of ammo...? Damn it, what are you doing!!”
+“Out of ammo...? Damn it, what are you doing?!”
 
 @9230 Bask · バスク
 # 触发：射程外，无法反击（通用，1/1）
@@ -156,4 +156,4 @@
 # 审校：全局机械统一（引号／撇号／?!／啧／诱饵／奥拉力）
 # 检查提示：未用必用译名：ドゴスギア→Dogosse Giar
 > 「ドゴスギアの装甲は並ではないわっ!」
-“The Dogosse Giar has no ordinary armor!”
+“The Dogosse Giar’s armor is anything but ordinary!”

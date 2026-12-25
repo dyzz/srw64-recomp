@@ -147,12 +147,12 @@
 @14075 Byston Well Soldier · バイストンウェル兵
 # 触发：轻伤（剩余 HP 90% 以上）（通用，5/5）
 > 「当たっただけだ!」
-“It just grazed me!”
+“It’s just one hit!”
 
 @14076 Byston Well Soldier · バイストンウェル兵
 # 触发：回避（通用，1/7）
 > 「甘いっ!」
-“Too slow!”
+“Not good enough!”
 
 @14077 Byston Well Soldier · バイストンウェル兵
 # 触发：回避（通用，2/7）

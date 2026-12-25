@@ -306,7 +306,7 @@ All hands, to your stations.”
 
 @37773 Bright · ブライト
 > 「エマリー……艦長代理!?」
-“Emary... Acting Captain?!”
+“Emary... acting captain?!”
 
 @37774 Emary · エマリー
 # 审校：全局：弯撇号／弯引号
@@ -333,7 +333,7 @@ so I worked so hard...”
 @37777 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
 > 「あ……いや、その……」
-“Ah... no, that’s...”
+“Ah... no, well...”
 
 @37778 David · デビッド
 > 「…………」
@@ -354,18 +354,18 @@ so I worked so hard...”
 @37782 Arthur · アーサー
 # 审校：全局：弯撇号／弯引号
 > 「え? なになに? みんなどうしたんだ?」
-“Huh? What? What’s wrong with all of you?”
+“Huh? What, what? What’s wrong with everyone?”
 
 @37783 Bright · ブライト
 > 「……貴様ら、何をみている!
 >  さっさと作業にかかれ!」
-“...What are you lot staring at?! Get back to work, now!”
+“...What are you all staring at?! Get to work, now!”
 
 @37784 Rain · レイン
 # 审校：全局：弯撇号／弯引号
 > 「はい、すみません。ほらみんな、さっさと
 >  いらっしゃい」
-“Yes, sorry. Come on, everyone, let’s go.”
+“Yes, sorry. Come along, everyone, quickly now.”
 
 @37785 Emary · エマリー
 # 检查提示：未用必用译名：ブライト艦→Bright's ship
@@ -577,7 +577,7 @@ Nahel Argama at once.”
 @37819 Allenby · アレンビー
 > 「……で、ここの支線入力スイッチを
 >  斜めにレイアウトするでしょ」
-“...and then you lay out the branch input switches at an angle, right?”
+“...and then you lay out the branch input switches diagonally, right?”
 
 @37820 Domon · ドモン
 > 「なるほど」
@@ -594,27 +594,27 @@ Nahel Argama at once.”
 @37823 Rain · レイン
 > 「ドモン!? あなたたち、
 >  ゴッドの中で何やってるのよ!」
-“Domon?! What are you two doing inside the God?!”
+“Domon?! What are you two doing inside the God Gundam?!”
 
 @37824 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
 > 「レインか。いやぁ、ハイパーモードの
 >  エネルギー消費率を、最小限に
-“Oh, Rain. Turns out there’s a trick for keeping the hyper mode’s energy use to a minimum,
+“Rain. Well, I heard there’s a trick to keep the Hyper Mode’s energy consumption
 ---
 >  押さえる裏技があるっていうから、
 >  教えてもらってるんだ」
-so she’s showing me.”
+to a minimum, so she’s teaching it to me.”
 
 @37825 Rain · レイン
 > 「えぇぇ!?」
-“Whaaaat?!”
+“Whaaat?!”
 
 @37826 Allenby · アレンビー
 # 审校：全局：弯撇号／弯引号
 > 「気にしないでぇ。ちょっと手間だった
 >  けど、これくらいどってことないんだから」
-“Don’t worry about it. It was a bit of a hassle, but this is nothing.”
+“Don’t worry about it! It was a bit of a hassle, but it’s no big deal.”
 
 @37827 Rain · レイン
 # 审校：全局：弯撇号／弯引号
@@ -649,7 +649,7 @@ At a food stall in Neo Hong Kong, there was this old man who’d shout
 # 审校：全局：弯撇号／弯引号
 > 「うまいぞぉぉ、じゃない!
 >  出て行きなさい!」
-“Don’t you ‘delicioussss’ me! Get out!”
+“Don’t you ‘this is delicious’ me! Get out!”
 
 @37831 Domon · ドモン
 > 「うわっ!!」
@@ -1038,19 +1038,19 @@ I just hope this doesn’t turn into a real mess...”
 
 @37891 Marg · マーグ
 > 「……う……ここは……?」
-“...Ngh... where am I...?”
+“...Ngh... Where am I...?”
 
 @37892 Roze · ロゼ
 # 审校：全局：弯撇号／弯引号
 > 「お目覚めですか、マーグ隊長。私
 >  は副官として配属された、ロゼです」
-“You’re awake, Commander Marg. I’m Roze, assigned here as your adjutant.”
+“You’re awake, Commander Marg. I’m Roze, assigned as your adjutant.”
 
 @37893 Marg · マーグ
 # 审校：全局：弯撇号／弯引号
 > 「ロゼ? 隊長? ……どうしたんだ!?
 >  何も思いだせない!」
-“Roze? Commander? ...What’s going on?! I can’t remember a thing!”
+“Roze? Commander? ...What’s going on?! I can’t remember anything!”
 
 @37894 Roze · ロゼ
 > 「隊長はすべての過去を
@@ -1102,11 +1102,11 @@ damage upon them as we possibly can.”
 @37902 Roze · ロゼ
 > 「そして、ズール皇帝陛下じきじきに
 >  隊長に与えられたもっとも重要な
-“And the most important mission, granted to you by Emperor Zuul himself,
+“And the most important mission that His Majesty Emperor Zuul himself
 ---
 >  任務が、裏切り者マーズの
 >  抹殺です」
-is the elimination of the traitor Mars.”
+bestowed upon you, Commander, is the elimination of the traitor Mars.”
 
 @37903 Marg · マーグ
 # 审校：全局：弯撇号／弯引号
@@ -1348,7 +1348,7 @@ My brother was never that kind of man!”
 # 审校：全局：弯撇号／弯引号
 > 「兄だって!? ハハハハハッ、俺は
 >  ひとりだ。弟をもった覚えはない」
-“Brother?! Hahahahaha, I’m an only child. I don’t recall ever having a brother.”
+“Brother?! Hahahahaha! I stand alone. I don’t recall ever having a brother.”
 
 @37937 Takeru · タケル
 > 「マーグッ!!」
@@ -1397,7 +1397,7 @@ by order of Emperor Zuul, I, Marg, will eliminate you!”
 # 审校：全局：弯撇号／弯引号
 > 「兄だって!? ハハハハハッ、俺は
 >  ひとりだ。弟をもった覚えはない」
-“Brother?! Hahahahaha, I’m an only child. I don’t recall ever having a brother.”
+“Brother?! Hahahahaha! I stand alone. I don’t recall ever having a brother.”
 
 @37946 Takeru · タケル
 > 「マーグッ!!」
@@ -1432,7 +1432,7 @@ My brother was never that kind of man!”
 # 审校：全局：弯撇号／弯引号
 > 「兄だって!? ハハハハハッ、俺は
 >  ひとりだ。弟をもった覚えはない」
-“Brother?! Hahahahaha, I’m an only child. I don’t recall ever having a brother.”
+“Brother?! Hahahahaha! I stand alone. I don’t recall ever having a brother.”
 
 @37952 Takeru · タケル
 > 「マーグッ!!」
@@ -1480,7 +1480,7 @@ by order of Emperor Zuul, I, Marg, will eliminate you!”
 # 审校：全局：弯撇号／弯引号
 > 「兄だって!? ハハハハハッ、俺は
 >  ひとりだ。弟をもった覚えはない」
-“Brother?! Hahahahaha, I’m an only child. I don’t recall ever having a brother.”
+“Brother?! Hahahahaha! I stand alone. I don’t recall ever having a brother.”
 
 @37961 Takeru · タケル
 > 「マーグッ!!」
@@ -1506,7 +1506,7 @@ by order of Emperor Zuul, I, Marg, will eliminate you!”
 @37966 Marg · マーグ
 > 「貴様のような奴はズール皇帝の
 >  名のもとに処分してくれる!」
-“A wretch like you shall be disposed of in the name of Emperor Zuul!”
+“In the name of Emperor Zuul, I’ll dispose of scum like you!”
 
 @37967 Takeru · タケル
 > 「マーグ、やめろぉぉーっ!」
@@ -1794,7 +1794,7 @@ the times are headed. Fight against it, and you won’t win.”
 # 审校：“逆那样的东西而行”直译；末句简化
 > 「そうだ。偶然とはいえ、あのような
 >  ものが出てくるのには、わけがある
-“That’s right. Coincidence or not, there’s a reason something like that appears.
+“That’s right. Coincidence or not, there’s a reason something like that appeared.
 ---
 >  それは時代の流れを
 >  示すものかもしれんのだ
@@ -1837,7 +1837,7 @@ Fight against it, and you won’t win.”
 # 审校：全局：弯撇号／弯引号
 > 「許可するしかなかろう?
 >  この状態で、他にやりようがあるか」
-“What choice do we have but to allow it? In this state, what else can we do?”
+“We have no choice but to allow it. What else can we do in this situation?”
 
 @38024 Banjo · 万丈
 # 审校：全局：弯撇号／弯引号
@@ -1883,7 +1883,7 @@ OZ against the Galactic Empire.”
 @38031 David · デビッド
 # 审校：全局：弯撇号／弯引号
 > 「ちょっとどころじゃないだろ、あれは」
-“A bit? She’s way past a bit.”
+“A little? She’s way past a little.”
 
 @38032 Sara · 沙羅
 > 「あんたたち、いいかげんにしときなよ」
@@ -1956,7 +1956,7 @@ Treize Khushrenada.”
 @38041 Haman · ハマーン
 # 审校：wouldn’t it be best 生硬
 > 「ならば、トレーズに聞けばよかろう?」
-“Then ask Treize, why don’t you?”
+“Then you need only ask Treize.”
 
 @38042 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
@@ -2002,7 +2002,7 @@ then it is betrayal after all?”
 “It was only because of your service in the One Year War that we sent you to Earth...
 ---
 >  失望したよ」
-I’m disappointed.”
+You disappoint me.”
 
 @38049 Quattro · クワトロ
 > 「…………」
@@ -2089,16 +2089,16 @@ concern you so?”
 # 审校：全局：弯撇号／弯引号
 > 「わからない……なぜかあいつの
 >  ことが気になる。マーズのことが
-“I don’t know... for some reason I can’t get him out of my mind. Mars.
+“I don’t know... for some reason I can’t get him out of my head. Mars.
 ---
 >  俺とそっくりの顔。しかも俺のことを
 >  兄と呼ぶ……」
-His face looks exactly like mine. And he calls me brother...”
+He has a face just like mine. And he calls me brother...”
 
 @38062 Roze · ロゼ
 > (いけない……洗脳が弱まって
 >  いる……?)
-(This is bad... is the brainwashing weakening...?)
+(No... Is the brainwashing wearing off...?)
 
 @38063 Roze · ロゼ
 # 检查提示：未用必用译名：マーグ隊→Marg Squad
@@ -2228,7 +2228,7 @@ You can just shut yourself up in this fortress.”
 # 审校：机械统一：特佐 保留为特殊部队军衔（用户 2026-09-26 定）
 > 「特佐、トレーズ派のなかで、強い
 >  プレッシャーを感じる部隊があります」
-“Special Colonel, there is a unit within the Treize faction whose pressure I feel strongly.”
+“Special Colonel, there is a unit in the Treize faction that gives off a powerful pressure.”
 
 @38082 Bask · バスク
 > 「{HeroMech}のことか」
@@ -2258,7 +2258,7 @@ No, Char Aznable. I’d like to hear
 ---
 >  意見を聞かせてもらいたいな。
 >  今度は、関係ない話ではあるまい」
-your opinion. This time it is hardly an unrelated matter.”
+your opinion. This time, you can hardly say it doesn’t concern you.”
 
 @38086 Quattro · クワトロ
 # 审校：“won't”改为 will not，使语气更贴合克瓦特罗正式发言。
@@ -2343,11 +2343,11 @@ Tell them I’ve agreed to the matter regarding Side 3 as well.”
 # 审校：全局：弯撇号／弯引号
 > 「そいつぁ同感だな。どう考えたって、
 >  信用できやしねぇ
-“I’m with you on that. No way I can trust them, any way you look at it.
+“I’m with you on that. No way we can trust them, any way you look at it.
 ---
 >  後ろから弾が飛んでくるなんてのは、
 >  ごめんだぜ」
-I don’t fancy getting shot in the back, thank you very much.”
+I’m not about to get shot in the back.”
 
 @38098 Masato · 雅人
 # 审校：全局：弯撇号／弯引号
@@ -2450,10 +2450,10 @@ With all the fighting we’ve been doing, stuff happens.”
 # 审校：全局：弯撇号／弯引号
 > 「そうだな。だからあいかわらずの
 >  お前を見て、少々ホッとしている
-“That’s right. So seeing you unchanged, I’m a little relieved.
+“True enough. So I’m a little relieved to see you haven’t changed.
 ---
 >  機体を変えたようだな」
-Looks like you’ve changed machines.”
+Looks like you’ve changed machines, though.”
 
 @38112 Brad · ブラッド（按段落 3DD3）
 # 审校：全局：弯撇号／弯引号

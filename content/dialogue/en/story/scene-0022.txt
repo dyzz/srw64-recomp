@@ -284,7 +284,7 @@ what goes on in the heads of men like that.”
 # 审校：全局：弯撇号／弯引号
 > 「そのうちきっと、わかってくれると思うわ
 >  そんなに悪い人には思えなかったもの」
-“I’m sure he’ll come around eventually. He never struck me as that bad a person.”
+“I’m sure you’ll reach an understanding eventually. That didn’t seem like such a bad person to me.”
 
 @21025 Manami · マナミ（按段落 3DD4）
 # 审校：全局：弯撇号／弯引号
@@ -299,7 +299,7 @@ This is no time to be going on about money or family lineage.
 ---
 >  自分で気づいてくれればいいんだけど
 >  ……でも、ありがとう、アンナ」
-If only she’d realize that herself... But thank you, Anna.”
+If only that would sink in... But thank you, Anna.”
 
 @21026 Brad · ブラッド（按段落 3DD3）
 > 「いくぞ、ドモン!」
@@ -340,10 +340,10 @@ If only she’d realize that herself... But thank you, Anna.”
 @21034 Q Boss · Qボス
 > 「フフフ、いまさらどこへ逃げようと
 >  いうのかな。さぁ、おとなしく教授と
-“Heh heh heh. And just where do you think you can run to now? Come, be good and
+“Heh heh heh, where do you think you can run to now? Come, be good and hand over
 ---
 >  そのケースを渡してもらおう」
-hand over the Professor and that case.”
+the professor and that case.”
 
 @21035 Prof. Yumi · 弓教授
 # 审校：“even if it's only you”“你一个人”是直译
@@ -356,7 +356,7 @@ hand over the Professor and that case.”
 # 检查提示：未用必用译名：弓教授→Prof. Yumi
 > 「いけません、弓教授! もうすぐ
 >  合流予定地点ですから!」
-“I can’t, Professor Yumi! We’re almost at the rendezvous point!”
+“I can’t do that, Professor Yumi! We’re almost at the rendezvous point!”
 
 @21037 Q Boss · Qボス
 # 审校：全局：弯撇号／弯引号
@@ -369,7 +369,7 @@ with just that case, you know.”
 
 @21038 Ginrei · 銀鈴
 > 「こ、こんなことで!」
-“N-not like this!”
+“N-Not like this!”
 
 @21039 ???
 > 「走って、もっと早く!
@@ -395,11 +395,11 @@ Go! Giant Robo!”
 @21043 Ginrei · 銀鈴
 # 审校：全局：弯撇号／弯引号
 > 「大作くん! それにジャイアント・ロボ!」
-“Daisaku! And that’s Giant Robo!”
+“Daisaku! And Giant Robo!”
 
 @21044 Q Boss · Qボス
 > 「こ、これは、ジャイアント・ロボ!?」
-“Th-this is Giant Robo?!”
+“Th-this is... Giant Robo?!”
 
 @21045 Q Boss · Qボス
 > 「えぇーい!」
@@ -609,7 +609,7 @@ Boryuki of my own free will!”
 
 @21081 Hayato · ハヤト
 > 「本当に鬼になったというのか!?」
-“You really became a demon?!”
+“You really became an oni?!”
 
 @21082 Boryuki · 暴竜鬼
 # 审校：全局：弯撇号／弯引号
@@ -784,7 +784,7 @@ pay for this, I swear it!”
 # 审校：原文“ナイスガイ”是评价对方，初稿“you're a nice guy”略显冗长，改为更贴近原句节奏的“nice guy”。
 > 「フッ……{HeroFull}、
 >  ナイスガイ」
-“Hmph... {HeroFull}, nice guy.”
+“Heh... {HeroFull}, you’re a good man.”
 
 @21110 Brad · ブラッド（按段落 3DD3）
 > 「あんたもな、ドモン・カッシュ。

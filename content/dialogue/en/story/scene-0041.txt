@@ -130,7 +130,7 @@ and every piece of equipment has been upgraded.”
 @26352 Manami · マナミ（按段落 3DD4）
 # 审校：全局：弯撇号／弯引号
 > 「Splendidがいいわ……」
-“Splendid is what I’ll call it...”
+“I’ll call it Splendid...”
 
 @26353 Shirley · シャリー
 > 「え?」
@@ -274,7 +274,7 @@ watch your step. You wouldn’t want to vanish along with this whole base.”
 ---
 >  この俺が後れをとるとは……
 >  あの男、強い」
-for me to fall behind like that... That man is strong.”
+I can’t believe he got the better of me... That man is strong.”
 
 @26378 Allenby · アレンビー
 # 审校：全局：弯撇号／弯引号
@@ -469,11 +469,11 @@ His Majesty is most displeased with your rebellion.”
 # 审校：全局机械：?!/Gaia/Virose/Professor/Banjo
 > 「なんだここは? 俺はいったい……
 >  ガイヤーだと? これがズールのいっていた
-“Where is this? What happened to me... Gaia? So this is what Zuul was talking about...
+“Where am I? What is going on with me... Gaia? So this is what Zuul was talking about...
 ---
 >  ……くそっ、もし俺の命令で自由
 >  になるというのなら、奴を倒せ!」
-...Damn it, if you really obey my commands, then destroy him!”
+...Damn it, if this thing really obeys my commands, then take him down!”
 
 @26410 Baren · バレン
 # 审校：全局：弯撇号／弯引号
@@ -510,13 +510,13 @@ Their combined form shall be called Godmars.)
 @26415 Takeru · タケル
 # 审校：原文“!?”是追问，初稿“?!”顺序不符合英文习惯；改为“...!”
 > 「待て! お前はいったい……!?」
-“Wait! What in the world are you...!”
+“Wait! Who in the world are you...?!”
 
 @26416 Baren · バレン
 # 审校：全局：弯撇号／弯引号
 > 「しょせんはみかけ倒しにすぎない。
 >  一気にケリをつけてやる」
-“It’s all for show. I’ll finish this in one go.”
+“All show and nothing more. I’ll finish this in one go.”
 
 @26417 Baren · バレン
 > 「きゃあああぁぁーっ!!」
@@ -539,7 +539,7 @@ Their combined form shall be called Godmars.)
 @26421 Bright · ブライト
 > 「なんだと? そこのロボット、
 >  聞こえるか! 正体をあかせ
-“What did you say? You there, the robot! Can you hear me? Identify yourself,
+“What? You there, robot, can you hear me? Identify yourself,
 ---
 >  さもなくば攻撃する!」
 or we will open fire!”
@@ -568,7 +568,7 @@ or we will open fire!”
 @26426 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
 > 「どうした!」
-“What’s wrong?!”
+“What’s going on?!”
 
 @26427 Bunny · バニー
 > 「OZの降下部隊を捕捉。
@@ -602,7 +602,7 @@ We’ll engage the enemy force while we pull out of here!”
 @26432 Gates · ゲーツ
 # 审校：盖茨是军人，对部下罗莎米亚用「どうだ?」是询问状态/战况，译成“how are you?”太软，改为军事口吻的“report.”
 > 「ロザミア、どうだ?」
-“Rosamia, report.”
+“Rosamia, how are you feeling?”
 
 @26433 Rosamia · ロザミア
 # 审校：全局：弯撇号／弯引号
@@ -698,11 +698,11 @@ This time I cannot afford to retreat!”
 # 审校：精读：去破折号
 > 「キラル・メキレル、
 >  マンダラガンダム参上
-“Kyral Mekirel, Mandala Gundam, arriving!
+“Kyral Mekirel and the Mandala Gundam are here!
 ---
 >  貴様らにも見せてやろう。
 >  この世の闇をな」
-You too shall see it. The darkness of this world!”
+I’ll show you, too, the darkness of this world.”
 
 @26448 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
@@ -863,7 +863,7 @@ see such a thing again. You have my thanks. ...Farewell!”
 
 @26467 Kyral · キラル
 > 「く……無念……」
-“Ngh... I am undone...”
+“Ngh... Not like this...”
 
 @26468 Kamille · カミーユ
 > 「ロザミィ!? やっぱりロザミィじゃないか」
@@ -1022,11 +1022,11 @@ Don’t let him confuse you, Rosamia!”
 # 审校：全局：弯撇号／弯引号
 > 「ばかな……ばかなばかなばかなぁ!!
 >  この俺が、奴よりも
-“Impossible... impossible, impossible, impossible!! That I, of all people, am inferior to him?!
+“Impossible... impossible, impossible, impossible!! That I, of all people, should be
 ---
 >  劣っているというのかぁぁぁーっ!
 >  認めん! 認められるものかぁっ!!」
-I will not accept it! I can never accept this!!”
+inferior to him?! I refuse to accept it! I never will!!”
 
 @26501 Brad · ブラッド（按段落 3DD3）
 > 「{PartnerNick}ッ!?」
@@ -1036,23 +1036,23 @@ I will not accept it! I can never accept this!!”
 # 审校：全局：弯撇号／弯引号
 > 「ばかな……ばかなばかなばかなぁ!!
 >  この俺が、貴様よりも
-“Impossible... impossible, impossible, impossible!! That I, of all people, am inferior to you!
+“Impossible... impossible, impossible, impossible!! That I, of all people, should be
 ---
 >  劣っているなどと! 認めん!
 >  俺は認めんぞ!
-I will not accept it! I refuse to accept it!
+inferior to you! I refuse to accept it! I will never accept it!
 ---
 >  貴様などにぃぃぃーっ!!」
-Not to the likes of youuu!!”
+Not to the likes of you!!”
 
 @26503 Brad · ブラッド（按段落 3DD3）
 > 「{PartnerNick}ッ!! くっ……お前は
 >  ……本当は何を手にしたかったんだ
-“{PartnerNick}!! Ngh... you... what were you really after...
+“{PartnerNick}!! Ngh... you... what was it you really wanted?
 ---
 >  ……{PartnerNick}……
 >  ばか野郎がぁぁぁぁぁーっ!」
-...{PartnerNick}... you damn foooool!!”
+...{PartnerNick}... you damn fool!!”
 
 @26504 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
@@ -1163,7 +1163,7 @@ I doubt we’ll get through without running into the enemy.”
 # 审校：精读：去破折号
 > 「……親子でレジスタンスやりながら、
 >  なんで別の組織だったんだよ」
-“...You’re father and son, both in the resistance. So why’d you join different groups?”
+“...You’re father and son, both in the Resistance. So why’d you join different groups?”
 
 @26525 Alan · アラン
 # 审校：原文是OZ没对父亲下手，译成了父亲没做到
@@ -1186,7 +1186,7 @@ he never bothered to do the same to him. That’s proof enough.”
 @26526 Naoto · ナオト
 > 「タケル、お前……何者だよ!?
 >  なんであんなもんに乗ってやがったんだ?」
-“Takeru, you... what are you?! Why were you piloting a thing like that?”
+“Takeru, what the hell are you?! Why were you piloting that thing?”
 
 @26527 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
@@ -1198,7 +1198,7 @@ he never bothered to do the same to him. That’s proof enough.”
 # 审校：全局：弯撇号／弯引号
 > 「信用できないね。案外
 >  宇宙人のスパイかなんかじゃないのか」
-“I don’t buy it. Maybe he’s some kind of alien spy.”
+“I don’t trust him. For all we know, he’s an alien spy or something.”
 
 @26529 Mika · ミカ
 # 审校：全局：弯撇号／弯引号
@@ -1216,7 +1216,7 @@ he never bothered to do the same to him. That’s proof enough.”
 # 审校：全局：弯撇号／弯引号
 > 「どうだかな。俺の仲間はあんな変な
 >  ロボットにゃ乗ってねぇんだけどな」
-“Who knows. My teammates don’t go around piloting weird robots like that.”
+“Are we? None of my teammates go around piloting weird robots like that.”
 
 @26532 Mika · ミカ
 # 审校：全局：弯撇号／弯引号
@@ -1246,10 +1246,10 @@ and it’ll wreck this ship.”
 # 审校：全局：弯撇号／弯引号
 > 「お前自身にもわからんのだな、
 >  タケル?
-“You don’t know yourself, do you, Takeru?
+“You’re not sure yourself, are you, Takeru?
 ---
 >  異星人である可能性もあると?」
-There’s a chance you might be an alien?”
+You’re saying you might even be an alien?”
 
 @26537 Takeru · タケル
 > 「……たとえ俺がどこの人間であっても
@@ -1350,7 +1350,7 @@ the Zorbados Army has just been wiped out, giving us total victory.”
 @26550 Wahl · ワール
 # 审校：全局：弯撇号／弯引号
 > 「はっ、では失礼します」
-“Yes, sir. If you’ll excuse me.”
+“Yes, Your Majesty. By your leave.”
 
 @26551 Emperor Zuul · ズール皇帝
 # 审校：全局：弯撇号／弯引号
@@ -1374,7 +1374,7 @@ and they are about to begin the assault.”
 @26553 Emperor Zuul · ズール皇帝
 # 审校：对象是甘达尔，不是瓦尔本人
 > 「そうか……見事やってみせろ」
-“I see... Tell him I expect a splendid victory.”
+“I see... Then let him show me a splendid victory.”
 
 @26554 Marg · マーグ
 # 审校：全局：弯撇号／弯引号
@@ -1409,16 +1409,16 @@ count. Hey, you, get lost!”
 # 审校：全局：弯撇号／弯引号
 > (マーズ、お前に会いたい。オレは
 >  いつどういう運命をたどるかわからない
-(Mars, I want to see you. I don’t know what fate awaits me.
+(Mars, I want to see you. I don’t know what fate awaits me, or when,
 ---
 >  弟よ。オレはお前に会ってどうしても
 >  伝えなくてはならないことがある)
-Little brother, there is something I must tell you face to face, no matter what.)
+little brother. There is something I must tell you, no matter what, when we meet.)
 
 @26559 Marg · マーグ
 > 「連絡艇……
 >  ワープカタパルトは動くか……」
-“The shuttle... will the warp catapult work...”
+“The courier ship... Does the warp catapult still work...”
 
 @26560 Marg · マーグ
 > 「くっ……これは!?」
@@ -1445,17 +1445,17 @@ You had me completely fooled.”
 @26563 Gorman · ゴーマン
 > 「あきらめろ! ズール皇帝への
 >  反逆の罪は重いぞ」
-“Give it up! Treason against Emperor Zuul carries a heavy price.”
+“Give it up! Rebellion against Emperor Zuul is a grave crime.”
 
 @26564 Emperor Zuul · ズール皇帝
 # 审校：よくも 是斥责，不是夸奖
 > 「マーグ、いままでよくも
 >  このワシをたばかってくれた
-“Marg, how dare you deceive me all this time.
+“Marg, you have dared to deceive me all this time.
 ---
 >  マーズとは血を分けた兄弟、
 >  さぞかし会いたいだろうな。いいだろう
-You and Mars are brothers by blood, so you must be dying to see him. Very well.
+You and Mars are brothers by blood. How you must long to see him. Very well.
 ---
 >  会わせてやろう。ただし……
 >  マーズを殺すために」
@@ -1512,12 +1512,12 @@ has appeared again. Axis must conserve its strength.”
 @26573 Brad · ブラッド（按段落 3DD3）
 > 「師匠……俺は、俺はどうしたらいい
 >  のですか……教えてください師匠……」
-“Master... what am I, what am I supposed to do... Please tell me, Master...”
+“Master... What should I do... what should I do...? Please, tell me, Master...”
 
 @26574 Koji · 甲児
 # 审校：全局：弯撇号／弯引号
 > 「……あんまり気にするなよ」
-“...Don’t take it so hard.”
+“...Don’t beat yourself up over it.”
 
 @26575 Brad · ブラッド（按段落 3DD3）
 > 「甲児……」
@@ -1540,11 +1540,11 @@ It’s not your fault.”
 # 审校：全局：弯撇号／弯引号
 > 「そうそう。まったくドモンといい
 >  あんたといい、単純な奴に限って
-“Exactly. Honestly, you and Domon both. It’s always the simple types
+“That’s right. Honestly, you and Domon both, it’s always the simple types
 ---
 >  ショック受けると
 >  ズーンと沈んじゃうんだから
-who sink like a rock the moment something hits them.
+who sink like a stone the moment something hits them.
 ---
 >  もっとシャキッとしなさいよ」
 Pull yourself together already.”
@@ -1605,7 +1605,7 @@ about the Virose we recovered.”
 @26587 Brad · ブラッド（按段落 3DD3）
 > 「こ、これは……アストナージ、こいつは
 >  いったい……」
-“Th-this is... Astonaige, what on earth is this...”
+“Th-This is... Astonaige, just what is this...?”
 
 @26588 Astonaige · アストナージ
 # 审校：词条：ヴァイローズ=Virose
@@ -1627,11 +1627,11 @@ Earthgain and the Virose were originally one and the same.”
 # 审校：全局：弯撇号／弯引号
 > 「スーパー・アースゲインといったところかな
 >  かなりパワーアップするようだ
-“Call it a Super Earthgain, I guess. Looks like it’d be a big power boost.
+“Call it a Super Earthgain. Looks like it’d be a big power boost.
 ---
 >  操縦関連のシステムはいじらなくて
 >  すむから、俺たちでもなんとかできるが、
-We won’t have to touch the control systems, so we can manage it ourselves, but
+We won’t have to touch the control systems, so even we can manage it, but
 ---
 >  どうする?」
 what do you say?”
@@ -1883,17 +1883,17 @@ to a minimum, so she’s teaching it to me.”
 # 审校：全局：弯撇号／弯引号
 > 「気にしないでぇ。ちょっと手間だった
 >  けど、これくらいどってことないんだから」
-“Don’t mention it. It was a bit of a hassle, but it’s no big deal.”
+“Don’t worry about it! It was a bit of a hassle, but it’s no big deal.”
 
 @26628 Rain · レイン
 # 审校：全局：弯撇号／弯引号
 > 「何いってるのよ! だいたいあなた、
 >  ゴッドのシステムをよく知らないくせに
-“That’s not the point! You don’t even know the God Gundam’s systems,
+“That’s not the point! You barely know the God’s systems,
 ---
 >  勝手にコックピットに
 >  入られちゃ困るのよ!」
-so you can’t just climb into the cockpit whenever you like!”
+so you can’t just climb into the cockpit like that!”
 
 @26629 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
@@ -1904,15 +1904,15 @@ so you can’t just climb into the cockpit whenever you like!”
 # 审校：全局：弯撇号／弯引号
 > 「そおよ、固いこといいっこなし!
 >  そういえばねぇドモン
-“Yeah, don’t be such a stick-in-the-mud! Oh, that reminds me, Domon,
+“Yeah, don’t be such a stick-in-the-mud! Oh, that reminds me, Domon.
 ---
 >  ネオホンコンの屋台でさ、
 >  ひと口食べるたびに
-at a food stall in Neo Hong Kong, there was this old man who, with every bite,
+At a food stall in Neo Hong Kong, there was this old man who’d shout
 ---
 >  「うまいぞぉぉーっ!」って叫ぶ
 >  おじいさんがいてさぁ」
-shouted ‘This is deliciousss!’”
+‘Delicioussss!’ with every single bite.”
 
 @26631 Rain · レイン
 # 审校：全局：弯撇号／弯引号

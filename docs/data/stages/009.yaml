@@ -4,7 +4,7 @@ title: {en: "Fearless! Le Cain's Challenge", ja: "大胆不敵!ル・カイン�
 section: "Stages 1–6: the four protagonists and Real / Super"
 page: "https://srw64.dreamquest.club/en/library/stage/9/"
 objectives:
-  - {win: "Le Cain defeated", lose: "All allies defeated"}
+  - {win: "Defeat Le Cain", lose: "All allies defeated"}
 maps:
   - {id: 26, columns: 34, rows: 27}
 waves:

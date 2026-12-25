@@ -39,7 +39,7 @@
 # 审校：全局：弯撇号／弯引号
 > 「なによ、あなたには関係のないことで
 >  しょ! これは私とアムロの問題だわ」
-“What’s it to you?! This is between me and Amuro!”
+“What? This is none of your business! This is between me and Amuro!”
 
 @24566 Quattro · クワトロ
 # 审校：“qualification”“是需要……的”生硬
@@ -51,7 +51,7 @@
 # 审校：与上句 right 对应
 > 「あたしには、その資格があるつもりです
 >  アムロッ!」
-“I believe I have every right. Amuro!”
+“Well, I think I’ve earned it! Amuro!”
 
 @24568 Quattro · クワトロ
 # 审校：全局：弯撇号／弯引号
@@ -307,7 +307,7 @@ for the shoal zone. But we’ve heard nothing since.”
 @24603 Beltorchika · ベルトーチカ
 # 审校：全局：弯撇号／弯引号
 > 「……帝国軍です」
-“...It’s the Imperial Army.”
+“...Imperial forces.”
 
 @24604 Bright · ブライト
 > 「く……こんなときにか。アストナージに
@@ -525,7 +525,7 @@ just keep quiet and watch.”
 # 审校：全局：弯撇号／弯引号
 > 「{PartnerNick}……今度はOZについた
 >  のか!? なぜお前はそこまでする!」
-“{PartnerNick}... now you’ve thrown in with OZ?! Why would you go that far?!”
+“{PartnerNick}... now you’ve sided with OZ?! Why would you go that far?!”
 
 @24640 Kurtz · カーツ（按段落 3DD3）
 # 审校：全局：弯撇号／弯引号
@@ -534,7 +534,7 @@ just keep quiet and watch.”
 “Because of you, {HeroNick}. As long as I can defeat you, the rest of them
 ---
 >  どうでもいい!」
-don’t matter at all!”
+don’t matter!”
 
 @24641 Brad · ブラッド（按段落 3DD3）
 > 「{PartnerNick}!!」
@@ -656,7 +656,7 @@ what it means to be an Oldtype...)
 # 审校：全局：弯撇号／弯引号
 > 「プレッシャーは感じない。
 >  ただ強いだけだ」
-“I don’t feel any pressure. She’s just strong.”
+“I don’t feel any pressure. He’s just strong.”
 
 @24660 Yazan · ヤザン
 # 审校：全局：弯撇号／弯引号

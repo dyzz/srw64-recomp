@@ -302,10 +302,10 @@ destroying the enemy base is not our objective.”
 # 审校：全局：弯撇号／弯引号
 > 「いうなよ、
 >  カミーユだってのが俺だって
-“Don’t say it! That Kamille is me...
+“Don’t call me that! Now everyone’s
 ---
 >  誰にでもわかってしまうだろ」
-now everyone’s going to know.”
+going to know I’m Kamille!”
 
 @18935 Fa · ファ
 # 审校：全局：弯撇号／弯引号
@@ -467,7 +467,7 @@ with the Specials?! Huh? Doesn’t add up, does it?!”
 @18962 Kacricon · カクリコン
 # 审校：全局：弯撇号／弯引号
 > 「黙ってちゃわからんだろうが!」
-“Keeping your mouth shut won’t tell me anything!”
+“How am I supposed to know if you won’t talk?!”
 
 @18963 Kacricon · カクリコン
 > 「なんだ!?」
@@ -576,7 +576,7 @@ All right, we’re capturing it.”
 @18982 Bask · バスク
 > 「何をしておる!
 >  はやく出させいっ!」
-“What are you doing?! Get him out of there, now!”
+“What are you waiting for?! Get that machine out there, now!”
 
 @18983 Emma · エマ
 # 审校：全局：弯撇号／弯引号
@@ -1301,7 +1301,7 @@ Are you hurt, miss?”
 @19086 Relena · リリーナ
 > 「大丈夫、ヒイロ? もうやめて。
 >  この人に、なんのうらみがあるんです」
-“Are you all right, Heero? Please, stop this. What grudge could you possibly hold against him?”
+“Are you all right, Heero? Please, stop. What grudge could you have against this man?”
 
 @19087 Duo · デュオ
 # 审校：全局：弯撇号／弯引号
@@ -1323,7 +1323,7 @@ How did I end up the bad guy here?”
 # 审校：全局：弯撇号／弯引号
 > (あれは俺のガンダム……こいつが
 >  海中から引き上げたのか?)
-(That’s my Gundam... did this guy pull it up from the sea?)
+(That’s my Gundam... did he pull it up from the sea?)
 
 @19090 Relena · リリーナ
 > 「え……何……?」
@@ -1352,7 +1352,7 @@ I’d hate to have to kill a young lady.”
 
 @19093 Duo · デュオ
 > 「まだやんのか!」
-“You’re still at it?!”
+“You’re still going at it?!”
 
 @19094 Relena · リリーナ
 > (なんなの!?

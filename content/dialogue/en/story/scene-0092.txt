@@ -144,7 +144,7 @@ But... we have to do something.”
 “But I do hope everyone in the Sanc Kingdom is safe, and Chief Chujo and the
 ---
 >  無事なのかしらねぇ。心配だわ」
-Doctor too. I’m worried.”
+doctors too. I’m worried.”
 
 @44322 Sayaka · さやか
 # 审校：全局：弯撇号／弯引号
@@ -201,7 +201,7 @@ somewhere and get a picture of the situation.”
 
 @44332 Koji · 甲児
 > 「なにいってるんだよ。大丈夫なのか?」
-“What are you talking about? Are you okay?”
+“What are you talking about? Are you all right?”
 
 @44333 Daisuke · 大介
 # 审校：全局：弯撇号／弯引号
@@ -220,14 +220,14 @@ somewhere and get a picture of the situation.”
 ---
 >  利用されていたことに気づかなかった
 >  なんて……。そのためにあんなことに……
-just like Marg... And because of that...
+just like Marg... And that’s why it ended the way it did...
 ---
 >  僕はみすみすナイーダを死なせて
 >  しまったんだ。数少ないフリード星の
-I let Naida die right before my eyes. One of my few remaining
+I let Naida die and did nothing to stop it. One of the few people left
 ---
 >  仲間を……」
-comrades from Planet Fleed...”
+from Planet Fleed...”
 
 @44336 Koji · 甲児
 > 「大介さん……」
@@ -251,7 +251,7 @@ controlled or not...”
 @44339 Ryoma · リョウ
 > 「……本当に大丈夫なのか?
 >  自分を責めるあまり、また……」
-“...Are you sure you’re okay? If you blame yourself too much, you might...”
+“...Are you really all right? You’re not going to blame yourself so much that you...”
 
 @44340 Daisuke · 大介
 # 审校：全局：弯撇号／弯引号
@@ -267,7 +267,7 @@ controlled or not...”
 # 审校：英文改顺
 > 「マリア、心配かけたな。
 >  もう大丈夫だ」
-“Maria, sorry I worried you. I’m all right now.”
+“Maria, I’m sorry I worried you. I’m fine now.”
 
 @44343 Maria · マリア
 # 审校：全局：弯撇号／弯引号
@@ -282,10 +282,10 @@ controlled or not...”
 ---
 >  全宇宙の平和のために。銀河
 >  帝国軍に、ズール皇帝に
-for the peace of the whole universe... I won’t let the Galactic Empire’s army, I won’t let Emperor Zuul
+for the peace of the entire universe. I won’t let the Galactic Empire,
 ---
 >  地球を滅ぼさせはしないと……)
-destroy the Earth...)
+or Emperor Zuul, destroy the Earth...)
 
 @44345 George · ジョルジュ
 # 审校：“么”改“吗”；英文 grasped 生硬
@@ -574,7 +574,7 @@ From space, that much is clear.”
 
 @44385 Kenji · ケンジ
 > 「何のお話ですか?」
-“What are you talking about?”
+“What’s this about?”
 
 @44386 Bright · ブライト
 > 「ン……実はな……」
@@ -837,7 +837,7 @@ under our protection.”
 # 检查提示：未用必用译名：弓教授→Prof. Yumi
 > 「それと、もとレジスタンスの博士方、
 >  弓教授や早乙女博士らもね」
-“And also the doctors from the old resistance, Professor Yumi, Dr. Saotome, and the rest.”
+“And also the doctors from the old Resistance, Professor Yumi, Dr. Saotome, and the rest.”
 
 @44425 Sayaka · さやか
 > 「お父さまも!? やっぱり無事だった
@@ -1395,13 +1395,13 @@ If I just defeat Grendizer...)
 
 @44512 Duke · デューク
 > 「なぜ君は僕をねらう!?」
-“Why are you targeting me?!”
+“Why are you after me?!”
 
 @44513 Kirika · キリカ
 # 审校：全局：弯撇号／弯引号
 > 「ズール皇帝はグレンダイザーを倒せば
 >  私の好きにさせてくれるといったわ
-“Emperor Zuul said that if I defeat Grendizer, he’ll let me do as I please.
+“Emperor Zuul said if I defeat Grendizer, he’ll let me do as I please.
 ---
 >  私はあなたを倒して兄の遺志を
 >  継ぐ!」
@@ -1422,7 +1422,7 @@ I’ll defeat you and carry on my brother’s dying wish!”
 @44516 Duke · デューク
 # 审校：全局：弯撇号／弯引号
 > 「ばかな、命を粗末にするな!」
-“Don’t be a fool! Don’t throw your life away!”
+“Don’t be a fool, don’t throw your life away!”
 
 @44517 Kirika · キリカ
 > 「…………」
@@ -1431,26 +1431,26 @@ I’ll defeat you and carry on my brother’s dying wish!”
 @44518 Maria · マリア
 # 审校：I won't forgive you 日语腔
 > 「兄さんをねらうなら、許さないわ!」
-“If you’re aiming for my brother, you’ll have me to deal with!”
+“If you’re after my brother, you’ll have me to deal with!”
 
 @44519 Kirika · キリカ
 > 「兄……兄さん? デューク・フリードは
 >  あなたのお兄さんなの?」
-“Bro... brother? Duke Fleed is your brother?”
+“B-brother? Duke Fleed is your brother?”
 
 @44520 Maria · マリア
 # 审校：全局：弯撇号／弯引号
 > 「そうよ。あたしはマリア・フリード。
 >  デュークは、あたしのたった1人の
-“That’s right. I’m Maria Fleed. Duke is my one and only,
+“That’s right. I’m Maria Fleed. Duke is my one and only
 ---
 >  大事な兄さんだわ!」
-precious brother!”
+dear brother!”
 
 @44521 Kirika · キリカ
 # 审校：全局：弯撇号／弯引号
 > 「そう……そうなの……」
-“I see... so that’s how it is...”
+“I see... So that’s how it is...”
 
 @44522 Kirika · キリカ
 # 审校：全局：弯撇号／弯引号
@@ -1462,11 +1462,11 @@ precious brother!”
 # 审校：全局：弯撇号／弯引号
 > 「いいわ……マリア。私を撃って。それで
 >  私は兄さんのところへ行ける
-“Go ahead... Maria. Shoot me. Then I can be with my brother.
+“It’s all right... Maria. Shoot me. Then I can go to my brother.
 ---
 >  私にも……私にも素敵な兄さんが
 >  いたのよ」
-I... I had a wonderful brother too.”
+I had... I had a wonderful brother too.”
 
 @44524 Maria · マリア
 # 审校：全局：弯撇号／弯引号
@@ -1499,7 +1499,7 @@ work something out for you. Don’t worry.”
 
 @44529 Kirika · キリカ
 > 「ええ……わかったわ」
-“Okay... I will.”
+“Yes... all right.”
 
 @44530 Janera · ジャネラ
 # 审校：“敌人还有残存”不顺；加涅拉自称按口吻卡
@@ -1536,7 +1536,7 @@ Impudent Earthlings. I shall crush you with my own hands!”
 @44536 Tod · トッド
 > 「ショウ、どうやらお前らもオーラバトラー
 >  ごと、地上に残ったクチらしいな」
-“Show, looks like you lot got stuck on the surface, Aura Battlers and all, same as me.”
+“Show, looks like you lot got stuck on the surface too, Aura Battlers and all.”
 
 @44537 Show · ショウ
 # 审校：全局：弯撇号／弯引号
@@ -1559,7 +1559,7 @@ Impudent Earthlings. I shall crush you with my own hands!”
 ---
 >  銀河帝国ってのがどういう奴らか
 >  ってことぐらい、俺だって聞いてるんだ
-Even I’ve heard what kind of bastards this Galactic Empire are.
+Even I’ve heard what kind of bastards run this Galactic Empire.
 ---
 >  貴様への恨みをチャラにする気は
 >  ないが、何をするべきかは
@@ -1576,7 +1576,7 @@ what needs doing.”
 # 审校：全局：弯撇号／弯引号
 > 「トッドが味方してくれるの!?
 >  ウッソォ!」
-“Tod’s gonna fight on our side?! No way!”
+“Tod’s going to fight on our side?! No way!”
 
 @44543 Tod · トッド
 # 审校：原意是反驳“骗人”
@@ -1592,7 +1592,7 @@ what needs doing.”
 @44545 Tod · トッド
 # 审校：全局：弯撇号／弯引号
 > 「チャム。いいんだろう、ショウ」
-“Chum. You don’t mind, do you, Show?”
+“Chum, then. That okay with you, Show?”
 
 @44546 Show · ショウ
 # 审校：全局：弯撇号／弯引号
@@ -1618,7 +1618,7 @@ what needs doing.”
 @44550 Tod · トッド
 > 「ああ、まずはとにかく、あの異星人
 >  どもを倒す」
-“Yeah. First things first, we take down those aliens.”
+“Yeah. First things first. We take down those aliens.”
 
 @44551 Chum · チャム
 # 审校：改顺
@@ -1694,10 +1694,10 @@ what needs doing.”
 # 审校：全局：弯撇号／弯引号
 > 「ひさしぶりだね、ブライト艦長。この
 >  移動要塞ガンドールの建造に
-“It’s been a while, Captain Bright. I’m sorry I took so long building
+“It’s been a while, Captain Bright. I apologize that building this mobile fortress, the Gandor,
 ---
 >  てまどってしまって、申し訳なかった」
-this mobile fortress, the Gandor.”
+took us so long.”
 
 @44566 Bright · ブライト
 > 「移動要塞ガンドール……
@@ -1731,10 +1731,10 @@ this mobile fortress, the Gandor.”
 “Tch... this is as far as I go. Sorry, Show. Looks like I can’t
 ---
 >  できなくなっちまった。あばよ
-come along with you after all. So long.
+come with you after all. So long.
 ---
 >  後は頼むぜ……」
-It’s up to you now...”
+Take care of the rest...”
 
 @44572 Show · ショウ
 > 「トッド!? くっ……」
@@ -1743,7 +1743,7 @@ It’s up to you now...”
 @44573 Chum · チャム
 # 审校：英文改口语
 > 「ショウ……気を落とさないで……」
-“Show... don’t let it get you down...”
+“Show... don’t lose heart...”
 
 @44574 Show · ショウ
 # 审校：全局：弯撇号／弯引号
@@ -1836,7 +1836,7 @@ took us so long.”
 @44591 Bright · ブライト
 > 「移動要塞ガンドール……
 >  博士、将軍もご一緒ですか」
-“The mobile fortress Gandor... Doctor, is the General with you as well?”
+“The mobile fortress Gandor... Doctor, is the General with you too?”
 
 @44592 Dr. Hazuki · 葉月博士
 > 「いや……イゴール将軍は、なくなられた
@@ -2069,14 +2069,14 @@ Those eyes... I’m sure I’ve seen them somewhere...)
 # 审校：全局：弯撇号／弯引号
 > 「頼みがあります。彼女も一緒に
 >  連れて行ってほしいのです。いろいろと
-“I have a favor to ask. I’d like her to come with us. She seems to have ended up with the
+“I have a favor to ask. I’d like her to come with us. Complicated circumstances seem to have
 ---
 >  複雑な事情で攻撃隊に
 >  加わっていたようですが
-attack force for a lot of complicated reasons, but she’s
+landed her in the attack force, but
 ---
 >  平和を望む優しい娘です」
-a kind girl who wants peace.”
+she’s a gentle girl who wants peace.”
 
 @44623 Quattro · クワトロ
 > 「ふむ……」
@@ -2090,7 +2090,7 @@ a kind girl who wants peace.”
 ---
 >  お嬢さん。僕は万丈、
 >  破嵐万丈だ」
-miss. I’m Banjo. Banjo Haran.”
+young lady. I’m Banjo. Banjo Haran.”
 
 @44625 Maria · マリア
 # 审校：全局：弯撇号／弯引号
@@ -2108,12 +2108,12 @@ miss. I’m Banjo. Banjo Haran.”
 “It’ll be fine. I’ll check with everyone just in case, but
 ---
 >  誰も、反対はしないだろう」
-nobody’s going to object.”
+no one’s going to object.”
 
 @44628 Bright · ブライト
 > 「それはそうかもしれんが……まぁいい。
 >  マリア、面倒は君が見てやってくれ」
-“That may be so... Well, fine. Maria, you look after her.”
+“That may be so... well, fine. Maria, you look after her.”
 
 @44629 Maria · マリア
 # 审校：全局：弯撇号／弯引号
@@ -2158,11 +2158,11 @@ tried to kill us, especially you.”
 @44635 Chum · チャム
 # 审校：全局：弯撇号／弯引号
 > 「うん、大丈夫よ。ね、マーベル」
-“Yeah, it’s fine. Right, Marvel?”
+“Yeah, it’ll be fine. Right, Marvel?”
 
 @44636 Marvel · マーベル
 > 「そうね……信じたいわね」
-“I suppose... I want to believe him.”
+“I suppose... I’d like to believe him.”
 
 @44637 Tod · トッド
 > 「そいつはどうも」
@@ -2176,19 +2176,19 @@ tried to kill us, especially you.”
 @44639 Ciela · シーラ
 > 「ドレイクにくみした男……しかし
 >  今、この地上にオーラマシンとともに
-“A man who sided with Drake... But the fact that he remains on this
+“He was a man who sided with Drake... But the fact that he remains here on
 ---
 >  残っているということは、彼もまた
 >  はたすべき役割をもたされているのだと
-earth together with an Aura Machine suggests that he too has
+the surface now, together with an Aura Machine, suggests to me that he too
 ---
 >  考えます。それに今のトッド・ギネスに
 >  は聖戦士としての力を感じます
-a role he is meant to fulfill. Besides, I sense the power of a
+has been given a role to fulfill. Besides, I can sense the power of a Holy Warrior
 ---
 >  信用してもよろしいのでは
 >  ないでしょうか」
-Holy Warrior in Tod Guines now. I believe we may trust him.”
+in Tod Guines now. I believe we may trust him.”
 
 @44640 Bright · ブライト
 > 「そうか……エレ女王はどうですか?」
@@ -2239,13 +2239,13 @@ Fair warning, it’s going to be a hard fight.”
 
 @44646 Show · ショウ
 > 「で、このオーラバトラーは何なんだ?」
-“So what is this Aura Battler?”
+“So what is this Aura Battler, anyway?”
 
 @44647 Tod · トッド
 # 审校：全局：弯撇号／弯引号
 > 「正直いって、俺にもわからん。俺は
 >  お前らにやられたあと、なんとか命を
-“Honestly, I don’t know either. After you lot took me down, I just barely
+“Honestly, I don’t know either. After you lot shot me down, I somehow
 ---
 >  とりとめた。だが、気がついた時には、
 >  ライネックは消えちまってた」
@@ -2255,10 +2255,10 @@ pulled through. But when I came to, the Wryneck was gone.”
 # 审校：全局：弯撇号／弯引号
 > 「シーラさまのお力ね。
 >  私たちのマシンも、本当はすべて
-“That was Queen Ciela’s power. By rights, all our machines should have
+“That must be Lady Ciela’s power. By rights, all our machines
 ---
 >  消えてしまうはずだったわ」
-vanished too.”
+should have vanished too.”
 
 @44649 Tod · トッド
 > 「だろうな。ま、そのあと俺は、
@@ -2283,14 +2283,14 @@ Galactic Empire or whatever came to the Earth Sphere.”
 # 审校：全局：弯撇号／弯引号
 > 「さあな。女王さんのいってた、果たす
 >  べき役割ってやつかもしれないがね
-“Who knows. Maybe it’s that ‘role to fulfill’ the Queen was talking about. Either way,
+“Who knows. Maybe it’s that ‘role to fulfill’ the Queen was talking about.
 ---
 >  どっちみち、やらなきゃならんことだ。
 >  あのオーラバトラーは力がある。なんなら
-it’s gotta be done. That Aura Battler’s got power. If you
+Either way, it’s something that has to be done. That Aura Battler’s got power. If you want,
 ---
 >  お前が使ってもいいんだぜ、ショウ」
-want, you can pilot it, Show.”
+you’re welcome to use it, Show.”
 
 @44652 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
@@ -2409,22 +2409,22 @@ for the rendezvous point in South America.”
 @44668 Shinobu · 忍
 # 审校：全局：弯撇号／弯引号
 > 「別に……何でもねぇよ」
-“Nothing... It’s nothing.”
+“Nothing... it’s nothing.”
 
 @44669 Dr. Hazuki · 葉月博士
 # 审校：of all things 误用；中文与前话统一
 > 「いつまでも落ち込んでいては、将軍
 >  に顔むけできんぞ
-“Keep moping like this, and you’ll never be able to look the General in the eye.
+“If you keep moping forever, you won’t be able to face the General.
 ---
 >  せっかくダンクーガにも新しい武器が
 >  追加されるというのに。しっかりしろ」
-And just when the Dancouga’s getting a new weapon, too. Pull yourself together.”
+And here Dancouga is about to get a new weapon. Pull yourself together.”
 
 @44670 Shinobu · 忍
 > 「ダンクーガの新しい武器?
 >  博士、そいつはいったい……」
-“A new weapon for the Dancouga? Doctor, what in the world is it...”
+“A new weapon for Dancouga? Doctor, what on earth is it...”
 
 @44671 Dr. Hazuki · 葉月博士
 > 「うむ、ガンドール砲のエネルギーを利用
@@ -2453,10 +2453,10 @@ powered-up Dancouken.”
 # 审校：全局：弯撇号／弯引号
 > 「わかったよ、博士。将軍の死を
 >  ムダにしないために、そいつで
-“Got it, Doctor. I won’t let the General’s death be for nothing. I’ll use that thing to
+“Got it, Doctor. So the General’s death won’t be in vain, I’ll use it to
 ---
 >  片っ端から敵をぶった切ってやるぜ」
-carve up every enemy I see.”
+cut down every last enemy in my path.”
 
 @44676 Juzo · 十三
 # 审校：英文时态；中文断句
@@ -2503,11 +2503,11 @@ a power-up.”
 ---
 >  ……俺には何もなかった。親も
 >  兄弟も友だちも何もなかった
-...I had nothing. No parents, no brothers, no friends, nothing.
+...I had nothing. No parents, no siblings, no friends, nothing.
 ---
 >  ……んー、……えーい、ダメだ!
 >  書き直しだ!」
-...Hmm... ...Gah, no good! Gotta rewrite it!”
+...Hmm... ...Argh, no good! I’ll rewrite it!”
 
 @44683 Shingo · 真吾
 # 审校：全局：弯撇号／弯引号
@@ -2832,7 +2832,7 @@ a decision.”
 # 审校：口吻与原文的关切语气不符，You're safe 过于平淡，改为更符合热血的关切表达。
 > 「早乙女博士! ご無事でした
 >  か!」
-“Dr. Saotome! Are you all right?!”
+“Dr. Saotome! You’re safe!”
 
 @44724 Dr. Saotome · 早乙女博士
 # 审校：英文直译；中文“活得挺好”不合

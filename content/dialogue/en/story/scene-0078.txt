@@ -721,13 +721,13 @@ I’ll defeat you and carry on my brother’s dying wish!”
 # 审校：全局：弯撇号／弯引号
 > 「やめるんだ! 君は連中に利用
 >  されているだけだ。死ぬぞ!」
-“Stop! They’re only using you. You’ll die!”
+“Stop! They’re just using you. You’ll get yourself killed!”
 
 @39830 Kirika · キリカ
 # 审校：全局：弯撇号／弯引号
 > 「……私はちっとも、こわくなんか
 >  ないんだから!」
-“...I’m not scared at all!”
+“...I’m not scared at all, not one bit!”
 
 @39831 Duke · デューク
 # 审校：全局：弯撇号／弯引号
@@ -765,7 +765,7 @@ dear brother!”
 # 审校：全局：弯撇号／弯引号
 > (ああ、兄さん……ごめんなさい。私には
 >  これ以上はできないわ)
-(Oh, brother... forgive me. I can’t do any more than this)
+(Oh, brother... I’m sorry. I can’t do this anymore.)
 
 @39838 Kirika · キリカ
 # 审校：全局：弯撇号／弯引号
@@ -834,7 +834,7 @@ work something out for you. Don’t worry.”
 
 @39850 Computer · コンピュータ
 > 「臨界プラズマ温度の90%」
-“Critical plasma temperature at 90%.”
+“90% of critical plasma temperature.”
 
 @39851 Igor · イゴール
 > 「博士」
@@ -873,13 +873,13 @@ work something out for you. Don’t worry.”
 # 审校：英文改口语
 > 「む!? いかん、
 >  基地が襲われたか!?」
-“Hm?! Oh no, is the base under attack?!”
+“Hm?! Damn, have they hit the base?!”
 
 @39859 Alan · アラン
 # 审校：英文改口语
 > 「む!? いかん、
 >  基地が襲われたか!?」
-“Hm?! Oh no, is the base under attack?!”
+“Hm?! Damn, have they hit the base?!”
 
 @39860 Alberto · アルベルト
 # 审校：全局：弯撇号／弯引号
@@ -889,7 +889,7 @@ work something out for you. Don’t worry.”
 ---
 >  これは……アレではないが……いかんな、
 >  これは破壊しておかねばならん」
-This... isn’t the thing, but... this won’t do. It must be destroyed.”
+This... isn’t what we’re after, but... this won’t do. It must be destroyed.”
 
 @39861 Igor · イゴール
 > 「うおおぉぉぉぉっ!!」
@@ -976,7 +976,7 @@ It’s fortunate I didn’t have to fight that man...)
 
 @39876 Schwarz · シュバルツ
 > 「…………ここだ」
-“...Here.”
+“...Over here.”
 
 @39877 Alan · アラン
 > 「…………イゴール将軍」
@@ -1041,7 +1041,7 @@ The young will take up your will and fight on...”
 # 审校：全局：弯撇号／弯引号
 > 「……俺たちの親父は、親父らしい
 >  立派な最期だった。本望だろう」
-“...Our old man went out the way he would’ve wanted. A fitting end for him.”
+“...Our old man met a splendid end, worthy of him. He’d have had no regrets.”
 
 @39887 Shinobu · 忍
 > 「なっ……」
@@ -1159,7 +1159,7 @@ Gandor Cannon, stand by to fire.”
 # 审校：口吻卡阿尔贝鲁特自称“我”；英文同上
 > 「ふん、何があるのか知らんが、このワシ
 >  が直接、確認してくれるわ」
-“Hmph, I don’t know what’s here, but I’ll see it with my own eyes.”
+“Hmph, I don’t know what you have here, but I’ll see it with my own eyes.”
 
 @39910 Dr. Hazuki · 葉月博士
 > 「なんだ!?」
@@ -1183,23 +1183,23 @@ Gandor Cannon, stand by to fire.”
 # 审校：英文改口语
 > 「む!? いかん、
 >  基地が襲われたか!?」
-“Hm?! Oh no, is the base under attack?!”
+“Hm?! Damn, have they hit the base?!”
 
 @39915 Alan · アラン
 # 审校：英文改口语
 > 「む!? いかん、
 >  基地が襲われたか!?」
-“Hm?! Oh no, is the base under attack?!”
+“Hm?! Damn, have they hit the base?!”
 
 @39916 Alberto · アルベルト
 # 审校：全局：弯撇号／弯引号
 > 「ハハハハッ、たわいもない。
 >  たいした抵抗もできんとは。……むう
-“Hahahaha, how pathetic. You couldn’t even put up a decent fight. ...Hm?
+“Hahahaha, how pathetic. You can’t even put up a decent fight. ...Hm?
 ---
 >  これは……アレではないが……いかんな、
 >  これは破壊しておかねばならん」
-This... isn’t the thing, but... this won’t do. It must be destroyed.”
+This... isn’t what we’re after, but... this won’t do. It must be destroyed.”
 
 @39917 Igor · イゴール
 > 「うおおぉぉぉぉっ!!」
@@ -1209,12 +1209,12 @@ This... isn’t the thing, but... this won’t do. It must be destroyed.”
 # 审校：同上
 > 「なに!? フン、旧連邦の
 >  生き残りか。くだらんな」
-“What?! Hmph, a survivor of the former Federation. How tiresome.”
+“What?! Hmph, a survivor of the old Federation. How tiresome.”
 
 @39919 Igor · イゴール
 # 审校：全局：弯撇号／弯引号
 > 「貴様らに竜はやらせはせん!」
-“I won’t let you scum have the dragon!”
+“I won’t let you bastards have the dragon!”
 
 @39920 Alberto · アルベルト
 # 审校：全局：弯撇号／弯引号
@@ -1226,7 +1226,7 @@ This... isn’t the thing, but... this won’t do. It must be destroyed.”
 # 审校：同上；英文拟声
 > 「がはっ!! こ、これしきのことで……
 >  や、やらせはせん、やらせは……」
-“Gah!! Th-this is nothing... I-I won’t let you, I won’t let...”
+“Gah!! Th-this much won’t... I-I won’t let you, I won’t let...”
 
 @39922 Alberto · アルベルト
 > 「その闘志だけは見事なものよ」
@@ -1243,12 +1243,12 @@ This... isn’t the thing, but... this won’t do. It must be destroyed.”
 
 @39925 Schwarz · シュバルツ
 > 「フフフフフフッ、ハーッハハハハハッ!!」
-“Fufufufufu, hahahahahaha!!”
+“Heheheheheh, hahahahahaha!!”
 
 @39926 Alberto · アルベルト
 # 审校：全局：弯撇号／弯引号
 > 「ムッ!? 貴様、あの時の……」
-“Hm?! You’re the one from back then...”
+“Hm?! You’re the one from before...”
 
 @39927 Guerrilla · ゲリラ
 > 「いたぞ! こっちだ!!」
@@ -1295,11 +1295,11 @@ It’s fortunate I didn’t have to fight that man...)
 # 审校：全局：弯撇号／弯引号
 > 「アランか……わずかな間に、よくそこまで
 >  成長したな……もはや、この父を
-“Alan... in such a short time, you’ve grown so much... you’ve already
+“Alan... You’ve grown so much, in so short a time... You’ve already surpassed
 ---
 >  乗り越えてしまった……。
 >  結局……お前の戦いもまた
-surpassed this old man... So in the end... your way of fighting was
+your father... So in the end... your way of fighting was
 ---
 >  正しかったということか……」
 right as well...”
@@ -1314,17 +1314,17 @@ right as well...”
 # 审校：原文两页为同一句，初稿每页都加了引号；改为只在第一页开头和第二页结尾保留引号。
 > 「アラン、ほかの多くの子供たちと
 >  ともに、この世界を、地球を
-“Alan, along with the many other children, protect this world, protect the Earth...
+“Alan, along with all the other children, protect this world, protect the Earth...
 ---
 >  守ってくれ……地球の未来を……
 >  く……」
-protect the future of the Earth... ugh...”
+The future of the Earth... ngh...”
 
 @39937 Schwarz · シュバルツ
 # 审校：同上
 > 「……すまぬ、私がもう少し早ければ
 >  よかったのだが」
-“...I’m sorry. If only I’d come a little sooner.”
+“...Forgive me. If only I’d come a little sooner.”
 
 @39938 Alan · アラン
 # 审校：原文两页为同一句，初稿每页都加了引号；改为只在第一页开头和第二页结尾保留引号。
@@ -1353,7 +1353,7 @@ The young will take up your will and fight on...”
 # 审校：同上；英文改顺
 > 「……俺たちの親父は、親父らしい
 >  立派な最期だった。本望だろう」
-“...Our father met a splendid end, worthy of him. He’d have had no regrets.”
+“...Our old man met a splendid end, worthy of him. He’d have had no regrets.”
 
 @39943 Shinobu · 忍
 > 「なっ……」
@@ -1376,7 +1376,7 @@ The young will take up your will and fight on...”
 # 审校：全局：弯撇号／弯引号
 > 「よし……頼むぞ、竜よ。
 >  ガンドール、発動!」
-“All right... I’m counting on you, dragon. Gandor, activate!”
+“Good... I’m counting on you, dragon. Gandor, activate!”
 
 @39948 Bright · ブライト
 > 「な、なんだこれは……博士!?」
@@ -1547,26 +1547,26 @@ half a year or a full year makes no difference.”
 ---
 >  せっかくダンクーガにも新しい武器が
 >  追加されるというのに。しっかりしろ」
-And here the Dancouga is about to get a new weapon. Pull yourself together.”
+And here Dancouga is about to get a new weapon. Pull yourself together.”
 
 @39975 Shinobu · 忍
 > 「ダンクーガの新しい武器?
 >  博士、そいつはいったい……」
-“A new weapon for the Dancouga? Doctor, what on earth is it...”
+“A new weapon for Dancouga? Doctor, what on earth is it...”
 
 @39976 Dr. Hazuki · 葉月博士
 # 审校：全局：弯撇号／弯引号
 # 检查提示：未用必用译名：断空剣→Dancouken
 > 「うむ、ガンドール砲のエネルギーを
 >  利用するものだ。断空剣を
-“Yes, it uses the Gandor Cannon’s energy. Think of it as an upgraded
+“Yes, it uses the energy of the Gandor Cannon. You can think of it as a
 ---
 >  パワーアップしたものと考えればいい」
-version of the Dancouken.”
+powered-up Dancouken.”
 
 @39977 Masato · 雅人
 > 「断空剣をパワーアップ!?」
-“An upgraded Dancouken?!”
+“A powered-up Dancouken?!”
 
 @39978 Shinobu · 忍
 # 审校：全局：弯撇号／弯引号
@@ -1592,7 +1592,7 @@ cut down every last enemy in my path.”
 # 审校：全局：弯撇号／弯引号
 > 「ああ、おつかれさま、デューク、マリアも。
 >  ん? どうかしたのか?」
-“Well, good work, Duke. You too, Maria. Hm? What’s the matter?”
+“Ah, nice work out there, Duke. You too, Maria. Hm? What’s the matter?”
 
 @39982 Maria · マリア
 > 「ほら、キリカ」
@@ -1604,7 +1604,7 @@ cut down every last enemy in my path.”
 
 @39984 Quattro · クワトロ
 > 「その娘は……?」
-“And who is this girl...?”
+“And this girl...?”
 
 @39985 Daisuke · 大介
 # 审校：全局：弯撇号／弯引号
@@ -1838,28 +1838,28 @@ picked us up, you were saying the exact same thing.”
 # 审校：全局：弯撇号／弯引号
 > 「ホントにもう……外に出て少し
 >  気分転換でもしてきたら
-“Honestly... Why don’t you go outside and get some fresh air?
+“Honestly... Why don’t you go outside and clear your head a little?
 ---
 >  戦闘がおわるたびに続きを書くんだ
 >  とかいって、結局はいっつも
-You say you’ll write more after every battle, but in the end it’s always
+Every time a battle ends you say you’re going to write the next part, and in the end
 ---
 >  書き直しだ、書き直しだって
 >  いってるんだもの。それを聞かされている
-rewrite this, rewrite that. Think about how it is for us,
+it’s always ‘rewrite, rewrite.’ And we’re the ones stuck listening to it.
 ---
 >  こっちの身にもなってよ」
-having to listen to it.”
+Have a little pity on us.”
 
 @40016 Killy · キリー
 # 审校：全局：弯撇号／弯引号
 > 「……そうか、気分転換もいいな。
 >  ここにはナイスなレディがたくさんいるしな
-“...You know, a change of pace might be nice. There are plenty of lovely ladies here.
+“...Hmm, a change of pace might not be bad. Plenty of nice ladies around here.
 ---
 >  彼女らと素敵な時間を過ごす
 >  のも悪くない」
-Spending some quality time with them wouldn’t be bad either.”
+Spending a little quality time with them wouldn’t hurt.”
 
 @40017 Shingo · 真吾
 # 审校：全局：弯撇号／弯引号
@@ -2157,7 +2157,7 @@ with the doctors and Chief Otsuka as well.”
 # 审校：全局：弯撇号／弯引号
 > 「そうですね。エキスパートたちがいれば、
 >  連絡はつけられたでしょう
-“I see. With the experts there, they should have been able to make contact.
+“True. With the experts there, they should have been able to make contact.
 ---
 >  気になるのはBF団の動きですね」
 What worries me is the BF Group’s movements.”
@@ -2425,7 +2425,7 @@ but with you going, they should be fine.”
 # 审校：全局：弯撇号／弯引号
 > 「ああ。奴がいる限り、異星人との
 >  戦いに集中できないからな」
-“Yeah. As long as he’s around, we can’t focus on fighting the aliens.”
+“Yeah. As long as that thing’s around, we can’t focus on fighting the aliens.”
 
 @40096 Manami · マナミ（按段落 3DD4）
 # 审校：全局：弯撇号／弯引号

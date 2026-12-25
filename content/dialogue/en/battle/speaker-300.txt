@@ -50,7 +50,7 @@
 @13531 Guerrilla · ゲリラ
 # 触发：攻击（通用，10/11）
 > 「とどめっ!!」
-“Finish it!!”
+“This finishes it!!”
 
 @13532 Guerrilla · ゲリラ
 # 触发：攻击（通用，11/11）

@@ -27,7 +27,7 @@
 
 @27765 Roze · ロゼ
 > 「未来に生きるために」
-“So that you could live for the future.”
+“So that you may live for the future.”
 
 @27766 Marg · マーグ
 > 「未来に?」
@@ -66,11 +66,11 @@ damage upon them as we possibly can.”
 @27771 Roze · ロゼ
 > 「そして、ズール皇帝陛下じきじきに
 >  隊長に与えられたもっとも重要な
-“And your most important mission, Commander, given to you by Emperor Zuul himself,
+“And the most important mission that His Majesty Emperor Zuul himself
 ---
 >  任務が、裏切り者マーズの
 >  抹殺です」
-is to eliminate the traitor Mars.”
+bestowed upon you, Commander, is the elimination of the traitor Mars.”
 
 @27772 Marg · マーグ
 # 审校：全局：弯撇号／弯引号
@@ -89,7 +89,7 @@ hiding among Earth’s forces?”
 # 审校：全局：弯撇号／弯引号
 > 「裏切り者マーズ……待っていろ、
 >  この俺が息の根をとめてやる」
-“The traitor Mars... Just you wait. I’ll snuff the life out of you myself.”
+“The traitor Mars... Just you wait. I’ll end your life myself.”
 
 @27775 Amuro · アムロ
 > 「ピースミリオンだって?」
@@ -310,7 +310,7 @@ will show it to him.”
 “Both my ZERO and his Epyon carry the same system. You of all people
 ---
 >  それが何かわかるはずだ」
-should know what that means.”
+should know what it is.”
 
 @27808 Duo · デュオ
 > 「まさか……ゼロシステムか!?」
@@ -416,7 +416,7 @@ anyone sane.”
 @27823 Duo · デュオ
 > 「……お前しばらく会わないうちに
 >  性格変わってないか?」
-“...Did your personality change while I was gone?”
+“...Did your personality change since I last saw you?”
 
 @27824 Heero · ヒイロ
 > 「気のせいだ」
@@ -644,7 +644,7 @@ gone numb...”
 # 审校：长定语改短句
 > 「ああ、軍人やそのための訓練を
 >  つんできた鉄也たちとは、違うからな」
-“Yeah. We’re not like Tetsuya and the others. They’re soldiers, trained for this.”
+“Yeah. We’re not like soldiers, or like Tetsuya and the others, who trained for this.”
 
 @27859 Naoto · ナオト
 # 审校：全局：弯撇号／弯引号
@@ -708,30 +708,30 @@ announcing it to the whole Earth Sphere right now. Look.”
 @27866 Quinze · カーンズ
 > 「かつて平和的自治権の確立
 >  を願った我々宇宙コロニーに
-“To us space colonists, who once wished for the establishment of peaceful autonomy,
+“We of the space colonies once sought only peaceful self-rule,
 ---
 >  対し、地球側は常に武力に
 >  よる弾圧を行ってきた。連邦の
-the people of Earth have always responded with armed oppression. Such was the age of
+yet Earth has always answered us with armed oppression. So it was under the Federation,
 ---
 >  時代しかり、異星人を排除
 >  したOZの時代しかりなのだ。今また
-the Federation, and such was the age of OZ, which drove out the aliens. Now once again
+and so it was under OZ, which drove out the aliens. Now once again
 ---
 >  地球圏は新たな危機に直面
 >  しているが、その罪を見逃して
-the Earth Sphere faces a new crisis, but that sin cannot simply be overlooked.
+the Earth Sphere faces a new crisis, but that does not absolve Earth of its sins.
 ---
 >  いいものではない。我々の敵は、
 >  地球に根ざすすべての存在である
-Our enemy is everything rooted on Earth.
+Our enemy is everything rooted in the Earth.
 ---
 >  そして我々宇宙革命軍
 >  ホワイトファングは大義を貫くための
-And we, the Space Revolutionary Army White Fang, have welcomed a leader to carry out
+And we, the Space Revolutionary Army White Fang, have welcomed a leader
 ---
 >  指導者を迎えた」
-our great cause.”
+to see our righteous cause through.”
 
 @27867 Duo · デュオ
 > 「おい、こいつは……」
@@ -989,10 +989,10 @@ will eliminate you!”
 @27908 Takeru · タケル
 > 「マーグ……兄さん!? いったい
 >  どうしたっていうんだ、マーグ!
-“Marg... brother?! What on earth happened to you, Marg!
+“Marg... brother?! What’s gotten into you, Marg?!
 ---
 >  俺の兄は、そんな男じゃなかった」
-My brother was never that kind of man.”
+My brother was never that kind of man!”
 
 @27909 Marg · マーグ
 # 审校：全局：弯撇号／弯引号
@@ -1026,12 +1026,12 @@ My brother was never that kind of man.”
 # 审校：全局：弯撇号／弯引号
 > 「貴様のような奴はズール皇帝の
 >  名のもとに処分してくれる!」
-“A man like you will be disposed of in Emperor Zuul’s name!”
+“In the name of Emperor Zuul, I’ll dispose of scum like you!”
 
 @27916 Takeru · タケル
 # 审校：保留拖长音，但初稿已可接受；此处未改。
 > 「マーグ、やめろぉぉーっ!」
-“Marg, stooop!”
+“Marg, stoooop!”
 
 @27917 Naida · ナイーダ
 # 审校：全局：弯撇号／弯引号
@@ -1049,7 +1049,7 @@ true...”
 @27919 Duke · デューク
 # 审校：全局：弯撇号／弯引号
 > 「どうした、マリア」
-“What’s wrong, Maria?”
+“What is it, Maria?”
 
 @27920 Maria · マリア
 > 「あれに乗っているのは
@@ -1068,7 +1068,7 @@ true...”
 @27923 Duke · デューク
 > 「フリード星人……
 >  生き残りがいたのか?
-“A Fleed... so there were other survivors?
+“A Fleed... There were survivors?
 ---
 >  しかし、なぜ……」
 But why...”
@@ -1081,7 +1081,7 @@ But why...”
 # 审校：全局：弯撇号／弯引号
 > 「これは……ナイーダ? 君はナイーダだろ
 >  う!? 僕だ、デューク・フリードだ!」
-“That’s... Naida? You’re Naida, aren’t you?! It’s me, Duke Fleed!”
+“Wait... Naida? You’re Naida, aren’t you?! It’s me, Duke Fleed!”
 
 @27926 Naida · ナイーダ
 # 审校：全局：弯撇号／弯引号
@@ -1458,7 +1458,7 @@ Let us begin the third act.”
 @27978 Roze · ロゼ
 > 「隊長をまどわせようとしているのです。
 >  なぜそのようなことを気になさるのですか」
-“He is trying to confuse you, Commander. Why let such things trouble you?”
+“He is trying to confuse you, Commander. Why do you let it bother you?”
 
 @27979 Marg · マーグ
 # 审校：全局：弯撇号／弯引号
@@ -1473,7 +1473,7 @@ He has a face just like mine. And he calls me brother...”
 @27980 Roze · ロゼ
 > (いけない……洗脳が弱まって
 >  いる……?)
-(This is bad... is the brainwashing wearing off...?)
+(No... Is the brainwashing wearing off...?)
 
 @27981 Roze · ロゼ
 # 检查提示：未用必用译名：マーグ隊→Marg Squad
@@ -1482,7 +1482,7 @@ He has a face just like mine. And he calls me brother...”
 
 @27982 Marg · マーグ
 > 「目……?」
-“My eyes...?”
+“Eyes...?”
 
 @27983 Marg · マーグ
 > 「う……」
@@ -1491,15 +1491,15 @@ He has a face just like mine. And he calls me brother...”
 @27984 Roze · ロゼ
 > 「マーズはあなたの敵、銀河帝国の
 >  敵。マーズを倒すのがあなたの使命
-“Mars is your enemy, the enemy of the Galactic Empire. Your mission is to destroy Mars.
+“Mars is your enemy, the enemy of the Galactic Empire. Defeating Mars is your mission.
 ---
 >  マーズを倒すのよ」
-Destroy Mars.”
+Defeat Mars.”
 
 @27985 Marg · マーグ
 > 「……マーズ……マーズは俺が倒す!
 >  マーズ!!」
-“...Mars... I will destroy Mars! Mars!!”
+“...Mars... I will defeat Mars! Mars!!”
 
 @27986 Henken · ヘンケン
 # 审校：全局：弯撇号／弯引号
@@ -1571,7 +1571,7 @@ Though the D.P.S. control system is a little scary.”
 # 审校：全局：弯撇号／弯引号
 > 「月面制圧時にOZが入手した
 >  そうです。ただ適応できるパイロットが
-“Apparently OZ got hold of it when they took the Moon. But they couldn’t find a pilot who could
+“Apparently OZ got hold of it when they took the moon. But they couldn’t find a pilot who could
 ---
 >  見つからなくて、未完成機として
 >  放置されていたところを、アナハイムが
@@ -1708,7 +1708,7 @@ ready for launch. I’ll have the Nu loaded aboard.”
 
 @28012 Henken · ヘンケン
 > 「あ、ああ」
-“Oh, all right.”
+“O-oh, right.”
 
 @28013 Chan · チェーン
 # 审校：全局：弯撇号／弯引号
@@ -1745,7 +1745,7 @@ alive and well.”
 # 审校：祖尔皇帝为威严暴君，voice 要求无缩写，将“he's”改为“he is”。
 > 「うぅむ、マーズめ。あやつに関しては
 >  ワシの誤算であったわ」
-“Mmm, curse that Mars. With him, I miscalculated.”
+“Hmm, Mars... He was a miscalculation on my part.”
 
 @28019 Wahl · ワール
 # 审校：精读：对皇帝

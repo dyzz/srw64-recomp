@@ -108,7 +108,7 @@ OZ is trying to figure out who they are right now.”
 # 审校：全局：弯撇号／弯引号
 > 「彼だって、こうなる可能性は
 >  考えてたでしょう
-“He must have known this could happen.
+“He must have known this could happen, too.
 ---
 >  あなたが悪いんじゃないんだから」
 It’s not your fault.”
@@ -140,11 +140,11 @@ Pull yourself together already.”
 # 审校：英文病句；中文更顺
 > 「ははっ、ガラじゃないけどさ。
 >  {PartnerName}と仲間として
-“Haha, it’s not really my style, but... the only ones who fought alongside {PartnerName} as a teammate
+“Ha ha, it’s not really my style, but the only ones who ever fought alongside {PartnerName}
 ---
 >  戦ったことがあるのは、お前の他には
 >  俺とさやかさんとルーくらいだからな
-are you, me, Sayaka, and Roux.
+besides you are me, Sayaka, and Roux.
 ---
 >  万丈はどっか行っちまったままだし」
 And Banjo’s still off who knows where.”
@@ -152,7 +152,7 @@ And Banjo’s still off who knows where.”
 @26661 Brad · ブラッド（按段落 3DD3）
 # 审校：补全整条台词的外层引号
 > 「すまん……お前たち……」
-“Sorry... all of you...”
+“Thanks... all of you...”
 
 @26662 Koji · 甲児
 # 审校：全局：弯撇号／弯引号
@@ -169,7 +169,7 @@ And Banjo’s still off who knows where.”
 # 审校：更口语
 > 「ならいいんだけど。あ、そうそう、
 >  アストナージさんが
-“Well, good. Oh, right, Astonaige said he wants to talk
+“Good, then. Oh, right, Astonaige said he wanted to talk to you
 ---
 >  回収したヴァイローズの件で
 >  話があるっていってたわよ」
@@ -195,14 +195,14 @@ about the Virose we recovered.”
 # 审校：全局：弯撇号／弯引号
 > 「スーパーアースゲインといったところかな。
 >  かなりパワーアップするようだ
-“Call it the Super Earthgain, I guess. Looks like a serious power-up.
+“Call it the Super Earthgain, I guess. Looks like a pretty big power boost.
 ---
 >  操縦関連のシステムはいじらなくて
 >  すむから、俺たちでもなんとかできるが、
-We won’t have to touch the control systems, so we can handle it ourselves, but
+We won’t have to mess with the control systems, so even we can manage it,
 ---
 >  どうする?」
-what do you want to do?”
+but what do you want to do?”
 
 @26669 Brad · ブラッド（按段落 3DD3）
 > ({PartnerNick}…………師匠……
@@ -223,7 +223,7 @@ what do you want to do?”
 # 审校：更口语
 > 「よし、それじゃさっそくとりかかるとするか
 >  シャリー、ジャネット、来てくれないか」
-“All right, let’s get right to it. Shirley, Janet, give me a hand, will you?”
+“Alright, let’s get right on it, then. Shirley, Janet, come over here, would you?”
 
 @26673 Brad · ブラッド（按段落 3DD3）
 # 审校：全局：弯撇号／弯引号
@@ -438,7 +438,7 @@ Kill Mars and I’ll disarm it. Understood?”
 @26700 Daisuke · 大介
 # 审校：英文重复
 > 「……ついに、ついに来てしまったのか」
-“...So it’s finally happened. They’ve come at last.”
+“...So they’ve come. They’ve finally come.”
 
 @26701 Hikaru · ひかる
 # 审校：补全整条台词的外层引号
@@ -478,7 +478,7 @@ but even then you didn’t end up fighting, did you?”
 ---
 >  しかし、今度ばかりは違うんだ。
 >  奴らが、銀河帝国がついに
-But this time is different. They’ve come. The Galactic Empire has finally
+But this time is different. They... the Galactic Empire has finally
 ---
 >  来てしまった。奴らは
 >  ムゲゾルバドスとは違う
@@ -486,7 +486,7 @@ come. They’re not like Muge Zorbados.
 ---
 >  支配などしない。
 >  戦った相手を滅ぼすだけだ」
-They don’t bother ruling. They simply destroy whoever they fight.”
+They don’t rule. They simply destroy whoever they fight.”
 
 @26705 Hikaru · ひかる
 # 审校：补全整条台词的外层引号
@@ -609,7 +609,7 @@ Naoto, Akira and the others won’t be satisfied. Please, just put up with it fo
 @26723 Chibodee · チボデー
 # 审校：全局：弯撇号／弯引号
 > 「ホントに大丈夫かよ」
-“You sure you’ll be okay?”
+“You sure about that?”
 
 @26724 Bright · ブライト
 > 「お前たちも早く配置につけ」
@@ -705,13 +705,13 @@ Hey, report this to Commander Gandal.”
 @26738 Blacky · ブラッキー
 > 「マーズにデューク・フリードか。
 >  これはついているぞ。フハハハハハッ」
-“Mars and Duke Fleed both? What a stroke of luck. Hahahahaha!”
+“Mars and Duke Fleed. This is my lucky day. Hahahahaha!”
 
 @26739 Duke · デューク
 # 审校：全局：弯撇号／弯引号
 > 「来たか……この地球を
 >  フリード星のようにはさせん!」
-“So they’ve come... I won’t let this Earth end up like Planet Fleed!”
+“So you’ve come... I won’t let Earth end up like Planet Fleed!”
 
 @26740 Bright · ブライト
 > 「くっ、あいつがいっていた敵か!?
@@ -744,7 +744,7 @@ Hey, report this to Commander Gandal.”
 # 审校：盖亚用 it，与同剧情统一
 > (ガイヤーを呼べばいい。
 >  どこにいてもお前が呼べば応える)
-(Call Gaia. Wherever you are, it will come when you call.)
+(Then call Gaia. Wherever you are, it will answer your call.)
 
 @26746 Takeru · タケル
 > (……わかった)
@@ -787,7 +787,7 @@ remember?!”
 @26753 Marg · マーグ
 # 审校：全局：弯撇号／弯引号
 > 「来たか。マーズ、いくぞ!」
-“There you are. Mars, here we go!”
+“So you came. Here I come, Mars!”
 
 @26754 Takeru · タケル
 # 审校：同句统一
@@ -814,7 +814,7 @@ remember?!”
 # 审校：全局：弯撇号／弯引号
 > 「俺の名はマーグ。
 >  マーズ、そんなことでは俺は倒せんぞ!」
-“My name is Marg. Mars, you won’t defeat me like that!”
+“My name is Marg. Mars, you’ll never beat me like that!”
 
 @26759 Takeru · タケル
 > 「貴様は何者だ!?」
@@ -843,11 +843,11 @@ remember?!”
 # 审校：全局：弯撇号／弯引号
 > 「戦っている間だけ……
 >  俺は生きていられる
-“Only while I fight... can I stay alive.
+“Only while I’m fighting... can I stay alive.
 ---
 >  父の名はイデア、
 >  母の名はアイーダという」
-Our father was named Idea, and our mother Aida.”
+Our father was named Idea, and our mother, Aida.”
 
 @26765 Takeru · タケル
 > 「つあぁぁぁっ!?」
@@ -880,7 +880,7 @@ Our father was named Idea, and our mother Aida.”
 @26771 Blacky · ブラッキー
 # 审校：全局：弯撇号／弯引号
 > 「ええい、作戦は失敗か!」
-“Blast it, the operation’s failed!”
+“Blast, the operation’s failed!”
 
 @26772 Takeru · タケル
 # 审校：英文直译不通
@@ -1317,10 +1317,10 @@ to protect this planet and bring about peace. Without it, we cannot see this fig
 # 审校：全局：弯撇号／弯引号
 > 「でもシーラさま、あたしたちいつになったら
 >  バイストンウェルに帰れるのか
-“But Lady Ciela, we don’t know when we’ll ever be able to return
+“But Lady Ciela, when are we ever going to get back to Byston Well?
 ---
 >  わからないのよ」
-to Byston Well.”
+Nobody knows!”
 
 @26832 Ciela · シーラ
 # 审校：全局：弯撇号／弯引号
@@ -1341,7 +1341,7 @@ to see it through. Be patient. Isn’t that right, Show Zama?”
 @26834 Chum · チャム
 # 审校：全局：弯撇号／弯引号
 > 「そうじゃないけど……ショウのいじわる!」
-“It’s not that... you’re so mean, Show!”
+“It’s not that... Show, you meanie!”
 
 @26835 Elle · エレ
 > 「そうですか……また
@@ -1354,7 +1354,7 @@ That explains it.”
 @26836 Bright · ブライト
 # 审校：布莱特对香姆的“なにか?”是询问对方想说什么，原译“What do you mean?”语气偏质问，改为“What is it?”更符合舰长口吻。
 > 「なにか?」
-“What is it?”
+“Is something wrong?”
 
 @26837 Elle · エレ
 > 「悪意のオーラが増大しているのを

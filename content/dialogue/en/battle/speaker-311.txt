@@ -48,13 +48,13 @@
 @13864 Neo Zeon Soldier · ネオジオン兵
 # 触发：攻击（通用，9/11）
 > 「当たれっ!」
-“Hit him!”
+“Hit!”
 
 @13865 Neo Zeon Soldier · ネオジオン兵
 # 触发：攻击（通用，10/11）
 # 审校：とどめ喊话
 > 「とどめっ!!」
-“Finish him!!”
+“This ends it!!”
 
 @13866 Neo Zeon Soldier · ネオジオン兵
 # 触发：攻击（通用，11/11）
@@ -155,7 +155,7 @@
 # 触发：轻伤（剩余 HP 90% 以上）（通用，5/5）
 # 审校：轻伤情境
 > 「当たっただけだ!」
-“It only grazed me!”
+“So you landed a hit. Big deal!”
 
 @13884 Neo Zeon Soldier · ネオジオン兵
 # 触发：回避（通用，1/7）

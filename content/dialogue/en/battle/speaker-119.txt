@@ -150,7 +150,7 @@
 @10373 Blacky · ブラッキー
 # 触发：中伤（剩余 HP 30–90%）（通用，6/7）
 > 「ワハハハハハッ、なにをやっている!」
-“Wahahahahaha, what are you doing!”
+“Wahahahahaha, what are you doing?!”
 
 @10374 Blacky · ブラッキー
 # 触发：中伤（剩余 HP 30–90%）（通用，7/7）

@@ -427,7 +427,7 @@ heading for Axis as well. Have the lunar units keep them pinned.”
 ---
 >  これでは死んでいった同胞たちへ
 >  申しわけが立たぬ
-This is no way to face our fallen comrades.
+How could we ever face our fallen comrades?
 ---
 >  ハマーン殿、先陣はぜひ、私に」
 Lady Haman, please, let me take the vanguard.”
@@ -621,7 +621,7 @@ to worry about us. If we’re going to move, this is a good chance.”
 “Right... judging by their movements, they’re clearly not paying attention to us.
 ---
 >  余裕がないのかもしれん」
-They may not be able to afford it.”
+They may have their hands full.”
 
 @47337 Rish · リッシュ（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
@@ -654,7 +654,7 @@ so don’t stare at me like that.”
 “Right... judging by their movements, they’re clearly not paying attention to us.
 ---
 >  余裕がないのかもしれん」
-They may not be able to afford it.”
+They may have their hands full.”
 
 @47342 Brad · ブラッド（按段落 3DD3）
 # 审校：全局：弯撇号／弯引号
@@ -1224,11 +1224,11 @@ or else...”
 # 审校：英文 you said it, right 不通
 > 「僕はハマーンの出方を見てから、
 >  考えたいですね。出る前に
-“I’d like to see how Haman moves before deciding. Before we left,
+“I’d like to see how Haman moves before deciding. I said it before we left,
 ---
 >  いいましたよね、ハマーンは、こちらを
 >  抑えておく余裕がなさそうだって
-we said it ourselves: Haman doesn’t seem to have the leeway to hold us down.
+remember? Haman doesn’t seem to have the leeway to hold us down.
 ---
 >  なら、ハマーンの性格なら、
 >  グレミーを叩くのを
@@ -1400,7 +1400,7 @@ I repeat, all hands, battle stations!”
 # 审校：竭尽全力不贴切，英文生硬
 > 「月を出るだろうとは思ったが……
 >  よくもこんなところまで来たものだな
-“I thought you’d leave the Moon, but... to think you’d come all the way out here.
+“I thought you’d leave the moon, but... to think you’d come all the way out here.
 ---
 >  私はいまグレミーを倒すことだけで、
 >  手いっぱいだ
@@ -1523,7 +1523,7 @@ I need only eliminate them both!”
 # 审校：竭尽全力不贴切，英文生硬
 > 「月を出るだろうとは思ったが……
 >  よくもこんなところまで来たものだな
-“I thought you’d leave the Moon, but... to think you’d come all the way out here.
+“I thought you’d leave the moon, but... to think you’d come all the way out here.
 ---
 >  私はいま、グレミーを倒すことだけで
 >  手いっぱいだ
@@ -1543,7 +1543,7 @@ I have no time to play with you.”
 If the Axis Forces are going to tear each other apart, we’ll just take advantage of it.
 ---
 >  いやでも、おつき合い願おうか」
-Sorry, but you’re coming along whether you like it or not.”
+Like it or not, you’ll have to keep us company.”
 
 @47476 Haman · ハマーン
 # 审校：全局：弯撇号／弯引号
@@ -1567,7 +1567,7 @@ more than us. You said so yourself just now.”
 @47478 Haman · ハマーン
 > 「アムロ・レイ……
 >  お前は人を不愉快にさせる」
-“Amuro Ray... you have a way of making people uncomfortable.”
+“Amuro Ray... you have a way of getting under people’s skin.”
 
 @47479 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
@@ -1603,7 +1603,7 @@ It’ll end the same way. I can see that much.”
 # 审校：全局：弯撇号／弯引号
 > 「きいた風な口をきく。私は
 >  アステロイドベルトの、ぞっとするほど
-“You talk as if you know. I’ve lived gazing at the Asteroid Belt, at a universe so
+“You talk as if you know. I’ve lived out in the Asteroid Belt, staring into a space so
 ---
 >  暗く冷たい宇宙を見つめながら
 >  生きてきた。その間に、地球の
@@ -1953,7 +1953,7 @@ and will reach Axis before we do.”
 
 @47542 Mashymre · マシュマー
 > 「はっ?」
-“Huh?”
+“Pardon?”
 
 @47543 Haman · ハマーン
 # 审校：全局：弯撇号／弯引号
@@ -2023,7 +2023,7 @@ Unforgivable.)
 # 审校：as is 直译
 > 「そのままアクシズ周辺に
 >  展開させろ。ハマーンは必ずくる」
-“Have it deploy around Axis directly. Haman will surely come.”
+“Send it straight into position around Axis. Haman will surely come.”
 
 @47554 Arius · アリアス
 > 「了解です」

@@ -130,7 +130,7 @@ Follow me and crush him!”
 # 审校：全局：弯撇号／弯引号
 > 「いま月から来た映像を
 >  チェックしてもらってます」
-“They’re going over the footage that just came in from the Moon.”
+“They’re going over the footage that just came in from the moon.”
 
 @42249 Amuro · アムロ
 > 「ベルトーチカ?」
@@ -295,7 +295,7 @@ Be ready to launch at any time!”
 # 审校：全局：弯撇号／弯引号
 > 「はっ。グレミー様のために、命にかえて
 >  もハマーンの艦隊を叩いてみせます!」
-“Yes. For Lord Glemy, I’ll strike down Haman’s fleet even at the cost of my life!”
+“Yes, ma’am! For Lord Glemy, I’ll strike down Haman’s fleet even at the cost of my life!”
 
 @42274 Ple-Two · プルツー
 > 「よし、行けッ!」
@@ -449,7 +449,7 @@ I’m not going to kick the bucket over something like this!”
 
 @42299 Rakan · ラカン
 > 「なぜだ!? なぜこんなことが……!?」
-“Why?! Why did this happen...?!”
+“Why?! How could this happen...?!”
 
 @42300 Arius · アリアス
 # 审校：全局：弯撇号／弯引号

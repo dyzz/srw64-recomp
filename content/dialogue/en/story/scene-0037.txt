@@ -41,7 +41,7 @@ Also, it’d be wise to pass this along to OZ as well, just in case.”
 # 审校：全局：弯撇号／弯引号
 > 「私、月へ行ってアナハイムの
 >  オクトバー氏と会ってきます
-“I’m going to the Moon to meet with Mr. October of Anaheim.
+“I’m going to the moon to meet with Mr. October of Anaheim.
 ---
 >  クワトロ大尉が今後のことで
 >  話をつけたそうなので」
@@ -50,7 +50,7 @@ Captain Quattro has apparently come to an arrangement with him about what’s ne
 @25203 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
 > 「月へ? しかし、危険じゃないのか?」
-“To the Moon? But isn’t that dangerous?”
+“To the moon? But isn’t that dangerous?”
 
 @25204 Chan · チェーン
 # 审校：全局：弯撇号／弯引号
@@ -294,11 +294,11 @@ that leapt forward thanks to war. Medicine is one of them.”
 # 审校：全局：弯撇号／弯引号
 > 「いやならやめろよ。
 >  そうすりゃ分け前も増える」
-“If you don’t want in, back out. That just means a bigger cut for us.”
+“If you don’t like it, quit. More for the rest of us.”
 
 @25244 Mondo · モンド
 > 「そうそう」
-“Yeah, yeah.”
+“Yeah, exactly.”
 
 @25245 Judau · ジュドー
 > 「しっ、静かにしろ」
@@ -364,11 +364,11 @@ Struggle is the world’s natural state.”
 @25254 Lady · レディ
 > 「それには無駄な血が流れすぎます。
 >  閣下はすべての人々を愛せる
-“That would shed far too much needless blood. You are capable of loving all people.
+“That would spill far too much needless blood. Your Excellency is a man who can love
 ---
 >  お方。宇宙から地球圏の
 >  平和を築けるお方です」
-You are the one who can build peace for the Earth Sphere from space.”
+all people. A man who can build peace across the Earth Sphere from space.”
 
 @25255 Treize · トレーズ
 > 「レディ、君は自分の理想で
@@ -392,10 +392,10 @@ built day by day. One man’s future means nothing.”
 @25258 Lady · レディ
 > 「閣下の未来は決まっております。
 >  宇宙にこそ
-“Your future is already decided. Space is
+“Your Excellency’s future is already decided. It is in space,
 ---
 >  閣下の未来が存在します」
-where your future lies.”
+and nowhere else, that your future lies.”
 
 @25259 Treize · トレーズ
 # 审校：全局机械：破折号→省略号/Foundation/撇号/Ciela
@@ -441,7 +441,7 @@ Lady, come back to me... my beloved Lady Une.”
 # 审校：全局：弯撇号／弯引号
 > 「動かないでっていってるでしょ!
 >  人質がどうなってもいいの?」
-“I said don’t move! Do you want the hostage to get hurt?”
+“I said don’t move! Want something to happen to the hostage?”
 
 @25266 Anna · アンナ
 > 「ん…………」
@@ -455,7 +455,7 @@ Lady, come back to me... my beloved Lady Une.”
 # 审校：全局：弯撇号／弯引号
 > 「悪いけど、
 >  おじさんも人質になってもらうよ」
-“Sorry, old man, but you’re going to be a hostage too.”
+“Sorry, mister, but you’re gonna be a hostage too.”
 
 @25269 Judau · ジュドー
 > 「おいビーチャ、早くしろ」
@@ -488,7 +488,7 @@ If you don’t hand over a Mobile Suit, we can’t guarantee their lives!”
 @25273 Benkei · ベンケイ
 # 审校：全局：弯撇号／弯引号
 > 「なんだよ、なんの騒ぎだ?」
-“What’s going on? What’s all the commotion?”
+“What’s going on? What’s all this racket?”
 
 @25274 David · デビッド
 > 「あ、アンナ!」
@@ -529,10 +529,10 @@ Judau, hurry it up.”
 # 审校：全局：弯撇号／弯引号
 > 「ちっ、ガキどもがよ。お前ら、
 >  俺たちを知っててやってんなら
-“Tch, a bunch of brats. If you’re pulling this knowing who we are,
+“Tch, damn brats. If you’re doing this knowing who we are,
 ---
 >  それなりの覚悟はできてんだろうな」
-then you’d better be ready for what’s coming.”
+then you’d better be ready for the consequences.”
 
 @25281 Mondo · モンド
 # 审校：全局：弯撇号／弯引号
@@ -541,7 +541,7 @@ then you’d better be ready for what’s coming.”
 
 @25282 Chibodee · チボデー
 > 「やーれやれ、バカなガキどもだぜ」
-“Oh, brother. What a bunch of stupid kids.”
+“Jeez, what a bunch of dumb kids.”
 
 @25283 George · ジョルジュ
 # 审校：去掉 I cannot forgive it 套话
@@ -590,7 +590,7 @@ that is inexcusable.”
 @25291 Elle · エル
 > 「わ、わかったわよ!
 >  なんなのよあんたたち!」
-“F-fine! Just who the hell are you people?!”
+“F-Fine! What is with you people?!”
 
 @25292 Schwarz · シュバルツ
 # 审校：修瓦鲁兹是神秘严肃的忍者，原文「修業が足りなかったようだな」语气更正式，译文应更庄重。
@@ -669,7 +669,7 @@ Amuro, Kamille, I’m counting on you. Bring him in.”
 # 审校：全局：弯撇号／弯引号
 > 「そこのお前! おとなしくZを返せ!
 >  そうすればケガはしなくてすむ!」
-“You there! Give back the Z, nice and quiet! Then nobody gets hurt!”
+“You there! Give the Z back quietly, and you won’t get hurt!”
 
 @25306 Judau · ジュドー
 # 审校：全局：弯撇号／弯引号
@@ -801,7 +801,7 @@ All hands, intercept the OZ forces! Don’t let them near the colony!!”
 # 审校：全局：弯撇号／弯引号
 > 「ウソだろ!? コロニーにはエルたちや、
 >  俺の妹だっているんだそ!」
-“You’re kidding, right?! Elle and my little sister are in the colony!”
+“You’re kidding, right?! Elle and the others are in that colony! So is my little sister!”
 
 @25328 Kamille · カミーユ
 # 审校：全局：弯撇号／弯引号
@@ -912,7 +912,7 @@ Now I get to kill you with my own hands!!”
 “This is Milliardo Peacecraft of the Sanc Kingdom.
 ---
 >  これより諸君らを援護する」
-We will now provide support.”
+I will now provide you with support.”
 
 @25346 Quattro · クワトロ
 # 审校：全局：弯撇号／弯引号
@@ -1096,7 +1096,7 @@ Hyahahahahahaha!!”
 ---
 >  同じグラドス人として、
 >  せめて私の手で眠らせてやる」
-As a fellow Gradosian, the least I can do is put you down myself.”
+As a fellow Gradosian, the least I can do is lay you to rest with my own hands.”
 
 @25380 Gosterro · ゴステロ
 # 审校：全局：弯撇号／弯引号
@@ -1176,7 +1176,7 @@ As a fellow Gradosian, the least I can do is put you down myself.”
 
 @25395 Rosamia · ロザミア
 > 「見つけた、お兄ちゃん!」
-“Found you, big brother!”
+“I found you, big brother!”
 
 @25396 Kamille · カミーユ
 > 「ロザミィ!? どうして……」
@@ -1191,14 +1191,14 @@ As a fellow Gradosian, the least I can do is put you down myself.”
 # 审校：全局：弯撇号／弯引号
 > 「あれか……くっ、なんだこれは。
 >  ロザミア特尉
-“That’s it... Ngh, what is this? Special Lieutenant Rosamia,
+“That’s it... ngh, what is this? Special Lieutenant Rosamia.
 ---
 >  聞こえるか、ロザミア特尉」
-can you hear me, Special Lieutenant Rosamia?”
+Can you hear me, Special Lieutenant Rosamia?”
 
 @25399 Rosamia · ロザミア
 > 「うぅぅ……頭が痛い……あうぅ」
-“Ugh... my head hurts... agh...”
+“Ugh... my head hurts... agh.”
 
 @25400 Kamille · カミーユ
 # 审校：全局：弯撇号／弯引号
@@ -1208,7 +1208,7 @@ can you hear me, Special Lieutenant Rosamia?”
 
 @25401 Rosamia · ロザミア
 > 「お……お兄ちゃん……くぅ……」
-“B... big brother... ngh...”
+“B-Big brother... ngh...”
 
 @25402 Gates · ゲーツ
 # 审校：全局：弯撇号／弯引号
@@ -1227,7 +1227,7 @@ can you hear me, Special Lieutenant Rosamia?”
 @25405 Rosamia · ロザミア
 > 「くっ……ここは……敵だと!?
 >  敵だ……この敵は、空を落とす」
-“Ngh... this place... is the enemy?! The enemy... this enemy will bring down the sky.”
+“Ngh... this place is... the enemy?! The enemy... this enemy will bring down the sky.”
 
 @25406 Kamille · カミーユ
 # 审校：全局：弯撇号／弯引号
@@ -1248,7 +1248,7 @@ can you hear me, Special Lieutenant Rosamia?”
 @25409 Quattro · クワトロ
 > 「カミーユ! そいつは敵の
 >  強化人間だ。撃墜しろ!」
-“Kamille! That one is an enemy enhanced human. Shoot her down!”
+“Kamille! She’s an enemy enhanced human. Shoot her down!”
 
 @25410 Kamille · カミーユ
 # 审校：全局：弯撇号／弯引号
@@ -1281,7 +1281,7 @@ can you hear me, Special Lieutenant Rosamia?”
 # 审校：机械统一：特尉 保留为特殊部队军衔（用户 2026-09-26 定）
 > 「……わ、私は……き、聞こえております
 >  ゲーツ特尉。う……頭が……」
-“...I-I... y-yes, I hear you, Special Lieutenant Gates. Ngh... my head...”
+“...I-I... I can hear you, Special Lieutenant Gates. Ugh... my head...”
 
 @25416 Gates · ゲーツ
 # 审校：全局：弯撇号／弯引号
@@ -1303,7 +1303,7 @@ can you hear me, Special Lieutenant Rosamia?”
 “This is Milliardo Peacecraft of the Sanc Kingdom.
 ---
 >  これより諸君らを援護する」
-We will now provide you with support.”
+I will now provide you with support.”
 
 @25420 Quattro · クワトロ
 # 审校：全局：弯撇号／弯引号
@@ -1621,7 +1621,7 @@ Nothing more.”
 
 @25459 Takeru · タケル
 > 「う……うぅ……」
-“U... ugh...”
+“Ugh... nngh...”
 
 @25460 ???
 > 「目覚めよマーズ」

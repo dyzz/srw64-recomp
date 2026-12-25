@@ -375,7 +375,7 @@ begun to move. It won’t be as simple as it was with Blex.”
 # 审校：全局：弯撇号／弯引号
 > 「バスクにやらせる。
 >  なにをいまさらと、いうであろうがな」
-“I will leave it to Bask. No doubt you will ask why now, after all this.”
+“I will leave it to Bask. No doubt he will ask why it took us this long.”
 
 @36746 Ehrlich · エルリッヒ（按段落 3DD1）
 > 「お呼びでしょうか」
@@ -508,7 +508,7 @@ to face the aliens. Surely you understand that much.”
 @36767 Ehrlich · エルリッヒ（按段落 3DD1）
 # 审校：机械统一：特佐 保留为特殊部队军衔（用户 2026-09-26 定）
 > 「しかし特佐……」
-“But Special Colonel...”
+“But, Special Colonel...”
 
 @36768 Bask · バスク
 # 审校：机械统一：特尉 保留为特殊部队军衔（用户 2026-09-26 定）
@@ -531,11 +531,11 @@ inquiry board for what you did on the moon.”
 # 审校：全局：弯撇号／弯引号
 > 「ふん、最初からそうしておればよいのだ
 >  ところでな
-“Hmph, you should have done that from the start. By the way,
+“Hmph. You should have done that from the start. By the way,
 ---
 >  貴官には恋人がおったはずだが、
 >  名はなんといったか」
-you had a lover, didn’t you? What was her name?”
+you had a lover, didn’t you? What was her name again?”
 
 @36771 Ehrlich · エルリッヒ（按段落 3DD1）
 # 审校：按人设修正语气／称呼（2026-11-01，docs/script/original-characters.md）
@@ -1460,7 +1460,7 @@ that this is wrong, can’t you?!”
 
 @36911 主角
 > 「{PartnerNick}」
-“{PartnerNick}”
+“{PartnerNick}.”
 
 @36912 对手
 # 审校：全局：弯撇号／弯引号
@@ -1991,11 +1991,11 @@ here is a signpost that will show you how to live from now on.”
 
 @36979 George · ジョルジュ
 > (…………殺気……?)
-(......Killing intent...?)
+(...Killing intent...?)
 
 @36980 ???
 > 「…………」
-“......”
+“...”
 
 @36981 Treize · トレーズ
 > 「ほう、まだ残っている者がいるとは。
@@ -2018,7 +2018,7 @@ I bear you no grudge, but I’ve come to take your life. You will die.”
 
 @36984 Kyral · キラル
 > 「ムッ!?」
-“Hmph?!”
+“Hm?!”
 
 @36985 George · ジョルジュ
 # 审校：全局：弯撇号／弯引号
@@ -2081,7 +2081,7 @@ the greatest martial artists in the Earth Sphere.”
 
 @36996 Argo · アルゴ
 > 「逃げたか」
-“He fled.”
+“He got away?”
 
 @36997 Sai Saici · サイ・サイシー
 > 「そうみたいだね」
@@ -2235,15 +2235,15 @@ blades once more with a man like you. Heh... that was a fine battle.”
 @37021 Kyral · キラル
 > 「この私の光を失った目にも、
 >  お前を支える仲間たちの姿が
-“Even to these eyes that have lost their light, the comrades standing behind you
+“Even these eyes of mine, robbed of their light, could clearly see the comrades
 ---
 >  はっきりと見えた。まさかこの目に
 >  もう1度
-were plain to see. I never thought these eyes would once again
+standing behind you. To think these eyes would ever
 ---
 >  あのようなものが見えるとはな。
 >  礼をいうぞ。……さらばだ!」
-see such a thing. You have my thanks. ...Farewell!”
+see such a thing again. You have my thanks. ...Farewell!”
 
 @37022 Domon · ドモン
 > 「キラル・メキレル……お前とは
@@ -2252,7 +2252,7 @@ see such a thing. You have my thanks. ...Farewell!”
 
 @37023 Kyral · キラル
 > 「く……無念……」
-“Ngh... how regrettable...”
+“Ngh... Not like this...”
 
 @37024 Treize · トレーズ
 > 「すまない。君たちが
@@ -2527,7 +2527,7 @@ To that end, we need only use the same method.”
 “Defeat Jamitov, huh. Bask doesn’t seem to command much loyalty.
 ---
 >  奴はキリマンジャロにいるのか?」
-Is he at Kilimanjaro?”
+So is Jamitov at Kilimanjaro?”
 
 @37047 Garrison · ギャリソン
 > 「それはこちらでも確認しております」
@@ -2599,11 +2599,11 @@ Treize of OZ, the guy you all hate, remember?”
 @37060 Lawrence · ローレンス
 > 「それが、いましがた、付近を
 >  偵察中だったコスモクラッシャーの
-“My lady, just now, the Cosmo Crusher crew, while scouting the area,
+“The Cosmo Crusher crew were scouting the area just now,
 ---
 >  方々が、{PartnerName}お嬢様を
 >  発見なさいました」
-found Lady {PartnerName}.”
+and they have found Lady {PartnerName}.”
 
 @37061 Manami · マナミ（按段落 3DD4）
 # 审校：补译：原稿页数错误
@@ -2838,15 +2838,15 @@ wanted to check with you.”
 # 检查提示：未用必用译名：スイームルグ→Simurgh
 > 「エルブルスの件でね。
 >  ほら、前にスイームルグとエルブルスが
-“It’s about the Elbulls. Remember I told you before that the Simurgh and
+“It’s about the Elbulls. Remember how I told you the Simurgh and the Elbulls
 ---
 >  ドッキングできるように設計されて
 >  いたっていう話をしただろう?
-the Elbulls were designed to dock with each other? So we’ve been doing
+were designed so they could dock together?
 ---
 >  それで、俺たちで
 >  ちょっと調べてたんだよ」
-a little digging.”
+So we’ve been looking into it a bit.”
 
 @37096 Shirley · シャリー
 > 「結論からいうとね、両方とも
@@ -2943,7 +2943,7 @@ so it’s over there. All right, I’ve found you, you devils. Just you watch...
 
 @37105 Maria · マリア
 > 「見つかった!? えい!」
-“He spotted me?! Hah!”
+“I’ve been spotted?! Hah!”
 
 @37106 Koji · 甲児
 > 「くっ!」
@@ -2952,7 +2952,7 @@ so it’s over there. All right, I’ve found you, you devils. Just you watch...
 @37107 Erika · エリカ
 # 审校：全局：弯撇号／弯引号
 > 「どうしたの!? 甲児さん!」
-“What’s wrong?! Koji!”
+“What’s wrong, Koji?!”
 
 @37108 Daisuke · 大介
 > 「甲児くん!? どうしたんだ!?」
@@ -2971,7 +2971,7 @@ so it’s over there. All right, I’ve found you, you devils. Just you watch...
 @37111 Daisuke · 大介
 # 审校：原文“そのペンダントは!”是话说到一半的省略，译文“that pendant is!”语法不完整且不自然，改为省略号更符合语境。
 > 「くっ……!? 待て、そのペンダントは!」
-“Ngh...?! Wait, that pendant...!”
+“Ngh...?! Wait, that pendant!”
 
 @37112 Maria · マリア
 > 「やぁっ!!」
@@ -2988,7 +2988,7 @@ so it’s over there. All right, I’ve found you, you devils. Just you watch...
 “Grace Maria Fleed, daughter of King Fleed!
 ---
 >  グレンダイザーを取りもどしに来た!」
-I’ve come to take Grendizer back!”
+I’ve come to take back Grendizer!”
 
 @37115 Daisuke · 大介
 > 「フリード王の娘……マリア!?」
@@ -3081,7 +3081,7 @@ From now on, we stay together.”
 @37132 Koji · 甲児
 > 「だってよ……大介さんが……
 >  大介さんが……」
-“But... Daisuke... Daisuke, he...”
+“But... Daisuke... Daisuke...”
 
 @37133 Quattro · クワトロ
 > 「どうしたというのだ」
@@ -3207,13 +3207,13 @@ of Special Colonel Bask for it.”
 @37151 Ark · アーク（按段落 3DD1）
 > 「……わかる話だな。月の件も、
 >  命令違反だっただろうし」
-“...That makes sense. What he did on the Moon was probably against orders, too.”
+“...That makes sense. What he did on the moon was probably against orders, too.”
 
 @37152 Garrison · ギャリソン
 # 审校：全局：弯撇号／弯引号
 > 「はい。皆様方が月を脱出された
 >  後、実は彼とごく親しい間柄の
-“Yes. After you all escaped from the Moon, it seems a woman very close to him
+“Yes. After you all escaped from the moon, it seems a woman very close to him
 ---
 >  女性が、バスク・オムの命令で
 >  軟禁されたようです」
@@ -3483,7 +3483,7 @@ holding on to. But I can’t spare any forces for this.”
 @37190 Brad · ブラッド（按段落 3DD3）
 > 「師匠……俺は、俺はどうしたらいい
 >  のですか……教えてください師匠……」
-“Master... What should I do...? Please tell me, Master...”
+“Master... What should I do... what should I do...? Please, tell me, Master...”
 
 @37191 Koji · 甲児
 # 审校：全局：弯撇号／弯引号
@@ -3511,18 +3511,18 @@ It’s not your fault.”
 # 审校：全局：弯撇号／弯引号
 > 「そうそう。まったくドモンといい
 >  あんたといい、単純な奴に限って
-“That’s right. Honestly, you and Domon both. It’s always the simple types
+“That’s right. Honestly, you and Domon both, it’s always the simple types
 ---
 >  ショック受けると
 >  ズーンと沈んじゃうんだから
-who sink like a rock the moment something hits them.
+who sink like a stone the moment something hits them.
 ---
 >  もっとシャキッとしなさいよ」
-Snap out of it already.”
+Pull yourself together already.”
 
 @37196 Brad · ブラッド（按段落 3DD3）
 > 「ルー・ルカもか……」
-“Roux Louka, you too...”
+“You too, Roux Louka...”
 
 @37197 Koji · 甲児
 # 审校：全局：弯撇号／弯引号
@@ -3539,12 +3539,12 @@ Banjo was worried about you too.”
 
 @37198 Brad · ブラッド（按段落 3DD3）
 > 「すまん……お前たち……」
-“Sorry... all of you...”
+“Thanks... all of you...”
 
 @37199 Koji · 甲児
 # 审校：全局：弯撇号／弯引号
 > 「いいって。それより、大丈夫かよ?」
-“Don’t mention it. Anyway, are you okay?”
+“Don’t mention it. More to the point, you okay?”
 
 @37200 Brad · ブラッド（按段落 3DD3）
 # 审校：全局：弯撇号／弯引号
@@ -3556,7 +3556,7 @@ Banjo was worried about you too.”
 # 审校：全局：弯撇号／弯引号
 > 「ならいいんだけど。あ、そうそう、
 >  アストナージさんが
-“Good, then. Oh, that’s right, Astonaige said he wants to talk to you
+“Good, then. Oh, right, Astonaige said he wanted to talk to you
 ---
 >  回収したヴァイローズの件で
 >  話があるっていってたわよ」
@@ -3575,22 +3575,22 @@ about the Virose we recovered.”
 # 审校：全局：弯撇号／弯引号
 > 「おう、来たな。
 >  ちょっとこれを見てくれないか」
-“Oh, you’re here. Take a look at this for a second.”
+“Hey, there you are. Take a look at this, will you?”
 
 @37205 Brad · ブラッド（按段落 3DD3）
 > 「こ、これは……アストナージ、こいつは
 >  いったい……」
-“Th-this is... Astonaige, what in the world is this...?”
+“Th-This is... Astonaige, just what is this...?”
 
 @37206 Astonaige · アストナージ
 # 审校：词条：ヴァイローズ=Virose
 > 「ヴァイローズを調べてたら、このデータが
 >  出てきたんだ。どうやら、お前の
-“I was examining the Virose, and this data turned up. It seems your
+“I found this data while examining the Virose. Looks like your
 ---
 >  アースゲインとヴァイローズは、もとは1つ
 >  だったらしくてな」
-Earthgain and the Virose were originally one and the same.”
+Earthgain and the Virose were originally a single machine.”
 
 @37207 Brad · ブラッド（按段落 3DD3）
 # 审校：全局：弯撇号／弯引号
@@ -3602,11 +3602,11 @@ Earthgain and the Virose were originally one and the same.”
 # 审校：全局：弯撇号／弯引号
 > 「スーパー・アースゲインといったところかな
 >  かなりパワーアップするようだ
-“I’d say it’s a Super Earthgain. It looks like it’ll get a good deal more powerful.
+“Call it a Super Earthgain. Looks like it’d be a big power boost.
 ---
 >  操縦関連のシステムはいじらなくて
 >  すむから、俺たちでもなんとかできるが、
-We won’t have to touch the control systems, so even we can manage it, but...
+We won’t have to touch the control systems, so even we can manage it, but
 ---
 >  どうする?」
 what do you say?”
@@ -3632,16 +3632,16 @@ what do you say?”
 @37213 Brad · ブラッド（按段落 3DD3）
 > ({PartnerNick}……お前はそれを知って
 >  いたんだな……。だからなのか? だから
-({PartnerNick}... So you knew about it... Is that why? Is that why
+({PartnerNick}... so you knew about it... Is that why? Is that why
 ---
 >  あんなにも俺を……。師匠……どうして
 >  です。どうして……)
-you were so... Master... Why? Why...)
+you were so... Master... why? Why...)
 
 @37214 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
 > 「な、なんだ、どうした!?」
-“Wh-what, what’s going on?!”
+“W-what, what’s going on?!”
 
 @37215 Mika · ミカ
 # 审校：全局：弯撇号／弯引号
@@ -3656,10 +3656,10 @@ you were so... Master... Why? Why...)
 # 审校：お兄さん 是武的哥哥，不是阿姆罗的
 > 「たぶん、ギシン星の超能力者
 >  です! お兄さんがさらわれて、タケルが
-“Probably a psychic from Planet Gishin! His brother was taken, and Takeru
+“It’s probably a Gishin psychic! They took his brother, and Takeru
 ---
 >  それを追ってガイヤーで……」
-went after him in the Gaia...”
+went after them in the Gaia...”
 
 @37218 Beltorchika · ベルトーチカ
 # 审校：全局：弯撇号／弯引号
@@ -3669,7 +3669,7 @@ went after him in the Gaia...”
 @37219 Amuro · アムロ
 > 「タケルの奴め。ブライト、誰かにあとを
 >  追わせるんだ」
-“That Takeru. Bright, have someone go after him.”
+“Takeru, honestly. Bright, send someone after him.”
 
 @37220 Bright · ブライト
 # 审校：全局机械：?!/Gaia/Virose/Professor/Banjo
@@ -3715,32 +3715,32 @@ Special Lieutenant, have the rest of them search the ship for enemies.”
 @37228 Takeru · タケル
 # 审校：Takeru 对皇帝怒吼，加“the likes of”更贴合原文「お前に」的轻蔑语气。
 > 「お前に礼儀など無用だ!」
-“I have no need for courtesy toward the likes of you!”
+“I owe you no courtesy!”
 
 @37229 Emperor Zuul · ズール皇帝
 > 「マーズ、我が銀河帝国に戻れ。
 >  宇宙は広大だ。お前にはまだまだ
-“Mars, return to my Galactic Empire. Space is vast. You still have
+“Mars, return to my Galactic Empire. Space is vast. There is still much
 ---
 >  やらねばならぬことがある。地球などに
 >  いつまでもかかわっているヒマはないのだ
-much you must do. You have no time to waste on a world like Earth.
+you must do. You have no time to waste on a planet like Earth.
 ---
 >  マーズ、地球を破壊して
 >  帰って来い」
-Mars, destroy Earth and come back.”
+Mars, destroy Earth and return.”
 
 @37230 Takeru · タケル
 > 「黙れズール! 俺の父などといって
 >  だまそうとしたくせに! 俺はお前の
-“Silence, Zuul! You tried to deceive me by claiming to be my father! I will
+“Silence, Zuul! You tried to deceive me by calling yourself my father! I’ll
 ---
 >  思い通りにはならないぞ!」
-never do as you wish!”
+never do what you want!”
 
 @37231 Emperor Zuul · ズール皇帝
 > 「愚かな奴」
-“Foolish creature.”
+“Foolish boy.”
 
 @37232 Takeru · タケル
 > 「ぐうぅぅっ……おのれぇっ!!」
@@ -3749,7 +3749,7 @@ never do as you wish!”
 @37233 Takeru · タケル
 > 「くっ……俺は……勝ったのか……。
 >  マーグ! 兄さん、どこだ!?」
-“Ngh... Did I... win...? Marg! Brother, where are you?!”
+“Ngh... did I... win...? Marg! Brother, where are you?!”
 
 @37234 Ryoma · リョウ
 > 「いたぞ!」
@@ -3780,7 +3780,7 @@ What the hell’s a guy like that doing here?!”
 # 审校：全局：弯撇号／弯引号
 > 「わからない……俺は確かにズールと戦
 >  って……そうだ、兄さんを探してくれ!」
-“I don’t know... I definitely fought Zuul, and... that’s right, look for my brother!”
+“I don’t know... I definitely fought Zuul, and... Wait, my brother! Help me look for him!”
 
 @37239 Hayato · ハヤト
 # 审校：Even if you tell us to look 生硬
@@ -3804,7 +3804,7 @@ who fit the description.”
 @37242 Shinobu · 忍
 # 审校：全局：弯撇号／弯引号
 > 「くそっ! どっからの攻撃だ!?」
-“Damn it! Where’s the attack coming from?!”
+“Damn it! Where’s that attack coming from?!”
 
 @37243 Ryoma · リョウ
 > 「みんな、マシンへもどれ!」
@@ -3825,11 +3825,11 @@ who fit the description.”
 @37247 Emperor Zuul · ズール皇帝
 > 「マーズよ、お前はワシと対等に
 >  戦えたと思っておろうが、あれはワシの
-“Mars, you think you fought me as an equal, but that was nothing more than my
+“Mars, you may think you fought me as an equal, but that was merely my
 ---
 >  影にすぎん。無駄なことをしたな。
 >  ワハハハハハハハッ」
-shadow. What a waste of effort. Wahahahahahahaha!”
+shadow. A wasted effort. Wahahahahahahaha!”
 
 @37248 Takeru · タケル
 > 「くっ……兄さぁぁぁぁぁぁーんっっ!!」

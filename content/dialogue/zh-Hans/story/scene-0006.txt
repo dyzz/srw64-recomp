@@ -238,7 +238,7 @@
 @17921 对手
 # 审校：按人设修正语气／称呼（2026-11-01，docs/script/original-characters.md）
 > 「思い出していただけたようですわね」
-“看来你总算想起来了。”
+“看来您总算想起我来了。”
 
 @17922 甲儿 · 甲児
 > 「じいさん、あれ誰だい?
@@ -249,18 +249,18 @@
 # 审校：末页“就是这么回事吧”接不上
 > 「……{PartnerSurname}子爵家の、
 >  {PartnerName}お嬢様です
-“……是{PartnerSurname}子爵家的{PartnerName}大小姐。
+“……是{PartnerSurname}子爵家的{PartnerName}大小姐，
 ---
 >  {HeroName}お嬢様の
 >  いとこにあたる方です
-是{HeroName}大小姐的表亲。
+{HeroName}大小姐的表亲。
 ---
 >  なるほど、エルブルスの設計図は
 >  {PartnerSurname}家にあったと
-原来如此，凤翼的设计图是在{PartnerSurname}家，
+原来如此，是{PartnerSurname}家手里
 ---
 >  いうわけですな」
-原来是这么回事。”
+存有凤翼的设计图。”
 
 @17924 西蒙娜 · シモーヌ
 # 审校：“成为我们的同伴”改口语

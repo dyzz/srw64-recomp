@@ -559,7 +559,7 @@ building a new age. Get along, you two.”
 @49755 Milliardo · ミリアルド
 # 审校：全局：弯撇号／弯引号
 > 「やはり、来ますか」
-“So they’re coming after all.”
+“So you think they’ll come after all?”
 
 @49756 Char · シャア
 > 「くるな。この程度であきらめるような
@@ -1110,7 +1110,7 @@ then I have to stop it no matter what.”
 # 审校：全局：弯撇号／弯引号
 > 「艦長、このスピードじゃ
 >  無理ですよ!」
-“Captain, we can’t make it at this speed!”
+“Captain, we can’t handle this speed!”
 
 @49843 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
@@ -1555,7 +1555,7 @@ and saw this battle is bound to think harder
 ---
 >  考えられるようになる。こんな状態に
 >  なった地球圏だからこそ
-about the Earth. With the Earth Sphere in the state it’s in, that’s exactly why
+about the Earth. It’s precisely because the Earth Sphere is in this state that
 ---
 >  人類はもう1度
 >  やり直すことだってできるんでしょう!?」
@@ -1796,7 +1796,7 @@ I... aaaaaaah!!!”
 @49948 Char · シャア
 # 审校：全局：弯撇号／弯引号
 > 「やられただと!? ……ララァ、私を……」
-“I’m hit?! ...Lalah, I...”
+“I’m hit?! ...Lalah, guide me...”
 
 @49949 Quess · クェス
 > 「あ……あぁ……大佐……!?
@@ -1855,7 +1855,7 @@ success! Those of us who remain will finish it ourselves!”
 @49958 Heero · ヒイロ
 > 「……ゼクス機の撃破を確認……
 >  任務終了……」
-“...Confirmed destruction of the Zechs unit... Mission complete...”
+“...Zechs’s unit confirmed destroyed... Mission complete...”
 
 @49959 Milliardo · ミリアルド
 > 「くっ……これまでか……」
@@ -2203,7 +2203,7 @@ blacked out our radio! We can’t get through!!”
 # 审校：全局：弯撇号／弯引号
 > 「あきらめるのはまだ早いってことさ。
 >  艦長、ここは僕たちにまかせてくれ」
-“It means it’s too soon to give up. Captain, leave this to us.”
+“I’m saying it’s too soon to give up. Captain, leave this to us.”
 
 @50014 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
@@ -3185,7 +3185,7 @@ She’s going by the Darlian name again now.”
 @50163 Eiji · エイジ
 # 审校：エイジ的姐姐是彩香，单数；初稿误译为复数 sisters。
 > 「……姉さんたちは?」
-“...What about my sister?”
+“...What about my sister and the others?”
 
 @50164 Sally · サリィ
 # 审校：全局：弯撇号／弯引号
@@ -3340,7 +3340,7 @@ style.”
 # 审校：全局：弯撇号／弯引号
 > 「そうだなぁ、俺たちも先生のところに
 >  戻るかな」
-“Yeah, I guess we’ll head back to the Teacher’s place too.”
+“Yeah, I guess we’ll head back to the Professor’s place too.”
 
 @50184 Sayaka · さやか
 # 审校：our fathers 不对
@@ -3507,7 +3507,7 @@ on their way out to it.”
 # 审校：英文 endure it mentally 生硬
 > 「ああ。記憶喪失っていってたけど、
 >  たぶん、精神が耐えきれなかったんだ」
-“Yeah. She said she has amnesia, but her mind probably just couldn’t take it.”
+“Yeah. They said she has amnesia, but her mind probably just couldn’t take it.”
 
 @50214 Amuro · アムロ
 > 「……あの子か……」
@@ -3549,7 +3549,7 @@ And there are three of them!!”
 # 审校：全局：弯撇号／弯引号
 > 「なぁに、こいつでケリつけちまえば、
 >  今度こそ本当に
-“What are you worried about? Once we finish them off with this,
+“What are you worried about? Once we finish them off here,
 ---
 >  終わりってもんだぜ!」
 this time it’ll really be over!”
@@ -3579,4 +3579,4 @@ they’re grouped together concerns me. Everyone, please be careful.”
 @50225 Bright · ブライト
 > 「わかっている。
 >  総員、戦闘配置につけ!」
-“Understood. All hands, battle stations!”
+“I know. All hands, battle stations!”

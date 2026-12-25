@@ -116,29 +116,29 @@ fire burning within you! Get out of my sight, trash!”
 @43544 Glemy · グレミー
 > 「私は、ザビ家の血をひく者として、
 >  この地球圏を
-“As one of the Zabi bloodline, I must lead
+“As one of the Zabi bloodline, it falls to me to guide this Earth Sphere
 ---
 >  正しく導かねばならんのだ!
 >  貴様にはわかるまい!」
-the Earth Sphere down the right path! You could never understand!”
+down the right path! You could never understand!”
 
 @43545 Judau · ジュドー
 # 审校：中英长句，英文重复
 > 「わかってたまるかよ!
 >  地球はメチャメチャだし
-“Like hell I could! The Earth is in ruins,
+“Like I’d want to! The Earth’s a wreck,
 ---
 >  コロニーだって半分も残っちゃいない
 >  今はね、人類全体が
-and not even half the colonies are left. Now all of humanity
+and not even half the colonies are left. Right now, all of humanity has to
 ---
 >  新しくやりなおさなければいけないんだ。
 >  あんたみたいな小さなことにこだわる
-has to start over. People like you, hung up on petty things,
+start over. People like you, hung up on petty things,
 ---
 >  人間は、倒さなくちゃ地球圏に
 >  未来は見えないんだよ!」
-have to be taken down, or there’s no future for the Earth Sphere!”
+have to be taken down, or the Earth Sphere has no future!”
 
 @43546 Glemy · グレミー
 > 「小さなことだと!? 私の大義を
@@ -203,7 +203,7 @@ Kill Judau, Ple-Two!”
 @43557 Judau · ジュドー
 > 「あんたと一緒じゃ、プルもプルツーも
 >  不幸になる!」
-“Stay with you and Ple and Ple-Two will both end up miserable!”
+“As long as they’re with you, Ple and Ple-Two will both be miserable!”
 
 @43558 Glemy · グレミー
 > 「黙れ! 貴様などにいったい
@@ -323,7 +323,7 @@ Uwaaaaaaaah, no, my head...”
 # 审校：全局：弯撇号／弯引号
 # 检查提示：未用必用译名：プルツー→Ple-Two
 > 「プルツー……かわいそうだけど!」
-“Ple-Two... I’m sorry, but!”
+“Ple-Two... I’m sorry, but I have to!”
 
 @43580 Ple-Two · プルツー
 > 「くっ……お前などにっ!!」
@@ -351,13 +351,13 @@ Uwaaaaaaaah, no, my head...”
 # 审校：全局：弯撇号／弯引号
 # 检查提示：未用必用译名：プルツー→Ple-Two
 > 「プルツー、止められないのなら、せめて!」
-“Ple-Two, if I can’t stop you, then at least!”
+“Ple-Two, if I can’t stop you, then at least let me...!”
 
 @43586 Ple-Two · プルツー
 # 审校：全局：弯撇号／弯引号
 > 「お前は不愉快だ!
 >  ここからいなくなれ!!」
-“You’re an eyesore! Get out of here!!”
+“You’re an eyesore! Disappear from here!!”
 
 @43587 Bright · ブライト
 > 「そうか。グレミーは倒したか……」

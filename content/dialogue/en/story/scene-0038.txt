@@ -95,18 +95,18 @@ we need to let people know that we exist.”
 ---
 >  武力行使を示威的に
 >  行いはじめている
-against its opponents and riots. With the Sanc Kingdom and its
+against its opponents and against any unrest.
 ---
 >  完全平和主義を掲げる
 >  サンクキングダムの存在もあって
-absolute pacifism in the picture, it seems people who have grown
+And with the Sanc Kingdom championing complete pacifism,
 ---
 >  OZの支配体制に懐疑的に
 >  なっている人々も
-skeptical of OZ’s rule are starting to appear
+it seems more and more people
 ---
 >  出始めているらしい」
-as well.”
+are growing skeptical of OZ’s rule.”
 
 @25494 Koji · 甲児
 # 审校：全局：弯撇号／弯引号
@@ -580,7 +580,7 @@ the meals you gave me. So why are you fighting a war, anyway?”
 # 审校：全局：弯撇号／弯引号
 > 「あたしは反帝国のレジスタンスに
 >  自分から参加したわ。当時は
-“I joined the anti-Empire resistance on my own. Back then,
+“I joined the anti-Empire Resistance on my own. Back then,
 ---
 >  それが正しいことだって信じてたから。
 >  ムゲ帝国がいなくなった今でも同じ
@@ -945,11 +945,11 @@ Run, Heero. Are you listening to me, Heero?”
 # 审校：全局：弯撇号／弯引号
 > 「カトル、俺はお前が過ちを犯して
 >  いると思う。コロニーのためと信じて
-“Quatre, I think you’re making a mistake. For those of us who believed it was for the colonies
+“Quatre, I think you’re making a mistake. For those of us who fought
 ---
 >  戦ってきた俺たちには、
 >  この結果は確かに残念なことだ
-and fought, this outcome is a bitter one.
+believing it was for the colonies, this outcome is a bitter one.
 ---
 >  だがこれが現実だ。
 >  受け入れるしかない。そして残るのは
@@ -961,7 +961,7 @@ is what each of us must face in our own hearts...”
 @25606 Quatre · カトル
 # 审校：补全整条台词的外层引号
 > 「…………」
-“............”
+“...”
 
 @25607 Trowa · トロワ
 # 审校：全局：弯撇号／弯引号
@@ -1116,7 +1116,7 @@ Might as well wrap things up around here...)
 @25628 Selain · セレイン（按段落 3DD2）
 # 审校：原文首尾为「」，应使用弯引号“”包裹整段。
 > 「何が言いたい」
-“What are you trying to say?”
+“What are you getting at?”
 
 @25629 Rish · リッシュ（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
@@ -1141,14 +1141,14 @@ and look where it’s got me. Things have gotten real weird. Me, of all people.�
 # 审校：去掉 can't be helped；中文“迷上你的男人这件事”拗口
 > 「ま、俺はお前の敵だった。だから
 >  どんな結果でもそりゃあ仕方ねぇ
-“Well, I was your enemy. So however it turns out, I can’t complain.
+“Well, I was your enemy. So however this turns out, that’s just how it goes.
 ---
 >  だけどな、俺がお前に
 >  惚れてた男だったってことだけは
 But just remember one thing:
 ---
 >  覚えておいてくれ」
-I was the guy who fell for you.”
+I was a guy who was crazy about you.”
 
 @25632 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
@@ -1596,11 +1596,11 @@ I am not allowed to choose one!”
 # 审校：原文首尾为「」，应使用弯引号“”包裹整段。
 > 「{PartnerName}……あなた……ばかよ。
 >  こんな風に死んだって
-“{PartnerName}... you... you fool. Dying like this,
+“{PartnerName}... you... you fool. Dying like this...
 ---
 >  誰も、喜んでなんてくれないのに……
 >  ばかよ、あなたは
-no one is going to thank you for it... You fool.
+won’t make anyone happy... You fool...
 ---
 >  ……{PartnerName}……」
 ...{PartnerName}...”
@@ -1635,7 +1635,7 @@ escaped safely.”
 @25694 Lawrence · ローレンス
 # 审校：补全整条台词的外层引号
 > 「とんでもございません」
-“Not at all.”
+“Not at all, my lady.”
 
 @25695 Hilde · ヒルデ
 # 审校：补全整条台词的外层引号

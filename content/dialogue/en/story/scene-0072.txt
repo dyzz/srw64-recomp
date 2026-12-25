@@ -268,7 +268,7 @@ I thank you.”
 # 审校：原文没有“兄ちゃん”对应的“my man”式亲昵称呼，且Sai对Takeru的称呼应保持简洁，去掉多余添加。
 > 「よう、タケルの兄ちゃん、
 >  また見舞いかい?」
-“Yo, Takeru, visiting again?”
+“Yo, Takeru, visiting your brother again?”
 
 @30703 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
@@ -378,7 +378,7 @@ in front of Domon.”
 @30723 Emperor Zuul · ズール皇帝
 # 审校：Emperor Zuul's voice requires no contractions, so "you've" should be "you have".
 > 「よく来たな、マーズ」
-“So you have come, Mars.”
+“So you’ve come, Mars.”
 
 @30724 Takeru · タケル
 > 「マーグをどうした!?」
@@ -387,12 +387,12 @@ in front of Domon.”
 @30725 Emperor Zuul · ズール皇帝
 > 「幼い頃に地球に送られたせいか、
 >  皇帝への礼儀を知らぬようだな」
-“It seems being sent to Earth as an infant left you ignorant of the respect owed your emperor.”
+“It seems being sent to Earth so young has left you ignorant of the courtesy owed to your Emperor.”
 
 @30726 Takeru · タケル
 # 审校：直译
 > 「お前に礼儀など無用だ!」
-“Manners are wasted on you!”
+“I owe you no courtesy!”
 
 @30727 Emperor Zuul · ズール皇帝
 > 「マーズ、我が銀河帝国にもどれ。
@@ -467,25 +467,25 @@ never do what you want!”
 
 @30739 Emperor Zuul · ズール皇帝
 > 「ハハハハハッ」
-“Ha ha ha ha ha!”
+“Hahahahaha!”
 
 @30740 Takeru · タケル
 > 「ズール!? ばかな……?」
-“Zuul?! But how...?”
+“Zuul?! Impossible...?”
 
 @30741 Emperor Zuul · ズール皇帝
 # 审校：更通顺
 > 「マーズよ、お前はワシと対等に
 >  戦えたと思っておろうが、あれはワシの
-“Mars, you think you fought me as an equal, but that was nothing more than my
+“Mars, you may think you fought me as an equal, but that was merely my
 ---
 >  影にすぎん。無駄なことをしたな。
 >  ワハハハハハハハッ」
-shadow. You fought for nothing. Wah ha ha ha ha ha ha ha!”
+shadow. A wasted effort. Wahahahahahahaha!”
 
 @30742 Takeru · タケル
 > 「くっ……兄さぁぁぁぁぁぁーんっっ!!」
-“Ngh... Brotheeeeeeeer!!”
+“Ngh... Brotheeeeer!!”
 
 @30743 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
@@ -518,7 +518,7 @@ shadow. You fought for nothing. Wah ha ha ha ha ha ha ha!”
 “Crew of the {HeroMech}, I am Quinze of the Space
 ---
 >  ホワイトファングの、カーンズだ」
-Revolutionary Army’s White Fang.”
+Revolutionary Army White Fang.”
 
 @30748 Bright · ブライト
 > 「ホワイトファングだと!?」
@@ -674,7 +674,7 @@ They’re requesting permission to land...”
 # 审校：直译
 > 「初めてお目にかかる、
 >  {HeroMech}の諸君
-“I don’t believe we’ve met, crew of the {HeroMech}.
+“A pleasure to make your acquaintance, crew of the {HeroMech}.
 ---
 >  私はアクシズ軍司令、
 >  ハマーン・カーンだ」
@@ -695,7 +695,7 @@ I am Haman Karn, commander of the Axis Forces.”
 # 审校：見境いがない误译
 > 「ほんっとに見境いがないね、あんたは!
 >  黙って聞きな!」
-“You really have no standards, do you?! Just shut up and listen!”
+“You’ll hit on anyone, won’t you?! Shut up and listen!”
 
 @30778 Bright · ブライト
 # 审校：去掉this time
@@ -730,7 +730,7 @@ I am Haman Karn, commander of the Axis Forces.”
 @30783 Haman · ハマーン
 > 「ふん。まあよい、今日ここへ来たのは
 >  その件ではない。諸君
-“Hmph. Very well. But that is not why I came here today. Ladies and gentlemen,
+“Hmph. No matter. That is not why I came here today. Ladies and gentlemen,
 ---
 >  我々は銀河帝国に対して
 >  諸君と共闘する用意がある
@@ -756,7 +756,7 @@ and yet you’d lend us your strength... If I knew what you were really after, e
 @30785 Haman · ハマーン
 > 「ふふふ、さあな。我々の真意を
 >  どうくむかは諸君ら次第だ
-“Heh heh. Perhaps. How you read our true intentions is up to you.
+“Heh heh. Who can say? How you read our true intentions is up to you.
 ---
 >  だが、いっておく。我々の戦力を
 >  甘く見ないことだ
@@ -929,7 +929,7 @@ to see our righteous cause through.”
 
 @30808 Quattro · クワトロ
 > 「どういうことだ……?」
-“What does this mean...?”
+“What’s going on...?”
 
 @30809 Noin · ノイン
 > 「ゼクス!?」
@@ -1050,7 +1050,7 @@ Then I... I’ll kill you.”
 “Zechs... So you are the one to herald the rise of the curtain after all.
 ---
 >  ……それでこそ私の友だ」
-...That’s my friend for you.”
+...I would expect no less of my friend.”
 
 @30827 Lady · レディ
 # 审校：held down直译
@@ -1095,19 +1095,19 @@ you will be the hope of everyone in the Earth Sphere...”
 
 @30831 Marg · マーグ
 > 「……う……ここは……?」
-“...Ngh... Where... is this...?”
+“...Ngh... Where am I...?”
 
 @30832 Roze · ロゼ
 # 审校：全局：弯撇号／弯引号
 > 「お目覚めですか、マーグ隊長。私
 >  は副官として配属された、ロゼです」
-“You’re awake, Commander Marg. I’m Roze, assigned here as your adjutant.”
+“You’re awake, Commander Marg. I’m Roze, assigned as your adjutant.”
 
 @30833 Marg · マーグ
 # 审校：全局：弯撇号／弯引号
 > 「ロゼ? 隊長? ……どうしたんだ!?
 >  何も思いだせない!」
-“Roze? Commander? ...What’s going on?! I can’t remember a thing!”
+“Roze? Commander? ...What’s going on?! I can’t remember anything!”
 
 @30834 Roze · ロゼ
 > 「隊長はすべての過去を
@@ -1129,34 +1129,34 @@ you will be the hope of everyone in the Earth Sphere...”
 @30838 Roze · ロゼ
 # 审校：全局：弯撇号／弯引号
 > 「任務をご説明します。こちらへ」
-“I’ll brief you on your mission. This way.”
+“Allow me to brief you on your mission. This way.”
 
 @30839 Marg · マーグ
 # 审校：全局：弯撇号／弯引号
 > 「……これは?」
-“...What’s this?”
+“...What is this?”
 
 @30840 Roze · ロゼ
 # 审校：全局：弯撇号／弯引号
 > 「地球の軍勢です。いくつかの
 >  勢力にわかれておりますが
-“The Earth’s military forces. They’re split among several factions,
+“Earth’s forces. They’re divided into several factions,
 ---
 >  我が銀河帝国軍の
 >  先遣艦隊は勢力の区別なく
-but the objective of our Galactic Empire advance fleet is to assess
+but the Galactic Empire’s advance fleet makes no distinction between them.
 ---
 >  これらの戦力を把握すること、
 >  また、これに可能な限り大きな
-all their strength, regardless of faction, and to inflict
+Our goal is to assess their full strength and to inflict as much
 ---
 >  ダメージを与えることを目標として
 >  おります」
-as much damage as possible.”
+damage upon them as we possibly can.”
 
 @30841 Marg · マーグ
 > 「地球……」
-“The Earth...”
+“Earth...”
 
 @30842 Roze · ロゼ
 > 「そして、ズール皇帝陛下じきじきに
@@ -1171,10 +1171,10 @@ bestowed upon you, Commander, is the elimination of the traitor Mars.”
 # 审校：全局：弯撇号／弯引号
 > 「裏切り者マーズの抹殺……
 >  マーズという奴は地球の勢力に
-“Eliminate the traitor Mars... So this Mars fellow has gone to ground
+“Eliminate the traitor Mars... So this Mars fellow is
 ---
 >  まぎれこんでいるのだな?」
-among the Earth’s forces?”
+hiding among Earth’s forces?”
 
 @30844 Roze · ロゼ
 > 「はい」
@@ -1184,4 +1184,4 @@ among the Earth’s forces?”
 # 审校：全局：弯撇号／弯引号
 > 「裏切り者マーズ……待っていろ、
 >  この俺が息の根をとめてやる」
-“The traitor Mars... Just you wait. I’ll snuff the life right out of you.”
+“The traitor Mars... Just you wait. I’ll end your life myself.”

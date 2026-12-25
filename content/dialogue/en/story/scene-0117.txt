@@ -4,7 +4,7 @@
 # 审校：全局：弯撇号／弯引号
 > 「……それじゃあなたたちも
 >  レジスタンス部隊に合流するの?」
-“...So you’re joining up with the resistance too?”
+“...So you’re joining up with the Resistance too?”
 
 @50881 Kappei · 勝平
 # 审校：全局：弯撇号／弯引号
@@ -15,7 +15,7 @@
 @50882 Keiko · 恵子
 > 「地球を救うために、
 >  レジスタンス部隊と協力して
-“He told us to work with the resistance and fight the enemy
+“He told us to work with the Resistance and fight the enemy
 ---
 >  敵と戦えっていわれたんです」
 to save the Earth.”
@@ -23,7 +23,7 @@ to save the Earth.”
 @50883 Cecily · セシリー
 > 「私たちもレジスタンス部隊と
 >  合流しろという命令を受けて
-“We got orders to join up with the resistance too,
+“We got orders to join up with the Resistance too,
 ---
 >  動いていたのよ」
 so we were on our way.”
@@ -53,7 +53,7 @@ and we were about to give up on finding the unit.”
 @50887 Uchuta · 宇宙太
 > 「もうそろそろ合流地点だぜ……あれ
 >  かな? レジスタンス部隊とやらは……」
-“We should be near the rendezvous point... Is that them? The resistance, I mean...”
+“We should be near the rendezvous point... Is that them? The Resistance, I mean...”
 
 @50888 Seabook · シーブック
 # 审校：全局：弯撇号／弯引号
@@ -62,7 +62,7 @@ and we were about to give up on finding the unit.”
 “No! That’s the enemy! They’re probably
 ---
 >  追って来たんだろう」
-after the resistance.”
+after the Resistance.”
 
 @50889 Kappei · 勝平
 # 审校：全局：弯撇号／弯引号
@@ -154,12 +154,12 @@ after the resistance.”
 # 审校：全局：弯撇号／弯引号
 > 「見て、勝平。
 >  あれ、レジスタンス部隊じゃないかしら」
-“Look, Kappei. Isn’t that the resistance?”
+“Look, Kappei. Isn’t that the Resistance?”
 
 @50908 Kappei · 勝平
 > 「シーブックの兄ちゃん、
 >  あれってレジスタンス部隊かい?」
-“Seabook, is that the resistance over there?”
+“Seabook, is that the Resistance over there?”
 
 @50909 Seabook · シーブック
 > 「……どうやらそうみたいだ。

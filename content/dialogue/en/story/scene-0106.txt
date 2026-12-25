@@ -272,7 +272,7 @@ knew, we know as well.”
 @50271 Daisuke · 大介
 # 审校：全局：弯撇号／弯引号
 > 「まさか……本物だというのか……」
-“Could they... really be the real thing...?”
+“Could they... actually be the real thing...?”
 
 @50272 Bright · ブライト
 > 「例の伝説……
@@ -288,7 +288,7 @@ knew, we know as well.”
 # 检查提示：未用必用译名：フリード星人→Fleedian
 > 「お前はフリード星人だネ……
 >  少しは知っている奴もいるんダ」
-“You are a Fleed, aren’t you... So some of you do know a thing or two.”
+“You are a Fleedian, aren’t you... So some of you do know a thing or two.”
 
 @50275 Daisuke · 大介
 # 审校：全局：弯撇号／弯引号
@@ -372,7 +372,7 @@ the will of the Great Galaxy.”
 ---
 >  滅亡すると思われたお前たち
 >  地球種が、まさかムゲゾルバドスや
-That you Earth races, thought doomed to extinction, would actually defeat Muge Zorbados and
+That you of the Earth species, thought doomed to extinction, would actually defeat Muge Zorbados and
 ---
 >  ズールを倒すとは、
 >  予定外の事態であったが……」
@@ -393,7 +393,7 @@ beings of greater power to the very end. Though you are immature and still need
 ---
 >  時が必要ながらも、お前たち
 >  地球種を、この銀河を継ぎ
-time, we acknowledge that you Earth races are worthy to inherit and
+time, we acknowledge that you of the Earth species are worthy to inherit and
 ---
 >  護る者にふさわしいと認める」
 protect this galaxy.”
@@ -696,7 +696,7 @@ people’s hearts like that?”
 @50324 J-Ren · ジェイ＝レン
 > 「より多くをまきこむ戦いが、
 >  その戦いをぬけでる者が必要だった」
-“We needed a war that would draw in as many as possible, and those who could rise above it.”
+“We needed a war that would draw in as many as possible, and those who could emerge from it.”
 
 @50325 Elle · エレ
 > 「ひどいことを……。なぜそのようなことを
@@ -710,7 +710,7 @@ You who call yourselves the protectors of the galaxy?!”
 @50326 J-Ren · ジェイ＝レン
 > 「より多くをまきこむ戦いが、
 >  その戦いをぬけでる者が必要だった」
-“We needed a war that would draw in as many as possible, and those who could rise above it.”
+“We needed a war that would draw in as many as possible, and those who could emerge from it.”
 
 @50327 Takeru · タケル
 > 「そんな……そんなことのために、あんなに
@@ -719,11 +719,11 @@ You who call yourselves the protectors of the galaxy?!”
 ---
 >  そんなことのために、
 >  いくつもの星々で戦争がおき
-For that, wars broke out on countless stars,
+For that, wars broke out on countless worlds,
 ---
 >  いくつもの星々が
 >  滅んだというのか!?」
-and countless stars were destroyed?!”
+and countless worlds were destroyed?!”
 
 @50328 Val-A · ヴァル＝ア
 # 审校：It could not be helped 日语腔
@@ -812,7 +812,7 @@ meet its end.”
 @50338 Val-A · ヴァル＝ア
 > 「生存することをさまたげるものなくして
 >  は、生命の種の保存への
-“Because without something to hinder survival, the instinct to preserve the seed of life
+“Because without something to threaten survival, life’s instinct to preserve its own species
 ---
 >  本能が狂ってしまうからだ。そして、
 >  銀河を駆ける知的生命体に
@@ -1043,7 +1043,7 @@ that conflict in the first place?!”
 ---
 >  やがては銀河そのものが滅びの日を
 >  迎えることになるのだぞ!? それを
-the galaxy itself will eventually meet its day of destruction?! And yet
+the galaxy itself will one day meet its end! And yet
 ---
 >  たかが星一つの世界にこだわり、
 >  破滅の運命を
@@ -1110,7 +1110,7 @@ put the question to the other Earth species.”
 @50363 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
 > 「ばかな! そんなことができるものか」
-“Impossible! You can’t do that!”
+“Impossible! There’s no way you can do that!”
 
 @50364 Avie-Lu · アヴィ＝ルー
 # 审校：全局：弯撇号／弯引号
@@ -1302,7 +1302,7 @@ you cannot even return to Earth?”
 # 审校：全局：弯撇号／弯引号
 > 「いまここであんたたちを倒せば、
 >  たとえ私たちがもどれなかったとしても
-“If we defeat you here and now, even if we can’t make it back,
+“If we defeat you here and now, even if we can’t go back,
 ---
 >  地球圏はきっと再建するわ。
 >  だから、かまわない!」
@@ -1438,7 +1438,7 @@ forever, you’ve got another thing coming!”
 @50406 Alan · アラン
 # 审校：全局：弯撇号／弯引号
 > 「ばかな! そんなことができるはずがない!」
-“Impossible! You can’t do that!”
+“Impossible! There’s no way you can do that!”
 
 @50407 Avie-Lu · アヴィ＝ルー
 # 审校：全局：弯撇号／弯引号
@@ -1771,7 +1771,7 @@ of the ‘Crest’...”
 # 审校：中英接不上
 > 「いや、そうでもなさそうだ。あまり調子
 >  はよろしくないようだよ」
-“No, maybe not. They don’t seem to be in very good shape.”
+“No, maybe not. It doesn’t seem to be in very good shape.”
 
 @50461 Alan · アラン
 # 审校：英文 visible 生硬
@@ -2364,4 +2364,4 @@ will surely be a vital strength in rebuilding this Earth Sphere...”
 # 审校：全局：弯撇号／弯引号
 > 「そうだな。よし、進路を月に向けろ
 >  地球に帰還するぞ」
-“Right. Set course for the Moon. We’re going home to Earth.”
+“Right. Set course for the moon. We’re going home to Earth.”

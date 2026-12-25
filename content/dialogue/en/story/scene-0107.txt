@@ -626,7 +626,7 @@ This is between me and Amuro.”
 ---
 >  だから、ララァの死んだこの宇宙が
 >  怖くなる。アムロ……生きている間に
-That’s why this space, where Lalla died, frightens him. Amuro... while you’re alive,
+That’s why this space, where Lalah died, frightens him. Amuro... while you’re alive,
 ---
 >  生きている人間のするべきことがある
 >  それをすることが、死んだ者への
@@ -1979,7 +1979,7 @@ within Romefeller as well.”
 ---
 >  月攻略のアポロ作戦を実行
 >  します。私のひと押しの前で、もはや
-We will launch Operation Apollo to take the Moon. Before my final push,
+We will launch Operation Apollo to take the moon. Before my final push,
 ---
 >  帝国軍の勝利など、ありえません」
 the Imperial forces have no hope of victory.”
@@ -2068,7 +2068,7 @@ pushed around by the likes of Bask.”
 “But still, we can’t just skip the operation to hit
 ---
 >  いかないだろう」
-the Imperial base on the Moon, can we?”
+the Imperial base on the moon, can we?”
 
 @33341 Sara · 沙羅
 # 审校：全局：弯撇号／弯引号
@@ -2587,7 +2587,7 @@ like what OZ, no, Romefeller, is trying to do, then we can go back to being
 ---
 >  レジスタンスをやればいい。そのくらいの
 >  地力は今の我々にはあるはずです」
-the resistance. We should have the strength for that now.”
+the Resistance. We should have the strength for that now.”
 
 @33410 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号

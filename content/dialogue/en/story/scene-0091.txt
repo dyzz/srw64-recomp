@@ -388,7 +388,7 @@ our way.”
 # 审校：英文生硬
 > 「月も常に状況が変わって、
 >  やりづらいでしょうね」
-“With things on the Moon always changing hands, it must be hard to do business.”
+“With things on the moon always changing hands, it must be hard to do business.”
 
 @43754 October · オクトバー
 # 审校：英文长句改口语
@@ -473,7 +473,7 @@ We’re working on mass production as well.”
 @43765 Chan · チェーン
 # 审校：全局：弯撇号／弯引号
 > 「でも、よかったですね、月に入れて」
-“Still, it’s a good thing we made it to the Moon.”
+“Still, it’s a good thing we made it to the moon.”
 
 @43766 Amuro · アムロ
 # 审校：“接收这家伙”生硬
@@ -673,7 +673,7 @@ successor to the Soldifar.”
 # 审校：原文是抢话“你想说是弗雷蒙特的吧”
 > 「フレモントだってんだろ? 月に残って
 >  たやつらしいんだ。まともに乗れる奴が
-“You’re gonna say it’s Fremont’s, right? Seems it was left behind on the Moon. Nobody could
+“You’re gonna say it’s Fremont’s, right? Seems it was left behind on the moon. Nobody could
 ---
 >  いないとかでさ、こっちにまわってきたんだ
 >  よ」
@@ -682,13 +682,13 @@ pilot it properly, so it got sent over to us.”
 @43799 Ark · アーク（按段落 3DD1）
 > 「やけにシンプルな操縦系だな。こんな
 >  ので複雑な機動ができるんですか?」
-“These controls are awfully simple. Can you really pull off complex maneuvers with this?”
+“The control layout is awfully simple. Can you pull off complex maneuvers with this?”
 
 @43800 Astonaige · アストナージ
 # 审校：全局：弯撇号／弯引号
 > 「気がついたか? じゃあ、ヘルメットを
 >  つけて起動してみてくれ。シートの
-“Noticed, huh? Then put on the helmet and fire it up. And don’t forget to
+“So you noticed? Then put on the helmet and fire it up. And don’t forget to
 ---
 >  調整も忘れるなよ」
 adjust the seat.”
@@ -696,12 +696,12 @@ adjust the seat.”
 @43801 Ark · アーク（按段落 3DD1）
 > 「ずいぶん複雑なシステムが入ってる
 >  みたいですね……」
-“Looks like there’s a pretty complex system in here...”
+“Seems like there’s a pretty complex system loaded in here...”
 
 @43802 Ark · アーク（按段落 3DD1）
 # 审校：拟声词统一（Kuh→Ngh、Uwah→Waah、切→啧）
 > 「……な……うわぁぁっ……!?」
-“...Wha... Waaaah...?!”
+“...Wha... Whoa...?!”
 
 @43803 Astonaige · アストナージ
 # 审校：全局：弯撇号／弯引号
@@ -714,12 +714,12 @@ man-machine interface.”
 
 @43804 Ark · アーク（按段落 3DD1）
 > 「あ……あ……」
-“Ah... ah...”
+“Ah... Ah...”
 
 @43805 Ark · アーク（按段落 3DD1）
 # 审校：全局：弯撇号／弯引号
 > (なんだ……これ。……親父……?
-(What... is this. ...Dad...?
+(What is this...? ...Dad...?
 ---
 >  あれは……おばさんじゃないか。
 >  それに……エミリア……!?
@@ -791,7 +791,7 @@ Damn it, why... why do I have to see this again...)
 
 @43817 Ark · アーク（按段落 3DD1）
 > 「うっ…………なんだ……いまの……」
-“Ugh... What... was that...”
+“Ngh... What... was that...”
 
 @43818 Astonaige · アストナージ
 > 「おい、大丈夫か!?」
@@ -806,11 +806,11 @@ Damn it, why... why do I have to see this again...)
 # 审校：全局：弯撇号／弯引号
 > 「びっくりさせるなよ。俺はまた、
 >  暴走でもしたのかと思ったよ」
-“Don’t scare me like that. I thought the thing had gone haywire on you.”
+“Don’t scare me like that. I thought it had gone out of control or something.”
 
 @43821 Ark · アーク（按段落 3DD1）
 > 「……どういうシステムなんです、これ」
-“...What kind of system is this, anyway?”
+“...What kind of system is this?”
 
 @43822 Astonaige · アストナージ
 # 审校：全局：弯撇号／弯引号
@@ -833,13 +833,13 @@ which is kind of like that ZERO System... Too much for you?”
 @43823 Ark · アーク（按段落 3DD1）
 # 审校：全局：弯撇号／弯引号
 > 「わかりませんよ。もっとテストしてみないと」
-“Can’t say yet. I’ll have to test it more.”
+“I don’t know. I’d have to test it more.”
 
 @43824 Astonaige · アストナージ
 # 审校：全局：弯撇号／弯引号
 > 「そりゃそうだ。お前は、しばらくそいつを
 >  頼むぜ」
-“Fair enough. That thing’s yours for now, then.”
+“Fair enough. That thing’s yours for a while.”
 
 @43825 Ark · アーク（按段落 3DD1）
 > 「わかりました」
@@ -848,7 +848,7 @@ which is kind of like that ZERO System... Too much for you?”
 @43826 Ehrlich · エルリッヒ（按段落 3DD1）
 # 审校：全局：弯撇号／弯引号
 > 「……アシュクリーフか」
-“...The Ashcleef, I see.”
+“...So that’s the Ashcleef.”
 
 @43827 Ark · アーク（按段落 3DD1）
 > 「知ってるんですか?」
@@ -859,22 +859,22 @@ which is kind of like that ZERO System... Too much for you?”
 # 检查提示：未用必用译名：ノウルーズ→Norouz
 > 「それはそうだろう。君のソルデファーや、
 >  私のノウルーズのデータをもとに
-“Naturally. It was developed from the data on your Soldifar and
+“Naturally. It was developed from the data on your Soldifar and my Norouz.
 ---
 >  開発していた機体だ。もっとも、
 >  君が乗ってからのソルデファーの
-my Norouz. Though none of the Soldifar’s data from after you took it over
+Though none of the Soldifar’s data since you started flying it was used.
 ---
 >  データは、利用されていないがね。
 >  かなり特殊なシステムを搭載する
-was used. It was meant to carry a rather unusual
+It was supposed to carry a rather special system,
 ---
 >  はずだったが……」
-system, but...”
+but...”
 
 @43829 Ark · アーク（按段落 3DD1）
 > 「そうみたいですね」
-“So it seems.”
+“Seems so.”
 
 @43830 Ehrlich · エルリッヒ（按段落 3DD1）
 > 「君なら適応できるだろう」
@@ -882,16 +882,16 @@ system, but...”
 
 @43831 Ark · アーク（按段落 3DD1）
 > 「どうしてです?」
-“Why do you say that?”
+“What makes you say that?”
 
 @43832 Ehrlich · エルリッヒ（按段落 3DD1）
 > 「君の乗るソルデファーには、それの
 >  データ集めのための簡易版が
-“Your Soldifar carries a simplified version as an auxiliary system,
+“Your Soldifar carries a simplified version as an auxiliary system, to gather data for it.
 ---
 >  補助システムとして搭載されている
 >  私のノウルーズではオミットされたものだ」
-to gather data for it. On my Norouz, it was left out.”
+My Norouz was built without it.”
 
 @43833 Ark · アーク（按段落 3DD1）
 # 审校：全局：弯撇号／弯引号
@@ -908,7 +908,7 @@ so they were for that system...”
 # 检查提示：未用必用译名：ノウルーズ→Norouz
 > 「実戦テストもするのだろう?
 >  ノウルーズでつきあおう」
-“You’ll be doing combat tests too, I take it? I’ll join you with the Norouz.”
+“You’ll be doing combat tests too, right? I’ll join you with the Norouz.”
 
 @43835 Ark · アーク（按段落 3DD1）
 # 审校：“助かります”是帮大忙
@@ -943,7 +943,7 @@ unit for the Svanheld.”
 # 检查提示：未用必用译名：ラーズグリーズ→Razgreez
 > 「Z&Rだってんだろ? 月に残ってた
 >  らしくてな。おまけに、あれは少し
-“You’re gonna say it’s Z&R’s, right? Seems it was left on the Moon. On top of that, I hear it’s been
+“You’re gonna say it’s Z&R’s, right? Seems it was left on the moon. On top of that, I hear it’s been
 ---
 >  いじってあるって話だ。Type
 >  33改で、ラーズグリーズっていうらしい」
@@ -1474,7 +1474,7 @@ instead, and that’s its own kind of trouble. Must be nice.”
 @43922 Boss · ボス
 # 审校：全局：弯撇号／弯引号
 > 「お、そいつはいいだわさ」
-“Oh, that’s a good one, it is.”
+“Oh, now that’s a good idea!”
 
 @43923 Judau · ジュドー
 > 「おーい、アムロさーん!」
@@ -1709,7 +1709,7 @@ is somewhat grim.”
 # 审校：全局：弯撇号／弯引号
 > 「各コロニー、月、バルジ、リーブラ、
 >  そしてアクシズ。敵の動きから
-“The colonies, the Moon, Barge, Libra, and Axis. From the enemy’s movements,
+“The colonies, the moon, Barge, Libra, and Axis. From the enemy’s movements,
 ---
 >  それらを同時に攻撃するつもりで
 >  あることが推測できる。さらに敵は
@@ -1799,7 +1799,7 @@ You need to be more careful!”
 
 @43973 Naida · ナイーダ
 > 「え、ええ…………あっ」
-“Y-yes... Oh!”
+“Y-yes... Ah.”
 
 @43974 Daisuke · 大介
 # 审校：全局：弯撇号／弯引号
@@ -1840,7 +1840,7 @@ To blow away the traitor.”
 @43981 Daisuke · 大介
 > 「……僕が、僕がなぜ裏切り者
 >  なんだ!?」
-“...Me? Why would I be a traitor?!”
+“...How... how am I a traitor?!”
 
 @43982 Naida · ナイーダ
 # 审校：全局：弯撇号／弯引号
@@ -1850,11 +1850,11 @@ To blow away the traitor.”
 ---
 >  私たちが逃げまどい、
 >  助けを求めている時
-when we were fleeing and crying for help,
+and we were fleeing, begging for help,
 ---
 >  あなたはフリード星唯一の守り神
 >  グレンダイザーで逃げた裏切り者!」
-you fled in Grendizer, Fleed’s only guardian deity. You traitor!”
+you fled in Grendizer, the sole guardian deity of Planet Fleed. A traitor!”
 
 @43983 Ryoma · リョウ
 > 「まさか……本当なのか!?」
@@ -1873,7 +1873,7 @@ to flee to Earth.”
 # 审校：全局：弯撇号／弯引号
 > 「全滅なんかしてないわ。現にあたしは
 >  こうして生きているじゃないの!」
-“It wasn’t annihilated. I’m alive right here, aren’t I?!”
+“We weren’t wiped out. I’m alive right here, aren’t I?!”
 
 @43986 Daisuke · 大介
 > 「し、しかし……」
@@ -1909,18 +1909,18 @@ at life we were given in our despair!”
 
 @43990 Daisuke · 大介
 > 「生きる……チャンス……?」
-“A chance... to live...?”
+“A chance... at life...?”
 
 @43991 Naida · ナイーダ
 # 审校：全局：弯撇号／弯引号
 # 检查提示：未用必用译名：フリード星人→Fleedian
 > 「あなたたちが、戦ってつぶしてきた
 >  円盤獣は、フリード星人なのよ!」
-“The disc beasts you’ve fought and destroyed are Fleed people!”
+“The Disc Beasts you’ve been fighting and destroying are Fleed people!”
 
 @43992 Daisuke · 大介
 > 「な……んだって……!?」
-“W-what did you say...?!”
+“W...what did you say...?!”
 
 @43993 Koji · 甲児
 > 「おい、それはどういうことなんだ!?」
@@ -1929,24 +1929,24 @@ at life we were given in our despair!”
 @43994 Naida · ナイーダ
 > 「円盤獣にはフリード星人の脳が
 >  使われているのよ」
-“The disc beasts are built with the brains of Fleed people.”
+“The Disc Beasts are built with the brains of Fleed people.”
 
 @43995 Daisuke · 大介
 # 审校：全局：弯撇号／弯引号
 > 「まさか……そんな……」
-“No... That can’t be...”
+“No... that can’t be...”
 
 @43996 Naida · ナイーダ
 > 「あたしの弟も円盤獣として戦い、
 >  あなたたちに殺された!
-“My little brother fought as a disc beast too, and you killed him!
+“My little brother fought as a Disc Beast too, and you killed him!
 ---
 >  みんな、みんなここで死になさい!!」
-All of you... every one of you, die here!!”
+All of you, die right here!!”
 
 @43997 Takeru · タケル
 > 「いけないッ!」
-“Look out!”
+“Don’t!”
 
 @43998 Naida · ナイーダ
 > 「きゃあぁぁぁーっ!!」
@@ -2013,7 +2013,7 @@ be too much for her.”
 @44009 Daisuke · 大介
 # 审校：拟声词统一（Kuh→Ngh、Uwah→Waah、切→啧）
 > 「うわあぁぁぁぁぁぁーっ!!」
-“Waaaaaaaah!!”
+“Waaaaaaaaaah!!”
 
 @44010 Maria · マリア
 > 「ねぇ、甲児! 兄さんは、いったい
@@ -2051,7 +2051,7 @@ Cath, give him a sedative for now.”
 
 @44016 Koji · 甲児
 > 「あ、ああ、実は……」
-“Uh, yeah, well, actually...”
+“Uh, yeah, well...”
 
 @44017 Alan · アラン
 > 「様子はどうだ?」
@@ -2074,7 +2074,7 @@ It’ll reach us soon enough.”
 
 @44020 Naida · ナイーダ
 > 「う……」
-“Ngh...”
+“Ugh...”
 
 @44021 Mika · ミカ
 # 审校：全局：弯撇号／弯引号
@@ -2094,7 +2094,7 @@ It’ll reach us soon enough.”
 # 审校：英文没接住“どうしたの”
 > 「どうしたのはないだろう。君のおかげで
 >  デュークは大変なことになっているんだ
-“‘What happened’? Thanks to you, Duke’s in a terrible state.
+“Don’t give me ‘what happened.’ Because of you, Duke’s in bad shape.
 ---
 >  君が裏切り者とののしったせいでね」
 All because you called him a traitor.”
@@ -2107,7 +2107,7 @@ All because you called him a traitor.”
 # 审校：全局：弯撇号／弯引号
 > 「覚えていないのか? 爆弾まで
 >  持ちこんだくせに」
-“You don’t remember? After you brought a bomb in here?”
+“You don’t remember? You even brought a bomb in here!”
 
 @44027 Naida · ナイーダ
 # 审校：全局：弯撇号／弯引号
@@ -2123,7 +2123,7 @@ All because you called him a traitor.”
 @44029 Naida · ナイーダ
 > 「あたし……ズール皇帝に操られて……
 >  ああぁ、あたしは、なんてことを……」
-“I... was being controlled by Emperor Zuul... Ohh, what have I done...”
+“I... I was being controlled by Emperor Zuul... Ahh, what have I done...”
 
 @44030 Ryoma · リョウ
 > 「なんだって!?」
@@ -2154,7 +2154,7 @@ exactly what happened. My brother is no traitor!”
 
 @44035 Maria · マリア
 > 「だけど、甲児……」
-“But, Koji...”
+“But Koji...”
 
 @44036 Naida · ナイーダ
 # 审校：全局：弯撇号／弯引号
@@ -2175,23 +2175,23 @@ exactly what happened. My brother is no traitor!”
 # 审校：英文“vent...who were destroyed”生硬
 > 「デューク……ごめんなさい。あたしたち
 >  滅ぼされたフリード星の悔しさと
-“Duke... I’m sorry. You were the only one who could avenge the bitterness and
+“Duke... I’m sorry. You were the only one who could avenge the grief and
 ---
 >  怒りをはらせるのは、あなただけだった。
 >  あなたは、唯一あたしたちに残された
-rage of our fallen Fleed. You were the one undying
+rage of our fallen Planet Fleed. You were the last, undying
 ---
 >  つきることのない希望だったのに……」
-hope left to us, and yet...”
+hope we had left, and yet...”
 
 @44040 Hikaru · ひかる
 # 审校：全局：弯撇号／弯引号
 > 「……大丈夫よ。大介さんは
 >  きっと立ち直るわ。そして、また
-“...It’ll be all right. Daisuke will pull through, I know it. And then he’ll
+“...It’ll be all right. I know Daisuke will pull through. And then
 ---
 >  みんなのために戦ってくれる」
-fight for all of us again.”
+he’ll fight for all of us again.”
 
 @44041 Naida · ナイーダ
 # 审校：英文“amends for my sin”生硬
@@ -2285,7 +2285,7 @@ bring his attention back to us, but...”
 
 @44056 Takeru · タケル
 > 「あ、ああ、わかった」
-“O-oh, right, got it.”
+“O-okay, got it.”
 
 @44057 Koji · 甲児
 > 「おい、ちょっと……!?」
@@ -2293,11 +2293,11 @@ bring his attention back to us, but...”
 
 @44058 Daisuke · 大介
 > 「うっ……」
-“Ngh...”
+“Ugh...”
 
 @44059 Ark · アーク（按段落 3DD1）
 > 「もう1度!」
-“Once more!”
+“Again!”
 
 @44060 Daisuke · 大介
 > 「ぐあぁぁぁぁぁーッ!!」
@@ -2324,10 +2324,10 @@ Duke Fleed?!”
 # 审校：全局：弯撇号／弯引号
 > 「……たとえ、それが真実だとしても
 >  僕は、僕は故郷を
-“...Even if that’s the truth, I... I’m still a man who
+“...Even if that’s true, I... I’m still the man who abandoned
 ---
 >  見捨てた男なんだ……」
-abandoned his homeland...”
+his homeland...”
 
 @44064 Ark · アーク（按段落 3DD1）
 # 审校：全局：弯撇号／弯引号
@@ -2337,11 +2337,11 @@ abandoned his homeland...”
 ---
 >  自分自身すら信じられない奴が
 >  どうして星1つを守るなんてことが
-How can a man who can’t even believe in himself claim he can protect a
+How can a man who can’t even believe in himself claim he can protect
 ---
 >  いえる? あんたは地球を守るんじゃ
 >  なかったのかよ!?」
-whole planet? Weren’t you the one who was going to protect the Earth?!”
+a whole planet? Weren’t you going to protect the Earth?!”
 
 @44065 Daisuke · 大介
 > 「{HeroNick}……」
@@ -2367,20 +2367,20 @@ She still loves you even now.”
 # 审校：全局：弯撇号／弯引号
 > 「悪いのはズールだ。銀河帝国なん
 >  だ。だからこそ、俺たちは奴らと
-“Zuul’s the one to blame. Him and the Galactic Empire. That’s exactly why we
+“Zuul’s the one to blame. The Galactic Empire. That’s exactly why we’ve got to
 ---
 >  戦わなくちゃいけない。そうだろう、
 >  デューク?」
-have to fight them. Right, Duke?”
+fight them. Right, Duke?”
 
 @44069 Daisuke · 大介
 # 审校：全局：弯撇号／弯引号
 > 「甲児くん、マリア、マーズ……。
 >  すまなかった、僕がどうかしていた
-“Koji, Maria, Mars... I’m sorry. I was out of my mind.
+“Koji, Maria, Mars... I’m sorry. I wasn’t myself.
 ---
 >  君たちのおかげで目が覚めたよ」
-Thanks to all of you, I’ve come to my senses.”
+Thanks to you all, I’ve come to my senses.”
 
 @44070 Maria · マリア
 > 「兄さん……」
@@ -2389,17 +2389,17 @@ Thanks to all of you, I’ve come to my senses.”
 @44071 Daisuke · 大介
 # 审校：全局：弯撇号／弯引号
 > 「……甲児くん、ナイーダはどこに?」
-“...Koji, where’s Naida?”
+“...Koji, where is Naida?”
 
 @44072 Koji · 甲児
 # 审校：英文与其他分支一致
 > 「おっと、忘れてた。ナイーダさんは
 >  罪滅ぼしをするって、どっかに
-“Oh, I forgot. Naida said she was going to make up for what she did, and she
+“Oh, I forgot. Naida said she’d make amends for what she did and went off
 ---
 >  行っちまったんだ。それで、もう敵も
 >  目の前なんだよ!」
-took off somewhere. And now the enemy’s right in front of us!”
+somewhere. And the enemy’s already right in front of us!”
 
 @44073 Daisuke · 大介
 # 审校：全局：弯撇号／弯引号
@@ -2465,15 +2465,15 @@ bring his attention back to us, but...”
 
 @44084 Daisuke · 大介
 > 「うっ……」
-“Ngh...”
+“Ugh...”
 
 @44085 Selain · セレイン（按段落 3DD2）
 > 「もう1度だ」
-“Once more.”
+“Again.”
 
 @44086 Daisuke · 大介
 > 「ぐあぁぁーッ!?」
-“Gwaaaah?!”
+“Gwaaah?!”
 
 @44087 Daisuke · 大介
 > 「う……な……なにをするんだ……?」
@@ -2483,11 +2483,11 @@ bring his attention back to us, but...”
 # 审校：全局：弯撇号／弯引号
 > 「気がついたようだな。いいか、あの女は
 >  ズールに操られていた。あんたは敵の
-“Looks like you’ve come to. Listen, that woman was being controlled by Zuul. You
+“Looks like you’ve come to. Listen, that woman was being controlled by Zuul. You fell
 ---
 >  策略にまんまと、はまったんだ。
 >  わかるか、デューク・フリード。お前は
-fell right into the enemy’s scheme. Do you hear me, Duke Fleed? You were
+right into the enemy’s trap. Do you understand, Duke Fleed? You were
 ---
 >  はめられたんだ」
 set up.”
@@ -2496,27 +2496,27 @@ set up.”
 # 审校：全局：弯撇号／弯引号
 > 「……たとえ、それが真実だとしても
 >  僕は、僕は故郷を
-“...Even if that’s the truth, I’m a man who
+“...Even if that’s true, I... I’m still the man who abandoned
 ---
 >  見捨てた男なんだ……」
-abandoned his homeland...”
+his homeland...”
 
 @44090 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
 > 「だから何もする気力がないという
 >  のか? 私はお前を買いかぶっていた
-“So now you’ve lost the will to do anything? It seems I overestimated
+“So you’ve lost the will to do anything? It seems I overestimated you.
 ---
 >  ようだな。お前がいったフリード星の
 >  仇をうつというのも、地球を守ると
-you. All your talk of avenging Planet Fleed and protecting the Earth was a
+So all your talk of avenging Fleed and protecting the Earth was a lie?
 ---
 >  いうのも、嘘だったわけか。
 >  どうでもいいことだったと?
-lie, then? None of it mattered?
+None of it really mattered to you?
 ---
 >  時間を無駄にしたな、甲児」
-I’ve wasted my time, Koji.”
+We’ve wasted our time, Koji.”
 
 @44091 Daisuke · 大介
 > 「{HeroNick}……」
@@ -2526,11 +2526,11 @@ I’ve wasted my time, Koji.”
 # 审校：全局：弯撇号／弯引号
 > 「見そこなったぜ、大介さん。
 >  ナイーダさんだって、あんなことは
-“I’m disappointed in you, Daisuke. Naida never
+“I’m disappointed in you, Daisuke. Naida never meant any of that.
 ---
 >  思ってやいなかったんだ。彼女は
 >  今でもあんたを愛しているんだ。なのに
-thought anything like that. She still loves you even now. And yet
+She still loves you even now. And yet
 ---
 >  あんたは戦えないっていうのかよ!?」
 you’re saying you can’t fight?!”
@@ -2544,17 +2544,17 @@ you’re saying you can’t fight?!”
 # 审校：全局：弯撇号／弯引号
 > 「悪いのはズールだ。銀河帝国なん
 >  だ。だからこそ、俺たちは奴らと
-“Zuul’s the one to blame. Him and the Galactic Empire. That’s exactly why we
+“Zuul’s the one to blame. The Galactic Empire. That’s exactly why we’ve got to
 ---
 >  戦わなくちゃいけない。そうだろう、
 >  デューク?」
-have to fight them. Right, Duke?”
+fight them. Right, Duke?”
 
 @44095 Daisuke · 大介
 # 审校：全局：弯撇号／弯引号
 > 「甲児くん、マリア、マーズ……。
 >  すまなかった、僕がどうかしていた
-“Koji, Maria, Mars... I’m sorry. I was out of my mind.
+“Koji, Maria, Mars... I’m sorry. I wasn’t myself.
 ---
 >  君たちのおかげで目が覚めたよ」
 Thanks to you all, I’ve come to my senses.”
@@ -2566,23 +2566,23 @@ Thanks to you all, I’ve come to my senses.”
 @44097 Daisuke · 大介
 # 审校：全局：弯撇号／弯引号
 > 「……甲児くん、ナイーダはどこに?」
-“...Koji, where’s Naida?”
+“...Koji, where is Naida?”
 
 @44098 Koji · 甲児
 # 审校：全局：弯撇号／弯引号
 > 「おっと、忘れてた。ナイーダさんは
 >  罪滅ぼしをするって、どっかに
-“Oh, I forgot. Naida said she was going to make up for what she did, and went
+“Oh, I forgot. Naida said she’d make amends for what she did and went off
 ---
 >  行っちまったんだ。それで、もう敵も
 >  目の前なんだよ!」
-off somewhere. And the enemy’s already right in front of us!”
+somewhere. And the enemy’s already right in front of us!”
 
 @44099 Daisuke · 大介
 # 审校：全局：弯撇号／弯引号
 > 「なんだって!? まさか、ナイーダ……
 >  急ごう、みんな!」
-“What?! Don’t tell me Naida... Hurry, everyone!”
+“What?! Don’t tell me Naida... Let’s hurry, everyone!”
 
 @44100 Brad · ブラッド（按段落 3DD3）
 # 审校：全局：弯撇号／弯引号
@@ -2593,7 +2593,7 @@ off somewhere. And the enemy’s already right in front of us!”
 # 审校：甲儿叫哈桑“先生”是医生
 > 「だけどよ……先生、なんか
 >  ないんですか!?」
-“But still... Doc, isn’t there something you can do?!”
+“But still... Doc, isn’t there anything you can do?!”
 
 @44102 Hasan · ハサン
 # 审校：全局：弯撇号／弯引号
@@ -2660,7 +2660,7 @@ bring his attention back to us, but...”
 # 审校：全局：弯撇号／弯引号
 > 「ようやく気がつきやがったか。
 >  いいか、よく聞け。ナイーダって女は
-“Finally snapped out of it, huh. Listen up, and listen good. That woman Naida was
+“Finally snapped out of it, huh? Listen up. That woman Naida was
 ---
 >  ズールに操られていたんだ。
 >  あんたは裏切り者なんかじゃない
@@ -2682,14 +2682,14 @@ abandoned his homeland...”
 # 审校：全局：弯撇号／弯引号
 > 「はぁ? デューク・フリード、
 >  ふざけんのも、いいかげんにしろ!
-“Huh? Duke Fleed, quit screwing around already!
+“Huh? Duke Fleed, quit screwing around!
 ---
 >  だからもう戦えないとでもぬかすのか!?
 >  てめぇ、地球を守ってみせるって
-So you’re saying you can’t fight anymore?! Was all that talk about protecting
+So now you’re gonna say you can’t fight?! Was all that talk about
 ---
 >  いったのは嘘かよ!」
-the Earth a lie?!”
+protecting the Earth a lie, you bastard?!”
 
 @44117 Daisuke · 大介
 > 「{HeroNick}……」
@@ -2699,11 +2699,11 @@ the Earth a lie?!”
 # 审校：全局：弯撇号／弯引号
 > 「見そこなったぜ、大介さん。
 >  ナイーダさんだって、あんなことは
-“I’m disappointed in you, Daisuke. Naida never
+“I’m disappointed in you, Daisuke. Naida never meant any of that.
 ---
 >  思ってやいなかったんだ。彼女は
 >  今でもあんたを愛しているんだ。なのに
-thought anything like that. She still loves you even now. And yet
+She still loves you even now. And yet
 ---
 >  あんたは戦えないっていうのかよ!?」
 you’re saying you can’t fight?!”
@@ -2717,17 +2717,17 @@ you’re saying you can’t fight?!”
 # 审校：全局：弯撇号／弯引号
 > 「悪いのはズールだ。銀河帝国なん
 >  だ。だからこそ、俺たちは奴らと
-“Zuul’s the one to blame. Him and the Galactic Empire. That’s exactly why we
+“Zuul’s the one to blame. The Galactic Empire. That’s exactly why we’ve got to
 ---
 >  戦わなくちゃいけない。そうだろう、
 >  デューク?」
-have to fight them. Right, Duke?”
+fight them. Right, Duke?”
 
 @44121 Daisuke · 大介
 # 审校：全局：弯撇号／弯引号
 > 「甲児くん、マリア、マーズ……。
 >  すまなかった、僕がどうかしていた
-“Koji, Maria, Mars... I’m sorry. I was out of my mind.
+“Koji, Maria, Mars... I’m sorry. I wasn’t myself.
 ---
 >  君たちのおかげで目が覚めたよ」
 Thanks to you all, I’ve come to my senses.”
@@ -2739,23 +2739,23 @@ Thanks to you all, I’ve come to my senses.”
 @44123 Daisuke · 大介
 # 审校：全局：弯撇号／弯引号
 > 「……甲児くん、ナイーダはどこに?」
-“...Koji, where’s Naida?”
+“...Koji, where is Naida?”
 
 @44124 Koji · 甲児
 # 审校：全局：弯撇号／弯引号
 > 「おっと、忘れてた。ナイーダさんは
 >  罪滅ぼしをするって、どっかに
-“Oh, I forgot. Naida said she was going to make up for what she did, and went
+“Oh, I forgot. Naida said she’d make amends for what she did and went off
 ---
 >  行っちまったんだ。それで、もう敵も
 >  目の前なんだよ!」
-off somewhere. And the enemy’s already right in front of us!”
+somewhere. And the enemy’s already right in front of us!”
 
 @44125 Daisuke · 大介
 # 审校：全局：弯撇号／弯引号
 > 「なんだって!? まさか、ナイーダ……
 >  急ごう、みんな!」
-“What?! Don’t tell me Naida... Hurry, everyone!”
+“What?! Don’t tell me Naida... Let’s hurry, everyone!”
 
 @44126 Manami · マナミ（按段落 3DD4）
 # 审校：全局：弯撇号／弯引号
@@ -2766,7 +2766,7 @@ off somewhere. And the enemy’s already right in front of us!”
 # 审校：甲儿叫哈桑“先生”是医生
 > 「だけどよ……先生、なんか
 >  ないんですか!?」
-“But still... Doc, isn’t there something you can do?!”
+“But still... Doc, isn’t there anything you can do?!”
 
 @44128 Hasan · ハサン
 # 审校：全局：弯撇号／弯引号
@@ -2799,7 +2799,7 @@ bring his attention back to us, but...”
 
 @44132 Takeru · タケル
 > 「え!?」
-“Huh?!”
+“What?!”
 
 @44133 Manami · マナミ（按段落 3DD4）
 # 审校：全局：弯撇号／弯引号
@@ -2808,19 +2808,19 @@ bring his attention back to us, but...”
 
 @44134 Takeru · タケル
 > 「あ、ああ、わかった」
-“O-okay, got it.”
+“O-oh, right, got it.”
 
 @44135 Koji · 甲児
 > 「おい、ちょっと……」
-“Hey, wait a sec...”
+“Hey, wait a second...”
 
 @44136 Daisuke · 大介
 > 「うっ……」
-“Ugh...”
+“Ngh...”
 
 @44137 Manami · マナミ（按段落 3DD4）
 > 「だめ、もう1度よ!」
-“Not enough. Again!”
+“No good. Again!”
 
 @44138 Daisuke · 大介
 > 「ぐあぁぁぁぁぁーッ!!」
@@ -2834,20 +2834,20 @@ bring his attention back to us, but...”
 # 审校：全局：弯撇号／弯引号
 > 「気がついたようね。いいデューク、
 >  ナイーダさんはズールに操られていたのよ
-“So you’ve come to. Listen, Duke, Naida was being controlled by Zuul.
+“Looks like you’ve come to. Listen, Duke, Naida was being controlled by Zuul.
 ---
 >  あなたは裏切り者なんかじゃない。
 >  あたしのいってること、わかる?
 You’re no traitor. Do you understand what I’m telling you?
 ---
 >  デューク・フリード」
-Duke Fleed.”
+Duke Fleed?”
 
 @44141 Daisuke · 大介
 # 审校：全局：弯撇号／弯引号
 > 「……たとえ、それが真実だとしても
 >  僕は、僕は故郷を
-“...Even if that’s true, I... I’m still the man who
+“...Even if that’s the truth, I’m a man who
 ---
 >  見捨てた男なんだ……」
 abandoned his homeland...”
@@ -2856,15 +2856,15 @@ abandoned his homeland...”
 # 审校：全局：弯撇号／弯引号
 > 「だからもうだめだというの? そんなはずは
 >  ないでしょう? 自分自身も
-“So you’re giving up, just like that? Surely not. If you can’t even believe in
+“So you’re saying it’s hopeless? Surely that isn’t true. If you can’t even
 ---
 >  信じられない人間が、どうして
 >  星1つを守るなんていえるの?
-yourself, how can you claim you’ll protect a whole planet?
+believe in yourself, how can you say you’ll protect a whole planet?
 ---
 >  あなたは地球を守るんでしょう!?
 >  そのために戦うんでしょう!?」
-You’re going to protect the Earth, aren’t you?! That’s why you fight, isn’t it?!”
+You’re going to protect the Earth, aren’t you?! That’s what you fight for, isn’t it?!”
 
 @44143 Daisuke · 大介
 > 「{HeroNick}……」
@@ -2874,7 +2874,7 @@ You’re going to protect the Earth, aren’t you?! That’s why you fight, isn�
 # 审校：全局：弯撇号／弯引号
 > 「そうだぜ大介さん。ナイーダさんだって
 >  あんなことは思ってやいなかったんだ
-“That’s right, Daisuke. Naida never thought anything like that either.
+“That’s right, Daisuke. Naida never meant any of that.
 ---
 >  彼女は今でもあんたを愛している
 >  んだぜ」
@@ -2890,17 +2890,17 @@ She still loves you even now.”
 # 审校：全局：弯撇号／弯引号
 > 「悪いのはズールだ。銀河帝国なん
 >  だ。だからこそ、俺たちは奴らと
-“Zuul’s the one to blame. Him and the Galactic Empire. That’s exactly why we
+“Zuul’s the one to blame. The Galactic Empire. That’s exactly why we’ve got to
 ---
 >  戦わなくちゃいけない。そうだろう、
 >  デューク?」
-have to fight them. Right, Duke?”
+fight them. Right, Duke?”
 
 @44147 Daisuke · 大介
 # 审校：全局：弯撇号／弯引号
 > 「甲児くん、マリア、マーズ……。
 >  すまなかった、僕がどうかしていた
-“Koji, Maria, Mars... I’m sorry. I was out of my mind.
+“Koji, Maria, Mars... I’m sorry. I wasn’t myself.
 ---
 >  君たちのおかげで目が覚めたよ」
 Thanks to you all, I’ve come to my senses.”
@@ -2912,23 +2912,23 @@ Thanks to you all, I’ve come to my senses.”
 @44149 Daisuke · 大介
 # 审校：全局：弯撇号／弯引号
 > 「……甲児くん、ナイーダはどこに?」
-“...Koji, where’s Naida?”
+“...Koji, where is Naida?”
 
 @44150 Koji · 甲児
 # 审校：全局：弯撇号／弯引号
 > 「おっと、忘れてた。ナイーダさんは
 >  罪滅ぼしをするって、どっかに
-“Oh, I forgot. Naida said she was going to make up for what she did, and went
+“Oh, I forgot. Naida said she’d make amends for what she did and went off
 ---
 >  行っちまったんだ。それで、もう敵も
 >  目の前なんだよ!」
-off somewhere. And the enemy’s already right in front of us!”
+somewhere. And the enemy’s already right in front of us!”
 
 @44151 Daisuke · 大介
 # 审校：全局：弯撇号／弯引号
 > 「なんだって!? まさか、ナイーダ……
 >  急ごう、みんな!」
-“What?! Don’t tell me Naida... Hurry, everyone!”
+“What?! Don’t tell me Naida... Let’s hurry, everyone!”
 
 @44152 Ark · アーク（按段落 3DD1）
 # 审校：去掉“can't be helped”
@@ -3009,14 +3009,14 @@ will be mine.”
 # 审校：全局：弯撇号／弯引号
 > 「あたしのしてしまったことへの
 >  せめてもの罪滅ぼしに
-“As the least I can do to atone for what I’ve done,
+“As some small atonement for what I’ve done,
 ---
 >  この陽子爆弾で少しでも奴らを
 >  倒すわ。みなさん、勝って……そして
 I’ll take out as many of them as I can with this proton bomb. Everyone, win... and
 ---
 >  いつの日か、きっと皇帝ズールを……」
-someday, without fail, Emperor Zuul...”
+someday, make sure Emperor Zuul...”
 
 @44165 Duke · デューク
 # 审校：全局：弯撇号／弯引号
@@ -3032,7 +3032,7 @@ someday, without fail, Emperor Zuul...”
 # 审校：“感到责任”不通；英文“remedy”生硬
 > 「仲間たちのおかげだ。ちょっと
 >  荒療治だったが、僕はもう
-“My friends brought me back. It was a rough cure, but I’m all right now.
+“My friends brought me around. It was rough treatment, but I’m all right now.
 ---
 >  大丈夫。君が責任を感じる
 >  必要はない
@@ -3056,7 +3056,7 @@ You mustn’t do this, Naida.”
 ---
 >  さぁ、スペイザーに乗り移るんだ。
 >  僕たちと一緒に、銀河帝国と
-Now, come aboard the Spazer. Fight the Galactic Empire
+Now, transfer to the Spazer. Fight the Galactic Empire
 ---
 >  戦ってくれ」
 alongside us.”
@@ -3074,7 +3074,7 @@ to avenge our fallen comrades of Planet Fleed!”
 @44171 Bright · ブライト
 > 「うまくおさまったようだな。
 >  よし、各機発進しろ!」
-“Looks like that worked out. All right, all units, launch!”
+“Looks like that’s settled. All right, all units, launch!”
 
 @44172 Koji · 甲児
 > 「あ、あれはまさかナイーダさんか!?
@@ -3085,14 +3085,14 @@ to avenge our fallen comrades of Planet Fleed!”
 # 审校：全局：弯撇号／弯引号
 > 「あたしのしてしまったことへの
 >  せめてもの罪滅ぼしに
-“As the least I can do to atone for what I’ve done,
+“As some small atonement for what I’ve done,
 ---
 >  この陽子爆弾で少しでも奴らを
 >  倒すわ。みなさん、勝って……そして
 I’ll take out as many of them as I can with this proton bomb. Everyone, win... and
 ---
 >  いつの日か、きっと皇帝ズールを……」
-someday, without fail, Emperor Zuul...”
+someday, make sure Emperor Zuul...”
 
 @44174 Hikaru · ひかる
 > 「やめてっ!!」
@@ -3115,7 +3115,7 @@ someday, without fail, Emperor Zuul...”
 # 审校：全局：弯撇号／弯引号
 > 「敵が動揺している?
 >  よし、各機発進しろ!」
-“The enemy’s shaken? All right, all units launch!”
+“The enemy’s shaken? All right, all units, launch!”
 
 @44179 Gandal · ガンダル
 # 审校：全局：弯撇号／弯引号
@@ -3131,7 +3131,7 @@ and win His Majesty’s favor! This time I shall destroy them!”
 # 审校：全局：弯撇号／弯引号
 > 「……私は自分が助かろうとは
 >  思わない。だけど、あいつらだけは……」
-“...I don’t care about saving myself. But those people, at least...”
+“...I don’t expect to survive this. But I’ll take them down, if nothing else...”
 
 @44181 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
@@ -3142,7 +3142,7 @@ and win His Majesty’s favor! This time I shall destroy them!”
 # 审校：全局：弯撇号／弯引号
 > 「マーズ……お前は私が殺す。
 >  マーグ隊長の仇をうたせてもらう!」
-“Mars... I’ll be the one to kill you. I’ll make you pay for Captain Marg’s death!”
+“Mars... I’ll be the one to kill you. I’ll make you pay for Commander Marg!”
 
 @44183 Takeru · タケル
 # 审校：“ばかな”是驳斥
@@ -3158,7 +3158,7 @@ and win His Majesty’s favor! This time I shall destroy them!”
 # 审校：全局：弯撇号／弯引号
 > 「お前がそうなら、俺こそマーグの仇を
 >  うたせてもらう。ロゼッ!」
-“If that’s how you want it, then I’ll make you pay for Marg’s death. Roze!”
+“If that’s how you want it, then I’ll be the one to avenge Marg. Roze!”
 
 @44186 Anna · アンナ
 # 审校：全局：弯撇号／弯引号
@@ -3234,7 +3234,7 @@ and destroy you!”
 
 @44197 Takeru · タケル
 > 「やめろ、やめるんだロゼ!」
-“Stop, stop it, Roze!”
+“Stop it, Roze, stop!”
 
 @44198 Roze · ロゼ
 > 「黙れ!」
@@ -3295,11 +3295,11 @@ I believe that too. Zuul is the one who’s wrong.”
 # 审校：全局：弯撇号／弯引号
 > 「待て、ロゼ。戦うことはいつでもできる
 >  その前に聞きたいことがある
-“Wait, Roze. We can fight anytime. But first, I want to ask you something.
+“Wait, Roze. We can fight anytime. Before that, there’s something I want to ask you.
 ---
 >  マーグは俺たちが復讐しあうのを
 >  喜ぶと思うか?」
-Do you think Marg would want us taking revenge on each other?”
+Do you think Marg would be happy to see us take revenge on each other?”
 
 @44206 Roze · ロゼ
 # 审校：全局：弯撇号／弯引号
@@ -3341,10 +3341,10 @@ You’re human. You’re no tool of Zuul’s.”
 # 审校：全局：弯撇号／弯引号
 > 「もうやめるんだ、ロゼ。君だって本当
 >  はこんな戦いを望んじゃいないはずだ
-“That’s enough, Roze. You don’t really want this fight either.
+“Stop this already, Roze. You don’t really want this kind of fight either,
 ---
 >  そうだろう?」
-Do you?”
+do you?”
 
 @44212 Roze · ロゼ
 > 「くっ……」
@@ -3734,13 +3734,13 @@ I was raised on Earth, by Earthling parents.”
 @44267 Roze · ロゼ
 # 检查提示：未用必用译名：マーグ隊→Marg Squad
 > 「……マーグ隊長はどうされているの?」
-“...How is Captain Marg doing?”
+“...How is Commander Marg doing?”
 
 @44268 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
 > 「月にいる。あの時のケガがひどくて、
 >  療養中なんだ」
-“He’s on the Moon. His wounds from back then were severe, so he’s still recovering.”
+“He’s on the moon. His wounds from back then were severe, so he’s still recovering.”
 
 @44269 Roze · ロゼ
 # 审校：全局：弯撇号／弯引号
@@ -3824,7 +3824,7 @@ so get ready, quick.”
 @44283 Roze · ロゼ
 # 检查提示：未用必用译名：マーグ隊→Marg Squad
 > 「マーズ……マーグ隊長のことは……」
-“Mars... about Captain Marg...”
+“Mars... about Commander Marg...”
 
 @44284 Takeru · タケル
 # 审校：全局：弯撇号／弯引号

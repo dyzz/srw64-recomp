@@ -174,7 +174,7 @@ a trap, but it turned out he’d been leaking information on the
 ---
 >  占領軍の情報をリークしていた
 >  人物であったことがわかってね」
-occupation forces to the resistance for a long time.”
+occupation forces to the Resistance for a long time.”
 
 @22318 Anna · アンナ
 > 「デビッド!
@@ -299,7 +299,7 @@ you want us to keep going like this.”
 @22334 Alan · アラン
 > 「違う。ル・カインが親衛隊とともに
 >  姿をくらましている。狙いはおそらく
-“No. Le Cain has vanished along with his bodyguards. His target is likely
+“No. Le Cain has vanished along with his personal guard. His target is likely
 ---
 >  エイジ・アスカと、彼とともに
 >  戦った者……つまり君たちだ」
@@ -658,7 +658,7 @@ I’m beat already.”
 @22393 Duo · デュオ
 # 审校：全局：弯撇号／弯引号
 > 「なんだよ、どこにそんなもんが……」
-“What the...? Where’d something like that come from...”
+“What the...? I don’t see anything like that...”
 
 @22394 Heero · ヒイロ
 # 审校：全局：弯撇号／弯引号
@@ -704,7 +704,7 @@ stuck with these guys who barely say a word?”
 @22402 Domon · ドモン
 # 审校：原文“でろぉぉぉっ”是拖长音的怒吼，译文“Come out!”语气太弱，改为带拖长感的“Get out here!”
 > 「当然だ。でろぉぉぉっ!」
-“Of course. Get out here!”
+“Of course. Come out!”
 
 @22403 Domon · ドモン
 > 「ガンダァァァ……」
@@ -1193,10 +1193,10 @@ the Devil Gundam’s minions, the Death Army.”
 ---
 >  理想はもはやかなわぬかもしれぬ。だが
 >  エイジ、貴様らとの決着だけは、
-ideal may no longer be within reach. But Eiji, this reckoning with you
+ideal may no longer be within reach. But Eiji, if nothing else,
 ---
 >  この私自身の手でつけてくれる!」
-I will settle with my own hands!”
+I will settle the score with you by my own hand!”
 
 @22497 Gosterro · ゴステロ
 # 审校：全局：弯撇号／弯引号
@@ -1293,7 +1293,7 @@ my Master, Master Asia, the Undefeated of the East!”
 # 检查提示：未用必用译名：デビルガンダム→Dark Gundam
 > 「ではあれをデビルガンダムが
 >  操っていると?」
-“So you’re saying the Devil Gundam is controlling that thing?”
+“So you’re saying the Devil Gundam is controlling those things?”
 
 @22513 Master · マスター
 # 审校：东方不败说话带古风且庄重，将“it's”改为“it is”以符合其不用缩写的口吻。

@@ -151,7 +151,7 @@
 @13511 Specials · スペシャルズ
 # 触发：轻伤（剩余 HP 90% 以上）（通用，4/5）
 > 「当たっただけだ!」
-“It only grazed me!”
+“It’s just one hit!”
 
 @13512 Specials · スペシャルズ
 # 触发：轻伤（剩余 HP 90% 以上）（通用，5/5）

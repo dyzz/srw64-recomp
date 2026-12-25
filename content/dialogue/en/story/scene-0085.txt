@@ -543,11 +543,11 @@ Defeat Zuul no matter what!”
 ---
 >  すべてのものがワシにひざまずき服従を
 >  誓う。逆らった者は死んで
-All things kneel before me and swear obedience. Those who defy me die
+All things kneel before me and swear obedience. Those who defy me shall learn
 ---
 >  自分の愚さを知るのだ! ワシは
 >  宇宙の支配者、すべてのものが
-and learn their own foolishness! I am the ruler of the universe, all things
+their folly in death! I am the ruler of the universe! All things
 ---
 >  ワシの意のままに動くのだ!
 >  逆らうことはできん!!」
@@ -583,12 +583,12 @@ move as I will! None can defy me!!”
 
 @41595 Emperor Zuul · ズール皇帝
 > 「バ、バカな!? うおおぉぉぉぉぉーっ!!」
-“I-Impossible?! Uwaaaaaaah!!”
+“I-Impossible! Uwaaaaaaah!!”
 
 @41596 Bright · ブライト
 # 审校：与中文疑问一致，下一句反转
 > 「…………終わったか」
-“...Is it over?”
+“...It’s over, then.”
 
 @41597 Dr. Hazuki · 葉月博士
 > 「むっ!? 艦長、この反応は……」
@@ -621,7 +621,7 @@ nothing but my shadow!”
 @41602 Emperor Zuul · ズール皇帝
 > 「貴様らをおびき出してマーズを殺し
 >  反陽子爆弾を爆発させる
-“I meant to lure you out, kill Mars, and detonate the anti-proton bomb...
+“I meant to lure you out, kill Mars, and detonate the antiproton bomb...
 ---
 >  つもりだったが……まぁよいわ。しょせん
 >  お前たちではワシには勝てぬのだ
@@ -675,7 +675,7 @@ surrender unconditionally. I trust you will comply.”
 “Well, there’s one silver lining. It’s plain to see Axis is
 ---
 >  よくわかるわ」
-short on decent people.”
+short on talent.”
 
 @41609 Illia · イリア
 > 「…………」
@@ -1023,10 +1023,10 @@ just as you do. Pointless skirmishes like the last one are of no interest to me.
 ---
 >  ここは協定を結ぼうではないか。
 >  お前たちにとっても
-Let us form a pact. Surely, for you as well,
+Let us form a pact. It is hardly a bad offer
 ---
 >  悪い話ではあるまい?」
-it is not a bad offer?”
+for you either, is it?”
 
 @41668 Amuro · アムロ
 > 「それを信じろというのか、ハマーン!?」
@@ -1058,11 +1058,11 @@ Don’t lump us in with you!”
 @41671 Haman · ハマーン
 > 「同じことだよ、少年。お前たちが
 >  勝てば、お前たちの認めぬ者が
-“It amounts to the same thing, boy. If you win, then those you do not acknowledge
+“It amounts to the same thing, boy. If you win, no one you reject
 ---
 >  地球圏を支配することはありえん
 >  そうではないか?」
-can never rule the Earth Sphere. Is that not so?”
+could ever rule the Earth Sphere. Is that not so?”
 
 @41672 Haman · ハマーン
 # 审校：全局：弯撇号／弯引号
@@ -1158,14 +1158,14 @@ We have to deal with that first, or we’ll get nowhere.”
 # 审校：全局：弯撇号／弯引号
 > 「俺だって、納得なんかしちゃいないさ
 >  どうせ戦うことになる相手と
-“I’m not convinced either. Fighting alongside people I know we’ll end up
+“I’m not convinced either. Teaming up with people, knowing full well we’ll
 ---
 >  知っていながら、一緒に戦うなんて
 >  ただ、しかたのないことだってのは
-fighting sooner or later... It’s just,
+have to fight them sooner or later... But
 ---
 >  理解している」
-I understand there’s no other choice.”
+I do understand there’s no other choice.”
 
 @41688 Ehrlich · エルリッヒ（按段落 3DD1）
 # 审校：英文生硬
@@ -1190,11 +1190,11 @@ first. For now, I think that’s fine.”
 @41691 Kamille · カミーユ
 > 「なんといってもらってもいい。少なくとも
 >  先が見えて来たってだけで
-“Call it whatever you like. At least now that we can see where this is heading,
+“Call it whatever you like. At least we can see where this is heading now.
 ---
 >  これまでよりはずいぶんマシな
 >  状態なんだ」
-things are a lot better than before.”
+That alone makes things a lot better than before.”
 
 @41692 Eiji · エイジ
 > 「そうだな……勝つにしても、

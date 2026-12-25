@@ -664,7 +664,7 @@ Thinking about the future was pointless after all.
 
 @36324 Selain · セレイン（按段落 3DD2）
 > 「今度はお前か。何の用だ」
-“You again. What do you want?”
+“Now it’s you. What do you want?”
 
 @36325 Rish · リッシュ（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
@@ -914,7 +914,7 @@ Either way, I lose nothing. Heh heh heh heh heh!”
 ---
 >  デビルガンダムのことをいわれたらしいのよ
 >  その話を聞いてから、少し様子が
-about the Devil Gundam. Ever since he heard that, I did think he’d been
+about the Devil Gundam. Ever since the guys heard about that, I did think they’d been
 ---
 >  おかしいとは思っていたんだけど……」
 acting a little strange...”
@@ -924,7 +924,7 @@ acting a little strange...”
 # 检查提示：未用必用译名：デビルガンダム→Dark Gundam
 > 「もしかして……
 >  デビルガンダムが怖いのかしら……」
-“Could it be... that he’s afraid of the Devil Gundam...?”
+“Could it be... that they’re afraid of the Devil Gundam...?”
 
 @36366 Schwarz · シュバルツ
 > 「その通り!」
@@ -982,11 +982,11 @@ But in truth, their fear of the Devil Gundam had never gone away.”
 # 审校：さすが 套话；“人们啊”
 > 「うむ。彼らは自力で克服した
 >  ようだな。それに、新たな技も身に
-“Indeed. It seems they’ve overcome it on their own. And on top of that, they’re
+“Indeed. It seems they have overcome it on their own. What is more, they are
 ---
 >  つけつつある。さすがにシャッフルの
 >  紋章を受け継ぐ者たちだな」
-acquiring new techniques. That’s the heirs of the Shuffle Crest for you.”
+acquiring new techniques. Truly worthy heirs to the Shuffle Crest.”
 
 @36376 Janet · ジャネット
 # 审校：全局：弯撇号／弯引号
@@ -1032,10 +1032,10 @@ you haven’t mastered that blade yet.”
 # 检查提示：未用必用译名：デビルガンダム→Dark Gundam
 > 「そんなことでは、デビルガンダムにも
 >  マスターアジアにも
-“At this rate, I doubt you can beat either the Devil Gundam or Master Asia.
+“At this rate, can you really beat either the Devil Gundam
 ---
 >  勝てぬのではないかな?」
-Don’t you think?”
+or Master Asia?”
 
 @36384 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
@@ -1047,10 +1047,10 @@ Don’t you think?”
 # 审校：光秃秃的 Master 指代不清
 > 「ハハハハハッ、愚か者め! 貴様の
 >  スーパーモードなど、欠点だらけだ
-“Hahahahaha! You fool! Your Super Mode is full of flaws.
+“Hahahahaha! You fool! Your so-called Super Mode is full of flaws.
 ---
 >  そんなものではマスターには勝てぬ」
-A thing like that will never beat Master Asia.”
+With that, you’ll never beat Master Asia.”
 
 @36386 Domon · ドモン
 > 「なんだと!? どういうことだ!」
@@ -1144,15 +1144,15 @@ so easily...”
 # 审校：全局：弯撇号／弯引号
 > 「フッ、自分のほどがわかったようだな。
 >  ドモン、怒りのスーパーモードではない
-“Hmph. Seems you’ve learned your own limits. Domon, not a Super Mode born of anger
+“Hmph. Seems you’ve learned your own limits. Domon, forget the Super Mode born of anger.
 ---
 >  真のスーパーモードを身につけるのだ」
-but the true Super Mode: that is what you must master.”
+What you must master is the true Super Mode.”
 
 @36400 Domon · ドモン
 > 「真のスーパーモード……
 >  シュバルツ、それはいったい!?」
-“The true Super Mode... Schwarz, what in the world is that?!”
+“The true Super Mode... Schwarz, what in the world is it?!”
 
 @36401 Schwarz · シュバルツ
 > 「それは己の内より見い出す
@@ -1171,7 +1171,7 @@ and put your very soul into your technique! Now, here I come!”
 # 审校：全局：弯撇号／弯引号
 > 「出来ねばお前が死ぬことになるぞ、
 >  ドモン! 死にたくなくばやってみせろ!」
-“Fail, and you die, Domon! If you want to live, then do it!”
+“Fail, and you die, Domon! If you want to live, show me!”
 
 @36404 Schwarz · シュバルツ
 > 「そらそらそらそら!」
@@ -1188,7 +1188,7 @@ and put your very soul into your technique! Now, here I come!”
 
 @36407 Domon · ドモン
 > 「ぐうぅぅぅっ……」
-“Guhhhh...”
+“Guuuh...”
 
 @36408 Schwarz · シュバルツ
 # 审校：die with a quiet heart 直译；“静下心来死”不像话
@@ -1209,15 +1209,15 @@ and put your very soul into your technique! Now, here I come!”
 # 审校：全局：弯撇号／弯引号
 > (な、なんだこの気分は。兄さん、
 >  父さん、母さん、師匠……
-(Wh-what is this feeling? Brother, Father, Mother, Master...
+(W-what is this feeling? Brother, Father, Mother, Master...
 ---
 >  いっさいが過ぎ去っていく……もう
 >  怒りも憎しみもどうでもいい……
-everything is slipping away... anger, hatred, none of it matters anymore...
+Everything is slipping away... Anger, hatred, none of it matters anymore...
 ---
 >  あるのは目の前の死…………
 >  レイン……?)
-all that’s left is the death in front of me... Rain...?)
+All that’s left is the death in front of me... Rain...?)
 
 @36411 Domon · ドモン
 > 「見える!」
@@ -1226,7 +1226,7 @@ all that’s left is the death in front of me... Rain...?)
 @36412 Domon · ドモン
 > 「光った? 紋章がこんなに……これは
 >  いったい……この光はなんだ!?」
-“It’s glowing? The crest is shining this brightly... What’s happening... What is this light?!”
+“It’s glowing? The crest, this brightly... What’s happening... What is this light?!”
 
 @36413 Schwarz · シュバルツ
 # 审校：全局：弯撇号／弯引号
@@ -1244,7 +1244,7 @@ all that’s left is the death in front of me... Rain...?)
 ---
 >  それが明鏡止水。
 >  それが人に、己を超えた力を
-and shame. That is Meikyou-Shisui. It is what can grant a person
+and guilt. That is Meikyou-Shisui. It can grant a person
 ---
 >  持たせることができる」
 power beyond themselves.”
@@ -1253,7 +1253,7 @@ power beyond themselves.”
 # 审校：全局：弯撇号／弯引号
 > 「それが俺のスーパーモード……
 >  だが、なぜそれを俺に教える?」
-“So that’s my Super Mode... but why are you teaching it to me?”
+“So that’s my Super Mode... But why teach it to me?”
 
 @36417 Schwarz · シュバルツ
 # 审校：全局：弯撇号／弯引号
@@ -1419,7 +1419,7 @@ But Ivan, be careful. That lot are no pushovers.”
 # 审校：全局：弯撇号／弯引号
 > 「ちょうどいいじゃねぇか。ドモン、俺たち
 >  の特訓の成果を見せてやるぜ!」
-“Perfect timing. Domon, let’s show them what our special training’s done for us!”
+“Perfect timing. Domon, we’ll show you what our special training’s done for us!”
 
 @36448 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
@@ -1517,7 +1517,7 @@ Is that how you speak to your Master?!”
 # 审校：全局：弯撇号／弯引号
 > 「東方不敗! 今日こそケリを
 >  つけてやる!!」
-“Master Asia! Today I’m settling this!!”
+“Master Asia! Today I’m settling this once and for all!!”
 
 @36465 Schwarz · シュバルツ
 # 审校：精读：术语统一、去破折号
@@ -1527,11 +1527,11 @@ Is that how you speak to your Master?!”
 ---
 >  曇りのない鏡のごとく、
 >  静かにたたえた水のごとき心
-A heart like a flawless mirror, like still, clear water.
+A heart like an unclouded mirror, like still, clear water.
 ---
 >  それが勝つための唯一の方法だ。
 >  だが、今のお前には無理だろうがな」
-That is the only way to win. But for you as you are now, it is impossible.”
+That is the only way to win. But as you are now, it is beyond you.”
 
 @36466 Domon · ドモン
 # 审校：精读：東方不敗 统一
@@ -1577,17 +1577,17 @@ I’ll crush you!”
 @36472 Domon · ドモン
 > 「黙れ!! いくぞぉっ!
 >  シャァァイニング・フィンガァァァーッ!!」
-“Silence!! Here I come! Shiiiiining Fingerrrr!!”
+“Shut up!! Here I come! Shiiiiining Fingerrrr!!”
 
 @36473 Master · マスター
 # 审校：Master的voice要求无缩写、庄重，原文“このワシが倒せるとでも思うたか”语气傲慢，将“really”改为“truly”更符合宗师口吻。
 > 「このバカ弟子がぁっ!!
 >  そんなスキだらけの技で
-“You foolish pupil!! Did you truly think a technique
+“You idiot of a pupil!! Did you really think a technique full of openings like that
 ---
 >  このワシが倒せるとでも
 >  思うたかぁっ!!」
-full of openings like that could defeat me?!”
+could defeat me?!”
 
 @36474 Domon · ドモン
 > 「バ、バカな……」
@@ -1596,7 +1596,7 @@ full of openings like that could defeat me?!”
 @36475 Domon · ドモン
 # 审校：拟声词统一（Kuh→Ngh、Uwah→Waah、切→啧）
 > 「うわああぁぁぁぁーッ!!」
-“Waaaaaaaaaah!!”
+“Waaaaaaaaah!!”
 
 @36476 Master · マスター
 # 审校：全局：弯撇号／弯引号
@@ -1610,7 +1610,7 @@ full of openings like that could defeat me?!”
 
 @36478 Schwarz · シュバルツ
 > 「うおおぉぉぉっ!?」
-“Uwoooooooh?!”
+“Uwooooh?!”
 
 @36479 Master · マスター
 > 「なに!? 貴様……」
@@ -1629,16 +1629,16 @@ full of openings like that could defeat me?!”
 # 审校：全局：弯撇号／弯引号
 > (ぬうぅぅ、まさか……こやつの正体は……)
 >  
-(Nghhh, surely not... could this man really be...)
+(Ngh... It cannot be... Is this man really...)
 
 @36483 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
 > 「シュバルツ……いったいどうして……
 >  あんたは俺を見捨てたはずじゃ
-“Schwarz... why... I thought you’d given up
+“Schwarz... Why...? You were supposed to have abandoned me,
 ---
 >  なかったのか……?」
-on me...?”
+weren’t you...?”
 
 @36484 Schwarz · シュバルツ
 > 「いかにお前とて、頼る者がいなければ
@@ -1682,7 +1682,7 @@ Look at you. Now, I shall snap your neck!!”
 # 审校：精读：术语统一
 > 「ドモンよ……思い出せ。
 >  あのときの一瞬を…………
-“Domon... remember. That single instant...
+“Domon... Remember. That single instant...
 ---
 >  明鏡止水の一瞬を…………!」
 That single instant of Meikyou-Shisui...!”
@@ -1690,7 +1690,7 @@ That single instant of Meikyou-Shisui...!”
 @36490 Domon · ドモン
 > (父さん……母さん……
 >  俺は……俺は……)
-(Dad... Mom... I... I...)
+(Father... Mother... I... I...)
 
 @36491 Master · マスター
 # 审校：与 36408 同一说法
@@ -1706,11 +1706,11 @@ That single instant of Meikyou-Shisui...!”
 @36493 Rain · レイン
 # 审校：全局：弯撇号／弯引号
 > (ドモン、がんばって……負けちゃだめ!)
-(Domon, hang in there... You can’t lose!)
+(Domon, hang in there... You mustn’t lose!)
 
 @36494 Domon · ドモン
 > 「見えた! 水のひとしずく!」
-“I see it! A drop of water!”
+“I can see it! A single drop of water!”
 
 @36495 Master · マスター
 # 审校：全局：弯撇号／弯引号
@@ -1726,32 +1726,32 @@ That single instant of Meikyou-Shisui...!”
 # 审校：Master Asia 的 voice 要求无缩写，将 you've 改为 you have，don't 改为 do not。
 > 「……フン、少しは利口になったか。
 >  だが、つけあがるな、ドモン!」
-“...Hmph, so you have gotten a little smarter. But do not get cocky, Domon!”
+“...Hmph, so you have grown a little wiser. But do not get carried away, Domon!”
 
 @36498 Master · マスター
 > 「ぐっ! なにぃッ!?」
-“Ngh! What?!”
+“Guh! What?!”
 
 @36499 Schwarz · シュバルツ
 # 审校：“真のスーパーモード”应译为“the true Super Mode”，初稿漏译了“真の”对应的“true”。
 > 「おお……できたぞ。それこそまさしく……
 >  真のスーパーモードだ……」
-“Ohh... he did it. That truly is... the true Super Mode...”
+“Ohh... He did it. This is truly... the real Super Mode...”
 
 @36500 Domon · ドモン
 # 审校：呼应 36485 的 not ready
 > 「シュバルツ!? ……すまないシュバルツ
 >  ……俺が未熟なばかりに……
-“Schwarz?! ...I’m sorry, Schwarz... It’s all because I wasn’t good enough...
+“Schwarz?! ...I’m sorry, Schwarz... All because I was too green...
 ---
 >  キョウジ……兄さん……もう、
 >  終わらせるよ……」
-Kyoji... brother... I’m ending this now...”
+Kyoji... Brother... I’ll end it now...”
 
 @36501 Master · マスター
 > 「こやつ……いつのまにこれほどの力を……
 >  いかん!」
-“This boy... when did he gain such power...? This is bad!”
+“This boy... When did he gain such power...? This is bad!”
 
 @36502 Masato · 雅人
 # 审校：全局：弯撇号／弯引号
@@ -1781,28 +1781,28 @@ Kyoji... brother... I’m ending this now...”
 # 审校：Master Asia 的 voice 要求无缩写，将 can't 改为 cannot。
 > 「こんな……こんなばかなことがあって
 >  たまるかぁぁぁーっ!!」
-“This... this cannot be happening! This cannot be happening!!”
+“This... This cannot be happening!!”
 
 @36507 Kyoji · キョウジ
 # 审校：原文是咆哮而非疑问，句末应为“!!”而不是“?!”。
 > 「ウオオォォォォォーッ!?」
-“Uwooooooooh!!”
+“Uwooooooooh?!”
 
 @36508 Master · マスター
 # 审校：Master Asia 的 voice 要求无缩写、庄重古风，将 won't 改为 shall not。
 # 检查提示：未用必用译名：デビルガンダム→Dark Gundam
 > 「ああ……、ワシの、
 >  ワシのデビルガンダムが……
-“Ahh... my, my Devil Gundam...
+“Ahh... My, my Devil Gundam...
 ---
 >  おのれ! 貴様ら全員
 >  生かしては帰さぬぞ!!」
-Curse you! I shall not let a single one of you leave here alive!!”
+Curse you! I will not let a single one of you leave here alive!!”
 
 @36509 Kyoji · キョウジ
 # 审校：同L12，咆哮应使用“!!”而非“?!”。
 > 「ウオオォォォォォーッ!?」
-“Uwooooooooh!!”
+“Uwooooooooh?!”
 
 @36510 Domon · ドモン
 > 「…………」
@@ -1837,7 +1837,7 @@ Curse you! I shall not let a single one of you leave here alive!!”
 # 检查提示：未用必用译名：デビルガンダム→Dark Gundam
 > 「師匠……兄さん……シュバルツ……。
 >  父さん……
-“Master... brother... Schwarz... Dad...
+“Master... brother... Schwarz... Father...
 ---
 >  ついにデビルガンダムを倒したよ」
 I’ve finally defeated the Devil Gundam.”
@@ -1845,7 +1845,7 @@ I’ve finally defeated the Devil Gundam.”
 @36517 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
 > 「なんだと……まさか!?」
-“What...? It can’t be!!”
+“What...? No, it can’t be!”
 
 @36518 Master · マスター
 # 审校：Master 的 voice 要求无缩写，原文“この馬鹿弟子がぁ”的怒吼语气需保留，译文已符合，无需修改。
@@ -1854,7 +1854,7 @@ I’ve finally defeated the Devil Gundam.”
 “Did you really think you could escape from here unharmed?
 ---
 >  この馬鹿弟子がぁ!」
-You foolish pupil!”
+You fool of a pupil!”
 
 @36519 Domon · ドモン
 > 「東方不敗! なぜだ、
@@ -1872,34 +1872,34 @@ What do you gain by defeating me?!”
 ---
 >  ククク、ワシも哀れよな。まさか
 >  自分が育てた弟子にこうまで
-Heh heh heh, how pitiful I am. Never did I imagine I would be defied like this
+Heh heh heh, what a pitiful figure I cut. Never did I dream a pupil I raised myself would defy me
 ---
 >  逆らわれるとは、思ってもみなんだわ。
 >  そうだ、貴様らさえ、貴様らさえ
-by the very pupil I raised. Yes, if only you all, if only you all
+like this. Yes, if only you lot, if only you lot
 ---
 >  あそこにあらわれなんだら、貴様さえ
 >  ガンダム乗りになっていなければ
-had not appeared there, if only you had never become a Gundam Fighter,
+had never appeared there, if only you had never become a Gundam Fighter,
 ---
 >  どれほどよかったか!」
-how much better things would have been!”
+how much better it would have been!”
 
 @36521 Domon · ドモン
 > 「東方不敗……お前はいったい……」
-“Master Asia... just what are you...”
+“Master Asia... Just what are you...”
 
 @36522 Master · マスター
 # 审校：I will never forgive you 日语腔
 > 「だからお前は、アホなのだぁっ!
 >  ドモン、貴様は許さんぞ!」
-“That is why you are a fool! Domon, you shall pay for this!”
+“That is why you are a fool! Domon, I will not spare you!”
 
 @36523 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
 > 「くっ……なに!?
 >  どうした、動けシャイニング!!」
-“Ngh... what?! What’s wrong, move, Shining Gundam!!”
+“Guh... What?! What’s wrong? Move, Shining Gundam!!”
 
 @36524 Master · マスター
 > 「どうやら、勝機はワシにあるようだな」
@@ -1931,7 +1931,7 @@ how much better things would have been!”
 @36530 Rain · レイン
 > 「わかってるわ!
 >  ギャリソンさん、お願いします」
-“I know! Garrison, if you please.”
+“I know! Garrison, please!”
 
 @36531 Garrison · ギャリソン
 > 「かしこまりました。
@@ -1956,7 +1956,7 @@ how much better things would have been!”
 @36535 Domon · ドモン
 > 「マスターガンダムが自己修復して
 >  いく!? まさか……DG細胞か!」
-“The Master Gundam is repairing itself?! No way... DG cells?!”
+“The Master Gundam is repairing itself?! No way... DG Cells?!”
 
 @36536 Banjo · 万丈
 > 「ドモン、急ぐんだ!」
@@ -1995,7 +1995,7 @@ how much better things would have been!”
 # 审校：全局：弯撇号／弯引号
 > 「データの転送は終了。
 >  ドモン、いいわ!」
-“Data transfer complete. Domon, you’re good!”
+“Data transfer complete. Domon, it’s ready!”
 
 @36544 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
@@ -2009,7 +2009,7 @@ I’ll finish this!!”
 @36545 Master · マスター
 # 审校：全局：弯撇号／弯引号
 > 「ほざけぇぇーっ!」
-“Don’t make me laugh!!”
+“Enough of your prattle!”
 
 @36546 Master · マスター
 > 「なんだと!?」
@@ -2144,7 +2144,7 @@ Karaba with Alan.”
 # 审校：全局：弯撇号／弯引号
 > 「ご名答。それにしても、さすがだね、
 >  ドモン。初めての機体を
-“Right you are. Still, you’re as impressive as ever, Domon. Getting that much out of
+“Right you are. Still, I’m impressed, Domon. Getting that much out of
 ---
 >  あれだけ使いこなせるとは、わざわざ
 >  持ってきたかいもあったというものだ」
@@ -2165,14 +2165,14 @@ I’d have been in real trouble.”
 # 检查提示：未用必用译名：シャイニング→Shining Gundam
 > 「いやいや、礼ならレインさんにいってくれ
 >  彼女がシャイニングが限界だからと
-“No, no, if you want to thank someone, thank Rain. She came all the way to us
+“No, no, if you want to thank someone, thank Rain. She came to us
 ---
 >  アランと一緒に僕たちのところまで
 >  来たから
-with Alan, saying the Shining had reached its limit,
+with Alan, saying the Shining had reached its limit.
 ---
 >  僕らもわざわざ運んできたんだ」
-so we went to the trouble of bringing it here.”
+That’s why we brought it all this way.”
 
 @36570 Garrison · ギャリソン
 # 审校：管家的正式口吻应避免缩写，将“if it hadn't been”改为“had it not been”更符合其一丝不苟的说话风格。
@@ -2478,10 +2478,10 @@ She told me to give you all her regards.”
 # 审校：全局：弯撇号／弯引号
 > 「エイジやシモーヌたちは、
 >  みんな知ってたんだな!?
-“Eiji and Simone and everyone knew?!
+“So Eiji, Simone, all of you knew?!
 ---
 >  僕に黙ってるなんて、ひどいや」
-You kept it from me? That’s just mean.”
+That’s not fair, keeping me in the dark!”
 
 @36613 Simone · シモーヌ
 # 审校：全局：弯撇号／弯引号
@@ -2555,7 +2555,7 @@ Before long he’ll pop up again going ‘You’re too soft, Domon!’”
 @36624 Koji · 甲児
 > 「いやぁ、そういうふうにいわれると
 >  なんかテレちゃうぜ」
-“Aw, when you say it like that, I get all embarrassed.”
+“Aw, hearing you say that kinda makes me blush.”
 
 @36625 Koji · 甲児
 # 审校：全局：弯撇号／弯引号
@@ -2705,7 +2705,7 @@ would be cut in half.”
 # 审校：全局：弯撇号／弯引号
 > 「フッ、当然だ。人類の滅びを
 >  防ぐために戦うのが
-“Hmph, of course. Fighting to prevent humanity’s destruction
+“Hmph, of course not. Fighting to prevent humanity’s destruction
 ---
 >  シャッフルの紋章を持つ者の
 >  義務だ。同行させてもらう」
@@ -2904,7 +2904,7 @@ restoration.”
 ---
 >  賛同してのこととは、思えんな。
 >  やはり、ロームフェラへの
-out of sympathy for absolute pacifism. More likely, it’s
+out of sympathy for complete pacifism. More likely, it’s
 ---
 >  けん制のためと見るのが正しいか」
 meant as a check on Romefeller.”
@@ -2960,7 +2960,7 @@ we should be able to head there.”
 # 审校：全局：弯撇号／弯引号
 > 「ブレックスか。レジスタンスの次は、
 >  子供の遊びに手を貸すとはな」
-“Blex, you mean? First the resistance, and now he’s lending a hand to children’s games.”
+“Blex, you mean? First the Resistance, and now he’s lending a hand to children’s games.”
 
 @36683 Dermail · デルマイユ
 # 审校：聖女＝Saint

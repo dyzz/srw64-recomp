@@ -83,20 +83,20 @@
 @9602 Helmut · ヘルマット
 # 触发：中伤（剩余 HP 30–90%）（通用，1/4）
 > 「な、なにをしておる、撃ちおとせぃ!」
-“W-what are you doing, shoot them down!”
+“W-what are you doing?! Shoot them down!”
 
 @9603 Helmut · ヘルマット
 # 触发：中伤（剩余 HP 30–90%）（通用，2/4）
 > 「えぇぃ、これではシャピロに示しが
 >  つかんではないか!」
-“Gah, how can I show my face to Shapiro like this!”
+“Gah, how am I supposed to set an example for Shapiro like this?!”
 
 @9604 Helmut · ヘルマット
 # 触发：中伤（剩余 HP 30–90%）（通用，3/4）
 # 审校：誘発＝诱爆
 > 「なーにをもたもたしている!
 >  散開して誘発を避けろ!」
-“What are you dawdling for! Spread out, avoid the chain explosions!”
+“What are you dawdling for?! Spread out, avoid the chain explosions!”
 
 @9605 Helmut · ヘルマット
 # 触发：中伤（剩余 HP 30–90%）（通用，4/4）

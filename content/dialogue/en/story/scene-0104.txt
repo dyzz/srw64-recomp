@@ -289,7 +289,7 @@ I had assumed that girl Quess was brought along precisely for that purpose.”
 @49365 Char · シャア
 > 「……あれはあのままでやれ。あくまでも
 >  アクシズ落としを補完する
-“...Let that one be as she is. It is merely a supplement to the Axis drop.
+“...Use it just as it is. It is merely a supplement to the Axis drop.
 ---
 >  ものでしかない。それでもお前の
 >  オペレーション・メテオは完全な形で
@@ -654,7 +654,7 @@ and stopping Axis is all but impossible. Victory is ours.”
 # 审校：全局：弯撇号／弯引号
 > 「このプレッシャー……ガンドールが
 >  もどったか。万丈たちもいるな
-“This pressure... Gandor has returned. Banjo and the others are here too.
+“This pressure... So the Gandor has returned. Banjo and the others are here too.
 ---
 >  運の強い連中だ」
 They’re a lucky bunch.”
@@ -705,7 +705,7 @@ Stuck out here in the middle of nowhere.”
 @49427 Maria · マリア
 # 审校：全局：弯撇号／弯引号
 > 「甲児、さいて～」
-“Koji, that’s the worst~”
+“Koji, you’re the worst~”
 
 @49428 Boss · ボス
 # 审校：「まったくだわさ」是 Boss 对甲児的附和，原译 He's got a point 指代和语气都不够贴切，改为更口语化的附和。
@@ -1281,7 +1281,7 @@ aren’t you going to ask what happened to Muge?”
 # 审校：全局：弯撇号／弯引号
 > 「ちぇっ、それだけ?
 >  俺たち命がけで戦ったってのにさ」
-“Sheesh, that’s all? And we fought for our lives, too.”
+“Sheesh, that’s all? After we put our lives on the line out there?”
 
 @49521 Eiji · エイジ
 # 审校：全局：弯撇号／弯引号
@@ -1663,7 +1663,7 @@ they’ll charge inside Axis and strike the Devil Gundam’s core.”
 # 审校：全局：弯撇号／弯引号
 > 「私は宇宙に出た人類の
 >  革新を信じている。しかし
-“I believe in the evolution of mankind once it took to space. But
+“I believe mankind can evolve, now that it has taken to space. But
 ---
 >  人類全体が新しい時代へ
 >  踏み出すためには、誰かが人類の
@@ -1843,11 +1843,11 @@ who can’t even see that much!”
 # 审校：英文生硬；中文末句
 > 「いまさら見苦しいですよ、
 >  シャア・アズナブル!
-“Coming back now is just pathetic, Char Aznable!
+“This is pathetic, Char Aznable!
 ---
 >  あなたはあの時、死んでしまった方が
 >  よかったんだ!
-You should have stayed dead back then!
+You should have died back then!
 ---
 >  今になってもどってきちゃ
 >  いけない人なんだ!」
@@ -1969,11 +1969,11 @@ Handle the rest. Murasame.’”
 # 审校：英文 settled 不贴
 > 「わからん。わからんが、あいつが
 >  やるというならやってくれるさ
-“I don’t know. I don’t know, but if he says he’ll do it, he’ll do it.
+“I don’t know. But if he says he’ll do it, he’ll get it done.
 ---
 >  よし、突破口の確保はいい。
 >  全機、敵の掃討に集中せよ!」
-All right, forget about securing the breach. All units, focus on sweeping the enemy!”
+All right, forget about securing the breach. All units, concentrate on wiping out the enemy!”
 
 @49631 Char · シャア
 # 审校：全局：弯撇号／弯引号
@@ -2039,10 +2039,10 @@ Smash the Devil Gundam’s core!”
 @49641 Kyral · キラル
 > 「マンダラガンダムただいま見参!
 >  {HeroMech}の方々
-“Mandala Gundam, reporting in! To the people of the {HeroMech},
+“The Mandala Gundam has arrived! People of the {HeroMech},
 ---
 >  義によって助太刀いたす!」
-I lend my aid in the name of righteousness!”
+I lend you my aid in the name of righteousness!”
 
 @49642 Domon · ドモン
 > 「マンダラガンダム…キラル・メキレルか!?
@@ -2161,7 +2161,7 @@ Everyone, follow me! Not a single unit gets through!”
 
 @49657 Kyral · キラル
 > 「な、なんと!? くっ……無念……」
-“W-what?! Ngh... how regrettable...”
+“W-what?! Ngh... I have failed...”
 
 @49658 Bright · ブライト
 # 审校：全局：弯撇号／弯引号

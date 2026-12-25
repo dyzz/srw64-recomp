@@ -65,7 +65,7 @@ General Gildrome, which withdrew during the earlier battle at the Asteroid Base.
 # 审校：全局：弯撇号／弯引号
 > 「な～んてこったぁ。そういや
 >  あの将軍ども、まだ
-“Well, whaddya know. Come to think of it, those generals were still
+“Well, what do you know. Come to think of it, those generals were still
 ---
 >  残ってやがったんだよなぁ。
 >  すっかり忘れてたぜ。なぁヒイロ」
@@ -113,7 +113,7 @@ solar system that’s supposed to be sealed off by the ‘Crest’?”
 # 检查提示：未用必用译名：ゾルバドス→Zorbados
 > 「それに関しましては、
 >  ゾルバドス星の位置も含め
-“As to that, the doctors are currently analyzing the matter,
+“As to that, the professors are analyzing the matter as we speak,
 ---
 >  現在、博士様方が分析と
 >  研究に取りかかっております
@@ -202,26 +202,26 @@ right? No time to waste.”
 # 审校：英文生硬
 > 「そうだな。チャム、悪いが
 >  シーラ女王を呼んできてくれ
-“Right. Chum, sorry, but go get Queen Ciela.
+“Right. Chum, would you mind fetching Queen Ciela?
 ---
 >  どうやらすぐにでも出る
 >  必要がありそうだ」
-Looks like we need to head out right away.”
+Looks like we’ll need to launch right away.”
 
 @48218 Bright · ブライト
 # 审校：同上
 > 「そうだな。チャム、悪いが
 >  エレ女王を呼んできてくれ
-“Right. Chum, sorry, but go get Queen Elle.
+“Right. Chum, would you mind fetching Queen Elle?
 ---
 >  どうやらすぐにでも出る
 >  必要がありそうだ」
-Looks like we need to head out right away.”
+Looks like we’ll need to launch right away.”
 
 @48219 Chum · チャム
 # 审校：全局：弯撇号／弯引号
 > 「いいわよ。すぐに呼んでくるッ!」
-“Sure thing. I’ll go get her right now!”
+“Sure. I’ll go get her right now!”
 
 @48220 Roux · ルー
 > 「……まいったわね」
@@ -282,17 +282,17 @@ we’ve nearly pinned down where they’re coming from.”
 
 @48229 Maria · マリア
 > 「黙って聞きなさいよ、甲児」
-“Just be quiet and listen, Koji.”
+“Be quiet and listen, Koji.”
 
 @48230 Dr. Saotome · 早乙女博士
 # 审校：中英都是直译，“可以说……我是说”拗口
 > 「いちがいに異次元とはいっても、これ
 >  まで我々には、それが実際にどの
-“We may call it another dimension, but until now we never really
+“We may lump it all under ‘another dimension,’ but until now we never really
 ---
 >  ようなものかはわかっていなかったといえる
 >  それがわかってきたといっておるんだ」
-knew what it actually was. What I’m saying is, we’re starting to understand it.”
+understood what it actually is. What I’m saying is, now we’re starting to.”
 
 @48231 Boss · ボス
 > 「それがわかったらどうなるのよ?」
@@ -353,7 +353,7 @@ if we can’t intercept the enemy forces first, none of this matters.”
 @48239 Bright · ブライト
 > 「迎撃ミサイル出せ!
 >  パイロット各員、発進用意!」
-“Fire the intercept missiles! All pilots, prepare to launch!”
+“Fire the intercepting missiles! All pilots, prepare to launch!”
 
 @48240 Beltorchika · ベルトーチカ
 # 审校：captured 用词
@@ -371,10 +371,10 @@ if we can’t intercept the enemy forces first, none of this matters.”
 # 审校：英文人称混乱，中文“最初侵略”
 > 「そういえば最初の侵略時も、
 >  アムロや艦長たちは
-“Come to think of it, Amuro, you and the Captain fought them
+“Come to think of it, you and Amuro and the others
 ---
 >  彼らと戦ったんでしたね」
-back during the first invasion too, didn’t you?”
+fought them during the first invasion too, didn’t you, Captain?”
 
 @48243 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
@@ -386,17 +386,17 @@ back during the first invasion too, didn’t you?”
 # 审校：全局：弯撇号／弯引号
 > 「ムゲ野郎め! 1度は負けて
 >  逃げ帰りやがった奴が
-“You Muge bastard! You lost once and ran home with your tail between your legs,
+“That Muge bastard! He lost once and ran home with his tail between his legs,
 ---
 >  またのこのこ出てきやがって。
 >  今度こそぶっつぶしてやるぜッ!!」
-and now you’ve come crawling back again. This time I’ll crush you flat!!”
+and now he’s come crawling back again. This time I’ll crush him for good!!”
 
 @48245 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
 > 「ああ、俺たち{HeroMech}がいる
 >  限り、何度でも叩きつぶしてやる!」
-“Yeah, as long as we of the {HeroMech} are here, we’ll smash you as many times as it takes!”
+“Yeah, as long as we of the {HeroMech} are here, we’ll smash him as many times as it takes!”
 
 @48246 Gildrome · ギルドローム
 > 「ハハハハハッ! 愚かな地球人よ。
@@ -461,13 +461,13 @@ your minds? Kukukukuku.”
 # 审校：英文生硬
 > 「くっ……しまった、力が入らん……
 >  状況は!?」
-“Ngh... Damn, I’ve got no strength left... Status?!”
+“Ngh... Damn, I can’t muster any strength... Status?!”
 
 @48254 Bunny · バニー
 # 审校：全局：弯撇号／弯引号
 > 「……だめです! 全機、敵の攻撃
 >  の影響下にあります!」
-“...It’s no good! Every unit has been hit by the enemy’s attack!”
+“...It’s no good! All units are caught in the enemy’s attack!”
 
 @48255 Bright · ブライト
 > 「なんだと!? いかん、みんな持ち
@@ -478,7 +478,7 @@ your minds? Kukukukuku.”
 # 审校：いけません 是“不好”
 > 「いけません、ギルドロームの
 >  精神攻撃が来ます!
-“Oh no, Gildrome’s mental attack is coming!
+“Beware, Gildrome’s mental attack is coming!
 ---
 >  心を集中させるのです!」
 Focus your minds!”
@@ -579,7 +579,7 @@ your minds? Kukukukuku.”
 
 @48272 Dr. Hazuki · 葉月博士
 > 「くっ……い、いかん、このままでは……」
-“Ngh... Th-this is bad. At this rate...”
+“Ngh... Th-this is bad, at this rate...”
 
 @48273 Howard · ハワード
 > 「なんだ? 奴はいったい何をする
@@ -671,10 +671,10 @@ Fools like you will never know rest! Wahahahaha!”
 # 审校：英文 after all 位置
 > 「でもよぉ、ギルドロームのいった
 >  言葉をみんなも聞いたろ?
-“But come on, you all heard what Gildrome said, right?
+“But hey, you all heard what Gildrome said, right?
 ---
 >  やっぱり奴らまだあきらめちゃいないぜ」
-Sure enough, they still haven’t given up.”
+They still haven’t given up.”
 
 @48288 Show · ショウ
 # 审校：全局：弯撇号／弯引号
@@ -695,7 +695,7 @@ How long can we hold out...”
 # 检查提示：未用必用译名：ムゲゾルバドス帝国→Muge Zorbados Empire
 > 「いや、ショウのいう通りだ。
 >  ギルドロームを退けたところで
-“No, Show is right. Driving off Gildrome doesn’t mean
+“No, Show’s right. Driving off Gildrome doesn’t mean
 ---
 >  ムゲゾルバドス帝国の脅威が
 >  消え去ったわけではない」
@@ -727,7 +727,7 @@ getting on.”
 
 @48294 Bunny · バニー
 > 「ちょっと待ってください…………」
-“Just a moment...”
+“Just a moment, please...”
 
 @48295 Bunny · バニー
 # 审校：全局：弯撇号／弯引号
@@ -735,7 +735,7 @@ getting on.”
 “Yes... Right, please do.
 ---
 >  今こちらへこられるそうです」
-They say they’re coming over here now.”
+They say they’re on their way now.”
 
 @48296 Kosuke · 小介
 > 「博士、ムゲの宇宙について
@@ -752,33 +752,33 @@ They say they’re coming over here now.”
 # 审校：“无法实现……的机构”翻译腔
 > 「ええ。さまざまな情報を
 >  検討した結果
-“Yes. After reviewing a wide range of data,
+“Yes. Having reviewed all the data,
 ---
 >  この宇宙とは位相を異にする
 >  ムゲの宇宙が
-we’ve determined that the Muge universe, which is out of phase with our own,
+we’ve determined that the Muge universe, out of phase with our own,
 ---
 >  ギルドロームが出現した方向に
 >  存在することが判明した
-lies in the direction Gildrome came from.
+lies in the direction from which Gildrome appeared.
 ---
 >  だが残念ながら、我々には
 >  先住グラドス人のような
-Unfortunately, we lack the scientific prowess of the original Gradosians.
+Unfortunately, however, we lack the scientific power of the
 ---
 >  科学力はない。“刻印”の
 >  ようにムゲの宇宙と我々の
-We can’t build a mechanism like the ‘Crest’ that would make travel between
+ancestral Gradosians. A mechanism like the ‘Crest’ that would make
 ---
 >  宇宙との行き来を不可能に
 >  するような機構は、実現できない」
-the Muge universe and ours impossible.”
+travel between the Muge universe and ours impossible is beyond us.”
 
 @48299 Koji · 甲児
 # 审校：全局：弯撇号／弯引号
 > 「なんだよ、それじゃ何にも
 >  意味がないじゃないか」
-“What the hell, then what’s the point?!”
+“What the heck, then what’s the point?!”
 
 @48300 Prof. Yumi · 弓教授
 # 审校：全局：弯撇号／弯引号
@@ -816,11 +816,11 @@ if we can devise the necessary means, we too can reach the Muge universe.”
 # 审校：全局：弯撇号／弯引号
 > 「ああ。見てろよムゲ野郎、
 >  今度はこっちから
-“Yeah. Just you watch, Muge bastards. This time we’ll come
+“Yeah. Just you watch, you Muge bastards. This time we’ll
 ---
 >  てめぇらのところへ乗りこんでやるぜ。
 >  で、葉月さんよ、俺たちはどうやって
-right into your territory. So, Dr. Hazuki, how do we
+come charging into your turf. So, Dr. Hazuki, how do we
 ---
 >  奴らの宇宙とやらへ行くんだ!?」
 get to their universe?!”
@@ -833,7 +833,7 @@ get to their universe?!”
 @48307 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
 > 「つまり、今はそれがないと?」
-“So you’re saying we don’t have them right now?”
+“Meaning we don’t have them yet?”
 
 @48308 Dr. Saotome · 早乙女博士
 > 「そうだ。今のところ我々には、
@@ -847,7 +847,7 @@ and reach the Muge universe.”
 # 审校：英文生硬
 > 「どうやら長々と話を聞いていたのも
 >  無駄だったようだな」
-“Looks like sitting through all that talk was a waste of time.”
+“Looks like sitting through all that was a waste of time.”
 
 @48310 Duo · デュオ
 # 审校：全局：弯撇号／弯引号
@@ -880,11 +880,11 @@ the wreckage of the enemy ship we destroyed in the last battle.”
 # 审校：全局：弯撇号／弯引号
 > 「ムゲの宇宙へ行く方法は、
 >  あと1歩で実現できるところまで
-“We’re just one step away from a way to the Muge universe.
+“We’re one step away from making travel to the Muge universe possible.
 ---
 >  来ている。敵艦の残骸を
 >  調べれば、何かわかるかもしれない」
-Examining the enemy ship’s wreckage may tell us something.”
+If we examine the enemy ship’s wreckage, we may learn something.”
 
 @48315 Bright · ブライト
 > 「なるほど、わかりました。
@@ -899,7 +899,7 @@ and handle the recovery?”
 # 审校：万丈的从容口吻中“after all”位置更自然，且原文“ってことだからね”的轻松语气应保留。
 > 「もちろんだ、艦長。今ここにいるのが
 >  手のあいている人間ってことだからね」
-“Of course, Captain. Whoever’s standing here right now counts as free, after all.”
+“Of course, Captain. Anyone standing here right now counts as a free hand, after all.”
 
 @48317 Duo · デュオ
 # 审校：英文生硬
@@ -930,12 +930,12 @@ and handle the recovery?”
 @48322 Hasan · ハサン
 # 审校：英文生硬
 > 「どうもこうも、また例のやつだな」
-“What do I mean? It’s the same old problem again.”
+“What’s there to explain? It’s the same old problem.”
 
 @48323 Simone · シモーヌ
 > 「だけど、月で
 >  少しは休めたはずでしょ?」
-“But she should have gotten at least some rest on the Moon, right?”
+“But she should have gotten at least some rest on the moon, right?”
 
 @48324 Sally · サリィ
 # 审校：全局：弯撇号／弯引号
@@ -950,30 +950,30 @@ and handle the recovery?”
 # 审校：全局：弯撇号／弯引号
 > 「沙羅くんの件は、もともと
 >  ダンクーガのシステムの負荷が
-“Sara’s condition stemmed from the strain the Dancouga system
+“Sara’s problem was always the load the Dancouga system puts
 ---
 >  問題だったわけだ。これまでは
 >  気がはっていたために
-places on its pilot. Until now, she was keyed up enough to keep it from
+on its pilots. Until now she was running on nerves, so it never
 ---
 >  表面化せずにすんでいたのだが……」
-surfacing, but...”
+surfaced, but...”
 
 @48327 Ryo · 亮
 > 「なるほど、月で休んだことで気がぬけ
 >  反動が出たということか」
-“I see. So resting on the Moon let her guard down, and the backlash hit.”
+“I see. So resting on the moon let her guard down, and the backlash hit.”
 
 @48328 Hasan · ハサン
 # 审校：全局：弯撇号／弯引号
 # 检查提示：未用必用译名：ゾルバドス軍→Zorbados Army
 > 「そういうことになるな。そのまま休んで
 >  いられれば良かったんだろうが、また
-“That’s about the size of it. Had she been able to keep resting, it might have been fine, but
+“That’s about the size of it. It would’ve been fine if she could have kept resting, but
 ---
 >  ゾルバドス軍が出現したことで、より
 >  反動が大きくなったと考えられる」
-with the Zorbados Army showing up again, the backlash has likely grown worse.”
+with the Zorbados Army showing up again, I’d say the backlash hit that much harder.”
 
 @48329 Masato · 雅人
 # 审校：英文主语不对，说的是沙罗
@@ -985,7 +985,7 @@ with the Zorbados Army showing up again, the backlash has likely grown worse.”
 @48330 Shinobu · 忍
 > 「沙羅のやつ……。
 >  で、どうすりゃいいんだ?」
-“Sara... So what do we do?”
+“Damn it, Sara... So what do we do?”
 
 @48331 Hasan · ハサン
 # 审校：“勉强她是最不好的”生硬
@@ -1027,7 +1027,7 @@ What’s up, Eiji?”
 @48336 Eiji · エイジ
 > 「いや……本当にそこまでする必要が
 >  あるのかと思って」
-“Nothing... I was just wondering if we really need to go that far.”
+“No... I was just wondering if we really need to go that far.”
 
 @48337 Anna · アンナ
 > 「エイジ……」
@@ -1037,10 +1037,10 @@ What’s up, Eiji?”
 # 审校：全局：弯撇号／弯引号
 > 「ははぁ～ん、エイジ、お前もそのクチか
 >  防衛のための戦いならともかく
-“Heh, I get it, Eiji. You’re one of those types too. Fighting to defend is one thing,
+“Aha, so you’re that type too, Eiji. Fighting to defend is one thing,
 ---
 >  こっちから攻めるのは、ってんだろ?」
-but attacking them is another, right?”
+but going on the attack is another, right?”
 
 @48339 Eiji · エイジ
 # 审校：全局：弯撇号／弯引号
@@ -1103,7 +1103,7 @@ to whom, in more ways than one, it simply doesn’t apply.”
 @48348 Manami · マナミ（按段落 3DD4）
 > 「葉月博士、お話を
 >  聞かせていただけるとのことでしたが?」
-“Dr. Hazuki, you said you would tell us what you found?”
+“Dr. Hazuki, I believe you had something to tell us?”
 
 @48349 Dr. Hazuki · 葉月博士
 # 审校：英文 As a result of 直译
@@ -1127,11 +1127,11 @@ hyperspace and make our way to the Muge universe.”
 @48351 Kappei · 勝平
 # 审校：全局：弯撇号／弯引号
 > 「ムゲの奴らをたたきつぶしてやろうぜ!」
-“Let’s smash the Muge bastards to pieces!”
+“Let’s smash those Muge bastards!”
 
 @48352 Dr. Hazuki · 葉月博士
 > 「だが……」
-“But...”
+“However...”
 
 @48353 Bright · ブライト
 > 「何か問題でも……?」
@@ -1141,14 +1141,14 @@ hyperspace and make our way to the Muge universe.”
 # 审校：全局：弯撇号／弯引号
 > 「超空間を通ってムゲの宇宙へ
 >  到達するには莫大なエネルギーが
-“Reaching the Muge universe through hyperspace requires an enormous amount of energy.
+“Reaching the Muge universe through hyperspace requires an immense amount of
 ---
 >  必要とされる。知っての通り竜の
 >  命、このガンドールのエネルギーは
-As you know, the Gandor’s energy, the life of the dragon, is
+energy. As you know, the Dragon’s Life, the Gandor’s energy, is
 ---
 >  もう残り少ない」
-nearly spent.”
+already running low.”
 
 @48355 Alan · アラン
 # 审校：全局：弯撇号／弯引号
@@ -1159,11 +1159,11 @@ nearly spent.”
 # 审校：全局：弯撇号／弯引号
 > 「そうだ。無理をすれば
 >  我々は超空間へ入ったきり
-“Correct. If we force it, we’ll enter hyperspace and never
+“That’s right. If we force it, we’ll enter hyperspace and never emerge
 ---
 >  この宇宙へもムゲの宇宙へも
 >  出られなくなってしまうだろう
-come out, either into this universe or the Muge universe.
+into either this universe or the Muge universe.
 ---
 >  その場合どうなってしまうかは、
 >  想像もつかん」
@@ -1173,15 +1173,15 @@ What would happen to us then, I can’t even imagine.”
 # 审校：全局：弯撇号／弯引号
 > 「……なら、ガンドール自体ではなく、
 >  他のものをムゲの宇宙へと
-“...Then instead of the Gandor itself, couldn’t we send
+“...Then couldn’t we send something other than
 ---
 >  送りこむってことはできないんですか?」
-something else into the Muge universe?”
+the Gandor itself into the Muge universe?”
 
 @48358 Dr. Yotsuya · 四谷博士
 > 「それは我々も検討した。計算で
 >  はネェルアーガマ1隻を中心として
-“We looked into that too. By our calculations, we could send in a force built around a single Nahel Argama,
+“We considered that as well. By our calculations, we could send in a force centered on the Nahel Argama,
 ---
 >  ある程度の装備と人員なら
 >  送りこめるとわかったものの……」
@@ -1223,7 +1223,7 @@ we could secure a way back.”
 @48364 Tetsuya · 鉄也
 # 审校：全局：弯撇号／弯引号
 > 「ちっ、それじゃまるでカミカゼだぜ」
-“Tch, that’s a kamikaze mission, plain and simple.”
+“Tch, that’s just a kamikaze mission.”
 
 @48365 Dr. Hazuki · 葉月博士
 > 「だから我々もそれは避けたいと
@@ -1264,22 +1264,22 @@ that would solve the energy problem too.”
 # 检查提示：未用必用译名：ゾルバドス軍→Zorbados Army
 > 「そんなには待てん! ギルドロームを
 >  倒した直後の今だからこそ
-“We cannot wait that long! Right now, just after defeating Gildrome,
+“We cannot wait that long! Now, right after defeating Gildrome, is exactly when
 ---
 >  こちらから奴らの本拠地にしかける
 >  意味があるのだ。地球には
-is precisely when striking at their home base means something. Earth no longer has
+striking at their home base means something. Earth no longer has
 ---
 >  数ヶ月待ち、その間に幾度も
 >  侵攻してくるだろうゾルバドス軍と
-the strength to wait months, bogged down in a war against the Zorbados Army
+the strength to wait months, fighting a quagmire war against the Zorbados Army
 ---
 >  泥沼の戦争を続けるだけの
 >  力はもはやない。これが最初で
-as it invades again and again. I believe this is our first
+as they invade again and again. I believe this is our first and
 ---
 >  最後のチャンスだと私は考えている」
-and last chance.”
+last chance.”
 
 @48370 Shinobu · 忍
 # 审校：全局：弯撇号／弯引号
@@ -1324,11 +1324,11 @@ I’m going to the Muge universe.”
 # 审校：全局：弯撇号／弯引号
 > 「いや、沙羅のことだ。
 >  ダンクーガは俺たち4人の
-“No, it’s Sara. Dancouga is the combined battle energy
+“No, it’s about Sara. Dancouga is the combined battle energy
 ---
 >  戦闘エネルギーの集合体だ。
 >  1人欠けても力は発揮できん」
-of all four of us. If even one of us is missing, it can’t show its true power.”
+of the four of us. If even one of us is missing, it can’t reach its full power.”
 
 @48377 Shinobu · 忍
 > 「沙羅か……くそっ!」
@@ -1347,10 +1347,10 @@ of all four of us. If even one of us is missing, it can’t show its true power.
 # 审校：全局：弯撇号／弯引号
 > 「あたしも行くよ。もうあたしには
 >  失うものなんて何もないんだ
-“I’m going too. I’ve got nothing left to lose anyway.
+“I’m going too. I’ve got nothing left to lose anymore.
 ---
 >  どこまでも行くよ。行ってやるよ」
-I’ll go wherever it takes. You bet I’ll go.”
+I’ll go as far as it takes. I’ll go, all right.”
 
 @48381 Simone · シモーヌ
 > 「だめよ沙羅、そんなことしたら
@@ -1361,11 +1361,11 @@ I’ll go wherever it takes. You bet I’ll go.”
 # 审校：全局：弯撇号／弯引号
 > 「はん、上等だよ。どうせ
 >  ムゲの宇宙に行けば
-“Hah, fine by me. If we go to the Muge universe, we might not
+“Hah, fine by me. If we go to the Muge universe,
 ---
 >  もどってこれないかもしれないんだろ。
 >  ならあたしはムゲの宇宙へ行くさ
-make it back anyway, right? Then I’ll go to the Muge universe.
+we might never come back anyway, right? Then I’ll go to the Muge universe.
 ---
 >  行って、戦って、死んでやるよ」
 I’ll go, I’ll fight, and I’ll die.”
@@ -1417,20 +1417,20 @@ You might never come back!”
 # 审校：英文直译
 > 「戦略的にみて
 >  この作戦の有効性は高い
-“Strategically, this operation has high value.
+“Strategically speaking, this operation is highly effective.
 ---
 >  俺も参加させてもらおう」
-I’ll take part as well.”
+Count me in as well.”
 
 @48391 Duo · デュオ
 # 审校：全局：弯撇号／弯引号
 > 「まったく、何でこんな連中と
 >  知りあっちまったんだろうなぁ
-“Honestly, how did I ever end up friends with a bunch like this?
+“Man, how did I ever end up friends with a bunch like this?
 ---
 >  しゃあねぇ、俺も行くか。
 >  死神の出張サービスだぜ」
-Oh well, guess I’ll go too. The God of Death, making a house call.”
+Oh well, guess I’m going too. The God of Death makes house calls.”
 
 @48392 Hilde · ヒルデ
 > 「デュオ……」
@@ -1444,7 +1444,7 @@ Oh well, guess I’ll go too. The God of Death, making a house call.”
 ---
 >  おやすいご用だ。お前はどうすんだ、
 >  五飛」
-it’s no trouble at all. What about you, Wufei?”
+then it’s no trouble at all. What about you, Wufei?”
 
 @48394 Wufei · 五飛
 # 审校：英文生硬
@@ -1453,7 +1453,7 @@ it’s no trouble at all. What about you, Wufei?”
 “The best defense is a good offense. If all you think about is defending,
 ---
 >  身動きがとれん」
-you can’t make a move.”
+you’re left unable to move.”
 
 @48395 Duo · デュオ
 > 「素直じゃねぇなぁ、相変わらず」
@@ -1471,11 +1471,11 @@ That is my justice.”
 # 审校：全局：弯撇号／弯引号
 > 「お前ら、オレを忘れてもらっちゃ
 >  困るぜ。オレだってムゲ野郎にはもう
-“Hey, don’t go forgetting about me. I can’t take the Muge bastards anymore
+“Hey, you guys can’t just forget about me. I can’t stand those Muge bastards
 ---
 >  ガマンできねぇんだ。この兜甲児様
 >  もひと口のらせてもらうぜ」
-either. The great Koji Kabuto is getting in on this too.”
+anymore either. The great Koji Kabuto is getting in on this too.”
 
 @48398 Sayaka · さやか
 > 「ちょっと甲児くん!?」
@@ -1498,7 +1498,7 @@ can we, brother?”
 @48401 Bright · ブライト
 > 「お、お前たち、
 >  何を勝手なことを……」
-“H-hey, you lot, who said you could just...”
+“H-hey, you lot, who said you could just decide that...”
 
 @48402 Banjo · 万丈
 # 审校：全局：弯撇号／弯引号
@@ -1508,13 +1508,13 @@ can we, brother?”
 ---
 >  かぎり、地球圏に安息はない。
 >  ここはひとつ、賭けてみよう」
-there will be no peace in the Earth Sphere. Let’s take the gamble.”
+there will be no peace in the Earth Sphere. Let’s take a gamble here.”
 
 @48403 Reika · レイカ
 # 审校：全局：弯撇号／弯引号
 > 「ちょっと万丈、本気!? まさか
 >  あなたも行くつもりじゃないでしょうね?」
-“Banjo, are you serious?! Don’t tell me you’re planning to go too?”
+“Hold on, Banjo, are you serious?! Don’t tell me you’re planning to go too?”
 
 @48404 Banjo · 万丈
 # 审校：全局：弯撇号／弯引号
@@ -1524,7 +1524,7 @@ there will be no peace in the Earth Sphere. Let’s take the gamble.”
 ---
 >  行かないわけにはいかないね。
 >  いや、僕たちかな?」
-I can’t very well stay behind. Or should I say, we can’t?”
+I can’t very well not go. Or rather, we can’t.”
 
 @48405 Alan · アラン
 > 「フッ、そうだな」
@@ -1534,7 +1534,7 @@ I can’t very well stay behind. Or should I say, we can’t?”
 # 审校：全局：弯撇号／弯引号
 > 「……ムゲを叩ければ、たとえ
 >  もどってこれなかったとしても
-“...If we can strike Muge, then even if we never come back,
+“...If we can take Muge down, then even if we never come back,
 ---
 >  地球圏の安全は
 >  確保できるか……」
@@ -1554,7 +1554,7 @@ the Earth Sphere would be safe...”
 ---
 >  次にはデスガイヤーが、倍以上の
 >  兵力で攻めてくるかもしれない
-Next time, Death Gaia may attack with twice the forces or more.
+Next time Death Gaia may attack with more than double the forces.
 ---
 >  俺たちには数ヶ月もの
 >  時間はないんだ」
@@ -1564,7 +1564,7 @@ We don’t have months to spare.”
 # 审校：全局：弯撇号／弯引号
 > 「しかしな、もどる方法はないんだぞ?
 >  生きては帰れん」
-“But there’s no way back, you understand? You won’t come home alive.”
+“But there’s no way back, understand? You won’t come back alive.”
 
 @48410 Ark · アーク（按段落 3DD1）
 # 审校：英文 resolved ourselves 直译，中文“觉悟”
@@ -1596,11 +1596,11 @@ we have a chance to end it with a win. That’s far better, wouldn’t you say?�
 # 审校：全局：弯撇号／弯引号
 > 「そうね。それに艦長、
 >  もしかしたら向こうで
-“Right. And Captain, maybe we’ll even find
+“That’s right. And Captain, we might even find
 ---
 >  もどる方法だって
 >  見つけられるかもしれないわ」
-a way back over there.”
+a way back once we’re over there.”
 
 @48414 Brad · ブラッド（按段落 3DD3）
 # 审校：英文意思偏：这次也许能做个了结
@@ -1619,7 +1619,7 @@ actually be able to make it the last, right?”
 # 审校：英文生硬
 > 「ああ。それにまだ絶対にもどれないと
 >  決まったわけじゃない」
-“Yeah. And it’s not decided for sure that we can’t come back.”
+“Yeah. And nobody’s said for sure we can’t come back.”
 
 @48416 Manami · マナミ（按段落 3DD4）
 # 审校：全局：弯撇号／弯引号
@@ -1672,7 +1672,7 @@ we head out not to avoid losing, but to win.”
 # 审校：全局：弯撇号／弯引号
 > 「え? あ、そうか、行ったら戻って
 >  これないかもしれないんだっけ!?
-“Huh? Oh, right, if we go we might not be able to come back?!
+“Huh? Oh, right, if we go we might never come back, huh?!
 ---
 >  や、やっぱやめようかな～」
 M-maybe I’ll pass after all...”
@@ -1687,20 +1687,20 @@ M-maybe I’ll pass after all...”
 # 检查提示：未用必用译名：獣戦機隊→Cyber Beast Force
 > 「よっしゃ、ブライトさんが来てくれんなら
 >  こいつで決まりだな。へへっ、
-“All right, if Bright’s coming, that settles it. Heh,
+“All right, if Bright’s coming along then that settles it. Heh,
 ---
 >  獣戦機隊ばっかりに、いいカッコは
 >  させらんねぇぜ」
-can’t let the Cyber Beast Force hog all the glory.”
+I can’t let the Cyber Beast Force hog all the glory.”
 
 @48426 Roux · ルー
 # 审校：全局：弯撇号／弯引号
 > 「もう、あんたたち本当のバカね。
 >  いいわよ
-“Geez, you guys are complete idiots. Fine,
+“Honestly, you guys are such idiots. Fine.
 ---
 >  みんなが行くんならあたしも行くわ」
-if everyone’s going, I’m going too.”
+If everyone’s going, then I’m going too.”
 
 @48427 Dr. Hazuki · 葉月博士
 # 审校：全局：弯撇号／弯引号
@@ -1787,11 +1787,11 @@ fit, Special Lieutenant.”
 # 审校：去日语腔 Can't be helped
 > 「しかたないな。わかったよ、俺は残ろう
 >  {HeroNick}、君はどうする?」
-“Guess I’ve got no choice. All right, I’ll stay. {HeroNick}, what about you?”
+“Guess there’s no choice. All right, I’ll stay. {HeroNick}, what about you?”
 
 @48435 Ark · アーク（按段落 3DD1）
 > 「そうですね……」
-“Well...”
+“Let me think...”
 
 @48436 Selain · セレイン（按段落 3DD2）
 > 「ふむ……」
@@ -1838,15 +1838,15 @@ we have to take Muge down.”
 # 审校：全局：弯撇号／弯引号
 > 「私はムゲの宇宙へ行きます。
 >  もともとムゲを倒すために
-“I’ll go to the Muge universe. This fight began with the aim of defeating Muge.
+“I’m going to the Muge universe. I started this fight to defeat Muge in the first place.
 ---
 >  始めた戦いです。ここまでこれるとは
 >  思っていませんでしたが
-I never expected to get this far, but
+I never thought we’d make it this far, but since we have,
 ---
 >  来たからには行けるところまで
 >  行くだけです」
-now that we have, I’ll go as far as it takes.”
+I’ll just go as far as I can.”
 
 @48443 Brad · ブラッド（按段落 3DD3）
 # 审校：全局：弯撇号／弯引号
@@ -1881,11 +1881,11 @@ go anyway, I want to help end the chaos in the Earth Sphere as soon as I can.”
 # 审校：原译“There's still the matter”和“They'll still need”偏口语，与塞莱因冷静知性的语气略不符，改为更正式的“There is still”和“They will still”。
 > 「でしたら、私も残りましょう。
 >  銀河帝国やアクシズの残党の
-“Then I’ll stay as well. There’s still the matter of the Galactic Empire and Axis
+“Then I shall stay as well. There’s also the matter of the Galactic Empire
 ---
 >  件もあります。こちらにもまだ、
 >  私のような人間でも必要でしょう」
-remnants. Even someone like me will still be needed here.”
+and the Axis remnants. Someone like me can still be of use here.”
 
 @48447 Brad · ブラッド（按段落 3DD3）
 # 审校：全局：弯撇号／弯引号
@@ -1895,7 +1895,7 @@ remnants. Even someone like me will still be needed here.”
 ---
 >  ムゲ野郎を倒す役は、
 >  忍たちにゆずってやるさ」
-I’ll leave the job of crushing those Muge bastards to Shinobu and the others.”
+I’ll leave the job of beating those Muge bastards to Shinobu and the others.”
 
 @48448 Manami · マナミ（按段落 3DD4）
 # 审校：全局：弯撇号／弯引号
@@ -1905,7 +1905,7 @@ I’ll leave the job of crushing those Muge bastards to Shinobu and the others.�
 ---
 >  アムロさんだけに押しつけるわけにも
 >  いきませんしね?」
-I can’t very well leave it all to Mr. Amuro alone, now can I?”
+I can’t very well leave it all to you alone, Mr. Amuro, now can I?”
 
 @48449 Lawrence · ローレンス
 # 审校：ローレンス是对ブラッド说话，不是对マナミ，不应称呼“my lady”。
@@ -1925,7 +1925,7 @@ I can’t very well leave it all to Mr. Amuro alone, now can I?”
 # 审校：英文生硬
 > 「オーラマシンの件があるので、
 >  ショウやマーベルは残ってもらうとして
-“Show and Marvel will stay behind to handle the Aura Machines.
+“Given the Aura Machine situation, Show and Marvel will stay behind.
 ---
 >  他に地球圏に残るという者は?」
 Anyone else staying in the Earth Sphere?”
@@ -1946,7 +1946,7 @@ Let’s just hear what everyone wants and decide among ourselves.”
 
 @48455 Bright · ブライト
 > 「しかたないな。みんな、それでいいか?」
-“I suppose so. Everyone, is that all right with you?”
+“Guess we’ll have to. Everyone, is that all right with you?”
 
 @48456 Kenji · ケンジ
 # 审校：全局：弯撇号／弯引号
@@ -1955,12 +1955,12 @@ Let’s just hear what everyone wants and decide among ourselves.”
 
 @48457 Domon · ドモン
 > 「ああ、まかせる」
-“Yeah, we’ll leave it to you.”
+“Yeah, it’s your call.”
 
 @48458 Remy · レミー
 # 审校：全局：弯撇号／弯引号
 > 「グッドサンダーチームもOKよ」
-“The Good Thunder Team’s OK with that too.”
+“The Good Thunder Team’s OK with it too.”
 
 @48459 Alan · アラン
 > 「では葉月博士。ガンドールの方の
@@ -1971,7 +1971,7 @@ Let’s just hear what everyone wants and decide among ourselves.”
 # 审校：说话对象是大家；英文生硬
 > 「わかった。そこまでいうのなら
 >  私も止めはしない
-“Understood. If you’re all this determined, I won’t stop you.
+“Understood. If you’re that set on it, I won’t stop you.
 ---
 >  みなさん、準備を開始しましょう」
 Everyone, let’s begin preparations.”
@@ -2001,42 +2001,42 @@ and Eiji, David, and Simone, I think?”
 @48463 Ginrei · 銀鈴
 > 「それと、{HeroNick}と
 >  {PartnerFull}ね」
-“And {HeroNick} and {PartnerFull}.”
+“And {HeroNick} and {PartnerFull} too.”
 
 @48464 Ginrei · 銀鈴
 > 「それと、{HeroNick}よ」
-“And {HeroNick}.”
+“And {HeroNick} too.”
 
 @48465 Ginrei · 銀鈴
 > 「それと、{HeroNick}と
 >  {PartnerFull}ね」
-“And {HeroNick} and {PartnerFull}.”
+“And {HeroNick} and {PartnerFull} too.”
 
 @48466 Ginrei · 銀鈴
 > 「それと、{HeroNick}よ」
-“And {HeroNick}.”
+“And {HeroNick} too.”
 
 @48467 Ginrei · 銀鈴
 > 「それと、{HeroNick}と{PartnerNick}よ」
-“And {HeroNick} and {PartnerNick}.”
+“And {HeroNick} and {PartnerNick} too.”
 
 @48468 Ginrei · 銀鈴
 > 「それと、{HeroNick}よ」
-“And {HeroNick}.”
+“And {HeroNick} too.”
 
 @48469 Ginrei · 銀鈴
 > 「それと、{HeroNick}と{PartnerNick}ね」
-“And {HeroNick} and {PartnerNick}.”
+“And {HeroNick} and {PartnerNick} too.”
 
 @48470 Ginrei · 銀鈴
 > 「それと、{HeroNick}ね」
-“And {HeroNick}.”
+“And {HeroNick} too.”
 
 @48471 Marvel · マーベル
 # 审校：全局：弯撇号／弯引号
 > 「だと思うわ。あ、でも確か
 >  クラッシャー隊とカトルは残るはずよ」
-“I think so. Oh, but I’m pretty sure the Crusher Team and Quatre are staying.”
+“I think so. Oh, but I’m pretty sure the Crusher Team and Quatre are staying behind.”
 
 @48472 Sally · サリィ
 # 审校：全局：弯撇号／弯引号
@@ -2052,40 +2052,40 @@ Makes sense to have him stay, then.”
 # 审校：全局：弯撇号／弯引号
 > 「まだいるわよ、マーベル。シーブックと
 >  セシリーも、ゴーショーグンもザンボットも
-“That’s not all, Marvel. Seabook and Cecily, and GoShogun and Zambot too.
+“There are more, Marvel. Seabook and Cecily, and GoShogun and Zambot too,
 ---
 >  いくって言ってたもの」
-They all said they’re going.”
+they all said they’re going.”
 
 @48474 Chum · チャム
 # 审校：全局：弯撇号／弯引号
 > 「まだいるわよ、マーベル。シーブックと
 >  セシリーも、ゴーショーグンもいくって
-“That’s not all, Marvel. Seabook and Cecily, and GoShogun too.
+“There are more, Marvel. Seabook and Cecily, and GoShogun too,
 ---
 >  言ってたもの」
-They all said they’re going.”
+they all said they’re going.”
 
 @48475 Chum · チャム
 # 审校：全局：弯撇号／弯引号
 > 「まだいるわよ、マーベル。シーブックと
 >  セシリーも、ザンボットもいくって
-“That’s not all, Marvel. Seabook and Cecily, and Zambot too.
+“There are more, Marvel. Seabook and Cecily, and Zambot too,
 ---
 >  言ってたもの」
-They all said they’re going.”
+they all said they’re going.”
 
 @48476 Chum · チャム
 # 审校：全局：弯撇号／弯引号
 > 「まだいるわよ、マーベル。シーブックと
 >  セシリーも、いくって言ってたもの」
-“That’s not all, Marvel. Seabook and Cecily said they’re going too.”
+“There are more, Marvel. Seabook and Cecily said they’re going too.”
 
 @48477 Chum · チャム
 # 审校：全局：弯撇号／弯引号
 > 「まだいるわよ、マーベル。ゴーショーグンも
 >  ザンボットもいくって言ってたもの」
-“That’s not all, Marvel. GoShogun and Zambot said they’re going too.”
+“There are more, Marvel. GoShogun and Zambot said they’re going too.”
 
 @48478 Chum · チャム
 # 审校：全局：弯撇号／弯引号
@@ -2111,7 +2111,7 @@ They all said they’re going.”
 @48482 Death Gaia · デスガイヤー
 # 审校：Death Gaia 对帝王的称呼应保留敬称，原文有「様」，译文需体现 Your Majesty。
 > 「ムゲ帝王様」
-“Your Majesty, Emperor Muge.”
+“Emperor Muge.”
 
 @48483 Emperor Muge · ムゲ帝王
 # 审校：デスガイヤー 按词表 Death Gaia
@@ -2131,11 +2131,11 @@ I dare not think it, but might he have been defeated by the Earthlings...?”
 # 审校：デスガイヤー 按词表 Death Gaia
 > 「かもしれぬ。ギルドロームのたっての
 >  希望があったので行かせたが、
-“Perhaps. I sent him because Gildrome insisted on it,
+“Perhaps. I sent Gildrome because he insisted so strongly, but
 ---
 >  やはり戦力が不足しておったよう
 >  だな。まぁよい。準備が整い次第
-but it seems our forces were indeed insufficient. No matter. Once preparations are complete,
+it seems his forces were insufficient after all. No matter. Once preparations are complete,
 ---
 >  デスガイヤー、お前にやって
 >  もらうとしよう」
@@ -2144,25 +2144,25 @@ Death Gaia, I shall have you handle it.”
 @48486 Death Gaia · デスガイヤー
 > 「はっ。しかし帝王様、もし
 >  地球人どもがギルドローム将軍を
-“Yes, sir. But Your Majesty, if the Earthlings were to defeat General Gildrome
+“Yes, Your Majesty. But Your Majesty, if the Earthlings defeat General Gildrome
 ---
 >  破った後、万が一にも
 >  ここまで攻めてきた場合は……」
-and, by some chance, push all the way here...”
+and, by some chance, make it all the way here...”
 
 @48487 Emperor Muge · ムゲ帝王
 # 审校：全局：弯撇号／弯引号
 > 「フフフ、それも面白いではないか
 >  デスガイヤー。もしそのような強敵が
-“Heh heh, would that not be interesting as well, Death Gaia? If such a powerful enemy
+“Heh heh heh, wouldn’t that be interesting, Death Gaia? If such a powerful enemy
 ---
 >  この宇宙に現れたのであれば、
 >  貴様とふたり、また思う存分
-were to appear in this universe, then you and I could once again fight to our hearts’ content.
+appears in this universe, then you and I shall fight to our hearts’ content
 ---
 >  戦おうではないか。そして、
 >  再び力の帝国を築き直すのだ
-And then we shall rebuild the Empire of Power once more.
+once more. And we shall build the Empire of Power anew.
 ---
 >  さぁ立て、デスガイヤー」
 Now rise, Death Gaia.”
@@ -2171,7 +2171,7 @@ Now rise, Death Gaia.”
 # 审校：全局：弯撇号／弯引号
 > 「はっ! ありがたきお言葉、
 >  身に余る光栄。このデスガイヤー
-“Yes, sir! Such gracious words are more than I deserve. I, Death Gaia,
+“Yes, Your Majesty! Such gracious words are more than I deserve. I, Death Gaia,
 ---
 >  若き日を思いだし、
 >  思う存分に戦う覚悟」
@@ -2179,7 +2179,7 @@ shall recall the days of my youth and fight to my heart’s content.”
 
 @48489 Emperor Muge · ムゲ帝王
 > 「うむ」
-“Good.”
+“Mm.”
 
 @48490 Death Gaia · デスガイヤー
 # 审校：デスガイヤー 按词表 Death Gaia
@@ -2236,7 +2236,7 @@ Makes sense to have him stay, then.”
 @48496 David · デビッド
 # 审校：Anna, isn't it 不自然
 > 「アンナじゃないか。いったいどうしたんだ?」
-“Hey, Anna. What’s the matter?”
+“Anna? What’s the matter?”
 
 @48497 Simone · シモーヌ
 # 审校：全局：弯撇号／弯引号
@@ -2250,7 +2250,7 @@ Come on, David, this way.”
 @48498 David · デビッド
 # 审校：破折号
 > 「ちょっ、なんだよシモーヌ」
-“Hey, what gives, Simone?”
+“Hey, what’s the deal, Simone?”
 
 @48499 Simone · シモーヌ
 > 「いいから、くるのよ」
@@ -2276,7 +2276,7 @@ Come on, David, this way.”
 @48504 Anna · アンナ
 > 「エイジ……これ、私が部屋で育てて
 >  いた花なの。持って行ってくれる?」
-“Eiji... this is a flower I was growing in my room. Will you take it with you?”
+“Eiji... this is a flower I’ve been growing in my room. Will you take it with you?”
 
 @48505 Eiji · エイジ
 > 「……ひな菊だね」
@@ -2303,32 +2303,32 @@ it had to be thanks to this flower. Anna... thank you. I’ll come back, I promi
 @48509 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
 > 「ベル、物資の積み替えは?」
-“Bel, how’s the cargo transfer going?”
+“Bel, how’s the cargo transfer?”
 
 @48510 Beltorchika · ベルトーチカ
 # 审校：中英“这样返回……as is”生硬
 > 「終わったわよ。ネェルアーガマには
 >  積めるだけ積んだわ。こっちにはもう
-“It’s done. We loaded the Nahel Argama with as much as it can carry. We’ve only kept
+“All done. We loaded the Nahel Argama with everything it could hold. All we kept here
 ---
 >  このまま月まで帰るのに必要な
 >  分しか残してないもの。いいんでしょ?」
-enough here to get us straight back to the Moon. That’s fine, right?”
+is what we need to get back to the moon. That’s fine, right?”
 
 @48511 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
 > 「ああ。それでかまわないさ。必要に
 >  なるとしたら連中のほうだからね」
-“Yeah. That’s fine. If anyone’s going to need it, it’s them.”
+“Yeah. That’s fine. If anyone ends up needing it, it’ll be them.”
 
 @48512 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
 > 「準備は整ったようだな」
-“Looks like we’re ready.”
+“Looks like the preparations are complete.”
 
 @48513 Alan · アラン
 > 「大丈夫だ。いつでも出発できる」
-“All set. We can leave anytime.”
+“All set. We can depart anytime.”
 
 @48514 Duo · デュオ
 > 「ああ。後はガンドール砲の改造が
@@ -2352,7 +2352,7 @@ If it didn’t work, we’d be in big trouble.”
 @48517 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
 > 「……では、行くとするか」
-“...Then let’s go.”
+“...Then let’s get going.”
 
 @48518 Amuro · アムロ
 > 「そうだな。博士、発射の用意を」
@@ -2365,30 +2365,30 @@ If it didn’t work, we’d be in big trouble.”
 @48520 Chan · チェーン
 > 「ガンドール砲、
 >  発射待機状態へ
-“Gandor Cannon, entering firing standby.
+“Gandor Cannon, moving to firing standby.
 ---
 >  エネルギー臨界まであと1分」
-One minute to energy critical.”
+One minute until energy critical.”
 
 @48521 Anna · アンナ
 > 「みんな……気をつけてね」
-“Everyone... be careful.”
+“Everyone... please be careful.”
 
 @48522 Simone · シモーヌ
 # 审校：全局：弯撇号／弯引号
 > 「アンナ、留守番よろしくね。エイジは
 >  あたしが絶対連れて帰ってくるから」
-“Anna, hold down the fort. I’ll bring Eiji back no matter what.”
+“Anna, hold down the fort. I’ll bring Eiji home, I promise.”
 
 @48523 David · デビッド
 > 「シモーヌ、俺はどうでもいいのかよ」
-“Simone, what about me?”
+“Simone, don’t I matter at all?”
 
 @48524 Simone · シモーヌ
 # 审校：全局：弯撇号／弯引号
 > 「あんたもエイジのついでに、
 >  連れて帰ってあげるわよ」
-“I’ll bring you back too, while I’m at it with Eiji.”
+“I’ll bring you back too, while I’m at it.”
 
 @48525 Bright · ブライト
 > 「ではみんな、あとを頼むぞ」
@@ -2424,15 +2424,15 @@ you’ve ever had.”
 # 审校：全局：弯撇号／弯引号
 > 「こちらでも我々の総力をあげて、
 >  ガンドールの改造を行なう
-“We’ll be pouring everything we have into modifying the Gandor here.
+“Meanwhile, we’ll put everything we have into modifying the Gandor.
 ---
 >  万が一、君たちが
 >  もどってこれなかった場合でも
-Even if, by some chance, you can’t make it back,
+Even if, in the worst case, you can’t make it back,
 ---
 >  こちらから迎えに行ける
 >  可能性もある」
-we may be able to come and get you.”
+we may be able to come get you.”
 
 @48531 Ryoma · リョウ
 # 审校：全局：弯撇号／弯引号
@@ -2455,13 +2455,13 @@ we may be able to come and get you.”
 
 @48535 Chum · チャム
 > 「みんな、がんばってね!」
-“Everyone, do your best!”
+“Good luck, everyone!”
 
 @48536 Shinobu · 忍
 # 审校：全局：弯撇号／弯引号
 > 「やるぜ、俺たちは。イゴール将軍、
 >  ブレックス准将、みんな見ていてくれ」
-“We’re gonna do this. General Igor, Brigadier General Blex, all of you, watch over us.”
+“We’re gonna do this. General Igor, Brigadier General Blex, everyone, watch over us.”
 
 @48537 Ryo · 亮
 > 「これも、運命だな」
@@ -2469,7 +2469,7 @@ we may be able to come and get you.”
 
 @48538 Amuro · アムロ
 > 「葉月博士、頼みます」
-“Dr. Hazuki, please.”
+“Dr. Hazuki, I’m counting on you.”
 
 @48539 Dr. Hazuki · 葉月博士
 > 「うむ……ガンドール砲、発射!」
@@ -2487,7 +2487,7 @@ we may be able to come and get you.”
 # 审校：中英“份量”生硬
 > 「よしチェーン、そのまま
 >  月への帰還分を残し
-“Good, Chan. Keep enough in reserve to get back to the Moon,
+“Good, Chan. Keep enough in reserve to get back to the moon,
 ---
 >  限界まで出力を維持してくれ
 and hold output at the limit.
@@ -2503,11 +2503,11 @@ and hold output at the limit.
 @48544 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
 > 「ああ……行っちまったな」
-“Yeah... they’re gone.”
+“Yeah... they’ve gone.”
 
 @48545 Rain · レイン
 > 「……本当に大丈夫なのかしら……」
-“...Are they really going to be all right...”
+“...I wonder if they’ll really be all right...”
 
 @48546 Domon · ドモン
 > 「なに、奴らなら大丈夫だ。
@@ -2518,7 +2518,7 @@ and hold output at the limit.
 # 审校：全局：弯撇号／弯引号
 > 「そう思うよ。彼らならきっと
 >  ムゲを倒し、生きて帰ってくる」
-“I think so too. They’ll beat Muge and come back alive, I’m sure of it.”
+“I think so too. I’m sure they’ll beat Muge and come back alive.”
 
 @48548 Chum · チャム
 # 审校：全局：弯撇号／弯引号
@@ -2534,19 +2534,19 @@ and hold output at the limit.
 @48550 Anna · アンナ
 > 「だって……エイジにはきっと、
 >  帰ってくるところが必要だから……」
-“Because... Eiji needs a place to come back to...”
+“Because... I’m sure Eiji needs a place to come home to...”
 
 @48551 Quatre · カトル
 # 审校：英文生硬
 > 「そうです。そのためにも、
 >  僕たちもがんばらなくては」
-“That’s right. And that’s why we have to do our best too.”
+“That’s right. And for that, we have to do our part too.”
 
 @48552 Roux · ルー
 # 审校：“语感”生硬
 > 「アンナがいってるのは、ちょ～っと
 >  ニュアンスが違うんだけどね」
-“What Anna meant was juuust a little different, though.”
+“What Anna meant is juuust a little different, though.”
 
 @48553 Quatre · カトル
 > 「どういうことです?」
@@ -2565,7 +2565,7 @@ isn’t wrong either.”
 # 审校：全局：弯撇号／弯引号
 > 「ああ、やることは山積みだからな。
 >  エル、そういやビーチャたちが
-“Yeah, we’ve got a mountain of work. Elle, come to think of it, I didn’t see Beecha and the others
+“Yeah, we’ve got a mountain of work ahead. Elle, come to think of it, I didn’t see Beecha and the others
 ---
 >  いなかったみたいだけど、
 >  あいつらどうしたんだ?」
@@ -2575,7 +2575,7 @@ anywhere. What happened to them?”
 # 审校：全局：弯撇号／弯引号
 > 「ビーチャとモンドなら、ネェルアーガマに
 >  搬入する食料をくすねようと
-“Beecha and Mondo got caught trying to swipe the food supplies being loaded onto the Nahel Argama,
+“Beecha and Mondo got caught trying to swipe the food being loaded onto the Nahel Argama,
 ---
 >  してたのが見つかって、罰として
 >  ファさんに芋の皮むきやらされてるよ」
@@ -2589,13 +2589,13 @@ so as punishment Fa’s making them peel potatoes.”
 @48558 Roux · ルー
 > 「あんただって少し前までは
 >  一緒だったでしょ」
-“You were right there with them not long ago, you know.”
+“You were one of them not long ago yourself.”
 
 @48559 Kamille · カミーユ
 # 审校：偷Z的是捷度本人，人称错
 > 「ああ。こっちが大変だってのに、
 >  Zを盗んでくれたものな?」
-“Yeah. Things were bad enough, and you went and stole the Z on us, remember?”
+“Yeah. We had our hands full, and you went and stole the Z on us, didn’t you?”
 
 @48560 Judau · ジュドー
 > 「あれは未遂でしょ。勘弁してよ」
@@ -2605,10 +2605,10 @@ so as punishment Fa’s making them peel potatoes.”
 # 审校：叫法统一
 > 「ムゲの宇宙……か。アムロさん、
 >  もう俺たちが
-“The Muge universe, huh... Amuro, there’s no reason for us
+“The Muge universe, huh... Amuro, there’s no reason for us to
 ---
 >  ここにとどまる理由もないんでしょう?」
-to stay here anymore, right?”
+stay here anymore, is there?”
 
 @48562 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
@@ -2620,13 +2620,13 @@ to stay here anymore, right?”
 # 审校：全局：弯撇号／弯引号
 > 「さてと。それじゃ俺たちも、俺たちの
 >  やるべきことをするとしようぜ」
-“Well then. Guess it’s time for us to go do what we’ve got to do.”
+“Well then. Guess we’ll go do what we’ve got to do too.”
 
 @48564 Manami · マナミ（按段落 3DD4）
 # 审校：全局：弯撇号／弯引号
 > 「さてと。それじゃあたしたちは
 >  帰りましょう
-“Well then. Let’s be on our way, shall we?
+“Well then. Let’s head back, shall we?
 ---
 >  あたしたちだってずいぶんと
 >  忙しくなるもの」
@@ -2636,7 +2636,7 @@ We’re going to be plenty busy ourselves.”
 # 审校：全局：弯撇号／弯引号
 > 「ああ、そうだな。よし、
 >  俺たちは急いで月へ帰還しよう
-“Yeah, you’re right. All right, let’s hurry back to the Moon.
+“Yeah, you’re right. All right, let’s hurry back to the moon.
 ---
 >  葉月博士、ガンドールの
 >  改造の方、よろしく頼みますよ」
@@ -2651,21 +2651,21 @@ Dr. Hazuki, I’ll leave the Gandor modifications in your hands.”
 ---
 >  一刻も早く彼らを迎えに
 >  行ってやらなくてはな」
-We must go get them as soon as we possibly can.”
+We have to go pick them up as soon as possible.”
 
 @48567 Ple · プル
 > 「やだやだやだやだ! 絶対いやーっ!」
-“No, no, no, no! Absolutely not!”
+“No no no no! Absolutely not!”
 
 @48568 Ark · アーク（按段落 3DD1）
 # 审校：全局：弯撇号／弯引号
 > 「なんの騒ぎだ? プル、どうした?」
-“What’s all the racket? Ple, what’s wrong?”
+“What’s all the commotion? Ple, what’s wrong?”
 
 @48569 Selain · セレイン（按段落 3DD2）
 # 审校：英文生硬
 > 「うるさいぞ。いったい何の騒ぎだ」
-“Keep it down. What’s all this commotion?”
+“Quiet down. What on earth is all this racket?”
 
 @48570 Brad · ブラッド（按段落 3DD3）
 # 审校：全局：弯撇号／弯引号
@@ -2676,7 +2676,7 @@ We must go get them as soon as we possibly can.”
 @48571 Manami · マナミ（按段落 3DD4）
 # 审校：全局：弯撇号／弯引号
 > 「あら、どうしたの、プル?」
-“Oh my, what’s the matter, Ple?”
+“Oh my, what’s wrong, Ple?”
 
 @48572 Ple · プル
 # 审校：全局：弯撇号／弯引号
@@ -2688,7 +2688,7 @@ We must go get them as soon as we possibly can.”
 @48573 Ple-Two · プルツー
 > 「私が乗ることだってあるから、色を
 >  変えたい、といっただけじゃないか」
-“I only said I want to change the color, since I ride it sometimes too.”
+“I only said I want to change the color, since I pilot it sometimes too.”
 
 @48574 Ple · プル
 # 审校：全局：弯撇号／弯引号
@@ -2699,7 +2699,7 @@ We must go get them as soon as we possibly can.”
 # 审校：全局：弯撇号／弯引号
 > 「おい{HeroNick}、なんとかしてくれ。さっき
 >  からこの調子なんだよ」
-“Hey {HeroNick}, do something about this. They’ve been at it like this for a while now.”
+“Hey, {HeroNick}, do something about this. They’ve been at it for a while now.”
 
 @48576 Ark · アーク（按段落 3DD1）
 # 审校：英文直译
@@ -2717,19 +2717,19 @@ We must go get them as soon as we possibly can.”
 
 @48579 Manami · マナミ（按段落 3DD4）
 > 「それはそうかもしれないけど……」
-“I suppose you might be right, but...”
+“That may be true, but...”
 
 @48580 Astonaige · アストナージ
 # 审校：英文语序
 > 「お前たち、キュベレイの色については、
 >  いまから{HeroNick}に決めさせるぞ」
-“Listen up, you two. {HeroNick}’s gonna decide the Qubeley’s color, right now.”
+“Listen, you two. {HeroNick} is going to decide the Qubeley’s color, right now.”
 
 @48581 Ple · プル
 # 审校：全局：弯撇号／弯引号
 > 「え～っ、やだやだ、色変えるなんて
 >  いやー!」
-“Whaaat? No, no, I don’t want the color changed!”
+“Ehh?! No no, I don’t want the color changed!”
 
 @48582 Ple-Two · プルツー
 # 审校：全局：弯撇号／弯引号
@@ -2739,7 +2739,7 @@ We must go get them as soon as we possibly can.”
 
 @48583 Ple · プル
 > 「あ、ずるい!」
-“Ah, no fair!”
+“Hey, no fair!”
 
 @48584 Astonaige · アストナージ
 # 审校：全局：弯撇号／弯引号
@@ -2781,7 +2781,7 @@ talking it over gets you nowhere.”
 @48591 Ple · プル
 > 「{HeroNick}、あたしはいまの黒いままが
 >  いいんだからね」
-“{HeroNick}, I want it to stay black like it is now, got it?”
+“{HeroNick}, I want it to stay black like it is now, okay?”
 
 @48592 Ple-Two · プルツー
 > 「私は、赤い方がいいと思う」
@@ -2797,42 +2797,42 @@ talking it over gets you nowhere.”
 @48594 Ple · プル
 > 「わーい、やったぁっ!
 >  {HeroNick}大好きっ!」
-“Yaaay, all right! I love you, {HeroNick}!”
+“Yay, hooray! I love you, {HeroNick}!”
 
 @48595 Ark · アーク（按段落 3DD1）
 # 审校：全局：弯撇号／弯引号
 > 「やっぱりさ、プルがもってきたやつだから、
 >  それは優先しないとな」
-“I mean, Ple’s the one who brought it, so her say comes first.”
+“Well, Ple’s the one who brought it here, so her say comes first.”
 
 @48596 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
 > 「わるいな、後で面倒がおきにくい方
 >  にさせてもらった」
-“Sorry about that. I went with the one that’ll cause less trouble later.”
+“Sorry. I went with the one that’ll cause less trouble later.”
 
 @48597 Brad · ブラッド（按段落 3DD3）
 # 审校：英文生硬
 > 「ま、最初の乗り手の意見にあわ
 >  せるのが、筋ってもんだろうな」
-“Well, going with the original pilot’s call is only fair, I’d say.”
+“Well, the original pilot gets the say. That’s only fair.”
 
 @48598 Manami · マナミ（按段落 3DD4）
 > 「ごめんね、プルツー。でもプルがあんなに
 >  嫌がってるから……」
-“Sorry, Ple-Two. But Ple was so dead set against it...”
+“Sorry, Ple-Two. But Ple really hates the idea, so...”
 
 @48599 Ple-Two · プルツー
 # 审校：去日语腔
 > 「しかたがないな。わからないでもないし、
 >  あきらめるよ」
-“Oh well. I kind of get it, so I’ll let it go.”
+“Fine. I can see why, so I’ll let it go.”
 
 @48600 Ple · プル
 # 审校：全局：弯撇号／弯引号
 > 「え～っ!? ひどいよ、{HeroNick}なんか
 >  だいっきらい! べ～っだ!」
-“Whaaat?! You’re awful, {HeroNick}! I hate you, hate you! Bleh!”
+“Whaaat?! You’re awful, {HeroNick}! I hate you so much! Bleh!”
 
 @48601 Ple-Two · プルツー
 > 「いいの?」
@@ -2842,7 +2842,7 @@ talking it over gets you nowhere.”
 # 审校：英文直译
 > 「そうしたいんだろ? 気分の
 >  問題ってさ、けっこう大きいからな
-“That’s what you want, right? How you feel about it matters a lot, you know.
+“That’s what you want, right? How you feel about it counts for a lot.
 ---
 >  プルはわかってくれるよ。後でジュドー
 >  にもいっておくから」
@@ -2867,7 +2867,7 @@ ask Judau to smooth things over with Ple.”
 # 审校：全局：弯撇号／弯引号
 > 「そうしたかったんでしょう? なら、そんな
 >  こといってないで、素直に喜びなさい
-“That’s what you wanted, isn’t it? Then stop that and just be glad.
+“That’s what you wanted, isn’t it? Then stop saying that and just be happy about it.
 ---
 >  プルには、あとでちゃんとあやまっておくか
 >  ら」
@@ -2901,11 +2901,11 @@ I dare not think it, but might he have been defeated by the Earthlings...?”
 # 审校：デスガイヤー 按词表 Death Gaia
 > 「かもしれぬ。ギルドロームのたっての
 >  希望があったので行かせたが、
-“Perhaps. I sent him because Gildrome insisted so strongly, but
+“Perhaps. I sent Gildrome because he insisted so strongly, but
 ---
 >  やはり戦力が不足しておったよう
 >  だな。まぁよい。準備が整い次第
-it seems our forces were insufficient after all. No matter. Once preparations are complete,
+it seems his forces were insufficient after all. No matter. Once preparations are complete,
 ---
 >  デスガイヤー、お前にやって
 >  もらうとしよう」
@@ -2914,25 +2914,25 @@ Death Gaia, I shall have you handle it.”
 @48611 Death Gaia · デスガイヤー
 > 「はっ。しかし帝王様、もし
 >  地球人どもがギルドローム将軍を
-“Yes, sir. But Your Majesty, if the Earthlings defeat General Gildrome
+“Yes, Your Majesty. But Your Majesty, if the Earthlings defeat General Gildrome
 ---
 >  破った後、万が一にも
 >  ここまで攻めてきた場合は……」
-and, by some chance, push all the way here...”
+and, by some chance, make it all the way here...”
 
 @48612 Emperor Muge · ムゲ帝王
 # 审校：全局：弯撇号／弯引号
 > 「フフフ、それも面白いではないか
 >  デスガイヤー。もしそのような強敵が
-“Heh heh heh, would that not be interesting too, Death Gaia? If such a mighty foe
+“Heh heh heh, wouldn’t that be interesting, Death Gaia? If such a powerful enemy
 ---
 >  この宇宙に現れたのであれば、
 >  貴様とふたり、また思う存分
-were to appear in this universe, then you and I could once again fight
+appears in this universe, then you and I shall fight to our hearts’ content
 ---
 >  戦おうではないか。そして、
 >  再び力の帝国を築き直すのだ
-to our hearts’ content. And then we shall rebuild the Empire of Power anew.
+once more. And we shall build the Empire of Power anew.
 ---
 >  さぁ立て、デスガイヤー」
 Now rise, Death Gaia.”
@@ -2941,7 +2941,7 @@ Now rise, Death Gaia.”
 # 审校：全局：弯撇号／弯引号
 > 「はっ! ありがたきお言葉、
 >  身に余る光栄。このデスガイヤー
-“Yes, sir! Such gracious words are more than I deserve. I, Death Gaia,
+“Yes, Your Majesty! Such gracious words are more than I deserve. I, Death Gaia,
 ---
 >  若き日を思いだし、
 >  思う存分に戦う覚悟」

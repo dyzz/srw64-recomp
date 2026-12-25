@@ -4,7 +4,7 @@
 # 触发：攻击（通用，1/2）
 # 审校：与 17003/17020 统一
 > 「やらせてはなりません」
-“We must not allow this.”
+“We must not let them have their way.”
 
 @12409 Ciela · シーラ
 # 触发：攻击（通用，2/2）
@@ -134,7 +134,7 @@
 @17003 Ciela · シーラ
 # 触发：使用〈オーラバルカン〉（低优先，可能被通用台词顶掉）
 > 「やらせてはなりません」
-“We must not allow this.”
+“We must not let them have their way.”
 
 @17004 Ciela · シーラ
 # 触发：使用〈オーラバルカン〉（低优先，可能被通用台词顶掉）
@@ -223,7 +223,7 @@
 @17020 Ciela · シーラ
 # 触发：副驾驶〈チャム〉，使用〈ハイパーオーラキャノン〉（对话第 1/2 句）
 > 「やらせてはなりません」
-“We must not allow this.”
+“We must not let them have their way.”
 
 @17021 Chum · チャム
 # 触发：副驾驶〈チャム〉，使用〈ハイパーオーラキャノン〉（对话第 2/2 句）
@@ -240,14 +240,14 @@
 @17023 Chum · チャム
 # 触发：重伤（剩余 HP 不足 30%），副驾驶〈チャム〉（对话第 2/2 句）
 > 「はやく知らせてぇっ!!」
-“Hurry up and tell me!!”
+“Hurry up and tell them!!”
 
 @17024 Chum · チャム
 # 触发：重伤（剩余 HP 不足 30%），副驾驶〈チャム〉（对话第 1/2 句）
 # 审校：全局机械统一（引号／撇号／?!／啧／诱饵／奥拉力）
 # 检查提示：未用必用译名：グランガラン→Gran-Garan
 > 「グランガランがやられちゃうーっ!!」
-“The Gran-Garan’s gonna get wrecked!!”
+“The Gran-Garan’s going down!!”
 
 @17025 Ciela · シーラ
 # 触发：重伤（剩余 HP 不足 30%），副驾驶〈チャム〉（对话第 2/2 句）

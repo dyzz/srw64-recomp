@@ -36,7 +36,7 @@ His Excellency Treize intended to take a wait-and-see approach with them.”
 ---
 >  レジスタンスを叩くのは当然だ。
 >  多少市民に犠牲が
-naturally we strike the resistance. If a few citizens
+naturally we strike the Resistance. If a few citizens
 ---
 >  出たところで、どうというものでも
 >  あるまい」
@@ -119,7 +119,7 @@ units of unknown affiliation have been appearing all over.”
 ---
 >  ないだろう。帝国軍の
 >  特殊部隊か、なにかなのでは?」
-the resistance. Could they be an Imperial special forces unit or something?”
+the Resistance. Could they be an Imperial special forces unit or something?”
 
 @20505 Quattro · クワトロ
 # 审校：全局：弯撇号／弯引号
@@ -792,7 +792,7 @@ is a stroke of luck for me. Consider it a blessing to die on the surface!”
 # 审校：全局：弯撇号／弯引号
 > 「そうだ! 地上に来てまで、私は
 >  チャンスを与えられたのだ!」
-“That’s right! Even here on the surface, I’ve been given a chance!”
+“Indeed! Even here on the surface, I have been given my chance!”
 
 @20612 Show · ショウ
 # 审校：全局：弯撇号／弯引号
@@ -947,7 +947,7 @@ Like some fantasy otherworld.”
 @20636 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
 > 「君は異星人ではないのだな?」
-“So you’re not an alien?”
+“So you’re not an alien, then?”
 
 @20637 Show · ショウ
 # 审校：全局：弯撇号／弯引号
@@ -962,7 +962,7 @@ Like some fantasy otherworld.”
 @20639 Show · ショウ
 > 「なんだって? じゃあ、あのときの
 >  連中が異星人ってことか……」
-“What? Then those guys back there were aliens...”
+“What?! So those guys back then were aliens...”
 
 @20640 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
@@ -1039,7 +1039,7 @@ or the Ferario who set this in motion...”
 # 审校：人名按词表统一
 > 「バーン、状況を考えろ!
 >  ここは地上なんだぞ、戦いをやめろ!」
-“Bern, think about where we are! This is the surface! Stop fighting!”
+“Bern, think about where we are! This is the surface, stop fighting!”
 
 @20653 Bern · バーン
 # 审校：“幸せ”在此处是“死得其所/幸运”之意，改为 blessing 更贴合巴恩的武士式语气，避免与 L26 的 fortune 重复。
@@ -1055,7 +1055,7 @@ is a stroke of luck for me. Consider it a blessing to die on the surface!”
 # 审校：“幸運”与 L25 的“僥倖”呼应，改为 good fortune 更自然，并保留原文反问语气。
 > 「僥倖だと……? 俺に会ったのが
 >  そんなに幸運か!?」
-“A stroke of luck...? Is meeting me really such good fortune?!”
+“A stroke of luck...? Is meeting me really that fortunate?!”
 
 @20655 Bern · バーン
 > 「そうだ! 地上に来てまで、私は
@@ -1074,13 +1074,13 @@ you don’t even think about what that means, you bastard!”
 @20657 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
 > 「どうしたというんだ、ショウくん!」
-“What’s going on, Show?”
+“What’s wrong, Show?”
 
 @20658 Show · ショウ
 # 审校：全局：弯撇号／弯引号
 > 「応戦してください! あいつは
 >  本気で、きます!」
-“Please fight back! He’s coming at us for real!”
+“Fight back! He’s coming at us for real!”
 
 @20659 Bright · ブライト
 > 「敵だというのか!?
@@ -1392,11 +1392,11 @@ and they’re natives of that world.”
 
 @20716 Quatre · カトル
 > 「すごい……本当に生きているんですね」
-“Amazing... so they really are alive.”
+“Amazing... She really is alive.”
 
 @20717 Chum · チャム
 > 「当たり前じゃないっ!」
-“Of course they are!”
+“Of course I am!”
 
 @20718 Quattro · クワトロ
 # 审校：全局：弯撇号／弯引号
@@ -1455,7 +1455,7 @@ I hear you belonged to an organization hostile to young Show.”
 # 审校：全局：弯撇号／弯引号
 > 「……わからない。
 >  しばらくは世話になるつもりだ
-“...I don’t know. For now, I intend to stay under your care.
+“...I don’t know. For now, I will accept your hospitality.
 ---
 >  私も武人だ、
 >  いきなり敵にまわるようなことはしない
@@ -1546,7 +1546,7 @@ I hear you belonged to an organization hostile to young Show.”
 # 审校：全局：弯撇号／弯引号
 > 「……わからない。
 >  しばらくは世話になるつもりだ
-“...I don’t know. For now, I intend to stay under your care.
+“...I don’t know. For now, I will accept your hospitality.
 ---
 >  私も武人だ、
 >  いきなり敵にまわるようなことはしない
@@ -1797,7 +1797,7 @@ brought aboard the Albion.”
 # 审校：全局：弯撇号／弯引号
 > 「……少尉のつけていた時計……
 >  女もののようだったが……」
-“...That watch the ensign was wearing... it looked like a woman’s...”
+“...That watch the lieutenant was wearing... it looked like a woman’s...”
 
 @20776 Henken · ヘンケン
 > 「ああ、あれか? なんでもスペシャルズの
@@ -1861,7 +1861,7 @@ organized crime by armed groups? I heard it was disbanded after the war.”
 “Same as us. Well, I haven’t been told what kind of people they are either.
 ---
 >  向こうから接触してくるはずだ」
-They should make contact with us from their side.”
+They should be the ones to make contact.”
 
 @20785 Banjo · 万丈
 > 「なるほど、解放戦線の方でも

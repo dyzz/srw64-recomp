@@ -135,7 +135,7 @@
 # 审校：全局机械统一（引号／撇号／?!／啧／诱饵／奥拉力）
 > 「ぬおおおっ!! こ、こいつ……
 >  これほどの力を……」
-“Nuooooh!! Th-this guy... has this much power...”
+“Nuooooh!! Th-this guy... such power...”
 
 @12672 Domon · ドモン
 # 触发：重伤（剩余 HP 不足 30%）（通用，9/9）
@@ -176,7 +176,7 @@
 @12678 Domon · ドモン
 # 触发：中伤（剩余 HP 30–90%）（通用，6/10）
 > 「しまったっ!?」
-“Damn it?!”
+“Damn it!”
 
 @12679 Domon · ドモン
 # 触发：中伤（剩余 HP 30–90%）（通用，7/10）
@@ -480,7 +480,7 @@
 # 审校：この手＝这只手；输く叫ぶ＝它呐喊着要我打倒你
 > 「俺のこの手が光ってうなる!
 >  お前を倒せと輝き叫ぶっ!!」
-“This hand of mine glows and roars! It cries out for me to defeat you!!”
+“This hand of mine glows with an awesome power! Its burning grip tells me to defeat you!!”
 
 @17107 Domon · ドモン
 # 触发：使用〈シャイニングフィンガー〉（对话第 2/4 句）
@@ -503,7 +503,7 @@
 # 审校：この手＝这只手；输く叫ぶ＝它呐喊着要我打倒你
 > 「俺のこの手が光ってうなる!
 >  お前を倒せと輝き叫ぶっ!!」
-“This hand of mine glows and roars! It cries out for me to defeat you!!”
+“This hand of mine glows with an awesome power! Its burning grip tells me to defeat you!!”
 
 @17111 Domon · ドモン
 # 触发：使用〈シャイニングフィンガー〉（对话第 2/4 句）
@@ -526,7 +526,7 @@
 # 审校：この手＝这只手；输く叫ぶ＝它呐喊着要我打倒你
 > 「俺のこの手が光ってうなる!
 >  お前を倒せと輝き叫ぶっ!!」
-“This hand of mine glows and roars! It cries out for me to defeat you!!”
+“This hand of mine glows with an awesome power! Its burning grip tells me to defeat you!!”
 
 @17115 Domon · ドモン
 # 触发：使用〈シャイニングフィンガー〉（对话第 2/4 句）
@@ -549,7 +549,7 @@
 # 审校：この手＝这只手；输く叫ぶ＝它呐喊着要我打倒你
 > 「俺のこの手が光ってうなる!
 >  お前を倒せと輝き叫ぶっ!!」
-“This hand of mine glows and roars! It cries out for me to defeat you!!”
+“This hand of mine glows with an awesome power! Its burning grip tells me to defeat you!!”
 
 @17119 Domon · ドモン
 # 触发：使用〈シャイニングフィンガー〉（对话第 2/4 句）
@@ -592,7 +592,7 @@
 # 审校：原文是“光ってうなる”不是“真っ赤に燃える”；中文同 17106
 > 「俺のこの手が光ってうなる!
 >  お前を倒せと輝き叫ぶっ!!」
-“This hand of mine glows and roars! It cries out for me to defeat you!!”
+“This hand of mine glows with an awesome power! Its burning grip tells me to defeat you!!”
 
 @17126 Domon · ドモン
 # 触发：剧情标志 45 = 3，使用〈シャイニングフィンガーソード〉（对话第 2/2 句）
@@ -617,7 +617,7 @@
 # 审校：原文是“光ってうなる”不是“真っ赤に燃える”；中文同 17106
 > 「俺のこの手が光ってうなる!
 >  お前を倒せと輝き叫ぶっ!!」
-“This hand of mine glows and roars! It cries out for me to defeat you!!”
+“This hand of mine glows with an awesome power! Its burning grip tells me to defeat you!!”
 
 @17128 Domon · ドモン
 # 触发：剧情标志 45 = 3，使用〈シャイニングフィンガーソード〉（对话第 2/2 句）
@@ -642,12 +642,12 @@
 # 审校：原文是“光ってうなる”不是“真っ赤に燃える”；中文同 17106
 > 「俺のこの手が光ってうなる!
 >  お前を倒せと輝き叫ぶっ!!」
-“This hand of mine glows and roars! It cries out for me to defeat you!!”
+“This hand of mine glows with an awesome power! Its burning grip tells me to defeat you!!”
 
 @17130 Domon · ドモン
 # 触发：剧情标志 45 = 3，使用〈シャイニングフィンガーソード〉（对话第 2/2 句）
 > 「必ぃぃぃぃっ殺!!」
-“Hi-hi-hi-hissatsu!!”
+“Hiiiiissatsu!!”
 ---
 > 「シャァァァイニングフィンガァァァ
 >  ソォォォォォドッ!!!」
@@ -667,7 +667,7 @@
 # 审校：原文是“光ってうなる”不是“真っ赤に燃える”；中文同 17106
 > 「俺のこの手が光ってうなる!
 >  お前を倒せと輝き叫ぶっ!!」
-“This hand of mine glows and roars! It cries out for me to defeat you!!”
+“This hand of mine glows with an awesome power! Its burning grip tells me to defeat you!!”
 
 @17132 Domon · ドモン
 # 触发：剧情标志 45 = 3，使用〈シャイニングフィンガーソード〉（对话第 2/2 句）
@@ -683,7 +683,7 @@
 # 审校：原文是“光ってうなる”不是“真っ赤に燃える”；中文同 17106
 > 「俺のこの手が光ってうなる!
 >  お前を倒せと輝き叫ぶっ!!」
-“This hand of mine glows and roars! It cries out for me to defeat you!!”
+“This hand of mine glows with an awesome power! Its burning grip tells me to defeat you!!”
 
 @17134 Domon · ドモン
 # 触发：剧情标志 45 = 0，使用〈シャイニングフィンガーソード〉（对话第 2/2 句）
@@ -708,7 +708,7 @@
 # 审校：原文是“光ってうなる”不是“真っ赤に燃える”；中文同 17106
 > 「俺のこの手が光ってうなる!
 >  お前を倒せと輝き叫ぶっ!!」
-“This hand of mine glows and roars! It cries out for me to defeat you!!”
+“This hand of mine glows with an awesome power! Its burning grip tells me to defeat you!!”
 
 @17136 Domon · ドモン
 # 触发：剧情标志 45 = 0，使用〈シャイニングフィンガーソード〉（对话第 2/2 句）
@@ -733,12 +733,12 @@
 # 审校：原文是“光ってうなる”不是“真っ赤に燃える”；中文同 17106
 > 「俺のこの手が光ってうなる!
 >  お前を倒せと輝き叫ぶっ!!」
-“This hand of mine glows and roars! It cries out for me to defeat you!!”
+“This hand of mine glows with an awesome power! Its burning grip tells me to defeat you!!”
 
 @17138 Domon · ドモン
 # 触发：剧情标志 45 = 0，使用〈シャイニングフィンガーソード〉（对话第 2/2 句）
 > 「必ぃぃぃぃっ殺!!」
-“Hi-hi-hi-hissatsu!!”
+“Hiiiiissatsu!!”
 ---
 > 「シャァァァイニングフィンガァァァ
 >  ソォォォォォドッ!!!」
@@ -758,7 +758,7 @@
 # 审校：原文是“光ってうなる”不是“真っ赤に燃える”；中文同 17106
 > 「俺のこの手が光ってうなる!
 >  お前を倒せと輝き叫ぶっ!!」
-“This hand of mine glows and roars! It cries out for me to defeat you!!”
+“This hand of mine glows with an awesome power! Its burning grip tells me to defeat you!!”
 
 @17140 Domon · ドモン
 # 触发：剧情标志 45 = 0，使用〈シャイニングフィンガーソード〉（对话第 2/2 句）
@@ -886,7 +886,7 @@
 @17160 Domon · ドモン
 # 触发：使用〈爆熱ゴッドフィンガー〉（对话第 5/5 句）
 > 「ヒィィィィト!エンドォォーッ!!」
-“Heeeeat! Endoooooh!!”
+“Heeeeat! Eeeeend!!”
 
 @17161 Domon · ドモン
 # 触发：使用〈爆熱ゴッドフィンガー〉（对话第 1/5 句）
@@ -919,7 +919,7 @@
 @17165 Domon · ドモン
 # 触发：使用〈爆熱ゴッドフィンガー〉（对话第 5/5 句）
 > 「ヒィィィィト!エンドォォッ!!」
-“Heeeeat! Endoooh!!”
+“Heeeeat! Eeeend!!”
 
 @17166 Domon · ドモン
 # 触发：使用〈爆熱ゴッドフィンガー〉（对话第 1/5 句）
@@ -953,7 +953,7 @@
 @17170 Domon · ドモン
 # 触发：使用〈爆熱ゴッドフィンガー〉（对话第 5/5 句）
 > 「ヒィィィィト!エンドォォッ!!」
-“Heeeeat! Endoooh!!”
+“Heeeeat! Eeeend!!”
 
 @17171 Domon · ドモン
 # 触发：使用〈石破天驚拳〉（对话第 1/6 句）

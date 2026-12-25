@@ -94,7 +94,7 @@ with my skills I’ll whip up something amazing.”
 # 审校：全局：弯撇号／弯引号
 > 「お、ひさしぶりじゃねぇか。お前ら、
 >  こいつのメシはマジでうめぇぜ?」
-“Oh, it’s been a while! You guys, this guy’s cooking is seriously good, you know?”
+“Oh, it’s been ages since you cooked! Listen up, guys, this kid’s food is seriously good.”
 
 @23416 Janet · ジャネット
 # 审校：全局：弯撇号／弯引号
@@ -594,7 +594,7 @@ even asking your background. You will sortie as well.”
 # 审校：全局：弯撇号／弯引号
 > (今日こそ、今日こそショウ・ザマ。
 >  屈辱をはらさせてもらうぞ!!)
-(Today’s the day, today’s the day, Show Zama. I’ll make you pay for my humiliation!!)
+(Today. Today at last, Show Zama. I’ll make you pay for my humiliation!!)
 
 @23481 Helmut · ヘルマット
 > 「なに、敵だと!? おのれ、このような
@@ -619,7 +619,7 @@ and be done with it!!”
 @23484 Jeril · ジェリル
 # 审校：全局：弯撇号／弯引号
 > 「こ……こんなことで! なめるなぁぁーっ!」
-“Th-this can’t be! Don’t underestimate meee!”
+“N-not like this! Don’t underestimate meee!”
 
 @23485 Chum · チャム
 > 「いやぁっ! なにあれっっ!?」
@@ -663,7 +663,7 @@ and be done with it!!”
 # 审校：全局：弯撇号／弯引号
 > 「オーラ力が暴走すれば……俺だって
 >  例外じゃない……」
-“If my Aura Power goes berserk... I’m no exception...”
+“If Aura Power goes out of control... I’m no exception either...”
 
 @23494 Chum · チャム
 # 审校：全局：弯撇号／弯引号
@@ -743,7 +743,7 @@ I can’t just run away after they’ve done this to me!! Uwoooooooh!!”
 @23507 Show · ショウ
 > 「ジェリル……くっ、やはり倒さなければな
 >  らないのか……」
-“Jeril... ngh, so I really do have to defeat her...”
+“Jeril... ngh, so I really have to defeat her after all...”
 
 @23508 Show · ショウ
 > 「くそっ……ドレイクめ!」
@@ -1038,7 +1038,7 @@ to clear away the stagnation.”
 “Stop! And you call yourselves soldiers of OZ?! Such base arrogance...
 ---
 >  恥を知れ!」
-have you no shame!”
+have you no shame?!”
 
 @23561 Alex · アレックス
 > 「ゼクスだとぉ!? 特佐、なんであんた
@@ -1244,7 +1244,7 @@ move at once.”
 @23593 Amuro · アムロ
 > 「しかし……ゼクス・マーキス……命令
 >  違反といっていたが、どういうことだ?」
-“Still... Zechs Merquise... he said something about disobeying orders. What did he mean?”
+“Still... Zechs Merquise... they said something about disobeying orders. What did they mean?”
 
 @23594 Quattro · クワトロ
 # 审校：全局：弯撇号／弯引号
@@ -1337,11 +1337,11 @@ foe... just who are you?!”
 # 审校：全局：弯撇号／弯引号
 > 「データ登録なし、
 >  類似するシステムなし
-“No matching data on record, no similar systems,
+“No matching data, no similar systems.
 ---
 >  生体反応? ……推測不能
 >  ですって!? あなた、何者なの!?」
-a life sign? ...It says ‘cannot be determined’?! Just who are you?!”
+Life signs? ...‘Cannot be determined’?! Who are you?!”
 
 @23610 Avie-Lu · アヴィ＝ルー
 > 「“アル＝イー＝クイス”」
@@ -1384,7 +1384,7 @@ Return to the ship.”
 
 @23616 Bright · ブライト
 > 「な……なんだと!?」
-“Wh... what did you say?!”
+“Wh-what?!”
 
 @23617 Chibodee · チボデー
 > 「オゥッ……ジーザスッ!!」
@@ -1398,17 +1398,17 @@ Return to the ship.”
 @23619 Duo · デュオ
 > 「うっへー、気持ち悪りぃ。こいつ
 >  もとにもどりやがったぜ!?」
-“Ugh, gross. This thing went right back to normal?!”
+“Ugh, gross. The damn thing put itself back together?!”
 
 @23620 Avie-Lu · アヴィ＝ルー
 # 审校：全局：弯撇号／弯引号
 > 「ククク……まだまだだヨ。アンタたちの
 >  力はまだこんなものじゃナイ
-“Heh heh... Not nearly enough. This can’t be all you’ve got.
+“Heh heh heh... not yet, not by a long shot. Your power’s way more than this.
 ---
 >  サァ見せておくれヨ。もっと、もっと。
 >  でなきゃみんな死んでしまうヨ!?」
-Come on, show me. More, more. Otherwise you’ll all die, you know?!”
+C’mon, show me. More, more. Or else you’ll all die, y’know?!”
 
 @23621 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
@@ -1444,10 +1444,10 @@ Come on, show me. More, more. Otherwise you’ll all die, you know?!”
 # 审校：全局：弯撇号／弯引号
 > 「ああ、ゲッター線エネルギーを暴走
 >  させて、ゲッターごと奴を
-“Yeah. We’ll overload the Getter Ray energy and blow that thing away
+“Yeah. I’ll overload the Getter Ray energy and blow that thing away,
 ---
 >  吹き飛ばしてやる!」
-along with the Getter!”
+Getter and all!”
 
 @23628 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
@@ -1493,7 +1493,7 @@ along with the Getter!”
 # 审校：全局：弯撇号／弯引号
 > 「最後はおいらの番だな……アレ?
 >  このやろう動けっ!」
-“My turn last... Huh? Move, damn you!”
+“Guess I’m the last one out... Huh? Move, damn it!”
 
 @23637 Ryoma · リョウ
 > 「ムサシ、早くしろ!!」
@@ -1530,7 +1530,7 @@ someone’s steering it.”
 
 @23643 Musashi · ムサシ
 > 「うおおぉぉぉぉぉぉぉーっ!!!」
-“Uwooooooaaaaaah!!!”
+“Uwooooooooooooh!!!”
 
 @23644 Avie-Lu · アヴィ＝ルー
 > 「まさかッ!?」
@@ -1588,7 +1588,7 @@ Earthlings, huh? Interesting...)
 # 审校：全局：弯撇号／弯引号
 > 「いわれるまでもねぇ!
 >  ムゲ野郎め、やってやるぜ!!」
-“You don’t have to tell me! Muge bastard, you’re going down!!”
+“You don’t have to tell me! Muge bastard, let’s do this!!”
 
 @23655 Helmut · ヘルマット
 # 审校：全局机械：破折号→省略号/Foundation/撇号/Ciela
@@ -1811,7 +1811,7 @@ As for its location, Ginrei should know.”
 # 审校：疑问句结构不通
 > 「聞きましたか、ゼクス? あの
 >  レジスタンスたち以外に、OZと
-“Have you heard, Zechs? Besides those resistance fighters, there are others
+“Have you heard, Zechs? Besides those Resistance fighters, there are others
 ---
 >  ロームフェラの行動とその思想が
 >  間違いであると宣言した者たちが
@@ -1893,7 +1893,7 @@ through so much.”
 @23701 Zechs · ゼクス
 > 「閣下、私はロームフェラ財団の
 >  意向には従えないと思われます」
-“Your Excellency, I believe I can no longer follow the intentions of the Romefeller Foundation.”
+“Your Excellency, I do not believe I can comply with the wishes of the Romefeller Foundation.”
 
 @23702 Treize · トレーズ
 # 审校：全局：弯撇号／弯引号

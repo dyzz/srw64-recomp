@@ -138,7 +138,7 @@
 # 触发：轻伤（剩余 HP 90% 以上）（通用，3/3）
 # 审校：全局机械统一（引号／撇号／?!／啧／诱饵／奥拉力）
 > 「当たった!? けど、この程度なら!」
-“It hit?! But this much is nothing!”
+“I’m hit?! But this much is nothing!”
 
 @9008 Fa · ファ
 # 触发：回避（通用，1/5）

@@ -200,7 +200,7 @@ over on the Argama myself.”
 # 审校：全局：弯撇号／弯引号
 # 检查提示：未用必用译名：ロアン→Roanne
 > 「ロアン……その……俺は」
-“Roanne... I... I’m...”
+“Roanne... about that... I...”
 
 @23736 Roanne · ロアン
 # 审校：全局：弯撇号／弯引号
@@ -314,7 +314,7 @@ I took the gun away and told him:
 
 @23749 Eiji · エイジ
 > 「姉さん? どうしてここに……」
-“Sis? Why are you here...”
+“Sis? What are you doing here...?”
 
 @23750 Julia · ジュリア
 > 「みなさんとともに平和への道を
@@ -496,7 +496,7 @@ I’d like to think so.”
 > *  連中は考えが甘すぎるな
 > *  本当にできんのならいいけどよ
 > *  ああ、俺もすげぇと思うぜ
-* Those guys are too soft in the head
+* Those people are way too naive
 * It’d be nice if it really could happen, but...
 * Yeah, I think it’s amazing too
 
@@ -644,7 +644,7 @@ Musashi, keep watching over us.”
 # 审校：全局：弯撇号／弯引号
 > 「ったくよ、ひとりでとっとと
 >  いっちまいやがって
-“Damn it, you went and kicked the bucket all on your own.
+“Damn it, you just had to go on ahead without us.
 ---
 >  でも安心しろよムサシ。お前の
 >  犠牲は絶対にムダにしやしないぜ」
@@ -776,7 +776,7 @@ the will of Big Fire.”
 # 审校：全局：弯撇号／弯引号
 > 「やれやれ、ようやく行ってくれましたか。
 >  そこの方、
-“My, my, they’ve finally gone. You there,
+“My, my, he has finally gone. You there,
 ---
 >  もうでていらしても、かまいませんよ」
 you may come out now.”
@@ -928,7 +928,7 @@ Is my training still lacking...? Hm, who’s there?!”
 # 审校：全局：弯撇号／弯引号
 > 「ふん、妙な格好をした奴よ。
 >  どうする?
-“Hmph, a strangely dressed one. Well, what will it be?
+“Hmph, what an odd getup. Well, what will it be?
 ---
 >  わしは2人相手でもかまわんぞ!」
 I don’t mind taking you both on!”
@@ -962,7 +962,7 @@ But I am not your opponent, Domon.”
 
 @23831 Alberto · アルベルト
 > 「フン、くるか? かまわんぞ、いつでも」
-“Hmph, you’ll come at me? Very well, any time.”
+“Hmph, coming at me? Very well, any time.”
 
 @23832 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
@@ -1111,7 +1111,7 @@ none shall remain who can oppose us.”
 # 审校：全局：弯撇号／弯引号
 > 「バカヤロウ! あれは
 >  ミケーネの地獄大元帥と
-“You idiot! That’s Great Marshal of Hell of Mycenae and
+“You idiot! That’s the Great Marshal of Hell of Mycenae and
 ---
 >  百鬼一族のブライ大帝だぞ!
 >  ここでケリをつけてやるんだ!」
@@ -1338,7 +1338,7 @@ I hear you fought Drake’s Will-Wips.”
 ---
 >  よく戦ってくれたのですが、
 >  ドレイクを討ちとるまではいかず……」
-fought well, but we couldn’t quite finish off Drake...”
+fought well, but we were unable to bring Drake down...”
 
 @23887 Ciela · シーラ
 # 审校：全局：弯撇号／弯引号
@@ -1368,7 +1368,7 @@ As you are now, I can entrust the Billbine to you. I am counting on you.”
 @23891 Ciela · シーラ
 > 「地上に出てしまう直前に、
 >  ナの国で開発したオーラマシンです」
-“An Aura Machine developed in the Land of Na, just before you came to the surface.”
+“An Aura Machine developed in the Land of Na, just before we came to the surface.”
 
 @23892 Show · ショウ
 # 审校：全局：弯撇号／弯引号
@@ -1399,11 +1399,11 @@ Drake’s Will-Wips.”
 # 审校：全局：弯撇号／弯引号
 > 「残念ですが、ドレイクを
 >  討ちとることはできませんでした
-“Unfortunately, we could not finish off Drake.
+“Unfortunately, we were unable to bring Drake down.
 ---
 >  しかしエレ女王がいらしてくれるので
 >  あれば、必ずやドレイクを倒せましょう」
-But now that you are here, Queen Elle, we shall surely defeat Drake.”
+But now that you are here, Queen Elle, we shall surely defeat him.”
 
 @23896 Elle · エレ
 # 审校：全局：弯撇号／弯引号
@@ -1916,7 +1916,7 @@ former Federation pilots trying to join OZ.
 ---
 >  レジスタンスにも参加しなかった
 >  ような者が、どれだけ集まろうと
-No matter how many gather, men who wouldn’t even join the resistance
+No matter how many gather, men who wouldn’t even join the Resistance
 ---
 >  私の敵ではない」
 are no match for me.”

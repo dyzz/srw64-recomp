@@ -30,7 +30,7 @@
 # 审校：全局：弯撇号／弯引号
 > 「マーズ……お前は私が殺す。
 >  マーグ隊長の仇をうたせてもらう!」
-“Mars... I’m going to kill you. I’ll make you pay for Commander Marg!”
+“Mars... I’ll be the one to kill you. I’ll make you pay for Commander Marg!”
 
 @43327 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
@@ -106,23 +106,23 @@ In the name of Emperor Zuul, I will kill you.”
 # 审校：全局：弯撇号／弯引号
 > 「やめろ、ロゼ! マーグに聞いた。
 >  君は本当は戦うことを
-“Stop it, Roze! I heard it from Marg. You don’t really want to
+“Stop, Roze! Marg told me. You don’t really
 ---
 >  望んではいないはずだ」
-fight, do you?”
+want to fight.”
 
 @43339 Roze · ロゼ
 # 审校：全局：弯撇号／弯引号
 > 「マーグ……隊長が……。だめだっ!
 >  私はズール皇帝の兵士
-“Marg... the Commander... No! I am a soldier of Emperor Zuul,
+“Marg... the Captain... No! I am a soldier of Emperor Zuul,
 ---
 >  皇帝の命のままに動く道具だ。
 >  戦って、お前を倒す以外の道は
-a tool that moves only by the Emperor’s command. I have no path
+a tool that moves at the Emperor’s command. I have no choice but to fight
 ---
 >  選べない!」
-but to fight and defeat you!”
+and destroy you!”
 
 @43340 Takeru · タケル
 > 「ロゼ!」
@@ -140,7 +140,7 @@ but to fight and defeat you!”
 # 审校：全局：弯撇号／弯引号
 > 「君はズールの道具でも、命じられた
 >  ままに戦うバトルマシンでもないはずだ
-“You’re not Zuul’s tool, and you’re not a battle machine that fights on command.
+“You’re not Zuul’s tool, nor a battle machine that fights only on command.
 ---
 >  人間なんだ。マーグは君を助けたい
 >  といった。俺も……
@@ -152,21 +152,21 @@ I don’t want to kill you either.”
 @43344 Roze · ロゼ
 > 「マーズ……なぜ……なぜ敵である私を
 >  助けようとする? 任務のためなら
-“Mars... why... why would you try to save me, your enemy? If the mission called for it,
+“Mars... why... why are you trying to save me, your enemy? My own side
 ---
 >  味方ですら私を殺すだろうと
 >  いうのに。なぜ!?」
-even my own side would kill me. Why?!”
+would kill me if the mission called for it. Why?!”
 
 @43345 Takeru · タケル
 # 审校：口语化
 > 「俺は、俺たちはそんな戦い方は
 >  しない。マーグはいったよ。悪いのは
-“I... we don’t fight like that. Marg told me. The one who’s wrong
+“I... we don’t fight that way. Marg said it himself. Zuul’s the one to
 ---
 >  ズールだと。銀河帝国のすべてが
 >  ズールと同じわけではないと
-is Zuul. Not everyone in the Galactic Empire is like Zuul.
+blame, and not everyone in the Galactic Empire is like Zuul.
 ---
 >  俺もそう思う。間違っているのは
 >  ズールなんだ」
@@ -183,7 +183,7 @@ I believe that too. Zuul is the one who’s wrong.”
 @43348 Roze · ロゼ
 # 审校：原文“よくもぬけぬけと”是罗塞对武的愤怒指责，现译“you shameless liar”添加了原文没有的“liar”，改为更贴切的“you have some nerve”以保持口吻冷峻。
 > 「マーズ、よくもぬけぬけと」
-“Mars, you have some nerve.”
+“Mars, you have some nerve saying that.”
 
 @43349 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
@@ -211,17 +211,17 @@ Do you think Marg would be happy to see us take revenge on each other?”
 # 审校：全局：弯撇号／弯引号
 > 「!? なぜ敵である私を助けようと
 >  する。任務のためなら、味方ですら
-“?! Why would you try to save me, your enemy? If the mission called for it, even my own side
+“?! Why are you trying to save me, your enemy? Even my own side would kill me
 ---
 >  私を殺すだろうというのに。
 >  私はマーグの仇だろう!? なぜ!?」
-would kill me. I’m Marg’s enemy, aren’t I?! Why?!”
+if the mission called for it. I’m Marg’s enemy, aren’t I?! Why?!”
 
 @43353 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
 > 「君を倒してもマーグは喜ばない……
 >  ロゼ、君はバトルマシンではない
-“Defeating you wouldn’t make Marg happy... Roze, you’re not a battle machine.
+“Defeating you won’t make Marg happy... Roze, you’re not a battle machine.
 ---
 >  人間なんだ。ズールの道具なんか
 >  では、ないはずだ」
@@ -487,11 +487,11 @@ That’s what I wanted to tell you. My planet, too, was invaded by the Galactic 
 ---
 >  与えられないでしょう。
 >  きっと洗脳されて、戦うだけの
-an honorable death. They’ll brainwash me and make me into nothing but a
+an honorable death. They’ll brainwash me and turn me into a battle machine
 ---
 >  バトルマシンにされてしまう。だけど……
 >  もどらないわけにはいかないもの」
-fighting machine. But... I have to go back all the same.”
+that only knows how to fight. But... I have to go back all the same.”
 
 @43396 Takeru · タケル
 # 审校：全局：弯撇号／弯引号

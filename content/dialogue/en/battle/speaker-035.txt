@@ -26,7 +26,7 @@
 # 触发：攻击（通用，5/7）
 # 审校：全局机械统一（引号／撇号／?!／啧／诱饵／奥拉力）
 > 「死にたくなければ、我と戦え」
-“If you don’t want to die, fight me.”
+“If you do not wish to die, fight me.”
 
 @11801 J-Ren · ジェイ＝レン
 # 触发：攻击（通用，6/7）
@@ -70,7 +70,7 @@
 # 触发：中伤（剩余 HP 30–90%）（通用，1/3）
 # 审校：全局：Zuul 拼写
 > 「ほう……ズールを倒しただけのことはある」
-“Hoh... no wonder you defeated Zuul.”
+“Hm... no wonder you defeated Zuul.”
 
 @11809 J-Ren · ジェイ＝レン
 # 触发：中伤（剩余 HP 30–90%）（通用，2/3）

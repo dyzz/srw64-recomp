@@ -145,13 +145,13 @@ will be done in about five more hours.”
 @24947 Bright · ブライト
 > 「つまり……その……なんだ……これだけの
 >  時間で、よく、ここまで……」
-“What I mean is... that... well... in so little time, you managed... all this...”
+“It’s just... that is... how should I put it... in so little time, you’ve done so much...”
 
 @24948 Emary · エマリー
 # 审校：全局：弯撇号／弯引号
 > 「し、仕事なんです。仕事で……
 >  で、でも私……」
-“I-it’s my job. Just work... b-but I...”
+“I-it’s my job. It’s just my job... B-but I...”
 
 @24949 Bright · ブライト
 > 「……感謝していますよ」
@@ -176,7 +176,7 @@ will be done in about five more hours.”
 # 审校：全局：弯撇号／弯引号
 > 「ま、待ちたまえエマリーくん、私は
 >  艦長だ、いつも、艦長として……」
-“W-wait, Emary. I am the captain. At all times, as captain, I...”
+“W-wait, Emary. I’m the Captain. Always, as the Captain...”
 
 @24954 Emary · エマリー
 # 审校：全局：弯撇号／弯引号
@@ -414,11 +414,11 @@ torn the Earth Sphere apart himself.”
 # 审校：全局：弯撇号／弯引号
 > 「あたしは……あたしは、ずっとあいつと
 >  一緒にいて……
-“I... I was with him all that time...
+“I... I was with him for a long time...
 ---
 >  いつも聞かされてたんだ。
 >  間違いないよ」
-He told me all the time. I’m sure of it.”
+and he used to tell me about it constantly. I’m sure of it.”
 
 @24988 Shinobu · 忍
 > 「沙羅……お前……」
@@ -611,7 +611,7 @@ so I’ve decided to come along for a while.”
 @25019 Koji · 甲児
 # 审校：全局：弯撇号／弯引号
 > 「お前すごいこというな」
-“Man, you sure say some crazy stuff.”
+“Man, you don’t pull any punches.”
 
 @25020 Roux · ルー
 # 审校：全局：弯撇号／弯引号
@@ -669,7 +669,7 @@ so I’ve decided to come along for a while.”
 @25030 Hilde · ヒルデ
 > 「失礼します。先ほど例の
 >  レジスタンスと思われる部隊の
-“Excuse me. Our scouts have just spotted what appears to be that resistance force
+“Excuse me. Our scouts have just spotted what appears to be that Resistance force
 ---
 >  移動を偵察隊が発見いたしま
 >  した。攻撃部隊の編制を
@@ -822,11 +822,11 @@ haul them inside.”
 # 审校：全局：弯撇号／弯引号
 > 「志願兵ごときが口答えするな!
 >  このガンダムの技術を得れば、OZの
-“Don’t you talk back to me, you lowly volunteer! Once we have this Gundam’s
+“How dare a mere volunteer talk back! Once we have this Gundam’s technology, OZ’s
 ---
 >  MSはさらに強力になる。いいから
 >  貴様はいわれた通りにすればよいのだ」
-technology, OZ’s MS will become even more powerful. Just do as you’re told.”
+MS will be stronger still. Just do as you are told.”
 
 @25054 Hilde · ヒルデ
 > 「……はい」
@@ -902,11 +902,11 @@ Hahahahahahaha!”
 @25063 Gildrome · ギルドローム
 > 「その様子ではルーナ、お前も奴の
 >  あのギラギラとした態度には嫌気が
-“From the look of you, Luna, you’ve had your fill of that blazing,
+“From the look of you, Luna, you’ve grown sick of
 ---
 >  さしているようだな。思い出せルーナ。
 >  しょせん、シャピロは地球人なのだ」
-arrogant manner of his as well. Remember, Luna. In the end, Shapiro is an Earthling.”
+that naked ambition of his as well. Remember, Luna. In the end, Shapiro is an Earthling.”
 
 @25064 Luna · ルーナ
 > 「……どういうこと?」
@@ -943,26 +943,26 @@ arrogant manner of his as well. Remember, Luna. In the end, Shapiro is an Earthl
 @25071 Shapiro · シャピロ
 > 「おのれぇ、第2次攻撃隊
 >  出撃の用意を……」
-“Curse you... Prepare the second attack squad for launch...”
+“Curse them... Ready the second attack wave...”
 
 @25072 Shapiro · シャピロ
 # 审校：全局：弯撇号／弯引号
 > 「なに!? 勝手な行動をするな!
 >  この私の命令通りに
-“What?! Don’t act without orders! You will do
+“What?! Don’t act on your own! You will move exactly as
 ---
 >  動けばよいのだ!!」
-exactly as I command!!”
+I command you!!”
 
 @25073 Gildrome · ギルドローム
 # 审校：全局：弯撇号／弯引号
 # 检查提示：未用必用译名：ゾルバドス→Zorbados
 > 「勝手な行動で迷惑をこうむった
 >  のはこちらだがな。我々はひとまず
-“It’s your reckless actions that have caused us trouble. We shall withdraw
+“It is we who have suffered from your acting on your own. For now, we shall
 ---
 >  ゾルバドス星へ引きあげさせてもらう」
-to Planet Zorbados for now.”
+withdraw to Planet Zorbados.”
 
 @25074 Shapiro · シャピロ
 > 「ギルドローム……貴様!」
@@ -985,16 +985,16 @@ That is His Majesty the Emperor’s will.”
 # 审校：全局：弯撇号／弯引号
 > 「『お前もか』。地球の有名な
 >  芝居に出てきたセリフだったかしら
-“‘You too?’ Wasn’t that a line from some famous Earth play?
+“‘Et tu?’ Wasn’t that a line from some famous Earth play?
 ---
 >  シャピロ、神をきどったあなたに、
 >  そのセリフはいえないはずよ」
-Shapiro, a man who fancied himself a god has no right to say it.”
+Shapiro, you who played at being a god have no right to say it.”
 
 @25078 Shapiro · シャピロ
 # 审校：原文只是“你们”，去掉 traitors
 > 「おのれ、き、貴様ら……」
-“Curse you... y-you...”
+“Curse you... y-you people...”
 
 @25079 Luna · ルーナ
 > 「シャピロ、あたしが愛すには足りない
@@ -1006,15 +1006,15 @@ Shapiro, a man who fancied himself a god has no right to say it.”
 # 检查提示：未用必用译名：ゾルバドス→Zorbados
 > 「……いいだろう。だが地球を滅ぼした
 >  あと、次に滅ぼされるのはゾルバドス
-“...Very well. But know this: once Earth is destroyed, the next to fall will be
+“...Very well. But know this. Once I have destroyed Earth, the next to fall will be Zorbados.
 ---
 >  お前たちであることを知るがいい。
 >  この私に、神に向かって
-you, Zorbados. For defying me, a god,
+All of you. You will regret defying me,
 ---
 >  たてついたことを、宇宙のもくずと
 >  なってから後悔するがいい
-you will regret it as dust drifting through space.
+a god, once you are reduced to cosmic dust.
 ---
 >  ハハハハハハハッ!」
 Hahahahahahaha!”
@@ -1063,7 +1063,7 @@ Hahahahahahaha!”
 @25090 Sara · 沙羅
 # 审校：全局：弯撇号／弯引号
 > 「くっ、シャピロ、往生ぎわが悪いよ!」
-“Ngh, Shapiro, you just won’t go down quietly!”
+“Ngh, Shapiro, you don’t know when to quit!”
 
 @25091 Kamille · カミーユ
 > 「どうなったんだ!?」
@@ -1090,7 +1090,7 @@ Hahahahahahaha!”
 # 审校：全局：弯撇号／弯引号
 > 「冗談じゃないよ! 絶対に逃がす
 >  もんか!」
-“No way! I’m not letting him get away, ever!”
+“Like hell! There’s no way he’s getting away!”
 
 @25097 Masato · 雅人
 > 「わっ! ちょっと、沙羅!」
@@ -1161,15 +1161,15 @@ The universe is calling for me.”
 # 审校：そいつがいいとこだ 是“顶多如此”
 > 「お得意の神をきどったセリフかい。
 >  シャピロ、あいにくだけどね
-“Playing god with your favorite lines again? Shapiro, I hate to break it to you,
+“Another one of your god routines? Shapiro, sorry to break it to you,
 ---
 >  今のあんたは神というより、ただの
 >  道化さ。そいつがいいとこだ
-but right now you’re less a god than just a clown. And that’s being generous.
+but right now you’re less a god than a clown. That’s the best you can hope for.
 ---
 >  シャピロ、あんたとつきあって、あたしは
 >  ひとつだけ喜びを見つけたよ」
-Shapiro, out of all my time with you, I found just one thing to be glad about.”
+Shapiro, in all my time with you, I found exactly one thing to be happy about.”
 
 @25108 Shapiro · シャピロ
 > 「……?」
@@ -1182,7 +1182,7 @@ Shapiro, out of all my time with you, I found just one thing to be glad about.�
 @25110 Shapiro · シャピロ
 # 审校：Can you do it, you 不通
 > 「……できるのか、お前に」
-“...Can you, really?”
+“...And you think you can do it?”
 
 @25111 Sara · 沙羅
 # 审校：全局：弯撇号／弯引号
@@ -1203,7 +1203,7 @@ Shapiro, out of all my time with you, I found just one thing to be glad about.�
 # 审校：全局：弯撇号／弯引号
 > 「おのれぇぇーっ、こんなところでこの私は
 >  滅びはせん!! よいか宇宙よ!
-“Damn youuu, I will not perish here!! Hear me, universe!
+“Curse youuu, I will not perish here!! Hear me, universe!
 ---
 >  いまこそ、いまこそ、この神の足下に
 >  その永遠の魂をゆだねるがいい!
@@ -1240,7 +1240,7 @@ Fuh, fuhahahahaha!!”
 # 审校：全局：弯撇号／弯引号
 > 「これは……いかん、爆発するぞ!
 >  早く退避しろ!」
-“This is... it’s going to blow! Everyone, get clear, now!”
+“What... damn, it’s going to blow! Everyone, fall back, now!”
 
 @25121 Shinobu · 忍
 # 审校：全局：弯撇号／弯引号
@@ -1288,7 +1288,7 @@ still...”
 # 审校：全局：弯撇号／弯引号
 > 「確かに。忍、俺たちは帝国の
 >  位置すら知らん。ましてや
-“He’s right. Shinobu, we don’t even know where the empire is. Let alone if it’s in
+“He’s right. Shinobu, we don’t even know where the Empire is. Let alone if it’s in
 ---
 >  異次元となるとな」
 another dimension.”

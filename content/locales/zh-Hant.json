@@ -201,8 +201,8 @@
     "battle_animation": "戰鬥動畫",
     "battle_on": "開",
     "battle_off": "關",
-    "battle_hint": "{KeyUp}{KeyDown} / {Tab} 選擇 · {Enter} 確認 · {Esc} 返回",
-    "battle_hint_pad": "{DUpDown} 選擇 · {A} 確認 · {B} 返回",
+    "battle_hint": "{KeyUp}{KeyDown} / {Tab} 選擇 · {Enter} 確定 · {Esc} 返回",
+    "battle_hint_pad": "{DUpDown} 選擇 · {A} 確定 · {B} 返回",
     "battle_response_hint": "選擇反擊武器、迴避或防禦後，再確認開始戰鬥。",
     "battle_response": "當前應對",
     "battle_defense_note": "切／盾防／分身為各自判定時的機率，依次判定，不相加。",
@@ -337,7 +337,7 @@
     "settings_mod_voice_wait_on": "等",
     "settings_mod_voice_wait_off": "不等",
     "settings_mod_voice_wait_note": "等： 語音說完前戰鬥臺詞不消失， 演出也停在這句臺詞上， 說完再繼續； 上一句還沒說完時， 下一句也先等它（按 A 可以不等）。 加速時不等。 不等： 臺詞照原版的時間消失， 語音可能被下一句打斷。",
-    "settings_dialogue_hints_note": "對白下方的閱讀模式、字號和按鍵提示。 自動隱藏時，對白出現 5 秒後隱藏，按方向鍵或改變閱讀方式時顯示 3 秒；快進和跳過期間一直顯示。",
+    "settings_dialogue_hints_note": "對白下方的閱讀模式、字號和按鍵提示。 自動隱藏時，對白出現 5 秒後隱藏，按方向鍵或改變閱讀模式時顯示 3 秒；快進和跳過期間一直顯示。",
     "settings_page_general": "通用",
     "settings_page_interface": "介面",
     "settings_page_rules": "規則",
@@ -450,7 +450,7 @@
     "web_link_ask_note": "允許後，它可以把 MOD 包放進遊戲試玩、開啟戰鬥鑑賞並截圖，直到關閉遊戲。如果不是你剛在瀏覽器裡發起的，請拒絕。",
     "web_link_ask_yes": "允許",
     "web_link_ask_no": "拒絕",
-    "web_link_not_title": "遊戲要在標題畫面才能開始鑑賞",
+    "web_link_not_title": "回到標題畫面後才能開始鑑賞",
     "web_link_busy": "鑑賞正在播放",
     "settings_debug": "AI 除錯介面（MCP）",
     "settings_debug_on": "開",
@@ -572,10 +572,10 @@
     "upgrade_list_hint_pages_pad": "{DUpDown} 選擇   ·   {DLeftRight} 翻頁   ·   {A} 確定   ·   {B} 返回",
     "upgrade_stats_hint": "{KeyUp}{KeyDown} 選擇項目   ·   {KeyLeft}{KeyRight} 增減段數   ·   {Enter} / {A} 改造   ·   {Esc} / {B} 返回",
     "upgrade_stats_hint_pad": "{DUpDown} 選擇項目   ·   {DLeftRight} 增減段數   ·   {A} 改造   ·   {B} 返回",
-    "upgrade_confirm_hint": "{Enter} / {A} 確認   ·   {Esc} / {B} 取消",
-    "upgrade_confirm_hint_pad": "{A} 確認   ·   {B} 取消",
-    "upgrade_weapon_confirm_hint": "{KeyLeft}{KeyRight} 增減段數   ·   {Enter} / {A} 確認   ·   {Esc} / {B} 取消",
-    "upgrade_weapon_confirm_hint_pad": "{DLeftRight} 增減段數   ·   {A} 確認   ·   {B} 取消",
+    "upgrade_confirm_hint": "{Enter} / {A} 確定   ·   {Esc} / {B} 取消",
+    "upgrade_confirm_hint_pad": "{A} 確定   ·   {B} 取消",
+    "upgrade_weapon_confirm_hint": "{KeyLeft}{KeyRight} 增減段數   ·   {Enter} / {A} 確定   ·   {Esc} / {B} 取消",
+    "upgrade_weapon_confirm_hint_pad": "{DLeftRight} 增減段數   ·   {A} 確定   ·   {B} 取消",
     "upgrade_message_hint": "{Enter} / {Esc} 關閉",
     "upgrade_message_hint_pad": "{A} / {B} 關閉",
     "upgrade_weapons_hint": "{KeyUp}{KeyDown} 選擇武器   ·   {Enter} / {A} 改造   ·   {Esc} / {B} 返回",
@@ -848,7 +848,7 @@
     "stage_info_brad": "布拉德",
     "stage_info_manami": "瑪娜米",
     "viewer_row": "戰鬥鑑賞",
-    "viewer_row_note": "播放一場戰鬥演出：選雙方機體與機師、武器、防禦反應、傷害和背景",
+    "viewer_row_note": "播放一場戰鬥演出：選雙方機體與機師、武器、防禦反應、傷害和場景",
     "menu_view": "顯示",
     "menu_fullscreen": "全屏",
     "menu_window_scale": "視窗大小 {n}×",
@@ -930,7 +930,7 @@
     "viewer_choose_counter_weapon": "選擇反擊武器",
     "viewer_choose_result_def": "受到攻擊時",
     "viewer_choose_result_att": "受到反擊時",
-    "viewer_choose_pilot_crew": "選擇機師 · %1可駕駛 %2 人",
+    "viewer_choose_pilot_crew": "選擇機師 · 能開%1的 %2 人",
     "viewer_badge_default": "預設",
     "viewer_previewing": "預覽中",
     "viewer_cat_all": "全部",
@@ -954,7 +954,7 @@
     "viewer_listen": "試聽",
     "viewer_listen_stop": "停止試聽",
     "viewer_listen_note": "試聽時在標題畫面直接播放；關閉頁面或開始戰鬥時停止，戰鬥中播放所選曲目。",
-    "viewer_scene_note": "每側一份背景：出招時用攻方這側的，攻擊飛到對面時換成另一側的",
+    "viewer_scene_note": "每側一個場景：出招時用攻方這側的，攻擊飛到對面時換成另一側的",
     "viewer_confirm": "確定",
     "viewer_song_hint": "{Arrows} 選擇   ·   {CLeft} 試聽   ·   {Enter} / {A} 確定   ·   {Esc} / {B} 返回",
     "viewer_song_hint_pad": "{DPad} 選擇   ·   {CLeft} 試聽   ·   {A} 確定   ·   {B} 返回",
@@ -962,7 +962,7 @@
     "viewer_note_shield": "填盾防後的傷害，預設剩 10",
     "viewer_note_barrier": "0 = 擋下，大於 0 = 擊穿",
     "viewer_note_dodge": "不受傷害",
-    "viewer_note_bunshin": "殘影閃開，不受傷害",
+    "viewer_note_bunshin": "分身閃開，不受傷害",
     "viewer_note_parry": "揮劍切落，不受傷害",
     "viewer_rest": "剩 10",
     "viewer_gate_no_shield": "無盾",
@@ -5028,7 +5028,7 @@
     {
       "key": "base:t00_00731",
       "source_sha256": "271bb2dd0ee340db2fd3c9541d9729b9aa179e54bc427b996391d686345ea3f1",
-      "target": "桑貝斯<END>",
+      "target": "桑波座<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -5707,7 +5707,7 @@
     {
       "key": "base:t00_00828",
       "source_sha256": "ea97105655ec192f07597fc8f8a7ce9369c7e3730638e083aa5baf6fd4b25724",
-      "target": "超獸西西里斯·基巴<END>",
+      "target": "超獸西西里斯·奇巴<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -32027,7 +32027,7 @@
     {
       "key": "base:t00_05167",
       "source_sha256": "78c62c8e17eb30a568642d368fbaabc5e063b1e0071ebc745666429a7e771529",
-      "target": "僅限一次，對對方造成的傷害變為3倍。<BR>不能與「熱血」同時使用。<END>",
+      "target": "僅限一次，對敵人造成的傷害變為3倍。<BR>不能與「熱血」同時使用。<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -33315,21 +33315,21 @@
     {
       "key": "base:t00_05575",
       "source_sha256": "50508c36fc8a15c273ec73d7074866cc74b6268a036d5108acbca1921c517124",
-      "target": "發電機被摧毀<END>",
+      "target": "摧毀發電機<END>",
       "review_status": "draft",
       "origin": "terms"
     },
     {
       "key": "base:t00_05576",
       "source_sha256": "6fda224263f5e33c86fbcfe88cb45e9319b3b5ce9b87c984655880be87d74bc7",
-      "target": "蘇德里被摧毀<END>",
+      "target": "摧毀蘇德里<END>",
       "review_status": "draft",
       "origin": "terms"
     },
     {
       "key": "base:t00_05577",
       "source_sha256": "2af323f78c86cd0f5bd10dacb0cd0bb5aa582da8993e9cc57a6c1b3a1cf3f005",
-      "target": "惡魔鋼彈被摧毀<END>",
+      "target": "摧毀惡魔鋼彈<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -33357,7 +33357,7 @@
     {
       "key": "base:t00_05581",
       "source_sha256": "7fd6c69c5a038b8e59b7f84d14aa691863a11eef9f404b8234117ee92907fd46",
-      "target": "魯·凱恩被擊破<END>",
+      "target": "擊破魯·凱恩<END>",
       "review_status": "draft",
       "origin": "terms"
     },
@@ -33434,7 +33434,7 @@
     {
       "key": "base:t00_05592",
       "source_sha256": "1b92bfe02bfcb14f3d4b6112a0b4d1defa4db7b9da16896303636973b21f203b",
-      "target": "指定回合內發電機被摧毀<END>",
+      "target": "指定回合內摧毀發電機<END>",
       "review_status": "draft",
       "origin": "terms"
     },

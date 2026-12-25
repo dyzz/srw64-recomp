@@ -264,7 +264,7 @@ apparently due to enter the atmosphere almost simultaneously.”
 # 审校：全局：弯撇号／弯引号
 > 「ああ。この距離では落下には
 >  間に合わないが、すぐ出よう」
-“Yeah. From this distance we won’t make it before they land, but let’s head out now.”
+“Yeah. From this distance we won’t make it before it lands, but let’s head out now.”
 
 @18007 Brad · ブラッド（按段落 3DD3）
 > 「わかった。{PartnerName}……
@@ -292,7 +292,7 @@ apparently due to enter the atmosphere almost simultaneously.”
 # 审校：全局：弯撇号／弯引号
 > 「さぁてね。でも万丈、この距離じゃ
 >  落下には間に合わないわよ」
-“Who knows. But Banjo, from this distance we won’t make it before they land.”
+“Who knows. But Banjo, from this distance we won’t make it before it lands.”
 
 @18012 Banjo · 万丈
 # 审校：can't be helped
@@ -1063,7 +1063,7 @@ If it goes well, we might settle this all at once.”
 ---
 >  で、どうする万丈。現地の
 >  レジスタンスたちにも話はつけてあるが」
-So, what’ll it be, Banjo? I’ve already talked to the local resistance.”
+So, what’ll it be, Banjo? I’ve already talked to the local Resistance.”
 
 @18115 Banjo · 万丈
 # 审校：全局：弯撇号／弯引号
@@ -1167,8 +1167,8 @@ A bolder move might be just what we need.”
 ---
 >  現地のレジスタンスには
 >  話をつけておく
-I’ll arrange things with the local resistance.
+I’ll arrange things with the local Resistance.
 ---
 >  戦力の増強も急がせる。
 >  なんとかうまくやってくれ」
-I’ll make sure reinforcements get there quickly. Do what you can.”
+I’ll push to build up our forces faster, too. Find a way to make this work.”

@@ -289,7 +289,7 @@ experts of the International Police Organization use. Ginrei said she can find i
 @40456 Brad · ブラッド（按段落 3DD3）
 > 「ってことは、俺たちも連中を
 >  追っかけて西へ移動か」
-“So we’re chasing those guys west, huh.”
+“So we’re chasing ’em west, huh.”
 
 @40457 Manami · マナミ（按段落 3DD4）
 > 「では、あたしたちも西へ向かいつつ、
@@ -583,7 +583,7 @@ We wiped ’em out. We should be in the clear now.”
 ---
 >  中条長官たちは、無事に
 >  脱出していたようだ」
-Chief Chujo and the others made it out safely.”
+it seems Chief Chujo and the others escaped safely.”
 
 @40503 Sayaka · さやか
 > 「……あの、お父さまは……?」
@@ -635,7 +635,7 @@ is a sure thing.”
 @40510 Reika · レイカ
 > 「それで、どうするの万丈?
 >  合流はできそうなの?」
-“So what are we doing, Banjo? Can we meet up with them?”
+“So, what are we going to do, Banjo? Can we meet up with them?”
 
 @40511 Banjo · 万丈
 # 审校：全局：弯撇号／弯引号
@@ -701,17 +701,17 @@ his greatest purpose. Now that purpose is gone.”
 
 @40520 Amuro · アムロ
 > 「しかしな……」
-“Even so...”
+“Still...”
 
 @40521 Chibodee · チボデー
 # 审校：全局：弯撇号／弯引号
 > 「なぁに、心配はいらねぇよ。
 >  あいつもシャッフルの紋章を持つ身
-“Hey, no need to worry. He’s a bearer of a Shuffle Crest too.
+“Hey, no need to worry. He bears the Shuffle Crest too,
 ---
 >  まだやることが残ってるってのは
 >  よくわかってるさ」
-He knows full well he’s still got work to do.”
+so he knows full well he’s still got things left to do.”
 
 @40522 Argo · アルゴ
 # 审校：全局：弯撇号／弯引号
@@ -1028,7 +1028,7 @@ if Mars dies, the entire solar system will...”
 @40565 Dr. Saotome · 早乙女博士
 > 「四谷博士、やはりあの話にのって
 >  みるしかないのじゃないかね」
-“Dr. Yotsuya, I think we’ll have to take them up on that offer after all, don’t you?”
+“Dr. Yotsuya, I think we’ll have to go with that proposal after all, don’t you?”
 
 @40566 Bright · ブライト
 > 「何のお話です?」
@@ -1137,11 +1137,11 @@ proves it beyond doubt.”
 # 审校：结尾补全
 > 「3年前……偶然からそれを知った
 >  僕はそれを根拠にグレスコ提督に
-“Three years ago... I stumbled upon the truth, and tried to use it to persuade Admiral Gresco
+“Three years ago... after stumbling onto it by chance, I tried to use it to persuade
 ---
 >  戦いをやめさせようとしました。
 >  ……結果は、ご存じの通りです」
-to stop fighting. ...You all know how that turned out.”
+Admiral Gresco to end the fighting. ...You know how that turned out.”
 
 @40582 Gale · ゲイル
 # 审校：全局：弯撇号／弯引号
@@ -1966,7 +1966,7 @@ intend to repeat that mistake.”
 
 @40688 Wahl · ワール
 > 「はっ」
-“Yes, sir.”
+“Yes, Your Majesty.”
 
 @40689 Wahl · ワール
 > 「なんだ?」
@@ -2044,7 +2044,7 @@ destroy it. And if it is not, we need only annihilate the Earthlings here.”
 
 @40699 Wahl · ワール
 > 「はっ、かしこまりました」
-“Yes, sir. Understood.”
+“Yes, Your Majesty. Understood.”
 
 @40700 Beltorchika · ベルトーチカ
 # 审校：原文是我方被发现
@@ -2113,7 +2113,7 @@ as quickly as possible.”
 ---
 >  銀河帝国ってのがどういう奴らか
 >  ってことぐらい、俺だって聞いてるんだ
-Even I’ve heard what kind of bastards this Galactic Empire are.
+Even I’ve heard what kind of bastards run this Galactic Empire.
 ---
 >  貴様への恨みをチャラにする気は
 >  ないが、何をするべきかは
@@ -2134,7 +2134,7 @@ what needs doing.”
 
 @40714 Tod · トッド
 > 「ウソはないだろう、ミ・フェラリオの……」
-“What’s with ‘no way’? You little Mi Ferario...”
+“What do you mean, ‘no way’, you little Mi Ferario...”
 
 @40715 Chum · チャム
 # 审校：全局：弯撇号／弯引号
@@ -2165,7 +2165,7 @@ what needs doing.”
 
 @40720 Silky · シルキー
 > 「いいの、トッド?」
-“Is this all right, Tod?”
+“Are you sure about this, Tod?”
 
 @40721 Tod · トッド
 # 审校：精读：去破折号
@@ -2339,7 +2339,7 @@ And you’re still willing?”
 # 审校：全局：弯撇号／弯引号
 > 「トッド、しっかり活躍しないと
 >  承知しないんだから!」
-“Tod, you’d better put on a good show, or I won’t let you hear the end of it!”
+“Tod, you’d better put on a good show, or you’ll never hear the end of it!”
 
 @40747 Tod · トッド
 # 审校：全局：弯撇号／弯引号
@@ -2378,15 +2378,15 @@ should have vanished too.”
 @40752 Tod · トッド
 > 「だろうな。ま、そのあと俺は、
 >  ずっと療養してたのさ。ところが
-“Figures. Well, after that I was laid up recovering for a long while. But then,
+“Figures. Well, after that I was laid up recovering for a long time. Then just
 ---
 >  最近になって、突然こいつを
 >  発見した。そうだな、ちょうど
-just recently, I stumbled on this thing. Let’s see, right around
+recently, out of nowhere, I found this thing. Let’s see, right around when that
 ---
 >  銀河帝国とやらが、地球圏に
 >  来た頃のことだ」
-when that Galactic Empire or whatever showed up in the Earth Sphere.”
+Galactic Empire or whatever came to the Earth Sphere.”
 
 @40753 Show · ショウ
 # 审校：全局：弯撇号／弯引号

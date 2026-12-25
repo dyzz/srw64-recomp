@@ -134,7 +134,7 @@ I don’t know the details.”
 # 审校：全局：弯撇号／弯引号
 > 「……甲児、私はそういう冗談が
 >  キライなんだ」
-“...Koji, I don’t like that kind of joke.”
+“...Koji, I don’t care for jokes like that.”
 
 @26033 Koji · 甲児
 # 审校：全局：弯撇号／弯引号
@@ -162,7 +162,7 @@ I don’t know the details.”
 @26038 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
 > 「……ばかな!」
-“...You’ve got to be kidding!”
+“...Impossible!”
 
 @26039 Rish · リッシュ（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
@@ -181,7 +181,7 @@ I’m so happy I could cry.”
 # 审校：全局：弯撇号／弯引号
 > 「なんでって……お前がいったんだぜ。
 >  {HeroMech}に来いってよ」
-“Why? You said it yourself. Told me to come join the {HeroMech}.”
+“What do you mean, why? You’re the one who told me to come to the {HeroMech}.”
 
 @26042 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
@@ -238,7 +238,7 @@ fixed up and even arranged a ride down to Jaburo for me.”
 # 审校：全局：弯撇号／弯引号
 > 「ま、そういうわけだ。
 >  これからよろしく頼むぜ」
-“Well, that’s how it is. Lookin’ forward to workin’ with ya.”
+“Well, that’s the story. Glad to be aboard.”
 
 @26048 Selain · セレイン（按段落 3DD2）
 > 「…………」
@@ -258,10 +258,10 @@ fixed up and even arranged a ride down to Jaburo for me.”
 # 审校：全局：弯撇号／弯引号
 > 「彼はしばらく保護観察と
 >  いうことで同行を許可した
-“I’ve allowed him to join us, on probation for the time being.
+“I’ve allowed him to come along, on probation for the time being.
 ---
 >  管理は君にまかせる」
-I’m putting him in your charge.”
+I’m putting you in charge of him.”
 
 @26052 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
@@ -806,7 +806,7 @@ is something even I cannot condone.
 ---
 >  彼らと戦うなら、あなたがたと
 >  一緒の方がよいでしょう」
-If you intend to fight them, I had best stand with you.”
+If I am to fight them, I had best do so alongside you.”
 
 @26138 Manami · マナミ（按段落 3DD4）
 > 「ありがとう、{PartnerName}」
@@ -816,7 +816,7 @@ If you intend to fight them, I had best stand with you.”
 # 审校：“没有理由受你道谢”直译；英文 more importantly than that
 > 「礼などいわれるすじあいはありません。
 >  さぁ、そんなことよりも
-“You have no reason to thank me. Now, never mind that.
+“You have no reason to thank me. Now, enough of that.
 ---
 >  まずはあの者たちを倒します。
 >  いきますわよ」
@@ -838,7 +838,7 @@ First, we defeat those people. Let us go.”
 
 @26143 Duo · デュオ
 > 「おいおい、大丈夫かよ」
-“Hey, hey, you all right?”
+“Hey, hey, you sure about this?”
 
 @26144 Koji · 甲児
 # 审校：ビビーッ 是激光击中的拟声，不是害怕
@@ -1391,11 +1391,11 @@ so long as we achieved results. But... has OZ, born
 ---
 >  OZも、いまや過去の遺物に
 >  すぎぬのか。私は……私はこんなものの
-of ideals, become nothing more than a relic of the past? I... I was never supposed to be fighting
+of ideals, become nothing more than a relic of the past? I... Surely this is not
 ---
 >  ために戦ってきたのではなかった
 >  はずなのに)
-for something like this)
+what I have been fighting for)
 
 @26223 Ehrlich · エルリッヒ（按段落 3DD1）
 > (……あの少年……彼は
@@ -1483,7 +1483,7 @@ It looks a lot like mine...?”
 # 检查提示：未用必用译名：ヴァルキュリア・シリーズ→Valkyrie Series
 > 「まだ帝国がいた頃に、
 >  月のZ&R社で開発していた
-“Back when the Empire was still around, Z&R on the Moon was developing it.
+“Back when the Empire was still around, Z&R on the moon was developing it.
 ---
 >  ヴァルキュリア・シリーズの新型だ」
 A new model in the Valkyrie Series.”
@@ -1534,19 +1534,19 @@ hit while they were still at the design stage.”
 # 审校：全局：弯撇号／弯引号
 > 「解放戦線もカラバも、組織と
 >  しての形は無くしてしまったが
-“The Liberation Front and Karaba may be finished as organizations,
+“The Liberation Front and Karaba may no longer exist as organizations,
 ---
 >  それぞれの技術者集団は逆に
 >  合流することでより強化されている
-but their engineering teams have merged and grown stronger for it.
+but their engineering teams have actually grown stronger by joining forces.
 ---
 >  万丈とロス・イゴールの
 >  尽力のおかげでな
-We owe that to Banjo and Ross Igor.
+That’s thanks to the efforts of Banjo and Ross Igor.
 ---
 >  ゴッドとライジングも
 >  そこから持ってきたのだよ」
-That’s where we got the God and the Rising, too.”
+That’s also where we got the God and the Rising.”
 
 @26239 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
@@ -1568,7 +1568,7 @@ opposed to OZ came over to us, design data and all.”
 # 审校：全局：弯撇号／弯引号
 > 「なるほどな。それで合点がいった。
 >  で、あれのパイロットはどこだ?」
-“I see. That makes sense. So who’s piloting it?”
+“I see. That explains it. So, where’s the pilot for that thing?”
 
 @26242 Alan · アラン
 > 「パイロットは君だ、{HeroName}」
@@ -1631,7 +1631,7 @@ You’ll pilot it, won’t you?”
 
 @26250 Rish · リッシュ（按段落 3DD2）
 > 「俺の機体の予備パーツだな」
-“Spare parts for my unit.”
+“Spare parts for my machine.”
 
 @26251 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
@@ -1654,7 +1654,7 @@ You’ll pilot it, won’t you?”
 # 检查提示：未用必用译名：ラーズグリーズ→Razgreez
 > 「“TYPE33改”
 >  ラーズグリーズだ」
-“‘TYPE33 Kai,’ the Razgreez.”
+“It’s the ‘TYPE33 Kai’ Razgreez.”
 
 @26255 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
@@ -1753,7 +1753,7 @@ That’s where we got the God and the Rising, too.”
 # 审校：全局：弯撇号／弯引号
 > 「なるほどな。それで合点がいった。
 >  で、あれのパイロットはどこだ?」
-“I see. That makes sense. So who’s piloting it?”
+“I see. That explains it. So, where’s the pilot for that thing?”
 
 @26264 Alan · アラン
 > 「パイロットは君だ、{HeroName}」
@@ -1818,7 +1818,7 @@ You’ll pilot it, won’t you?”
 # 审校：全局：弯撇号／弯引号
 > 「予備パーツにまわすさ。
 >  どうせ必要になる」
-“It goes for spare parts. We’ll need them anyway.”
+“We’ll strip it for spare parts. We’re going to need them anyway.”
 
 @26273 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
@@ -1855,19 +1855,19 @@ So they cannot combine or separate, then?”
 # 审校：全局：弯撇号／弯引号
 > 「合体分離はできないな。
 >  再設計の時点で
-“No combining or separating, no. They probably redid the stress calculations
+“Nope, they can’t combine or separate. When they redesigned them,
 ---
 >  強度計算もやり直している
 >  だろうし、なにより時間がかかりすぎる」
-when they redesigned them, and besides, it’d take way too long.”
+they’d have redone the stress calculations too, and above all, it would take way too long.”
 
 @26278 Manami · マナミ（按段落 3DD4）
 > 「そう……せっかくスイームルグが
 >  パワーアップできると思ったのだけど
-“I see... And here I thought the Simurgh could finally power up.
+“I see... And here I thought the Simurgh could finally be powered up.
 ---
 >  残念だわ」
-How disappointing.”
+What a shame.”
 
 @26279 Shirley · シャリー
 # 审校：全局：弯撇号／弯引号
@@ -1882,26 +1882,26 @@ How disappointing.”
 @26281 Shirley · シャリー
 > 「つまり、合体分離は難しいけど、
 >  合体したままの状態になら
-“Basically, combining and separating is tough, but keeping them
+“What I mean is, combining and separating would be tough, but keeping them
 ---
 >  できるというわけ」
-combined permanently is doable.”
+permanently combined is doable.”
 
 @26282 Aisha · アイシャ（按段落 3DD4）
 # 审校：全局：弯撇号／弯引号
 # 检查提示：未用必用译名：スイームルグ→Simurgh
 > 「お待ちなさい。それは
 >  わたくしのエルブルスが、スイームルグの
-“Wait a moment. Are you saying my Elbulls would stay
+“Wait a moment. Are you saying that my Elbulls would remain
 ---
 >  背面に取りついたままになると、
 >  そうおっしゃっているのですか?」
-attached to the Simurgh’s back the entire time?”
+attached to the Simurgh’s back?”
 
 @26283 Astonaige · アストナージ
 # 审校：全局：弯撇号／弯引号
 > 「ああ、そういうことになるかな」
-“Yeah, I suppose that’s how it works out.”
+“Yeah, that’s about the size of it.”
 
 @26284 Aisha · アイシャ（按段落 3DD4）
 # 审校：That absurdity is unacceptable 生硬；“不承认”应为“不接受”
@@ -1935,7 +1935,7 @@ so the Elbulls wouldn’t need its own pilot anymore.”
 # 审校：第二、三页两种语言都是直译
 > 「冗談ではありません! そんなこと、
 >  絶対に認められませんわ!
-“This is no joke! I absolutely will not accept such a thing!
+“You cannot be serious! I absolutely will not accept such a thing!
 ---
 >  エルブルスはわたくしの機体です。
 >  わたくしが乗らないなどということが
@@ -1954,27 +1954,27 @@ I am not the one who pilots it!”
 # 审校：it cannot be helped
 > 「{PartnerNick}が嫌といっている
 >  以上は、しかたないわ」
-“If {PartnerNick} refuses, there is nothing we can do.”
+“If {PartnerNick} says no, then there’s nothing we can do.”
 
 @26291 Shirley · シャリー
 # 审校：全局：弯撇号／弯引号
 # 检查提示：未用必用译名：スイームルグ→Simurgh
 > 「でも残念ね。合体させれば
 >  飛行能力が
-“What a shame, though. Combining them wouldn’t just add flight capability;
+“Too bad, though. Combining them wouldn’t just add flight capability,
 ---
 >  付加されるだけでなくて、エルブルスの
 >  ジェネレーターからの余剰出力を
-the surplus output from the Elbulls’s generator
+the Simurgh could also tap the surplus output
 ---
 >  スイームルグで使えるようになるのに」
-could go to the Simurgh, too.”
+from the Elbulls’ generator.”
 
 @26292 Lawrence · ローレンス
 # 审校：按人设修正语气／称呼（2026-11-01，docs/script/original-characters.md）
 > 「{PartnerName}お嬢様、
 >  こちらにおいででしたか」
-“Lady {PartnerName}, so this is where you were.”
+“Lady {PartnerName}, there you are.”
 
 @26293 Aisha · アイシャ（按段落 3DD4）
 # 审校：全局：弯撇号／弯引号
@@ -2054,17 +2054,17 @@ on the matter.”
 # 审校：アイシャ的贵族口吻要求正式措辞，“I will not”改为“I shall not”更符合其voice要求。
 > 「貴方は昔からそうでしたわ。嘘を
 >  つくのが本当に下手でした。それで
-“You have always been this way. You never could tell a lie. So
+“You have always been this way. You never could lie to save your life. So,
 ---
 >  どういうおつもり? わたくしをたてるため
 >  というのでしたら、聞けませんわよ」
-what is this about? If it is meant to spare my pride, I shall not hear of it.”
+what are you up to? If this is meant to spare my pride, I will not hear of it.”
 
 @26304 Lawrence · ローレンス
 # 审校：按人设修正语气／称呼（2026-11-01，docs/script/original-characters.md）
 > 「これはまいりましたな。実は……
 >  {HeroName}お嬢様のためなのです」
-“I am caught out, it seems. The truth is... it is for Lady {HeroName}’s sake.”
+“Well, you have caught me out. The truth is... it is for Lady {HeroName}’s sake.”
 
 @26305 Aisha · アイシャ（按段落 3DD4）
 > 「どういうことです?」
@@ -2075,19 +2075,19 @@ what is this about? If it is meant to spare my pride, I shall not hear of it.”
 # 审校：按人设修正语气／称呼（2026-11-01，docs/script/original-characters.md）
 > 「昔ならしたとは申せども、わたくしも
 >  この歳です。このところのお嬢様の
-“I may have made a name for myself once, but I am no longer young. Of late, my lady’s
+“I may have made a name for myself once, but I am not young anymore. Of late, my lady’s
 ---
 >  ご成長は目をみはるほどで、
 >  お恥ずかしい話ですが、お嬢様の
-progress has been remarkable, and I am ashamed to say there are times I
+growth has been astonishing, and I am ashamed to say there are times
 ---
 >  動きについていけないことがあるのです。
 >  お嬢様は何もおっしゃいませんが
-cannot keep pace with my lady. My lady says nothing of it, but
+I cannot keep up with my lady’s movements. My lady says nothing, but
 ---
 >  このままではいつか致命的な結果
 >  をもたらすことになるやもしれません」
-if this goes on, it may one day prove fatal.”
+if this goes on, it could one day prove fatal.”
 
 @26307 Aisha · アイシャ（按段落 3DD4）
 # 审校：アイシャ为高傲贵族女性，voice要求“I shall”，将“I will”改为“I shall”以符合其正式口吻。
@@ -2144,11 +2144,11 @@ The Elbulls, was it called?”
 @26315 Lawrence · ローレンス
 > 「はい。ただ、かなりのケガを
 >  されておりましたので
-“Yes. However, the injuries were quite severe,
+“Yes. However, she was quite badly injured, so
 ---
 >  お家のほうへ移送するよう
 >  お頼みしておきました」
-so I arranged for transport back to the estate.”
+I asked that she be taken back to the family estate.”
 
 @26316 Manami · マナミ（按段落 3DD4）
 > 「そう……よかったわ。
@@ -2156,7 +2156,7 @@ so I arranged for transport back to the estate.”
 “I see... Thank goodness. But {PartnerNick}...
 ---
 >  あたしを恨んでるでしょうね」
-is bound to resent me.”
+must hate me now.”
 
 @26317 Lawrence · ローレンス
 # 审校：“有人托我”指代不清，是艾莎托的
@@ -2239,10 +2239,10 @@ and also add flight capability and new weapons.”
 # 检查提示：未用必用译名：スイームルグ→Simurgh
 > 「はい。エルブルスの
 >  ジェネレーター出力を利用した
-“Yes. Drawing on the Elbulls’s generator output,
+“Yes. Powered by the Elbulls’ generator,
 ---
 >  新スイームルグ最大の武器です」
-it is the new Simurgh’s most powerful weapon.”
+it is the new Simurgh’s greatest weapon.”
 
 @26328 Shirley · シャリー
 # 审校：全局：弯撇号／弯引号

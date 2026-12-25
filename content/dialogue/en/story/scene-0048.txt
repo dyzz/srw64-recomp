@@ -67,7 +67,7 @@ force, so much the better.”
 # 审校：As expected of 去日语腔
 > 「さすがはシャピロ様。そこまでお考え
 >  でしたとは」
-“That’s Lord Shapiro for you. You had already thought that far ahead.”
+“Brilliant as ever, Lord Shapiro. You had already thought that far ahead.”
 
 @32661 Shapiro · シャピロ
 > 「たとえ一時的に地上の拠点が
@@ -77,7 +77,7 @@ force, so much the better.”
 @32662 Helmut · ヘルマット
 > 「シャピロ! コロニー駐留軍を月に
 >  集めているのはどういうことだ!?
-“Shapiro! What do you mean by gathering the colony garrison troops on the Moon?!
+“Shapiro! What do you mean by gathering the colony garrison troops on the moon?!
 ---
 >  地球人どもにコロニーを奪還
 >  されているではないか!」
@@ -90,7 +90,7 @@ The Earthlings are taking back the colonies!”
 ---
 >  何の役にもたたん。それよりも
 >  この月で戦力を整え、OZを
-serves no purpose. What matters is building up our strength here on the Moon and
+serves no purpose. What matters is building up our strength here on the moon and
 ---
 >  叩くことが重要だ」
 striking OZ.”
@@ -124,7 +124,7 @@ if you take the field, General Helmut, OZ is no match for us.”
 sent General Gildrome to the Asteroid Base and left you here
 ---
 >  お考えになってみてはいかが?」
-on the Moon?”
+on the moon?”
 
 @32667 Helmut · ヘルマット
 # 审校：全局：弯撇号／弯引号
@@ -162,7 +162,7 @@ on the Moon?”
 # 审校：精读：帝国軍 大写统一
 > 「順調です。帝国軍が
 >  月に集結しておるために
-“Smoothly. With the Imperial forces massing on the Moon,
+“Smoothly. With the Imperial forces massing on the moon,
 ---
 >  戦力の損失は無視できる
 >  程度ですな。各コロニーは我々が
@@ -205,7 +205,7 @@ about that tone of yours?”
 
 @32678 Bask · バスク
 > 「はっ、これは私の失言でした」
-“Of course. That was a slip of the tongue on my part.”
+“My apologies, sir. That was a slip of the tongue.”
 
 @32679 Dermail · デルマイユ
 > 「まあいい。ツバロフ、そちらの計画は
@@ -272,7 +272,7 @@ but the construction of the giant battleship Libra will finally be within reach.
 # 审校：全局：弯撇号／弯引号
 > 「あとは月の帝国軍だけです。
 >  戦力さえそろえば、異星人どもを
-“That leaves only the Imperial forces on the Moon. Once our forces are assembled, driving the aliens
+“That leaves only the Imperial forces on the moon. Once our forces are assembled, driving the aliens
 ---
 >  地球から追い払うのもそう
 >  時間はかからぬでしょう」
@@ -346,11 +346,11 @@ Now, by continuing the war, we strike a blow to the Earth’s economy,
 ---
 >  ついでに地球上のエリート意識に
 >  こり固まった選民も排除する
-and at the same time weed out the chosen few on Earth who are mired in elitism.
+and at the same time weed out the self-styled chosen few on Earth, mired in their elitism.
 ---
 >  財団など過去の遺物にすぎん。
 >  時代の要求なのだ。でなければ
-The Foundation is nothing but a relic of the past. This is what the times demand. If not,
+The Foundation is nothing but a relic of the past. This is what the times demand. Otherwise,
 ---
 >  ジオンの旗揚げも、帝国の侵略
 >  もなかった……)
@@ -432,7 +432,7 @@ lonely. Lady, I hope you can return soon.”
 @32703 ???
 > 「は、作戦はうまくいっております。
 >  このまま、ここで総攻撃を待ちます」
-“Yes, sir, the operation is going well. We will remain here and await the all-out attack.”
+“Yes, sir, the operation is going well. I will remain here and await the all-out attack.”
 
 @32704 Great General of Darkness · 暗黒大将軍
 > 「それでヤヌス侯爵、場所はどこだ?
@@ -446,7 +446,7 @@ lonely. Lady, I hope you can return soon.”
 
 @32706 Great Marshal of Hell · 地獄大元帥
 > 「聞いた通りだ、百鬼の」
-“You heard him, men of Hyakki.”
+“There you have it, men of Hyakki.”
 
 @32707 Dr. Gura · グラー博士
 > 「例のゲッター線と光子力の
@@ -1072,34 +1072,34 @@ they don’t work as-is, so Astonaige and his crew have their work cut out for t
 # 审校：全局：弯撇号／弯引号
 > 「お前の模擬戦闘のか? かなり
 >  マシにはなってきたが、まだまだだな
-“You mean your mock battle? You’ve gotten a lot better, but you’re not there yet.
+“You mean your mock battle? You’ve improved a lot, but you’re not there yet.
 ---
 >  実戦で後ろはまかせられん」
-I couldn’t trust you to cover my back in real combat.”
+I can’t trust you to watch my back in real combat.”
 
 @32803 Lera · レラ
 # 审校：全局：弯撇号／弯引号
 > 「そっか……くやしいなぁ。アタシ、操縦
 >  のセンスないのかな」
-“Figures... That bugs me. Maybe I just don’t have a knack for piloting.”
+“I see... That’s frustrating. Maybe I just don’t have any talent for piloting.”
 
 @32804 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
 > 「そんなことはない。かなりいい方だと
 >  思うぞ」
-“That’s not true. I’d say you’re pretty good.”
+“That’s not true. I’d say you’re quite good.”
 
 @32805 Lera · レラ
 # 审校：without hardly 双重否定
 > 「だけどさ、ろくに訓練もしないで
 >  乗りこなす奴だっているじゃないか」
-“But some people can fly one with barely any training, right?”
+“But some people just hop in with barely any training and do fine, right?”
 
 @32806 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
 > 「あれが特殊なだけだ。世の中の
 >  民間人全部があんな連中なら
-“They’re the exception. If every civilian in the world were like them,
+“They’re just exceptions. If every civilian in the world were like them,
 ---
 >  訓練学校はいらんし、帝国に
 >  負けることもなかった」
@@ -1141,7 +1141,7 @@ six feet under.”
 # 审校：全局：弯撇号／弯引号
 > 「レジスタンスだった時はともかく、OZに
 >  入った今は不慣れな奴まで
-“Back when we were the resistance, maybe, but now that we’re with OZ, there’s no need to send green pilots
+“Back when we were the Resistance, maybe, but now that we’re with OZ, there’s no need to send green pilots
 ---
 >  実戦に出ることはない。それに……」
 into real combat. Besides...”
@@ -1992,7 +1992,7 @@ I can’t focus on the fight.”
 # 审校：全局：弯撇号／弯引号
 > 「勝手に死なせるか! お前は
 >  生きて罪をつぐなえ!」
-“I won’t let you just die! You’re going to live and atone for what you’ve done!”
+“Don’t you dare die on me! Live and atone for what you’ve done!”
 
 @32954 Tod · トッド
 > 「楽にさせてくれよ……。ショウ……
@@ -2002,7 +2002,7 @@ I can’t focus on the fight.”
 @32955 Show · ショウ
 > 「これが……これが、いい夢でたまるかよ!
 >  くっ……」
-“You call this... you call this a good dream?! Ngh...”
+“Like hell... like hell this was a good dream! Ngh...”
 
 @32956 Tod · トッド
 > 「ショウ……いい夢を、見させてもらった
@@ -2012,7 +2012,7 @@ I can’t focus on the fight.”
 @32957 Show · ショウ
 > 「これが……これが、いい夢でたまるかよ!
 >  くっ……」
-“You call this... you call this a good dream?! Ngh...”
+“Like hell... like hell this was a good dream! Ngh...”
 
 @32958 Chum · チャム
 > 「ショウ……。トッド、死んじゃったの?」
@@ -2058,12 +2058,12 @@ I can’t focus on the fight.”
 # 审校：全局：弯撇号／弯引号
 > 「ショウ!! 今度こそこの私の
 >  オーラパワーで!!」
-“Show!! This time I’ll finish you with my Aura Power!!”
+“Show!! This time, with my Aura Power, I will...!!”
 
 @32968 Elle · エレ
 > 「うっ……なんという悪しきオーラか!
 >  その男、この世界から去れ!」
-“Ugh... Such a wicked aura! You must leave this world!”
+“Ugh... what a wicked aura! You there, begone from this world!”
 
 @32969 Black Knight · 黒騎士
 > 「エレ・ハンムか!」
@@ -2246,7 +2246,7 @@ to Byston Well!! Let us leave no hatred behind on the surface...”
 
 @33004 Marvel · マーベル
 > 「やったの……?」
-“Did I do it...?”
+“Did I... do it?”
 
 @33005 Show · ショウ
 # 审校：全局：Sheela→Ciela / 刻印＝Crest 补漏
@@ -2264,11 +2264,11 @@ to Byston Well!! Let us leave no hatred behind on the surface...”
 # 审校：精读：第二页以“!!”开头
 > 「よし! マーベル、よくやってくれました。
 >  皆の者、バイストンウェルへ
-“Good! Marvel, you did well. Everyone, we return
+“Good! Marvel, you did well. Everyone, we return to Byston Well!!
 ---
 >  帰還します!!
 >  憎しみの心を地上に残さぬよう…」
-to Byston Well!! Let us leave no hatred behind on the surface...”
+Let no hatred remain on the surface...”
 
 @33008 Drake · ドレイク
 # 审校：全局：弯撇号／弯引号
@@ -2302,7 +2302,7 @@ to Byston Well!! Let us leave no hatred behind on the surface...”
 to Byston Well!!
 ---
 >  憎しみの心を地上に残さぬよう…」
-Let us leave no hatred behind on the surface...”
+Let no hatred remain on the surface...”
 
 @33013 Drake · ドレイク
 # 审校：全局：弯撇号／弯引号
@@ -2447,7 +2447,7 @@ send you to your grave!”
 # 审校：全局：弯撇号／弯引号
 > 「後続が接近中です。それと……
 >  オーラマシンはやはり消失したようです
-“Reinforcements are approaching. Also... the Aura Machines do seem to have vanished.
+“Enemy reinforcements are approaching. Also... the Aura Machines do seem to have vanished.
 ---
 >  周囲に反応ありません」
 No readings anywhere nearby.”

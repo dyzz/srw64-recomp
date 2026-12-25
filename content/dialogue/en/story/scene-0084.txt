@@ -247,7 +247,7 @@ out between deserters and the officers trying to stop them.”
 @41096 Wahl · ワール
 > 「……なんということだ。
 >  しかしズール皇帝
-“...How dreadful. But Emperor Zuul,
+“...How can this be? But Emperor Zuul,
 ---
 >  奴らのいっていたことは
 >  真実なのでしょうか? 我々は
@@ -487,7 +487,7 @@ Ever since this ship rescued him, he’s only been fighting because he had no ch
 
 @41131 Heero · ヒイロ
 > 「聞いてどうする」
-“What good would it do you to hear it?”
+“And if you knew, then what?”
 
 @41132 Duo · デュオ
 # 审校：英文复述生硬
@@ -643,11 +643,11 @@ slept in three days.”
 # 审校：全局：弯撇号／弯引号
 > 「なに、たいしたことはないわ。実験
 >  準備完了まで、もう少しじゃ
-“Bah, it’s nothing worth fussing over. We’re almost ready for the experiment.
+“Nonsense, I’m fine. The experiment’s nearly ready.
 ---
 >  それより演算済みのデータは、
 >  どんどんこっちに送ってくれよ」
-More importantly, keep sending me the computed data.”
+Never mind that, keep the computed data coming my way.”
 
 @41154 Hayato · ハヤト
 > 「……了解」
@@ -685,11 +685,11 @@ moving, whatever it takes. With Shin Getter’s power, we can really turn the ti
 # 审校：いいな 是确认问句
 > 「よし……インプット完了じゃ。
 >  モニターに注意してくれ。危険な
-“All right... input complete. Keep your eyes on the monitor. If you see any dangerous
+“All right... input complete. Keep an eye on the monitor. At the first sign
 ---
 >  兆候が見えたら、すぐに接続を
 >  切るんだ。いいな」
-signs, cut the connection immediately. Got it?”
+of danger, cut the connection at once. Understood?”
 
 @41159 Hayato · ハヤト
 > 「了解……」
@@ -727,7 +727,7 @@ Ngh?!”
 @41164 Hayato · ハヤト
 # 审校：全局：弯撇号／弯引号
 > 「博士、接続が切れません!」
-“Doctor, the connection won’t cut!”
+“Doctor, I can’t cut the connection!”
 
 @41165 Dr. Saotome · 早乙女博士
 > 「これは……真ゲッターとゲッターGが、
@@ -743,10 +743,10 @@ Ngh?!”
 @41167 Dr. Saotome · 早乙女博士
 > 「何じゃと!? こっちにまわせ!
 >  ……くっ……い、いかん!
-“What?! Route it over here! ...Ngh... th-this is bad!
+“What?! Switch it over to me! ...Ngh... th-this is bad!
 ---
 >  みんな、ここから離れるんじゃ!」
-Everyone, get away from here!”
+Everyone, get out of here!”
 
 @41168 Hayato · ハヤト
 > 「博士も退避してください!」
@@ -777,7 +777,7 @@ We have to stop it no matter what...!”
 
 @41173 Dr. Saotome · 早乙女博士
 > 「……う……、うう……」
-“...Ugh... uuugh...”
+“...Ugh... nngh...”
 
 @41174 Hayato · ハヤト
 > 「博士! 大丈夫ですか!?」
@@ -787,10 +787,10 @@ We have to stop it no matter what...!”
 # 审校：全局：弯撇号／弯引号
 > 「むう、し、心配いらん……。
 >  どうやら、助かったらしいな……
-“Mmm, d-don’t worry about me... Seems we made it somehow...
+“Mm, n-no need to worry... Looks like we made it...
 ---
 >  とんだ事になるところだった、すまん……」
-That could have turned into a real disaster. Sorry...”
+That nearly turned into a real disaster. I’m sorry...”
 
 @41176 Hayato · ハヤト
 # 审校：全局：弯撇号／弯引号
@@ -800,10 +800,10 @@ That could have turned into a real disaster. Sorry...”
 @41177 Dr. Saotome · 早乙女博士
 > 「そ、それよりゲッターは……、
 >  ゲッターはどうなったんじゃ……?
-“M-more importantly, the Getter... what happened to the Getter...?
+“N-never mind that, the Getter... what happened to the Getter...?
 ---
 >  お……、おお、これは……!!」
-Oh... ooh, this is...!!”
+O-oh, ohh, this is...!!”
 
 @41178 Ryoma · リョウ
 > 「ゲッターGが……俺たちのゲッターが
@@ -844,7 +844,7 @@ bastards a real beating!”
 @41184 Dr. Saotome · 早乙女博士
 > 「な、何じゃと!? い、いかん!
 >  何をバカなことをいっとるんだ!」
-“Wh-what?! N-no! Don’t talk such foolishness!”
+“Wh-what?! N-no! What nonsense are you talking?!”
 
 @41185 Benkei · ベンケイ
 # 审校：全局：弯撇号／弯引号
@@ -928,11 +928,11 @@ We’re not who we used to be either!”
 ---
 >  確認されたみたいですね。やっぱり、
 >  帰れなくなったと知った兵士たちの
-where the Galactic Empire forces should be. I guess among the soldiers who found out they can’t go home,
+where the Galactic Empire forces should be. I guess the soldiers found out they can’t go home,
 ---
 >  士気は相当低下していると
 >  考えていいでしょう」
-morale must have taken a real hit.”
+and morale’s taken a real hit.”
 
 @41197 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
@@ -1833,7 +1833,7 @@ Natural enough, I suppose.”
 
 @41323 Quinze · カーンズ
 > 「無用のことだ。そんな必要はない」
-“That is unnecessary. There is no need for it.”
+“Don’t trouble yourself. There is no need for that.”
 
 @41324 Milliardo · ミリアルド
 > 「いや、やらせろ、カーンズ」
@@ -2171,11 +2171,11 @@ How can you say that?!”
 # 审校：直译改顺；英文同步
 > 「見えているとも。地球に
 >  根ざすものは、コロニーに対して常に
-“I can see it. Those rooted on Earth will always be able to
+“I can see it. Those rooted on Earth can always be the strong ones,
 ---
 >  強者となりうる。それではいつまでも
 >  同じことが繰り返されるだけだ
-hold power over the colonies. Then the same thing will just repeat forever.
+with the colonies beneath them. Then the same thing will just repeat forever.
 ---
 >  それでは人類は本当に
 >  滅びてしまう
@@ -2523,7 +2523,7 @@ qualities, but I cannot forgive such insolence.”
 
 @41441 Mashymre · マシュマー
 > 「はっ、ハマーン様!」
-“Y-yes, Lady Haman!”
+“Yes, Lady Haman!”
 
 @41442 Haman · ハマーン
 > 「な、なんだ? 鳥肌がたっている?
@@ -2599,7 +2599,7 @@ must be eliminated.”
 # 审校：抽检：原文是“像普露那样的孩子”，英文改成“a kid like you”，丢了普露这个参照（中文保留了）。
 > 「プルみたいな子が人殺しなんて、
 >  しちゃいけない!」
-“A kid like Puru shouldn’t be killing people!”
+“A kid like you shouldn’t be killing people!”
 
 @41457 Ple · プル
 > 「やめてよ! あたしは、ジュドーと
@@ -2793,10 +2793,10 @@ and the Galactic Empire and the Axis Forces are both still out there.”
 # 审校：英文 vanished from our side 直译
 > 「もう何度も確認したよ、ブライト。
 >  大尉は俺たちのもとから
-“I’ve checked over and over, Bright. The Captain has vanished
+“I’ve checked over and over, Bright. The Captain’s disappeared
 ---
 >  姿を消した。生死不明でな」
-from our midst. Nobody knows if he’s alive or dead.”
+on us. Nobody knows if he’s alive or dead.”
 
 @41482 Judau · ジュドー
 # 审校：全局：弯撇号／弯引号
@@ -2954,7 +2954,7 @@ But the responsibilities I must fulfill still remain.”
 # 审校：全局：弯撇号／弯引号
 > 「ええ。もしもご自分の過ちに気づき
 >  それをつぐなうとおっしゃるのでしたら
-“Yes. If you say you’ve realized your mistakes and wish to atone for them,
+“Yes. If you have realized your mistakes and wish to atone for them,
 ---
 >  地球圏の平和のために
 >  尽力してください
@@ -3001,14 +3001,14 @@ The {HeroMech} cannot stop fighting yet, after all.”
 # 审校：聖女＝Saint
 > 「ここにいたのかい。リリーナは
 >  気色悪いくらいに変わっちまった
-“So here you are. Relena’s changed so much it’s creepy.
+“So here you are. Relena’s heading to the moon with the Saint and Lady Une,
 ---
 >  レディ・アンと聖女と一緒に、
 >  月へ向かうそうだよ
-Apparently she’s heading to the moon with Lady Une and the Saint.
+who’s changed so much it’s creepy.
 ---
 >  それから地上へ降りるってさ」
-And after that, she’s coming down to Earth.”
+And after that, she’s going down to Earth.”
 
 @41508 Noin · ノイン
 > 「そうか……地上は

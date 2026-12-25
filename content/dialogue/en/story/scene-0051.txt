@@ -14,7 +14,7 @@
 
 @34264 Takeru · タケル
 > 「う……な、なんだ?」
-“Ugh... wh-what?”
+“Ugh... w-what?”
 
 @34265 ???
 > 「マーズ、この時のために
@@ -139,7 +139,7 @@ Doesn’t matter how many of those they build, they’re nothing to be scared of
 
 @34284 Alan · アラン
 > 「フッ、あいかわらず抜け目がないな」
-“Heh, sharp as ever, I see.”
+“Heh, shrewd as ever.”
 
 @34285 Schwarz · シュバルツ
 # 审校：全局：弯撇号／弯引号
@@ -203,7 +203,7 @@ they’re not planning to attack the Asteroid anytime soon either.”
 “Tch, what the hell are they thinking? Do they think it’s all over
 ---
 >  終わりだとでも思ってるのかよ」
-just because they drove them off the Moon?”
+just because they drove them off the moon?”
 
 @34293 Kamille · カミーユ
 > 「俺たち……いや、トレーズ派の方が、
@@ -319,7 +319,7 @@ it’s mental.”
 
 @34310 Shinobu · 忍
 > 「あ、ああ」
-“Uh, right.”
+“Oh, uh, yeah.”
 
 @34311 Masato · 雅人
 > 「それで沙羅の様子はどうなんです?
@@ -347,11 +347,11 @@ likely quite high. And so, in Sara’s case...”
 @34313 Ryo · 亮
 > 「なるほど、同じように消耗している
 >  ように見えても、女の沙羅には
-“I see. So even if we all look equally drained, Sara, being a woman, bears
+“I see. So even if we all look equally worn out, it takes
 ---
 >  俺たち以上に負担がかかるという
 >  わけか」
-a greater burden than the rest of us.”
+a heavier toll on Sara, since she’s a woman.”
 
 @34314 Hasan · ハサン
 > 「まぁ、そうだ」
@@ -470,7 +470,7 @@ the ones who died.”
 # 检查提示：未用必用译名：ヘルマット将軍→General Helmut
 > 「……月での敗北は完全にシャピロ
 >  あなたの計算違いだった。奴らを
-“...The defeat on the Moon was entirely your miscalculation, Shapiro. You
+“...The defeat on the moon was entirely your miscalculation, Shapiro. You
 ---
 >  見くびりすぎていたのよ。せめてもっと
 >  ヘルマット将軍の力を信用して
@@ -566,7 +566,7 @@ that naked ambition of his as well. Remember, Luna. In the end, Shapiro is an Ea
 “We can’t rule out that the Romefeller faction will make a move.
 ---
 >  月は頼む」
-We’re counting on you to hold the Moon.”
+We’re counting on you to hold the moon.”
 
 @34348 Specials · スペシャルズ
 # 审校：全局：弯撇号／弯引号
@@ -630,7 +630,7 @@ and you happened to be here, that’s all.”
 
 @34357 Wufei · 五飛
 > 「ぐうぅぅぅぅぅーっ!!」
-“Guhhhhh!!”
+“Guuuuuuuh!!”
 
 @34358 Duo · デュオ
 # 审校：全局：弯撇号／弯引号
@@ -692,16 +692,16 @@ going to die.”
 # 审校：全局：弯撇号／弯引号
 > 「なるほど。OZの現状も、自分たち
 >  のおかれた立場も知らず、か
-“I see. You know nothing of what OZ has become, or of the position you’re in.
+“I see. Ignorant of what’s become of OZ, and of your own position.
 ---
 >  いいだろう、弱い者と女を、俺は
 >  殺さない」
-Very well. I don’t kill the weak, or women.”
+Very well. I do not kill the weak, or women.”
 
 @34367 Duo · デュオ
 # 审校：全局：弯撇号／弯引号
 > 「そういうわけだ、ヒルデ。投降するぜ」
-“Guess that settles it, Hilde. We surrender.”
+“You heard him, Hilde. We surrender.”
 
 @34368 Hilde · ヒルデ
 > 「……ではMSから降りなさい。
@@ -729,19 +729,19 @@ Bring them inside.”
 # 审校：全局：弯撇号／弯引号
 > 「志願兵ごときが口答えするな!
 >  このガンダムの技術を得れば、OZの
-“Don’t talk back to me, you lowly volunteer! With this Gundam’s technology,
+“How dare a mere volunteer talk back! Once we have this Gundam’s technology, OZ’s
 ---
 >  MSはさらに強力になる。いいから
 >  貴様はいわれた通りにすればよいのだ」
-OZ’s MS will become even more powerful. Just do as you’re told.”
+MS will be stronger still. Just do as you are told.”
 
 @34373 Hilde · ヒルデ
 > 「……はい」
-“...Yes.”
+“...Yes, sir.”
 
 @34374 Duo · デュオ
 > 「ふぅ、なんとか助かったようだな」
-“Phew, looks like we made it out alive somehow.”
+“Phew, looks like we scraped through somehow.”
 
 @34375 Wufei · 五飛
 # 审校：五飞的讽刺口吻
@@ -770,7 +770,7 @@ Heh heh heh.”
 
 @34378 Beltorchika · ベルトーチカ
 > 「はい」
-“Yes!”
+“Yes, sir.”
 
 @34379 Amuro · アムロ
 > 「……なんだ、あれは?」
@@ -793,7 +793,7 @@ Heh heh heh.”
 @34383 Sayaka · さやか
 # 审校：全局：弯撇号／弯引号
 > 「でも形が違うんじゃない……?」
-“But isn’t the shape different...?”
+“But the shape’s different, isn’t it...?”
 
 @34384 Bunny · バニー
 > 「所属不明機よりコンタクト」
@@ -828,7 +828,7 @@ we’re pretty worn out.”
 # 审校：Moon 大写统一
 > 「月へ行ったら、すでにアステロイドへ
 >  出発したあとだと、聞きましてね
-“When we got to the Moon, we heard you’d already left for the Asteroid,
+“When we got to the moon, we heard you’d already left for the Asteroid,
 ---
 >  そのまま追いかけて来たんですよ」
 so we came straight after you.”
@@ -847,7 +847,7 @@ so we came straight after you.”
 # 审校：精读：去破折号
 > 「よう、ゲッターは形が変わってるみたい
 >  だけど、前のと同じくらい強いのか?」
-“Hey, the Getter looks different now. Is it as strong as the old one?”
+“Hey, the Getter looks like it’s changed shape. Is it as strong as the old one?”
 
 @34393 Ryoma · リョウ
 # 审校：全局：弯撇号／弯引号
@@ -925,7 +925,7 @@ we’re pretty worn out.”
 # 审校：Moon 大写统一
 > 「月へ行ったら、すでにアステロイドへ
 >  出発したあとだと、聞きましてね
-“When we got to the Moon, we heard you’d already left for the Asteroid,
+“When we got to the moon, we heard you’d already left for the Asteroid,
 ---
 >  そのまま追いかけて来たんですよ」
 so we came straight after you.”
@@ -944,7 +944,7 @@ so we came straight after you.”
 # 审校：精读：去破折号
 > 「よう、ゲッターは形が変わってるみたい
 >  だけど、前のと同じくらい強いのか?」
-“Hey, the Getter looks different now. Is it as strong as the old one?”
+“Hey, the Getter looks like it’s changed shape. Is it as strong as the old one?”
 
 @34408 Ryoma · リョウ
 # 审校：全局：弯撇号／弯引号
@@ -1010,17 +1010,17 @@ He’s still not quite at Musashi’s level, though.”
 
 @34418 Koji · 甲児
 > 「なんだって?」
-“What?”
+“What?!”
 
 @34419 Bright · ブライト
 > 「こちらアーガマ、ブライトだ」
-“This is Bright of the Argama.”
+“This is the Argama, Bright speaking.”
 
 @34420 Ryoma · リョウ
 # 审校：Moon 大写统一
 > 「おひさしぶりです、艦長。月へ
 >  行ったら、すでにアステロイドへ
-“It’s been a while, Captain. When we got to the Moon, they told us you’d
+“It’s been a while, Captain. When we got to the moon, they told us you’d
 ---
 >  向かったといわれましてね。急いで
 >  追いかけて来ました」
@@ -1030,7 +1030,7 @@ already headed for the Asteroid. So we hurried after you.”
 # 审校：全局：弯撇号／弯引号
 > 「そうか。よく来てくれた、ゲッターチーム
 >  ところで、もう1機いるようだが……」
-“I see. Good of you to come, Getter Team. But it looks like there’s another machine with you...”
+“I see. Good to have you, Getter Team. By the way, it seems there’s one more unit with you...”
 
 @34422 Ryoma · リョウ
 # 审校：Moon 大写统一
@@ -1040,7 +1040,7 @@ already headed for the Asteroid. So we hurried after you.”
 ---
 >  特尉です。月で偶然あいましてね
 >  {HeroMech}に合流するつもり
-We ran into each other on the Moon by chance. Since he was planning to join up with the {HeroMech},
+We ran into each other on the moon by chance. Since he was planning to join up with the {HeroMech},
 ---
 >  だったというので、同行しました」
 I brought him along.”
@@ -1049,7 +1049,7 @@ I brought him along.”
 # 审校：全局：弯撇号／弯引号
 > 「{PartnerFull}だと?
 >  バカな。リョウ、そいつは敵だぞ」
-“{PartnerFull}?! Ridiculous. Ryoma, that man is the enemy.”
+“{PartnerFull}? That’s absurd. Ryoma, that man is the enemy.”
 
 @34424 Ryoma · リョウ
 > 「え……なんだって!?」
@@ -1059,16 +1059,16 @@ I brought him along.”
 # 审校：里修的痞气口吻
 > 「おいおい、ちょっと待ってくれよ。
 >  本人ぬきで、勝手に話を
-“Hey now, hold on a sec. How about you don’t
+“Hey now, hold on a sec. Don’t go deciding things
 ---
 >  進めないでもらいたいな」
-settle this without the man himself in the room?”
+without me in on it.”
 
 @34426 Bright · ブライト
 # 审校：机械统一：特尉 保留为特殊部队军衔（用户 2026-09-26 定）
 > 「特尉……説明は、してもらえる
 >  だろうな」
-“Special Lieutenant... I trust you can explain yourself.”
+“Special Lieutenant... I trust you’ll give us an explanation.”
 
 @34427 Rish · リッシュ（按段落 3DD2）
 # 审校：补译：原稿占位符错页
@@ -1083,10 +1083,10 @@ would take me in.”
 # 审校：塞莱因对敌冷淡不骂人
 > 「貴様、いったいどういうつもりだ。
 >  アポロ作戦ではロームフェラ派として
-“You... just what are you playing at? In Operation Apollo you fought us
+“You bastard, what exactly are you playing at? You just fought us
 ---
 >  我々と戦ったばかりだろう」
-as part of the Romefeller faction, did you not?”
+for the Romefeller faction in Operation Apollo!”
 
 @34429 Rish · リッシュ（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
@@ -1107,22 +1107,22 @@ in a place that boring any longer.”
 # 审校：全局：弯撇号／弯引号
 > 「あらら、冷たいねぇ。ま、そう
 >  いわれちまえば、それまでなんですがね」
-“Aw, so cold. Well, if you put it like that, I guess there’s nothing more to say.”
+“Ouch, that’s cold. Well, put like that, I can’t argue.”
 
 @34432 Alan · アラン
 # 审校：全局：弯撇号／弯引号
 > 「フッ、とぼけた男だな」
-“Heh, you’re a brazen one.”
+“Heh, he’s quite the character.”
 
 @34433 Hayato · ハヤト
 # 审校：全局：弯撇号／弯引号
 > 「話はあとにして、とりあえず中へ
 >  入れてもらいたいね。こっちも宇宙に
-“Let’s save the talk for later and just let us inside for now. We’ve been going nonstop
+“Save the talk for later and let us in, will you? We’ve been going nonstop
 ---
 >  出てからぶっ通しで、さすがに
 >  疲れましたよ」
-since we left for space, and frankly I’m exhausted.”
+since we hit space, and we’re about worn out.”
 
 @34434 Koji · 甲児
 > 「これが新しいゲッターか。なかなか
@@ -1150,7 +1150,7 @@ surpasses the old Getter.”
 # 审校：月を落とした 是攻下月球，不是 dropped
 > 「ああ。みんなが月を落としたと聞いた
 >  んでね、ベンケイの特訓を切りあげて
-“Yeah. When we heard you’d taken the Moon, we cut Benkei’s special training short
+“Yeah. When we heard you’d taken the moon, we cut Benkei’s special training short
 ---
 >  急いで宇宙へ出てきたんだ」
 and hurried out into space.”
@@ -1159,7 +1159,7 @@ and hurried out into space.”
 # 审校：精读：去破折号
 > 「そのかいあって、大事な一戦には
 >  なんとか間に合ったってわけだ」
-“And it paid off. We just barely made it in time for the big fight.”
+“And it paid off. We made it just in time for the big fight.”
 
 @34439 Tetsuya · 鉄也
 # 审校：精读：去破折号
@@ -1171,7 +1171,7 @@ and hurried out into space.”
 # 审校：全局：弯撇号／弯引号
 > 「まぁ、ムサシには及ばないが、それなりに
 >  な」
-“Well, he’s not quite at Musashi’s level, but he’ll do.”
+“Well, he’s no Musashi, but he’ll do.”
 
 @34441 Benkei · ベンケイ
 # 审校：全局：弯撇号／弯引号
@@ -1208,19 +1208,19 @@ Now now, don’t give me that scary look.”
 # 审校：全局：弯撇号／弯引号
 > 「ジャミトフやバスクのやり方が、
 >  気にいらんってことですよ。それでも
-“It’s that I don’t care for how Jamitov and Bask do things. If they were still
+“I just don’t like how Jamitov and Bask do things. If they’d still been
 ---
 >  帝国軍と戦うってんなら、まぁ
 >  よかったんですがね。なにしろ連中には
-fighting the Imperial army, well, I could live with it. But it seems all they can see
+fighting the Imperial Army, fine. But these days, all they seem
 ---
 >  もはや反対派を排除することしか
 >  見えないようでね」
-anymore is purging their opponents.”
+to care about is purging anyone who opposes them.”
 
 @34447 Quattro · クワトロ
 > 「ほう……」
-“Oh...?”
+“Oh?”
 
 @34448 Rish · リッシュ（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
@@ -1291,11 +1291,11 @@ than some half-baked idealism.”
 # 审校：全局：弯撇号／弯引号
 > 「わかった。あとはこちらで検討する。
 >  下がっていい」
-“Understood. We’ll discuss the rest among ourselves. You’re dismissed.”
+“Very well. We’ll discuss it among ourselves. You’re dismissed.”
 
 @34457 Amuro · アムロ
 > 「どうする?」
-“What should we do?”
+“What do we do?”
 
 @34458 Quattro · クワトロ
 # 审校：全局：弯撇号／弯引号
@@ -1310,7 +1310,7 @@ What do you think, {HeroName}?”
 # 审校：全局：弯撇号／弯引号
 > 「確かに、ウソだとは思いません。
 >  しかし……」
-“I don’t think he’s lying, no. But still...”
+“I don’t believe he’s lying, certainly. But still...”
 
 @34460 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
@@ -1339,11 +1339,11 @@ What do you think, {HeroName}?”
 # 审校：全局：弯撇号／弯引号
 > 「別に私は、君を困らせて楽しむ
 >  趣味はもちあわせていないよ。君が
-“I don’t make a hobby of tormenting you, if that’s what you think. I simply thought you’d
+“I’ve no taste for making you suffer for my own amusement. I simply thought
 ---
 >  もっとも厳しい目で見れると思った
 >  だから、そうするのだ」
-keep the closest watch on him, so that’s why I’m doing this.”
+you would watch him most strictly. That’s why.”
 
 @34465 Selain · セレイン（按段落 3DD2）
 > 「…………」
@@ -1353,7 +1353,7 @@ keep the closest watch on him, so that’s why I’m doing this.”
 # 审校：全局：弯撇号／弯引号
 > 「こちらアーガマ、ブライトだ。どうやら
 >  新しいゲッターが完成したようだな」
-“This is Bright, aboard the Argama. Looks like the new Getter is finished.”
+“This is Bright of the Argama. Looks like the new Getter is finished.”
 
 @34467 Ryoma · リョウ
 # 审校：全局：弯撇号／弯引号
@@ -1368,7 +1368,7 @@ we’re pretty worn out.”
 # 审校：全局：弯撇号／弯引号
 > 「月へ行ったら、すでにアステロイドへ
 >  出発したあとだと、聞きましてね
-“When we got to the Moon, we heard you’d already left for the Asteroid,
+“When we got to the moon, we heard you’d already left for the Asteroid,
 ---
 >  そのまま追いかけて来たんですよ」
 so we came straight after you.”
@@ -1425,11 +1425,11 @@ Benkei Kuruma.”
 # 审校：全局：弯撇号／弯引号
 > 「心配は無用だ。
 >  もっぱらベンケイの訓練のために
-“No need to worry. We spent most of our time on Benkei’s training, after all.
+“No need to worry. Most of our time went into training Benkei, after all.
 ---
 >  時間をくったんだからな。まだまだ
 >  ムサシほどじゃないがね」
-He’s still not quite up to Musashi’s level, though.”
+He’s still not quite at Musashi’s level, though.”
 
 @34478 Benkei · ベンケイ
 # 审校：全局：弯撇号／弯引号
@@ -1496,7 +1496,7 @@ for invading Earth.”
 @34489 Shapiro · シャピロ
 > 「おのれぇ、第2次攻撃隊
 >  出撃の用意を……」
-“Curse you... Prepare to launch the second attack squad...”
+“Curse them... Ready the second attack wave...”
 
 @34490 Shapiro · シャピロ
 # 审校：全局：弯撇号／弯引号
@@ -1512,10 +1512,10 @@ I command you!!”
 # 检查提示：未用必用译名：ゾルバドス→Zorbados
 > 「勝手な行動で迷惑をこうむった
 >  のはこちらだがな。我々はひとまず
-“We’re the ones who’ve suffered for your going it alone. We will be
+“It is we who have suffered from your acting on your own. For now, we shall
 ---
 >  ゾルバドス星へ引きあげさせてもらう」
-withdrawing to Planet Zorbados for the time being.”
+withdraw to Planet Zorbados.”
 
 @34492 Shapiro · シャピロ
 > 「ギルドローム……貴様!」
@@ -1559,11 +1559,11 @@ Shapiro, you who played at being a god have no right to say it.”
 # 检查提示：未用必用译名：ゾルバドス→Zorbados
 > 「……いいだろう。だが地球を滅ぼした
 >  あと、次に滅ぼされるのはゾルバドス
-“...Very well. But once Earth is destroyed, know that the next to fall will be Zorbados,
+“...Very well. But know this. Once I have destroyed Earth, the next to fall will be Zorbados.
 ---
 >  お前たちであることを知るがいい。
 >  この私に、神に向かって
-you people. And you will regret defying me,
+All of you. You will regret defying me,
 ---
 >  たてついたことを、宇宙のもくずと
 >  なってから後悔するがいい
@@ -1578,7 +1578,7 @@ Hahahahahahaha!”
 
 @34500 Masato · 雅人
 > 「やったーっ!」
-“All right!”
+“We did it!”
 
 @34501 Ryo · 亮
 > 「いや、待て」
@@ -1596,7 +1596,7 @@ Hahahahahahaha!”
 @34504 Sara · 沙羅
 # 审校：全局：弯撇号／弯引号
 > 「間違いないよ。あれは、シャピロだ!!」
-“No doubt about it. That’s Shapiro!!”
+“No mistake about it. That’s Shapiro!!”
 
 @34505 Shapiro · シャピロ
 # 审校：精读：去破折号
@@ -1606,12 +1606,12 @@ Hahahahahahaha!”
 
 @34506 Shapiro · シャピロ
 > 「おのれ、おのれおのれぇぇーっ!!」
-“Curse you, curse you, curse yooou!!”
+“Curse you, curse you, curse youuu!!”
 
 @34507 Sara · 沙羅
 # 审校：全局：弯撇号／弯引号
 > 「くっ、シャピロ、往生ぎわが悪いよ!」
-“Ngh, Shapiro, you just won’t go quietly!”
+“Ngh, Shapiro, you don’t know when to quit!”
 
 @34508 Kamille · カミーユ
 > 「どうなったんだ!?」
@@ -1652,7 +1652,7 @@ Hahahahahahaha!”
 
 @34516 Amuro · アムロ
 > 「沙羅!? 何をするつもりだ!」
-“Sara?! What are you doing?!”
+“Sara?! What are you planning to do?!”
 
 @34517 Sara · 沙羅
 > 「こいつは、あたしが決着をつけなくちゃ
@@ -1661,18 +1661,18 @@ Hahahahahahaha!”
 
 @34518 Shapiro · シャピロ
 > 「沙羅……か」
-“So, it’s Sara...”
+“Sara... so it’s you.”
 
 @34519 Sara · 沙羅
 # 审校：全局：弯撇号／弯引号
 > 「もうあきらめな、シャピロ。あんたの負け
 >  だよ」
-“Give it up, Shapiro. You’ve lost.”
+“Give it up already, Shapiro. You’ve lost.”
 
 @34520 Shapiro · シャピロ
 > 「クククク、おろかな。私は確かに
 >  あの時、この宇宙の意思に
-“Kukukuku, how foolish. Back then, the will of this universe did show me
+“Kukukuku, fool. Back then, the will of the universe itself showed me
 ---
 >  神となるべき道を示された。
 >  私は神となるべき男なのだ」
@@ -1689,18 +1689,18 @@ the path to godhood. I am a man destined to become a god.”
 # 审校：全局：弯撇号／弯引号
 > 「地球の敗北は戦う前から見え
 >  ていた。この俺の唯一の誤算は
-“I could see Earth’s defeat before the fighting even began. My one miscalculation
+“Earth’s defeat was clear before we even fought. My one miscalculation
 ---
 >  ルーナとともにバイストンウェルなどという
 >  世界へ飛ばされたことだ。だが俺は
-was being flung with Luna into a world called Byston Well. But I
+was being flung together with Luna into a world called Byston Well. But I
 ---
 >  それさえも乗り越え、再びこの
 >  世界へと帰ってきた
-overcame even that and returned to this world.
+overcame even that and returned to this world once more.
 ---
 >  宇宙がこの俺を求めているのだ」
-The universe demands me.”
+The universe is calling for me.”
 
 @34523 Sara · 沙羅
 > 「シャピロ……あんた、どこまで……」
@@ -1715,15 +1715,15 @@ The universe demands me.”
 # 审校：そいつがいいとこだ 是“顶多如此”
 > 「お得意の神をきどったセリフかい。
 >  シャピロ、あいにくだけどね
-“Another one of your god-act lines? Shapiro, I hate to break it to you,
+“Another one of your god routines? Shapiro, sorry to break it to you,
 ---
 >  今のあんたは神というより、ただの
 >  道化さ。そいつがいいとこだ
-but right now you’re less a god than a clown. That’s about all you’re good for.
+but right now you’re less a god than a clown. That’s the best you can hope for.
 ---
 >  シャピロ、あんたとつきあって、あたしは
 >  ひとつだけ喜びを見つけたよ」
-Shapiro, being with you, I found exactly one thing to be happy about.”
+Shapiro, in all my time with you, I found exactly one thing to be happy about.”
 
 @34526 Shapiro · シャピロ
 > 「……?」
@@ -1732,7 +1732,7 @@ Shapiro, being with you, I found exactly one thing to be happy about.”
 @34527 Sara · 沙羅
 # 审校：全局：弯撇号／弯引号
 > 「あんたを……殺すっていうね」
-“Killing you. That’s it.”
+“The joy... of killing you.”
 
 @34528 Shapiro · シャピロ
 > 「……できるのか、お前に」
@@ -1755,7 +1755,7 @@ Shapiro, being with you, I found exactly one thing to be happy about.”
 @34532 Shinobu · 忍
 # 审校：全局：弯撇号／弯引号
 > 「チッ、ありゃぁ、やべぇぜ!」
-“Tch, that doesn’t look good!”
+“Tch, that’s bad!”
 
 @34533 Shapiro · シャピロ
 # 审校：全局：弯撇号／弯引号
@@ -1782,7 +1782,7 @@ Fuh, fuhahahahaha!!”
 @34536 Sara · 沙羅
 > 「…………シャピロ……ばかね、あんた。
 >  ……シャピロ……ばかだよぉぉっ!!」
-“...Shapiro... you fool. ...Shapiro... you foooool!!”
+“...Shapiro... you idiot. ...Shapiro... you foooool!!”
 
 @34537 Shinobu · 忍
 > 「沙羅!?」
@@ -1792,13 +1792,13 @@ Fuh, fuhahahahaha!!”
 # 审校：全局：弯撇号／弯引号
 > 「気を失っているだけだ。はりつめていた
 >  ものが切れたんだろう」
-“She’s just fainted. Whatever was holding her together must have snapped.”
+“She’s only unconscious. Whatever was holding her together must have snapped.”
 
 @34539 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
 > 「これは……いかん、爆発するぞ!
 >  早く退避しろ!」
-“This is... it’s going to blow! Everyone, get clear, now!”
+“What... damn, it’s going to blow! Everyone, fall back, now!”
 
 @34540 Shinobu · 忍
 # 审校：全局：弯撇号／弯引号
@@ -1809,10 +1809,10 @@ Fuh, fuhahahahaha!!”
 # 审校：全局：弯撇号／弯引号
 > 「あんたの気持ち、わからんでもなかった
 >  がな。だが力だけでは、人の心は
-“I can’t say I didn’t understand how you felt. But you can’t win a person’s heart with strength alone.
+“I could understand how you felt, more or less. But with strength alone, you can’t
 ---
 >  どうにもできん。あばよ、シャピロ」
-So long, Shapiro.”
+bend a person’s heart. So long, Shapiro.”
 
 @34542 Bright · ブライト
 > 「来るぞ。総員、衝撃にそなえろ!」
@@ -1927,10 +1927,10 @@ there’s nothing we can do about it.”
 # 审校：“然而。”单独成句不通
 > 「しかしな。少なくとも今の我々には
 >  為すすべがない。こんな議論は
-“Even so. For now, at least, we have no means to act. Arguing about it
+“Even so, there’s nothing we can do right now. This debate is
 ---
 >  時間のムダだろう」
-is a waste of time.”
+a waste of time.”
 
 @34559 Brad · ブラッド（按段落 3DD3）
 # 审校：全局：弯撇号／弯引号
@@ -1959,10 +1959,10 @@ leave it be... but still.”
 @34562 Quattro · クワトロ
 > 「我々にできることは、せめて
 >  この宙域に監視衛星でも
-“The most we can do is leave a surveillance satellite or two
+“The most we can do is leave a surveillance satellite in this area,
 ---
 >  置いておくことくらいだろうな」
-in this sector.”
+I suppose.”
 
 @34563 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
@@ -1987,13 +1987,13 @@ since that day three years ago has finally become reality.”
 @34565 Roux · ルー
 > 「そうね……犠牲は大きかった
 >  けれど……」
-“Yes... though the cost was steep...”
+“Yeah... even if it cost us dearly...”
 
 @34566 Quattro · クワトロ
 # 审校：Moon 大写统一
 > 「……艦長、そろそろ月へもどろう。
 >  ロームフェラ派の動きも気になる」
-“...Captain, it’s about time we headed back to the Moon. I’m concerned about what the Romefeller faction is up to as well.”
+“...Captain, it’s about time we headed back to the moon. I’m concerned about what the Romefeller faction is up to as well.”
 
 @34567 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
@@ -2051,11 +2051,11 @@ inside it.”
 # 审校：全局：弯撇号／弯引号
 > 「なに、いろいろとあってな。
 >  残念だが、あれはもうだめだ
-“Oh, it’s a long story. I’m afraid that machine’s finished.
+“Oh, it’s a long story. Sorry to say, but that machine’s finished.
 ---
 >  お前さんが生きとることの方が驚き
 >  だよ」
-Frankly, I’m more surprised you’re alive.”
+The real surprise is that you’re alive.”
 
 @34578 Milliardo · ミリアルド
 > 「そうですか。……しかし、なぜ私を?
@@ -2086,7 +2086,7 @@ It’s going to need plenty of capable people. For now, just rest and recover.�
 # 审校：全局：弯撇号／弯引号
 > 「そんなに落ち着いていてよろしいので?
 >  トレーズ派が奴らを中心に、月で
-“Are you sure it’s wise to be so calm? I hear the Treize faction is lording it over the Moon,
+“Are you sure it’s wise to be so calm? I hear the Treize faction is lording it over the moon,
 ---
 >  のさばっているとも聞きますが」
 with those people at its center.”
@@ -2110,11 +2110,11 @@ what is it you’re after, Special Colonel Scirocco?”
 # 审校：全局：弯撇号／弯引号
 > 「私か? 私の使命は、地球の
 >  重力に魂を引かれた人々を
-“Me? I believe my mission is to free those whose souls are held down by Earth’s gravity,
+“Me? I believe my mission is to liberate the people whose souls are bound by
 ---
 >  解放し、新しい時代へと歩める
 >  ようにすることだと思っている」
-so they can walk forward into a new era.”
+Earth’s gravity, and to set them on the path to a new era.”
 
 @34585 Mouar · マウアー
 # 审校：全局：弯撇号／弯引号
@@ -2125,14 +2125,14 @@ so they can walk forward into a new era.”
 @34586 Scirocco · シロッコ
 > 「違うな。地球に縛られているという
 >  点では、ロームフェラ財団もかつての
-“Not at all. In being bound to Earth, the Romefeller Foundation is no different from the old
+“No. Insofar as they’re bound to Earth, the Romefeller Foundation is no different
 ---
 >  連邦となんら変わらん。くだらん
 >  連中だ。OZは……そう、いまのOZは
-Federation. A worthless lot. OZ is... yes, OZ as it is now is
+from the old Federation. A worthless lot. OZ is... yes, OZ today is
 ---
 >  少々違うがね」
-a little different.”
+a little different, though.”
 
 @34587 Jerid · ジェリド
 > 「…………」
@@ -2141,7 +2141,7 @@ a little different.”
 @34588 Scirocco · シロッコ
 # 审校：全局：弯撇号／弯引号
 > 「不服そうだな? ジェリド」
-“You don’t look convinced, Jerid.”
+“You seem displeased, Jerid.”
 
 @34589 Jerid · ジェリド
 > 「どういうことなのでしょうか?」
@@ -2224,26 +2224,26 @@ needed, don’t you think?”
 # 审校：全局：弯撇号／弯引号
 > 「私はそんなにごう慢な人間では
 >  ないよ。私は天才が至る道を
-“I am not so arrogant a man. I see myself as one who
+“I am not so arrogant as that. I see myself as one who lights
 ---
 >  照らす者だと思っている。
 >  再統一後の地球圏の
-lights the path for a genius. The ruler of the Earth Sphere
+the path a genius walks. The ruler of the Earth Sphere after
 ---
 >  支配者は、ジェリド特尉、
 >  君かもしれんが、マウアー特尉
-after reunification might be you, Special Lieutenant Jerid, or
+reunification may be you, Special Lieutenant Jerid. Or it may be you,
 ---
 >  君かもしれない。私の見立てでは、
 >  戦後の地球を支配するのは
-you, Special Lieutenant Mouar. If you ask me, it is a woman who will rule
+Special Lieutenant Mouar. If you ask me, the postwar
 ---
 >  女だと思っている。が、
 >  私はそれを見届けたら
-the postwar Earth. But once I have seen that through,
+Earth will be ruled by a woman. As for me, once I have seen that come to pass,
 ---
 >  恒星旅行にでもでるさ」
-I’ll set off on a voyage among the stars.”
+I will go off on a voyage to the stars.”
 
 @34595 Mouar · マウアー
 > 「待って、ジェリド」
@@ -2263,7 +2263,7 @@ I’ll set off on a voyage among the stars.”
 # 审校：全局：弯撇号／弯引号
 > 「わかってる。だが、いずれOZをこの手に
 >  するためには、シロッコだって利用して
-“I know. But if it gets me OZ someday, I’ll use even Scirocco
+“I know. But if I’m going to take OZ for myself someday, I’ll use even Scirocco
 ---
 >  踏み台にしてみせる」
 as a stepping stone.”
@@ -2288,7 +2288,7 @@ as a stepping stone.”
 @34603 Hasan · ハサン
 > 「落ち着きなさい。今は自然に
 >  目がさめるのを待つのが、いちばんだ」
-“Calm yourself. For now, the best thing is to wait for her to wake naturally.”
+“Calm down. For now, the best thing is to let her wake up on her own.”
 
 @34604 Masato · 雅人
 > 「やっぱり、例のやつなんですか?」
@@ -2320,7 +2320,7 @@ all at once.”
 
 @34608 Cath · キャス
 > 「反動ってわけね」
-“So it’s a backlash.”
+“So it all caught up with her.”
 
 @34609 Masato · 雅人
 # 审校：全局：弯撇号／弯引号
@@ -2331,7 +2331,7 @@ all at once.”
 # 审校：全局：弯撇号／弯引号
 > 「ここは我々にまかせて、君たちも
 >  少し休みなさい。なに、沙羅くんは
-“Leave this to us. You should all get some rest too. Don’t worry, Sara will be
+“Leave this to us and get some rest yourselves. Don’t worry, Sara will be
 ---
 >  心配いらんよ」
 fine.”
@@ -2376,11 +2376,11 @@ I was born and raised on? Never!”
 # 审校：合并：冲突人工取舍
 > 「お前はギシン星人だ。地球を
 >  破壊するカギは、お前の命令で
-“You are a Gishin. The key to destroying Earth lies in
+“You are a Gishin. The key to destroying Earth lies in Gaia,
 ---
 >  運命をともにするロボット、ガイヤーに
 >  ある」
-Gaia, the robot bound to your fate by your command.”
+the robot that shares your fate and answers your command.”
 
 @34617 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
@@ -2409,17 +2409,17 @@ and lived. Defy my orders and I’ll kill you!”
 
 @34621 Takeru · タケル
 > 「……ミカか……俺は……」
-“...Mika? I was...”
+“...Mika... I...”
 
 @34622 Mika · ミカ
 # 审校：精读：去破折号、ハサン先生
 > 「大丈夫、タケル?
 >  すごくうなされてたわよ。ドアの外まで
-“Are you all right, Takeru? You were groaning so much in your sleep. I could hear it
+“Are you all right, Takeru? You were having a terrible nightmare. I could hear it
 ---
 >  聞こえてくるんだもん、びっくりしちゃっ
 >  た。ハサン先生に来てもらおうか?」
-all the way out in the hall. It gave me a real scare. Should I go get Dr. Hasan?”
+from outside the door. You scared me. Want me to get Dr. Hasan?”
 
 @34623 Takeru · タケル
 # 审校：全局：弯撇号／弯引号

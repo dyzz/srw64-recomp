@@ -80,7 +80,7 @@ and bring the Earth Sphere under my control.”
 ---
 >  暗黒の世界へもどれ、ハマーン・
 >  カーン!! ここから、いなくなれッ!!」
-Go back to the world of darkness, Haman Karn!! Get out of here!!”
+Go back to the world of darkness, Haman Karn!! Disappear from here!!”
 
 @43622 Haman · ハマーン
 > 「カミーユ・ビダンか!?
@@ -121,16 +121,16 @@ Do not imagine every woman will welcome it, Amuro Ray!”
 # 审校：全局：弯撇号／弯引号
 > 「なんだ? ……人の想いが、
 >  人の意思が力となっていくのか!?」
-“What? ...People’s feelings, people’s wills, becoming power?!”
+“What? ...People’s feelings, people’s wills, are turning into power?!”
 
 @43628 Judau · ジュドー
 # 审校：全局：弯撇号／弯引号
 > 「そうだ、あなたにも見えているはずだ。
 >  戦いで無駄死にをした
-“That’s right, you must see it too. The wills of those who died
+“That’s right, you must see it too. The wills of the people who died
 ---
 >  人の意思が!」
-pointlessly in battle!”
+for nothing in battle!”
 
 @43629 Haman · ハマーン
 # 审校：中文误断句
@@ -146,7 +146,7 @@ change so easily? Long before that, humanity will devour the Earth!”
 # 审校：命令语气
 > 「憎しみは憎しみを呼ぶだけだって、
 >  わかれ!」
-“Hatred only breeds more hatred! Understand that much!”
+“Get it through your head: hatred only breeds more hatred!”
 
 @43631 Haman · ハマーン
 > 「憎しみがあってこそ、
@@ -160,14 +160,14 @@ That is how I made my way back to the Earth Sphere!”
 @43632 Judau · ジュドー
 > 「そんなもので地球が救えるか!
 >  憎しみを生むもの
-“Can that save the Earth?! Spit out the blood
+“You think that can save the Earth?! Spit out the blood
 ---
 >  憎しみを育てる血を、吐き出せ!」
-that breeds hatred and nurtures hatred!”
+that breeds hatred and feeds it!”
 
 @43633 Haman · ハマーン
 > 「吐き出すものなど、ないッ!!」
-“There is nothing for me to spit out!!”
+“There is nothing to spit out!!”
 
 @43634 Haman · ハマーン
 # 审校：全局：弯撇号／弯引号
@@ -178,10 +178,10 @@ that breeds hatred and nurtures hatred!”
 @43635 Judau · ジュドー
 > 「ハマーン……その力のすべてを
 >  いい方向に使えば
-“Haman... If you had used all that power for good,
+“Haman... if you’d used all that power for good,
 ---
 >  地球だって救えたかもしれないのに!」
-you might have been able to save the Earth!”
+you might even have saved the Earth!”
 
 @43636 Haman · ハマーン
 # 审校：中文“说明……就是证据”重复；英文 existence called
@@ -206,11 +206,11 @@ chained to the Earth.”
 # 审校：全局：弯撇号／弯引号
 > 「そうさ、賢しいお前らのおかげで、
 >  人類が負わされた
-“Exactly. Thanks to you clever ones, I couldn’t
+“That’s right. Thanks to you clever lot, I never got to
 ---
 >  地球の呪縛を、断ち切って
 >  やることができなかったよ……」
-break the curse of Earth that humanity was made to bear...”
+sever the curse of Earth that humanity has been made to bear...”
 
 @43639 Judau · ジュドー
 > 「ハマーン!?」
@@ -219,12 +219,12 @@ break the curse of Earth that humanity was made to bear...”
 @43640 Haman · ハマーン
 # 审校：なぜ私と
 > (シャア……なぜ私と……)
-(Char... why not me...)
+(Char... why couldn’t you and I...)
 
 @43641 Haman · ハマーン
 # 审校：なぜ私と
 > 「くっ……シャア……なぜ私と……」
-“Ngh... Char... why not... me...”
+“Ngh... Char... why couldn’t you and I...”
 
 @43642 Gato · ガトー
 > 「ハマーン殿!? くっ……だが、もはや
@@ -277,7 +277,7 @@ I don’t think I can do anything for a while.”
 @43650 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
 > 「そうだな……月へでも向かうか」
-“True... Maybe we’ll head for the Moon.”
+“True... Maybe we’ll head for the moon.”
 
 @43651 Beauty · ビューティ
 # 审校：全局：弯撇号／弯引号
@@ -311,7 +311,7 @@ Rest is what you need most now.”
 # 审校：全局：弯撇号／弯引号
 > 「よし、月のフォン・ブラウンへ向かおう
 >  みんな、悪いがもうしばらくは
-“All right, we’ll head for Von Braun on the Moon. Sorry, everyone, but hang in there
+“All right, we’ll head for Von Braun on the moon. Sorry, everyone, but hang in there
 ---
 >  我慢してくれ」
 a little longer.”
@@ -364,15 +364,15 @@ relax like this.”
 # 审校：全局：弯撇号／弯引号
 > 「本当にそうね……命令を受けて
 >  {HeroMech}と合流してから
-“That’s so true... Ever since we got our orders and rendezvoused with the {HeroMech},
+“It really has... Ever since we got our orders and joined up with the {HeroMech},
 ---
 >  ずっと戦い続けて……」
-we’ve done nothing but fight...”
+we’ve been fighting nonstop...”
 
 @43663 Seabook · シーブック
 # 审校：全局：弯撇号／弯引号
 > 「それも、もうすぐ終わりさ」
-“And that’ll be over soon too.”
+“And that’ll all be over soon.”
 
 @43664 Cecily · セシリー
 > 「……コロニーのみんなは、元気かな」
@@ -520,7 +520,7 @@ that’s a rather short break.”
 # 审校：英文 In the Earth 直译；“余裕”
 > 「待ちなさい。まだしばらくは
 >  余裕がある
-“Wait. We still have some time to spare.
+“Wait. We still have some time.
 ---
 >  彼らにはもうしばらく
 >  休んでいてもらおう
@@ -528,17 +528,17 @@ Let them rest a while longer.
 ---
 >  今の地球には、彼ら以外に
 >  対応できる者はおらんだろう」
-As things stand, there’s no one on Earth but them who can handle this.”
+Right now, no one on Earth but them can handle this.”
 
 @43686 Dr. Hazuki · 葉月博士
 # 审校：全局：弯撇号／弯引号
 > 「ええ。我々はその間に
 >  観測データの収集と分析に
-“Yes. In the meantime, let’s get started on collecting and analyzing the observation data.
+“Yes. In the meantime, let’s begin collecting and analyzing the observation data.
 ---
 >  とりかかりましょう。奴らがどこから
 >  くるのか特定しなければなりません」
-We have to pinpoint where they’re coming from.”
+We must pinpoint where they’re coming from.”
 
 @43687 Dr. Saotome · 早乙女博士
 > 「ふむ、それと可能なら、

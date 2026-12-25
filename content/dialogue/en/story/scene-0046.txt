@@ -946,7 +946,7 @@ because we joined OZ, though...”
 # 审校：全局：弯撇号／弯引号
 > 「いえ、別に。そういえば、ここしばらく
 >  レラの姿を見かけないようですが」
-“Nothing, really. Come to think of it, I haven’t seen Lera around for a while.”
+“No, it’s nothing. Come to think of it, I haven’t seen Lera around for a while.”
 
 @31912 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
@@ -1370,7 +1370,7 @@ can’t escape the ills of being a large organization. Regrettable, but true.”
 # 审校：全局：弯撇号／弯引号
 > 「頼む。それと補充の人員を
 >  派遣した。到着しだい、最初の
-“I’m counting on you. Also, I’ve dispatched replacement personnel. Once they arrive,
+“I’m counting on you. Also, I’ve dispatched additional personnel. Once they arrive,
 ---
 >  任務に取りかかってもらいたい」
 I’d like you to begin your first mission.”
@@ -1397,7 +1397,7 @@ shall we?”
 # 审校：精读：引号、去破折号
 > 「“兜甲児と仲間たち”っての
 >  イカスだろ」
-“‘Koji Kabuto and Friends.’ Pretty cool, huh?”
+“‘Koji Kabuto and Friends.’ Pretty groovy, huh?”
 
 @31975 Sayaka · さやか
 > 「……優美さのかけらもない名前ね」
@@ -1407,7 +1407,7 @@ shall we?”
 # 审校：精读：引号
 > 「いまどき“イカス”はないでしょ、
 >  甲児」
-“Nobody says ‘cool’ these days, Koji.”
+“Nobody says ‘groovy’ these days, Koji.”
 
 @31977 Koji · 甲児
 > 「な……」
@@ -1524,29 +1524,29 @@ for now.”
 
 @31998 Beltorchika · ベルトーチカ
 > 「マーチウィンド……三月の風?」
-“March Wind... The wind of March?”
+“March Wind... the wind of March?”
 
 @31999 Roux · ルー
 > 「音は悪くないと思うんですけど……」
-“I think it sounds pretty good, but...”
+“It doesn’t sound bad, I suppose...”
 
 @32000 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
 > 「意味もちゃんとあるさ
-“It has a proper meaning, too.
+“It means something, too.
 ---
 >  『三月の風、四月の雨
 >  五月の花を咲かせるために』
-‘March wind, April rain, to make the flowers of May bloom.’
+‘March winds and April rains, to make the flowers of May bloom.’
 ---
 >  むかし聞いたことのある詩でね。
 >  その詩のタイトルなんだよ」
-It’s a poem I heard long ago, and that’s its title.”
+It’s the title of a poem I heard a long time ago.”
 
 @32001 Jun · ジュン
 > 「マーチウィンド……
 >  花を咲かせるための風、かぁ」
-“March Wind... A wind to make flowers bloom, huh.”
+“March Wind... a wind to make flowers bloom, huh.”
 
 @32002 Simone · シモーヌ
 # 审校：全局：弯撇号／弯引号
@@ -1565,13 +1565,13 @@ It’s a poem I heard long ago, and that’s its title.”
 # 审校：全局：弯撇号／弯引号
 > 「マーチウィンドか……いいんじゃないか。
 >  俺はそれでかまわないよ」
-“March Wind, huh... Sounds good to me. I’m fine with that.”
+“March Wind, huh... Sounds good. I’m fine with that.”
 
 @32005 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
 > 「マーチウィンドか……
 >  私は別にそれでかまわないと思うぞ」
-“March Wind, huh... I don’t mind that at all.”
+“March Wind, huh... I have no objection.”
 
 @32006 Brad · ブラッド（按段落 3DD3）
 # 审校：全局：弯撇号／弯引号
@@ -1589,7 +1589,7 @@ It’s a poem I heard long ago, and that’s its title.”
 # 审校：全局：弯撇号／弯引号
 > 「マーチウィンドか……
 >  うーんなんか、あわない気がするな」
-“March Wind, huh... Hmm, somehow it just doesn’t feel right to me.”
+“March Wind, huh... Hmm, I don’t know, it just doesn’t feel right to me.”
 
 @32009 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
@@ -1616,30 +1616,30 @@ It’s a poem I heard long ago, and that’s its title.”
 # 审校：全局：弯撇号／弯引号
 > 「そうですね……{HeroMech}なんて
 >  どうですか?」
-“Let’s see... How about {HeroMech}?”
+“Well... how about {HeroMech}?”
 
 @32014 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
 > 「そうだな……{HeroMech}と
 >  いうのはどうです?」
-“Let’s see... How about {HeroMech}?”
+“Let’s see... how about {HeroMech}?”
 
 @32015 Brad · ブラッド（按段落 3DD3）
 # 审校：全局：弯撇号／弯引号
 > 「うーんそうだなぁ……{HeroMech}
 >  ってのはどうだ? いい感じだろ」
-“Hmm, let’s see... How about {HeroMech}? Sounds pretty good, right?”
+“Hmm, let’s see... how about {HeroMech}? Sounds good, right?”
 
 @32016 Manami · マナミ（按段落 3DD4）
 # 审校：全局：弯撇号／弯引号
 > 「そうねぇ……{HeroMech}と
 >  いうのはどうかしら?」
-“Let’s see... How about {HeroMech}?”
+“Let me see... how about {HeroMech}?”
 
 @32017 Lawrence · ローレンス
 # 审校：As expected of
 > 「さすがお嬢様、よい名前です」
-“Well chosen, my lady. A fine name indeed.”
+“Splendid, my lady. A fine name indeed.”
 
 @32018 Shinobu · 忍
 # 审校：全局：弯撇号／弯引号
@@ -1988,7 +1988,7 @@ worth the trouble.”
 # 审校：精读：去破折号
 > 「{PartnerName}!? ばかな、なぜお前が
 >  そんな連中と一緒に!?」
-“{PartnerName}?! No way, why are you with scum like them?!”
+“{PartnerName}?! Impossible, why are you with the likes of them?!”
 
 @32071 Kurtz · カーツ（按段落 3DD3）
 # 审校：全局：弯撇号／弯引号
@@ -2361,15 +2361,15 @@ is OZ.”
 # 检查提示：未用必用译名：ジャミトフ→Jamitov
 > 「私も多少は状況を確認させて
 >  いただきました。OZ総帥の
-“I took the liberty of looking into the situation somewhat. And I judged that it is to you, Your Excellency,
+“I took the liberty of assessing the situation myself. Rather than OZ’s supreme commander
 ---
 >  トレーズ・クシュリナーダよりも、ローム
 >  フェラ財団のジャミトフ閣下にこそ
-of the Romefeller Foundation, rather than to OZ’s commander Treize Khushrenada,
+Treize Khushrenada, I judged it was Your Excellency Jamitov of the Romefeller Foundation
 ---
 >  忠誠を誓うべきだと、判断した
 >  のです」
-that my loyalty is owed.”
+to whom I should swear my loyalty.”
 
 @32131 Jamitov · ジャミトフ
 # 审校：全局：弯撇号／弯引号
@@ -2381,14 +2381,14 @@ that my loyalty is owed.”
 # 审校：精读：去破折号
 > 「しかし私の力を有用と思われた
 >  からこそ、お会いしていただけたものと
-“Yet I take it you agreed to see me precisely because you consider my abilities useful.
+“But I take it you agreed to see me precisely because
 ---
 >  理解しております」
-Or so I understand.”
+you found my abilities useful.”
 
 @32133 Jamitov · ジャミトフ
 > 「ふむ……それで?」
-“Hmm... and so?”
+“Hmm... go on.”
 
 @32134 Scirocco · シロッコ
 > 「閣下と財団に対しての忠誠を
@@ -2402,7 +2402,7 @@ Please accept this written oath.”
 @32135 Jamitov · ジャミトフ
 # 审校：「血判」指按血手印的誓约，初稿“blood seal”不够自然，改为“blood oath”更符合语境。
 > 「……血判か」
-“...Signed in blood.”
+“...A blood seal?”
 
 @32136 Scirocco · シロッコ
 # 审校：初稿“carry no credibility”可接受，但“lack credibility”更简洁自然。
@@ -2606,7 +2606,7 @@ in one go.”
 # 审校：全局：弯撇号／弯引号
 > 「ま、そうでなくっちゃ、あたしたちが
 >  OZに入った意味もないものね
-“Well, it had better be, or there’d be no point in us joining OZ.
+“Well, we’d better, or there’d be no point in us joining OZ.
 ---
 >  忙しくなるわよ」
 We’re going to be busy.”
@@ -2630,7 +2630,7 @@ We’re going to be busy.”
 # 审校：全局：弯撇号／弯引号
 > 「いや、1度OZからレジスタンスになった
 >  経緯のある君は、いろいろと
-“Well, it’s just... since you once left OZ for the resistance, I imagine things
+“Well, it’s just... since you once left OZ for the Resistance, I imagine things
 ---
 >  大変だと思うが……」
 aren’t easy for you...”

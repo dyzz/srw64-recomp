@@ -3,7 +3,7 @@
 @28728 Pagan · パーガン
 > 「……幸いにも市民に
 >  死傷者は出ませんでした
-“...Fortunately, there were no civilian casualties.
+“...Fortunately, no civilian lives were lost.
 ---
 >  ただ、ケガ人が十数名と、
 >  家屋を破壊された者がかなり……
@@ -140,11 +140,11 @@ to come to terms with it all... Or so it seems to me.”
 # 审校：全局：弯撇号／弯引号
 > 「諸君、いよいよ我々が
 >  地球圏を正しく導いていく
-“Gentlemen, the time has come at last for us to lead the Earth Sphere
+“Gentlemen, the time has finally come for us to set the Earth Sphere
 ---
 >  時代が来た。支配すべき
 >  階級である我々は、OZの
-down the proper path. We, the class meant to rule, shall dispatch OZ’s
+on its proper course. We, the class meant to rule, shall dispatch OZ’s
 ---
 >  強化された戦力を地上、
 >  そしてコロニーへ派遣することにより
@@ -152,21 +152,21 @@ strengthened forces to the surface and to the colonies,
 ---
 >  どれほど強大な力を持っているかを
 >  見せつけることで、世界に秩序を
-showing the world just how mighty we are, and thereby
+showing the world just how mighty we are, and thereby granting it order.
 ---
 >  与えるのである。そして、古き良き
 >  伝統と格式の時代を
-giving it order. And so, let us welcome once more an age of
+And so, gentlemen, let us welcome back an age of time-honored
 ---
 >  再び迎え、世界を統治しよう
 >  ではないか、諸君」
-fine old tradition and dignity, and rule the world, gentlemen.”
+tradition and dignity, and rule the world!”
 
 @28745 Jamitov · ジャミトフ
 # 审校：贾米托夫是政客，对特列斯说话应更正式，将 I'll 改为 I will。
 > 「名演説だな、デルマイユ公。
 >  トレーズ、これからもOZを頼むぞ」
-“A fine speech, Duke Dermail. Treize, I trust you will keep OZ in good order.”
+“A fine speech, Duke Dermail. Treize, I trust you will continue to lead OZ well.”
 
 @28746 Treize · トレーズ
 > 「デルマイユ公、ジャミトフ閣下、
@@ -183,15 +183,15 @@ the path the Romefeller Foundation is taking.”
 @28748 Treize · トレーズ
 > 「古き良き伝統とは、人間の
 >  奥深い感情が築き上げた
-“Fine old tradition is the history of compassion built by
+“Time-honored tradition is a history of compassion, built up by
 ---
 >  いたわりの歴史。私は、戦うことが
 >  時に美しいことと考えるとともに
-the profound emotions of humankind. While I believe that fighting can at times be beautiful,
+the deepest of human emotions. While I believe that fighting can at times be beautiful,
 ---
 >  命が尊いことを訴えて、失われゆく
 >  魂に哀悼の意を表したい」
-I also wish to speak of the preciousness of life and mourn the souls that are being lost.”
+I also wish to speak of how precious life is, and to mourn the souls that are being lost.”
 
 @28749 Jamitov · ジャミトフ
 > 「トレーズ……
@@ -217,7 +217,7 @@ not become a shame to later generations? Even now, in this world, there are
 ---
 >  私の理想を越えて、未来を
 >  見続ける戦士たちがおります
-warriors who surpass my ideals and keep watching the future.
+warriors who look beyond my ideals, their eyes ever on the future.
 ---
 >  かつての帝国の支配の時代、
 >  そして今ロームフェラが
@@ -235,7 +235,7 @@ they still hold fast to the will to fight for their ideals.”
 # 审校：英文第三页直译生硬
 > 「美しく思われた人々の感情は
 >  常に悲しく、重んじた伝統も
-“The emotions of those once thought beautiful are always sorrowful, and the traditions they honored
+“The human emotions once thought beautiful are always sorrowful, and the traditions once honored
 ---
 >  いずれは弱者たちの叫びの中へ
 >  消え失せる。戦いにおける勝者は
@@ -620,18 +620,18 @@ and what do you believe in?!”
 @28802 Ark · アーク（按段落 3DD1）
 > 「俺は……誰かが無意味に死んで
 >  いくのが嫌なだけだ!!」
-“I... I just hate seeing people die for nothing!!”
+“I just... I just hate seeing people die for nothing!!”
 
 @28803 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
 > 「こりずに、またやられに来たのか」
-“Haven’t learned your lesson? Back for another beating?”
+“Back for another beating? You never learn.”
 
 @28804 Rish · リッシュ（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
 > 「おいおい、そいつは結果論だ。
 >  俺は、お前に出会ったのは
-“Hey now, that’s only how it turned out. I seriously think meeting you
+“Hey now, that’s just how things turned out. I seriously think meeting you
 ---
 >  運命だったってマジで思ってんだぜ?」
 was fate, y’know?”
@@ -655,34 +655,34 @@ was fate, y’know?”
 # 审校：全局：弯撇号／弯引号
 > 「ちっ、あいかわらず冷てぇなぁ
 >  {HeroNick}。どうして俺のいうこと
-“Tch, cold as ever, {HeroNick}. Why can’t you
+“Tch, cold as ever, {HeroNick}. Why won’t you ever
 ---
 >  わかってくれないのかね」
-get what I’m telling you?”
+get what I’m saying?”
 
 @28808 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
 > 「馬鹿か貴様は。敵のいうことなど
 >  なぜ聞かねばならん! 敵ならば倒す
-“Are you an idiot? Why would I listen to an enemy? Enemies get defeated.
+“Are you a fool? Why should I listen to anything an enemy says?! If you’re the enemy, I destroy you...
 ---
 >  それだけだ!」
-That’s all there is to it!”
+that’s all there is to it!”
 
 @28809 Rish · リッシュ（按段落 3DD2）
 # 审校：去掉 can't be helped
 > 「ま、そりゃそうだ。しかたがねぇか」
-“Well, I guess so. Nothing for it, then.”
+“Well, fair enough. Guess that’s that.”
 
 @28810 Selain · セレイン（按段落 3DD2）
 # 审校：もの好き 不是“好事之徒”；英文 glutton for punishment 偏义
 > 「フン、貴様もあいかわらず、もの好き
 >  な奴だな。そんなふざけたことばかり
-“Hmph, still the oddball, I see. Always fooling around like that,
+“Hmph, you’re as odd as ever. Fooling around like that
 ---
 >  しているから、いつも負けて帰るハメに
 >  なる」
-that’s why you keep going home beaten.”
+is exactly why you always end up crawling home beaten.”
 
 @28811 Rish · リッシュ（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
@@ -698,7 +698,7 @@ that’s why you keep going home beaten.”
 @28813 Rish · リッシュ（按段落 3DD2）
 # 审校：去掉 can't be helped
 > 「おっと、そうくるかよ。ま、しゃーねぇわな」
-“Whoa, so that’s how it’s gonna be. Well, fine by me.”
+“Whoa, so that’s how it’s gonna be. Well, guess I’ve got no choice.”
 
 @28814 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号

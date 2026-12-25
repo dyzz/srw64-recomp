@@ -55,10 +55,10 @@ enemy territory?!”
 @22842 Kamille · カミーユ
 > 「ジャブロー? 確かあそこは敵の
 >  警戒エリアの
-“Jaburo? But if I remember right, that’s right in the middle of
+“Jaburo? But isn’t that right in the middle of
 ---
 >  真っ只中だったはずじゃあ……」
-enemy territory...”
+enemy territory...?”
 
 @22843 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
@@ -172,7 +172,7 @@ and I was getting sick of it. Once in a while we’ve gotta take the fight to th
 @22857 Ark · アーク（按段落 3DD1）
 > 「でも、勝算はあるんでしょう?
 >  それがなければ、いくらなんでも
-“But you do have a chance of winning, right? Without one,
+“But there is a chance of winning, right? Without one,
 ---
 >  自殺と同じですよ」
 this would be no better than suicide.”
@@ -184,7 +184,7 @@ this would be no better than suicide.”
 @22859 Selain · セレイン（按段落 3DD2）
 > 「艦長たちには多少は勝算が
 >  あってのことだとみましたが」
-“I take it you and the Captain see at least some chance of winning.”
+“I take it you wouldn’t do this without at least some chance of winning, Captain.”
 
 @22860 Bright · ブライト
 > 「するどいな、{HeroNick}」
@@ -524,7 +524,7 @@ fell to an Earthling’s treachery.”
 “That’s right. We don’t need them. They’re just Earthlings in the end. We should
 ---
 >  解体してしまえばいいのだ」
-dismantle them at once.”
+disband them at once.”
 
 @22907 Luna · ルーナ
 # 审校：全局：弯撇号／弯引号
@@ -681,7 +681,7 @@ we must eliminate the aliens and the humans alike.”
 # 审校：全局：弯撇号／弯引号
 > 「だってそうだろう? いままで必死に
 >  戦ってきたけど、レジスタンスは
-“I mean, come on. We’ve been fighting like crazy all this time, but the resistance is
+“I mean, come on. We’ve been fighting like crazy all this time, but the Resistance is
 ---
 >  もうボロボロだ。でも帝国の支配は
 >  かわってない。こんな戦いを続けていて
@@ -855,11 +855,11 @@ It no longer exists as a nation now.”
 # 检查提示：未用必用译名：聖女隊→Saints
 > 「なんでもピースクラフト王の娘だった
 >  とかで、その完全平和主義を
-“Apparently she was the daughter of the Peacecraft king, and she’s trying to
+“Apparently she’s actually the Peacecraft king’s daughter, and she’s trying to
 ---
 >  広めようとしてるらしいぜ。例の
 >  クスコの聖女隊とかと一緒にさ」
-spread that complete pacifism of hers. Along with those Saints of Cusco or whatever.”
+spread that complete pacifism of his. Along with those Saints of Cusco or whatever.”
 
 @22955 Eiji · エイジ
 > 「姉さんが……」
@@ -967,7 +967,7 @@ keep fighting this war. Even if it’s... a battle with no end in sight.”
 ---
 >  俺たちの、この地球の未来をな。
 >  だが、それは俺たちに戦う力を
-Believe in the future of this Earth. But that belief
+Believe in our future, and the future of this Earth. But that belief
 ---
 >  与えてくれる」
 gives us the strength to fight.”
@@ -984,7 +984,7 @@ gives us the strength to fight.”
 @22974 Tetsuya · 鉄也
 # 审校：全局：弯撇号／弯引号
 > 「甲児、いわれてるぞ」
-“Koji, that’s you she’s talking about.”
+“Koji, she’s talking about you.”
 
 @22975 Koji · 甲児
 > 「なにぃッ!」
@@ -1043,7 +1043,7 @@ Mr. Darlian’s daughter, I think...”
 @22985 Brad · ブラッド（按段落 3DD3）
 # 审校：全局：弯撇号／弯引号
 > 「……何だ、そのサンクダムってのは」
-“...What’s this Sanc Kingdom, anyway?”
+“...What’s this ‘Sancdom’ thing, anyway?”
 
 @22986 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
@@ -1077,11 +1077,11 @@ the Federation intervened militarily. It no longer exists as a nation now.”
 # 检查提示：未用必用译名：聖女隊→Saints
 > 「なんでもピースクラフト王の娘だった
 >  とかで、その完全平和主義を
-“Apparently she was the daughter of the Peacecraft king, and she’s trying to
+“Apparently she’s actually the Peacecraft king’s daughter, and she’s trying to
 ---
 >  広めようとしてるらしいぜ。例の
 >  クスコの聖女隊とかと一緒にさ」
-spread that complete pacifism of hers. Along with those Saints of Cusco or whatever.”
+spread that complete pacifism of his. Along with those Saints of Cusco or whatever.”
 
 @22990 Eiji · エイジ
 > 「姉さんが……」
@@ -1104,7 +1104,7 @@ Just the sort of thing a woman would think up.”
 @22993 Simone · シモーヌ
 # 审校：全局：弯撇号／弯引号
 > 「そうねぇ、説明してほしいものだわ」
-“Yes, I’d like to hear that explained.”
+“Yes, I’d like to hear an explanation for that.”
 
 @22994 Wufei · 五飛
 > 「なっ……」
@@ -1168,11 +1168,11 @@ and take Earth back for ourselves.”
 # 审校：全局：弯撇号／弯引号
 > 「君のいいたいことは、わかるつもりだ。
 >  しかしいまの俺たちには、この戦いを
-“I think I understand what you’re trying to say. But right now, we have no choice
+“I think I understand what you’re trying to say. But right now, we have no choice but to
 ---
 >  続ける以外に選択肢はない。
 >  たとえそれが……先のみえない戦いでも」
-but to keep fighting this war. Even if it’s... a fight with no end in sight.”
+keep fighting this war. Even if it’s... a battle with no end in sight.”
 
 @23004 Kamille · カミーユ
 > 「アムロさん……」
@@ -1186,7 +1186,7 @@ but to keep fighting this war. Even if it’s... a fight with no end in sight.�
 ---
 >  俺たちの、この地球の未来をな。
 >  だが、それは俺たちに戦う力を
-Believe in the future of this Earth. But that belief
+Believe in our future, and the future of this Earth. But that belief
 ---
 >  与えてくれる」
 gives us the strength to fight.”
@@ -1234,10 +1234,10 @@ have a fine ring to them.”
 @23012 Anna · アンナ
 > 「でも……私も信じたい。想いはきっと
 >  力になるって。本当は……争わずに
-“But... I want to believe too. That feelings can really become strength. If only... there were
+“But... I want to believe too. That feelings really can become strength. If only...
 ---
 >  すむ方法があれば、いいんだけど……」
-a way to settle things without fighting...”
+there were a way to settle things without fighting...”
 
 @23013 Duo · デュオ
 > 「争わずにっていえばリリーナ・ドーリアン
@@ -1315,7 +1315,7 @@ was behind it.”
 # 审校：全局：弯撇号／弯引号
 > 「はい。そのために先代は財団
 >  幹部から、うとまれておりました」
-“Yes. And for that, the previous head was shunned by the Foundation’s executives.”
+“Yes. And for that, the late master was shunned by the Foundation’s executives.”
 
 @23025 Simone · シモーヌ
 # 审校：全局：弯撇号／弯引号
@@ -1331,11 +1331,11 @@ Just the sort of thing they’d do.”
 # 检查提示：未用必用译名：聖女隊→Saints
 > 「で、リリーナ嬢がなんでも
 >  ピースクラフト王の娘だったとかで
-“And apparently Miss Relena was the daughter of the Peacecraft king, and she’s
+“And apparently Miss Relena is actually the Peacecraft king’s daughter, and she’s
 ---
 >  その完全平和主義を広めよう
 >  としてるらしいぜ
-trying to spread that complete pacifism of hers.
+trying to spread that complete pacifism of his.
 ---
 >  例の、クスコの聖女隊とかと
 >  一緒にさ」
@@ -1380,13 +1380,13 @@ would think up.’”
 
 @23033 Wufei · 五飛
 > 「なっ……」
-“What...”
+“Wha...”
 
 @23034 Trowa · トロワ
 # 审校：全局：弯撇号／弯引号
 > 「五飛、この部隊には女も多い。
 >  言葉には気をつけた方がいい」
-“Wufei, there are a lot of women in this unit too. You’d better watch what you say.”
+“Wufei, there are plenty of women in this unit. You’d best watch your words.”
 
 @23035 Sara · 沙羅
 # 审校：全局：弯撇号／弯引号
@@ -1509,7 +1509,7 @@ failure would affect not only the Romefeller Foundation, but the fate of the Ear
 # 审校：“caught the movements”不地道
 > 「例のレジスタンスたちの動きをキャッチ
 >  しました」
-“We’ve detected movement from those resistance fighters.”
+“We’ve detected movement from those Resistance fighters.”
 
 @23052 Treize · トレーズ
 # 审校：全局：弯撇号／弯引号
@@ -1562,7 +1562,7 @@ That is precisely what makes them my...”
 # 审校：全局：弯撇号／弯引号
 > 「トレーズ、レジスタンスに干渉している
 >  という報告は受けている。遊びが
-“Treize, I have received reports that you are meddling with the resistance. You seem
+“Treize, I have received reports that you are meddling with the Resistance. You seem
 ---
 >  すぎるようだな。貴公はOZの真の
 >  目的のために行動すればよいのだ」
@@ -2184,7 +2184,7 @@ It’s as if... I’m seeing my old self in a mirror.)
 @23148 Selain · セレイン（按段落 3DD2）
 # 审校：“I was interrupting, then”生硬
 > 「そうか……邪魔をしたな」
-“I see... sorry to intrude.”
+“I see... Sorry to bother you.”
 
 @23149 Lera · レラ
 > 「フン」
@@ -2393,7 +2393,7 @@ Find them! Don’t let them escape alive!”
 @23184 Quattro · クワトロ
 # 审校：全局：弯撇号／弯引号
 > 「やってくれたようだな。よし、いくぞ」
-“Looks like they pulled it off. All right, let’s go.”
+“Looks like he pulled it off. All right, let’s go.”
 
 @23185 Gildrome · ギルドローム
 # 审校：全局：弯撇号／弯引号
@@ -2464,7 +2464,7 @@ go down so easily! Now, behold your nightmare!!”
 # 审校：全局：弯撇号／弯引号
 > 「どうした!? なにが起こったんだ!?
 >  くっ……力が入らん」
-“What’s going on?! What happened?! Ngh... I feel so weak.”
+“What’s going on?! What happened?! Ngh... My strength’s draining away.”
 
 @23196 Ginrei · 銀鈴
 # 审校：全局：弯撇号／弯引号
@@ -2546,7 +2546,7 @@ Musy, I’m counting on you.”
 @23211 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
 > 「……終わったか」
-“...It’s over.”
+“...Is it over?”
 
 @23212 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
@@ -2663,11 +2663,11 @@ with bitterness in their hearts because of you?”
 ---
 >  俺たちが、そういう汚れ仕事を
 >  ひき受けてきたからこそ、この程度で
-it’s a fact that it only went this far because we took on
+it’s a fact that us taking on the dirty work
 ---
 >  すんだんだってのは事実だぜ。
 >  でなけりゃ死人の数はこんなもんじゃ
-the dirty work. Otherwise, the body count would’ve been
+is what kept things from getting any worse. Otherwise, the body count would’ve been
 ---
 >  なかったろうさ」
 way higher than this.”
@@ -3119,11 +3119,11 @@ liberate the Earth Sphere from the Muge Zorbados Empire’s rule.”
 ---
 >  時代は不幸なしには越えることは
 >  できないのか、幸せは犠牲なしには
-can an era never be crossed without misfortune, can happiness never be
+‘Can an era never be crossed without misfortune? Can happiness never be
 ---
 >  得ることはできないのかって。その答え
 >  僕には、まだわかりません。わかりません
-gained without sacrifice? I still don’t know the answer. I don’t know,
+gained without sacrifice?’ I still don’t know the answer. I don’t know,
 ---
 >  けど、OZのやってきたことは、やっぱり
 >  間違ってると思います!」
@@ -3172,7 +3172,7 @@ happen to us now?”
 @23286 Quattro · クワトロ
 > (トレーズ……クシュリナーダと……
 >  レディ・アンか)
-(Treize... Khushrenada... and Lady Une, huh)
+(Treize... Khushrenada... and Lady Une, huh.)
 
 @23287 Treize · トレーズ
 > 「会見の申し入れをこころよく
@@ -3406,10 +3406,10 @@ Only with power does it become reality.”
 ---
 >  未来のために必死で戦ってきた
 >  のだ。その意思、その姿勢は
-future of the Earth. That will, that stance of theirs,
+future of the Earth. Their will, and the way they carry themselves,
 ---
 >  賞賛するべきものだ」
-is something to be praised.”
+are worthy of praise.”
 
 @23312 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
@@ -3568,10 +3568,10 @@ everything... If we Earthlings can seek peace without fighting each other,
 ---
 >  ことができるのなら、OZに入ります。
 >  それに、トレーズさんは信じられると……
-I will join OZ. Besides, I believe Mr. Treize can be trusted...
+I will join OZ. And Mr. Treize is someone we can trust...
 ---
 >  思うから」
-I think.”
+I believe that.”
 
 @23333 Eiji · エイジ
 # 审校：全局：弯撇号／弯引号
@@ -3783,7 +3783,7 @@ stop fighting.”
 # 审校：全局：弯撇号／弯引号
 > 「俺は認めん! 俺たちは正しかった
 >  はずだ! 俺は、ひとりでも戦う
-“I won’t accept this! We were supposed to be right! I’ll fight alone if I have to.
+“I won’t accept this! We were in the right! I’ll fight alone if I have to.
 ---
 >  帝国も、トレーズもロームフェラも、
 >  俺が倒す。たとえ、お前たちが
@@ -3942,7 +3942,7 @@ but... that’s how I feel.”
 # 审校：全局：弯撇号／弯引号
 > 「私はOZのやり方は許せない。確か
 >  に連中にまかせれば、帝国は
-“I cannot forgive OZ’s methods. True, if we leave it to them, the Empire
+“I cannot condone OZ’s methods. True, if we leave it to them, the Empire
 ---
 >  排除できるかもしれない。しかし、
 >  それだけですむとは思えません
@@ -4025,11 +4025,11 @@ nothing more than the Empire and OZ trading places.”
 @23393 Ciela · シーラ
 > 「かまいません、艦長。ドレイクもいまだ
 >  地上にある以上、我らは戦いを
-“That is fine, Captain. As long as Drake remains on the surface, we cannot
+“We have no objection, Captain. As long as Drake remains on the surface, we cannot
 ---
 >  やめるわけには、まいりません。これまで
 >  通りご協力いたしましょう」
-stop fighting. We will continue to assist you as before.”
+stop fighting. We will continue to cooperate as before.”
 
 @23394 Bright · ブライト
 > 「助かります」
@@ -4045,11 +4045,11 @@ stop fighting. We will continue to assist you as before.”
 # 检查提示：未用必用译名：ウィル・ウィプス→Will-Wips
 > 「悪しきオーラはいまだ、この地上に
 >  渦巻いています。ドレイクの
-“The evil aura still swirls across this earth. As long as Drake’s
+“The evil aura still swirls over this Earth. As long as Drake’s
 ---
 >  ウィル・ウィプスも健在である以上
 >  私たちも戦いをやめるわけには
-Will-Wips remains intact, we too cannot
+Will-Wips stands, we too cannot
 ---
 >  いかないのです」
 stop fighting.”

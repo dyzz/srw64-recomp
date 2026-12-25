@@ -35,7 +35,7 @@
 @6718 Treize · トレーズ
 # 触发：攻击（通用，7/11）
 > 「私の勝ちだ」
-“I win.”
+“The victory is mine.”
 
 @6719 Treize · トレーズ
 # 触发：攻击（通用，8/11）
@@ -82,7 +82,7 @@
 # 审校：機体在战斗语境中译为 machine 更自然，unit 偏军事报告腔。
 > 「む!? 機体の損傷が
 >  大きすぎるか」
-“Hm?! Is the damage to my machine too great?”
+“Hm?! My machine has taken too much damage...”
 
 @6727 Treize · トレーズ
 # 触发：重伤（剩余 HP 不足 30%）（通用，3/4）

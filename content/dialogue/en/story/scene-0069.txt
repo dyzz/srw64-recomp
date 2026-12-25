@@ -9,10 +9,10 @@
 # 审校：全局：弯撇号／弯引号
 > 「カラバの基地よ。知らなかったの?
 >  艦内ミーティングで
-“Karaba Base. Didn’t you know? At the crew meeting,
+“Karaba Base. Didn’t you know?
 ---
 >  ブライト艦長がいってたじゃない」
-Captain Bright told us.”
+Captain Bright told us at the crew meeting.”
 
 @29740 Kenji · ケンジ
 # 审校：全局：弯撇号／弯引号
@@ -54,14 +54,14 @@ Alan got in touch with them, and we’re going there to stock up.”
 # 审校：全局：弯撇号／弯引号
 > 「カラバには、万丈さんがいるんだよな。
 >  梁山泊では
-“Banjo’s at Karaba, right? At Ryozanpaku
+“Banjo’s with Karaba, right? We just missed him
 ---
 >  すれ違いになっちゃったけど、
 >  今度こそダイターン3が
-we just missed him, but this time, the Daitarn 3...
+at Ryozanpaku, but this time maybe
 ---
 >  見られるかもしれないなあ」
-maybe I’ll finally get to see it.”
+I’ll finally get to see the Daitarn 3.”
 
 @29747 Naoto · ナオト
 # 审校：原文两页，初稿每页都加了引号，违反规则2。改为中间页不加引号。
@@ -156,7 +156,7 @@ We owe the Brigadier General that much.”
 # 审校：hasn't it 语法错
 > 「それより、ずいぶんとにぎやかになってる
 >  じゃないか? 初対面の人も
-“Anyway, it’s gotten pretty lively around here, hasn’t it? Plenty of new faces,
+“Anyway, your crew’s gotten pretty lively, hasn’t it? Plenty of new faces,
 ---
 >  大勢いるな。やあ諸君、僕が
 >  カラバの破嵐万丈だ。こっちは
@@ -565,7 +565,7 @@ I’ll have someone take you to your quarters.”
 # 审校：全局：弯撇号／弯引号
 > 「さぁエイジ、レイをニューレイズナーに
 >  移植するぞ。手伝ってくれるよな」
-“All right, Eiji, we’re transferring the Rei into the New Layzner. You’ll help, right?”
+“All right, Eiji, we’re transferring Rei into the New Layzner. You’ll help, right?”
 
 @29816 Eiji · エイジ
 > 「……はい」
@@ -589,7 +589,7 @@ I’ll have someone take you to your quarters.”
 # 审校：全局：弯撇号／弯引号
 > 「誰かいる……どこから侵入した!?
 >  お前は何者だ!」
-“Someone’s here... How did they get in?! Who are you?!”
+“Someone’s here... How did you get in?! Who are you?!”
 
 @29821 ???
 > (ふふふ、さあな。
@@ -624,7 +624,7 @@ I will kill you.)
 @29826 Mika · ミカ
 # 审校：全局：弯撇号／弯引号
 > 「とにかく追うわよ! 急いで!」
-“Whatever, let’s go after him! Hurry!”
+“Never mind that, let’s go after him! Hurry!”
 
 @29827 Akira · アキラ
 # 审校：全局：弯撇号／弯引号
@@ -634,13 +634,13 @@ I will kill you.)
 
 @29828 Takeru · タケル
 > 「どこだ、どこにいる?」
-“Where are you? Where?!”
+“Where are you? Where are you hiding?”
 
 @29829 Baren · バレン
 # 审校：全局：弯撇号／弯引号
 > 「よく来たな、マーズ。よく聞け。
 >  私はお前の父上である
-“So you’ve come, Mars. Listen well. I bring the words
+“So you came, Mars. Listen well. I have come to convey the words
 ---
 >  ズール皇帝のお言葉を
 >  伝えに来た
@@ -648,7 +648,7 @@ of your father, Emperor Zuul.
 ---
 >  陛下はお前の反逆行為に、
 >  たいそうお怒りだ」
-His Majesty is most displeased with your act of rebellion.”
+His Majesty is most displeased with your rebellion.”
 
 @29830 Takeru · タケル
 > 「黙れ!」
@@ -660,7 +660,7 @@ His Majesty is most displeased with your act of rebellion.”
 
 @29832 Takeru · タケル
 > 「当たり前だ! 誰が!」
-“Of course not! Who would?!”
+“Of course not! As if I would!”
 
 @29833 Baren · バレン
 > 「お前を殺しても目的は
@@ -684,12 +684,12 @@ His Majesty is most displeased with your act of rebellion.”
 @29837 Takeru · タケル
 # 审校：拟声词统一（Kuh→Ngh、Uwah→Waah、切→啧）
 > 「うわぁっ!?」
-“Waaaah?!”
+“Waaaah!”
 
 @29838 Baren · バレン
 # 审校：全局：弯撇号／弯引号
 > 「なに!? しまった、ガイヤーか!」
-“What?! Damn, it’s Gaia!”
+“What?! Damn it, it’s Gaia!”
 
 @29839 ???
 # 审校：全局机械：?!/Gaia/Virose/Professor/Banjo
@@ -715,13 +715,13 @@ His Majesty is most displeased with your act of rebellion.”
 # 审校：全局：弯撇号／弯引号
 > 「くっ、ならばガイヤーごと
 >  葬り去ってやる!」
-“Tch, then I’ll destroy you along with Gaia!”
+“Ngh, then I’ll destroy you along with Gaia!”
 
 @29843 Baren · バレン
 # 审校：全局：弯撇号／弯引号
 > 「な……なんだこいつは?
 >  こんなものはデータにないぞ!?」
-“W-What is this thing? This isn’t in the data!”
+“W-What is this thing? There’s nothing like this in the data!”
 
 @29844 ???
 # 审校：全局机械：?!/Gaia/Virose/Professor/Banjo
@@ -751,7 +751,7 @@ You may call their combined form Godmars.)
 # 审校：全局：弯撇号／弯引号
 > 「しょせんはみかけ倒しにすぎない。
 >  一気にケリをつけてやる」
-“It’s all for show. I’ll finish this in one go.”
+“All show and nothing more. I’ll finish this in one go.”
 
 @29849 Baren · バレン
 > 「きゃあああぁぁーっ!!」
@@ -769,7 +769,7 @@ You may call their combined form Godmars.)
 # 审校：全局：弯撇号／弯引号
 > 「な、なんだよあれは!
 >  見たこともないロボットだぜ!?」
-“W-What was that?! I’ve never seen a robot like that!”
+“W-What is that thing?! I’ve never seen a robot like that!”
 
 @29853 Bright · ブライト
 > 「なんだと? そこのロボット、
@@ -777,7 +777,7 @@ You may call their combined form Godmars.)
 “What? You there, robot, can you hear me? Identify yourself,
 ---
 >  さもなくば攻撃する!」
-or I will attack!”
+or we will open fire!”
 
 @29854 Takeru · タケル
 # 检查提示：未用必用译名：ブライト艦→Bright's ship
@@ -787,7 +787,7 @@ or I will attack!”
 @29855 Mika · ミカ
 # 审校：全局：弯撇号／弯引号
 > 「あの声、タケルだわ!」
-“That voice... it’s Takeru!”
+“That voice, it’s Takeru!”
 
 @29856 Kenji · ケンジ
 > 「タケルだと? タケル、なんだって
@@ -886,7 +886,7 @@ Either you obey us or you don’t, simple as that!”
 # 审校：全局：弯撇号／弯引号
 > 「こいつで最後にするぜ。だからよ、
 >  最後に一つ聞いてくれないか」
-“This’ll be the last time. So hey, mind if I ask you one last thing?”
+“This is the last time. So, uh, mind hearing me out on one last thing?”
 
 @29872 Selain · セレイン（按段落 3DD2）
 > 「何が言いたい」
@@ -896,15 +896,15 @@ Either you obey us or you don’t, simple as that!”
 # 审校：全局：弯撇号／弯引号
 > 「何度も言うが、俺がお前に
 >  惚れてるってのは、こりゃマジだぜ
-“I’ve said it before, but me fallin’ for you, that’s the real deal.
+“I’ve said it before, but I’m dead serious about being crazy for you.
 ---
 >  俺もこれまでかなり
 >  好きに生きてきたがよ
-I’ve pretty much lived however I pleased up till now,
+I’ve pretty much lived however I liked up till now,
 ---
 >  おかげでずいぶん妙なことに
 >  なってきちまった。俺としたことがな」
-and look where it’s got me. Things’ve gotten real weird. Never thought it’d happen to me.”
+and look where it’s got me. Things have gotten real weird. Me, of all people.”
 
 @29874 Selain · セレイン（按段落 3DD2）
 > 「……それで?」
@@ -936,7 +936,7 @@ I was a guy who was crazy about you.”
 @29878 Aisha · アイシャ（按段落 3DD4）
 # 审校：アイシャ是贵族女性，译文应更正式，用“I have arrived”而非“I made it”。
 > 「どうやら間に合ったようですわね」
-“It seems I have arrived in time.”
+“It seems I have made it in time.”
 
 @29879 Manami · マナミ（按段落 3DD4）
 # 审校：全局机械：?!/Gaia/Virose/Professor/Banjo
@@ -948,19 +948,19 @@ I was a guy who was crazy about you.”
 # 审校：アイシャ的贵族口吻要求正式、不用缩写，将“don't”“It's”“I've”改为完整形式。
 > 「誤解しないでいただきたいわ。
 >  わたくしとて、何も私怨のみで
-“Please do not misunderstand. It is not as though I have been fighting out of
+“Do not misunderstand me. I have not been fighting out of
 ---
 >  戦ってきたわけではありません。
 >  OZがロームフェラ派とトレーズ派に
-mere personal spite. Now that OZ has split into the Romefeller faction and
+personal spite alone. Now that OZ has split into the Romefeller faction and the
 ---
 >  分かれた以上、わたくしの
 >  とるべき道は決まっています」
-the Treize faction, the path I must take is decided.”
+Treize faction, my path is clear.”
 
 @29881 Manami · マナミ（按段落 3DD4）
 > 「でも……叔父様と叔母様は……」
-“But... Uncle and Aunt...”
+“But... my uncle and aunt...”
 
 @29882 Aisha · アイシャ（按段落 3DD4）
 > 「お父様もお母様も、
@@ -971,21 +971,21 @@ the Treize faction, the path I must take is decided.”
 # 审校：全局：弯撇号／弯引号
 > 「{PartnerName}……
 >  じゃあ、あたしたちと来てくれるのね!?」
-“{PartnerName}... so you’ll come with us, then?!”
+“{PartnerName}... then you’ll come with us?!”
 
 @29884 Aisha · アイシャ（按段落 3DD4）
 # 审校：去掉 It cannot be helped
 > 「しかたがありませんわ。
 >  ロームフェラ派のOZの行為は
-“I have no other choice. Even I cannot condone what the Romefeller
+“I have little choice. What the Romefeller faction of OZ is doing
 ---
 >  いくらわたくしでも
 >  認めることはできません
-faction of OZ is doing.
+is something even I cannot condone.
 ---
 >  彼らと戦うなら、あなたがたと
 >  一緒の方がよいでしょう」
-If you mean to fight them, I had best do so at your side.”
+If I am to fight them, I had best do so alongside you.”
 
 @29885 Manami · マナミ（按段落 3DD4）
 # 审校：补全整条台词的外层引号
@@ -1004,7 +1004,7 @@ First, we defeat those people. Let us go.”
 
 @29887 Manami · マナミ（按段落 3DD4）
 > 「ええ!」
-“Yeah!”
+“Yes!”
 
 @29888 Rish · リッシュ（按段落 3DD2）
 # 审校：补全整条台词的外层引号
@@ -1019,7 +1019,7 @@ First, we defeat those people. Let us go.”
 # 审校：全局：弯撇号／弯引号
 > 「こいつで最後にするぜ。だからよ、
 >  最後に一つ聞いてくれないか」
-“This’ll be the last time. So hey, mind if I ask you one last thing?”
+“This is the last time. So, uh, mind hearing me out on one last thing?”
 
 @29891 Selain · セレイン（按段落 3DD2）
 > 「何が言いたい」
@@ -1029,15 +1029,15 @@ First, we defeat those people. Let us go.”
 # 审校：全局：弯撇号／弯引号
 > 「何度も言うが、俺がお前に
 >  惚れてるってのは、こりゃマジだぜ
-“I’ve said it before, but me fallin’ for you, that’s the real deal.
+“I’ve said it before, but I’m dead serious about being crazy for you.
 ---
 >  俺もこれまでかなり
 >  好きに生きてきたがよ
-I’ve pretty much lived however I pleased up till now,
+I’ve pretty much lived however I liked up till now,
 ---
 >  おかげでずいぶん妙なことに
 >  なってきちまった。俺としたことがな」
-and look where it’s got me. Things’ve gotten real weird. Never thought it’d happen to me.”
+and look where it’s got me. Things have gotten real weird. Me, of all people.”
 
 @29893 Selain · セレイン（按段落 3DD2）
 > 「……それで?」
@@ -1068,7 +1068,7 @@ I was a guy who was crazy about you.”
 
 @29897 Aisha · アイシャ（按段落 3DD4）
 > 「どうやら間に合ったようですわね」
-“It seems I made it in time.”
+“It seems I have made it in time.”
 
 @29898 Manami · マナミ（按段落 3DD4）
 # 审校：全局机械：?!/Gaia/Virose/Professor/Banjo
@@ -1081,15 +1081,15 @@ I was a guy who was crazy about you.”
 # 审校：按人设修正语气／称呼（2026-11-01，docs/script/original-characters.md）
 > 「誤解しないでいただきたいわ。
 >  わたくしとて、何も私怨のみで
-“Please do not misunderstand. It is not as though I have been fighting out of
+“Do not misunderstand me. I have not been fighting out of
 ---
 >  戦ってきたわけではありません。
 >  OZがロームフェラ派とトレーズ派に
-a personal grudge alone. Now that OZ has split into the Romefeller faction and
+personal spite alone. Now that OZ has split into the Romefeller faction and the
 ---
 >  分かれた以上、わたくしの
 >  とるべき道は決まっています」
-the Treize faction, the path I must take is decided.”
+Treize faction, my path is clear.”
 
 @29900 Manami · マナミ（按段落 3DD4）
 > 「でも……叔父様と叔母様は……」
@@ -1110,15 +1110,15 @@ the Treize faction, the path I must take is decided.”
 # 审校：去掉 It can't be helped
 > 「しかたがありませんわ。
 >  ロームフェラ派のOZの行為は
-“I have no choice. Even I cannot condone what the Romefeller
+“I have little choice. What the Romefeller faction of OZ is doing
 ---
 >  いくらわたくしでも
 >  認めることはできません
-faction of OZ is doing. If you are going to fight them,
+is something even I cannot condone.
 ---
 >  彼らと戦うなら、あなたがたと
 >  一緒の方がよいでしょう」
-I had best do so at your side.”
+If I am to fight them, I had best do so alongside you.”
 
 @29904 Manami · マナミ（按段落 3DD4）
 > 「ありがとう、{PartnerName}」
@@ -1194,7 +1194,7 @@ I’m Hyoma Aoi. Well, good to be working with you.”
 # 审校：全局：弯撇号／弯引号
 > 「わいは浪花十三や。よろしゅう
 >  たのむわ」
-“I’m Juzo Naniwa. Pleased to meet you.”
+“I’m Juzo Naniwa. Pleased to meet ya.”
 
 @29915 Kosuke · 小介
 # 审校：全局：弯撇号／弯引号
@@ -1272,7 +1272,7 @@ I’m Hyoma Aoi. Well, good to be working with you.”
 # 审校：全局：弯撇号／弯引号
 > 「わいは浪花十三や。よろしゅう
 >  たのむわ」
-“I’m Juzo Naniwa. Pleased to meet you.”
+“I’m Juzo Naniwa. Pleased to meet ya.”
 
 @29926 Kosuke · 小介
 # 审校：全局：弯撇号／弯引号
@@ -1436,7 +1436,7 @@ Call Takeru Myojin and the Cosmo Crusher team to the bridge!”
 # 审校：全局：弯撇号／弯引号
 > 「アキラ! あなたなんてこというのよ!!
 >  タケルがかわいそうじゃない」
-“Akira! How could you say that?! That’s so unfair to Takeru!”
+“Akira! How can you say that?! That’s so unfair to Takeru!”
 
 @29950 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
@@ -1459,16 +1459,16 @@ Call Takeru Myojin and the Cosmo Crusher team to the bridge!”
 # 审校：全局：弯撇号／弯引号
 > 「どうかしちゃったのはこいつの方だろ、
 >  ミカ。いつあのロボットを呼んで
-“He’s the one who’s not right, Mika. For all we know, he’ll call that robot any minute
+“He’s the one something’s gotten into, Mika. For all we know, he’ll call that robot any minute
 ---
 >  この艦が壊されるか
 >  わかったもんじゃないぜ」
-and wreck this ship.”
+and it’ll wreck this ship.”
 
 @29954 Kenji · ケンジ
 # 审校：全局：弯撇号／弯引号
 > 「やめんか!」
-“That’s enough!”
+“Enough!”
 
 @29955 Takeru · タケル
 > 「隊長、俺は……」
@@ -1478,10 +1478,10 @@ and wreck this ship.”
 # 审校：全局：弯撇号／弯引号
 > 「お前自身にもわからんのだな、
 >  タケル?
-“So you don’t know either, Takeru?
+“You’re not sure yourself, are you, Takeru?
 ---
 >  異星人である可能性もあると?」
-You’re saying you might be an alien?”
+You’re saying you might even be an alien?”
 
 @29957 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
@@ -1739,7 +1739,7 @@ Garrison, put him through.”
 # 审校：油断がならない 译得更顺口
 > 「どういたしまして。
 >  この回線に侵入してくるとは
-“Don’t mention it. Breaking into this line, though...
+“How kind of you. Breaking into this line, though...
 ---
 >  あいかわらず油断がならないな」
 you’re as slippery as ever.”
@@ -2019,7 +2019,7 @@ No matter what happens, I won’t let this Earth be sacrificed...)
 
 @30025 Manami · マナミ（按段落 3DD4）
 > 「どうですか、アストナージさん?」
-“What do you think, Astonaige?”
+“How does it look, Astonaige?”
 
 @30026 Astonaige · アストナージ
 # 审校：词条：エルブルス=Elbulls
@@ -2041,7 +2041,7 @@ a docking mechanism in the design, but it was dropped when they were redesigned.
 ---
 >  つまり、合体分離は
 >  できないということですかな」
-So you mean they cannot combine or separate?”
+So they cannot combine or separate, then?”
 
 @30028 Astonaige · アストナージ
 # 审校：全局：弯撇号／弯引号
@@ -2100,17 +2100,17 @@ attached to the Simurgh’s back?”
 # 审校：按人设修正语气／称呼（2026-11-01，docs/script/original-characters.md）
 > 「そ、そんなバカなことは認められません。
 >  だいたいそれでわたくしに
-“Th-That is absurd! I will never accept such a thing. And just what am I
+“Th-That is absurd. I cannot accept it. And just what am I supposed
 ---
 >  何をしろとおっしゃるの?」
-supposed to do then?”
+to do in that case?”
 
 @30036 Astonaige · アストナージ
 # 审校：Elbulls's 所有格拼写
 # 检查提示：未用必用译名：スイームルグ→Simurgh
 > 「うーん、その場合はエルブルスの
 >  火器管制もスイームルグに
-“Hmm, in that case, the Elbulls’ fire control would be merged into the Simurgh’s,
+“Well, in that case the Elbulls’s fire control would be folded into the Simurgh’s,
 ---
 >  一本化することになるから、
 >  エルブルスのパイロットはいらなくなるんだ」
@@ -2128,20 +2128,20 @@ so the Elbulls wouldn’t need its own pilot anymore.”
 # 审校：全局：弯撇号／弯引号
 > 「冗談ではありません! そんなこと、
 >  絶対に認められませんわ!
-“This is no joke! I absolutely refuse!
+“You cannot be serious! I absolutely will not accept such a thing!
 ---
 >  エルブルスはわたくしの機体です。
 >  わたくしが乗らないなどということが
-The Elbulls is my machine. For me not to pilot it
+The Elbulls is my unit. There is no world in which
 ---
 >  あってよいはずがありません!」
-is utterly unthinkable!”
+I am not the one who pilots it!”
 
 @30040 Astonaige · アストナージ
 # 审校：全局：弯撇号／弯引号
 > 「……ちょっとまずかったかな。
 >  で、どうする?」
-“...Guess that was a bit much. So, what’ll it be?”
+“...Maybe I shouldn’t have put it like that. So, what now?”
 
 @30041 Manami · マナミ（按段落 3DD4）
 # 审校：全局：弯撇号／弯引号
@@ -2172,7 +2172,7 @@ from the Elbulls’ generator.”
 # 审校：アイシャ是贵族小姐，voice要求正式精确，不用缩写，you've改为you have。
 > 「あらローレンス。わたくしを説得しよう
 >  というのでしたら、無駄でしてよ」
-“Oh, Lawrence. If you have come to persuade me, you are wasting your time.”
+“Oh, Lawrence. If you have come to persuade me, you are wasting your breath.”
 
 @30045 Lawrence · ローレンス
 # 审校：补译：原稿占位符丢失
@@ -2187,7 +2187,7 @@ Would you hear me out?”
 # 审校：アイシャ的贵族口吻要求正式，I'll改为I shall。
 > 「いいわ、聞いてあげます。
 >  いってごらんなさいな」
-“Very well, I shall listen. Go on, then.”
+“Very well, I shall hear you out. Go on, then.”
 
 @30047 Lawrence · ローレンス
 # 审校：补译：原稿占位符丢失
@@ -2205,7 +2205,7 @@ I fear I shall soon be unable to ride in the Simurgh.”
 
 @30048 Aisha · アイシャ（按段落 3DD4）
 > 「…………それで?」
-“...And?”
+“...And so?”
 
 @30049 Lawrence · ローレンス
 # 审校：全局：弯撇号／弯引号
@@ -2230,13 +2230,13 @@ on the matter.”
 
 @30051 Lawrence · ローレンス
 > 「はい、なんでございましょう?」
-“Yes, what is it?”
+“Yes? What is it?”
 
 @30052 Aisha · アイシャ（按段落 3DD4）
 # 审校：全局：弯撇号／弯引号
 # 审校：按人设修正语气／称呼（2026-11-01，docs/script/original-characters.md）
 > 「腰痛というのは嘘ね?」
-“The back pain is a lie, is it not?”
+“The back pain was a lie, was it not?”
 
 @30053 Lawrence · ローレンス
 > 「は、いえ、そのようなことは……」
@@ -2285,15 +2285,15 @@ if this goes on, it could one day prove fatal.”
 # 审校：アイシャ的贵族口吻要求正式，I'll改为I shall。
 > 「いいわ、ローレンス。
 >  その主人を思う心に免じて
-“Very well, Lawrence. Out of respect for your devotion to your lady,
+“Very well, Lawrence. Out of regard for your loyalty,
 ---
 >  貴方の嘘にのってさしあげます。
 >  すぐに作業に
-I shall go along with your lie. Have them begin the work at once.
+I shall play along with your lie. Have them begin the work at once.
 ---
 >  取りかからせてちょうだい。
 >  次からはわたくしが乗るわ」
-From now on, I will be the one riding in it.”
+From now on, I shall pilot it.”
 
 @30059 Lawrence · ローレンス
 > 「はい、{PartnerName}お嬢様」
@@ -2302,7 +2302,7 @@ From now on, I will be the one riding in it.”
 @30060 Manami · マナミ（按段落 3DD4）
 # 审校：全局：弯撇号／弯引号
 > 「あ、あれは……」
-“Oh, that’s...”
+“Th-that is...”
 
 @30061 Manami · マナミ（按段落 3DD4）
 # 审校：全局：弯撇号／弯引号
@@ -2313,10 +2313,10 @@ From now on, I will be the one riding in it.”
 # 审校：全局：弯撇号／弯引号
 > 「ああ{HeroNick}か。万丈の
 >  とこのスタッフが持ちこんできたんだ
-“Oh, {HeroNick}. Some of Banjo’s people brought it in.
+“Oh, {HeroNick}. Banjo’s people brought it in.
 ---
 >  エルブルスっていったっけな?」
-Elbulls, was it called?”
+The Elbulls, was it called?”
 
 @30063 Manami · マナミ（按段落 3DD4）
 > 「え、ええ……でも、あの、
@@ -2331,7 +2331,7 @@ Elbulls, was it called?”
 @30065 Manami · マナミ（按段落 3DD4）
 > 「ローレンス! 本当に
 >  {PartnerNick}は無事なの?」
-“Lawrence! Is {PartnerNick} really all right?”
+“Lawrence! Is {PartnerNick} really safe?”
 
 @30066 Lawrence · ローレンス
 # 审校：they 指代不清
@@ -2354,7 +2354,7 @@ must hate me now.”
 @30068 Lawrence · ローレンス
 > 「お嬢様に
 >  ご伝言をあずかっております」
-“I have a message for you, my lady.”
+“She entrusted me with a message for you, my lady.”
 
 @30069 Manami · マナミ（按段落 3DD4）
 > 「なあに?」
@@ -2364,11 +2364,11 @@ must hate me now.”
 # 审校：词条：エルブルス=Elbulls
 > 「『貴女の正義、
 >  貴女の理想が
-“‘I will see for myself what end your justice, your ideals,
+“‘I will see for myself what end awaits
 ---
 >  どのような結末を迎えるのか、
 >  見届けさせていただきます
-will bring about.
+your justice and your ideals.
 ---
 >  それまで、死ぬことは許しません。
 >  わたくしのエルブルスは
@@ -2396,26 +2396,26 @@ however you please.’ That is all.”
 # 检查提示：未用必用译名：スイームルグ→Simurgh
 > 「スイームルグとエルブルスを、
 >  本来の姿に戻すのです
-“We are going to restore the Simurgh and Elbulls to their original form.
+“To restore the Simurgh and the Elbulls to their original form.
 ---
 >  再設計されておりますので
 >  合体分離機構は
-Since they have been redesigned, a combine-and-separate mechanism cannot be installed,
+Because of the redesign, a combining and separating mechanism cannot
 ---
 >  搭載できませんが、一体化する
 >  ことは可能とのことですので」
-but I am told they can be fused into a single unit.”
+be fitted, but I am told they can be merged permanently.”
 
 @30075 Manami · マナミ（按段落 3DD4）
 # 审校：全局：弯撇号／弯引号
 # 检查提示：未用必用译名：スイームルグ→Simurgh
 > 「スイームルグとエルブルスを……
 >  {PartnerName}のエルブルスで
-“Simurgh and Elbulls... With {PartnerName}’s Elbulls,
+“The Simurgh and the Elbulls... With {PartnerName}’s Elbulls,
 ---
 >  スイームルグが生まれ変わるのね。
 >  新しいスイームルグに」
-Simurgh will be reborn. A new Simurgh.”
+the Simurgh will be reborn. Into a new Simurgh.”
 
 @30076 Lawrence · ローレンス
 > 「さようでございます。
@@ -2424,21 +2424,21 @@ Simurgh will be reborn. A new Simurgh.”
 ---
 >  また飛行機能と
 >  新しい武器が追加されます」
-and also add flight capability and a new weapon.”
+and also add flight capability and new weapons.”
 
 @30077 Manami · マナミ（按段落 3DD4）
 > 「新しい武器……?」
-“A new weapon...?”
+“New weapons...?”
 
 @30078 Lawrence · ローレンス
 # 审校：句子结构不通
 # 检查提示：未用必用译名：スイームルグ→Simurgh
 > 「はい。エルブルスの
 >  ジェネレーター出力を利用した
-“Yes. It draws on the Elbulls’ generator output.
+“Yes. Powered by the Elbulls’ generator,
 ---
 >  新スイームルグ最大の武器です」
-The new Simurgh’s greatest weapon.”
+it is the new Simurgh’s greatest weapon.”
 
 @30079 Shirley · シャリー
 # 审校：全局：弯撇号／弯引号
@@ -2451,11 +2451,11 @@ The new Simurgh’s greatest weapon.”
 # 检查提示：未用必用译名：スイームルグ→Simurgh
 > 「……いいわ、シャリー。
 >  作業を進めて
-“...Go ahead, Shirley. Continue the work.
+“...It’s fine, Shirley. Go ahead with the work.
 ---
 >  新しいスイームルグの完成を、
 >  楽しみにしているわ」
-I look forward to seeing the new Simurgh completed.”
+I look forward to seeing the new Simurgh finished.”
 
 @30081 Wahl · ワール
 > 「皇帝、各戦線の
@@ -2469,15 +2469,15 @@ I look forward to seeing the new Simurgh completed.”
 @30083 Wahl · ワール
 > 「宇宙時間1100現在
 >  イエロー戦線は85%制圧
-“As of 1100 space time, the Yellow Front is 85% suppressed.
+“As of 1100 space time, we hold 85% of the Yellow Front.
 ---
 >  完全勝利も間近と思われます
 >  バイオレット戦線は
-A complete victory appears imminent. The Violet Front is
+Complete victory appears imminent. On the Violet Front,
 ---
 >  55%制圧、もっか一気に
 >  進攻中。オレンジ戦線は
-55% suppressed, currently advancing at full speed. The Orange Front
+we hold 55% and are advancing at full speed. The Orange Front
 ---
 >  たったいま、完全勝利を得ました」
 has just now achieved complete victory.”
@@ -2508,16 +2508,16 @@ they have already begun combat with the Earth forces.”
 
 @30088 Emperor Zuul · ズール皇帝
 > 「そうか……見事やってみせろ」
-“I see... Show me what you can do.”
+“I see... Then let him show me a splendid victory.”
 
 @30089 Marg · マーグ
 # 审校：全局：弯撇号／弯引号
 > (ズールめ……マーズが
 >  コントロールできないとなって
-(Zuul... So now that Mars can no longer be controlled,
+(Zuul... so now that he can’t control Mars,
 ---
 >  地球制圧の軍を出したのか……)
-he’s sent an army to subjugate Earth...)
+he’s sent out an army to subjugate Earth...)
 
 @30090 Wahl · ワール
 # 审校：全局：弯撇号／弯引号
@@ -2527,17 +2527,17 @@ he’s sent an army to subjugate Earth...)
 @30091 Marg · マーグ
 > 「鳥……鳥、どこ? 鳥?
 >  鳥、こっちへ」
-“Bird... Bird, where? Bird? Bird, come here.”
+“Bird... bird, where? Bird? Bird, come here.”
 
 @30092 Wahl · ワール
 # 审校：全局：弯撇号／弯引号
 > 「お前か。スパイがいるらしいとは
 >  聞いたが、こいつでは頭が弱すぎて
-“So it’s you. I heard there might be a spy about, but this one is too simple-minded
+“Oh, it’s you. I’d heard there might be a spy, but this one’s too simple-minded to
 ---
 >  話にならん。おい、貴様、
 >  さっさと失せろ!」
-to bother with. Hey, you, get lost!”
+count. Hey, you, get lost!”
 
 @30093 Marg · マーグ
 # 审校：全局：弯撇号／弯引号
@@ -2556,13 +2556,13 @@ little brother. There is something I must tell you, no matter what, when we meet
 
 @30095 Marg · マーグ
 > 「くっ……これは!?」
-“Ngh... What is this?!”
+“Ngh... what is this?!”
 
 @30096 Gorman · ゴーマン
 # 审校：全局：弯撇号／弯引号
 > 「マーグ、気の毒だが
 >  エネルギーは抜いてある
-“Marg, I’m sorry to say, but I’ve drained the energy.
+“Marg, I’m sorry, but I’ve drained the energy.
 ---
 >  まさか貴様が、頭の弱いフリを
 >  していたとはな
@@ -2574,7 +2574,7 @@ You had me completely fooled.”
 @30097 Marg · マーグ
 > 「親衛隊のゴーマン大尉か……
 >  くそっ!」
-“Captain Gorman of the Imperial Guard... Damn it!”
+“Captain Gorman of the Imperial Guard... damn you!”
 
 @30098 Gorman · ゴーマン
 > 「あきらめろ! ズール皇帝への
@@ -2585,11 +2585,11 @@ You had me completely fooled.”
 # 审校：祖尔皇帝是威严暴君，voice 要求不用缩写，将 you've 和 I'll 改为完整形式。
 > 「マーグ、いままでよくも
 >  このワシをたばかってくれた
-“Marg, how dare you deceive me all this time.
+“Marg, you have dared to deceive me all this time.
 ---
 >  マーズとは血を分けた兄弟、
 >  さぞかし会いたいだろうな。いいだろう
-You and Mars share the same blood. You must be dying to see him. Very well.
+You and Mars are brothers by blood. How you must long to see him. Very well.
 ---
 >  会わせてやろう。ただし……
 >  マーズを殺すために」
@@ -2597,13 +2597,13 @@ I shall let you meet him. But... only so that you may kill Mars.”
 
 @30100 Marg · マーグ
 > 「なんだと!?」
-“What did you say?!”
+“What?!”
 
 @30101 Emperor Zuul · ズール皇帝
 # 审校：全局：弯撇号／弯引号
 > 「このワシに逆らった者は、死刑!
 >  お前の生きのびる道はひとつしかない
-“Anyone who defies me dies! There is only one way for you to survive.
+“Those who defy me shall die! There is only one way for you to survive.
 ---
 >  マーズを殺せ!」
 Kill Mars!”

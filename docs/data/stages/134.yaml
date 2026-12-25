@@ -4,7 +4,7 @@ title: {en: "Terror! Devil Axis Activates! (Part 2)", ja: "恐怖!デビルア�
 section: "Finale: Muge space, Earth and the final battle"
 page: "https://srw64.dreamquest.club/en/library/stage/134/"
 objectives:
-  - {win: "Devil Gundam destroyed", lose: "All allies defeated"}
+  - {win: "Destroy the Devil Gundam", lose: "All allies defeated"}
 maps:
   - {id: 37, columns: 33, rows: 64}
 waves:

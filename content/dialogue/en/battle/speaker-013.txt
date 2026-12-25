@@ -188,7 +188,7 @@
 @12856 Chibodee · チボデー
 # 触发：回避（通用，3/5）
 > 「へっ、すげぇすげぇ」
-“Heh, impressive, impressive.”
+“Heh, real impressive.”
 
 @12857 Chibodee · チボデー
 # 触发：回避（通用，4/5）
@@ -300,25 +300,25 @@
 # 触发：剧情标志 45 = 0，使用〈豪熱マシンガンパンチ〉
 # 审校：ゴウネェェツ应译为 Burning heat，而非保留罗马音 Gou netsu。
 > 「ゴウネェェツ、マシンガンンパァァンチッ!」
-“Burning heat, Machine Gun Paaanch!”
+“Burning heat, Machine Gun Puuunch!”
 
 @17211 Chibodee · チボデー
 # 触发：剧情标志 45 = 0，使用〈豪熱マシンガンパンチ〉
 # 审校：豪熱应译为 Burning heat，而非保留罗马音 Gou netsu。
 > 「豪熱! マシンガン、パァァァンチィ!」
-“Burning heat! Machine Gun, Paaanch!”
+“Burning heat! Machine Gun, Puuunch!”
 
 @17212 Chibodee · チボデー
 # 触发：剧情标志 45 = 3，使用〈豪熱マシンガンパンチ〉
 # 审校：ゴウネェェツ应译为 Burning heat，而非保留罗马音 Gou netsu。
 > 「ゴウネェェツ、マシンガンンパァァンチッ!」
-“Burning heat, Machine Gun Paaanch!”
+“Burning heat, Machine Gun Puuunch!”
 
 @17213 Chibodee · チボデー
 # 触发：剧情标志 45 = 3，使用〈豪熱マシンガンパンチ〉
 # 审校：豪熱应译为 Burning heat，而非保留罗马音 Gou netsu。
 > 「豪熱! マシンガン、パァァァンチィ!」
-“Burning heat! Machine Gun, Paaanch!”
+“Burning heat! Machine Gun, Puuunch!”
 
 @17214 Domon · ドモン
 # 触发：使用〈シャッフル同盟拳〉（对话第 1/7 句）

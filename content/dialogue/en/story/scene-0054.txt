@@ -271,10 +271,10 @@ who knows what Shinobu will come up with.”
 @35649 Lady · レディ
 > 「ガンダムタイプのMSが、
 >  サイド5のコロニー守備隊と
-“There was a report that a Gundam-type MS engaged the Colony Defense Force at
+“There was a report that a Gundam-type MS
 ---
 >  交戦したという報告があったのだ」
-a Side 5 colony.”
+engaged Side 5’s Colony Defense Force.”
 
 @35650 Amuro · アムロ
 > 「ガンダムタイプ!?」
@@ -368,7 +368,7 @@ where we are.”
 # 审校：全局：弯撇号／弯引号
 > 「だけど、コロニーを
 >  破壊させるわけにはいきません!」
-“Even so, we can’t let them destroy a colony!”
+“Even so, we can’t let it destroy a colony!”
 
 @35664 Lady · レディ
 # 审校：全局：弯撇号／弯引号
@@ -567,7 +567,7 @@ Do you have anything to say for yourself?”
 ---
 >  別の異星人の艦隊が出現
 >  してから、このような行動に出るとは」
-and yet only after another alien fleet appears do you take such action.”
+and yet the moment another alien fleet appears, you do something like this.”
 
 @35693 Lady · レディ
 > 「だからこそだ。再び
@@ -984,7 +984,7 @@ they took him home and raised him.”
 
 @35745 Bright · ブライト
 > 「では……それが?」
-“Then... that baby was?”
+“Then... that baby was...?”
 
 @35746 Alan · アラン
 # 审校：全局：弯撇号／弯引号
@@ -1042,7 +1042,7 @@ considered that possibility.”
 # 审校：“Of course” 可接受，但原文语气更冲，改为“Obviously”更贴近。
 > 「あったり前じゃない。
 >  あんたいまさら何いってんのよ」
-“Obviously. Why bring that up now?”
+“Duh. Why are you asking that now?”
 
 @35755 Beecha · ビーチャ
 # 审校：全局：弯撇号／弯引号
@@ -1052,7 +1052,7 @@ considered that possibility.”
 
 @35756 Mondo · モンド
 > 「そうそう」
-“Yeah, yeah.”
+“Yeah, exactly.”
 
 @35757 Judau · ジュドー
 > 「しっ、静かにしろ」
@@ -1076,27 +1076,27 @@ considered that possibility.”
 @35761 Elle · エル
 # 审校：全局：弯撇号／弯引号
 > 「急がないと、見つかっちゃうよ」
-“If we don’t hurry, we’ll get caught.”
+“We’d better hurry, or we’ll get caught.”
 
 @35762 Iino · イーノ
 > 「わ、わかったよ」
-“O-Okay.”
+“O-okay.”
 
 @35763 Astonaige · アストナージ
 > 「おい、そこの奴。ちょっとこのクレーンを
 >  動かしてくれ…って、なんだお前ら!?」
-“Hey, you there. Move this crane for me... wait, who the hell are you lot?!”
+“Hey, you there. Move this crane for me... wait, who the hell are you people?!”
 
 @35764 Mondo · モンド
 # 审校：全局：弯撇号／弯引号
 > 「動くなっ!
 >  こっちには人質だっているんだからな」
-“Don’t move! We’ve got a hostage here, you know.”
+“Don’t move! We’ve got a hostage here!”
 
 @35765 Astonaige · アストナージ
 # 审校：“kids” 是原文没有的添加，改为“people”。
 > 「なんなんだよ、お前たちは!?」
-“What the hell are you people?!”
+“Who the hell are you people?!”
 
 @35766 Elle · エル
 > 「動かないでっていってるでしょ!
@@ -1120,13 +1120,13 @@ considered that possibility.”
 
 @35770 Judau · ジュドー
 > 「おいビーチャ、早くしろ」
-“Hey, Beecha, hurry it up.”
+“Hey Beecha, hurry it up.”
 
 @35771 Beecha · ビーチャ
 # 审校：全局：弯撇号／弯引号
 > 「わかってるよ! えー、アーガマの皆さん
 >  大変お忙しいところを失礼します
-“I know! Ahem, everyone on the Argama, sorry to bother you when you’re so busy.
+“I know! Ahem... everyone aboard the Argama, sorry to bother you at such a busy time.
 ---
 >  実はわたくしたちはぁ……」
 The truth is, we are...”
@@ -1140,11 +1140,11 @@ The truth is, we are...”
 # 审校：全局：弯撇号／弯引号
 > 「うっせぇな! 我々は
 >  人質をとっている
-“Shut up! We’ve got hostages.
+“Shut up! We’ve taken hostages.
 ---
 >  モビルスーツを渡さないと、
 >  人質の命は保証できない!」
-Hand over a Mobile Suit, or we can’t guarantee the hostages’ safety!”
+If you don’t hand over a Mobile Suit, we can’t guarantee their lives!”
 
 @35774 Benkei · ベンケイ
 # 审校：全局：弯撇号／弯引号
@@ -1163,10 +1163,10 @@ Hand over a Mobile Suit, or we can’t guarantee the hostages’ safety!”
 @35777 Judau · ジュドー
 > 「そんなのあったり前でしょ。
 >  あんたたちのモビルスーツなら
-“Of course we do. Your Mobile Suits
+“Well, duh. Mobile Suits like yours
 ---
 >  高く売れるってもんだぜ」
-would sell for a pretty penny.”
+would go for a pretty penny.”
 
 @35778 Iino · イーノ
 > 「わっ、ジュドー、
@@ -1177,14 +1177,14 @@ would sell for a pretty penny.”
 # 审校：全局：弯撇号／弯引号
 > 「おい、こっちにゃ人質がいるんだぞ!
 >  ケガさせたくなかったら動くんじゃない!
-“Hey, we’ve got hostages here! If you don’t want them hurt, don’t move!
+“Hey, we’ve got hostages over here! If you don’t want them hurt, don’t move!
 ---
 >  ジュドー、早くしろ」
-Judau, hurry up.”
+Judau, hurry it up.”
 
 @35780 Judau · ジュドー
 > 「おうっ」
-“Yeah!”
+“Got it!”
 
 @35781 Chibodee · チボデー
 # 审校：全局：弯撇号／弯引号
@@ -1221,7 +1221,7 @@ There is no excuse for that, whatever the reason.”
 
 @35786 Sai Saici · サイ・サイシー
 > 「わかってるって、アムロのあんちゃん」
-“I know, Amuro, buddy.”
+“I know, Amuro, bro.”
 
 @35787 Beecha · ビーチャ
 # 审校：全局：弯撇号／弯引号
@@ -1252,7 +1252,7 @@ I’m serious!”
 # 审校：全局：弯撇号／弯引号
 > 「ひっ、また出た!
 >  もう勘弁してくれぇ」
-“Eek, he’s back again! Give me a break already!”
+“Eek, another one! Gimme a break already!”
 
 @35792 Eiji · エイジ
 > 「アンナ、大丈夫か?」
@@ -1262,7 +1262,7 @@ I’m serious!”
 # 审校：全局：弯撇号／弯引号
 > 「ええ、私は大丈夫。
 >  ……あ、あの子!?」
-“Yes, I’m fine. ...Ah, that kid?!”
+“Yes, I’m fine. ...Oh, that kid?!”
 
 @35794 Astonaige · アストナージ
 > 「ばか、何やってんだ。あいつをとめろ!!」
@@ -1330,7 +1330,7 @@ Kamille, follow me in the Re-GZ.”
 # 审校：全局：弯撇号／弯引号
 > 「……何だかやけにあわただしいな。
 >  何が起こるっての」
-“...It’s awfully hectic around here. What’s going on?”
+“...Things sure got hectic all of a sudden. What’s going on?”
 
 @35806 Chibodee · チボデー
 # 审校：ちょっとな不是“稍等”
@@ -1350,7 +1350,7 @@ Kamille, follow me in the Re-GZ.”
 # 审校：全局：弯撇号／弯引号
 > 「やだ! ちょっと、どさくさにまぎれて
 >  変なトコさわんないでよ!」
-“No way! Hey, don’t go feeling me up in all this confusion!”
+“Eww! Hey, don’t go feeling me up in all this confusion!”
 
 @35810 Chibodee · チボデー
 # 审校：全局：弯撇号／弯引号
@@ -1515,7 +1515,7 @@ is no laughing matter.”
 # 审校：全局：弯撇号／弯引号
 > 「ムゲみたいな異星人と
 >  戦うっていうんでしょ? いいじゃない」
-“We’d be fighting aliens like the Muge Empire, right? What’s wrong with that?”
+“We’d be fighting aliens like the Muge, right? Sounds fine to me.”
 
 @35839 Mondo · モンド
 # 审校：全局：弯撇号／弯引号
@@ -1535,7 +1535,7 @@ is no laughing matter.”
 
 @35842 Elle · エル
 > 「ジュドーは?」
-“And you, Judau?”
+“What about you, Judau?”
 
 @35843 Judau · ジュドー
 # 审校：全局：弯撇号／弯引号
@@ -1554,7 +1554,7 @@ And then the colonies might be done for too.”
 @35845 Iino · イーノ
 > 「た……大変だ。ジュドー、やっぱり
 >  僕たちも手伝おう」
-“Th-That’s bad. Judau, maybe we should help them after all.”
+“Th-this is bad. Judau, I guess we should help them after all.”
 
 @35846 Beecha · ビーチャ
 > 「イーノ、いうことをころころ変えるな!」
@@ -1605,7 +1605,7 @@ I see... understood.”
 @35855 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
 > 「来たのか?」
-“Are they here?”
+“Is it here?”
 
 @35856 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
@@ -1627,7 +1627,7 @@ I see... understood.”
 # 审校：全局：弯撇号／弯引号
 > 「うわっ、外に出ちまったのか。
 >  この、ちゃんと動けっての!」
-“Whoa, I’m outside?! Come on, move right!”
+“Whoa, I’m outside?! Come on, work right, damn it!”
 
 @35860 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
@@ -1645,10 +1645,10 @@ I see... understood.”
 # 审校：全局：弯撇号／弯引号
 > 「冗談じゃないっての。
 >  せっかく苦労して手に入れたんだ
-“No way. I went through hell to get this,
+“No way in hell. I went through a lot of trouble to get this.
 ---
 >  はいそうですかって返せるかよ!」
-like I’d just hand it over!”
+You think I’m just gonna say ‘okay’ and give it back?!”
 
 @35863 Amuro · アムロ
 # 审校：去掉 It can't be helped
@@ -1664,7 +1664,7 @@ like I’d just hand it over!”
 # 审校：精读：去破折号
 > 「うわっ、なんだよ、離せって……
 >  な、なんだ……?」
-“Whoa, what the... let go... wh-what the...?”
+“Whoa, what the... let go of me... Wh-what the...?”
 
 @35866 Amuro · アムロ
 > 「これは……」
@@ -1720,7 +1720,7 @@ Probably that Gundam and a pursuit squad. Be careful!”
 # 审校：全局：弯撇号／弯引号
 > 「ウソだろ!? コロニーにはエルたちや、
 >  俺の妹だっているんだそ!」
-“You’re kidding! Elle and the others and my little sister are in that colony!”
+“You’re kidding, right?! Elle and the others are in that colony! So is my little sister!”
 
 @35877 Kamille · カミーユ
 # 审校：全局：弯撇号／弯引号
@@ -1748,13 +1748,13 @@ Probably that Gundam and a pursuit squad. Be careful!”
 @35882 Judau · ジュドー
 > 「なにやってんの!
 >  あんたら、早くしないと……」
-“What are you guys doing?! If you don’t hurry...”
+“What are you doing?! If you guys don’t hurry...”
 
 @35883 Amuro · アムロ
 # 审校：第二页口语化
 > 「君、聞こえるな。
 >  コロニーを守りたければ、君も戦え
-“You can hear me, right? If you want to protect the colony, then fight.
+“You there, can you hear me? If you want to protect the colony, then fight.
 ---
 >  守るべきものがあるなら、できるはずだ」
 If you have something to protect, you can do it.”
@@ -2093,7 +2093,7 @@ Hey, are you listening, Heero?”
 
 @35935 Quatre · カトル
 > 「そう……さようなら、ヒイロ」
-“I see... goodbye, Heero.”
+“I see... Goodbye, Heero.”
 
 @35936 Quatre · カトル
 > 「くっ……」
@@ -2192,7 +2192,7 @@ Accept the flow of the times. Won’t you go back to being the gentle Quatre...?
 
 @35946 Trowa · トロワ
 > 「ぐぅぅ……だめか……」
-“Guh... no good, huh...”
+“Ngh... so it’s no use...”
 
 @35947 Quatre · カトル
 > 「トロワッ!?」
@@ -2395,7 +2395,7 @@ I mean it!”
 
 @35983 Bright · ブライト
 > 「……わかった」
-“...Understood.”
+“...All right.”
 
 @35984 Takeru · タケル
 > 「ありがとうございます!」
@@ -2431,7 +2431,7 @@ I mean it!”
 @35991 Marg · マーグ
 > 「そんな腕で
 >  銀河帝国が倒せるか!」
-“You’ll never beat the Galactic Empire with skills like that!”
+“You think you can beat the Galactic Empire with skill like that?!”
 
 @35992 Takeru · タケル
 > 「くそっ!」
@@ -2441,7 +2441,7 @@ I mean it!”
 # 审校：全局：弯撇号／弯引号
 > 「俺の名はマーグ。
 >  マーズ、そんなことでは俺は倒せんぞ!」
-“My name is Marg. Mars, you’ll never defeat me like that!”
+“My name is Marg. Mars, you’ll never beat me like that!”
 
 @35994 Takeru · タケル
 > 「貴様は何者だ!?」
@@ -2458,7 +2458,7 @@ I mean it!”
 
 @35997 Marg · マーグ
 > 「いくぞマーズ。戦え、戦うんだ!」
-“Here I come, Mars. Fight! You have to fight!”
+“Here I come, Mars. Fight me! Fight!”
 
 @35998 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
@@ -2505,7 +2505,7 @@ And the commander’s unit controls it... So that’s it...)
 
 @36005 Takeru · タケル
 > 「なに……しまった!?」
-“What... damn it?!”
+“What... Oh no!”
 
 @36006 Marg · マーグ
 > 「くっ……マーズ……」
@@ -2596,11 +2596,11 @@ Don’t worry.”
 # 审校：补冠词和问号
 > 「ああ……地球のことは調査ずみ
 >  だった。{HeroMech}は現在
-“Yes... We had already gathered intelligence on Earth. The {HeroMech}, I believe,
+“Yes... we had already studied Earth. The {HeroMech} is currently
 ---
 >  地球を支配している勢力に
 >  反抗しているのだったな」
-is resisting the forces that currently control the Earth.”
+fighting the forces that rule Earth, if I recall.”
 
 @36023 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
@@ -2610,7 +2610,7 @@ is resisting the forces that currently control the Earth.”
 @36024 Marg · マーグ
 > 「……マーズ、俺はお前に
 >  伝えなくてはならないことがある」
-“...Mars, there is something I must tell you.”
+“...Mars, there’s something I have to tell you.”
 
 @36025 Takeru · タケル
 > 「……オレは、本当にマーズという、
@@ -2629,14 +2629,14 @@ My little brother...”
 @36027 Takeru · タケル
 > 「俺の……兄……?
 >  では、俺の本当の
-“My... brother...? Then do I have a real
+“My... brother...? Then are my real
 ---
 >  父さんと母さんもいるのか!?」
-father and mother too?!”
+parents out there somewhere too?!”
 
 @36028 Marg · マーグ
 > 「父と母は……死んだ」
-“Father and Mother are... dead.”
+“Father and Mother... are dead.”
 
 @36029 Takeru · タケル
 > 「…………」
@@ -2707,24 +2707,24 @@ If Gaia is destroyed or I die, the antiproton bomb goes off...)
 # 审校：全局：弯撇号／弯引号
 > (そうだ。ズールはいつかこの日のくる
 >  ことを考えて、ガイヤーを地球に
-(That’s right. Zuul foresaw that this day would come and sent Gaia to Earth,
+(That’s right. Zuul foresaw this day and sent Gaia to Earth.
 ---
 >  送りこんでいたのだ。ガイヤーに
 >  搭載された爆弾のキーとなる
-and with it, the key to the bomb mounted in Gaia:
+With it he sent you, still a baby, to be the key to the bomb
 ---
 >  まだ赤子のお前とともに。
 >  反陽子爆弾が爆発すれば
-you, still only a baby. If the antiproton bomb explodes,
+inside Gaia. If the antiproton bomb explodes,
 ---
 >  地球圏など跡形もなく
 >  吹き飛んでしまうだろう)
-the whole Earth Sphere will be blown away without a trace.)
+the entire Earth Sphere will be wiped out without a trace.)
 
 @36041 Takeru · タケル
 > (それで俺は捨て子として
 >  地球で育てられた……)
-(So that’s why I was raised on Earth as a foundling...)
+(So that’s why I was raised on Earth as an abandoned child...)
 
 @36042 Marg · マーグ
 # 审校：L17 初稿把“ズール”译成 Zuhl，与词表 Emperor Zuul 及 L36 的 Zuhl 不一致，统一为 Zuul。
@@ -2743,11 +2743,11 @@ Mother kept begging Zuul to give you back, until a few years ago...)
 @36044 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
 > 「そうだったのか……兄さん」
-“So that’s what happened... Brother.”
+“So that’s how it was... brother.”
 
 @36045 Marg · マーグ
 > 「マーズ……うっ」
-“Mars... ngh.”
+“Mars... ugh.”
 
 @36046 Takeru · タケル
 > 「兄さんッ!?」
@@ -2757,14 +2757,14 @@ Mother kept begging Zuul to give you back, until a few years ago...)
 # 审校：全局：弯撇号／弯引号
 > 「大丈夫だ、マーズ……俺の弟よ。
 >  ずっと、お前に会いたかった
-“It’s all right, Mars... my little brother. I’ve wanted to see you for so long.
+“I’m all right, Mars... my little brother. I’ve always wanted to see you.
 ---
 >  お前に会える日を待っていた」
-I’ve waited for the day we’d finally meet.”
+I’ve been waiting for the day I could meet you.”
 
 @36048 Takeru · タケル
 > 「マーグ……兄さん」
-“Marg... Brother.”
+“Marg... brother.”
 
 @36049 Marg · マーグ
 # 审校：全局机械：?!/Gaia/Virose/Professor/Banjo
@@ -2796,11 +2796,11 @@ protect Gaia, to keep the antiproton bomb from exploding.”
 ---
 >  いつでもゴッドマーズとなることができる。
 >  これを使って
-and become Godmars whenever you choose. Use it,
+and become Godmars anytime. Use it,
 ---
 >  父の願いであった宇宙の
 >  平和のために、生きぬいてくれ」
-and live on for the sake of peace in the universe, as Father wished.”
+and live on, for the peace Father wished for the universe.”
 
 @36052 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
@@ -2819,7 +2819,7 @@ and live on for the sake of peace in the universe, as Father wished.”
 “Come on, you two, apologize to Takeru. You called him an alien spy
 ---
 >  ひどいこといったんだから」
-and said all kinds of awful things.”
+and said all those awful things.”
 
 @36055 Naoto · ナオト
 # 审校：全局：弯撇号／弯引号
@@ -2840,7 +2840,7 @@ and said all kinds of awful things.”
 
 @36058 Anna · アンナ
 > 「よかったわ……ね、エイジ」
-“I’m so glad... right, Eiji?”
+“Thank goodness... right, Eiji?”
 
 @36059 Eiji · エイジ
 > 「ああ」
@@ -3235,7 +3235,7 @@ Special Colonel Treize is the key here, I’d say.”
 
 @36108 Chibodee · チボデー
 > 「出な、ガキども」
-“Get moving, kids.”
+“Out you go, brats.”
 
 @36109 Beecha · ビーチャ
 > 「なんだよ、またメシでも
@@ -3267,13 +3267,13 @@ Special Colonel Treize is the key here, I’d say.”
 # 审校：全局：弯撇号／弯引号
 > 「やだ! ちょっと、どさくさにまぎれて
 >  変なトコさわんないでよ!」
-“Hey! Don’t go feeling me up in all this confusion!”
+“Eww! Hey, don’t go feeling me up in all this confusion!”
 
 @36115 Chibodee · チボデー
 # 审校：全局：弯撇号／弯引号
 > 「はぁ? ハハハハッ、安心しな。
 >  俺はガキには興味ねぇよ」
-“Huh? Hahahaha, relax. I’ve got no interest in kids.”
+“Huh? Hahahaha, relax. I’m not interested in kids.”
 
 @36116 Mondo · モンド
 > 「あははははっ」
@@ -3295,13 +3295,13 @@ Special Colonel Treize is the key here, I’d say.”
 
 @36120 Judau · ジュドー
 > 「いったいなんだってんだよ」
-“What the hell is it now?”
+“What’s this all about?”
 
 @36121 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
 > 「単刀直入にいおう。
 >  ジュドー、我々とくる気はないか?」
-“I’ll get straight to the point. Judau, how about coming with us?”
+“I’ll get straight to the point. Judau, how would you like to come with us?”
 
 @36122 Judau · ジュドー
 > 「は?」
@@ -3324,13 +3324,13 @@ We need all the fighting strength we can get.”
 # 审校：全局：弯撇号／弯引号
 > 「ほめられるのは悪くないけど、
 >  そういうの趣味じゃないんだよね」
-“I don’t mind the compliments, but that kind of thing just isn’t my style.”
+“I don’t mind the compliments, but that kind of thing isn’t my style.”
 
 @36125 Roux · ルー
 # 审校：全局：弯撇号／弯引号
 > 「ちょっと、そういう問題じゃ
 >  ないでしょ!?」
-“Hey, that’s not the issue here!”
+“Hey, that’s not the point!”
 
 @36126 Beecha · ビーチャ
 # 审校：全局：弯撇号／弯引号
@@ -3346,10 +3346,10 @@ We need all the fighting strength we can get.”
 # 审校：全局：弯撇号／弯引号
 > 「別に、ムゲの時だって、
 >  俺たちのコロニーは
-“Come on, even back in the Muge days, our colony
+“It’s not like our colony had it all that bad
 ---
 >  そんなにひどかったわけじゃないしさ……」
-didn’t have it all that bad...”
+back during the Muge days either...”
 
 @36129 Amuro · アムロ
 # 审校：同 35826
@@ -3368,7 +3368,7 @@ didn’t have it all that bad...”
 “This enemy is different. They’d destroy
 ---
 >  平気で破壊する連中だ」
-Earth itself without batting an eye.”
+the Earth itself without batting an eye.”
 
 @36132 Judau · ジュドー
 > 「……さっきのおかしな連中か……」
@@ -3390,7 +3390,7 @@ Earth itself without batting an eye.”
 @36136 Beecha · ビーチャ
 > 「ちょ、ちょっと待った! 俺たちだけで
 >  話をさせてくれよ」
-“W-wait a second! Let us talk it over among ourselves.”
+“W-Wait a second! Let us talk it over among ourselves.”
 
 @36137 Bright · ブライト
 > 「いいだろう。ただし、10分だけだ」
@@ -3399,7 +3399,7 @@ Earth itself without batting an eye.”
 @36138 Beecha · ビーチャ
 > 「どうすんだよ、ジュドー。なんか面倒な
 >  ことになってきちまったぜ?」
-“What do we do, Judau? Things are getting kind of messy here.”
+“What do we do, Judau? Things are getting kind of messy.”
 
 @36139 Judau · ジュドー
 > 「…………」
@@ -3409,7 +3409,7 @@ Earth itself without batting an eye.”
 # 审校：全局：弯撇号／弯引号
 > 「あたしは賛成してもいいよ。
 >  地球が壊されちゃうなんて
-“I’m in, I guess. Earth getting destroyed
+“I’m in, I guess. The Earth getting destroyed
 ---
 >  シャレになんないもん」
 is no laughing matter.”
@@ -3418,7 +3418,7 @@ is no laughing matter.”
 # 审校：全局：弯撇号／弯引号
 > 「お前、わかってるのか?
 >  戦争やるっていってんだぞ!?」
-“Do you get what you’re saying? They’re telling us to fight a war!”
+“Do you get what you’re saying? They’re talking about fighting a war!”
 
 @36142 Elle · エル
 # 审校：全局：弯撇号／弯引号
@@ -3435,13 +3435,13 @@ is no laughing matter.”
 # 审校：全局：弯撇号／弯引号
 > 「なに情けないこといってんのよ!
 >  イーノはどうなのよ?」
-“Don’t be such a coward! What about you, Iino?”
+“Don’t be such a wimp! What about you, Iino?”
 
 @36145 Iino · イーノ
 # 审校：全局：弯撇号／弯引号
 > 「え? ぼ、僕は……
 >  やめた方がいいんじゃないかって……」
-“Huh? I-I think... maybe we shouldn’t do it...”
+“Huh? I-I think... maybe we shouldn’t...”
 
 @36146 Elle · エル
 # 审校：原文是在问朱铎的意见，现有译文“And you, Judau?”在上下文中容易被理解为对朱铎说“你也是”，应改为“What about you, Judau?”以贴合艾露追问的口吻。
@@ -3475,7 +3475,7 @@ and come through without a scratch.”
 @36150 Beecha · ビーチャ
 # 审校：原文是比查对伊诺说“别变来变去”，现有译文“stop flip-flopping”语气过于轻佻，改为更直接的“stop changing your mind”更符合比查的口气。
 > 「イーノ、いうことをころころ変えるな!」
-“Iino, stop changing your mind!”
+“Iino, stop flip-flopping!”
 
 @36151 Elle · エル
 > 「ジュドー」
@@ -3487,7 +3487,7 @@ and come through without a scratch.”
 
 @36153 Bright · ブライト
 > 「それで、結論は出たのか?」
-“So, have you made up your minds?”
+“So, have you reached a decision?”
 
 @36154 Judau · ジュドー
 # 审校：同 35850
@@ -3506,7 +3506,7 @@ are signing on with the {HeroMech}.”
 @36156 Judau · ジュドー
 > 「そのかわり、メシはちゃんと食わせて
 >  くれよな」
-“In return, you’d better feed us right, got it?”
+“In return, you’d better feed us right.”
 
 @36157 Milliardo · ミリアルド
 # 审校：原文“回収”指回收/打捞，现有译文“salvage”在语境中偏“打捞”，改为“recover”更中性且贴合米利亚尔多庄重的语气。
@@ -3766,11 +3766,11 @@ isn’t what they’re after.”
 # 审校：全局：弯撇号／弯引号
 > 「この地球を愛するというのなら、
 >  人間のためではなくてもいい
-“If you love this Earth, then it doesn’t have to be for humanity’s sake.
+“If you truly love this Earth, then you don’t have to do it for humanity.
 ---
 >  この母なる大地のために
 >  力を貸してください。博士」
-Lend us your strength for the sake of this Mother Earth, Doctor.”
+Lend us your strength for the sake of Mother Earth herself, Doctor.”
 
 @36189 Dr. Yotsuya · 四谷博士
 # 审校：全局：弯撇号／弯引号
@@ -3824,7 +3824,7 @@ heading down to Earth, Mr. October had it sent to us via La Vie en Rose.
 It was actually finished a while back, but
 ---
 >  月を出てしまったからね」
-we’d already left the Moon by then.”
+we’d already left the moon by then.”
 
 @36196 Chan · チェーン
 # 审校：全局：弯撇号／弯引号
@@ -3879,10 +3879,10 @@ Apparently she insisted we have it before we headed down to Earth, and wouldn’
 # 审校：全局：弯撇号／弯引号
 > 「いいじゃないか。
 >  おかげでかなりの戦力アップができた
-“What’s the harm? Thanks to her, our fighting strength got a big boost.
+“What’s the harm? Thanks to her, we’ve gotten a big boost in strength.
 ---
 >  感謝しないとな?」
-We ought to thank her, right?”
+We ought to thank her, don’t you think?”
 
 @36204 Bright · ブライト
 > 「それはそうだが……」

@@ -42,7 +42,7 @@
 # 触发：攻击（通用，8/16）
 # 审校：全局机械统一（引号／撇号／?!／啧／诱饵／奥拉力）
 > 「そう簡単に、やらせるかよっ!」
-“You think I’ll let you do that?!”
+“You think I’ll make it that easy?!”
 
 @11086 Judau · ジュドー
 # 触发：攻击（通用，9/16）
@@ -205,7 +205,7 @@
 @11114 Judau · ジュドー
 # 触发：轻伤（剩余 HP 90% 以上）（通用，3/5）
 > 「当たった!? けど、このくらいでっ!」
-“It hit?! But this much won’t stop me!”
+“I’m hit?! But this much won’t stop me!”
 
 @11115 Judau · ジュドー
 # 触发：轻伤（剩余 HP 90% 以上）（通用，4/5）
@@ -290,17 +290,17 @@
 @16387 Judau · ジュドー
 # 触发：使用〈ファンネル／マザーファンネル〉
 > 「そこだっ! ファンネル!!」
-“Right there! Funnel!!”
+“Right there! Funnels!!”
 
 @16388 Judau · ジュドー
 # 触发：使用〈ファンネル／マザーファンネル〉
 > 「ファンネル!!」
-“Funnel!!”
+“Funnels!!”
 
 @16389 Judau · ジュドー
 # 触发：使用〈ファンネル／マザーファンネル〉
 > 「いけっ!ファンネル!!」
-“Go! Funnel!!”
+“Go! Funnels!!”
 
 @16390 Judau · ジュドー
 # 触发：使用〈フィンファンネル〉

@@ -4,8 +4,8 @@ title: {en: "Charge! Destroy the Mobile Fortress! (Part 2)", ja: "突入!移動�
 section: "Route split: OZ, Independence Army and Complete Pacifism"
 page: "https://srw64.dreamquest.club/en/library/stage/135/"
 objectives:
-  - {win: "Generator destroyed", lose: "Ally battleship destroyed"}
-  - {win: "Generator destroyed within the turn limit", lose: "Ally battleship destroyed; turn limit reached"}
+  - {win: "Destroy the generator", lose: "Ally battleship destroyed"}
+  - {win: "Destroy the generator within the turn limit", lose: "Ally battleship destroyed; turn limit reached"}
   - {win: "All allies escape within the turn limit", lose: "Ally battleship destroyed; turn limit reached"}
 maps:
   - {id: 44, columns: 60, rows: 44}

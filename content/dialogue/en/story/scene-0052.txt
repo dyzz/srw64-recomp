@@ -113,7 +113,7 @@ being active in Northern Europe.”
 
 @35071 Eiji · エイジ
 > 「姉さんたちが?」
-“My sisters?”
+“My sister and the others?”
 
 @35072 Ginrei · 銀鈴
 # 审校：全局：弯撇号／弯引号
@@ -247,7 +247,7 @@ I watched the world here on Earth.
 ---
 >  そして気づいたのだ。
 >  エイジ、私は間違っていた
-And I came to realize. Eiji, I was wrong.
+And then I realized it, Eiji. I was wrong.
 ---
 >  そうお前にわびたかった」
 I wanted to apologize to you for that.”
@@ -351,7 +351,7 @@ through dialogue. But they told me about you, too.”
 # 审校：去掉 As expected
 > 「そうですか、月を拠点に。やはり
 >  トレーズ特佐の息のかかったものは
-“I see, so they’re using the Moon as their base. Anyone who came up under
+“I see, so they’re using the moon as their base. Anyone who came up under
 ---
 >  ひと筋縄ではいきませんな」
 Special Colonel Treize was never going to be easy to deal with.”
@@ -624,7 +624,7 @@ His Majesty is most displeased with your act of rebellion.”
 
 @35147 Takeru · タケル
 > 「黙れ!」
-“Silence!”
+“Shut up!”
 
 @35148 Baren · バレン
 > 「どうしても従う気はないということか?」
@@ -638,12 +638,12 @@ His Majesty is most displeased with your act of rebellion.”
 # 审校：“Even if you die”把主语弄丢了，与后一版本对齐
 > 「お前を殺しても目的は
 >  達成されるのだ。死ねマーズ!」
-“Killing you would serve our purpose just as well. Die, Mars!”
+“Killing you will serve our purpose just as well. Die, Mars!”
 
 @35151 Takeru · タケル
 # 审校：拟声词统一（Kuh→Ngh、Uwah→Waah、切→啧）
 > 「うわぁぁっ! く、くそっ!」
-“Waaaaah! D-Damn it!”
+“Waaaah! D-Damn it!”
 
 @35152 Baren · バレン
 # 审校：全局：弯撇号／弯引号
@@ -696,7 +696,7 @@ So this is what Zuul was talking about...”
 # 审校：全局：弯撇号／弯引号
 > 「くそっ、もし俺の命令で自由に
 >  なるというのなら、奴を倒せ!」
-“Damn it, if you really obey my commands, then take him down!”
+“Damn it! If you’ll obey my orders, then destroy him!”
 
 @35161 Takeru · タケル
 > 「こ、こんなところで
@@ -705,13 +705,13 @@ So this is what Zuul was talking about...”
 
 @35162 Takeru · タケル
 > 「こ、これは……」
-“W-What is this...”
+“Th-This is...”
 
 @35163 Baren · バレン
 # 审校：全局：弯撇号／弯引号
 > 「な……なんだこいつは?
 >  こんなものはデータにないぞ!?」
-“W-What is this thing? There’s nothing like it in our data!”
+“W-What is this thing? There’s nothing like this in the data!”
 
 @35164 ???
 # 审校：全局机械：?!/Gaia/Virose/Professor/Banjo
@@ -740,11 +740,11 @@ You may call their combined form Godmars.)
 # 审校：“He’s nothing but a bluff”对机器人说不通
 > 「しょせんはみかけ倒しにすぎない。
 >  一気にケリをつけてやる」
-“All show and nothing more. I’ll finish this in one stroke.”
+“All show and nothing more. I’ll finish this in one go.”
 
 @35169 Baren · バレン
 > 「きゃあああぁぁーっ!!」
-“Kyaaaaaah!!”
+“Kyaaaaaaah!!”
 
 @35170 Takeru · タケル
 > 「はあっ……はあっ……はあっ……」
@@ -763,7 +763,7 @@ You may call their combined form Godmars.)
 @35173 Bright · ブライト
 > 「なんだと? そこのロボット、
 >  聞こえるか! 正体をあかせ
-“What? You there, the robot, can you hear me? Identify yourself,
+“What? You there, robot, can you hear me? Identify yourself,
 ---
 >  さもなくば攻撃する!」
 or we will open fire!”
@@ -781,13 +781,13 @@ or we will open fire!”
 @35176 Kenji · ケンジ
 > 「タケルだと? タケル、なんだって
 >  そんなロボットに乗っている!?」
-“Takeru?! Takeru, what are you doing in a robot like that?!”
+“Takeru? Takeru, why are you piloting a robot like that?!”
 
 @35177 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
 > 「隊長、俺にもわからないんです。
 >  俺は……」
-“Commander, I don’t know either. I just...”
+“Commander, I don’t know either. I...”
 
 @35178 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
@@ -938,7 +938,7 @@ Now then, let’s begin purging the Treize faction. Hyahahahahaha!”
 ---
 >  あの敵が月を攻めるとは
 >  好都合だった」
-that enemy attacking the Moon works in our favor.”
+that enemy attacking the moon works in our favor.”
 
 @35203 Jerid · ジェリド
 # 审校：机械统一：特佐 保留为特殊部队军衔（用户 2026-09-26 定）
@@ -1103,11 +1103,11 @@ the Treize faction had already withdrawn. Shall we pursue?”
 # 审校：Moon 大写统一
 > 「放っておけ。月さえ確保できれば
 >  いい。バルジのバスク特佐に
-“Leave them. Securing the Moon is enough. Contact Special Colonel Bask at Barge.
+“Leave them. Securing the moon is enough. Contact Special Colonel Bask at Barge.
 ---
 >  連絡してくれ。私が月を落とした
 >  ことをあまり喜ばれないかもしれんがな」
-He may not be too pleased that I took the Moon, though.”
+He may not be too pleased that I took the moon, though.”
 
 @35234 Specials · スペシャルズ
 > 「……はっ」
@@ -1367,7 +1367,7 @@ His Excellency’s ideal. I will believe that those people have the power
 ---
 >  時代を動かす力があると、戦って
 >  勝ちとることができるのだと、信じよう
-to move the era, that they can fight for it and win.
+to move the era, that they can fight for and win
 ---
 >  トレーズ様の未来……
 >  この地球圏の未来を……)

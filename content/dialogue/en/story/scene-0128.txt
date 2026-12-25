@@ -90,7 +90,7 @@ Is she at the base?”
 ---
 >  必ず会いに来てくれるって、
 >  思ってたよ」
-I knew you’d come to see me.”
+I just knew you’d come to see me.”
 
 @28043 Four · フォウ
 # 审校：全局：弯撇号／弯引号
@@ -144,13 +144,13 @@ my head goes empty, and another me slips inside. So...”
 @28052 Kamille · カミーユ
 > 「だめだ。フォウは
 >  あのマシーンに乗っちゃいけない」
-“No. Four, you can’t ride that machine again.”
+“No. Four, you can’t get in that machine.”
 
 @28053 Four · フォウ
 # 审校：全局：弯撇号／弯引号
 > 「うん、カミーユがそうしろっていうんなら、
 >  もう乗らない
-“Okay. If you say so, Kamille, I won’t ride it anymore.
+“Okay. If you say so, Kamille, I won’t get in it anymore.
 ---
 >  ……ねぇカミーユ……あなた、
 >  あたしの敵じゃないよね?」
@@ -258,7 +258,7 @@ Jaburo Base. A long fight favors them. Crush them in one push!”
 # 审校：全局：弯撇号／弯引号
 > 「君の記憶を
 >  {HeroMech}で治す」
-“We’re going to restore your memories with the {HeroMech}.”
+“To the {HeroMech}. We’re going to get your memories back.”
 
 @28071 Four · フォウ
 > 「記憶? あたしの記憶?」
@@ -372,7 +372,7 @@ recognized as a core warrior of the {HeroMech}.”
 # 审校：全局：弯撇号／弯引号
 > 「だめだフォウ! それは悪魔の
 >  マシーンだ。それに乗っちゃいけない!」
-“No, Four! That’s the devil’s machine. You can’t get in it!”
+“No, Four! That’s the devil’s machine. Don’t get in it!”
 
 @28093 Four · フォウ
 > 「いいかげんにしろ!」
@@ -386,7 +386,7 @@ recognized as a core warrior of the {HeroMech}.”
 # 审校：全局：弯撇号／弯引号
 > 「お前たちはあたしをいじめにきた。あたし
 >  の記憶を奪ったのは、お前たちだ!」
-“You came to torment me. You’re the ones who stole my memories!”
+“You all came to torment me. You’re the ones who stole my memories!”
 
 @28096 Amuro · アムロ
 > 「サイコガンダム!?」
@@ -476,7 +476,7 @@ Find your answer in the Z. It’s the only way open to you.”
 
 @28112 Amuro · アムロ
 > 「カミーユ、離れていろ!」
-“Kamille, get clear!”
+“Kamille, stay back!”
 
 @28113 Kamille · カミーユ
 # 审校：全局：弯撇号／弯引号
@@ -510,7 +510,7 @@ Answer me, Four!”
 
 @28118 Four · フォウ
 > 「うぅっ……カ、カミーユ……あなたなの?」
-“Ugh... Ka-Kamille... is that you?”
+“Ugh... K-Kamille... is that you?”
 
 @28119 Kamille · カミーユ
 # 审校：全局：弯撇号／弯引号
@@ -770,17 +770,17 @@ Just rest easy.”
 ---
 >  会えるわ。本当に……あなたの
 >  中へ入ることができるんだから……)
-Truly... because I can become one with you...)
+Because now... I can truly become a part of you...)
 
 @28161 Kamille · カミーユ
 # 审校：全局：弯撇号／弯引号
 > 「フォウ!? しっかりしろ、フォウ!
 >  目をあけろよ! ウソだろ
-“Four?! Stay with me, Four! Open your eyes! It can’t be...
+“Four?! Stay with me, Four! Open your eyes! It can’t be true.
 ---
 >  こんなの、ウソだろ!?
 >  フォォォォォーウッ!!」
-this can’t be happening! Fouuuuur!!”
+This can’t be true! Foouuuuuur!!”
 
 @28162 Amuro · アムロ
 > 「人は……同じ過ちを繰り返す……
@@ -840,7 +840,7 @@ We can make as many memories as we want...”
 # 审校：全局：弯撇号／弯引号
 > 「カミーユ、サイコガンダムは破壊した。
 >  大丈夫だとは思うが
-“Kamille, I destroyed the Psycho Gundam. I don’t expect any trouble, but
+“Kamille, the Psycho Gundam has been destroyed. I doubt there’s cause for worry, but
 ---
 >  薬物の問題もある。
 >  ハサン先生にみてもらえ」
@@ -860,7 +860,7 @@ there’s still the matter of the drugs. Have Dr. Hasan examine her.”
 # 审校：全局：弯撇号／弯引号
 > 「俺たちと同じにはならなかったか……
 >  よけいな心配だったようだな」
-“So you didn’t end up like us... Seems I worried for nothing.”
+“So they didn’t end up like us... Seems I worried for nothing.”
 
 @28175 Quattro · クワトロ
 # 审校：全局：弯撇号／弯引号
@@ -909,11 +909,11 @@ there’s still the matter of the drugs. Have Dr. Hasan examine her.”
 # 审校：全局：弯撇号／弯引号
 > 「カミーユ……かわいそうだが、
 >  君はまだ戦うことを
-“Kamille... It’s cruel, I know, but you can’t afford
+“Kamille... I’m sorry, but you can’t afford to stop fighting yet.
 ---
 >  やめるわけにはいかない身だ。戦士は
 >  生きている限り戦わねばならんのだ」
-to stop fighting yet. A warrior must fight for as long as he lives.”
+A warrior must fight as long as he lives.”
 
 @28185 Kamille · カミーユ
 > 「……大尉……シャア……アズナブル。
@@ -927,7 +927,7 @@ make a world where this never happens again.”
 @28186 Quattro · クワトロ
 # 审校：全局：弯撇号／弯引号
 > 「……ああ……そうだな、カミーユ……」
-“...Yes... you’re right, Kamille...”
+“...Yes... You’re right, Kamille...”
 
 @28187 Kamille · カミーユ
 # 审校：拟声词统一（Kuh→Ngh、Uwah→Waah、切→啧）
@@ -1009,10 +1009,10 @@ tradition and dignity, and rule the world!”
 @28196 Treize · トレーズ
 > 「デルマイユ公、ジャミトフ閣下、
 >  私はロームフェラ財団の進む道に
-“Duke Dermail, Your Excellency Jamitov, I cannot bring myself to
+“Duke Dermail, Your Excellency Jamitov, I cannot agree with
 ---
 >  賛同いたしかねます」
-agree with the path the Romefeller Foundation is taking.”
+the path the Romefeller Foundation is taking.”
 
 @28197 Dermail · デルマイユ
 > 「なに?」
@@ -1021,11 +1021,11 @@ agree with the path the Romefeller Foundation is taking.”
 @28198 Treize · トレーズ
 > 「古き良き伝統とは、人間の
 >  奥深い感情が築き上げた
-“Good old tradition is the history of compassion built up by
+“Time-honored tradition is a history of compassion, built up by
 ---
 >  いたわりの歴史。私は、戦うことが
 >  時に美しいことと考えるとともに
-the deep emotions of humankind. While I believe that fighting can at times be beautiful,
+the deepest of human emotions. While I believe that fighting can at times be beautiful,
 ---
 >  命が尊いことを訴えて、失われゆく
 >  魂に哀悼の意を表したい」
@@ -1047,15 +1047,15 @@ intend to defy Romefeller?”
 ---
 >  戦う姿、その姿勢と考えます。
 >  しかし、ロームフェラの築く時代は
-but the act of fighting, that very stance. Yet will the age Romefeller builds not
+but the will to fight, and the bearing of those who do. Yet will the age Romefeller builds not
 ---
 >  後の世に恥ずべきものとなりは
 >  しないでしょうか。今この世界には
-become a shame to future generations? Even now, this world holds
+be a shame to future generations? Even now, this world holds
 ---
 >  私の理想を越えて、未来を
 >  見続ける戦士たちがおります
-warriors who surpass my ideals and keep watching the future.
+warriors who have gone beyond my ideals and keep their eyes on the future.
 ---
 >  かつての帝国の支配の時代、
 >  そして今ロームフェラが
@@ -1073,19 +1073,19 @@ they still hold fast to the will to fight for their ideals.”
 # 审校：put an end to themselves with decline 不通
 > 「美しく思われた人々の感情は
 >  常に悲しく、重んじた伝統も
-“The emotions of those we found beautiful are always sad, and the traditions we
+“The human emotions once thought beautiful are always sorrowful, and the traditions once honored
 ---
 >  いずれは弱者たちの叫びの中へ
 >  消え失せる。戦いにおける勝者は
-cherished will in time vanish amid the cries of the weak. The victors in battle
+will one day vanish amid the cries of the weak. The victor in battle
 ---
 >  歴史の中で衰退という
 >  終止符を打たねばならず
-are fated, in history, to meet their end in decline,
+is fated, in history, to end in decline,
 ---
 >  新たな時代の担い手は
 >  敗者の中にこそ生まれいずる」
-and the bearers of a new age are born from among the defeated.”
+and it is among the defeated that the bearers of a new age are born.”
 
 @28202 Dermail · デルマイユ
 > 「トレーズ、何がいいたい?」

@@ -197,7 +197,7 @@ I’ll take as many of you down with me as I can!”
 ---
 >  けっ、なんだよゲリラどもが、もう使って
 >  やがんのか
-Heh, what the hell, the guerrillas are already using it?
+Tch, what the hell, the guerrillas are already using it?
 ---
 >  おい、報告書じゃ確か
 >  大破してたはずだな?」
@@ -267,7 +267,7 @@ Tell me your name.”
 But we should be glad the unit at least survived...
 ---
 >  アポリー中尉、どうか?」
-Lieutenant Apolly, what do you think?”
+Lieutenant Apolly, how is yours handling?”
 
 @17652 Apolly · アポリー
 # 审校：全局：弯撇号／弯引号
@@ -412,7 +412,7 @@ See you around, {HeroName}.”
 
 @17669 Selain · セレイン（本话主角）
 > 「これで、終わりか……」
-“So this is the end...”
+“So it’s over...”
 
 @17670 Selain · セレイン（本话主角）
 # 审校：全局：弯撇号／弯引号

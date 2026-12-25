@@ -183,12 +183,12 @@ take you over.”
 # 审校：全局：弯撇号／弯引号
 > 「な……なんだ!? この感じ、
 >  このざらつきは!? 貴様か!」
-“W-What?! This feeling, this grating sensation?! It’s you!”
+“W-what?! This feeling, this grating sensation?! It’s you!”
 
 @41968 Ple · プル
 > 「……!? なんであたしのことが
 >  わかるの!?」
-“...?! How do you know who I am?!”
+“...?! How do you know about me?!”
 
 @41969 Judau · ジュドー
 # 审校：全局：弯撇号／弯引号
@@ -208,27 +208,27 @@ take you over.”
 # 审校：全局：弯撇号／弯引号
 > 「ジュドー、わかったよ、
 >  サイコガンダムのパイロットが」
-“Judau, I know now who the Psycho Gundam’s pilot is.”
+“Judau, I figured it out. The pilot of the Psycho Gundam.”
 
 @41973 Ple-Two · プルツー
 # 审校：统一“不快”母题，英文去掉生硬的 wretch
 > 「くっ……不愉快な奴が!!」
-“Ngh... what an unpleasant brat!!”
+“Ngh... you unpleasant thing!!”
 
 @41974 Ple · プル
 # 审校：全局：弯撇号／弯引号
 > 「当たり前だよ、不愉快なのは」
-“Of course it’s unpleasant.”
+“Of course you find me unpleasant.”
 
 @41975 Ple-Two · プルツー
 > 「な、なんだと!? なんだ、何をいう!?」
-“W-What?! What, what are you saying?!”
+“W-what?! What, what are you saying?!”
 
 @41976 Ple · プル
 # 审校：全局：弯撇号／弯引号
 > 「人はね、人間はね、自分を見る
 >  のが不愉快なのよ。でもね、どんなに
-“People... human beings hate seeing themselves. But no matter how
+“People, you know, human beings, don’t like looking at themselves. But no matter how
 ---
 >  不愉快でも、どんなに憎くっても、
 >  自分をやめることはできないのよ!」
@@ -236,17 +236,17 @@ unpleasant it is, no matter how much you hate it, you can’t stop being yoursel
 
 @41977 Ple-Two · プルツー
 > 「な……何をいってるんだ、お前は!?」
-“W-What are you talking about?!”
+“W-what are you talking about?!”
 
 @41978 Ple · プル
 # 审校：全局：弯撇号／弯引号
 > 「あたしはあなたよ。あなたはあたしなのよ!
 >  あなたはあたしのいっとう激しい
-“I am you. You are me! You’re me with nothing but the wildest
+“I am you. You are me! You’re the one who got only the most violent
 ---
 >  ところだけを持った人でしょ!?
 >  あたしは、エルピー・プル!」
-parts left, aren’t you?! I’m Elpeo Ple!”
+parts of me, aren’t you?! I’m Elpeo Ple!”
 
 @41979 Ple-Two · プルツー
 > 「私はプルツーだ……
@@ -258,13 +258,13 @@ parts left, aren’t you?! I’m Elpeo Ple!”
 # 检查提示：未用必用译名：プルツー→Ple-Two
 > 「プルツー……? まるで……
 >  プルそっくりじゃないか……」
-“Ple-Two...? She’s... just like Ple...”
+“Ple-Two...? She looks... just like Ple...”
 
 @41981 Ple-Two · プルツー
 # 审校：全局：弯撇号／弯引号
 > 「こいつらをやればいいのか?
 >  ずいぶんと簡単そうじゃないか」
-“All I have to do is take these guys out? Doesn’t look too hard.”
+“I just have to take these guys out? Doesn’t look too hard.”
 
 @41982 Kamille · カミーユ
 # 审校：全局：弯撇号／弯引号
@@ -273,16 +273,16 @@ parts left, aren’t you?! I’m Elpeo Ple!”
 
 @41983 Four · フォウ
 > 「あ……あぁ……いや、カミーユ……」
-“Ah... aah... no, Kamille...”
+“A... aah... no, Kamille...”
 
 @41984 Kamille · カミーユ
 # 审校：全局：弯撇号／弯引号
 > 「フォウ!? しっかりするんだ、フォウ。
 >  あのマシンの波動に、とりこまれちゃ
-“Four?! Pull yourself together, Four. You mustn’t let that machine’s waves
+“Four?! Pull yourself together, Four. Don’t let that machine’s waves
 ---
 >  いけない」
-pull you in.”
+take you over.”
 
 @41985 Judau · ジュドー
 > 「なんだ……この感じ……」
@@ -313,7 +313,7 @@ pull you in.”
 @41991 Ple-Two · プルツー
 > 「くっ……なんだ、なんでこんなに
 >  気持ちが悪い!? お前か
-“Ngh... what is this, why does it feel so awful?! Is it you?
+“Ngh... what is it, why does this feel so awful?! Is it you?
 ---
 >  お前がいけないのか!」
 Are you the one doing this?!”
@@ -332,7 +332,7 @@ makes you feel awful. Why can’t you see that?!”
 @41993 Ple-Two · プルツー
 > 「うるさい! お前たちを倒せば、
 >  こんなのはすぐに治る!」
-“Shut up! Once I’ve beaten you all, this’ll go away!”
+“Shut up! Once I defeat you, this will go away in no time!”
 
 @41994 Judau · ジュドー
 # 审校：全局：弯撇号／弯引号
@@ -441,7 +441,7 @@ they may indeed prove interesting...”
 
 @42009 Lawrence · ローレンス
 > 「……類似データの登録がありますな」
-“...There is a matching record registered, my lady.”
+“...There is a similar record on file, my lady.”
 
 @42010 Manami · マナミ（按段落 3DD4）
 # 审校：全局：弯撇号／弯引号
@@ -457,12 +457,12 @@ they may indeed prove interesting...”
 # 审校：“一样的家伙”重复，读起来绕
 > 「あの時の奴と同様の奴だ。
 >  ムサシが死んだあの時と」
-“Same kind as that one. The one from when Musashi died.”
+“Same type as that one back then. The time Musashi died.”
 
 @42013 Koji · 甲児
 > 「ちっきしょう! てめぇら
 >  いったいなんなんだよ!?」
-“Damn it! Just who the hell are you people?!”
+“Damn it! Just what the hell are you bastards?!”
 
 @42014 J-Ren · ジェイ＝レン
 > 「我らは“アル＝イー＝クイス”。
@@ -470,7 +470,7 @@ they may indeed prove interesting...”
 “We are Al-E-Quis. We are the will of the great galaxy,
 ---
 >  それを体現するもの」
-and its embodiment.”
+and those who embody it.”
 
 @42015 Tetsuya · 鉄也
 > 「けっ、わけのわかんねぇことばっかり
@@ -478,12 +478,12 @@ and its embodiment.”
 “Tch, nothing but gibberish out of you.
 ---
 >  いったい何が目的だ!?」
-What the hell is your goal?!”
+What the hell are you after?!”
 
 @42016 J-Ren · ジェイ＝レン
 # 审校：Eternal existence 生硬，与后文呼应
 > 「永遠の存続を」
-“To endure for all eternity.”
+“Eternal continuation.”
 
 @42017 Tetsuya · 鉄也
 > 「なんだと?」
@@ -503,11 +503,11 @@ What the hell is your goal?!”
 @42020 J-Ren · ジェイ＝レン
 > 「……確かに、強いな。だがこの
 >  程度では……」
-“...You are indeed strong. But at this level...”
+“...You are strong, I grant you. But this much...”
 
 @42021 J-Ren · ジェイ＝レン
 > 「我を倒すにはいたらぬぞ」
-“You are not yet strong enough to defeat me.”
+“...will not be enough to defeat me.”
 
 @42022 J-Ren · ジェイ＝レン
 > 「なるほど……この力か……」
@@ -562,11 +562,11 @@ but can’t we do something about it?”
 # 审校：全局：弯撇号／弯引号
 > 「まったくだぜ。オレたちはズールを倒して
 >  とてもかないやしないって思ってた
-“You said it. We beat Zuul, and the Galactic Empire, the guys we thought we could never beat,
+“You said it. We beat Zuul, and even the Galactic Empire, who we never thought we could beat,
 ---
 >  銀河帝国軍だって
 >  もうほとんど敵じゃないんだぜ?」
-are barely a threat anymore, y’know?”
+is barely a threat anymore, y’know?”
 
 @42031 Chum · チャム
 # 审校：全局：弯撇号／弯引号
@@ -599,13 +599,13 @@ any connection to Muge Zorbados or the Galactic Empire.”
 # 审校：与 42016 的说法呼应
 > 「わからないな。永遠の存続って
 >  いったって、何を存続させるんだかさ」
-“I don’t get it. Endure for eternity... but endure what, exactly?”
+“No idea. ‘Eternal continuation’... of what, exactly?”
 
 @42037 Maria · マリア
 # 审校：全局：弯撇号／弯引号
 > 「……ねぇ兄さん、あたし
 >  “アル＝イー＝クイス”って
-“...Hey, brother, I feel like I’ve heard the name Al-E-Quis
+“...Hey, brother, I feel like I’ve heard the name ‘Al-E-Quis’
 ---
 >  どこかで聞いたことがあるような気が
 >  するんだけど……」
@@ -617,7 +617,7 @@ somewhere before...”
 
 @42039 Koji · 甲児
 > 「何か知ってるのか、大介さん?」
-“Do you know something about it, Daisuke?”
+“Do you know something, Daisuke?”
 
 @42040 Daisuke · 大介
 # 审校：全局：弯撇号／弯引号
@@ -865,23 +865,23 @@ Let’s rest as much as we can while we can. We’ll talk after that.”
 @42071 Uchuta · 宇宙太
 # 审校：全局：弯撇号／弯引号
 > 「まだ敵が残ってるっていうことだからな」
-“Not with the enemy still out there.”
+“Not with enemies still out there.”
 
 @42072 Kappei · 勝平
 # 审校：全局：弯撇号／弯引号
 > 「アルイー……なんとかってのとアクシズだろ
 >  気にするなよ、そんなの」
-“The Al... whatever-it’s-called and Axis, right? Forget about all that.”
+“Al-E... whatever, and Axis, right? Don’t sweat it.”
 
 @42073 Keiko · 恵子
 # 审校：全局：弯撇号／弯引号
 > 「そうはいってもね、勝平。
 >  ブライト艦長やみんなが、あれだけ
-“Still, Kappei. Captain Bright and the others are really
+“Come on, Kappei. Captain Bright and everyone are
 ---
 >  心配しているんだから、
 >  少しは気にかけてもいいんじゃないの」
-worried. Couldn’t you at least care a little?”
+this worried, so you could at least care a little, couldn’t you?”
 
 @42074 Kappei · 勝平
 # 审校：全局：弯撇号／弯引号
@@ -901,10 +901,10 @@ we’ll have to fight.”
 @42076 Kappei · 勝平
 > 「そういうこと! いまのところ俺たちに
 >  できることは戦うことだけさ……
-“Exactly! Right now, all we can do is fight...
+“Exactly! For now, all we can do is fight...
 ---
 >  そんじゃ、おやすみ…………」
-Well then, good night...”
+So, good night...”
 
 @42077 Keiko · 恵子
 # 审校：全局：弯撇号／弯引号
@@ -920,12 +920,12 @@ Well then, good night...”
 @42079 Wufei · 五飛
 > 「う……なんだここは?
 >  貴様、俺に何をした!」
-“Ugh... where am I? You! What did you do to me?!”
+“Ugh... Where am I? What did you do to me?!”
 
 @42080 Cath · キャス
 # 审校：全局：弯撇号／弯引号
 > 「ひゃっ、なによいきなり。危ないじゃない」
-“Eek, what’s gotten into you all of a sudden? Watch it!”
+“Eek, what’s with you all of a sudden? Watch it!”
 
 @42081 Sally · サリィ
 > 「落ち着きなさい、五飛」

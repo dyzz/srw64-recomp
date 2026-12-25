@@ -354,7 +354,7 @@ I was scared.”
 ---
 >  誤差ゼロコンマ+2。
 >  変形システム……正常。よしっと」
-error zero point +2. Transform system... normal. All right.”
+error, plus zero point two. Transform system... normal. All right.”
 
 @19883 Astonaige · アストナージ
 # 审校：全局：弯撇号／弯引号
@@ -642,7 +642,7 @@ our ambition will advance by leaps and bounds!”
 
 @19931 Ark · アーク（按段落 3DD1）
 > 「こ、こんなにいるのか……!?」
-“Th-There’s this many of them...?!”
+“Th-That many of them...?!”
 
 @19932 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
@@ -935,7 +935,7 @@ so we have almost nothing left.”
 @19979 David · デビッド
 # 审校：全局：弯撇号／弯引号
 > 「そりゃ冗談じゃないぜ!」
-“No way, that’s not happening!”
+“You’ve gotta be kidding me!”
 
 @19980 Simone · シモーヌ
 > 「あーったく、いやしいのね、あんたたちは」

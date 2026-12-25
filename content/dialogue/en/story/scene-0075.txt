@@ -27,7 +27,7 @@
 
 @31299 Roze · ロゼ
 > 「未来に生きるために」
-“To live for the future.”
+“So that you may live for the future.”
 
 @31300 Marg · マーグ
 > 「未来に?」
@@ -45,19 +45,19 @@
 # 审校：全局：弯撇号／弯引号
 > 「地球の軍勢です。いくつかの
 >  勢力にわかれておりますが
-“These are Earth’s forces. They’re split into several factions, but
+“Earth’s forces. They’re divided into several factions,
 ---
 >  我が銀河帝国軍の
 >  先遣艦隊は勢力の区別なく
-the objective of our Galactic Empire advance fleet is to gauge their strength,
+but the Galactic Empire’s advance fleet makes no distinction between them.
 ---
 >  これらの戦力を把握すること、
 >  また、これに可能な限り大きな
-whatever the faction, and to inflict as much damage
+Our goal is to assess their full strength and to inflict as much
 ---
 >  ダメージを与えることを目標として
 >  おります」
-on them as possible.”
+damage upon them as we possibly can.”
 
 @31304 Marg · マーグ
 > 「地球……」
@@ -66,20 +66,20 @@ on them as possible.”
 @31305 Roze · ロゼ
 > 「そして、ズール皇帝陛下じきじきに
 >  隊長に与えられたもっとも重要な
-“And your most important mission, Commander, given to you by Emperor Zuul himself,
+“And the most important mission that His Majesty Emperor Zuul himself
 ---
 >  任務が、裏切り者マーズの
 >  抹殺です」
-is to eliminate the traitor Mars.”
+bestowed upon you, Commander, is the elimination of the traitor Mars.”
 
 @31306 Marg · マーグ
 # 审校：全局：弯撇号／弯引号
 > 「裏切り者マーズの抹殺……
 >  マーズという奴は地球の勢力に
-“Eliminate the traitor Mars... So this Mars is hiding
+“Eliminate the traitor Mars... So this Mars fellow is
 ---
 >  まぎれこんでいるのだな?」
-among Earth’s forces?”
+hiding among Earth’s forces?”
 
 @31307 Roze · ロゼ
 > 「はい
@@ -158,7 +158,7 @@ spouting off whatever the hell suits you!”
 # 审校：全局：Dr. Hasan／Barge 拼写统一
 > 「当然だな、我々の戦力を
 >  味方につけるのに
-“Naturally. For our forces on your side,
+“Naturally. To have our forces on your side,
 ---
 >  そのくらいは安いものだ。もう1つ、
 >  我々はこのあとバルジにおもむき
@@ -385,19 +385,19 @@ Well, I’m probably overthinking it.”
 # 审校：全局：弯撇号／弯引号
 > 「来たか。特尉、君はこれまで
 >  どうやって生き延びてきた」
-“Ah, you’ve come. Special Lieutenant, how is it you’ve survived this long?”
+“So you’re here. Special Lieutenant, how have you managed to survive this long?”
 
 @31347 Jerid · ジェリド
 # 审校：全局：弯撇号／弯引号
 > 「は、自分は、ただ
 >  敵を倒すまでは死ねないと……」
-“Sir, I... I simply can’t die until I’ve defeated the enemy...”
+“Sir, I just... told myself I couldn’t die until I’d defeated the enemy...”
 
 @31348 Jamitov · ジャミトフ
 # 审校：全局：弯撇号／弯引号
 > 「ふむ……特尉、これをあずける。
 >  ハマーンとの会談には、同席しろ」
-“Hmm... Special Lieutenant, I leave this with you. You will sit in on the talks with Haman.”
+“Hmm... Special Lieutenant, take this. You’ll be sitting in on the talks with Haman.”
 
 @31349 Jerid · ジェリド
 # 审校：リスト型应为wrist-mounted（腕装型），不是list-type；句末原文是「……?」，保留省略号加问号。
@@ -409,7 +409,7 @@ Well, I’m probably overthinking it.”
 # 审校：strange不贴切
 > 「ハマーンがおかしな動きをすれば、
 >  遠慮なく使え」
-“If Haman makes any suspicious move, use it without hesitation.”
+“If Haman tries anything, don’t hesitate to use it.”
 
 @31351 Jerid · ジェリド
 > 「はっ、了解です!」
@@ -454,24 +454,24 @@ Serve us well enough, and I might even let you have one of the Sides.”
 # 审校：全局：弯撇号／弯引号
 > 「勘違いなさっては困る。
 >  我々は、望むなら力を
-“You mistake us. We are offering, if you so wish, to
+“Do not mistake us. We are simply offering to lend you our strength
 ---
 >  貸してやろうといっているのだ。そちらの
 >  指揮など受けるつもりは毛頭ない」
-lend you our strength. We have no intention whatsoever of taking your orders.”
+if you want it. We have no intention whatsoever of taking orders from you.”
 
 @31358 Dermail · デルマイユ
 # 审校：全局：弯撇号／弯引号
 > 「たかが亡国の残党の分際で、
 >  つけあがるな
-“Know your place, you mere remnant of a fallen nation!
+“Know your place, remnant of a fallen nation.
 ---
 >  我がロームフェラ財団とOZの
 >  モビルドール部隊を敵にして
-Do you really think you can win against the Romefeller Foundation and
+Do you really think you can win against the Romefeller Foundation, OZ,
 ---
 >  勝てるつもりでおるのか?」
-OZ’s Mobile Doll Corps?”
+and our Mobile Doll Corps?”
 
 @31359 Haman · ハマーン
 # 审校：My dear noble不通
@@ -502,10 +502,10 @@ Base rabble after all, with no grasp of the weight of tradition.”
 @31363 Haman · ハマーン
 > 「交渉は決裂だな。
 >  我らの力、とくとお目にかけよう。が
-“Then these talks are over. You will see our power in full. But
+“Then these talks are over. You shall see our power for yourselves. However,
 ---
 >  貴様らはここで死んでもらう」
-you yourselves will die here.”
+you will die here.”
 
 @31364 Jerid · ジェリド
 # 审校：全局：弯撇号／弯引号
@@ -541,13 +541,13 @@ you yourselves will die here.”
 
 @31371 Jerid · ジェリド
 > 「待て、ハマーン!!」
-“Wait, Haman!!”
+“Wait, Haman!”
 
 @31372 Beltorchika · ベルトーチカ
 # 审校：全局：barge-4
 > 「ブライト艦長! グワダンが
 >  バルジに砲撃を開始しました!」
-“Captain Bright! The Gwadan has begun bombarding Barge!”
+“Captain Bright! The Gwadan has begun firing on Barge!”
 
 @31373 Bright · ブライト
 > 「何だと!?」
@@ -557,7 +557,7 @@ you yourselves will die here.”
 # 审校：全局：弯撇号／弯引号
 > 「グワダンの発光信号確認!
 >  援護頼む、です」
-“Signal light from the Gwadan! It says, ‘Requesting support.’”
+“Signal lamp from the Gwadan! It reads, ‘Request support.’”
 
 @31375 Alan · アラン
 > 「早すぎるな」
@@ -572,11 +572,11 @@ you yourselves will die here.”
 # 审校：落とさせるな是别让它被击落，原英文意思反了
 > 「約束だ、しかたあるまい。
 >  バルジ方面に一斉射!
-“A promise is a promise. So be it. Full salvo toward Barge!
+“A promise is a promise. We have no choice. Full salvo toward Barge!
 ---
 >  各機、出撃しろ!
 >  グワダンを落とさせるな!」
-All units, launch! Don’t let them shoot down the Gwadan!”
+All units, launch! Don’t let them sink the Gwadan!”
 
 @31378 Jamitov · ジャミトフ
 # 审校：呼人的语气
@@ -590,15 +590,15 @@ All units, launch! Don’t let them shoot down the Gwadan!”
 
 @31380 Jamitov · ジャミトフ
 > 「シロッコか? デルマイユはどうした」
-“Scirocco? Where is Dermail?”
+“Scirocco? Where’s Dermail?”
 
 @31381 Scirocco · シロッコ
 > 「ここには我々しかいない」
-“There is no one here but us.”
+“There’s no one here but us.”
 
 @31382 Jamitov · ジャミトフ
 > 「シロッコ? ……貴様!!」
-“Scirocco? ...You!!”
+“Scirocco? ...You bastard!!”
 
 @31383 Scirocco · シロッコ
 # 审校：全局：弯撇号／弯引号
@@ -609,7 +609,7 @@ All units, launch! Don’t let them shoot down the Gwadan!”
 # 审校：机械统一：特佐 保留为特殊部队军衔（用户 2026-09-26 定）
 > 「おお、シロッコ特佐!
 >  ジャミトフはどうした?」
-“Oh, Special Colonel Scirocco! What has become of Jamitov?”
+“Oh, Special Colonel Scirocco! What’s become of Jamitov?”
 
 @31385 Scirocco · シロッコ
 > 「……残念ながら、
@@ -638,15 +638,15 @@ without a doubt.”
 # 审校：全局：barge-4
 > 「デルマイユ公、
 >  このままハマーンを逃してはなりません
-“Lord Dermail, we must not let Haman escape now.
+“Lord Dermail, we must not let Haman escape like this.
 ---
 >  本来ならばバスク特佐に
 >  指揮をとっていただくべきですが
-By rights, Special Colonel Bask should take command, but
+By rights, Special Colonel Bask ought to take command, but
 ---
 >  バルジは混乱しており、
 >  時間もありません」
-Barge is in chaos, and there is no time.”
+Barge is in chaos, and there’s no time.”
 
 @31390 Dermail · デルマイユ
 # 审校：机械统一：特佐 保留为特殊部队军衔（用户 2026-09-26 定）
@@ -693,11 +693,11 @@ Strike the Gwadan at once!!”
 # 审校：语法
 > 「フフッ、律義な奴らだ。
 >  聞こえるか、{HeroMech}
-“Heh heh, how very loyal of them. Can you hear me, {HeroMech}?
+“Heh heh, they keep their word, I see. Can you hear me, {HeroMech}?
 ---
 >  グワダンを戦線から離脱させたい
 >  援護してくれると助かる」
-I want to pull the Gwadan out of the fighting. I would appreciate your cover.”
+I’d appreciate your support in getting the Gwadan off the battle line.”
 
 @31397 Beauty · ビューティ
 # 审校：“好大的口气”不贴切
@@ -716,7 +716,7 @@ I want to pull the Gwadan out of the fighting. I would appreciate your cover.”
 ---
 >  グワダンとキュベレイを
 >  落とさせるなよ!!」
-Don’t let the Gwadan or the Qubeley get shot down!!”
+Don’t let them take down the Gwadan or the Qubeley!!”
 
 @31400 Bask · バスク
 # 审校：机械统一：特尉 保留为特殊部队军衔（用户 2026-09-26 定）
@@ -731,12 +731,12 @@ and you, {HeroMech}! Special Lieutenant Gates Capa, you can handle this, yes?!�
 @31401 Gates · ゲーツ
 > 「はっ。問題ありません。
 >  ロザミアも順調です」
-“Yes, sir. No problems here. Rosamia is performing well too.”
+“Yes, sir. No problem. Rosamia is in good shape as well.”
 
 @31402 Bask · バスク
 # 审校：全局：弯撇号／弯引号
 > 「よぉし、奴らを生かして帰すな!」
-“Good. Don’t let them get out of this alive!”
+“All right, don’t let them get out of here alive!”
 
 @31403 Haman · ハマーン
 > 「グワダンが離脱したか。
@@ -761,7 +761,7 @@ and you, {HeroMech}! Special Lieutenant Gates Capa, you can handle this, yes?!�
 ---
 >  やっておかねば、シロッコに対して
 >  示しがつかん!」
-I’ll have nothing to show Scirocco!”
+I’ll never be able to face Scirocco!”
 
 @31407 Specials · スペシャルズ
 > 「増援、来ました!」
@@ -783,16 +783,16 @@ I, Marg, will eliminate you!”
 @31410 Takeru · タケル
 > 「マーグ……兄さん!? いったい
 >  どうしたっていうんだ、マーグ!
-“Marg... brother?! What on earth has happened to you, Marg?!
+“Marg... brother?! What’s gotten into you, Marg?!
 ---
 >  俺の兄は、そんな男じゃなかった」
-My brother was never that kind of man.”
+My brother was never that kind of man!”
 
 @31411 Marg · マーグ
 # 审校：“我是一个人”生硬
 > 「兄だって!? ハハハハハッ、俺は
 >  ひとりだ。弟をもった覚えはない」
-“Brother?! Hahahahaha, I’m alone in this world. I don’t recall ever having a little brother.”
+“Brother?! Hahahahaha! I stand alone. I don’t recall ever having a brother.”
 
 @31412 Takeru · タケル
 > 「マーグッ!!」
@@ -800,7 +800,7 @@ My brother was never that kind of man.”
 
 @31413 Marg · マーグ
 > 「問答無用。覚悟しろ、マーズ!」
-“No more talk. Prepare yourself, Mars!”
+“Enough talk. Prepare yourself, Mars!”
 
 @31414 Marg · マーグ
 > 「ロゼ、マーズはどこだ」
@@ -820,7 +820,7 @@ My brother was never that kind of man.”
 @31417 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
 > 「あれは……まさかマーグ……兄さん!?」
-“That’s... no, it can’t be Marg... brother?!”
+“That’s... it can’t be, Marg... brother?!”
 
 @31418 Marg · マーグ
 # 审校：全局：弯撇号／弯引号
@@ -835,13 +835,13 @@ by order of Emperor Zuul, I, Marg, will eliminate you!”
 @31419 Takeru · タケル
 > 「いったいどうしたっていうんだ、マーグ!?
 >  俺の兄はそんな男じゃなかった」
-“What on earth has happened to you, Marg?! My brother was never that kind of man.”
+“What’s gotten into you, Marg?! My brother was never that kind of man!”
 
 @31420 Marg · マーグ
 # 审校：“我是一个人”生硬
 > 「兄だって!? ハハハハハッ、俺は
 >  ひとりだ。弟をもった覚えはない」
-“Brother?! Hahahahaha, I’m alone in this world. I don’t recall ever having a little brother.”
+“Brother?! Hahahahaha! I stand alone. I don’t recall ever having a brother.”
 
 @31421 Takeru · タケル
 > 「マーグッ!!」
@@ -849,7 +849,7 @@ by order of Emperor Zuul, I, Marg, will eliminate you!”
 
 @31422 Marg · マーグ
 > 「問答無用。覚悟しろ、マーズ!」
-“No more talk. Prepare yourself, Mars!”
+“Enough talk. Prepare yourself, Mars!”
 
 @31423 Takeru · タケル
 > 「マーグ、お前は本当にマーグなのか?
@@ -868,7 +868,7 @@ by order of Emperor Zuul, I, Marg, will eliminate you!”
 # 审校：被动句生硬
 > 「貴様のような奴はズール皇帝の
 >  名のもとに処分してくれる!」
-“In the name of Emperor Zuul, I’ll dispose of the likes of you!”
+“In the name of Emperor Zuul, I’ll dispose of scum like you!”
 
 @31427 Takeru · タケル
 > 「マーグ、やめろぉぉーっ!」
@@ -956,12 +956,12 @@ Well then, shall we get going?”
 
 @31441 Bask · バスク
 > 「ぬおっ!? バ、バカな……!」
-“Ngh?! I-Impossible...!”
+“Ngh?! I-impossible...!”
 
 @31442 Gates · ゲーツ
 # 审校：全局：弯撇号／弯引号
 > 「くっ……私がやられる……!?」
-“Ngh... I’m beaten...?!”
+“Ngh... I’m going down...?!”
 
 @31443 Rosamia · ロザミア
 > 「きゃああぁぁぁーっ!!」
@@ -1004,13 +1004,13 @@ Well then, shall we get going?”
 # 审校：全局：弯撇号／弯引号
 > 「なんだ!? この私に
 >  プレッシャーを与えるだと!?」
-“What?! You dare pressure me, of all people?!”
+“What is this?! Such pressure, and on me?!”
 
 @31452 Jerid · ジェリド
 # 审校：全局：弯撇号／弯引号
 > 「カミーユ!
 >  貴様から地獄へ送ってやる!」
-“Kamille! I’ll send you straight to hell!”
+“Kamille! I’m sending you to hell first!”
 
 @31453 Kamille · カミーユ
 # 审校：全局：弯撇号／弯引号
@@ -1040,7 +1040,7 @@ Well then, shall we get going?”
 
 @31458 Bask · バスク
 > 「貴様ら、{HeroMech}め!」
-“You {HeroMech} lot!”
+“Damn you, {HeroMech}!”
 
 @31459 Quattro · クワトロ
 # 审校：全局：弯撇号／弯引号
@@ -1121,14 +1121,14 @@ are bound by Earth’s gravity, and set them on the path to a new era.”
 @31466 Scirocco · シロッコ
 > 「違うな。地球に縛られているという
 >  点では、ロームフェラ財団もかつての
-“No. Bound to Earth as they are, the Romefeller Foundation is
+“No. Insofar as they’re bound to Earth, the Romefeller Foundation is no different
 ---
 >  連邦となんら変わらん。くだらん
 >  連中だ。OZは……そう、いまのOZは
-no different from the old Federation. A worthless lot. OZ... well, OZ as it is now is
+from the old Federation. A worthless lot. OZ is... yes, OZ today is
 ---
 >  少々違うがね」
-a little different.”
+a little different, though.”
 
 @31467 Jerid · ジェリド
 > 「…………」
@@ -1137,7 +1137,7 @@ a little different.”
 @31468 Scirocco · シロッコ
 # 审校：更自然
 > 「不服そうだな? ジェリド」
-“Something bothering you, Jerid?”
+“You seem displeased, Jerid.”
 
 @31469 Jerid · ジェリド
 > 「どういうことなのでしょうか?」
@@ -1148,39 +1148,39 @@ a little different.”
 # 检查提示：未用必用译名：ロームフェラ財団→Romefeller Foundation
 > 「私は、私がいなければ時代は
 >  変わらないと感じているにすぎん
-“I merely sense that without me, the age will not change.
+“I simply feel that without me, the times will not change.
 ---
 >  ジャミトフ閣下は、地球の重力
 >  に魂をひかれている人々を
-His Excellency Jamitov intended to use those very people, the Romefeller
+His Excellency Jamitov intends to use the Romefeller Foundation itself,
 ---
 >  根絶やしにするために、その人々
 >  自身、つまりロームフェラ財団を
-Foundation, to wipe out the ones whose souls are bound by Earth’s
+those very people whose souls are held down by Earth’s gravity, to
 ---
 >  利用するつもりなのだ。帝国の
 >  侵略で壊滅的打撃を受けた
-gravity. On an Earth already devastated by the
+wipe them out. On an Earth already devastated by the Empire’s invasion,
 ---
 >  地球で、さらに戦争を継続させ
 >  る。そうして地上を徹底的に
-Empire’s invasion, he would drag the war on. Drive the surface into
+he’ll keep the war going. Drive the surface into utter ruin,
 ---
 >  窮乏に追いこめば、地球上の
 >  人間は死滅するな。そうすれば
-utter ruin, and humanity on Earth dies out. And then
+and the humans on Earth will die out. Then
 ---
 >  地球は自然の手に、もどるだろう」
-Earth goes back into nature’s hands.”
+Earth will return to nature’s hands.”
 
 @31471 Mouar · マウアー
 # 审校：全局：弯撇号／弯引号
 > 「それではコロニーの者たちの、
 >  地球保全論と同じように
-“That sounds just like the colonists’
+“That sounds just like the colonists’ argument
 ---
 >  聞こえますが」
-argument for preserving Earth.”
+for preserving Earth.”
 
 @31472 Scirocco · シロッコ
 # 审校：全局：弯撇号／弯引号
@@ -1484,17 +1484,17 @@ she ended up tagging along with me.”
 # 审校：Rose 对队长用敬语，原文「気になさる」是敬语，译文 concern yourself 偏平实，改为更贴合敬语口吻的 let such a thing trouble you。
 > 「隊長をまどわせようとしているのです。
 >  なぜそのようなことを気になさるのですか」
-“He is only trying to confuse you, Commander. Why should that trouble you?”
+“He is trying to confuse you, Commander. Why do you let it bother you?”
 
 @31506 Marg · マーグ
 # 审校：全局：弯撇号／弯引号
 > 「わからない……なぜかあいつの
 >  ことが気になる。マーズのことが
-“I don’t understand... For some reason I can’t get him out of my mind. Mars.
+“I don’t know... for some reason I can’t get him out of my head. Mars.
 ---
 >  俺とそっくりの顔。しかも俺のことを
 >  兄と呼ぶ……」
-He looks just like me. And he even calls me brother...”
+He has a face just like mine. And he calls me brother...”
 
 @31507 Roze · ロゼ
 > (いけない……洗脳が弱まって

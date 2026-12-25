@@ -117,7 +117,7 @@
 @6282 Trowa · トロワ
 # 触发：重伤（剩余 HP 不足 30%）（通用，1/4）
 > 「やるな……だが最後の詰めが甘い」
-“Not bad... but your finishing move was sloppy.”
+“Not bad... but you got sloppy at the finish.”
 
 @6283 Trowa · トロワ
 # 触发：重伤（剩余 HP 不足 30%）（通用，2/4）

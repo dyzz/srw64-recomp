@@ -195,10 +195,10 @@ And what of that energy source?”
 # 审校：用户确认：直引号→弯引号
 > 「はっ、やはり人間どもが
 >  研究していた“ゲッター線”が
-“Yes. As expected, the ‘Getter Rays’ the humans were researching
+“Yes. It does appear that the ‘Getter Rays’ the humans were researching
 ---
 >  最適であると思われます」
-appear to be the most suitable.”
+are the most suitable after all.”
 
 @17815 Emperor Burai · ブライ大帝
 # 审校：用户确认：直引号→弯引号
@@ -686,7 +686,7 @@ He has sent a staff member our way with a personal letter.”
 # 审校：全局：弯撇号／弯引号
 > 「イゴール将軍が? そうか、
 >  アランのことは知らないのだったな
-“From General Igor? I see, so he doesn’t know about Alan.
+“From General Igor? Oh, right, he doesn’t know about Alan.
 ---
 >  しかし、この時期に僕たちに
 >  接触してくるとは……

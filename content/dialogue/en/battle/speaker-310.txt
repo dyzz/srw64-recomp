@@ -86,7 +86,7 @@
 @13796 Axis Soldier · アクシズ兵
 # 触发：重伤（剩余 HP 不足 30%）（通用，4/5）
 > 「やるっ! さすがは!」
-“Not bad! Just what I’d expect!”
+“Not bad! You live up to your name!”
 
 @13797 Axis Soldier · アクシズ兵
 # 触发：重伤（剩余 HP 不足 30%）（通用，5/5）

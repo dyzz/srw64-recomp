@@ -69,7 +69,7 @@
 # 触发：重伤（剩余 HP 不足 30%）（通用，3/3）
 # 审校：全局机械统一（引号／撇号／?!／啧／诱饵／奥拉力）
 > 「うおっ! まだだ、まだ落ちるなっ!」
-“Whoa! Not yet, I won’t go down!”
+“Whoa! Not yet! Don’t give out on me now!”
 
 @8931 Wooder · ウッダー
 # 触发：中伤（剩余 HP 30–90%）（通用，1/3）
@@ -80,7 +80,7 @@
 @8932 Wooder · ウッダー
 # 触发：中伤（剩余 HP 30–90%）（通用，2/3）
 > 「やるっ! さすがはっ!」
-“Impressive! Just as I’d expect!”
+“Impressive! I expected no less!”
 
 @8933 Wooder · ウッダー
 # 触发：中伤（剩余 HP 30–90%）（通用，3/3）
@@ -97,7 +97,7 @@
 # 触发：轻伤（剩余 HP 90% 以上）（通用，2/3）
 # 审校：全局机械统一（引号／撇号／?!／啧／诱饵／奥拉力）
 > 「効かんな!」
-“That won’t work!”
+“Didn’t feel a thing!”
 
 @8936 Wooder · ウッダー
 # 触发：轻伤（剩余 HP 90% 以上）（通用，3/3）

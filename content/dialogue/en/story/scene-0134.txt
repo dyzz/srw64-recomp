@@ -132,7 +132,7 @@ Don’t worry, I’m a man who can’t die. I’ll come back to life soon enough
 # 审校：破折号
 > 「健二さん、やめて!!
 >  私が、私が飛べば……」
-“Kenji, stop!! If I... if I fly out there...”
+“Kenji, stop!! If I... if I teleport there...”
 
 @50566 Murasame · 村雨
 # 审校：全局：弯撇号／弯引号
@@ -394,13 +394,13 @@ That’s why he’s going out of his way to face us.”
 @50603 Beltorchika · ベルトーチカ
 # 审校：全局：弯撇号／弯引号
 > 「まさか! そんなことしたって何にも……」
-“No way! What would that even get him...”
+“No way! There’s no point in doing that...”
 
 @50604 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
 > 「意味はある。シャアはそういう奴だ。
 >  もしかしたら、俺たちと
-“It does mean something. That’s the kind of man Char is. Maybe he’s had it in mind
+“There is a point. That’s the kind of man Char is. Maybe he’s had it in mind
 ---
 >  一緒にいた時期から
 >  それを考えていたのかもしれない」

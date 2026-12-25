@@ -325,7 +325,7 @@ Let this blade be the judge.”
 @25765 Janet · ジャネット
 # 审校：全局：弯撇号／弯引号
 > 「さあ……でも、何かふっきれたみたいね」
-“Who knows... but it looks like something’s finally clicked for them.”
+“Who knows... but it looks like they’ve finally put something behind them.”
 
 @25766 Shirley · シャリー
 > 「チボデーたちに必要だったのは、
@@ -488,7 +488,7 @@ or Master Asia?”
 “Hahahahaha! You fool! Your so-called Super Mode is full of flaws.
 ---
 >  そんなものではマスターには勝てぬ」
-With that, you’ll never beat Master.”
+With that, you’ll never beat Master Asia.”
 
 @25790 Domon · ドモン
 > 「なんだと!? どういうことだ!」
@@ -564,7 +564,7 @@ Come at me for real!”
 # 审校：全局：弯撇号／弯引号
 > 「自分のほどがわかったようだな。
 >  ドモン、怒りのスーパーモードではない
-“So you’ve learned your place. Domon, not the Super Mode of anger...
+“So now you know your limits. Domon, not the Super Mode of anger...
 ---
 >  真のスーパーモードを身につけるのだ」
 You must master the true Super Mode.”
@@ -613,7 +613,7 @@ Cast off your fear and doubt, and put your very soul into your technique! Now, h
 @25811 Schwarz · シュバルツ
 > 「もう観念したか、ドモン! ならば、
 >  心静かに死ね!」
-“Resigned to your fate, Domon?! Then die in peace!”
+“Have you given up, Domon?! Then die in peace!”
 
 @25812 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
@@ -1000,25 +1000,25 @@ That is the only way to win. But as you are now, it is beyond you.”
 
 @25878 Domon · ドモン
 > 「おのれぇぇぇっ!」
-“You bastaard!”
+“Curse youuuu!”
 
 @25879 Kyoji · キョウジ
 > 「ククククククク、ハーッハハハハハッ!!」
-“Kukukukukukuku, hahahahahaha!!”
+“Heh heh heh heh heh, hah hah hah hah hah!!”
 
 @25880 Domon · ドモン
 # 审校：去掉 I will never forgive you；“没有被你嘲笑的道理”直译
 > 「何がおかしい……何がおかしぃぃぃッ!
 >  貴様のおかげで母は死に
-“What’s so funny... What’s so funnyyy?! Because of you, Mother died,
+“What’s so funny... What’s so funnyyyy?! Because of you my mother died,
 ---
 >  コロニーは崩壊、俺は貴様を
 >  追ってきてこのザマだ
-the colony fell apart, and chasing you is what brought me to this!
+the colony was destroyed, and chasing you has left me in this state!
 ---
 >  貴様に笑われるすじあいはない!
 >  俺は貴様を許せん!
-You’ve got no right to laugh at me! You’ll pay for this!
+You have no right to laugh at me! I’ll make you pay!
 ---
 >  貴様を叩きつぶしてやる!」
 I’ll crush you!”
@@ -1035,7 +1035,7 @@ you truly are my foolish pupil!”
 @25882 Domon · ドモン
 > 「黙れ!! いくぞぉっ!
 >  シャァァイニング・フィンガァァァーッ!!」
-“Shut up!! Here I go! Shiiining Fingeeeer!!”
+“Shut up!! Here I come! Shiiiiining Fingerrrr!!”
 
 @25883 Master · マスター
 > 「このバカ弟子がぁっ!!
@@ -1101,16 +1101,16 @@ weren’t you...?”
 # 审校：补译：原稿空页
 > 「いかにお前とて、頼る者がいなければ
 >  少しは冷静に戦うだろうと
-“I thought that even you would fight with a little more composure
+“I thought that with no one to lean on, even you might fight
 ---
 >  思ったのだ……」
-if you had no one to lean on...”
+a little more calmly...”
 
 @25895 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
 > 「すまない……俺はなっちゃいない。
 >  修行が足りなかった……」
-“I’m sorry... I’m a disgrace. My training fell short...”
+“I’m sorry... I’m hopeless. I haven’t trained enough...”
 
 @25896 Domon · ドモン
 > 「くっ!?」
@@ -1121,15 +1121,15 @@ if you had no one to lean on...”
 # 检查提示：未用必用译名：ガンダムシュピーゲル→Shadow Gundam
 > 「なっちゃいない!
 >  本当になっちゃいないぞドモン!
-“A disgrace! A true disgrace, Domon!
+“Hopeless! Truly hopeless, Domon!
 ---
 >  ガンダムシュピーゲルに救われ、怒りも
 >  おさまったというのに、スキだらけで
-Gundam Spiegel saves you, your anger subsides, and yet you are still riddled with openings
+Saved by Gundam Spiegel, your anger quelled, and still you are full of openings.
 ---
 >  このザマだ。さぁ、首をへし折って
 >  くれるわ!!」
-and end up like this. Now, I shall snap your neck!!”
+Look at you. Now, I shall snap your neck!!”
 
 @25898 Domon · ドモン
 # 审校：拟声词统一（Kuh→Ngh、Uwah→Waah、切→啧）
@@ -1148,7 +1148,7 @@ That single instant of Meikyou-Shisui...!”
 @25900 Domon · ドモン
 > (父さん……母さん……
 >  俺は……俺は……)
-(Dad... Mom... I... I...)
+(Father... Mother... I... I...)
 
 @25901 Master · マスター
 > 「さぁ、心静かに死ぬのだ」
@@ -1213,7 +1213,7 @@ Kyoji... Brother... I’ll end it now...”
 # 审校：全局：弯撇号／弯引号
 > 「こんな……こんなばかなことがあって
 >  たまるかぁぁぁーっ!!」
-“This... This can’t be happening!!”
+“This... This cannot be happening!!”
 
 @25913 Kyoji · キョウジ
 > 「ウオオォォォォォーッ!?」
@@ -1301,7 +1301,7 @@ We’ll be waiting, Domon. You’re not the kind of man who’d break over somet
 # 检查提示：未用必用译名：デビルガンダム→Dark Gundam
 > 「師匠……兄さん……シュバルツ……。
 >  父さん……
-“Master... Brother... Schwarz... Father...
+“Master... brother... Schwarz... Father...
 ---
 >  ついにデビルガンダムを倒したよ」
 I’ve finally defeated the Devil Gundam.”
@@ -1322,7 +1322,7 @@ You fool of a pupil!”
 @25931 Domon · ドモン
 > 「東方不敗! なぜだ、
 >  なぜそうまでして戦う?
-“Master Asia! Why, why do you keep fighting like this?
+“Master Asia! Why? Why do you go this far to fight?
 ---
 >  俺を倒していったい何になる!?」
 What do you gain by defeating me?!”
@@ -1371,7 +1371,7 @@ how much better it would have been!”
 @25937 Domon · ドモン
 > 「動け! 動いてくれ!
 >  シャイニングガンダム!!」
-“Move! Move, please! Shining Gundam!!”
+“Move! Please move! Shining Gundam!!”
 
 @25938 Master · マスター
 > 「なんだ!?」
@@ -1426,7 +1426,7 @@ how much better it would have been!”
 @25948 Master · マスター
 # 审校：全局：弯撇号／弯引号
 > 「ほざけぇぇーっ!」
-“Don’t make me laugh!”
+“Enough of your prattle!”
 
 @25949 Master · マスター
 > 「なんだと!?」
@@ -1782,7 +1782,7 @@ I had them bring it along too.”
 ---
 >  聞いていたのでな。ドールと同じく純
 >  地球製だが、性能は現状の
-Like the Doll, it’s entirely Earth-built, but it should outperform
+Like the Doll, the new one is entirely Earth-built, but it should outperform
 ---
 >  レイズナーよりも上のはずだ。V-MAX
 >  時の出力が20%以上UPして
@@ -1891,7 +1891,7 @@ Apparently it’s a rather special one?”
 ---
 >  ようですね。しかたがない、あの手は
 >  使いたくなかったのですが……」
-Nothing for it. I didn’t want to use that card, but...”
+I have no choice. I didn’t want to use that card, but...”
 
 @26014 ???
 > 「お呼びかな」

@@ -69,7 +69,7 @@
 @9482 Alan · アラン
 # 触发：重伤（剩余 HP 不足 30%）（通用，2/4）
 > 「しまった! ダメージを受けすぎたか!?」
-“Damn! Took too much damage, huh?!”
+“Damn! Have I taken too much damage?!”
 
 @9483 Alan · アラン
 # 触发：重伤（剩余 HP 不足 30%）（通用，3/4）
@@ -171,4 +171,4 @@
 # 触发：射程外，无法反击（通用，1/1）
 # 审校：全局机械统一（引号／撇号／?!／啧／诱饵／奥拉力）
 > 「ここからでは当たらんか!?」
-“Can’t hit from here, huh?!”
+“Can’t I hit them from here?!”

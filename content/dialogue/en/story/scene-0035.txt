@@ -314,7 +314,7 @@ I expect to hear a good report when the operation is over.”
 @24764 Bask · バスク
 > 「歴戦の勇士の働きぶり、とくと
 >  見せてもらおう」
-“Let me see what a seasoned veteran can do.”
+“Show me what battle-hardened veterans can do.”
 
 @24765 Jerid · ジェリド
 # 审校：机械统一：特尉 保留为特殊部队军衔（用户 2026-09-26 定）
@@ -677,21 +677,21 @@ is exactly why you always end up crawling home beaten.”
 # 审校：全局：弯撇号／弯引号
 > 「だからよ、お前が本気でいってくれる
 >  んなら、俺はいつでもそっちにつくって
-“That’s what I keep saying... if you’d just ask me like you mean it, I’d switch sides anytime.
+“Look, if you’d just ask me for real, I’d come over to your side anytime.
 ---
 >  いってるじゃねぇか」
-Haven’t I told you that?”
+I keep telling you that!”
 
 @24818 Selain · セレイン（按段落 3DD2）
 > 「だから、なぜ私がそんなことをいわねば
 >  ならん!」
-“And why would I ever say such a thing?!”
+“And why would I ever say that?!”
 
 @24819 Rish · リッシュ（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
 > 「そりゃお前……俺がいってほしいからだ
 >  何度もいうが俺ぁマジだぜ!?」
-“Well, because... I want you to. Like I keep saying, I’m dead serious!”
+“Well, because... I want to hear it. I keep telling you, I’m serious!”
 
 @24820 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
@@ -781,7 +781,7 @@ Haven’t I told you that?”
 
 @24838 Mouar · マウアー
 > (………………)
-(.........)
+(...)
 
 @24839 Jerid · ジェリド
 > (マウアー……? 俺は……
@@ -798,7 +798,7 @@ Haven’t I told you that?”
 # 审校：全局：弯撇号／弯引号
 > (マウアー……そんなことはいい。お前まで
 >  行っちまうなんて……)
-(Mouar... forget that. Don’t tell me you’re leaving me too...)
+(Mouar... never mind that. And now you’re leaving me too...)
 
 @24842 Mouar · マウアー
 > (ジェリドー……)
@@ -862,7 +862,7 @@ You bastards! Why do you always...!!”
 # 审校：“对了”“I'm sure”不贴
 > 「なんで……あんなに保ったんだ……
 >  確か、マウアーって……」
-“How... did he hold out like that...? Wasn’t that... Mouar...?”
+“How... did she hold out like that...? Wasn’t that... Mouar...?”
 
 @24854 Gaia · ガイア
 > 「うおぉっ!? この我らが……黒い
@@ -915,15 +915,15 @@ You bastards! Why do you always...!!”
 # 审校：全局：弯撇号／弯引号
 > 「ブライト艦長……忘れてしまったの
 >  ですか? 私、艦長に頼まれたと
-“Captain Bright... did you forget? I thought you’d asked me to,
+“Captain Bright... have you forgotten? I thought you’d asked me to,
 ---
 >  思って、一生懸命……」
-so I gave it everything I had...”
+so I worked so hard...”
 
 @24864 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
 > 「あ……いや、その……」
-“Ah... well, that is...”
+“Ah... no, well...”
 
 @24865 David · デビッド
 > 「…………」
@@ -944,12 +944,12 @@ so I gave it everything I had...”
 @24869 Arthur · アーサー
 # 审校：全局：弯撇号／弯引号
 > 「え? なになに? みんなどうしたんだ?」
-“Huh? What, what? What’s with all of you?”
+“Huh? What, what? What’s wrong with everyone?”
 
 @24870 Bright · ブライト
 > 「……貴様ら、何をみている!
 >  さっさと作業にかかれ!」
-“...What are you lot staring at?! Get to work!”
+“...What are you all staring at?! Get to work, now!”
 
 @24871 Rain · レイン
 > 「はい、すみません。ほらみんな、さっさと
@@ -972,7 +972,7 @@ struggle, let me tell you.”
 @24874 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
 > 「君は……」
-“You’re...”
+“And you are...?”
 
 @24875 Chan · チェーン
 # 审校：全局：弯撇号／弯引号
@@ -1092,7 +1092,7 @@ that’s its standard configuration, called the Dendrobium.”
 # 审校：全局：弯撇号／弯引号
 > 「ふうん、そうなの。でも私は、
 >  アムロ大尉のために、一緒にMSを
-“Hmm, is that so. But I can build mobile suits together with Captain Amuro.
+“Oh, really? But I can build mobile suits for Captain Amuro, right alongside him.
 ---
 >  つくれるわ。新しいガンダムを。
 >  あなたには、それはできないでしょう?」
@@ -1105,7 +1105,7 @@ A new Gundam. You can’t do that, can you?”
 @24895 Chan · チェーン
 > 「私は、アムロ大尉のお役に
 >  たてるってことです」
-“It means I can be useful to Captain Amuro.”
+“It means I can actually be useful to Captain Amuro.”
 
 @24896 Beltorchika · ベルトーチカ
 > 「な……あ、ちょっとアムロ、どこ行くのよ」
@@ -1131,7 +1131,7 @@ A new Gundam. You can’t do that, can you?”
 @24900 David · デビッド
 # 审校：口语化
 > 「……なんかすげぇもん見ちまったな」
-“...Well, that was something.”
+“...Man, we just saw something crazy.”
 
 @24901 Boss · ボス
 > 「まったくだわさ」

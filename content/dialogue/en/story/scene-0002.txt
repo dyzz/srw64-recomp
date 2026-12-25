@@ -220,7 +220,7 @@ Please, at least you have to get out of here!”
 @17536 Ark · アーク（按段落 3DD1）
 # 审校：Hii 不是英文拟声
 > 「ひっ!?」
-“Eek?!”
+“Aah?!”
 
 @17537 Ark · アーク（按段落 3DD1）
 > 「う……ううっ……」
@@ -271,7 +271,7 @@ Waah, w-what?! Is there someone inside too?!”
 ---
 >  動作モード……市街戦……
 >  セミオート?
-Combat mode... urban warfare... semi-auto?
+Operating mode... urban combat... semi-auto?
 ---
 >  このディスプレイに出てるのは
 >  操作ガイダンスなのか……」
@@ -391,7 +391,7 @@ but this is my duty.”
 
 @17562 Apolly · アポリー
 > 「大尉、こいつは……」
-“Captain, this one is...”
+“Captain, this is...”
 
 @17563 Quattro · クワトロ
 # 审校：全局：弯撇号／弯引号
@@ -423,7 +423,7 @@ Otherwise there was no point in coming this far at such risk...”
 @17568 Quattro · クワトロ
 > 「アポリー中尉、
 >  その機体でやれそうか?」
-“Lieutenant Apolly, can you handle that machine?”
+“Lieutenant Apolly, can you manage in the machine you’re flying?”
 
 @17569 Apolly · アポリー
 # 审校：全局：弯撇号／弯引号

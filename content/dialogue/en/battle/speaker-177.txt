@@ -160,7 +160,7 @@
 @9642 Emperor Muge · ムゲ帝王
 # 触发：弹药／EN 不足，无法反击（通用，1/1）
 > 「ここまで敵を追いこみながら……」
-“And to have driven the enemy this far...”
+“When I had the enemy cornered like this...”
 
 @9643 Emperor Muge · ムゲ帝王
 # 触发：射程外，无法反击（通用，1/1）

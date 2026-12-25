@@ -515,7 +515,7 @@ Then let us start by seeing it here.”
 # 审校：全局：弯撇号／弯引号
 > 「シモーヌ? まさかレジスタンスに
 >  君がいるとは……」
-“Simone? I never thought you’d be with the resistance...”
+“Simone? I never thought you’d be with the Resistance...”
 
 @18264 David · デビッド
 # 审校：全局：弯撇号／弯引号
@@ -714,7 +714,7 @@ I like it! Hahahahahaha!!”
 @18290 Le Cain · ル・カイン
 # 审校：全局：弯撇号／弯引号
 > 「フッ、面白い。相手をしてやろう」
-“Hmph, interesting. I’ll play with you.”
+“Hmph, interesting. Very well, I shall face you.”
 
 @18291 Gosterro · ゴステロ
 # 审校：全局：弯撇号／弯引号
@@ -857,7 +857,7 @@ Let me thank you properly.”
 
 @18314 Le Cain · ル・カイン
 > 「もうお耳に入りましたか」
-“So word has already reached you.”
+“Word has reached you already?”
 
 @18315 Gresco · グレスコ
 # 审校：全局：弯撇号／弯引号
@@ -905,7 +905,7 @@ needless leniency will only make the Earthlings look down on us.”
 # 审校：全局：弯撇号／弯引号
 > 「わかろうとも思いません。父上、
 >  いいかげんに目をさまされたらどうです」
-“I have no wish to. Father, is it not time you woke up?”
+“Nor do I care to. Father, isn’t it time you woke up?”
 
 @18323 Le Cain · ル・カイン
 # 审校：全局：弯撇号／弯引号

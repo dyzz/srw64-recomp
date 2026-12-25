@@ -82,7 +82,7 @@
 # 触发：轻伤（剩余 HP 90% 以上）（通用，1/2）
 # 审校：原译“You did it!”会被误解为称赞对方，原文是“やったなっ”表示被击中的恼怒，改为“You got me!”更准确。
 > 「うわっ! やったなっ!」
-“Whoa! You got me!”
+“Whoa! Why, you...!”
 
 @11910 Hyoma · 豹馬
 # 触发：轻伤（剩余 HP 90% 以上）（通用，2/2）
@@ -255,7 +255,7 @@
 # 审校：全局机械统一（引号／撇号／?!／啧／诱饵／奥拉力）
 > 「ああっ!? ひょ、豹馬! これじゃ
 >  もたないわ!」
-“Ah?! H-hyoma! We can’t take much more of this!”
+“Ah?! H-Hyoma! We can’t take much more of this!”
 
 @16778 Juzo · 十三
 # 触发：重伤（剩余 HP 不足 30%），乘坐〈コン・バトラーV〉

@@ -401,20 +401,20 @@ than even the Muge Zorbados Empire. Mars, destroy the Earth.”
 # 审校：全局：弯撇号／弯引号
 > 「俺はお前のような
 >  父をもった覚えはない。まして
-“I have no memory of having a father like you. And besides,
+“You’re no father of mine! And destroy
 ---
 >  地球を破壊するなんて、そんな!」
-destroy the Earth? That’s insane!”
+the Earth? Never!”
 
 @29347 Emperor Zuul · ズール皇帝
 # 审校：全局机械：?!/Gaia/Virose/Professor/Banjo
 > 「お前はギシン星人だ。
 >  地球破壊のカギは
-“You are a Gishin. The key to destroying the Earth
+“You are a Gishin. The key to destroying the Earth lies
 ---
 >  お前の命令で運命をともにする
 >  ロボット、ガイヤーにある」
-lies in Gaia, the robot whose fate is bound to your command.”
+with Gaia, the robot that obeys you and shares your fate.”
 
 @29348 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
@@ -425,11 +425,11 @@ lies in Gaia, the robot whose fate is bound to your command.”
 @29349 Emperor Zuul · ズール皇帝
 > 「ワシに逆らうつもりか、マーズ。
 >  銀河帝国皇帝のこのワシに
-“You would defy me, Mars? No one who has defied me,
+“You would defy me, Mars? Defy me, the Emperor of the Galactic
 ---
 >  逆らって、生きのびた者はいないぞ。
 >  命令に逆らえば殺す!」
-the Emperor of the Galactic Empire, has ever lived. Disobey and I will kill you!”
+Empire? None who have defied me have lived. Disobey, and you die!”
 
 @29350 Takeru · タケル
 # 审校：拟声词统一（Kuh→Ngh、Uwah→Waah、切→啧）

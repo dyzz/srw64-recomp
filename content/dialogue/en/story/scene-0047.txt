@@ -110,12 +110,12 @@ Until then, rest well.”
 
 @32200 Takeru · タケル
 > 「射撃担当の明神タケルです」
-“Gunner Takeru Myojin.”
+“Gunner Takeru Myojin, reporting.”
 
 @32201 Naoto · ナオト
 > 「同じく射撃担当、
 >  伊集院ナオトです」
-“Also a gunner, Naoto Ijuin.”
+“Also a gunner, Naoto Ijuin, reporting.”
 
 @32202 Akira · アキラ
 > 「操縦担当の木曽アキラです」
@@ -186,7 +186,7 @@ the officers’ academy.”
 # 审校：全局：弯撇号／弯引号
 > 「なんだ、ってことは
 >  あたしらと一緒なんだね」
-“Oh, so you’re like us, then.”
+“Huh, so you’re just like us, then.”
 
 @32213 Mika · ミカ
 > 「私たちは調査任務が主だった
@@ -205,12 +205,12 @@ the Cyber Beast Force is a little embarrassing.”
 @32215 Takeru · タケル
 # 审校：全局：弯撇号／弯引号
 > 「え……? あ、ああ、そうだな」
-“Huh...? Oh, uh, yeah, that’s right.”
+“Huh...? Oh, yeah, that’s right.”
 
 @32216 Koji · 甲児
 # 审校：全局：弯撇号／弯引号
 > 「なんだよ、ホントに大丈夫か」
-“What’s with you? You really gonna be okay?”
+“What’s with you? Are you really okay?”
 
 @32217 Mika · ミカ
 # 审校：全局：弯撇号／弯引号
@@ -292,7 +292,7 @@ but with the Liberation Front of the Earth, full of soldiers as it is. It makes 
 @32227 Treize · トレーズ
 > 「認める気はない、ということかな。
 >  名前を変えレジスタンスに協力し
-“You do not intend to admit it, then. He changed his name and aided the resistance,
+“You do not intend to admit it, then. He changed his name and aided the Resistance,
 ---
 >  そして今はOZに参加する。
 >  シャア・アズナブルを知る者ならば
@@ -654,7 +654,7 @@ be dead before then.”
 
 @32281 Selain · セレイン（按段落 3DD2）
 > 「なにがだ?」
-“What is?”
+“Knew what?”
 
 @32282 Lera · レラ
 # 审校：全局：弯撇号／弯引号
@@ -882,7 +882,7 @@ versus fellow disciples.”
 ---
 >  心のどこかに、もしかしたら何かの
 >  間違いなのではという疑念が
-somewhere in his heart, I suspect a doubt still lingers that perhaps
+somewhere in their hearts, I suspect a doubt still lingers that perhaps
 ---
 >  残るのでしょう」
 it is all some mistake.”
@@ -912,7 +912,7 @@ it is all some mistake.”
 
 @32318 Manami · マナミ（按段落 3DD4）
 > 「……ふぅ」
-“...Phew.”
+“...Haah.”
 
 @32319 Marvel · マーベル
 # 审校：全局：弯撇号／弯引号
@@ -962,7 +962,7 @@ with OZ. {PartnerName} can’t be happy about that.”
 ---
 >  同じなんだもの。きっと、わかってくれる
 >  わ」
-the same. I’m sure you’ll be understood.”
+the same. I’m sure that will get through.”
 
 @32326 Manami · マナミ（按段落 3DD4）
 > 「ならいいんだけど……」
@@ -1146,7 +1146,7 @@ organization has made its objective. That is why I have come.”
 @32355 Emma · エマ
 > 「艦長、
 >  オーラシップと思われる戦艦が1隻
-“Captain, a single battleship that appears to be an Aura Ship is
+“Captain, a battleship believed to be an Aura Ship is
 ---
 >  接近中とのことです」
 approaching.”
@@ -1180,7 +1180,7 @@ Show’s group.”
 @32361 Ginrei · 銀鈴
 > 「艦長、オーラシップと思われる
 >  艦艇が接近中だそうです」
-“Captain, a vessel that appears to be an Aura Ship is approaching.”
+“Captain, a vessel believed to be an Aura Ship is approaching.”
 
 @32362 Bright · ブライト
 > 「オーラシップだと?」
@@ -1606,7 +1606,7 @@ a mistake after all...?”
 @32430 Black Knight · 黒騎士
 > 「あの時点では他にやりようはなかった
 >  と理解します。それよりも問題は
-“I understand that at the time there was no other way. The problem now
+“As I see it, we had no other choice at the time. The real problem
 ---
 >  シャピロ・キーツでしょう」
 is Shapiro Keats.”
@@ -1644,10 +1644,10 @@ our forces.”
 @32435 Dr. Gura · グラー博士
 > 「光子力とゲッター線、それさえ
 >  手に入れば人間も帝国も
-“If only we could obtain Photon Power and Getter Rays, neither the humans nor the Empire
+“Once we have Photon Power and Getter Rays, neither the humans nor the Empire
 ---
 >  敵ではなくなる」
-would be our match.”
+will be any match for us.”
 
 @32436 Marquis Janus · ヤヌス侯爵
 > 「ホホホホホ。言葉だけではなんとでも
@@ -1878,7 +1878,7 @@ we begin our assault.”
 # 审校：全局：弯撇号／弯引号
 > (あたしはあんたをとめてみせるよ……
 >  シャピロ)
-(I’ll be the one to stop you... Shapiro)
+(I’ll be the one to stop you... Shapiro.)
 
 @32470 Luna · ルーナ
 # 审校：全局：弯撇号／弯引号
@@ -1958,7 +1958,7 @@ it is them.”
 
 @32485 Musy · ミュージィ
 > 「ショット様!? くっ、おのれ!」
-“Lord Shot?! Ngh, you bastards!”
+“Lord Shot?! Ngh, curse you!”
 
 @32486 Musy · ミュージィ
 # 检查提示：未用必用译名：ショット→Shot
@@ -2001,7 +2001,7 @@ will fall so easily.”
 # 审校：全局：弯撇号／弯引号
 > (今日こそ、今日こそショウ・ザマ。
 >  屈辱をはらさせてもらうぞ!)
-(Today, today for sure, Show Zama. I’ll make you pay for my humiliation!)
+(Today is the day, Show Zama. I’ll make you pay for my humiliation!)
 
 @32493 Luna · ルーナ
 # 审校：全局：弯撇号／弯引号
@@ -2405,7 +2405,7 @@ I will not meet my end in a place like this.”
 @32557 Chum · チャム
 # 审校：原文是问ショウ会不会变成那样，不是问ショウ本人“你会不会”，改为第三人称。
 > 「ねぇ、ショウもあんなになっちゃうの!?」
-“Hey, will Show end up like that too?!”
+“Hey, will you end up like that too, Show?!”
 
 @32558 Show · ショウ
 # 审校：全局：弯撇号／弯引号
@@ -2485,13 +2485,13 @@ returning to that land?!”
 @32570 Drake · ドレイク
 > 「お前ごときが、このわしに意見しよう
 >  というのか」
-“You, of all people, dare to question me?”
+“The likes of you would presume to lecture me?”
 
 @32571 Tod · トッド
 # 审校：全局：弯撇号／弯引号
 > 「ガラリア! 俺とお前の仲だろ、
 >  俺に討たれちまいなよ!」
-“Garalia! For old times’ sake, just let me take you down!”
+“Garalia! We go way back, don’t we? So let me be the one to take you down!”
 
 @32572 Garalia · ガラリア
 # 审校：全局：弯撇号／弯引号
@@ -2506,10 +2506,10 @@ returning to that land?!”
 # 审校：全局：弯撇号／弯引号
 > 「ショウ・ザマ、貴様はただ機会に
 >  恵まれただけだ! それを
-“Show Zama, all you ever had was luck! I’ll make you
+“Show Zama, you just got lucky, that’s all!
 ---
 >  思い知らせてやる!」
-see that!”
+I’ll prove it to you!”
 
 @32575 Show · ショウ
 # 审校：全局：弯撇号／弯引号
@@ -2844,7 +2844,7 @@ still up there over our heads. We can’t relax yet.”
 @32622 Lera · レラ
 > 「そう。無人機に襲われてさ、
 >  ソルデファーに乗って、戦ったあと」
-“Yeah. After those drones attacked you, and you got in Soldifar and fought.”
+“Yeah. After those drones attacked you, and you got in the Soldifar and fought.”
 
 @32623 Ark · アーク（按段落 3DD1）
 # 审校：全局：弯撇号／弯引号
@@ -2914,7 +2914,7 @@ Eiji for the first time...”
 (The situation’s moving faster than I expected... hm? Someone called.
 ---
 >  記録はナンバーのみ……月からだな)
-Only the number was logged... it’s from the Moon.)
+Only the number was logged... it’s from the moon.)
 
 @32633 Kignan · キグナン
 > 「はい」
@@ -2965,7 +2965,7 @@ Only the number was logged... it’s from the Moon.)
 # 审校：全局：弯撇号／弯引号
 > 「ジオンの亡霊が動き出したか。……
 >  ハマーン・カーンは二十歳になったか」
-“So Zeon’s ghosts have started to move. ...So Haman Karn is twenty now.”
+“So the ghosts of Zeon are on the move. ...So Haman Karn is twenty now.”
 
 @32643 Kignan · キグナン
 > 「はい」

@@ -70,7 +70,7 @@
 # 审校：全局机械统一（引号／撇号／?!／啧／诱饵／奥拉力）
 > 「うおっ!? お、俺はまだ
 >  死にたくない!」
-“Whoa?! I-I don’t wanna die yet!”
+“Whoa?! I-I don’t want to die yet!”
 
 @12065 Warchimedes · ワルキメデス
 # 触发：重伤（剩余 HP 不足 30%）（通用，2/3）

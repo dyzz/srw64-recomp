@@ -3,7 +3,7 @@
 @7178 Kenji · ケンジ
 # 触发：被击坠（通用，1/1）
 > 「うおぉ!? 全員退避しろっ!」
-“Uwooo?! Everyone, fall back!”
+“Uwooo?! Everyone, evacuate!”
 
 @7179 Kenji · ケンジ
 # 触发：重伤（剩余 HP 不足 30%）（通用，1/7）

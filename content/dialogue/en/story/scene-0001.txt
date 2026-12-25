@@ -86,7 +86,7 @@ we cannot make a move. I beg you, be patient a little while longer.”
 @17417 Manami · マナミ（本话主角）
 > 「……ふぅ、もういいわ。
 >  ……ローレンス」
-“...Sigh, never mind. ...Lawrence.”
+“...Oh, never mind. ...Lawrence.”
 
 @17418 Lawrence · ローレンス
 > 「はい」
@@ -566,7 +566,7 @@ No point in dawdling and letting the enemy find us.”
 ---
 >  治安部隊なんかじゃなくて
 >  組織的なレジスタンスに対応する
-organized resistance, instead of the riot-control security forces they’ve used
+organized Resistance, instead of the riot-control security forces they’ve used
 ---
 >  ちゃんとした部隊を編成している
 >  みたいね。それから、ここしばらくの
@@ -631,7 +631,7 @@ What rotten times, really.”
 ---
 >  お互い、もうただの
 >  レジスタンスなんだから」
-We’re all just resistance fighters now.”
+We’re all just Resistance fighters now.”
 
 @17493 Banjo · 万丈
 # 审校：全局：弯撇号／弯引号

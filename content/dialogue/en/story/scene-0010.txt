@@ -46,7 +46,7 @@ Sorry, but I’ll need you to bear with it a little longer.”
 
 @18340 Ark · アーク（按段落 3DD1）
 > 「ここが……?」
-“This is...?”
+“This is the place...?”
 
 @18341 Quattro · クワトロ
 # 审校：全局：弯撇号／弯引号
@@ -852,7 +852,7 @@ The enemy has spotted us.”
 @18458 Roberto · ロベルト
 # 审校：全局：弯撇号／弯引号
 > 「大丈夫です、大尉」
-“I’m fine, Captain.”
+“All set, Captain.”
 
 @18459 Quattro · クワトロ
 # 审校：全局：弯撇号／弯引号
@@ -875,7 +875,7 @@ The enemy has spotted us.”
 @18463 Quattro · クワトロ
 > 「帝国の無人機か。アポリー、
 >  ロベルト、{HeroName}、どうか?」
-“Imperial drones, huh. Apolly, Roberto, {HeroName}, how about you?”
+“Imperial drones, huh. Apolly, Roberto, {HeroName}, ready?”
 
 @18464 Apolly · アポリー
 > 「問題ありません」
@@ -884,7 +884,7 @@ The enemy has spotted us.”
 @18465 Roberto · ロベルト
 # 审校：全局：弯撇号／弯引号
 > 「大丈夫です、大尉」
-“I’m fine, Captain.”
+“All set, Captain.”
 
 @18466 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号

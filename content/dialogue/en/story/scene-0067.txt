@@ -400,7 +400,7 @@ So you intend to protect the Sanc Kingdom as well?”
 ---
 >  僕たちは、完全平和の理想を
 >  守らなくちゃいけない
-We have to protect the ideal of total peace.
+We have to protect the ideal of complete peace.
 ---
 >  ……君が来てくれて、うれしいよ」
 ...I’m glad you came.”
@@ -452,7 +452,7 @@ I cannot save a single person. Is that not so?”
 ---
 >  ありえないのでしょうか?
 >  完全平和など
-simply impossible? Is total peace nothing more than
+simply impossible? Is complete peace nothing more than
 ---
 >  戦うことのできない者の
 >  たわごとなのではないでしょうか」
@@ -646,12 +646,12 @@ and dissolve itself as a nation.”
 
 @29217 Bright · ブライト
 > 「国を解体…………!」
-“Dismantle the nation...?!”
+“Dissolve the nation...?!”
 
 @29218 Relena · リリーナ
 > 「完全平和主義は
 >  いかなる理由でも武器をとって
-“Under absolute pacifism, no reason ever justifies taking up arms
+“Under complete pacifism, no reason ever justifies taking up arms
 ---
 >  戦ってはいけないのです。
 >  ただちに戦闘を中止しなさい
@@ -723,12 +723,12 @@ and dissolve itself as a nation.”
 
 @29228 Bright · ブライト
 > 「国を解体…………!」
-“Dismantle the nation...?!”
+“Dissolve the nation...?!”
 
 @29229 Relena · リリーナ
 > 「完全平和主義は
 >  いかなる理由でも武器をとって
-“Under absolute pacifism, no reason ever justifies taking up arms
+“Under complete pacifism, no reason ever justifies taking up arms
 ---
 >  戦ってはいけないのです。
 >  ただちに戦闘を中止しなさい
@@ -841,7 +841,7 @@ I am sure he will not treat you badly... So please, do not worry.”
 # 审校：全局：弯撇号／弯引号
 > 「おじいさま、リリーナ・ピースクラフト様
 >  をお連れいたしました」
-“Grandfather, I’ve brought Lady Relena Peacecraft.”
+“Grandfather, I have brought Lady Relena Peacecraft.”
 
 @29246 Dermail · デルマイユ
 > 「おおドロシー、ご苦労だった。
@@ -1066,7 +1066,7 @@ completely unconscious.”
 # 审校：全局：弯撇号／弯引号
 > 「俺はゼロで行く、
 >  貴様はエピオンに乗れ……
-“I’ll take the ZERO. You take the Epyon...
+“I’ll take Zero. You take the Epyon...
 ---
 >  エピオンはトレーズの作った機体だ。
 >  俺には奴の考えがわからん……」
@@ -1080,7 +1080,7 @@ The Epyon is a machine Treize built. I can’t figure out what he was thinking..
 @29279 Heero · ヒイロ
 > 「さあな……。俺の敵は、
 >  ゼロが教えてくれる……」
-“Who knows... The ZERO will tell me who my enemy is...”
+“Who knows... Zero will tell me who my enemy is...”
 
 @29280 Milliardo · ミリアルド
 > 「エピオンか……確かにトレーズなら、この

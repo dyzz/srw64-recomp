@@ -133,7 +133,7 @@ be destroyed like Planet Bial.”
 @50852 Keiko · 恵子
 > 「なんですって! こらっ、勝平!
 >  ちょっと待ちなさい!」
-“What did you say?! Hey, Kappei! Just you wait!”
+“What did you say?! Hey, Kappei! Get back here!”
 
 @50853 Uchuta · 宇宙太
 # 审校：全局：弯撇号／弯引号

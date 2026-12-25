@@ -69,7 +69,7 @@
 # 触发：重伤（剩余 HP 不足 30%）（通用，1/3）
 > 「こ、このパワー……私のオーラ力が
 >  足りぬというのか……」
-“Th-this power... Is my Aura Power not enough...”
+“Th-this power... Is my Aura Power not enough...?”
 
 @12355 Musy · ミュージィ
 # 触发：重伤（剩余 HP 不足 30%）（通用，2/3）

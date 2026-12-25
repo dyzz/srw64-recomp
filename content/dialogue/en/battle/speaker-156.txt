@@ -78,7 +78,7 @@
 # 触发：重伤（剩余 HP 不足 30%）（通用，3/6）
 # 审校：全局机械统一（引号／撇号／?!／啧／诱饵／奥拉力）
 > 「と、とうさん、僕に力を!」
-“D-dad, give me strength!”
+“D-Dad, give me strength!”
 
 @7253 Daisaku · 大作
 # 触发：重伤（剩余 HP 不足 30%）（通用，4/6）
@@ -91,7 +91,7 @@
 # 审校：全局机械统一（引号／撇号／?!／啧／诱饵／奥拉力）
 > 「と、とうさん、僕は精一杯
 >  やってみますっ!」
-“D-dad, I’ll give it everything I’ve got!”
+“D-Dad, I’ll give it everything I’ve got!”
 
 @7255 Daisaku · 大作
 # 触发：重伤（剩余 HP 不足 30%）（通用，6/6）

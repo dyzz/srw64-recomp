@@ -117,13 +117,13 @@
 # 审校：原文是反问语气，译文缺少“怎么可能”的力度，补上 ever 更贴合不服输的口吻。
 > 「あうっ!
 >  こ、こんな事でやられるもんかっ!」
-“Agh! L-like this could ever take me down!”
+“Agh! A-as if this could ever take me down!”
 
 @8577 Four · フォウ
 # 触发：轻伤（剩余 HP 90% 以上）（通用，1/4）
 # 审校：轻伤情境
 > 「この程度でっ!」
-“Just that?!”
+“Is that all?!”
 
 @8578 Four · フォウ
 # 触发：轻伤（剩余 HP 90% 以上）（通用，2/4）

@@ -3,7 +3,7 @@
 @50789 Cecily · セシリー
 > 「レジスタンス部隊は、まだ発見でき
 >  ないの?」
-“Still no sign of the resistance unit?”
+“Still no sign of the Resistance unit?”
 
 @50790 Seabook · シーブック
 > 「だめだな。……そろそろ合流地点
@@ -35,7 +35,7 @@ it can get. Sparing two of us is a big deal.”
 # 审校：全局：弯撇号／弯引号
 > 「レジスタンス部隊が来たのか?
 >  ……違う! 敵だ!」
-“Is that the resistance unit? ...No! It’s the enemy!”
+“Is that the Resistance unit? ...No! It’s the enemy!”
 
 @50795 Seabook · シーブック
 # 审校：全局：弯撇号／弯引号
@@ -70,7 +70,7 @@ it can get. Sparing two of us is a big deal.”
 # 审校：全局：弯撇号／弯引号
 > 「見て! あれ、レジスタンス部隊じゃ
 >  ないかしら」
-“Look! Isn’t that the resistance unit?”
+“Look! Isn’t that the Resistance unit?”
 
 @50802 Seabook · シーブック
 # 审校：全局：弯撇号／弯引号

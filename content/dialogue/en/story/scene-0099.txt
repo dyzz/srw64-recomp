@@ -306,11 +306,11 @@ like the one OZ stationed there can’t do a thing.”
 # 审校：全局：弯撇号／弯引号
 > 「いいじゃないの。死神くんたちも、
 >  羽根……翼かしらね……を
-“What’s wrong with that? Even you reaper boys need time to
+“What’s wrong with that? The reaper boy and the others need time to
 ---
 >  伸ばす時が必要ってことよ。
 >  五飛、あなたはヒマそうね
-stretch your feathers... your wings, I suppose. Wufei, you look bored.
+stretch their feathers... their wings, I suppose. Wufei, you look bored.
 ---
 >  よかったら私と一緒に
 >  仕事してみない?」
@@ -567,7 +567,7 @@ time before they take control of the colonies. What’s left is Earth and...”
 @47050 Amuro · アムロ
 # 审校：This lunar surface 生硬
 > 「この月面か」
-“And here on the moon.”
+“The moon. Right here.”
 
 @47051 Bright · ブライト
 # 审校：去掉重复否定
@@ -652,7 +652,7 @@ built to its specifications.”
 # 审校：全局：弯撇号／弯引号
 > 「おおっ、これは! すばらしい……
 >  なんとすばらしい機体だ
-“Oh! This is... magnificent... What a magnificent machine.
+“Oh! This is... Magnificent... What a magnificent machine.
 ---
 >  まるでジオンの精神が、
 >  形となったかのようだ……」
@@ -662,15 +662,15 @@ It’s as if the spirit of Zeon itself has taken form...”
 # 审校：全局：弯撇号／弯引号
 > 「モビルアーマー、ノイエジールだ。
 >  少佐に使ってもらおうと
-“It’s the Mobile Armor Neue Ziel. I thought you might pilot it.
+“This is the Mobile Armor Neue Ziel. I thought you might pilot it,
 ---
 >  思ったのだが、どうかな」
-What do you say?”
+Major. What say you?”
 
 @47064 Gato · ガトー
 > 「この機体を私に? 是も非もない
 >  感謝します、ハマーン殿」
-“This machine, for me? I have no words but thanks, Lady Haman.”
+“This machine, for me? I accept gladly. Thank you, Lady Haman.”
 
 @47065 Haman · ハマーン
 # 审校：全局：弯撇号／弯引号
@@ -680,7 +680,7 @@ What do you say?”
 @47066 Gato · ガトー
 > 「このアナベル・ガトー、この機体に
 >  恥じぬ戦いをしてご覧にいれましょう」
-“I, Anavel Gato, shall show you a battle worthy of this machine.”
+“I, Anavel Gato, shall fight a battle worthy of this machine.”
 
 @47067 Haman · ハマーン
 # 审校：全局：弯撇号／弯引号
@@ -716,16 +716,16 @@ A machine for Newtypes called the Psycho Gundam.”
 # 审校：全局：弯撇号／弯引号
 > 「は……私のところにも
 >  使える者がおりませんが……」
-“Well... I have no one who can use it either...”
+“I see... I have no one who can use it either...”
 
 @47073 Haman · ハマーン
 # 审校：全局：弯撇号／弯引号
 > 「お前が組織しているという
 >  ニュータイプ部隊ならば、どうだ?
-“What about this Newtype Corps you’re said to be organizing?
+“What of this Newtype Corps you are said to be organizing?
 ---
 >  プルだけではないのだろう?」
-It’s not just Ple, is it?”
+Ple is not the only one, is she?”
 
 @47074 Glemy · グレミー
 # 审校：全局：弯撇号／弯引号
@@ -766,12 +766,12 @@ I am not reproaching you.”
 @47081 Haman · ハマーン
 > 「グレミー・トト……
 >  ザビ家の血をひくというが……」
-“Glemy Toto... They say he carries the blood of the Zabi family...”
+“Glemy Toto... They say you carry the blood of the Zabi family...”
 
 @47082 Glemy · グレミー
 > 「いましばらくはやってみせねばならんか……
 >  プルツー、目覚めよプルツー」
-“I suppose I must keep proving myself a while longer... Ple-Two, awaken, Ple-Two.”
+“I suppose I’ll have to prove myself a while longer... Ple-Two, awaken, Ple-Two.”
 
 @47083 Ple-Two · プルツー
 # 审校：同上
@@ -782,7 +782,7 @@ I am not reproaching you.”
 @47084 Glemy · グレミー
 # 审校：全局：弯撇号／弯引号
 > 「サイコガンダムというマシーンだ。できるな」
-“It’s a machine called the Psycho Gundam. You can handle it.”
+“It’s a machine called the Psycho Gundam. You can handle it, yes?”
 
 @47085 Ple-Two · プルツー
 # 审校：全局：弯撇号／弯引号
@@ -824,7 +824,7 @@ They’re headed our way, not to Granada.”
 “Well, they’ve got their own problems over there, I’m sure.
 ---
 >  ハマーンはいないと見たが、どうかな」
-I don’t see Haman with them, though. What do you think?”
+My guess is Haman isn’t with them. What do you think?”
 
 @47092 Amuro · アムロ
 # 审校：全局：弯撇号／弯引号
@@ -1230,11 +1230,11 @@ Are you the one doing this?!”
 # 检查提示：未用必用译名：プルツー→Ple-Two
 > 「やめろプルツー!
 >  そんなことをしてるから
-“Stop it, Ple-Two! It’s because you keep doing things like this
+“Stop it, Ple-Two! It’s doing this that
 ---
 >  気持ち悪いんだって、
 >  なぜわからない!?」
-that you feel awful, why can’t you understand?!”
+makes you feel awful. Why can’t you see that?!”
 
 @47151 Ple-Two · プルツー
 > 「うるさい! お前たちを倒せば、
@@ -1246,11 +1246,11 @@ that you feel awful, why can’t you understand?!”
 # 检查提示：未用必用译名：プルツー→Ple-Two
 > 「強がりをいうな、プルツー!
 >  プルを見ろ
-“Don’t put on a brave face, Ple-Two! Look at Ple.
+“Quit acting tough, Ple-Two! Look at Ple!
 ---
 >  自分の心を見つめれば
 >  お前だって苦しまずに……」
-If you look into your own heart, you won’t have to suffer either...”
+If you’d just look into your own heart, you wouldn’t have to suffer...”
 
 @47153 Ple-Two · プルツー
 # 审校：全局：弯撇号／弯引号
@@ -1633,7 +1633,7 @@ So it’s the Tallgeese III.”
 # 审校：全局：弯撇号／弯引号
 > 「まだ未完成でな。使えるようにする
 >  には、エピオンをバラしてそのパーツを
-“It’s still unfinished. To make it usable, we’ll have to take Epyon apart and
+“It’s still unfinished. To make it usable, we’ll have to take the Epyon apart and
 ---
 >  使わにゃならん。完成すれば、
 >  トールギスとエピオンの特性をあわせた
@@ -1775,7 +1775,7 @@ I can have Mashymre and the others strike them there...)
 # 审校：哈曼是阿克西斯摄政，格雷米当面称呼ハマーン様，用“my lady”比“Lady Haman”更符合贵族敬称口吻。
 # 检查提示：未用必用译名：ハマーン→Haman
 > 「お呼びですか、ハマーン様」
-“You called for me, my lady?”
+“You called for me, Lady Haman?”
 
 @47231 Haman · ハマーン
 # 审校：全局：弯撇号／弯引号
@@ -1870,4 +1870,4 @@ Perhaps I should act before that happens.)
 @47244 Glemy · グレミー
 > 「ハマーンはお前たちのことも
 >  気づいていた。いましか機会はない」
-“Haman was aware of you lot as well. This is our only chance.”
+“Haman knew about you and the others as well. This is our only chance.”

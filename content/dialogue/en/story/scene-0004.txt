@@ -97,19 +97,19 @@ culture, and the only way to survive was to do as the Empire said.”
 ---
 >  帝国に率先して協力し、
 >  かつ有益な者はA級
-Those who were first to cooperate with the Empire and proved useful got A-rank.
+Those who were first to cooperate with the Empire and proved useful are A-class.
 ---
 >  積極的に協力する者が
 >  B級
-Those who actively cooperated got B-rank.
+Those who actively cooperate are B-class.
 ---
 >  比較的協力的な者が
 >  C級
-Those who were relatively cooperative got C-rank.
+Those who are relatively cooperative are C-class.
 ---
 >  それ以外の、反抗的でない
 >  者は、ただの市民」
-Everyone else who wasn’t rebellious was just a citizen.”
+Everyone else who isn’t rebellious is just a citizen.”
 
 @17691 Brad · ブラッド（按段落 3DD3）
 > 「じゃ、俺たちは?」
@@ -339,7 +339,7 @@ with Professor Yumi somehow?”
 @17712 Banjo · 万丈
 # 审校：全局：弯撇号／弯引号
 > 「あそこか。みんな、いくぞ!」
-“That place, huh. Let’s go, everyone!”
+“There it is. Let’s go, everyone!”
 
 @17713 Brad · ブラッド（按段落 3DD3）
 > 「おう!」
@@ -356,7 +356,7 @@ with Professor Yumi somehow?”
 ---
 >  こんなところで、おじいちゃんの恨みも
 >  晴らさずに死ねるかぁっ!!」
-I can’t die here without avenging Grandpa!!”
+I can’t die here without avenging Gramps!!”
 
 @17716 Great Marshal of Hell · 地獄大元帥
 # 审校：全局：弯撇号／弯引号
@@ -382,15 +382,15 @@ it is no match for my army!”
 @17718 Great Marshal of Hell · 地獄大元帥
 # 审校：全局：弯撇号／弯引号
 > 「隠してもワシにはわかるぞ
-“You can’t hide it from me.
+“You cannot hide it from me.
 ---
 >  貴様は、そのロボットに
 >  乗ったばかりであろう
-You’ve only just started piloting that robot, haven’t you?
+You have only just begun to pilot that robot!
 ---
 >  貴様を倒して、そのロボットを
 >  ワシのものにしてくれるわ
-I’ll defeat you and make that robot mine!
+I shall defeat you and make it mine!
 ---
 >  ゆけぃ!」
 Go!”
@@ -402,7 +402,7 @@ Go!”
 @17720 Brad · ブラッド（按段落 3DD3）
 # 审校：全局：弯撇号／弯引号
 > 「へっ、うようよいやがるぜ」
-“Heh, they’re crawlin’ all over the place.”
+“Heh, the place is crawling with them.”
 
 @17721 Manami · マナミ（按段落 3DD4）
 # 审校：全局：弯撇号／弯引号
@@ -446,7 +446,7 @@ Who exactly are you? And where’s Dr. Kabuto?”
 ---
 >  カラバってのは、おじいちゃんからも
 >  聞いた名前だ
-Karaba’s a name I heard from my grandpa too.
+Karaba’s a name I heard from Gramps too.
 ---
 >  とりあえず敵じゃないってことで
 >  いいんだな?」
@@ -643,7 +643,7 @@ I won’t forget this!”
 # 审校：去掉 It can't be helped
 > 「ま、しかたないさ。別に
 >  あんたのせいじゃない」
-“Well, nothing for it. It’s not your fault anyway.”
+“Well, what’s done is done. It’s not your fault.”
 
 @17757 Banjo · 万丈
 # 审校：全局：弯撇号／弯引号
@@ -727,7 +727,7 @@ here for Mazinger Z pilot training.”
 ---
 >  博士から光子力の研究を
 >  まかされていた
-the doctor left him in charge of photon power research.
+the doctor left him in charge of Photon Power research.
 ---
 >  やはり僕たちが保護したうちの
 >  1人だ」

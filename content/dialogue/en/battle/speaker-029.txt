@@ -91,7 +91,7 @@
 @11338 Ehrlich · エルリッヒ
 # 触发：被击坠（通用，3/4）
 > 「い、いかん!?」
-“Th-this is bad?!”
+“D-damn...?!”
 
 @11339 Ehrlich · エルリッヒ
 # 触发：被击坠（通用，4/4）
@@ -258,7 +258,7 @@
 @11367 Ehrlich · エルリッヒ
 # 触发：回避（通用，6/8）
 > 「甘すぎる」
-“Far too slow.”
+“Far too sloppy.”
 
 @11368 Ehrlich · エルリッヒ
 # 触发：回避（通用，7/8）
@@ -320,7 +320,7 @@
 @16426 Ehrlich · エルリッヒ
 # 触发：对手驾驶员〈アーク〉
 > 「なぜ君はそうも戦える!?」
-“Why can you still fight like that?!”
+“How can you keep fighting like this?!”
 
 @16427 Ehrlich · エルリッヒ
 # 触发：对手驾驶员〈アーク〉

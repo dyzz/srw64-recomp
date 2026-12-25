@@ -9,7 +9,7 @@
 # 审校：全局：弯撇号／弯引号
 > 「そうですね。本当ならどこかで船体
 >  の修復もしたいところですがねぇ」
-“Yep. Ideally I’d want to fix up the hull somewhere too, though.”
+“Looks that way. Though ideally, we’d get the hull patched up somewhere too.”
 
 @26866 Henken · ヘンケン
 # 审校：全局：弯撇号／弯引号
@@ -44,11 +44,11 @@ Sooner or later we’ll be moving over to her.”
 # 审校：全局：弯撇号／弯引号
 > 「OZにはもともと地球圏全体を
 >  見張れるような戦力はない。月の
-“OZ never had the forces to keep watch over the entire Earth Sphere to begin with. There are
+“OZ never had the forces to watch the entire Earth Sphere to begin with. Even on the moon,
 ---
 >  フォン・ブラウン市にだって反OZは
 >  いるし、アナハイムの協力もある」
-anti-OZ people in Von Braun City on the Moon, and we have Anaheim’s cooperation too.”
+Von Braun City has its anti-OZ elements, and Anaheim’s backing us too.”
 
 @26871 Show · ショウ
 # 审校：全局：弯撇号／弯引号
@@ -60,10 +60,10 @@ anti-OZ people in Von Braun City on the Moon, and we have Anaheim’s cooperatio
 # 审校：全局：弯撇号／弯引号
 > 「でもアナハイム、あまりいい気はしません
 >  ね。死の商人の実験台ですか
-“Still, I don’t feel great about Anaheim. Are we just test subjects
+“Still, Anaheim doesn’t sit well with me. Are we just guinea pigs for the merchants of
 ---
 >  僕らは」
-for the merchants of death?”
+death?”
 
 @26873 Henken · ヘンケン
 # 审校：全局：弯撇号／弯引号
@@ -82,13 +82,13 @@ influence. They’d rather avoid that.”
 @26874 Kamille · カミーユ
 # 审校：全局：弯撇号／弯引号
 > 「やりきれませんね」
-“It’s hard to take.”
+“It’s hard to stomach.”
 
 @26875 Henken · ヘンケン
 # 审校：机械统一：特尉 保留为特殊部队军衔（用户 2026-09-26 定）
 > 「そうだな……あ、特尉、お茶でもどう
 >  かな」
-“I suppose so... Ah, Special Lieutenant, how about some tea?”
+“It sure is... Oh, Special Lieutenant, care for some tea?”
 
 @26876 Emma · エマ
 # 审校：全局：弯撇号／弯引号
@@ -97,11 +97,11 @@ influence. They’d rather avoid that.”
 
 @26877 Henken · ヘンケン
 > 「そ、そうか。ならいいんだ」
-“I-I see. Then never mind.”
+“I-I see. Never mind, then.”
 
 @26878 Judau · ジュドー
 > 「タイミング悪いんだよな」
-“Bad timing, huh.”
+“Man, his timing’s the worst.”
 
 @26879 Henken · ヘンケン
 > 「お前ら、さっさと仕事をせんか!」
@@ -302,7 +302,7 @@ destroying the Earth itself.”
 @26904 Banjo · 万丈
 > 「この地球を愛するというのなら、この
 >  大地のために力を貸してください
-“If you truly love this Earth, then lend your strength to this land,
+“If you truly love this Earth, then lend us your strength for the sake of this land,
 ---
 >  博士」
 Doctor.”
@@ -333,7 +333,7 @@ They say you’ve been fighting since the days of Zorbados.”
 # 审校：精读：去破折号
 > 「南原博士の残した戦闘ロボ、
 >  コン・バトラーVを動かしてください」
-“Please get the combat robot Dr. Nambara left behind, Combattler V, up and running.”
+“Please get Combattler V, the combat robot Dr. Nambara left behind, up and running.”
 
 @26909 Dr. Yotsuya · 四谷博士
 # 审校：全局：弯撇号／弯引号
@@ -400,7 +400,7 @@ I can’t trust you to watch my back in real combat.”
 # 审校：without hardly 双重否定
 > 「だけどさ、ろくに訓練もしないで
 >  乗りこなす奴だっているじゃないか」
-“But there are people who can pilot just fine with barely any training, right?”
+“But some people just hop in with barely any training and do fine, right?”
 
 @26920 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
@@ -520,10 +520,10 @@ But where we are is... a blood-soaked battlefield, {HeroName}. No matter where w
 # 审校：全局：弯撇号／弯引号
 > 「ちょっと、あなた、ヒマなら手伝って
 >  くれない? {HeroNick}にふられて
-“Hey, you, if you’ve got time on your hands, can you give me a hand? {HeroNick} turned you down,
+“Hey, you. If you’re free, how about helping me out? {HeroNick} turned you down,
 ---
 >  やることないんでしょ」
-so you’ve got nothing to do, right?”
+so you’ve got nothing better to do, right?”
 
 @26935 Rish · リッシュ（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
@@ -539,7 +539,7 @@ In OZ, say that to the wrong guy and you’d be in real trouble.”
 # 审校：全局：弯撇号／弯引号
 > 「残念だけど、私は整備兵じゃ
 >  ないし、ここはOZでもないのよ」
-“Sorry to disappoint, but I’m not a maintenance worker, and this isn’t OZ.”
+“Sorry to disappoint, but I’m no military mechanic, and this isn’t OZ.”
 
 @26937 Rish · リッシュ（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
@@ -556,7 +556,7 @@ In OZ, say that to the wrong guy and you’d be in real trouble.”
 # 审校：全局：弯撇号／弯引号
 > 「お手伝いいたしましょう。で、何を
 >  すればいいんだい、姉さん」
-“I’d be glad to help. So, what should I do, miss?”
+“At your service. So, what do you need, miss?”
 
 @26940 Lera · レラ
 > 「何やってんのさ?」
@@ -930,11 +930,11 @@ went after them in the Gaia...”
 # 审校：全局机械：?!/Gaia/Virose/Professor/Banjo
 > 「そうだな。よし、ゲッターチームと
 >  藤原忍にガイヤーを追わせる
-“Right. Okay, the Getter Team and Shinobu Fujiwara will go after the Gaia.
+“Agreed. I’ll send the Getter Team and Shinobu Fujiwara after the Gaia.
 ---
 >  大尉、残りの連中に艦内に
 >  敵がいないか調べさせてくれ」
-Captain, have the rest search the ship for enemies.”
+Captain, have the others search the ship for intruders.”
 
 @26994 Quattro · クワトロ
 > 「わかった」
@@ -942,7 +942,7 @@ Captain, have the rest search the ship for enemies.”
 
 @26995 Takeru · タケル
 > 「くっ……待て!」
-“Ngh... wait!”
+“Ngh... Wait!”
 
 @26996 ???
 > 「フハハハハハッ」
@@ -965,11 +965,11 @@ Captain, have the rest search the ship for enemies.”
 @27000 Emperor Zuul · ズール皇帝
 > 「幼い頃に地球に送られたせいか、
 >  皇帝への礼儀を知らぬようだな」
-“It seems being sent to Earth as a child has left you ignorant of the respect owed your Emperor.”
+“It seems being sent to Earth so young has left you ignorant of the courtesy owed to your Emperor.”
 
 @27001 Takeru · タケル
 > 「お前に礼儀など無用だ!」
-“You deserve no respect from me!”
+“I owe you no courtesy!”
 
 @27002 Emperor Zuul · ズール皇帝
 > 「マーズ、我が銀河帝国に戻れ。
@@ -995,11 +995,11 @@ never do what you want!”
 @27004 Emperor Zuul · ズール皇帝
 # 审校：ズール皇帝称タケル为“奴”，不是“boy”；改为更贴切的“creature”。
 > 「愚かな奴」
-“Foolish creature.”
+“Foolish boy.”
 
 @27005 Takeru · タケル
 > 「ぐうぅぅっ……おのれぇっ!!」
-“Guhhh... damn you!!”
+“Guhhh... Curse you!!”
 
 @27006 Takeru · タケル
 > 「くっ……俺は……勝ったのか……。
@@ -1014,7 +1014,7 @@ never do what you want!”
 # 审校：全局：弯撇号／弯引号
 > 「おいタケル、ひどいありさまだがいったい
 >  何があったんだ?」
-“Hey, Takeru, you’re a mess. What on earth happened?”
+“Hey, Takeru, you look awful. What the heck happened?”
 
 @27009 Takeru · タケル
 > 「兄さんを追っていて、俺はズールと
@@ -1035,13 +1035,13 @@ What the hell’s a guy like that doing here?!”
 # 审校：全局：弯撇号／弯引号
 > 「わからない……俺は確かにズールと戦
 >  って……そうだ、兄さんを探してくれ!」
-“I don’t know... I definitely fought Zuul... Right, help me find my brother!”
+“I don’t know... I definitely fought Zuul, and... Wait, my brother! Help me look for him!”
 
 @27012 Hayato · ハヤト
 # 审校：“探せといわれてもな”是回应对方请求，初稿“Even if you say find him”不自然，改为“ask us to find him”。
 > 「探せといわれてもな。俺たちは上空
 >  から見たが、それらしい人物は
-“Easier said than done. We looked from the air, but didn’t spot anyone
+“Easier said than done. We looked from the air, but there was no one
 ---
 >  見当たらなかったぞ」
 who fit the description.”
@@ -1054,7 +1054,7 @@ who fit the description.”
 @27014 Takeru · タケル
 # 审校：拟声词统一（Kuh→Ngh、Uwah→Waah、切→啧）
 > 「うわあぁぁっ!?」
-“Waaaaaaah?!”
+“Waaaaah?!”
 
 @27015 Shinobu · 忍
 # 审校：全局：弯撇号／弯引号
@@ -1080,15 +1080,15 @@ who fit the description.”
 @27020 Emperor Zuul · ズール皇帝
 > 「マーズよ、お前はワシと対等に
 >  戦えたと思っておろうが、あれはワシの
-“Mars, you thought you fought me as an equal, but that was merely my
+“Mars, you may think you fought me as an equal, but that was merely my
 ---
 >  影にすぎん。無駄なことをしたな。
 >  ワハハハハハハハッ」
-shadow. You wasted your effort. Wahahahahahaha!”
+shadow. A wasted effort. Wahahahahahahaha!”
 
 @27021 Takeru · タケル
 > 「くっ……兄さぁぁぁぁぁぁーんっっ!!」
-“Ngh... Brotheeeeeeer!!”
+“Ngh... Brotheeeeer!!”
 
 @27022 Koji · 甲児
 # 审校：全局：弯撇号／弯引号
@@ -1105,7 +1105,7 @@ shadow. You wasted your effort. Wahahahahahaha!”
 @27024 Koji · 甲児
 # 审校：全局：弯撇号／弯引号
 > 「大丈夫だって。それっ!!」
-“I’m telling you, it’s fine. There!!”
+“I’m telling you, it’s fine. Here goes!!”
 
 @27025 Jun · ジュン
 > 「あっ、待ちなよ甲児!」
@@ -1237,12 +1237,12 @@ If you can, I’d like you to take them out.”
 @27043 Quattro · クワトロ
 > 「特に問題はないようだが……用が
 >  あるなら呼んでこようか」
-“No particular problems, it seems... Shall I fetch her, if you need her?”
+“She seems fine... Shall I call her over, if you need her?”
 
 @27044 Henken · ヘンケン
 # 审校：全局：弯撇号／弯引号
 > 「ああ、いや、いいんだ。それじゃあな」
-“Ah, no, it’s fine. Well, so long.”
+“Ah, no, that’s all right. Well, see you.”
 
 @27045 Bunny · バニー
 > 「プッ」
@@ -1257,7 +1257,7 @@ If you can, I’d like you to take them out.”
 # 审校：全局：弯撇号／弯引号
 > 「まぁ、そういうな。それよりアムロ、
 >  みんなを集めてくれ。今の話を
-“Now, now, don’t say that. Never mind that, Amuro, gather everyone. I want to
+“Now, now, don’t say that. Anyway, Amuro, gather everyone. I want to
 ---
 >  検討したい。ベルトーチカ、データは
 >  ブリーフィングルームにまわしてくれ」
@@ -1315,7 +1315,7 @@ goes for OZ.”
 ---
 >  再生もへったくれもねぇからな。
 >  そうでなきゃこまるぜ」
-restoring the Earth won’t mean a damn thing. So that’s how it’s gotta be.”
+restoring the Earth won’t mean a damn thing. They’d damn well better see it that way.”
 
 @27056 Eiji · エイジ
 > 「そう考えると、確かにムゲゾルバドスの
@@ -1346,7 +1346,7 @@ worlds have already been destroyed. We can’t let the Earth Sphere share their 
 # 审校：全局：弯撇号／弯引号
 > 「そうだな……そういうことなら少しでも
 >  早い方がいいかもしれない」
-“Yeah... If that’s the case, sooner might be better.”
+“Yeah... if that’s the case, the sooner the better, maybe.”
 
 @27060 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
@@ -1358,14 +1358,14 @@ worlds have already been destroyed. We can’t let the Earth Sphere share their 
 # 审校：全局：弯撇号／弯引号
 > 「そのことだが、現在我々が使用
 >  できる施設は存在しない。どこを
-“About that. Right now, there’s no facility we can use. Whichever one we
+“About that, there are no facilities available to us at the moment. Wherever we
 ---
 >  使うにしても、そこにいる敵と交戦
 >  する必要がある。ほとんどはOZだが
-use, we’ll have to engage the enemy there. Most are OZ, but
+go, we’ll have to fight whoever’s there. Most of them are OZ, but
 ---
 >  1個所だけ違うところがあるらしい」
-there seems to be one that’s different.”
+apparently there’s one exception.”
 
 @27062 Koji · 甲児
 # 审校：全局：弯撇号／弯引号
@@ -1415,21 +1415,21 @@ obvious, ain’t it?”
 @27069 Daisaku · 大作
 # 审校：“That’s right, isn’t it. Of course.”不像人话
 > 「そうですよね、やっぱり」
-“Yes, of course.”
+“Yeah, that’s what I figured.”
 
 @27070 Amuro · アムロ
 > 「ということだ、ブライト」
-“You heard them, Bright.”
+“There you have it, Bright.”
 
 @27071 Bright · ブライト
 # 审校：全局：弯撇号／弯引号
 > 「そうだな、それが妥当だろう。
 >  よし、では我々はこれからミケーネの
-“Yeah, that’s the sensible choice. All right, then we’ll head for the old Imperial base the Mycenae
+“Yes, that seems reasonable. All right then, we’ll head for the old Imperial
 ---
 >  占拠している旧帝国軍基地
 >  へ向かう」
-have occupied.”
+Army base the Mycenae have occupied.”
 
 @27072 Maria · マリア
 # 审校：全局：弯撇号／弯引号
@@ -1441,16 +1441,16 @@ have occupied.”
 # 审校：全局：弯撇号／弯引号
 > 「ん? あんな子いたっけ……?
 >  いや様子がおかしい。おい待て!」
-“Huh? Was there a kid like that...? No, something’s off about her. Hey, wait!”
+“Hm? Did we have a girl like that...? No, something’s off about her. Hey, wait!”
 
 @27074 Maria · マリア
 # 审校：全局：弯撇号／弯引号
 > 「見つかった!? えい!」
-“They’ve spotted me?! Hah!”
+“I’ve been spotted?! Hah!”
 
 @27075 Koji · 甲児
 > 「くっ!」
-“Guh!”
+“Ngh!”
 
 @27076 Erika · エリカ
 # 审校：全局：弯撇号／弯引号
@@ -1471,7 +1471,7 @@ have occupied.”
 @27079 Maria · マリア
 # 审校：原文「覚悟ぉぉーっ」有拖长音，译文应保留气势。
 > 「悪魔どもっ、覚悟ぉぉーっ!」
-“You devils, prepare yourseeeelves!”
+“You devils, prepare yourselves!”
 
 @27080 Daisuke · 大介
 # 审校：全局机械：?!/Gaia/Virose/Professor/Banjo
@@ -1504,7 +1504,7 @@ I’ve come to take back Grendizer!”
 @27085 Maria · マリア
 # 审校：战斗喊声应保留拖长气势，与原文「たあっ」更贴近。
 > 「たあっ!」
-“Taaah!”
+“Tah!”
 
 @27086 Daisuke · 大介
 > 「ぐっ……!!」
@@ -1522,7 +1522,7 @@ I’ve come to take back Grendizer!”
 
 @27089 Daisuke · 大介
 > 「マリア……これを……」
-“Maria... take this...”
+“Maria... look at this...”
 
 @27090 Maria · マリア
 # 审校：全局：弯撇号／弯引号
@@ -1537,7 +1537,7 @@ I’ve come to take back Grendizer!”
 # 审校：全局机械：?!/Gaia/Virose/Professor/Banjo
 > 「お兄ちゃん……!? 本当にあたしの
 >  お兄ちゃんなのね?」
-“Big brother...?! So you really are my big brother?”
+“Brother...?! You’re really my brother?”
 
 @27093 Daisuke · 大介
 > 「ああ」
@@ -1546,20 +1546,20 @@ I’ve come to take back Grendizer!”
 @27094 Maria · マリア
 # 审校：全局机械：?!/Gaia/Virose/Professor/Banjo
 > 「お兄ちゃん、生きてたのね!?」
-“Big brother, you’re alive?!”
+“Brother, you’re alive!”
 
 @27095 Daisuke · 大介
 # 审校：全局：弯撇号／弯引号
 > 「マリア、お前こそよく……」
-“Maria, and you... how did you ever...”
+“Maria, and you... you made it too...”
 
 @27096 Maria · マリア
 > 「あの時、あたしは侍従に
 >  連れられてフリード星を脱出して
-“Back then, my attendant got me off Planet Fleed,
+“Back then, a court attendant got me off Planet Fleed
 ---
 >  地球まで来たのよ」
-and we made it all the way to Earth.”
+and brought me all the way to Earth.”
 
 @27097 Daisuke · 大介
 # 审校：全局：弯撇号／弯引号
@@ -1572,7 +1572,7 @@ we’ll always be together.”
 
 @27098 Maria · マリア
 > 「お兄ちゃんッ!」
-“Big brother!”
+“Brother!”
 
 @27099 Sayaka · さやか
 > 「ちょっと甲児くん、なに涙ぐんでる
@@ -1587,13 +1587,13 @@ we’ll always be together.”
 @27101 Alan · アラン
 # 审校：全局：弯撇号／弯引号
 > 「なんだ、どうしたんだ?」
-“What’s this, what’s going on?”
+“What is it, what’s going on?”
 
 @27102 Koji · 甲児
 # 审校：全局：弯撇号／弯引号
 > 「チクショウ、オレにはうまく言えねぇや。
 >  あの夕陽にでも聞いてくださいよ」
-“Damn it, I just can’t say it right. Go ask that sunset over there.”
+“Damn it, I can’t put it into words. Go ask that sunset over there.”
 
 @27103 Hyoma · 豹馬
 > 「それで俺たちはどこへ向かうってんだ?」
@@ -1642,7 +1642,7 @@ and I want to link up with them before that.”
 @27111 Dr. Yotsuya · 四谷博士
 > 「ならば、コン・バトラーVでやればよかろう
 >  豹馬、コンバインじゃ!」
-“Then just use Combattler V, Hyoma! Combine!”
+“Then let Combattler V handle it. Hyoma, combine!”
 
 @27112 Hyoma · 豹馬
 # 审校：全局：弯撇号／弯引号
@@ -1709,11 +1709,11 @@ We’ll crush them where they stand!!”
 # 审校：全局：弯撇号／弯引号
 > 「やぁアラン。君だけにずいぶん無理を
 >  させて悪かった。これからは僕も
-“Hey there, Alan. Sorry for making you carry the load all by yourself. From now on, I’ll be
+“Hey there, Alan. Sorry for leaving you to carry the load all by yourself. From now on,
 ---
 >  合流させてもらう。さぁこいミケーネ!
 >  この日輪の輝きを、恐れぬのならば
-joining in too. Come on, Mycenae! If you don’t fear the radiance of this sun,
+I’ll be joining you. Come on, Mycenae! If you don’t fear the radiance of this sun,
 ---
 >  かかってこい!」
 then bring it on!”
@@ -1733,16 +1733,16 @@ then bring it on!”
 # 审校：全局：弯撇号／弯引号
 > 「南原博士の建造した
 >  コン・バトラーVだ。これから一緒に
-“It’s the Combattler V that Dr. Nambara built. They’ll be fighting
+“It’s Combattler V, built by Doctor Nambara. From now on,
 ---
 >  戦ってくれる仲間さ」
-alongside us from now on.”
+they’ll be fighting alongside us.”
 
 @27126 Quattro · クワトロ
 # 审校：全局：弯撇号／弯引号
 > 「コン・バトラーVだと? 信じられん、
 >  まさか無事で残っていたとは」
-“Combattler V? I can’t believe it. To think it survived intact.”
+“Combattler V? I don’t believe it. I never imagined it had survived intact.”
 
 @27127 Hyoma · 豹馬
 # 审校：全局：弯撇号／弯引号
@@ -1755,7 +1755,7 @@ alongside us from now on.”
 # 检查提示：未用必用译名：南原ちずる→Chizuru Nambara
 > 「ちょっと豹馬!
 >  すみません{HeroMech}のみなさん
-“Hey, Hyoma! I’m sorry about him, everyone from the {HeroMech}.
+“Hey, Hyoma! Excuse us, everyone from the {HeroMech}.
 ---
 >  私は南原ちずるです。
 >  これからよろしくお願いします」
@@ -1765,11 +1765,11 @@ I’m Chizuru Nambara. I look forward to working with you.”
 # 审校：全局：弯撇号／弯引号
 > 「ちぇっ、ちずるのやつ、
 >  ひとりでいい格好して
-“Tch, that Chizuru, making herself look good all on her own.
+“Tch, Chizuru, showing off all by herself.
 ---
 >  葵豹馬だ。
 >  ま、ひとつよろしく頼むぜ」
-I’m Hyoma Aoi. Well, I’ll be counting on you.”
+I’m Hyoma Aoi. Well, good to be working with you.”
 
 @27130 Juzo · 十三
 # 审校：全局：弯撇号／弯引号
@@ -1787,7 +1787,7 @@ I’m Hyoma Aoi. Well, I’ll be counting on you.”
 # 审校：全局：弯撇号／弯引号
 > 「おいは西川大作ですたい。よろしく
 >  たのむばい」
-“I’m Daisaku Nishikawa. Pleased to meet ya.”
+“I’m Daisaku Nishikawa. Pleased to meet you.”
 
 @27133 Banjo · 万丈
 # 审校：全局：弯撇号／弯引号
@@ -1803,7 +1803,7 @@ Let’s wrap this up quick and treat ourselves to a little space voyage.”
 # 审校：you mock us 生硬
 > 「おのれ、ふざけおって。奴らを生かして
 >  帰すな!!」
-“Curse you, insolent wretch! Do not let them leave here alive!!”
+“Curse them, such insolence! Don’t let a single one of them leave alive!!”
 
 @27135 Marquis Janus · ヤヌス侯爵
 # 审校：老贵族口吻应避免缩写，将“can't”改为“cannot”以符合其庄重语气。
@@ -1852,14 +1852,14 @@ Let’s wrap this up quick and treat ourselves to a little space voyage.”
 # 审校：全局：弯撇号／弯引号
 > 「残念だったな。すでにコントロールは
 >  おさえてある。そうそう貴様らの
-“Too bad for you. The controls are already in our hands. You really think I’d let you do
+“Too bad. We’ve already got the controls. You think I’d just let you scum
 ---
 >  好きにさせてたまるかよ」
-as you please?”
+do whatever you please?”
 
 @27145 Banjo · 万丈
 > 「しまった、僕らがつけられたのか!?」
-“Damn, they were tailing us?!”
+“Damn, were we followed?!”
 
 @27146 Kamille · カミーユ
 > 「あいつ……ジェリドか!」
@@ -1869,10 +1869,10 @@ as you please?”
 # 审校：全局：弯撇号／弯引号
 > 「カミーユ、ここを貴様らの墓場に
 >  してやる。宇宙にあがれぬまま
-“Kamille, I’ll make this your grave. You’ll never reach space;
+“Kamille, I’ll make this place your grave. You’ll die here, without ever
 ---
 >  死んでいけ!」
-you’ll die right here!”
+reaching space!”
 
 @27148 Kamille · カミーユ
 # 审校：全局：弯撇号／弯引号
@@ -1912,12 +1912,12 @@ everything!”
 @27153 Banjo · 万丈
 > 「そう思う。ギャリソン頼む、どこから
 >  開けられるか調べてみてくれ」
-“I agree. Garrison, please check where else we can open it.”
+“Agreed. Garrison, please find out where we can open it from.”
 
 @27154 Garrison · ギャリソン
 > 「そのようなこともあろうかとすでに
 >  調べておきました」
-“Anticipating as much, I have already looked into it.”
+“Anticipating just such a situation, I have already looked into it, sir.”
 
 @27155 Koji · 甲児
 > 「へぇ、やるじゃないか」
@@ -2036,10 +2036,10 @@ Get caught in the blast and die!”
 # 审校：原文第1页以“自爆コード”结尾，初稿把“this base's”放在第2页开头，语序不自然；改为第1页保留“the self-destruct code”，第2页补“for this base”，更贴近原文断句。
 > 「これはいけません。どうやらOZは
 >  この基地の自爆コードを
-“This will not do. It seems OZ knew the self-destruct code
+“Oh dear, this will not do. It appears OZ knew
 ---
 >  知っていたようですな」
-for this base.”
+this base’s self-destruct code.”
 
 @27177 Banjo · 万丈
 # 审校：全局：弯撇号／弯引号
@@ -2054,11 +2054,11 @@ for this base.”
 @27179 Bright · ブライト
 > 「全機、急いで帰投しろ!
 >  上部ハッチはまだ開かんのか!?
-“All units, return to the ship at once! Is the upper hatch still not open?!
+“All units, get back to the ship, now! Is that upper hatch still not open?!
 ---
 >  ブースター点火の用意も
 >  しておけよ!」
-Get the Booster ready to ignite too!”
+And get the boosters ready to fire!”
 
 @27180 Beauty · ビューティ
 > 「あら? 敵が引きあげていくわよ」
@@ -2359,7 +2359,7 @@ once this war... is over, I...”
 @27234 Lera · レラ
 > 「{HeroNick}……あは、しくじっちゃった
 >  みたい……足やられちゃって」
-“{HeroNick}... ah, looks like I messed up... they got my legs.”
+“{HeroNick}... aha, guess I screwed up... they got my leg.”
 
 @27235 Selain · セレイン（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
@@ -2852,17 +2852,17 @@ rest up a bit. I can’t stand to see you like this.”
 @27318 Rish · リッシュ（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
 > 「わかるのさ、自分でな」
-“I know it because I’ve been there myself.”
+“You can feel it happening to you.”
 
 @27319 Koji · 甲児
 > 「なにがだよ」
-“Know what?”
+“Feel what?”
 
 @27320 Rish · リッシュ（按段落 3DD2）
 # 审校：全局：弯撇号／弯引号
 > 「心が壊れていくのが。
 >  {HeroFull}って女は
-“What it’s like when your heart starts to fall apart. That woman, {HeroFull},
+“Your own heart falling apart. That woman, {HeroFull},
 ---
 >  多分ずっとそうやって生きてきたんだ
 >  大切なもんをなくすたびに
@@ -3008,7 +3008,7 @@ Sweetwater, you’ve had a gloomy look on your face.”
 
 @27339 Garrison · ギャリソン
 > 「と申されますと?」
-“And what might those be?”
+“Meaning, sir?”
 
 @27340 Quattro · クワトロ
 > 「アクシズから発した艦艇が
@@ -3018,7 +3018,7 @@ Sweetwater, you’ve had a gloomy look on your face.”
 @27341 Bright · ブライト
 > 「そうか……アクシズはジオンの残党が
 >  つくった宇宙要塞だといったな?」
-“I see... Axis, that’s the space fortress the Zeon remnants built, you said?”
+“I see... Axis was a space fortress built by Zeon remnants, you said?”
 
 @27342 Quattro · クワトロ
 # 审校：全局：弯撇号／弯引号
@@ -3107,22 +3107,22 @@ someone willing to fight. It’s gonna be a tough fight, but welcome aboard.”
 # 审校：全局：弯撇号／弯引号
 > 「ありがとう、甲児。あたしがんばるわ。
 >  あっ、そういえば甲児、あの時の傷
-“Thank you, Koji. I’ll do my best. Oh, that reminds me, Koji, about that wound from before.
+“Thanks, Koji. I’ll give it everything I’ve got. Oh, that reminds me, Koji, that wound from before,
 ---
 >  大丈夫だった?」
-Are you okay?”
+is it okay?”
 
 @27353 Koji · 甲児
 # 审校：全局：弯撇号／弯引号
 > 「大丈夫、大丈夫。あんなの
 >  ケガのうちに入らないさ」
-“It’s fine, it’s fine. That was barely a scratch.”
+“I’m fine, I’m fine. That doesn’t even count as an injury.”
 
 @27354 Boss · ボス
 # 审校：全局：弯撇号／弯引号
 > 「あららら、なんだかいきなり仲良しな
 >  雰囲気だわさ。どーなってるのよ」
-“Whoa, what’s this? Suddenly everyone’s all buddy-buddy. What’s going on?”
+“Whoa, what’s this? Suddenly those two are awfully chummy. What’s going on?”
 
 @27355 Sayaka · さやか
 > 「……甲児くん、ちょっと」
@@ -3136,7 +3136,7 @@ Are you okay?”
 
 @27357 Sayaka · さやか
 > 「いいから、いらっしゃい!」
-“Never mind that, come with me!”
+“Never mind, just come here!”
 
 @27358 Ryoma · リョウ
 # 审校：全局：弯撇号／弯引号
@@ -3146,7 +3146,7 @@ Are you okay?”
 @27359 Killy · キリー
 # 审校：全局：弯撇号／弯引号
 > 「もてる男はつらいねぇ」
-“It’s tough being popular, huh?”
+“It’s tough being a ladies’ man.”
 
 @27360 Shingo · 真吾
 > 「まるで俺みたい」
@@ -3155,17 +3155,17 @@ Are you okay?”
 @27361 Maria · マリア
 # 审校：全局：弯撇号／弯引号
 > 「なぁに? どうしたの?」
-“What? What’s wrong?”
+“What? What’s going on?”
 
 @27362 Masato · 雅人
 # 审校：全局：弯撇号／弯引号
 > 「なんでもない、なんでもない。
 >  俺、式部雅人、ランドライガーの
-“Nothing, nothing. I’m Masato Shikibu, pilot of the
+“Nothing, nothing. I’m Masato Shikibu, the pilot of the
 ---
 >  パイロットなんだ。よろしくね、マリア。わ
 >  からないことがあったらなんでも聞いてよ」
-Land Liger. Nice to meet you, Maria. If there’s anything you don’t understand, just ask.”
+Land Liger. Nice to meet you, Maria. If you’ve got any questions, just ask.”
 
 @27363 Maria · マリア
 > 「ちょっと、甲児をどこへ連れて
@@ -3227,20 +3227,20 @@ is apparently fighting OZ’s garrison troops.”
 # 审校：全局：弯撇号／弯引号
 > 「本当ですよ。OZに志願した
 >  コロニー市民の中にもその仲間が
-“It’s true. Some of the colony citizens who volunteered for OZ
+“It’s true. Apparently some of their people were among the colonists
 ---
 >  いたらしくて、完成間近だった
 >  宇宙戦艦リーブラでは
-seem to have been among them, and there’s apparently a struggle
+who volunteered for OZ, and now they’re fighting over the space battleship Libra,
 ---
 >  争奪戦をしているそうです」
-over the space battleship Libra, which was nearly complete.”
+which was nearly finished.”
 
 @27374 Masato · 雅人
 # 审校：全局：弯撇号／弯引号
 > 「それって正気とは思えないよ。
 >  どうかしてるんじゃないの!?」
-“That doesn’t sound sane. Are they out of their minds?!”
+“That’s insane. Have they lost their minds?!”
 
 @27375 Hayato · ハヤト
 # 审校：全局：弯撇号／弯引号

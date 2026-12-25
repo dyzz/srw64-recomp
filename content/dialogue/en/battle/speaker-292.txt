@@ -8,7 +8,7 @@
 @13705 Axis Soldier · アクシズ兵
 # 触发：攻击（通用，2/9）
 > 「こ、このおっ!」
-“Why, you little!”
+“Wh-why you!”
 
 @13706 Axis Soldier · アクシズ兵
 # 触发：攻击（通用，3/9）
@@ -98,7 +98,7 @@
 @13721 Axis Soldier · アクシズ兵
 # 触发：中伤（剩余 HP 30–90%）（通用，2/6）
 > 「な、なんの、まだまだっ!!」
-“N-no way, not yet!!”
+“Th-that’s nothing, I’m not done yet!!”
 
 @13722 Axis Soldier · アクシズ兵
 # 触发：中伤（剩余 HP 30–90%）（通用，3/6）
@@ -144,7 +144,7 @@
 # 触发：轻伤（剩余 HP 90% 以上）（通用，4/5）
 # 审校：同源同人同译：统一到精读过／多数的版本
 > 「当たっただけだ!」
-“It only grazed me!”
+“It’s just one hit!”
 
 @13730 Axis Soldier · アクシズ兵
 # 触发：轻伤（剩余 HP 90% 以上）（通用，5/5）

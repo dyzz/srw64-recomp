@@ -1,10 +1,5 @@
 # 自動產生：tools/translation/make_zh_hant.py 由 content/dialogue/zh-Hans 轉換，只有香港寫法與台灣不同的條目，其餘照 content/dialogue/zh-Hant。重新產生時會整體覆蓋；要修改請把條目複製到使用者目錄（見 docs/guide/dialogue-text.md）。
 
-@9060 羅莎米亞 · ロザミア
-# 觸發：攻擊（通用，6/9）
-> 「お兄ちゃん、見てて!」
-「哥哥，你看着！」
-
 @14683 羅莎米亞 · ロザミア
 # 觸發：使用〈ファンネル／マザーファンネル〉
 > 「行くよっ! ファンネルっ!」

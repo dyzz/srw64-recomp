@@ -119,7 +119,7 @@ I will have it in hand by the appointed hour.”
 @40124 Shirley · シャリー
 # 审校：全局：弯撇号／弯引号
 > 「私たちがついていますから、ご安心を」
-“We’re right here with you, so rest easy.”
+“We’ll be right there with them, so rest easy.”
 
 @40125 Bunny · バニー
 # 审校：全局：弯撇号／弯引号
@@ -313,7 +313,7 @@ What’s gonna happen to us now, huh?”
 @40155 Quatre · カトル
 > 「僕たちが、そんなことをいっていて、
 >  どうするんです、デュオ」
-“What good is it for us to say things like that, Duo?”
+“We can’t be saying things like that, Duo.”
 
 @40156 Sai Saici · サイ・サイシー
 # 审校：全局：弯撇号／弯引号
@@ -390,7 +390,7 @@ out on its own.”
 # 审校：全局：弯撇号／弯引号
 > 「そうしろ、レイン。お前は1人じゃ
 >  無理だ」
-“Go with him, Rain. You can’t manage on your own.”
+“Do that, Rain. You can’t handle it alone.”
 
 @40170 Rain · レイン
 # 审校：全局：弯撇号／弯引号
@@ -421,7 +421,7 @@ out on its own.”
 # 审校：全局：弯撇号／弯引号
 > 「シュバルツ! その体は……まさか
 >  DG細胞!? それに機械……!?」
-“Schwarz! That body... don’t tell me it’s DG cells?! And machinery...?!”
+“Schwarz! That body... don’t tell me it’s DG Cells?! And machinery...?!”
 
 @40176 Schwarz · シュバルツ
 # 审校：全局：弯撇号／弯引号
@@ -499,7 +499,7 @@ Gundam to drop to Earth...”
 # 审校：英文不通
 > 「そ、そんなまさか!?
 >  あんたは確かにあの時……」
-“N-no, it can’t be?! Back then, you were...”
+“Th-that can’t be! You... back then, I’m sure you...”
 
 @40186 Master · マスター
 # 审校：英文直译
@@ -542,7 +542,7 @@ shall do it myself!”
 @40192 Master · マスター
 # 审校：全局：弯撇号／弯引号
 > 「……まさかウォンめ……」
-“...Don’t tell me Wong...”
+“...Could it be... that wretch Wong...”
 
 @40193 Domon · ドモン
 > 「東方不敗!
@@ -552,7 +552,7 @@ shall do it myself!”
 @40194 Master · マスター
 # 审校：全局：弯撇号／弯引号
 > 「ばかをいえ」
-“Don’t be a fool.”
+“Do not be absurd.”
 
 @40195 Domon · ドモン
 > 「ならば、いったい誰が……」
@@ -577,7 +577,7 @@ shall do it myself!”
 
 @40200 Domon · ドモン
 > 「終わったか……」
-“Is it over...”
+“It’s over...”
 
 @40201 Master · マスター
 > 「なんとぉ!?」
@@ -663,11 +663,11 @@ saved me...)
 # 审校：Master 的 voice 要求不用缩写，将 “haven't” 改为 “have not”
 > 「ついにあの技だけはお前に伝えられな
 >  かった。お前はあの頃から、まったく
-“That one technique I never managed to pass on to you. Since those days, you have not
+“In the end, that was the one technique I could never pass on to you. You have not changed
 ---
 >  変わっておらん。目先のことにとらわ
 >  れ、いちばん大切なことを見失う」
-changed one bit. You fixate on what is in front of you and lose sight of what matters most.”
+one bit since then. You fixate on what is in front of you and lose sight of what matters most.”
 
 @40214 Domon · ドモン
 > 「どういうことだ……?」
@@ -711,7 +711,7 @@ exactly why I...”
 # 审校：Master 的 voice 要求不用缩写，将 “let's” 改为 “let us”
 > 「ドモン、こやつらを片づけるぞ!
 >  ガンダムを出せ」
-“Domon, let us dispose of these! Call your Gundam.”
+“Domon, we will deal with these vermin! Bring out your Gundam!”
 
 @40220 Domon · ドモン
 # 审校：原文“出ろぉぉぉっ!”是拖长音的呼喊，初稿“Come out! ”没有体现拖长音且结尾有空格，改为“Come oooout!”
@@ -725,7 +725,7 @@ exactly why I...”
 @40222 Master · マスター
 # 审校：英文改顺
 > 「ドモン、ゆくぞ!」
-“Domon, here we go!”
+“Domon, with me!”
 
 @40223 Domon · ドモン
 > 「……終わったか……」
@@ -753,10 +753,10 @@ exactly why I...”
 # 审校：精读：去破折号
 > 「ドモンよ。流派東方不敗が
 >  最終奥義、石破天驚拳
-“Domon. The final secret technique of the School of the Undefeated of the East, the Sekiha Tenkyoken.
+“Domon. The Sekiha Tenkyoken, final secret of the School of the Undefeated of the East...
 ---
 >  確かに伝授したぞ」
-I have indeed passed it on to you.”
+I have truly passed it on to you.”
 
 @40229 Domon · ドモン
 > 「待ってください、俺は、まだ師匠に
@@ -794,7 +794,7 @@ then come.”
 
 @40234 Domon · ドモン
 > 「なに!? まさか、この俺が!?」
-“What?! You mean me, of all people?!”
+“What?! No way... not me!”
 
 @40235 Master · マスター
 # 审校：Master 不用缩略，can't 改为 cannot 以符合其古风口吻。
