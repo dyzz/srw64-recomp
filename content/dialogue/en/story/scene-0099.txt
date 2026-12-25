@@ -1151,7 +1151,7 @@ I’ll finish you off right here, {HeroMech}!”
 @47137 Ple · プル
 > 「ジュドー、わかったよ、
 >  サイコガンダムのパイロットが」
-“Judau, I figured it out. The pilot of the Psycho Gundam.”
+“Judau, I know who’s piloting the Psycho Gundam!”
 
 @47138 Ple-Two · プルツー
 > 「くっ……不愉快な奴が!!」

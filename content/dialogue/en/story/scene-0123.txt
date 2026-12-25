@@ -254,7 +254,7 @@ I owe you a great debt, boy.”
 “My name’s {HeroFull}. Sorry I didn’t introduce myself sooner,
 ---
 >  その少年ってのはやめてもらいたいな」
-but I’d appreciate it if you stopped calling me ‘boy’.”
+but I’d appreciate it if you stopped calling me ‘boy.’”
 
 @50664 对手
 > 「すまん。しかし……まさか君がこのような

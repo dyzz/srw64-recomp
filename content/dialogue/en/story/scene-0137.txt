@@ -759,11 +759,11 @@ go mad, and it became that terrifying Devil Gundam.”
 “What?! Then that story about you stealing the Devil Gundam was...”
 
 @45486 Schwarz · シュバルツ
-# 审校：破折号；我们→我
+# 审校：破折号；受骗的是相信传闻的众人，主语用“你们”
 # 检查提示：未用必用译名：アルティメットガンダム→Ultimate Gundam
 > 「でっちあげだ。だまされたのだ、カーンズに
 >  奴はオペレーション・メテオの6つめの
-“A frame-up. I was deceived by Quinze. He meant to use the Ultimate Gundam
+“A frame-up. Quinze deceived you all. He meant to use the Ultimate Gundam
 ---
 >  ガンダムとして、アルティメットガンダムを
 >  使おうとしたのだ」
@@ -1109,7 +1109,7 @@ go mad, and it became that terrifying Devil Gundam.”
 @45538 Schwarz · シュバルツ
 > 「でっちあげだ。だまされたのだ、カーンズに
 >  奴はオペレーション・メテオの6つめの
-“A frame-up. I was deceived by Quinze. He meant to use the Ultimate Gundam
+“A frame-up. Quinze deceived you all. He meant to use the Ultimate Gundam
 ---
 >  ガンダムとして、アルティメットガンダムを
 >  使おうとしたのだ」

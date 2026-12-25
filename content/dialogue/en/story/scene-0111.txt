@@ -108,7 +108,7 @@ for future generations is of vital importance to mankind.”
 # 审校：全局：弯撇号／弯引号
 > 「まだ『ブロンクスの狼』が
 >  書きあがってないのにね」
-“And I still haven’t finished ‘The Wolf of the Bronx’.”
+“And I still haven’t finished ‘The Wolf of the Bronx.’”
 
 @50820 Shingo · 真吾
 # 审校：全局：弯撇号／弯引号
@@ -125,7 +125,7 @@ for future generations is of vital importance to mankind.”
 # 审校：书名统一
 > 「ああ。これでまた『ブロンクスの狼』
 >  の続きが書けるってもんだ」
-“Yeah. Now I can get back to writing more of ‘The Wolf of the Bronx’.”
+“Yeah. Now I can get back to writing more of ‘The Wolf of the Bronx.’”
 
 @50823 Shingo · 真吾
 # 审校：全局：弯撇号／弯引号

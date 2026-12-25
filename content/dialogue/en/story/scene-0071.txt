@@ -223,7 +223,7 @@ We’re almost done refitting them for space combat.”
 # 审校：英文更顺
 > (……死んだ者に会えるわけがないと
 >  思いながら、どこかで信じている
-(...He knows the dead can’t be met again, yet somewhere he still believes it.
+(...He knows he can’t meet the dead again, yet somewhere he still believes he can.
 ---
 >  だからララァの死んだこの宇宙が
 >  恐くなる。アムロ……生きている間に

@@ -962,7 +962,7 @@ surfaced, but...”
 @48327 Ryo · 亮
 > 「なるほど、月で休んだことで気がぬけ
 >  反動が出たということか」
-“I see. So resting on the moon let her guard down, and the backlash hit.”
+“I see. Once she relaxed on the moon, the exhaustion caught up with her.”
 
 @48328 Hasan · ハサン
 # 审校：全局：弯撇号／弯引号
@@ -973,7 +973,7 @@ surfaced, but...”
 ---
 >  ゾルバドス軍が出現したことで、より
 >  反動が大きくなったと考えられる」
-with the Zorbados Army showing up again, I’d say the backlash hit that much harder.”
+with the Zorbados Army showing up again, I’d say the exhaustion hit that much harder.”
 
 @48329 Masato · 雅人
 # 审校：英文主语不对，说的是沙罗
@@ -1554,7 +1554,7 @@ the Earth Sphere would be safe...”
 ---
 >  次にはデスガイヤーが、倍以上の
 >  兵力で攻めてくるかもしれない
-Next time Death Gaia may attack with more than double the forces.
+Next time, Death Gaia may attack with twice the forces or more.
 ---
 >  俺たちには数ヶ月もの
 >  時間はないんだ」
@@ -1980,10 +1980,10 @@ Everyone, let’s begin preparations.”
 # 审校：中文“的……的”，英文生硬
 > 「ムゲの宇宙へ向かうメンバーが
 >  決まったんだって?
-“I hear the Muge universe team has been picked?
+“I hear the Muge universe team has been picked.
 ---
 >  で、結局誰が行くことになったの?」
-So who ended up going?”
+So who’s going?”
 
 @48462 Noin · ノイン
 # 检查提示：未用必用译名：ブライト艦→Bright's ship
@@ -2195,10 +2195,10 @@ I will crush you all, without fail! It burns, it burns! My blood, the blood of b
 # 审校：同 48461
 > 「ムゲの宇宙へ向かうメンバーが
 >  決まったんだって?
-“I hear the Muge universe team has been picked?
+“I hear the Muge universe team has been picked.
 ---
 >  で、結局誰が行くことになったの?」
-So who ended up going?”
+So who’s going?”
 
 @48492 Noin · ノイン
 # 检查提示：未用必用译名：ブライト艦→Bright's ship
@@ -2290,11 +2290,11 @@ Come on, David, this way.”
 # 审校：英文生硬
 > 「忘れはしないさ。あの時、
 >  俺が生き残れたのも
-“I could never forget. If I survived back then,
+“I could never forget. I’m sure it was thanks to this flower
 ---
 >  きっとこの花のおかげだ。アンナ……
 >  ありがとう。俺はきっと帰ってくる」
-it had to be thanks to this flower. Anna... thank you. I’ll come back, I promise.”
+that I survived back then. Anna... thank you. I’ll come back, I promise.”
 
 @48508 Anna · アンナ
 > 「うん……」
@@ -2599,7 +2599,7 @@ so as punishment Fa’s making them peel potatoes.”
 
 @48560 Judau · ジュドー
 > 「あれは未遂でしょ。勘弁してよ」
-“I never actually got away with it. Give me a break.”
+“I only tried to steal it! Give me a break.”
 
 @48561 Ark · アーク（按段落 3DD1）
 # 审校：叫法统一

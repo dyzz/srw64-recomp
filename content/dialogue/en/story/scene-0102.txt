@@ -61,11 +61,11 @@ Come on, David, this way.”
 # 审校：同上
 > 「忘れはしないさ。あの時、
 >  俺が生き残れたのも
-“I could never forget. If I survived back then,
+“I could never forget. I’m sure it was thanks to this flower
 ---
 >  きっとこの花のおかげだ。アンナ……
 >  ありがとう。俺はきっと帰ってくる」
-it had to be thanks to this flower. Anna... thank you. I’ll come back, I promise.”
+that I survived back then. Anna... thank you. I’ll come back, I promise.”
 
 @47943 Anna · アンナ
 > 「うん……」
@@ -1516,7 +1516,7 @@ someone more optimistic.”
 # 审校：中英直译
 > 「フッ、論理的な人間よりも、
 >  忍たちのような
-“Heh, who’d have thought simple heads like Shinobu’s would be
+“Heh, who’d have thought simple minds like Shinobu’s would be
 ---
 >  単純なおつむがありがたいとはな」
 more welcome than logical ones.”

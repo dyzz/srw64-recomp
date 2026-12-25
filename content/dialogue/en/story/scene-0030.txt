@@ -3119,7 +3119,7 @@ liberate the Earth Sphere from the Muge Zorbados Empire’s rule.”
 ---
 >  時代は不幸なしには越えることは
 >  できないのか、幸せは犠牲なしには
-‘Can an era never be crossed without misfortune? Can happiness never be
+‘Can an era never be overcome without misfortune? Can happiness never be
 ---
 >  得ることはできないのかって。その答え
 >  僕には、まだわかりません。わかりません
@@ -3560,11 +3560,11 @@ the most realistic option.”
 @23332 Anna · アンナ
 > 「それに、いまの地球のことを考えたら
 >  私たちがOZと戦っても、失うもの
-“Besides, given the state of the Earth now, fighting OZ might cost us
+“Besides, given the state of the Earth now, we might have nothing but losses
 ---
 >  ばかりかもしれない……私は地球人
 >  同士が戦わずに平和を求める
-everything... If we Earthlings can seek peace without fighting each other,
+to show for fighting OZ... If we Earthlings can seek peace without fighting each other,
 ---
 >  ことができるのなら、OZに入ります。
 >  それに、トレーズさんは信じられると……

@@ -905,7 +905,7 @@ This... isn’t what we’re after, but... this won’t do. It must be destroyed
 @39863 Igor · イゴール
 # 审校：全局：弯撇号／弯引号
 > 「貴様らに竜はやらせはせん!」
-“I won’t let you bastards have the dragon!”
+“I won’t let you bastards destroy the dragon!”
 
 @39864 Alberto · アルベルト
 # 审校：全局：弯撇号／弯引号
@@ -1214,7 +1214,7 @@ This... isn’t what we’re after, but... this won’t do. It must be destroyed
 @39919 Igor · イゴール
 # 审校：全局：弯撇号／弯引号
 > 「貴様らに竜はやらせはせん!」
-“I won’t let you bastards have the dragon!”
+“I won’t let you bastards destroy the dragon!”
 
 @39920 Alberto · アルベルト
 # 审校：全局：弯撇号／弯引号

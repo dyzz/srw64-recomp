@@ -1240,7 +1240,7 @@ All that’s left is the death in front of me... Rain...?)
 @36415 Schwarz · シュバルツ
 > 「明鏡止水の心よ。いいか、
 >  わだかまりや、やましさのない澄んだ心
-“It is the heart of Meikyou-Shisui (lit. ‘a clear mirror and still water’). Listen: a clear heart, free of lingering doubts
+“It is the heart of Meikyou-Shisui, a clear mirror and still water. Listen: a clear heart, free of lingering doubts
 ---
 >  それが明鏡止水。
 >  それが人に、己を超えた力を
@@ -1635,10 +1635,10 @@ could defeat me?!”
 # 审校：全局：弯撇号／弯引号
 > 「シュバルツ……いったいどうして……
 >  あんたは俺を見捨てたはずじゃ
-“Schwarz... Why...? You were supposed to have abandoned me,
+“Schwarz... Why...?
 ---
 >  なかったのか……?」
-weren’t you...?”
+I thought you’d abandoned me...”
 
 @36484 Schwarz · シュバルツ
 > 「いかにお前とて、頼る者がいなければ
@@ -1736,7 +1736,7 @@ That single instant of Meikyou-Shisui...!”
 # 审校：“真のスーパーモード”应译为“the true Super Mode”，初稿漏译了“真の”对应的“true”。
 > 「おお……できたぞ。それこそまさしく……
 >  真のスーパーモードだ……」
-“Ohh... He did it. This is truly... the true Super Mode...”
+“Ohh... He did it. So this is it... the true Super Mode...”
 
 @36500 Domon · ドモン
 # 审校：呼应 36485 的 not ready

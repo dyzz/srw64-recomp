@@ -322,7 +322,7 @@ Because you keep siding with the Resistance and getting in the way,
 ---
 >  {PartnerSurname}の家までもあらぬ疑いを
 >  かけられるはめになったのです!」
-even the {PartnerSurname} family has come under suspicion!”
+even the {PartnerSurname} family has come under baseless suspicion!”
 
 @17930 对手
 > 「お戻りなさい、{HeroName}さん

@@ -2307,7 +2307,7 @@ Otherwise, her life could be in danger.”
 @34606 Rain · レイン
 # 审校：全局：弯撇号／弯引号
 > 「沙羅も……いろいろあったものね」
-“Sara’s been through a lot too, hasn’t she.”
+“Sara’s been through a lot too, hasn’t she?”
 
 @34607 Ryo · 亮
 # 审校：全局：弯撇号／弯引号

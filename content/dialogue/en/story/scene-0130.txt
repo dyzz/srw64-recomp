@@ -215,7 +215,7 @@ Do you think Marg would be happy to see us take revenge on each other?”
 ---
 >  私を殺すだろうというのに。
 >  私はマーグの仇だろう!? なぜ!?」
-if the mission called for it. I’m Marg’s enemy, aren’t I?! Why?!”
+if the mission called for it. I’m the one who killed Marg, aren’t I?! Why?!”
 
 @43353 Takeru · タケル
 # 审校：全局：弯撇号／弯引号

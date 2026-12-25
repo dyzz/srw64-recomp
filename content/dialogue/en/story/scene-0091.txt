@@ -947,7 +947,7 @@ unit for the Svanheld.”
 ---
 >  いじってあるって話だ。Type
 >  33改で、ラーズグリーズっていうらしい」
-modified a bit. It’s a Type 33 Kai, called the Razgreez, apparently.”
+modified a bit. It’s a ‘TYPE33 Kai,’ called the Razgreez, apparently.”
 
 @43841 Selain · セレイン（按段落 3DD2）
 > 「どういうことだ?」
@@ -2175,11 +2175,11 @@ exactly what happened. My brother is no traitor!”
 # 审校：英文“vent...who were destroyed”生硬
 > 「デューク……ごめんなさい。あたしたち
 >  滅ぼされたフリード星の悔しさと
-“Duke... I’m sorry. You were the only one who could avenge the grief and
+“Duke... I’m sorry. Only you could avenge our fallen Planet Fleed,
 ---
 >  怒りをはらせるのは、あなただけだった。
 >  あなたは、唯一あたしたちに残された
-rage of our fallen Planet Fleed. You were the last, undying
+with all our grief and rage. You were the last, undying
 ---
 >  つきることのない希望だったのに……」
 hope we had left, and yet...”
@@ -3321,7 +3321,7 @@ Do you think Marg would be happy to see us take revenge on each other?”
 ---
 >  私を殺すだろうというのに。
 >  私はマーグの仇だろう!? なぜ!?」
-if the mission called for it. I’m Marg’s enemy, aren’t I?! Why?!”
+if the mission called for it. I’m the one who killed Marg, aren’t I?! Why?!”
 
 @44209 Takeru · タケル
 # 审校：全局：弯撇号／弯引号

@@ -660,7 +660,7 @@ All that’s left is the death in front of me... Rain...?)
 # 审校：精读：去破折号
 > 「明鏡止水の心よ。いいか、
 >  わだかまりや、やましさのない澄んだ心
-“It is the heart of Meikyou-Shisui (lit. ‘a clear mirror and still water’). Listen: a clear heart, free of lingering doubts and guilt.
+“It is the heart of Meikyou-Shisui, a clear mirror and still water. Listen: a clear heart, free of lingering doubts and guilt.
 ---
 >  それが明鏡止水。それが人に、
 >  己を超えた力を持たせることができる」
@@ -1092,10 +1092,10 @@ could defeat me?!”
 # 审校：全局：弯撇号／弯引号
 > 「シュバルツ……いったいどうして……
 >  あんたは俺を見捨てたはずじゃ
-“Schwarz... Why...? You were supposed to have abandoned me,
+“Schwarz... Why...?
 ---
 >  なかったのか……?」
-weren’t you...?”
+I thought you’d abandoned me...”
 
 @25894 Schwarz · シュバルツ
 # 审校：补译：原稿空页
@@ -1192,7 +1192,7 @@ That single instant of Meikyou-Shisui...!”
 @25909 Schwarz · シュバルツ
 > 「おお……できたぞ。それこそまさしく……
 >  真のスーパーモードだ……」
-“Ohh... He did it. This is truly... the true Super Mode...”
+“Ohh... He did it. So this is it... the true Super Mode...”
 
 @25910 Domon · ドモン
 # 审校：全局：弯撇号／弯引号
@@ -1786,7 +1786,7 @@ Like the Doll, the new one is entirely Earth-built, but it should outperform
 ---
 >  レイズナーよりも上のはずだ。V-MAX
 >  時の出力が20%以上UPして
-the current Layzner. I’m told its V-MAX output is up by more than 20%.
+the current Layzner. I’m told its V-MAX output is up by at least 20%.
 ---
 >  いるそうだ。ミズ・エリザベスたちのチーム
 >  も、ずいぶんと研究を重ねていた
