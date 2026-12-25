@@ -304,7 +304,8 @@ inline void refresh(names::DefaultNames& table) {
     }
 }
 // A package's text for a record in this locale (Traditional Chinese falling back to the
-// Simplified), after names::default_names() has refreshed the packages.
+// Simplified; the Japanese one only for Japanese and a package's language standing on it),
+// after names::default_names() has refreshed the packages.
 inline std::optional<std::string> record(const std::string& locale,uint16_t id) {
     auto& s=state();
     std::shared_ptr<const RecordTexts> texts;
@@ -312,7 +313,7 @@ inline std::optional<std::string> record(const std::string& locale,uint16_t id) 
     const auto found=texts->find(id);
     if(found==texts->end())return std::nullopt;
     for(const auto& l:localization::fallbacks(locale)) {
-        if(l=="ja" && locale!="ja")break;
+        if(l=="ja" && localization::style(locale)!="ja")break;
         if(const auto t=found->second.find(l);t!=found->second.end())return t->second;
     }
     return std::nullopt;

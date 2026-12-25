@@ -109,6 +109,27 @@ int main(int argc,char** argv) {
     mods::set_enabled("test.records",true);
     mod_names::refresh(table);
     check(mod_names::record("zh-Hant",527+184)==std::optional<std::string>("豪将军改") && !mod_names::record("en",527+184),"a record by locale");
+    // A package's language standing on Japanese (a font of the player's own) takes the Japanese
+    // names, records and heroes; one standing on English never does (issue #44).
+    {
+        auto& p=localization::package_locales();
+        std::lock_guard lock(p.mutex);
+        p.fallback["ja-JP"]="ja";p.fallback["fr"]="en";
+    }
+    package("test.ja",R"({"units":{"185":{"ja":"ファイナルダンクーガ"},"186":{"ja":"ア","ja-JP":"イ"}},"unit":{"ja":"ハヤテ"},"heroes":{"super-male":{"hero":{"ja":{"name":"リュウ"}}}}})");
+    {
+        auto with=locales;with.insert(with.end(),{"ja-JP","fr"});
+        mod_names::configure(with,dir);
+    }
+    mods::set_enabled("test.ja",true);
+    mod_names::refresh(table);
+    check(mod_names::record("ja",527+185)==std::optional<std::string>("ファイナルダンクーガ") && mod_names::record("ja-JP",527+185)==mod_names::record("ja",527+185),"a language on Japanese takes the Japanese record");
+    check(mod_names::record("ja-JP",527+186)==std::optional<std::string>("イ"),"its own name first");
+    check(!mod_names::record("fr",527+185) && !mod_names::record("en",527+185) && !mod_names::record("zh-Hant",527+185),"no Japanese record in the other languages");
+    check(table.display(names::Field::Unit,"マーチウィンド","ja-JP")=="ハヤテ" && table.display(names::Field::Name,"ブラッド","ja-JP")=="リュウ","the Japanese heroes and unit too");
+    check(table.display(names::Field::Name,"ブラッド","en")=="Brad" && table.display(names::Field::Name,"ブラッド","fr")!="リュウ","not in the others");
+    mods::set_enabled("test.ja",false);
+    mod_names::refresh(table);
     check(mod_names::any_record("zh-Hans") && !mod_names::any_record("ja"),"which locales are named");
 
     if(failures)std::fprintf(stderr,"%d failures\n",failures);
