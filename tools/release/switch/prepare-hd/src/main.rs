@@ -287,12 +287,31 @@ fn main() {
     let models = pack.join("native-models");
     if models.join("manifest.json").exists() {
         for row in json(&models.join("manifest.json"))["models"].as_array().unwrap_or(&Vec::new()) {
+            // Water's waves are numbers in four channels, not a colour with alpha: they stay PNG.
+            if row["shading"].as_str() == Some("water") {
+                continue;
+            }
             if let Some(texture) = row["texture"].as_str() {
                 let picture = models.join(texture);
                 let target = out.join("native-models").join(texture).with_extension("mwtex");
                 if stale(&picture, &target) {
                     jobs.push(Job { picture, target, kind: Kind::Bc7 { straight: true } });
                 }
+            }
+        }
+        // The battle backgrounds' sheets, shared by many rows; their ground patterns are numbers too.
+        let sheets: std::collections::BTreeSet<String> = json(&models.join("manifest.json"))["scenery"]
+            .as_array()
+            .unwrap_or(&Vec::new())
+            .iter()
+            .filter(|row| row["shading"].as_str() == Some("scenery"))
+            .filter_map(|row| row["pictures"][1].as_str().map(String::from))
+            .collect();
+        for sheet in sheets {
+            let picture = models.join(&sheet);
+            let target = out.join("native-models").join(&sheet).with_extension("mwtex");
+            if stale(&picture, &target) {
+                jobs.push(Job { picture, target, kind: Kind::Bc7 { straight: true } });
             }
         }
     }

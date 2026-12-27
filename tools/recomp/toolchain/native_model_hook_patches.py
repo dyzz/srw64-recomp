@@ -68,7 +68,24 @@ PATCHES = {
                 state->flush();
                 state->drawCall.nativeMeshId = 0;
             }
-        }''')],
+        }'''),
+        # The rest of a battle background's list goes without a draw of its own (native_marker.cpp).
+        ('''        void tri1(State *state, DisplayList **dl) {
+            auto *hook = GetNativeMeshClassify();
+            const uint32_t nativeId = hook ? hook(state, *dl) : 0;
+''', '''        void tri1(State *state, DisplayList **dl) {
+            auto *hook = GetNativeMeshClassify();
+            const uint32_t nativeId = hook ? hook(state, *dl) : 0;
+            if (nativeId == 0xFFFFFFFFu) return;
+'''),
+        ('''        void tri2(State *state, DisplayList **dl) {
+            auto *hook = GetNativeMeshClassify();
+            const uint32_t nativeId = hook ? hook(state, *dl) : 0;
+''', '''        void tri2(State *state, DisplayList **dl) {
+            auto *hook = GetNativeMeshClassify();
+            const uint32_t nativeId = hook ? hook(state, *dl) : 0;
+            if (nativeId == 0xFFFFFFFFu) return;
+''')],
     # Texture rectangles use the same classification: the HD tactical map marks one
     # rectangle per map draw and the host paints the whole map in its place.
     'src/gbi/rt64_gbi_rdp.cpp': [

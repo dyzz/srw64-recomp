@@ -39,6 +39,7 @@ struct State {
 struct Sampler {
     bool linear = true, mipmaps = false;
     bool repeat_u = false, repeat_v = false;  // otherwise clamped
+    bool slanted = false;                     // grounds seen at a low angle: anisotropic
 };
 
 // A draw's resolution as the HD layers' shaders take it (NativeFrame in NativeGpu.hlsli):

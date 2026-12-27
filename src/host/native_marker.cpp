@@ -41,6 +41,7 @@
 #include <stdexcept>
 #include <thread>
 #include <tuple>
+#include <unordered_map>
 
 #ifdef __SWITCH__
 extern "C" void srw64_switch_background_thread();   // host/switch/switch_platform.cpp
@@ -53,7 +54,7 @@ std::vector<uint8_t> reference, vertices, indices;
 std::filesystem::path output;
 #ifndef SRW64_GL_ONLY
 // src/host/shaders/Hd{Marker,Ring,Model,Trail,Plate}{VS,PS}.hlsl (NativeMarker.hlsli).
-std::unique_ptr<gpu::Program> markerProgram, ringProgram, modelProgram, trailProgram, plateProgram, bakedProgram, waterProgram;
+std::unique_ptr<gpu::Program> markerProgram, ringProgram, modelProgram, trailProgram, plateProgram, bakedProgram, waterProgram, paintedProgram, sceneryProgram;
 std::unique_ptr<gpu::Buffer> vertexBuffer, indexBuffer;
 std::unique_ptr<plume::RenderDescriptorSet> markerMesh;
 #endif
@@ -88,24 +89,54 @@ std::ofstream draws;
 // the original resource and the triangle command sits at a known offset in it.
 constexpr uint32_t kModelIdBase = 0x534D0000;  // 'SM'; low bit set = suppressed original triangles
 constexpr size_t kModelStride = 28;           // float3 position, float3 normal, uchar4 colour
-// Battle backgrounds (docs/design/battle-animation-rendering.md §11): 'baked' meshes add a
-// float2 uv and draw their lighting from an atlas; 'water' is a plane shaded with waves.
+// Battle backgrounds (docs/design/battle-background-hd.md §7): 'baked' meshes add a
+// float2 uv and draw their lighting from an atlas; 'painted' ones a sheet of tileable
+// materials (1 - its alpha: how much of a clear sky the glass mirrors) under the light in their
+// vertex colours (alpha: the way the wall faces); 'water' is a plane of moving waves that
+// mirror the sky and the shore.
 constexpr size_t kTexturedStride = 36;
-enum class Shading : uint8_t { colour, baked, water, hidden };  // hidden: suppressed, nothing drawn
+// 'scenery' is what tools/models/scenery.py builds: 16-byte vertices, grounds under a shared
+// pattern, and cards and buildings from a sheet (HdSceneryVS).
+constexpr size_t kSceneryStride = 16;
+enum class Shading : uint8_t { colour, baked, painted, water, scenery, hidden };  // hidden: suppressed, nothing drawn
 struct Model {
     uint32_t resource = 0;
     std::string name;
     Shading shading = Shading::colour;
     float alpha = 1;   // water: below 1 blends over what is under it, as the original's layer
+    std::array<float, 3> tone{1, 1, 1};   // painted, water: the scene's exposure and tint
+    std::array<float, 4> haze{.72f, .85f, .96f, .4f};   // scenery: what stands far off fades to it, this much
+    std::array<float, 3> reach{460, 2300, 1};           // scenery: where the haze starts, how far it takes; the pattern's strength
+    std::array<float, 3> glass{.20f, .46f, .83f};       // scenery: the clear sky in the windows
+    std::array<std::array<float, 3>, 3> waters{{{0, .318f, .590f}, {.045f, .480f, .780f}, {.54f, .790f, .960f}}};   // deep, clear, the low sky on it
+    std::array<float, 3> scale{1, 1, 1};                // scenery: of the vertices' positions and uvs
+    bool solid = false;    // scenery on a layer without the depth test sorts itself (render_model)
+    // Loaded when a battle first calls it and dropped some time after the last (load_scenery):
+    // the pack holds hundreds.
+    bool lazy = false, broken = false, resident = false;
+    std::filesystem::path verticesFile, indicesFile;
+    std::vector<std::filesystem::path> pictureFiles;
+    std::string referenceSha256;
+    uint32_t fingerprint = 0;
+    std::vector<uint32_t> records;   // sorted: the battle backgrounds this entry is for; none: all the others
+    std::chrono::steady_clock::time_point used{};
+    std::array<float, 3> mirror{};   // water: the z of the mirrored shore's near and far row, its height
     size_t stride = kModelStride;
-    std::vector<uint8_t> atlasPixels;
-    int atlasWidth = 0, atlasHeight = 0;
+    // The model's pictures: the atlas or sheet; water's swells, the shore it mirrors, its wavelets.
+    struct Picture {
+        std::vector<uint8_t> pixels;
+        int width = 0, height = 0;
 #ifndef SRW64_GL_ONLY
-    std::unique_ptr<gpu::Texture> atlas;
+        std::unique_ptr<gpu::Texture> texture;
 #endif
 #ifdef SRW64_GL_RENDERER
-    hd_texture::Compressed atlasPrepared;   // the Switch's BC7 copy of the atlas (hd_texture.hpp)
-    uint32_t glAtlas = 0, glVertices = 0, glIndices = 0;   // made on first draw (native_marker GL)
+        hd_texture::Compressed prepared;   // the Switch's BC7 copy (hd_texture.hpp)
+        uint32_t gl = 0;
+#endif
+    };
+    std::vector<std::shared_ptr<Picture>> pictures;   // shared by the models that name the same file
+#ifdef SRW64_GL_RENDERER
+    uint32_t glVertices = 0, glIndices = 0;   // made on first draw (native_marker GL)
     std::array<uint32_t, 8> glPlates{};
 #endif
     std::vector<uint8_t> reference, vertices, indices;  // reference: taken from the ROM, see originals_ready()
@@ -135,6 +166,11 @@ struct Model {
     uint64_t plateRendered{}, plateSuppressed{};
 };
 std::vector<std::unique_ptr<Model>> models;
+// The lazy ones by the place of their first triangle command.
+std::unordered_multimap<uint32_t, uint32_t> scenery;
+std::mutex sceneryMutex;   // residency: the game's display lists load, the renderer drops
+std::map<std::filesystem::path, std::weak_ptr<Model::Picture>> sceneryPictures;
+constexpr uint32_t kSkipTriangles = 0xFFFFFFFF;   // a replaced list's other commands: not even a draw (native_model_hook_patches.py)
 
 // Plates follow the reading language (F7); the locale is fixed per workload when the
 // display list is classified, so both render targets of a frame agree. The model pack has
@@ -253,6 +289,39 @@ std::vector<uint8_t> original_resource(uint32_t id, size_t bytes, const std::str
     return rdram_image(decoded);
 }
 
+std::shared_ptr<Model::Picture> read_picture(const std::filesystem::path& file) {
+    auto shared = std::make_shared<Model::Picture>();
+    Model::Picture& picture = *shared;
+#ifdef SRW64_GL_RENDERER
+    if (renderer_mode::gl() && hd_texture::load(file, picture.prepared)) {
+        picture.width = int(picture.prepared.width); picture.height = int(picture.prepared.height);
+        return shared;
+    }
+#endif
+    int channels = 0;
+    uint8_t *pixels = stbi_load(file.string().c_str(), &picture.width, &picture.height, &channels, 4);
+    if (!pixels) throw std::runtime_error("Cannot read native model picture " + file.string());
+    picture.pixels.assign(pixels, pixels + size_t(picture.width) * picture.height * 4);
+    stbi_image_free(pixels);
+    return shared;
+}
+
+void check_mesh(const Model& m) {
+    if (m.vertices.empty() || m.vertices.size() % m.stride || m.indices.empty() || m.indices.size() % 12)
+        throw std::runtime_error("Invalid native model sizes for resource " + std::to_string(m.resource));
+    const size_t count = m.vertices.size() / m.stride;
+    for (size_t i = 0; i < m.indices.size(); i += 4) {
+        uint32_t index; std::memcpy(&index, m.indices.data() + i, 4);
+        if (index >= count) throw std::runtime_error("Native model index out of range");
+    }
+    if (m.shading == Shading::scenery) return;   // whole numbers
+    for (size_t v = 0; v < count; ++v)
+        for (size_t k = 0; k < 6; ++k) {
+            float value; std::memcpy(&value, m.vertices.data() + v * m.stride + k * 4, 4);
+            if (!std::isfinite(value)) throw std::runtime_error("Native model non-finite vertex");
+        }
+}
+
 bool markerPack = false;
 struct PendingOriginal { std::vector<uint8_t> *target; uint32_t id; size_t bytes; std::string sha256; };
 std::vector<PendingOriginal> pendingOriginals;
@@ -277,6 +346,30 @@ bool originals_ready() {
         }
     });
     return ready;
+}
+
+// The eye in a model's own space: the point its transform (row vectors) takes to clip
+// x = y = w = 0. Taken from the whole transform, as the game may keep its view matrix in
+// either half of it.
+std::array<float, 3> eye_of(const float *mvp) {
+    double a[3][4];
+    for (int row = 0; row < 3; ++row) {
+        const int column = row == 2 ? 3 : row;
+        for (int k = 0; k < 3; ++k) a[row][k] = mvp[k * 4 + column];
+        a[row][3] = -mvp[12 + column];
+    }
+    const auto det = [&](int i, int j, int k) {
+        return a[0][i] * (a[1][j] * a[2][k] - a[1][k] * a[2][j]) - a[0][j] * (a[1][i] * a[2][k] - a[1][k] * a[2][i])
+             + a[0][k] * (a[1][i] * a[2][j] - a[1][j] * a[2][i]);
+    };
+    const double d = det(0, 1, 2);
+    if (std::fabs(d) < 1e-12) return {0, 0, 0};
+    return {float(det(3, 1, 2) / d), float(det(0, 3, 2) / d), float(det(0, 1, 3) / d)};
+}
+
+float water_seconds() {
+    static const auto start = std::chrono::steady_clock::now();
+    return std::chrono::duration<float>(std::chrono::steady_clock::now() - start).count();
 }
 
 bool hd_mode() {
@@ -306,9 +399,152 @@ uint32_t classify_marker(const uint8_t *rdram, uint32_t base, uintptr_t offset) 
     return offset == commands.front() ? 5600 : 5601;
 }
 
+constexpr size_t kFingerprintBytes = 256;
+// FNV-1a of a resource's first bytes in ROM order: finds the candidates, the whole decides.
+uint32_t fingerprint(const uint8_t *image) {
+    uint32_t hash = 2166136261u;
+    for (size_t i = 0; i < kFingerprintBytes; ++i) hash = (hash ^ image[i ^ 3]) * 16777619u;
+    return hash;
+}
+
+// Everything a scenery model needs, read at once: a scene never shows half replaced. The
+// battle's own loading hides it.
+bool load_scenery(Model& m) {
+    if (m.resident || m.broken) return m.resident;
+    try {
+        if (m.shading != Shading::hidden) {
+            m.vertices = read(m.verticesFile);
+            const auto packed = read(m.indicesFile);   // 16-bit
+            m.indices.resize(packed.size() * 2);
+            for (size_t i = 0; i + 1 < packed.size(); i += 2) {
+                uint16_t index; std::memcpy(&index, packed.data() + i, 2);
+                const uint32_t wide = index;
+                std::memcpy(m.indices.data() + i * 2, &wide, 4);
+            }
+            check_mesh(m);
+            m.pictures.clear();
+            for (const auto& file : m.pictureFiles) {
+                auto picture = sceneryPictures[file].lock();
+                if (!picture) sceneryPictures[file] = picture = read_picture(file);
+                m.pictures.push_back(std::move(picture));
+            }
+        }
+        m.resident = true;
+    } catch (const std::exception& error) {
+        m.broken = true;
+        m.vertices.clear(); m.indices.clear(); m.pictures.clear();
+        hd_texture::left_out(error.what());
+    }
+    return m.resident;
+}
+
+// The game's fades and flashes behind the front layers (D_800FF9D8, 16 bytes a layer: +0 the
+// node, whose +1 bit 2 hides it, +9 the colour, +C the alpha now; 8009A954 draws them). Layers
+// 0 and 2 come before the water the units stand in. The original's is thin enough to show them
+// through; ours is nearly opaque and takes them on itself. Bytes: the sum's r, g, b, what is left.
+std::atomic<uint32_t> backdropFade{0xFF};
+
+void read_backdrop_fade(const uint8_t *rdram) {
+    const auto byte = [&](uint32_t address) { return uint32_t(rdram[(address & 0x7FFFFF) ^ 3]); };
+    float colour[3]{}, left = 1;
+    for (const uint32_t layer : {0x800FF9D8u, 0x800FF9F8u}) {
+        const uint32_t node = byte(layer) << 24 | byte(layer + 1) << 16 | byte(layer + 2) << 8 | byte(layer + 3);
+        if (node >> 23 != 0x100 || byte(node + 1) & 4) continue;
+        const float alpha = byte(layer + 12) / 255.f;
+        for (uint32_t i = 0; i < 3; ++i) colour[i] = colour[i] * (1 - alpha) + byte(layer + 9 + i) * alpha;
+        left *= 1 - alpha;
+    }
+    backdropFade = uint32_t(colour[0]) << 24 | uint32_t(colour[1]) << 16 | uint32_t(colour[2]) << 8 | uint32_t(left * 255 + .5f);
+}
+
+// What a front layer of water keeps of its own colour (3) and what it takes on (0..2).
+std::array<float, 4> water_fade(const Model& m) {
+    const uint32_t f = m.alpha < 1 ? backdropFade.load() : 0xFF;
+    return {(f >> 24) / 255.f, (f >> 16 & 255) / 255.f, (f >> 8 & 255) / 255.f, (f & 255) / 255.f};
+}
+
+// The battle background on screen: 80084A78 keeps the map's environment and the terrain it was
+// called with, and turns the first into a block of 101 records (D_800C5940).
+uint32_t background_record(const uint8_t *rdram) {
+    const auto byte = [&](uint32_t address) { return uint32_t(rdram[(address & 0x7FFFFF) ^ 3]); };
+    const uint32_t environment = byte(0x8010F7B1), terrain = byte(0x8010F7B6) << 8 | byte(0x8010F7B7);
+    return environment < 32 ? byte(0x800C5940 + environment) * 101 + terrain : ~0u;
+}
+
+// A model's display list runs from its first triangle to its last without another between, so
+// that one is checked whole and the rest by their place.
+uint32_t classify_scenery(const uint8_t *rdram, uint32_t base, uintptr_t offset) {
+    static struct { bool valid = false; uint32_t base = 0; size_t index = 0; uintptr_t offset = 0; } last;
+    if (last.valid && last.base == base && offset > last.offset) {
+        const Model& m = *models[last.index];
+        if (std::binary_search(m.commands.begin(), m.commands.end(), offset) &&
+            !std::memcmp(rdram + base + offset, m.reference.data() + offset, 8)) {
+            last.offset = offset;
+            return kSkipTriangles;
+        }
+    }
+    last.valid = false;
+    const auto [first, end] = scenery.equal_range(uint32_t(offset));
+    if (first == end || base > 0x800000 - kFingerprintBytes) return 0;
+    const uint32_t print = fingerprint(rdram + base), record = background_record(rdram);
+    // Entries for certain backgrounds come before their model's general one (scenery.py).
+    for (auto it = first; it != end; ++it) {
+        Model& m = *models[it->second];
+        if (!m.records.empty() && !std::binary_search(m.records.begin(), m.records.end(), record)) continue;
+        if (m.fingerprint != print || m.broken || base > 0x800000 - m.referenceBytes) continue;
+        std::lock_guard lock(sceneryMutex);
+        if (m.reference.empty()) {
+            try {
+                m.reference = original_resource(m.resource, m.referenceBytes, m.referenceSha256);
+            } catch (const std::exception& error) {
+                m.broken = true;
+                hd_texture::left_out(error.what());
+                continue;
+            }
+        }
+        if (std::memcmp(rdram + base, m.reference.data(), m.reference.size())) continue;
+        if (!hd_mode()) { ++m.original; return 0; }
+        if (!load_scenery(m)) return 0;
+        m.used = std::chrono::steady_clock::now();
+        ++m.classified;
+        last = {true, base, it->second, offset};
+        if (m.shading == Shading::water && m.alpha < 1) read_backdrop_fade(rdram);
+        return m.shading == Shading::hidden ? kSkipTriangles : kModelIdBase | it->second << 1;
+    }
+    return 0;
+}
+
+// Scenes gone for a while give their memory back, on the renderer's thread.
+void drop_scenery() {
+    static auto next = std::chrono::steady_clock::time_point{};
+    const auto now = std::chrono::steady_clock::now();
+    if (now < next) return;
+    next = now + std::chrono::seconds(5);
+    std::lock_guard lock(sceneryMutex);
+    for (const auto& [offset, index] : scenery) {
+        Model& m = *models[index];
+        if (!m.resident || now - m.used < std::chrono::seconds(20)) continue;
+#ifndef SRW64_GL_ONLY
+        gpu::retire(std::shared_ptr<plume::RenderDescriptorSet>(m.mesh.release()));
+        m.vertexBuffer.reset(); m.indexBuffer.reset();
+#endif
+#ifdef SRW64_GL_RENDERER
+        if (m.glVertices) { glDeleteBuffers(1, &m.glVertices); glDeleteBuffers(1, &m.glIndices); m.glVertices = m.glIndices = 0; }
+        for (auto& picture : m.pictures)
+            if (picture.use_count() == 1 && picture->gl) { glDeleteTextures(1, &picture->gl); picture->gl = 0; }
+#endif
+        m.pictures.clear();
+        m.vertices = {}; m.indices = {}; m.reference = {};
+        m.resident = false;
+    }
+}
+
 uint32_t classify_models(const uint8_t *rdram, uint32_t base, uintptr_t offset) {
+    if (!scenery.empty())
+        if (const uint32_t id = classify_scenery(rdram, base, offset)) return id;
     for (size_t i = 0; i < models.size(); ++i) {
         Model& m = *models[i];
+        if (m.lazy) continue;
         const bool body = std::binary_search(m.commands.begin(), m.commands.end(), offset);
         const bool plate = !body && std::binary_search(m.plateCommands.begin(), m.plateCommands.end(), offset);
         if (!body && !plate) continue;
@@ -326,6 +562,7 @@ uint32_t classify_models(const uint8_t *rdram, uint32_t base, uintptr_t offset) 
             return 0;
         }
         ++m.classified;
+        if (m.shading == Shading::water && m.alpha < 1) read_backdrop_fade(rdram);
         return kModelIdBase | uint32_t(i) << 1 | (offset == m.draw_command ? 0 : 1);
     }
     return 0;
@@ -415,7 +652,7 @@ struct Uniforms {
 
 // Transforms come from the immutable workload that carried the marked draw.
 Uniforms uniforms(const RT64::NativeMeshDraw& call, hlslpp::float4x4 *mvpOut = nullptr, uint32_t *worldIndexOut = nullptr,
-                  const hlslpp::float4x4 *local = nullptr, hlslpp::float4x4 *modelViewOut = nullptr) {
+                  const hlslpp::float4x4 *local = nullptr) {
     const auto& d = call.workload->drawData;
     const auto worldIndex = d.worldIndices.at(call.vertexIndex);
     const auto& guestWorld = d.lerpWorldTransforms.empty() ? d.worldTransforms.at(worldIndex) : d.lerpWorldTransforms.at(worldIndex);
@@ -434,7 +671,6 @@ Uniforms uniforms(const RT64::NativeMeshDraw& call, hlslpp::float4x4 *mvpOut = n
     u.screen[2] = call.screenOffset[0]; u.screen[3] = call.screenOffset[1];
     if (mvpOut) *mvpOut = mvp;
     if (worldIndexOut) *worldIndexOut = worldIndex;
-    if (modelViewOut) *modelViewOut = hlslpp::mul(world, view);
     return u;
 }
 
@@ -487,34 +723,67 @@ void log_draw(const RT64::NativeMeshDraw& call, uint64_t count, uint32_t resourc
     draws << record.dump() << '\n'; draws.flush();
 }
 
+void upload_picture(Model::Picture& picture) {
+    picture.texture = std::make_unique<gpu::Texture>(picture.width, picture.height, plume::RenderFormat::R8G8B8A8_UNORM,
+        gpu::rgba_mips(std::move(picture.pixels), picture.width, picture.height));
+    picture.pixels = {};
+}
+
 bool render_model(plume::RenderCommandList *list, plume::RenderFramebuffer *framebuffer, const RT64::NativeMeshDraw& call) {
     const size_t index = (call.id & 0xFFFF) >> 1;
     if (index >= models.size()) return false;
     Model& m = *models[index];
     if (call.id & 1) { ++m.suppressed; return true; }
     if (!call.workload) throw std::runtime_error("Native model missing immutable draw context");
-    hlslpp::float4x4 mvp, modelView; uint32_t worldIndex{};
-    const Uniforms u = uniforms(call, &mvp, &worldIndex, nullptr, &modelView);
+    if (m.lazy) {
+        drop_scenery();
+        if (!m.resident) return true;   // dropped with the draw still queued
+    }
+    hlslpp::float4x4 mvp; uint32_t worldIndex{};
+    const Uniforms u = uniforms(call, &mvp, &worldIndex);
     const uint32_t count = uint32_t(m.indices.size() / 4);
     if (m.shading == Shading::hidden) {
         ++m.suppressed; return true;
-    } else if (m.shading == Shading::baked) {
-        // The atlas uploads on first draw, on RT64's workload command list, like the plates.
+    } else if (m.shading != Shading::colour) {
+        const auto& program = m.shading == Shading::baked ? bakedProgram : m.shading == Shading::painted ? paintedProgram
+                            : m.shading == Shading::scenery ? sceneryProgram : waterProgram;
+        // The pictures upload on first draw, on RT64's workload command list, like the plates.
         if (!m.mesh) {
-            if (!bakedProgram || !m.atlas || !m.atlas->upload(list)) return false;
-            m.mesh = bakedProgram->bind({m.vertexBuffer.get(), m.indexBuffer.get(), m.atlas.get()});
+            if (!program) return false;
+            for (const auto& picture : m.pictures) {
+                if (!picture->texture && !picture->pixels.empty()) upload_picture(*picture);
+                if (!picture->texture || !picture->texture->upload(list)) return false;
+            }
+            if (!m.vertexBuffer) {
+                m.vertexBuffer = std::make_unique<gpu::Buffer>(m.vertices);
+                m.indexBuffer = std::make_unique<gpu::Buffer>(m.indices);
+            }
+            m.mesh = m.shading == Shading::water
+                ? program->bind({m.vertexBuffer.get(), m.indexBuffer.get(), m.pictures[0]->texture.get(), m.pictures[1]->texture.get(), m.pictures[2]->texture.get()})
+                : m.shading == Shading::scenery
+                ? program->bind({m.vertexBuffer.get(), m.indexBuffer.get(), m.pictures[0]->texture.get(), m.pictures[1]->texture.get()})
+                : program->bind({m.vertexBuffer.get(), m.indexBuffer.get(), m.pictures[0]->texture.get()});
         }
-        if (!draw(list, framebuffer, call, *bakedProgram, mesh_state(call), m.mesh.get(), u, count)) return false;
-    } else if (m.shading == Shading::water) {
-        if (!waterProgram || !m.mesh) throw std::runtime_error("Native water missing its program");
-        struct { float modelView[16]; float time[4]; } extra{};
-        hlslpp::store(modelView, extra.modelView);
-        static const auto start = std::chrono::steady_clock::now();
-        extra.time[0] = std::chrono::duration<float>(std::chrono::steady_clock::now() - start).count();
-        extra.time[1] = m.alpha;
+        const auto eye = eye_of(u.mvp);
+        const bool scene = m.shading == Shading::scenery;
+        const auto& w = m.waters;
+        const auto fade = scene ? std::array<float, 4>{0, 0, 0, 1} : water_fade(m);
+        const float extra[24] = {eye[0], eye[1], eye[2], scene ? m.scale[0] : m.mirror[2],
+            scene ? m.scale[1] : water_seconds(), scene ? m.scale[2] : m.alpha, scene ? m.alpha : m.mirror[0], m.mirror[1],
+            m.tone[0] * fade[3], m.tone[1] * fade[3], m.tone[2] * fade[3], 0,
+            scene ? m.haze[0] : w[0][0], scene ? m.haze[1] : w[0][1], scene ? m.haze[2] : w[0][2], scene ? m.haze[3] : fade[0],
+            scene ? m.reach[0] : w[1][0], scene ? m.reach[1] : w[1][1], scene ? m.reach[2] : w[1][2], fade[1],
+            scene ? m.glass[0] : w[2][0], scene ? m.glass[1] : w[2][1], scene ? m.glass[2] : w[2][2], fade[2]};
         gpu::State state = mesh_state(call);
-        if (m.alpha < 1) state.blend = gpu::Blend::straight;
-        if (!draw(list, framebuffer, call, *waterProgram, state, m.mesh.get(), u, count, &extra, sizeof(extra))) return false;
+        if (scene) {
+            state.blend = gpu::Blend::straight;   // the cards' edges; the rest is opaque
+            state.cull = plume::RenderCullMode::NONE;
+            if (m.solid && !call.depthCompare) state.depth_test = state.depth_write = call.depthFormat != plume::RenderFormat::UNKNOWN;
+        }
+        if (m.shading == Shading::water && m.alpha < 1) state.blend = gpu::Blend::straight;
+        if (!draw(list, framebuffer, call, *program, state, m.mesh.get(), u, count, extra, sizeof(extra))) return false;
+        // The game draws this layer without depth: what comes after it must not meet ours.
+        if (state.depth_write && !call.depthWrite) list->clearDepth();
     } else {
         if (!modelProgram || !m.mesh) throw std::runtime_error("Native model missing immutable draw context");
         if (!draw(list, framebuffer, call, *modelProgram, mesh_state(call), m.mesh.get(), u, count)) return false;
@@ -616,7 +885,7 @@ bool render(plume::RenderCommandList *list, plume::RenderFramebuffer *framebuffe
 
 #ifdef SRW64_GL_RENDERER
 // The same draws on the GL renderer (src/gl: the Switch, and Windows' fallback): the Hd{Marker,Ring,Model,Trail,
-// Plate,Baked,Water} shaders in GLSL. The interpreter hands a model's place over as a native
+// Plate,Baked,Water,Painted,Scenery} shaders in GLSL. The interpreter hands a model's place over as a native
 // command (n64gl::Command, from classify_gl) with the game's transform to the picture's clip
 // space and its model-view; draw_gl paints it there with the game's depth test.
 #ifdef SRW64_GLES
@@ -628,13 +897,12 @@ constexpr const char *kGlPreamble = "#version 120\n";
 // transpose, so `matrix * vector` there is the row vector times the matrix here.
 constexpr const char *kGlMeshVS =
     "attribute vec3 a_position;\nattribute vec3 a_normal;\nattribute vec4 a_color;\nattribute vec2 a_uv;\n"
-    "uniform mat4 u_mvp;\nuniform mat3 u_normal;\nuniform mat4 u_modelview;\nuniform float u_pull;\n"
-    "varying vec3 v_normal;\nvarying vec4 v_color;\nvarying vec2 v_uv;\nvarying vec3 v_view;\nvarying vec2 v_plane;\n"
+    "uniform mat4 u_mvp;\nuniform mat3 u_normal;\nuniform float u_pull;\n"
+    "varying vec3 v_normal;\nvarying vec4 v_color;\nvarying vec2 v_uv;\nvarying vec3 v_model;\n"
     "void main() {\n  gl_Position = u_mvp * vec4(a_position, 1.0);\n  gl_Position.z -= u_pull * gl_Position.w;\n"
-    "  v_normal = u_normal * a_normal;\n  v_color = a_color;\n  v_uv = a_uv;\n"
-    "  v_view = (u_modelview * vec4(a_position, 1.0)).xyz;\n  v_plane = a_position.xz;\n}\n";
+    "  v_normal = u_normal * a_normal;\n  v_color = a_color;\n  v_uv = a_uv;\n  v_model = a_position;\n}\n";
 constexpr const char *kGlVaryings =
-    "varying vec3 v_normal;\nvarying vec4 v_color;\nvarying vec2 v_uv;\nvarying vec3 v_view;\nvarying vec2 v_plane;\n";
+    "varying vec3 v_normal;\nvarying vec4 v_color;\nvarying vec2 v_uv;\nvarying vec3 v_model;\n";
 constexpr const char *kGlModelPS =   // HdModelPS
     "void main() {\n  vec3 base = v_color.rgb;\n"
     "  if (v_color.a < 0.5) { gl_FragColor = vec4(clamp(base * 1.3 + 0.08, 0.0, 1.0), 1.0); return; }\n"
@@ -694,33 +962,146 @@ constexpr const char *kGlBakedPS =   // HdBakedPS
     "    vec3 sky = vec3(0.72, 0.82, 0.95);\n    float spec = pow(clamp(dot(n, normalize(key + view)), 0.0, 1.0), 90.0);\n"
     "    c = mix(c, sky, clamp(fresnel * 0.8, 0.0, 1.0)) + spec * 0.35;\n  }\n"
     "  gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);\n}\n";
-constexpr const char *kGlWaterPS =   // HdWaterPS; the waves as a uniform (no constant arrays in GLSL ES 1.00)
-    "uniform vec3 u_wave[16];\nuniform vec2 u_water;\nuniform mat3 u_normal;\n"
-    "vec3 srgb(vec3 v) { return pow(clamp(v, 0.0, 1.0), vec3(1.0 / 2.2)); }\nvec3 lin(vec3 v) { return pow(v, vec3(2.2)); }\n"
-    "void main() {\n  float time = u_water.x;\n  vec2 slope = vec2(0.0);\n"
-    "  for (int i = 0; i < 16; ++i) {\n    vec2 kv = 2.0 * 3.14159265 * u_wave[i].xy / 1000.0;\n    float k = length(kv);\n"
-    "    float omega = sqrt(9.8 * k * 40.0);\n    slope += kv / k * u_wave[i].z * cos(dot(kv, v_plane) - omega * time * 0.12);\n  }\n"
-    "  float distance = length(v_view);\n  slope *= mix(1.0, 0.45, clamp(distance / 1600.0, 0.0, 1.0));\n"
-    "  vec3 up = normalize(u_normal * vec3(0.0, 1.0, 0.0));\n  vec3 n = normalize(u_normal * vec3(-slope.x, 1.0, -slope.y));\n"
-    "  vec3 v = normalize(-v_view);\n  vec3 r = reflect(-v, n);\n"
-    "  vec3 zenith = lin(vec3(0.28, 0.46, 0.78)), horizon = lin(vec3(0.62, 0.74, 0.90));\n"
-    "  float elevation = clamp(dot(r, up), 0.0, 1.0);\n  vec3 sky = mix(horizon, zenith, pow(elevation, 0.6));\n"
-    "  vec3 deep = lin(vec3(0.02, 0.11, 0.30)), shallow = lin(vec3(0.04, 0.20, 0.42));\n"
-    "  float facing = clamp(dot(n, v), 0.0, 1.0);\n  float fresnel = 0.02 + 0.98 * pow(1.0 - facing, 5.0);\n"
-    "  vec3 water = mix(shallow, deep, clamp(facing * 1.4, 0.0, 1.0));\n  vec3 c = mix(water, sky, fresnel * 0.75);\n"
-    "  vec3 sun = normalize(u_normal * vec3(-0.25, 0.30, -0.92));\n"
-    "  float glint = pow(clamp(dot(r, sun), 0.0, 1.0), 2500.0) * 5.0 + pow(clamp(dot(r, sun), 0.0, 1.0), 120.0) * 0.12;\n"
-    "  c += glint * vec3(1.0, 0.95, 0.85);\n  c += clamp(length(slope) * 2.5 - 0.6, 0.0, 1.0) * 0.06;\n"
-    "  c = mix(c, horizon, clamp((distance - 700.0) / 2200.0, 0.0, 1.0) * 0.7);\n"
-    "  float alpha = u_water.y;\n"
-    "  gl_FragColor = vec4(srgb(c), alpha >= 1.0 ? 1.0 : clamp(mix(alpha, 1.0, fresnel), 0.0, 1.0));\n}\n";
-constexpr float kGlWaves[16][3] = {
-    {2, 9, .06f}, {-7, 11, .05f}, {16, 10, .05f}, {-26, 8, .045f}, {13, -36, .04f}, {39, 39, .04f}, {-19, 77, .035f},
-    {111, -22, .03f}, {-97, -123, .03f}, {23, 221, .028f}, {187, 131, .025f}, {-251, 97, .022f}, {61, -317, .02f},
-    {349, 211, .018f}, {-433, -281, .016f}, {127, 509, .014f}};
+constexpr const char *kGlPaintedPS =   // HdPaintedPS
+    "uniform sampler2D u_texture;\n"
+    "uniform vec4 u_eye;\n"
+    "uniform vec3 u_tone;\n"
+    "void main() {\n"
+    "  vec4 s = texture2D(u_texture, v_uv, -0.6);\n"
+    "  vec3 c = s.rgb * v_color.rgb * 2.0;\n"
+    "  vec3 d = v_model - u_eye.xyz;\n"
+    "  float far = length(d);\n"
+    "  d /= far;\n"
+    "  float turn = v_color.a * 6.2831853 - 3.1415927;\n"
+    "  vec2 n = vec2(sin(turn), cos(turn));\n"
+    "  float facing = min(dot(d.xz, n), 0.0);\n"
+    "  vec2 r = d.xz - 2.0 * facing * n;\n"
+    "  float up = d.y + 0.035;\n"
+    "  vec3 sky = mix(vec3(0.80, 0.91, 0.98), vec3(0.36, 0.62, 0.92), smoothstep(0.0, 0.10, up));\n"
+    "  sky = mix(sky, vec3(0.20, 0.46, 0.83), smoothstep(0.09, 0.19, up));\n"
+    "  float sweep = r.x * 24.0 + d.y * 34.0;\n"
+    "  float cloud = smoothstep(0.30, 0.52, 0.62 * sin(sweep) + 0.38 * sin(sweep * 2.7 + 1.3));\n"
+    "  sky = mix(sky, vec3(0.93, 0.97, 1.0), 0.62 * cloud);\n"
+    "  float graze = 1.0 + facing;\n"
+    "  c = mix(c, sky, (1.0 - s.a) * (0.55 + 0.35 * graze * graze));\n"
+    "  c = mix(c, 1.0 - 0.2 * exp(5.0 * (0.8 - c)), step(0.8, c));\n"
+    "  float haze = clamp((far - 460.0) / 2300.0, 0.0, 0.40);\n"
+    "  gl_FragColor = vec4(mix(c, vec3(0.72, 0.85, 0.96), haze) * u_tone, 1.0);\n"
+    "}\n";
+constexpr const char *kGlSceneryVS =   // HdSceneryVS
+    "attribute vec3 a_position;\nattribute vec3 a_normal;\nattribute vec4 a_color;\nattribute vec2 a_uv;\n"
+    "uniform mat4 u_mvp;\nuniform vec4 u_eye;\nuniform vec3 u_scale;\n"
+    "varying vec3 v_normal;\nvarying vec4 v_color;\nvarying vec2 v_uv;\nvarying vec3 v_model;\n"
+    "void main() {\n  vec3 p = a_position * u_eye.w;\n  gl_Position = u_mvp * vec4(p, 1.0);\n"
+    "  v_normal = vec3(a_normal.x, a_normal.y / 255.0, 0.0);\n  v_color = a_color;\n  v_uv = a_uv * u_scale.xy;\n  v_model = p - u_eye.xyz;\n}\n";
+constexpr const char *kGlSceneryPS =   // HdSceneryPS
+    "uniform sampler2D u_texture;\n"
+    "uniform sampler2D u_mirror;\n"
+    "uniform vec3 u_scale;\n"
+    "uniform vec4 u_haze;\n"
+    "uniform vec3 u_reach;\n"
+    "uniform vec3 u_glass;\n"
+    "uniform vec3 u_tone;\n"
+    "void main() {\n"
+    "  float away = length(v_model);\n"
+    "  vec3 d = v_model / away;\n"
+    "  vec3 c = v_color.rgb * 2.0;\n"
+    "  float alpha = v_color.a, kind = v_normal.x, param = v_normal.y;\n"
+    "  if (kind < 3.5) {\n"
+    "    vec4 pick = vec4(kind < 0.5 ? 1.0 : 0.0, abs(kind - 1.0) < 0.5 ? 1.0 : 0.0, abs(kind - 2.0) < 0.5 ? 1.0 : 0.0, kind > 2.5 ? 1.0 : 0.0);\n"
+    "    float broad = dot(texture2D(u_texture, v_uv), pick);\n"
+    "    float fine = dot(texture2D(u_texture, vec2(3.0 * v_uv.x + v_uv.y, 3.0 * v_uv.y - v_uv.x)), pick);\n"
+    "    float close = 1.0 - smoothstep(110.0, 460.0, away);\n"
+    "    float p = clamp(0.5 + (broad - 0.5) * 0.75 + (fine - 0.5) * (0.25 + 0.45 * close), 0.0, 1.0);\n"
+    "    c *= mix(vec3(1.0), mix(vec3(0.62, 0.70, 0.80), vec3(1.32, 1.27, 1.12), p), param * u_reach.z);\n"
+    "  } else {\n"
+    "    vec4 s = texture2D(u_mirror, v_uv, -0.6);\n"
+    "    c *= s.rgb;\n"
+    "    if (kind < 4.5) {\n"
+    "      if (s.a < 0.3) discard;\n"
+    "      alpha *= smoothstep(0.3, 0.62, s.a);\n"
+    "    } else {\n"
+    "      float turn = param * 6.2831853 - 3.1415927;\n"
+    "      vec2 n = vec2(sin(turn), cos(turn));\n"
+    "      float facing = min(dot(d.xz, n), 0.0);\n"
+    "      vec2 r = d.xz - 2.0 * facing * n;\n"
+    "      vec3 sky = mix(u_haze.rgb, u_glass, smoothstep(0.0, 0.17, d.y + 0.035));\n"
+    "      float sweep = r.x * 24.0 + d.y * 34.0;\n"
+    "      sky = mix(sky, u_haze.rgb, 0.62 * smoothstep(0.30, 0.52, 0.62 * sin(sweep) + 0.38 * sin(sweep * 2.7 + 1.3)));\n"
+    "      float graze = 1.0 + facing;\n"
+    "      c = mix(c, sky, (1.0 - s.a) * (0.55 + 0.35 * graze * graze));\n"
+    "    }\n"
+    "  }\n"
+    "  c = mix(c, 1.0 - 0.2 * exp(5.0 * (0.8 - c)), step(0.8, c));\n"
+    "  c = mix(c, u_haze.rgb, clamp((away - u_reach.x) / u_reach.y, 0.0, 1.0) * u_haze.a);\n"
+    "  gl_FragColor = vec4(c * u_tone, alpha * u_scale.z);\n"
+    "}\n";
+constexpr const char *kGlWaterPS =   // HdWaterPS
+    "uniform vec3 u_deep;\n"
+    "uniform vec3 u_clear;\n"
+    "uniform vec3 u_low;\n"
+    "uniform vec3 u_fade;\n"
+    "uniform sampler2D u_texture;\n"
+    "uniform sampler2D u_mirror;\n"
+    "uniform sampler2D u_extra;\n"
+    "uniform vec4 u_eye;\n"
+    "uniform vec3 u_tone;\n"
+    "uniform vec4 u_water;\n"
+    "vec4 shore(float ahead, vec2 tilt, float top, vec2 fade, float blur) {\n"
+    "  float run = max(u_eye.z - v_model.z, 1.0);\n"
+    "  float y = max(u_eye.y - 5.0, 1.0) * ahead / run * 0.86 + tilt.y * (3.0 + 0.075 * ahead);\n"
+    "  float x = v_model.x + (v_model.x - u_eye.x) * ahead / run + tilt.x * (1.5 + 0.075 * ahead);\n"
+    "  float height = clamp(y / u_eye.w, 0.004, 0.996);\n"
+    "  vec4 c = texture2D(u_mirror, vec2(x / 1000.0 + 0.5, top + 0.5 - 0.5 * height), blur);\n"
+    "  return c * (1.0 - smoothstep(fade.x, fade.y, y / u_eye.w));\n"
+    "}\n"
+    "void main() {\n"
+    "  float time = u_water.x;\n"
+    "  vec2 p = vec2(v_model.x + 500.0, v_model.z + 341.0) * 0.001;\n"
+    "  vec3 look = u_eye.xyz - v_model;\n"
+    "  float range = length(look);\n"
+    "  look /= max(range, 0.001);\n"
+    "  vec4 a = texture2D(u_texture, vec2(3.0 * p.x + 0.5 * p.y, 3.1 * p.y) + fract(vec2(0.0031, -0.0190) * time));\n"
+    "  vec4 b = texture2D(u_texture, vec2(2.0 * p.x - 1.0 * p.y, 1.0 * p.x + 2.3 * p.y) + fract(vec2(-0.0060, -0.0125) * time));\n"
+    "  vec3 deep = u_deep, open = u_clear, low = u_low;\n"
+    "  if (u_water.y >= 1.0) {\n"
+    "    gl_FragColor = vec4(deep * (0.80 + 0.30 * b.b) * u_tone, 1.0);\n"
+    "    return;\n"
+    "  }\n"
+    "  vec4 f = texture2D(u_extra, vec2(7.0 * p.x - 1.0 * p.y, 7.6 * p.y) + 0.03 * (a.rg - 0.5) + fract(vec2(-0.009, -0.026) * time));\n"
+    "  vec4 g = texture2D(u_extra, vec2(5.0 * p.x + 2.0 * p.y, -2.0 * p.x + 5.6 * p.y) + fract(vec2(0.013, 0.006) * time));\n"
+    "  float close = 1.0 - smoothstep(130.0, 520.0, range);\n"
+    "  vec2 swell = (a.rg - 0.5) + 0.85 * (b.rg - 0.5);\n"
+    "  vec2 chop = (f.rg - 0.5) + 0.8 * (g.rg - 0.5);\n"
+    "  vec2 slope = mix(0.27, 0.40, smoothstep(70.0, 190.0, range)) * swell + (0.13 + 0.11 * close) * chop;\n"
+    "  float lean = min(look.y, 0.235 + 0.06 * look.y) - dot(slope, look.xz / max(length(look.xz), 0.001));\n"
+    "  float height = 0.55 * a.b + 0.45 * b.b;\n"
+    "  float sky = 1.0 - smoothstep(0.055, 0.165, lean);\n"
+    "  sky *= mix(0.45, 1.0, smoothstep(60.0, 170.0, range));\n"
+    "  float mid = 1.0 - smoothstep(0.17, 0.27, lean);\n"
+    "  float shade = smoothstep(0.33, 0.43, lean);\n"
+    "  float glance = smoothstep(180.0, 620.0, range);\n"
+    "  vec3 c = mix(deep, open, mid);\n"
+    "  c = mix(c, deep * vec3(0.70, 0.72, 0.83), shade);\n"
+    "  c += open * 0.2 * smoothstep(0.42, 0.72, height);\n"
+    "  c = mix(c, mix(open, low, 0.7 + 0.3 * glance), sky * 0.86);\n"
+    "  c = mix(c, mix(open, low, 0.76), 0.30 * glance);\n"
+    "  vec2 tilt = swell * vec2(1.0, 1.6) + chop * 0.8;\n"
+    "  float ahead = max(v_model.z - u_water.z, 0.0), away = smoothstep(480.0, 1000.0, range);\n"
+    "  vec4 behind = shore(max(v_model.z - u_water.w, 0.0), tilt, 0.5, vec2(0.40, 0.92), 3.0 * away);\n"
+    "  vec4 front = shore(ahead - 40.0 * smoothstep(0.0, 75.0, ahead), tilt, 0.0, vec2(0.10, 0.31), 3.0 * away);\n"
+    "  float mirror = (0.42 + 0.34 * sky) * (0.72 + 0.38 * glance) * (1.0 - 0.45 * away);\n"
+    "  c = mix(c, (behind.rgb * vec3(0.52, 0.80, 0.98) + deep * 0.16), behind.a * mirror * (1.0 - front.a));\n"
+    "  c = mix(c, (front.rgb * vec3(0.72, 0.86, 0.98) + deep * 0.245), front.a * min(mirror * 1.25, 1.0) * (1.0 - 0.35 * smoothstep(30.0, 170.0, v_model.z - u_water.z)));\n"
+    "  float gleam = smoothstep(0.16, 0.42, a.a * 0.65 + b.a * 0.45 + (0.5 * f.a + 0.4 * g.a) * close);\n"
+    "  gleam *= 1.0 - smoothstep(0.06, 0.24, lean);\n"
+    "  c = mix(c, mix(low, vec3(1.0), 0.55), gleam * (0.16 + 0.46 * smoothstep(60.0, 190.0, range)) * (1.0 - 0.6 * front.a));\n"
+    "  c *= 1.0 - 0.07 * (1.0 - smoothstep(0.0, 22.0, v_model.z - u_water.z));\n"
+    "  gl_FragColor = vec4(clamp(c, 0.0, 1.0) * u_tone + u_fade, mix(u_water.y, 0.93, clamp((range - 260.0) / 500.0, 0.0, 1.0)));\n"
+    "}\n";
 
-enum GlKind { gl_model, gl_marker, gl_ring, gl_trail, gl_plate, gl_baked, gl_water, gl_kinds };
-struct GlProgram { GLuint id = 0; GLint mvp = -1, normal = -1, modelview = -1, pull = -1, beacon = -1, halo = -1, water = -1, wave = -1, texture = -1; };
+enum GlKind { gl_model, gl_marker, gl_ring, gl_trail, gl_plate, gl_baked, gl_water, gl_painted, gl_scenery, gl_kinds };
+struct GlProgram { GLuint id = 0; GLint mvp = -1, normal = -1, pull = -1, beacon = -1, halo = -1, water = -1, eye = -1, texture = -1, mirror = -1, extra = -1, tone = -1, scale = -1, haze = -1, reach = -1, glass = -1, deep = -1, clear = -1, low = -1, fade = -1; };
 std::array<GlProgram, gl_kinds> glPrograms;
 GLuint glMarkerVertices = 0, glMarkerIndices = 0;
 std::atomic<uint64_t> glRendered{};
@@ -728,19 +1109,23 @@ std::atomic<uint64_t> glRendered{};
 const GlProgram *gl_program(GlKind kind) {
     GlProgram& p = glPrograms[kind];
     if (p.id) return &p;
-    static const char *const sources[gl_kinds] = {kGlModelPS, kGlMarkerPS, kGlRingPS, kGlTrailPS, kGlPlatePS, kGlBakedPS, kGlWaterPS};
+    static const char *const sources[gl_kinds] = {kGlModelPS, kGlMarkerPS, kGlRingPS, kGlTrailPS, kGlPlatePS, kGlBakedPS, kGlWaterPS, kGlPaintedPS, kGlSceneryPS};
     std::string error;
-    p.id = n64gl::link_program(std::string(kGlPreamble) + kGlMeshVS, std::string(kGlPreamble) + kGlVaryings + sources[kind],
+    p.id = n64gl::link_program(std::string(kGlPreamble) + (kind == gl_scenery ? kGlSceneryVS : kGlMeshVS), std::string(kGlPreamble) + kGlVaryings + sources[kind],
                                {{0, "a_position"}, {1, "a_normal"}, {2, "a_color"}, {3, "a_uv"}}, error);
     if (!p.id) {
         std::fprintf(stderr, "SRW64_NATIVE_MODEL_GL program %d: %s\n", int(kind), error.c_str());
         return nullptr;
     }
     p.mvp = glGetUniformLocation(p.id, "u_mvp"); p.normal = glGetUniformLocation(p.id, "u_normal");
-    p.modelview = glGetUniformLocation(p.id, "u_modelview"); p.pull = glGetUniformLocation(p.id, "u_pull");
+    p.pull = glGetUniformLocation(p.id, "u_pull");
     p.beacon = glGetUniformLocation(p.id, "u_beacon"); p.halo = glGetUniformLocation(p.id, "u_halo");
-    p.water = glGetUniformLocation(p.id, "u_water"); p.wave = glGetUniformLocation(p.id, "u_wave");
-    p.texture = glGetUniformLocation(p.id, "u_texture");
+    p.water = glGetUniformLocation(p.id, "u_water"); p.eye = glGetUniformLocation(p.id, "u_eye");
+    p.texture = glGetUniformLocation(p.id, "u_texture"); p.mirror = glGetUniformLocation(p.id, "u_mirror");
+    p.extra = glGetUniformLocation(p.id, "u_extra"); p.tone = glGetUniformLocation(p.id, "u_tone");
+    p.scale = glGetUniformLocation(p.id, "u_scale"); p.haze = glGetUniformLocation(p.id, "u_haze");
+    p.reach = glGetUniformLocation(p.id, "u_reach"); p.glass = glGetUniformLocation(p.id, "u_glass");
+    p.deep = glGetUniformLocation(p.id, "u_deep"); p.clear = glGetUniformLocation(p.id, "u_clear"); p.low = glGetUniformLocation(p.id, "u_low"); p.fade = glGetUniformLocation(p.id, "u_fade");
     return &p;
 }
 
@@ -781,6 +1166,18 @@ GLuint gl_picture(const std::vector<uint8_t>& rgba, int width, int height) {
     return id;
 }
 
+// Anisotropic filtering for the bound picture, where the context has it (gpu::Sampler::slanted).
+void gl_slanted() {
+    static const float most = [] {
+        const char *extensions = reinterpret_cast<const char *>(glGetString(GL_EXTENSIONS));
+        float value = 0;
+        if (extensions && std::strstr(extensions, "GL_EXT_texture_filter_anisotropic")) glGetFloatv(0x84FF, &value);   // MAX_TEXTURE_MAX_ANISOTROPY_EXT
+        while (glGetError() != GL_NO_ERROR) {}
+        return std::min(value, 8.f);
+    }();
+    if (most > 1) glTexParameterf(GL_TEXTURE_2D, 0x84FE, most);   // TEXTURE_MAX_ANISOTROPY_EXT
+}
+
 // A prepared picture (hd_texture.hpp) with its mips, as it is.
 GLuint gl_compressed(const hd_texture::Compressed& c) {
     GLuint id = 0;
@@ -811,9 +1208,10 @@ const GlProgram *gl_begin(GlKind kind, const n64gl::Command& command, const floa
     gl_normal(mv, normal);
     glUniformMatrix4fv(p->mvp, 1, GL_FALSE, mvp);
     if (p->normal >= 0) glUniformMatrix3fv(p->normal, 1, GL_FALSE, normal);
-    if (p->modelview >= 0) glUniformMatrix4fv(p->modelview, 1, GL_FALSE, mv);
     if (p->pull >= 0) glUniform1f(p->pull, 0);
     if (p->texture >= 0) glUniform1i(p->texture, 0);
+    if (p->mirror >= 0) glUniform1i(p->mirror, 1);
+    if (p->extra >= 0) glUniform1i(p->extra, 2);
     return p;
 }
 
@@ -833,6 +1231,20 @@ void gl_draw_mesh(GLuint vertices, GLuint indices, size_t stride, size_t index_c
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, indices);
     const auto at = [](size_t offset) { return reinterpret_cast<const void *>(offset); };
     glEnableVertexAttribArray(0);
+    if (stride == kSceneryStride) {   // HdSceneryVS's words: x, y, z; the material and its parameter; the uv; the colour
+        glVertexAttribPointer(0, 3, GL_SHORT, GL_FALSE, GLsizei(stride), at(0));
+        glEnableVertexAttribArray(1);
+        glVertexAttribPointer(1, 2, GL_UNSIGNED_BYTE, GL_FALSE, GLsizei(stride), at(6));
+        glEnableVertexAttribArray(2);
+        glVertexAttribPointer(2, 4, GL_UNSIGNED_BYTE, GL_TRUE, GLsizei(stride), at(12));
+        glEnableVertexAttribArray(3);
+        glVertexAttribPointer(3, 2, GL_SHORT, GL_FALSE, GLsizei(stride), at(8));
+        glDrawElements(GL_TRIANGLES, GLsizei(index_count), GL_UNSIGNED_INT, nullptr);
+        for (GLuint a = 0; a < 4; ++a) glDisableVertexAttribArray(a);
+        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
+        glBindBuffer(GL_ARRAY_BUFFER, 0);
+        return;
+    }
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, GLsizei(stride), at(0));
     glEnableVertexAttribArray(1);
     glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, GLsizei(stride), at(12));
@@ -869,25 +1281,59 @@ bool gl_model_draw(const n64gl::Command& command) {
     const size_t index = (command.native_id & 0xFFFF) >> 1;
     if (index >= models.size()) return false;
     Model& m = *models[index];
+    if (m.lazy) drop_scenery();
     if (m.shading == Shading::hidden || m.vertices.empty()) { ++m.suppressed; return true; }
     if (!m.glVertices) {
         m.glVertices = gl_buffer(GL_ARRAY_BUFFER, m.vertices);
         m.glIndices = gl_buffer(GL_ELEMENT_ARRAY_BUFFER, m.indices);
         glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
-        if (m.shading == Shading::baked)
-            m.glAtlas = m.atlasPrepared.data ? gl_compressed(m.atlasPrepared) : gl_picture(m.atlasPixels, m.atlasWidth, m.atlasHeight);
+        for (auto& picture : m.pictures)
+            if (!picture->gl) picture->gl = picture->prepared.data ? gl_compressed(picture->prepared) : gl_picture(picture->pixels, picture->width, picture->height);
+        if (m.shading == Shading::scenery) {   // the ground patterns repeat
+            glBindTexture(GL_TEXTURE_2D, m.pictures[1]->gl);
+            gl_slanted();
+            glBindTexture(GL_TEXTURE_2D, m.pictures[0]->gl);
+            gl_slanted();
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+        }
+        // Water repeats its waves both ways and its mirror along the shore.
+        if (m.shading == Shading::water) {
+            for (size_t i = 0; i < m.pictures.size(); ++i) {
+                glBindTexture(GL_TEXTURE_2D, m.pictures[i]->gl);
+                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+                if (i != 1) glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+            }
+        }
     }
-    const GlKind kind = m.shading == Shading::baked ? gl_baked : m.shading == Shading::water ? gl_water : gl_model;
+    const GlKind kind = m.shading == Shading::baked ? gl_baked : m.shading == Shading::painted ? gl_painted
+                      : m.shading == Shading::water ? gl_water : m.shading == Shading::scenery ? gl_scenery : gl_model;
     const GlProgram *p = gl_begin(kind, command);
     if (!p) return true;
-    if (kind == gl_water) {
-        static const auto start = std::chrono::steady_clock::now();
-        glUniform2f(p->water, std::chrono::duration<float>(std::chrono::steady_clock::now() - start).count(), m.alpha);
-        glUniform3fv(p->wave, 16, &kGlWaves[0][0]);
+    if (p->eye >= 0) {
+        const auto eye = eye_of(command.mvp);
+        glUniform4f(p->eye, eye[0], eye[1], eye[2], kind == gl_scenery ? m.scale[0] : m.mirror[2]);
     }
-    if (kind == gl_baked) { glActiveTexture(GL_TEXTURE0); glBindTexture(GL_TEXTURE_2D, m.glAtlas); }
-    gl_mesh_state(command, kind == gl_water && m.alpha < 1);
+    const auto fade = kind == gl_water ? water_fade(m) : std::array<float, 4>{0, 0, 0, 1};
+    if (p->tone >= 0) glUniform3f(p->tone, m.tone[0] * fade[3], m.tone[1] * fade[3], m.tone[2] * fade[3]);
+    if (p->fade >= 0) glUniform3f(p->fade, fade[0], fade[1], fade[2]);
+    if (p->scale >= 0) glUniform3f(p->scale, m.scale[1], m.scale[2], m.alpha);
+    if (p->haze >= 0) glUniform4fv(p->haze, 1, m.haze.data());
+    if (p->reach >= 0) glUniform3fv(p->reach, 1, m.reach.data());
+    if (p->glass >= 0) glUniform3fv(p->glass, 1, m.glass.data());
+    if (p->deep >= 0) glUniform3fv(p->deep, 1, m.waters[0].data());
+    if (p->clear >= 0) glUniform3fv(p->clear, 1, m.waters[1].data());
+    if (p->low >= 0) glUniform3fv(p->low, 1, m.waters[2].data());
+    if (p->water >= 0) glUniform4f(p->water, water_seconds(), m.alpha, m.mirror[0], m.mirror[1]);
+    for (size_t i = m.pictures.size(); i-- > 0;) {   // unit 0 last: it stays the active one
+        glActiveTexture(GLenum(GL_TEXTURE0 + i));
+        glBindTexture(GL_TEXTURE_2D, m.pictures[i]->gl);
+    }
+    gl_mesh_state(command, kind == gl_scenery || (kind == gl_water && m.alpha < 1));
+    const bool sorted = m.solid && !(command.depth & 1);   // render_model's
+    if (sorted) { glEnable(GL_DEPTH_TEST); glDepthFunc(GL_LEQUAL); glDepthMask(GL_TRUE); }
     gl_draw_mesh(m.glVertices, m.glIndices, m.stride, m.indices.size() / 4);
+    if (sorted && !(command.depth & 2)) glClear(GL_DEPTH_BUFFER_BIT);
     ++m.rendered;
     return true;
 }
@@ -1037,6 +1483,7 @@ void load_models(const std::filesystem::path& pack) {
             }
         }
     };
+    std::map<std::filesystem::path, std::shared_ptr<Model::Picture>> pictureFiles;
     each(manifest.at("models"), [&](const json& entry) {
         auto m = std::make_unique<Model>();
         m->resource = entry.at("resource_id");
@@ -1047,46 +1494,77 @@ void load_models(const std::filesystem::path& pack) {
         m->indices = read(pack / entry.at("indices").get<std::string>());
         m->commands = entry.at("triangle_commands").get<std::vector<uint32_t>>();
         const std::string shading = entry.value("shading", std::string("colour"));
-        m->shading = shading == "baked" ? Shading::baked : shading == "water" ? Shading::water
-                   : shading == "hidden" ? Shading::hidden : Shading::colour;
-        if (shading != "colour" && shading != "baked" && shading != "water" && shading != "hidden") throw std::runtime_error("Unknown native model shading " + shading);
+        if (shading == "baked") m->shading = Shading::baked;
+        else if (shading == "painted") m->shading = Shading::painted;
+        else if (shading == "water") m->shading = Shading::water;
+        else if (shading == "hidden") m->shading = Shading::hidden;
+        else if (shading != "colour") throw std::runtime_error("Unknown native model shading " + shading);
         m->stride = m->shading == Shading::colour ? kModelStride : kTexturedStride;
         m->alpha = entry.value("alpha", 1.0f);
+        m->tone = entry.value("tone", m->tone);
         if (!(m->alpha > 0 && m->alpha <= 1)) throw std::runtime_error("Invalid native model alpha");
         if (entry.value("vertex_stride", size_t(kModelStride)) != m->stride) throw std::runtime_error("Native model stride differs from its shading");
-        if (m->shading == Shading::baked) {
-            const auto file = pack / entry.at("texture").get<std::string>();
-#ifdef SRW64_GL_RENDERER
-            if (renderer_mode::gl() && hd_texture::load(file, m->atlasPrepared)) {
-                m->atlasWidth = int(m->atlasPrepared.width); m->atlasHeight = int(m->atlasPrepared.height);
-            } else
-#endif
-            {
-                int width = 0, height = 0, channels = 0;
-                uint8_t *pixels = stbi_load(file.string().c_str(), &width, &height, &channels, 4);
-                if (!pixels) throw std::runtime_error("Cannot read native model atlas " + file.string());
-                m->atlasPixels.assign(pixels, pixels + size_t(width) * height * 4);
-                stbi_image_free(pixels);
-                m->atlasWidth = width; m->atlasHeight = height;
-            }
+        std::vector<const char *> pictures;
+        if (m->shading == Shading::baked || m->shading == Shading::painted) pictures = {"texture"};
+        else if (m->shading == Shading::water) {
+            pictures = {"texture", "mirror", "wavelets"};
+            m->mirror = entry.at("mirror_rows").get<std::array<float, 3>>();
+            if (!(m->mirror[2] > 0)) throw std::runtime_error("Invalid native water mirror");
         }
-        if (m->commands.empty() || m->vertices.empty() || m->vertices.size() % m->stride || m->indices.empty() || m->indices.size() % 12)
-            throw std::runtime_error("Invalid native model sizes for resource " + std::to_string(m->resource));
+        for (const char *name : pictures) {
+            const auto file = pack / entry.at(name).get<std::string>();
+            auto& shared = pictureFiles[file];
+            if (!shared) shared = read_picture(file);
+            m->pictures.push_back(shared);
+        }
+        if (m->commands.empty()) throw std::runtime_error("Native model without commands");
+        check_mesh(*m);
         m->draw_command = m->commands.front();
         std::sort(m->commands.begin(), m->commands.end());
         if (entry.contains("plate") && !entry.at("plate").is_null()) load_plate(*m, pack, entry.at("plate"));
         if (m->draw_command != m->commands.front() || m->commands.back() + 8 > m->referenceBytes)
             throw std::runtime_error("Invalid native model command offsets");
-        const size_t count = m->vertices.size() / m->stride;
-        for (size_t i = 0; i < m->indices.size(); i += 4) {
-            uint32_t index; std::memcpy(&index, m->indices.data() + i, 4);
-            if (index >= count) throw std::runtime_error("Native model index out of range");
+        models.push_back(std::move(m));
+    });
+    each(manifest.value("scenery", json::array()), [&](const json& entry) {
+        auto m = std::make_unique<Model>();
+        m->lazy = true;
+        m->resource = entry.at("resource_id");
+        m->name = entry.at("name");
+        m->referenceBytes = entry.at("original_bytes");
+        m->referenceSha256 = entry.at("original_sha256");
+        m->fingerprint = entry.at("fingerprint");
+        m->records = entry.value("records", m->records);
+        std::sort(m->records.begin(), m->records.end());
+        m->commands = entry.at("triangle_commands").get<std::vector<uint32_t>>();
+        if (m->commands.empty() || m->referenceBytes < kFingerprintBytes) throw std::runtime_error("Invalid scenery entry");
+        m->draw_command = m->commands.front();
+        std::sort(m->commands.begin(), m->commands.end());
+        if (m->draw_command != m->commands.front() || m->commands.back() + 8 > m->referenceBytes)
+            throw std::runtime_error("Invalid scenery command offsets");
+        const std::string shading = entry.at("shading");
+        if (shading == "scenery") m->shading = Shading::scenery;
+        else if (shading == "water") m->shading = Shading::water;
+        else if (shading == "hidden") m->shading = Shading::hidden;
+        else throw std::runtime_error("Unknown scenery shading " + shading);
+        m->stride = m->shading == Shading::scenery ? kSceneryStride : kTexturedStride;
+        m->alpha = entry.value("alpha", 1.0f);
+        m->tone = entry.value("tone", m->tone);
+        m->haze = entry.value("haze", m->haze);
+        m->reach = entry.value("reach", m->reach);
+        m->glass = entry.value("glass", m->glass);
+        m->waters = entry.value("waters", m->waters);
+        m->scale = entry.value("scale", m->scale);
+        m->mirror = entry.value("mirror_rows", m->mirror);
+        m->solid = entry.value("solid", false);
+        if (m->shading == Shading::water && !(m->mirror[2] > 0)) throw std::runtime_error("Invalid scenery mirror");
+        if (m->shading != Shading::hidden) {
+            m->verticesFile = pack / entry.at("vertices").get<std::string>();
+            m->indicesFile = pack / entry.at("indices").get<std::string>();
+            for (const auto& name : entry.at("pictures")) m->pictureFiles.push_back(pack / name.get<std::string>());
+            if (m->pictureFiles.size() != (m->shading == Shading::water ? 3 : 2)) throw std::runtime_error("Scenery needs its pictures");
         }
-        for (size_t v = 0; v < count; ++v)
-            for (size_t k = 0; k < 6; ++k) {
-                float value; std::memcpy(&value, m->vertices.data() + v * m->stride + k * 4, 4);
-                if (!std::isfinite(value)) throw std::runtime_error("Native model non-finite vertex");
-            }
+        scenery.emplace(m->draw_command, uint32_t(models.size()));
         models.push_back(std::move(m));
     });
     // Plate-only entries: boards on a resource whose geometry stays original (the space
@@ -1219,24 +1697,34 @@ void gpu_init() {
         indexBuffer = std::make_unique<gpu::Buffer>(indices);
         markerMesh = markerProgram->bind({vertexBuffer.get(), indexBuffer.get()});
     }
+    if (!scenery.empty())
+        sceneryProgram = std::make_unique<gpu::Program>("HdScenery", std::vector<gpu::Slot>{{gpu::Slot::buffer}, {gpu::Slot::buffer},
+            {gpu::Slot::texture}, {gpu::Slot::texture},
+            {gpu::Slot::sampler, {.linear = true, .mipmaps = true, .repeat_u = true, .repeat_v = true, .slanted = true}},
+            {gpu::Slot::sampler, {.linear = true, .mipmaps = true, .slanted = true}}});
+    const auto make_water = [] {
+        waterProgram = std::make_unique<gpu::Program>("HdWater", std::vector<gpu::Slot>{{gpu::Slot::buffer}, {gpu::Slot::buffer},
+            {gpu::Slot::texture}, {gpu::Slot::texture}, {gpu::Slot::texture},
+            {gpu::Slot::sampler, {.linear = true, .mipmaps = true, .repeat_u = true, .repeat_v = true}},
+            {gpu::Slot::sampler, {.linear = true, .mipmaps = true, .repeat_u = true}}});
+    };
     for (auto& m : models) {
-        if (m->vertices.empty()) continue;  // plate-only entry
+        if (m->shading == Shading::water && !waterProgram) make_water();
+        if (m->lazy || m->vertices.empty()) continue;  // loaded with its battle; a plate-only entry
         m->vertexBuffer = std::make_unique<gpu::Buffer>(m->vertices);
         m->indexBuffer = std::make_unique<gpu::Buffer>(m->indices);
-        if (m->shading == Shading::baked) {
-            if (!bakedProgram)
-                bakedProgram = std::make_unique<gpu::Program>("HdBaked", std::vector<gpu::Slot>{{gpu::Slot::buffer}, {gpu::Slot::buffer},
-                    {gpu::Slot::texture}, {gpu::Slot::sampler, {.linear = true, .mipmaps = true}}});
-            m->atlas = std::make_unique<gpu::Texture>(m->atlasWidth, m->atlasHeight, plume::RenderFormat::R8G8B8A8_UNORM,
-                gpu::rgba_mips(std::move(m->atlasPixels), m->atlasWidth, m->atlasHeight));
-            continue;   // bound after the atlas uploads (render_model)
-        }
         if (m->shading == Shading::hidden) continue;
-        if (m->shading == Shading::water) {
-            if (!waterProgram)
-                waterProgram = std::make_unique<gpu::Program>("HdWater", std::vector<gpu::Slot>{{gpu::Slot::buffer}, {gpu::Slot::buffer}});
-            m->mesh = waterProgram->bind({m->vertexBuffer.get(), m->indexBuffer.get()});
-            continue;
+        if (m->shading != Shading::colour) {
+            const gpu::Sampler clamped{.linear = true, .mipmaps = true};
+            if (m->shading == Shading::baked && !bakedProgram)
+                bakedProgram = std::make_unique<gpu::Program>("HdBaked", std::vector<gpu::Slot>{{gpu::Slot::buffer}, {gpu::Slot::buffer},
+                    {gpu::Slot::texture}, {gpu::Slot::sampler, clamped}});
+            if (m->shading == Shading::painted && !paintedProgram)
+                paintedProgram = std::make_unique<gpu::Program>("HdPainted", std::vector<gpu::Slot>{{gpu::Slot::buffer}, {gpu::Slot::buffer},
+                    {gpu::Slot::texture}, {gpu::Slot::sampler, clamped}});
+            for (auto& picture : m->pictures)
+                if (!picture->texture) upload_picture(*picture);
+            continue;   // bound after the pictures upload (render_model)
         }
         if (!modelProgram)
             modelProgram = std::make_unique<gpu::Program>("HdModel", std::vector<gpu::Slot>{{gpu::Slot::buffer}, {gpu::Slot::buffer}});
@@ -1269,11 +1757,13 @@ void shutdown() {
             {"vertices",vertices.size()/24},{"triangles",indices.size()/12},{"rdram_modified",false}}).dump(2) << '\n';
     if (!models.empty()) {
         json list = json::array();
-        for (auto& m : models)
+        for (auto& m : models) {
+            if (m->lazy && !m->classified && !m->original && !m->broken) continue;
             list.push_back({{"resource",m->resource},{"name",m->name},{"classified_commands",m->classified.load()},
                 {"native_draws",m->rendered},{"suppressed_commands",m->suppressed},{"original_draws",m->original.load()},
                 {"plate_classified",m->plateClassified.load()},{"plate_draws",m->plateRendered},{"plate_suppressed",m->plateSuppressed},
                 {"vertices",m->vertices.size()/m->stride},{"triangles",m->indices.size()/12}});
+        }
         json summary = {{"schema","srw64.native-models-run.v1"},{"models",list},{"rdram_modified",false}};
         if (trail.enabled)
             summary["trail"] = {{"classified_quads",trail.classified.load()},{"snapshots",trail.snapshots.load()},
@@ -1286,11 +1776,11 @@ void shutdown() {
     for (auto& m : models) {
         for (auto& set : m->plateSets) set.reset();
         for (auto& texture : m->plateTextures) texture.reset();
-        m->mesh.reset(); m->atlas.reset(); m->vertexBuffer.reset(); m->indexBuffer.reset();
+        m->mesh.reset(); m->pictures.clear(); m->vertexBuffer.reset(); m->indexBuffer.reset();
     }
     markerMesh.reset(); vertexBuffer.reset(); indexBuffer.reset();
     markerProgram.reset(); ringProgram.reset(); modelProgram.reset(); trailProgram.reset(); plateProgram.reset();
-    bakedProgram.reset(); waterProgram.reset();
+    bakedProgram.reset(); waterProgram.reset(); paintedProgram.reset(); sceneryProgram.reset();
 #endif
 }
 

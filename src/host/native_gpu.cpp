@@ -29,6 +29,10 @@
 #include "HdBakedPS.hlsl.spirv.h"
 #include "HdWaterVS.hlsl.spirv.h"
 #include "HdWaterPS.hlsl.spirv.h"
+#include "HdPaintedVS.hlsl.spirv.h"
+#include "HdPaintedPS.hlsl.spirv.h"
+#include "HdSceneryVS.hlsl.spirv.h"
+#include "HdSceneryPS.hlsl.spirv.h"
 #include "HdSpriteVS.hlsl.spirv.h"
 #include "HdSpritePS.hlsl.spirv.h"
 #include "HdPortraitVS.hlsl.spirv.h"
@@ -52,6 +56,10 @@
 #include "HdBakedPS.hlsl.metal.h"
 #include "HdWaterVS.hlsl.metal.h"
 #include "HdWaterPS.hlsl.metal.h"
+#include "HdPaintedVS.hlsl.metal.h"
+#include "HdPaintedPS.hlsl.metal.h"
+#include "HdSceneryVS.hlsl.metal.h"
+#include "HdSceneryPS.hlsl.metal.h"
 #include "HdSpriteVS.hlsl.metal.h"
 #include "HdSpritePS.hlsl.metal.h"
 #include "HdPortraitVS.hlsl.metal.h"
@@ -75,6 +83,10 @@
 #include "HdBakedPS.hlsl.dxil.h"
 #include "HdWaterVS.hlsl.dxil.h"
 #include "HdWaterPS.hlsl.dxil.h"
+#include "HdPaintedVS.hlsl.dxil.h"
+#include "HdPaintedPS.hlsl.dxil.h"
+#include "HdSceneryVS.hlsl.dxil.h"
+#include "HdSceneryPS.hlsl.dxil.h"
 #include "HdSpriteVS.hlsl.dxil.h"
 #include "HdSpritePS.hlsl.dxil.h"
 #include "HdPortraitVS.hlsl.dxil.h"
@@ -89,7 +101,7 @@ template<size_t N> Bytes bytes(const char (&value)[N]) { return {reinterpret_cas
 struct Blobs { std::string_view name; Bytes vertex, pixel; RenderShaderFormat format; };
 
 // Every embedded program, for each shader format this platform builds.
-#define SRW64_NATIVE_PROGRAMS(X) X(HdMap) X(HdBackground) X(HdMarker) X(HdModel) X(HdRing) X(HdTrail) X(HdPlate) X(HdSprite) X(HdPortrait) X(HdBaked) X(HdWater)
+#define SRW64_NATIVE_PROGRAMS(X) X(HdMap) X(HdBackground) X(HdMarker) X(HdModel) X(HdRing) X(HdTrail) X(HdPlate) X(HdSprite) X(HdPortrait) X(HdBaked) X(HdWater) X(HdPainted) X(HdScenery)
 std::vector<Blobs> embedded() {
     std::vector<Blobs> all;
 #define SRW64_SPIRV(name) all.push_back({#name, bytes(name##VSBlobSPIRV), bytes(name##PSBlobSPIRV), RenderShaderFormat::SPIRV});
@@ -335,6 +347,8 @@ Program::Program(const char* name, std::vector<Slot> slot_list)
             sampler.minFilter = sampler.magFilter = slot.filter.linear ? RenderFilter::LINEAR : RenderFilter::NEAREST;
             sampler.mipmapMode = slot.filter.linear ? RenderMipmapMode::LINEAR : RenderMipmapMode::NEAREST;
             if (!slot.filter.mipmaps) sampler.maxLOD = 0;
+            sampler.anisotropyEnabled = slot.filter.slanted;   // Metal's back end has it on for every sampler
+            sampler.maxAnisotropy = slot.filter.slanted ? 8 : 16;
             sampler.addressU = slot.filter.repeat_u ? RenderTextureAddressMode::WRAP : RenderTextureAddressMode::CLAMP;
             sampler.addressV = slot.filter.repeat_v ? RenderTextureAddressMode::WRAP : RenderTextureAddressMode::CLAMP;
             sampler.addressW = RenderTextureAddressMode::CLAMP;
