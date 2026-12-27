@@ -53,7 +53,7 @@ constexpr uint32_t kTagW0 = 0x0053534E;      // G_NOOP, "SSN"
 constexpr uint32_t kTagW1 = 0x534E0000;      // "SN" + 16-bit draw id
 constexpr uint32_t kIdBase = 0x534E0000;     // native draw ids handed to RT64
 constexpr size_t kRing = 1024;
-constexpr size_t kResident = 48;             // textures kept before idle ones are released
+constexpr size_t kResident = 48;             // the GL renderer: pictures kept before idle ones are released
 constexpr auto kIdle = std::chrono::seconds(20);
 constexpr uint32_t kSlots = 0x000FFA70, kSlotSize = 0xC4, kSubBase = 0x3C, kSubSize = 0x30;
 constexpr uint32_t kHandles = 0x00160340, kHandleSize = 20, kHandleCount = 200;  // 8008A11C
@@ -489,7 +489,7 @@ bool is_ready(int index) {
 bool ready(int index) {
     std::lock_guard lock(asset_mutex);
     Asset& asset = *assets[size_t(index)];
-    if (asset.state == Asset::ready) return true;
+    if (asset.state == Asset::ready) { asset.used = Clock::now(); return true; }   // not released before its draw
     if (asset.state == Asset::idle) {
         asset.state = Asset::queued;
         queue.push_back(index);
@@ -515,21 +515,39 @@ uint32_t classify(RT64::State* state, const RT64::DisplayList* dl) {
     return previous_classify ? previous_classify(state, dl) : 0;
 }
 
-// Workload thread. Upload on first use; release textures idle long enough that no
-// recorded work can still read them (gpu::Texture also waits before freeing).
+// Workload thread (gpu::on_idle_check). Idle this long, no recorded work can still read them
+// (gpu::Texture also waits before freeing).
+void release_idle() {
+    std::lock_guard lock(asset_mutex);
+    const auto now = Clock::now();
+    uint64_t held = 0;
+    std::vector<Asset*> idle;
+    const auto release = [](Asset& asset) {
+        asset.set.reset(); asset.texture.reset(); ++released;
+        // A released text or frame is drawn again from its source when needed.
+        asset.state = Asset::idle;
+    };
+    for (auto& asset : assets) {
+        if (asset->preload || !asset->set) continue;
+        const bool stale = now - asset->used > gpu::kIdle;
+        if (asset->texture->bytes() >= gpu::kLargePicture) { if (stale) release(*asset); continue; }
+        held += asset->texture->bytes();
+        if (stale) idle.push_back(asset.get());
+    }
+    if (held <= gpu::kSmallPictures) return;
+    std::sort(idle.begin(), idle.end(), [](const Asset* a, const Asset* b) { return a->used < b->used; });
+    for (auto* asset : idle) {
+        held -= asset->texture->bytes();
+        release(*asset);
+        if (held <= gpu::kSmallPictures) break;
+    }
+}
+
+// Workload thread: upload on first use.
 plume::RenderDescriptorSet* texture_for(Asset& asset, plume::RenderCommandList* list) {
     const auto now = Clock::now();
     if (!asset.set) {
         if (asset.state != Asset::ready || asset.levels.empty()) return nullptr;
-        size_t resident = 0;
-        for (auto& other : assets) resident += !other->preload && other->set != nullptr;
-        if (resident >= kResident)
-            for (auto& other : assets)
-                if (!other->preload && other->set && now - other->used > kIdle) {
-                    other->set.reset(); other->texture.reset(); ++released;
-                    // A released text or frame is drawn again from its source when needed.
-                    other->state = Asset::idle;
-                }
         asset.texture = std::make_unique<gpu::Texture>(asset.width, asset.height, plume::RenderFormat::R8G8B8A8_UNORM,
                                                        std::move(asset.levels));
         asset.levels.clear();
@@ -989,6 +1007,7 @@ void gpu_init() {
     program = std::make_unique<gpu::Program>("HdSprite", std::vector<gpu::Slot>{{gpu::Slot::texture},
         {gpu::Slot::sampler, {.linear = true, .mipmaps = true}},
         {gpu::Slot::sampler, {.linear = true, .mipmaps = true, .repeat_u = true}}});
+    gpu::on_idle_check(release_idle);
 }
 #endif
 

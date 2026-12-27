@@ -42,7 +42,7 @@ constexpr uint32_t kIdBase = 0x50540000;     // native draw ids handed to RT64
 constexpr size_t kRing = 1024;
 constexpr int kTiles = 9;                    // 3x3 LoadTile blocks of 32x32
 constexpr int32_t kSpan = 96 * 4;            // drawn area in 10.2 screen coordinates
-constexpr size_t kResident = 64;             // textures kept before idle ones are released
+constexpr size_t kResident = 64;             // the GL renderer: pictures kept before idle ones are released
 constexpr auto kIdle = std::chrono::seconds(20);
 
 struct Asset {
@@ -206,18 +206,33 @@ uint32_t classify(RT64::State* state, const RT64::DisplayList* dl) {
     return previous_classify ? previous_classify(state, dl) : 0;
 }
 
-// Workload thread. Upload on first use; release textures idle long enough that no
-// recorded work can still read them (gpu::Texture also waits before freeing).
+// Workload thread (gpu::on_idle_check). Idle this long, no recorded work can still read them
+// (gpu::Texture also waits before freeing).
+void release_idle() {
+    std::lock_guard lock(asset_mutex);
+    const auto now = Clock::now();
+    uint64_t total = 0;
+    std::vector<Asset*> idle;
+    for (auto& asset : assets) {
+        if (!asset.set) continue;
+        total += asset.texture->bytes();
+        if (now - asset.used > gpu::kIdle) idle.push_back(&asset);
+    }
+    if (total <= gpu::kSmallPictures) return;
+    std::sort(idle.begin(), idle.end(), [](const Asset* a, const Asset* b) { return a->used < b->used; });
+    for (auto* asset : idle) {
+        total -= asset->texture->bytes();
+        asset->set.reset(); asset->texture.reset(); ++released;
+        if (total <= gpu::kSmallPictures) break;
+    }
+}
+
+// Workload thread: upload on first use.
 plume::RenderDescriptorSet* texture_for(Asset& asset, plume::RenderCommandList* list) {
     std::lock_guard lock(asset_mutex);
     const auto now = Clock::now();
     if (!asset.set) {
         if (asset.levels.empty()) return nullptr;
-        size_t resident = 0;
-        for (auto& other : assets) resident += other.set != nullptr;
-        if (resident >= kResident)
-            for (auto& other : assets)
-                if (other.set && now - other.used > kIdle) { other.set.reset(); other.texture.reset(); ++released; }
         asset.texture = std::make_unique<gpu::Texture>(uint32_t(asset.size), uint32_t(asset.size), plume::RenderFormat::R8G8B8A8_UNORM,
                                                        std::move(asset.levels));
         asset.levels.clear();
@@ -425,6 +440,7 @@ void gpu_init() {
 #ifndef SRW64_GL_ONLY
     // A linear, mipmapped, clamped sampler after the portrait.
     program = std::make_unique<gpu::Program>("HdPortrait", 1, std::vector<gpu::Sampler>{{.linear = true, .mipmaps = true}});
+    gpu::on_idle_check(release_idle);
 #endif
 }
 
@@ -500,6 +516,7 @@ void rewrite(uint8_t* rdram, const PortraitDraw& draw) {
         else
 #endif
         if (!asset.set && asset.levels.empty()) decode(asset);
+        asset.used = Clock::now();   // not released before its draw
     }
     Draw record;
     record.asset = found.second.first;

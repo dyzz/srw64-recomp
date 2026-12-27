@@ -164,6 +164,7 @@ uint32_t dpc_clock{}, dpc_buffer_busy{}, dpc_pipe_busy{}, dpc_tmem{};
 #ifndef SRW64_GL_ONLY
 plume::RenderDevice* capture_device;
 #endif
+struct { std::atomic<uint64_t> used{}, cached{}, limit{}; } replacement_pool;   // RT64's, as of the last display list
 int graphics_api = -1;  // RT64's chosen API (RT64::UserConfiguration::GraphicsAPI), for srw64_graphics_info
 std::filesystem::path capture_directory;
 std::vector<std::string> gpu_names;  // gpu_report's adapters, for the failure message
@@ -926,6 +927,11 @@ public:
         timing.last = t0;
 #endif
         apply_images();
+        {
+            uint64_t used, cached, limit;
+            app->textureCache->getReplacementPoolStats(used, cached, limit);
+            replacement_pool.used = used; replacement_pool.cached = cached; replacement_pool.limit = limit;
+        }
 #ifdef __ANDROID__
         trim_for_background();
         const auto t1 = Timing::clock::now();
@@ -2346,6 +2352,11 @@ nlohmann::json srw64_graphics_info() {
         info["driver_version"] = d.driverVersion;
         info["video_memory_mb"] = d.dedicatedVideoMemory >> 20;
     }
+    // What the pictures hold: the host's HD layers, and RT64's replacement cache.
+    const auto held = srw64::gpu::held();
+    info["held_mb"] = {{"layer_textures", held.textures >> 20}, {"layer_buffers", held.buffers >> 20},
+                       {"replacements_used", replacement_pool.used.load() >> 20}, {"replacements_cached", replacement_pool.cached.load() >> 20},
+                       {"replacements_limit", replacement_pool.limit.load() >> 20}};
     return info;
 #endif
 }

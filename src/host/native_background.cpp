@@ -18,6 +18,7 @@
 #include <algorithm>
 #include <array>
 #include <atomic>
+#include <chrono>
 #include <cmath>
 #include <cstring>
 #include <fstream>
@@ -54,6 +55,7 @@ struct Asset {
     std::vector<std::pair<int, int>> sizes;
     std::unique_ptr<gpu::Texture> texture;
     std::unique_ptr<plume::RenderDescriptorSet> textures;
+    std::chrono::steady_clock::time_point used{};
     // The GL renderer's (gl_quads): the picture as it uploads it, compressed or RGBA8.
     std::shared_ptr<const std::vector<uint8_t>> gl_pixels;
     uint32_t gl_format = 0, gl_levels = 1;
@@ -273,8 +275,21 @@ uint32_t classify(RT64::State* state, const RT64::DisplayList* dl) {
     return previous_classify ? previous_classify(state, dl) : 0;
 }
 
-// Workload thread: upload on first use. There are only sixteen pictures and one shows
-// at a time, so textures stay resident once made.
+// Workload thread (gpu::on_idle_check). One picture shows at a time, but a battle's sky holds
+// 25 MB and there are over a hundred: only the last two stay once idle, so that going back and
+// forth between two pages decodes nothing. The small originals from the ROM stay.
+void release_idle() {
+    std::lock_guard lock(asset_mutex);
+    const auto now = std::chrono::steady_clock::now();
+    std::vector<Asset*> large;
+    for (auto& asset : assets)
+        if (asset.textures && asset.texture->bytes() >= gpu::kLargePicture) large.push_back(&asset);
+    std::sort(large.begin(), large.end(), [](const Asset* a, const Asset* b) { return a->used > b->used; });
+    for (size_t i = 2; i < large.size(); ++i)
+        if (now - large[i]->used > gpu::kIdle) { large[i]->textures.reset(); large[i]->texture.reset(); }
+}
+
+// Workload thread: upload on first use.
 plume::RenderDescriptorSet* textures_for(Asset& asset, plume::RenderCommandList* list) {
     std::lock_guard lock(asset_mutex);
     if (asset.textures) return asset.textures.get();
@@ -458,6 +473,7 @@ void gpu_init() {
 #ifndef SRW64_GL_ONLY
     // One linear, mipmapped, clamped sampler after the picture.
     program = std::make_unique<gpu::Program>("HdBackground", 1, std::vector<gpu::Sampler>{{.linear = true, .mipmaps = true}});
+    gpu::on_idle_check(release_idle);
 #endif
 }
 
@@ -622,6 +638,7 @@ bool rewrite(uint8_t* rdram, const BackgroundDraw& draw) {
             else
 #endif
             if (!asset.textures && asset.levels.empty()) decode(asset);
+            asset.used = std::chrono::steady_clock::now();
         }
     }
     {

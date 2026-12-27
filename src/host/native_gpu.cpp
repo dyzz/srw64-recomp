@@ -2,6 +2,7 @@
 #include "native_gpu.hpp"
 #include "plume_render_interface_builders.h"
 #include <algorithm>
+#include <atomic>
 #include <chrono>
 #include <cstring>
 #include <deque>
@@ -142,6 +143,7 @@ struct Context {
     std::mutex mutex;
 };
 std::unique_ptr<Context> context;
+std::atomic<uint64_t> held_textures{}, held_buffers{};
 using Retired = std::deque<std::pair<std::chrono::steady_clock::time_point, std::shared_ptr<void>>>;
 
 // Moves the expired objects out; the caller drops them after unlocking, because dropping
@@ -203,6 +205,22 @@ uint32_t push_data(const void* data, size_t bytes) {
     return index;
 }
 
+namespace {
+std::vector<void (*)()> idle_checks;
+void check_idle() {
+    static auto next = std::chrono::steady_clock::time_point{};
+    const auto now = std::chrono::steady_clock::now();
+    if (now < next) return;
+    next = now + std::chrono::seconds(2);
+    for (const auto release : idle_checks) release();
+}
+}
+void on_idle_check(void (*release)()) {
+    if (std::find(idle_checks.begin(), idle_checks.end(), release) == idle_checks.end()) idle_checks.push_back(release);
+}
+
+Held held() { return {held_textures.load(), held_buffers.load()}; }
+
 void flush_retired() {
     if (!context) return;
     // As shutdown(): dropping one can retire more, so in rounds, each dropped after unlocking.
@@ -233,7 +251,9 @@ Texture::Texture(uint32_t width, uint32_t height, RenderFormat format, std::vect
 
 Texture::~Texture() {
     // A texture dropped while a recorded draw may still read it waits for that work.
-    if (texture) retire(std::shared_ptr<RenderTexture>(texture.release()));
+    if (!texture) return;
+    held_textures -= bytes_;
+    retire(std::shared_ptr<RenderTexture>(texture.release()));
 }
 
 bool Texture::upload(RenderCommandList* list) {
@@ -266,6 +286,8 @@ bool Texture::upload(RenderCommandList* list) {
     staging->unmap();
     texture = require(context->device->createTexture(RenderTextureDesc::Texture2D(width_, height_, uint32_t(levels.size()), format)),
                       "HD layer texture allocation failed");
+    for (const auto& level : levels) bytes_ += level.size();
+    held_textures += bytes_;
     list->barriers(RenderBarrierStage::COPY, RenderTextureBarrier(texture.get(), RenderTextureLayout::COPY_DEST));
     for (size_t i = 0; i < levels.size(); ++i) {
         const auto& level = layout[i];
@@ -287,10 +309,13 @@ Buffer::Buffer(const std::vector<uint8_t>& bytes) : size_(bytes.size()) {
     if (!destination) throw std::runtime_error("Cannot map an HD layer buffer");
     std::memcpy(destination, bytes.data(), bytes.size());
     buffer->unmap();
+    held_buffers += size_;
 }
 
 Buffer::~Buffer() {
-    if (buffer) retire(std::shared_ptr<RenderBuffer>(buffer.release()));
+    if (!buffer) return;
+    held_buffers -= size_;
+    retire(std::shared_ptr<RenderBuffer>(buffer.release()));
 }
 
 std::vector<std::vector<uint8_t>> rgba_mips(std::vector<uint8_t> level0, uint32_t width, uint32_t height) {
@@ -403,6 +428,7 @@ std::unique_ptr<RenderDescriptorSet> Program::bind_textures(std::span<Texture* c
 bool Program::begin(RenderCommandList* list, RenderFramebuffer* framebuffer, const RT64::NativeMeshDraw& call,
                     const State& state, RenderDescriptorSet* textures, uint32_t data, uint32_t flags) const {
     if (!context || call.colorFormat == RenderFormat::UNKNOWN) return false;
+    check_idle();
     const Key key{call.colorFormat, call.depthFormat, call.sampleCount, state};
     auto found = pipelines.find(key);
     if (found == pipelines.end()) {

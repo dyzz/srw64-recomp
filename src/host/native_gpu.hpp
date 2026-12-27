@@ -12,6 +12,7 @@
 #else
 #include "plume_render_interface.h"
 #include "rhi/rt64_render_hooks.h"
+#include <chrono>
 #include <cstdint>
 #include <map>
 #include <memory>
@@ -69,6 +70,18 @@ std::vector<std::vector<uint8_t>> rgba_mips(std::vector<uint8_t> level0, uint32_
 void retire(std::shared_ptr<void> object);
 // With the GPU idle (graphics.cpp's background trim): what was retired goes now.
 void flush_retired();
+// Render thread, every two seconds while anything native draws and before that draw is
+// recorded: what a layer has not used for a while goes, whichever layer is drawing now.
+// `release` takes the layer's own locks.
+void on_idle_check(void (*release)());
+// Pictures not drawn for this long may go. A large one (a battle's sky, a whole HD page) goes
+// then; small ones only beyond the budget, the longest unused first, since each is decoded
+// again when it returns.
+inline constexpr auto kIdle = std::chrono::seconds(20);
+inline constexpr uint64_t kLargePicture = 8u << 20, kSmallPictures = 64u << 20;
+// Bytes the layers' Textures and Buffers hold, for the debug status.
+struct Held { uint64_t textures = 0, buffers = 0; };
+Held held();
 
 // A texture in shader-read layout, filled on first use from CPU levels.
 class Texture {
@@ -80,6 +93,7 @@ public:
     // Records the upload the first time; false without a device.
     bool upload(plume::RenderCommandList* list);
     plume::RenderTexture* get() const { return texture.get(); }
+    uint64_t bytes() const { return bytes_; }   // on the GPU, mips included
     uint32_t width() const { return width_; }
     uint32_t height() const { return height_; }
     // The top level's pixels while not uploaded (the GL renderer never uploads: native_quads.hpp).
@@ -88,6 +102,7 @@ private:
     uint32_t width_, height_;
     plume::RenderFormat format;
     std::vector<std::vector<uint8_t>> levels;
+    uint64_t bytes_ = 0;
     std::unique_ptr<plume::RenderTexture> texture;
 };
 

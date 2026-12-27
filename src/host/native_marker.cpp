@@ -736,7 +736,6 @@ bool render_model(plume::RenderCommandList *list, plume::RenderFramebuffer *fram
     if (call.id & 1) { ++m.suppressed; return true; }
     if (!call.workload) throw std::runtime_error("Native model missing immutable draw context");
     if (m.lazy) {
-        drop_scenery();
         if (!m.resident) return true;   // dropped with the draw still queued
     }
     hlslpp::float4x4 mvp; uint32_t worldIndex{};
@@ -1697,6 +1696,7 @@ void gpu_init() {
         indexBuffer = std::make_unique<gpu::Buffer>(indices);
         markerMesh = markerProgram->bind({vertexBuffer.get(), indexBuffer.get()});
     }
+    if (!scenery.empty()) gpu::on_idle_check(drop_scenery);
     if (!scenery.empty())
         sceneryProgram = std::make_unique<gpu::Program>("HdScenery", std::vector<gpu::Slot>{{gpu::Slot::buffer}, {gpu::Slot::buffer},
             {gpu::Slot::texture}, {gpu::Slot::texture},
