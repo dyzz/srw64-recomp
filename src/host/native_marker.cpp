@@ -53,8 +53,8 @@ using json = nlohmann::json;
 std::vector<uint8_t> reference, vertices, indices;
 std::filesystem::path output;
 #ifndef SRW64_GL_ONLY
-// src/host/shaders/Hd{Marker,Ring,Model,Trail,Plate}{VS,PS}.hlsl (NativeMarker.hlsli).
-std::unique_ptr<gpu::Program> markerProgram, ringProgram, modelProgram, trailProgram, plateProgram, bakedProgram, waterProgram, paintedProgram, sceneryProgram;
+// src/host/shaders/Hd{Marker,Ring,Model,Shadow,Trail,Plate}{VS,PS}.hlsl (NativeMarker.hlsli).
+std::unique_ptr<gpu::Program> markerProgram, ringProgram, modelProgram, shadowProgram, trailProgram, plateProgram, bakedProgram, waterProgram, paintedProgram, sceneryProgram;
 std::unique_ptr<gpu::Buffer> vertexBuffer, indexBuffer;
 std::unique_ptr<plume::RenderDescriptorSet> markerMesh;
 #endif
@@ -88,6 +88,7 @@ std::ofstream draws;
 // Each one is recognised like 5600: segment 4 points at a byte-identical copy of
 // the original resource and the triangle command sits at a known offset in it.
 constexpr uint32_t kModelIdBase = 0x534D0000;  // 'SM'; low bit set = suppressed original triangles
+constexpr uint32_t kOverGround = 0x8000;      // in a model's id: it sails over an Earth map and throws a shadow
 constexpr size_t kModelStride = 28;           // float3 position, float3 normal, uchar4 colour
 // Battle backgrounds (docs/design/battle-background-hd.md §7): 'baked' meshes add a
 // float2 uv and draw their lighting from an atlas; 'painted' ones a sheet of tileable
@@ -149,6 +150,14 @@ struct Model {
 #endif
     std::atomic<uint64_t> classified{}, original{};
     uint64_t rendered{}, suppressed{};
+    // The blurred footprint a sailing ship throws on the map (none in packs before 2026-12-27).
+    std::shared_ptr<Picture> shadow;
+    std::array<float, 4> shadowRect{};   // x0, z0, x1, z1 of the picture, in the model's units
+    float shadowHeight = 0;              // the hull's mean height over its origin
+    uint64_t shadows{};
+#ifndef SRW64_GL_ONLY
+    std::unique_ptr<plume::RenderDescriptorSet> shadowSet;
+#endif
     // Name plate (type-5 billboard, 200 x 30 units above the origin), redrawn per locale.
     std::vector<uint32_t> plateCommands;
     uint32_t plateDraw = 0;
@@ -367,6 +376,34 @@ std::array<float, 3> eye_of(const float *mvp) {
     return {float(det(3, 1, 2) / d), float(det(0, 3, 2) / d), float(det(0, 1, 3) / d)};
 }
 
+// The sailing ship is the game's object 14 (800FFA70, 196 bytes each: +1 in use, +8 its height).
+// 801C37B8 puts it 5 units over the Earth's maps, which lie at 0, and at -60 in space.
+constexpr uint32_t kShipObject = 0x800FFA70 + 14 * 196;
+constexpr float kShipHeight = 5;
+
+bool ship_over_ground(const uint8_t *rdram) {
+    float height;
+    std::memcpy(&height, rdram + ((kShipObject + 8) & 0x7FFFFF), 4);
+    return rdram[((kShipObject + 1) & 0x7FFFFF) ^ 3] && height == kShipHeight;
+}
+
+// Where the shadow's quad goes, from the rows of the model's normal transform (its axes as the
+// viewer sees them, 1 / its scale long): HdShadowVS's data. False while the ship has no size.
+struct ShadowQuad { float rect[4], shift[2], ground, pull, colour[4]; };
+
+bool shadow_quad(const Model& m, const float *x, const float *y, const float *z, ShadowQuad& quad) {
+    constexpr float kSlant = 2;   // a lower light than the hull's: the ship reads as flying
+    constexpr float key[3] = {-.5f, .8f, .7f};   // HdModelPS
+    const auto towards = [&](const float *axis) { return axis[0] * key[0] + axis[1] * key[1] + axis[2] * key[2]; };
+    const float inverse = std::sqrt(y[0] * y[0] + y[1] * y[1] + y[2] * y[2]);
+    const float up = towards(y);
+    if (!std::isfinite(inverse) || inverse <= 0 || inverse > 100 || !(up > .1f * inverse)) return false;
+    const float ground = -kShipHeight * inverse, fall = kSlant * std::max(m.shadowHeight - ground, 0.f) / up;
+    quad = {{m.shadowRect[0], m.shadowRect[1], m.shadowRect[2], m.shadowRect[3]},
+            {-towards(x) * fall, -towards(z) * fall}, ground, 2e-4f, {.02f, .03f, .07f, .42f}};
+    return true;
+}
+
 float water_seconds() {
     static const auto start = std::chrono::steady_clock::now();
     return std::chrono::duration<float>(std::chrono::steady_clock::now() - start).count();
@@ -563,7 +600,8 @@ uint32_t classify_models(const uint8_t *rdram, uint32_t base, uintptr_t offset) 
         }
         ++m.classified;
         if (m.shading == Shading::water && m.alpha < 1) read_backdrop_fade(rdram);
-        return kModelIdBase | uint32_t(i) << 1 | (offset == m.draw_command ? 0 : 1);
+        const bool ground = offset == m.draw_command && m.shadow && ship_over_ground(rdram);
+        return kModelIdBase | (ground ? kOverGround : 0) | uint32_t(i) << 1 | (offset == m.draw_command ? 0 : 1);
     }
     return 0;
 }
@@ -729,8 +767,20 @@ void upload_picture(Model::Picture& picture) {
     picture.pixels = {};
 }
 
+// Before the ship: over the map drawn already, under the trail and the marker that follow.
+void render_shadow(plume::RenderCommandList *list, plume::RenderFramebuffer *framebuffer, const RT64::NativeMeshDraw& call,
+                   Model& m, const Uniforms& u) {
+    ShadowQuad quad;
+    if (!shadowProgram || !shadow_quad(m, u.normalView, u.normalView + 4, u.normalView + 8, quad)) return;
+    if (!m.shadowSet) {
+        if (!m.shadow->texture || !m.shadow->texture->upload(list)) return;
+        m.shadowSet = shadowProgram->bind({m.shadow->texture.get()});
+    }
+    if (draw(list, framebuffer, call, *shadowProgram, overlay_state(call), m.shadowSet.get(), u, 4, &quad, sizeof(quad))) ++m.shadows;
+}
+
 bool render_model(plume::RenderCommandList *list, plume::RenderFramebuffer *framebuffer, const RT64::NativeMeshDraw& call) {
-    const size_t index = (call.id & 0xFFFF) >> 1;
+    const size_t index = (call.id & (kOverGround - 1)) >> 1;
     if (index >= models.size()) return false;
     Model& m = *models[index];
     if (call.id & 1) { ++m.suppressed; return true; }
@@ -785,6 +835,7 @@ bool render_model(plume::RenderCommandList *list, plume::RenderFramebuffer *fram
         if (state.depth_write && !call.depthWrite) list->clearDepth();
     } else {
         if (!modelProgram || !m.mesh) throw std::runtime_error("Native model missing immutable draw context");
+        if (call.id & kOverGround) render_shadow(list, framebuffer, call, m, u);
         if (!draw(list, framebuffer, call, *modelProgram, mesh_state(call), m.mesh.get(), u, count)) return false;
     }
     ++m.rendered;
@@ -883,7 +934,7 @@ bool render(plume::RenderCommandList *list, plume::RenderFramebuffer *framebuffe
 #endif  // RT64's draws
 
 #ifdef SRW64_GL_RENDERER
-// The same draws on the GL renderer (src/gl: the Switch, and Windows' fallback): the Hd{Marker,Ring,Model,Trail,
+// The same draws on the GL renderer (src/gl: the Switch, and Windows' fallback): the Hd{Marker,Ring,Model,Shadow,Trail,
 // Plate,Baked,Water,Painted,Scenery} shaders in GLSL. The interpreter hands a model's place over as a native
 // command (n64gl::Command, from classify_gl) with the game's transform to the picture's clip
 // space and its model-view; draw_gl paints it there with the game's depth test.
@@ -903,14 +954,23 @@ constexpr const char *kGlMeshVS =
 constexpr const char *kGlVaryings =
     "varying vec3 v_normal;\nvarying vec4 v_color;\nvarying vec2 v_uv;\nvarying vec3 v_model;\n";
 constexpr const char *kGlModelPS =   // HdModelPS
+    "uniform mat3 u_normal;\n"
     "void main() {\n  vec3 base = v_color.rgb;\n"
     "  if (v_color.a < 0.5) { gl_FragColor = vec4(clamp(base * 1.3 + 0.08, 0.0, 1.0), 1.0); return; }\n"
     "  vec3 n = normalize(v_normal), view = vec3(0.0, 0.0, 1.0);\n"
     "  vec3 key = normalize(vec3(-0.5, 0.8, 0.7)), fill = normalize(vec3(0.7, -0.1, 0.5));\n"
-    "  float diffuse = max(dot(n, key), 0.0);\n  float spec = pow(max(dot(n, normalize(key + view)), 0.0), 36.0);\n"
-    "  float rim = pow(1.0 - abs(dot(n, view)), 3.0);\n"
-    "  vec3 c = base * (0.36 + 0.64 * diffuse + 0.15 * max(dot(n, fill), 0.0)) + spec * 0.2 + base * rim * 0.1;\n"
+    "  float sky = 0.5 + 0.5 * dot(n, normalize(u_normal * vec3(0.0, 1.0, 0.0)));\n"
+    "  vec3 ambient = mix(vec3(0.27, 0.26, 0.26), vec3(0.35, 0.39, 0.45), sky);\n"
+    "  vec3 diffuse = max(dot(n, key), 0.0) * vec3(0.67, 0.65, 0.62);\n"
+    "  float bounce = 0.13 * max(dot(n, fill), 0.0);\n"
+    "  float spec = pow(max(dot(n, normalize(key + view)), 0.0), 14.0) * 0.09;\n"
+    "  vec3 rim = pow(1.0 - min(abs(dot(n, view)), 1.0), 3.0) * sky * vec3(0.13, 0.17, 0.23);\n"
+    "  vec3 c = base * (ambient + diffuse + bounce) + spec + rim * (0.35 + 0.65 * base);\n"
+    "  c = min(c, vec3(0.75)) + 0.25 * (1.0 - exp(-max(c - 0.75, 0.0) / 0.25));\n"
     "  gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);\n}\n";
+constexpr const char *kGlShadowPS =   // HdShadowPS
+    "uniform sampler2D u_texture;\nuniform vec4 u_shadow;\n"
+    "void main() { gl_FragColor = vec4(u_shadow.rgb, u_shadow.a * texture2D(u_texture, v_uv).r); }\n";
 constexpr const char *kGlMarkerPS =   // HdMarkerPS
     "void main() {\n  vec3 n = normalize(v_normal), view = vec3(0.0, 0.0, 1.0);\n"
     "  vec3 key = normalize(vec3(-0.55, 0.8, 1.0)), fill = normalize(vec3(0.75, 0.1, 0.5));\n"
@@ -1099,8 +1159,8 @@ constexpr const char *kGlWaterPS =   // HdWaterPS
     "  gl_FragColor = vec4(clamp(c, 0.0, 1.0) * u_tone + u_fade, mix(u_water.y, 0.93, clamp((range - 260.0) / 500.0, 0.0, 1.0)));\n"
     "}\n";
 
-enum GlKind { gl_model, gl_marker, gl_ring, gl_trail, gl_plate, gl_baked, gl_water, gl_painted, gl_scenery, gl_kinds };
-struct GlProgram { GLuint id = 0; GLint mvp = -1, normal = -1, pull = -1, beacon = -1, halo = -1, water = -1, eye = -1, texture = -1, mirror = -1, extra = -1, tone = -1, scale = -1, haze = -1, reach = -1, glass = -1, deep = -1, clear = -1, low = -1, fade = -1; };
+enum GlKind { gl_model, gl_shadow, gl_marker, gl_ring, gl_trail, gl_plate, gl_baked, gl_water, gl_painted, gl_scenery, gl_kinds };
+struct GlProgram { GLuint id = 0; GLint mvp = -1, normal = -1, pull = -1, beacon = -1, halo = -1, water = -1, eye = -1, texture = -1, mirror = -1, extra = -1, tone = -1, scale = -1, haze = -1, reach = -1, glass = -1, deep = -1, clear = -1, low = -1, fade = -1, shadow = -1; };
 std::array<GlProgram, gl_kinds> glPrograms;
 GLuint glMarkerVertices = 0, glMarkerIndices = 0;
 std::atomic<uint64_t> glRendered{};
@@ -1108,7 +1168,7 @@ std::atomic<uint64_t> glRendered{};
 const GlProgram *gl_program(GlKind kind) {
     GlProgram& p = glPrograms[kind];
     if (p.id) return &p;
-    static const char *const sources[gl_kinds] = {kGlModelPS, kGlMarkerPS, kGlRingPS, kGlTrailPS, kGlPlatePS, kGlBakedPS, kGlWaterPS, kGlPaintedPS, kGlSceneryPS};
+    static const char *const sources[gl_kinds] = {kGlModelPS, kGlShadowPS, kGlMarkerPS, kGlRingPS, kGlTrailPS, kGlPlatePS, kGlBakedPS, kGlWaterPS, kGlPaintedPS, kGlSceneryPS};
     std::string error;
     p.id = n64gl::link_program(std::string(kGlPreamble) + (kind == gl_scenery ? kGlSceneryVS : kGlMeshVS), std::string(kGlPreamble) + kGlVaryings + sources[kind],
                                {{0, "a_position"}, {1, "a_normal"}, {2, "a_color"}, {3, "a_uv"}}, error);
@@ -1125,6 +1185,7 @@ const GlProgram *gl_program(GlKind kind) {
     p.scale = glGetUniformLocation(p.id, "u_scale"); p.haze = glGetUniformLocation(p.id, "u_haze");
     p.reach = glGetUniformLocation(p.id, "u_reach"); p.glass = glGetUniformLocation(p.id, "u_glass");
     p.deep = glGetUniformLocation(p.id, "u_deep"); p.clear = glGetUniformLocation(p.id, "u_clear"); p.low = glGetUniformLocation(p.id, "u_low"); p.fade = glGetUniformLocation(p.id, "u_fade");
+    p.shadow = glGetUniformLocation(p.id, "u_shadow");
     return &p;
 }
 
@@ -1276,8 +1337,28 @@ void gl_draw_strip(const std::vector<float>& position, const std::vector<float>&
     glDisableVertexAttribArray(3);
 }
 
+// render_shadow's.
+void gl_shadow_draw(const n64gl::Command& command, Model& m) {
+    float normal[9];
+    gl_normal(command.modelview, normal);
+    ShadowQuad quad;
+    if (!shadow_quad(m, normal, normal + 3, normal + 6, quad)) return;
+    if (!m.shadow->gl) m.shadow->gl = m.shadow->prepared.data ? gl_compressed(m.shadow->prepared) : gl_picture(m.shadow->pixels, m.shadow->width, m.shadow->height);
+    const GlProgram *p = gl_begin(gl_shadow, command);
+    if (!p) return;
+    glUniform1f(p->pull, quad.pull);
+    glUniform4fv(p->shadow, 1, quad.colour);
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, m.shadow->gl);
+    gl_mesh_state(command, true, false);
+    const float x0 = quad.rect[0] + quad.shift[0], z0 = quad.rect[1] + quad.shift[1];
+    const float x1 = quad.rect[2] + quad.shift[0], z1 = quad.rect[3] + quad.shift[1];
+    gl_draw_strip({x0, quad.ground, z0, x1, quad.ground, z0, x0, quad.ground, z1, x1, quad.ground, z1}, {0, 0, 1, 0, 0, 1, 1, 1});
+    ++m.shadows;
+}
+
 bool gl_model_draw(const n64gl::Command& command) {
-    const size_t index = (command.native_id & 0xFFFF) >> 1;
+    const size_t index = (command.native_id & (kOverGround - 1)) >> 1;
     if (index >= models.size()) return false;
     Model& m = *models[index];
     if (m.lazy) drop_scenery();
@@ -1307,6 +1388,7 @@ bool gl_model_draw(const n64gl::Command& command) {
     }
     const GlKind kind = m.shading == Shading::baked ? gl_baked : m.shading == Shading::painted ? gl_painted
                       : m.shading == Shading::water ? gl_water : m.shading == Shading::scenery ? gl_scenery : gl_model;
+    if (command.native_id & kOverGround) gl_shadow_draw(command, m);
     const GlProgram *p = gl_begin(kind, command);
     if (!p) return true;
     if (p->eye >= 0) {
@@ -1521,6 +1603,16 @@ void load_models(const std::filesystem::path& pack) {
         m->draw_command = m->commands.front();
         std::sort(m->commands.begin(), m->commands.end());
         if (entry.contains("plate") && !entry.at("plate").is_null()) load_plate(*m, pack, entry.at("plate"));
+        if (entry.contains("shadow")) {
+            const auto& shadow = entry.at("shadow");
+            m->shadowRect = shadow.at("rect").get<std::array<float, 4>>();
+            m->shadowHeight = shadow.at("height");
+            try {
+                m->shadow = read_picture(pack / shadow.at("picture").get<std::string>());
+            } catch (const std::exception& error) {   // the ship sails without it
+                hd_texture::left_out(error.what());
+            }
+        }
         if (m->draw_command != m->commands.front() || m->commands.back() + 8 > m->referenceBytes)
             throw std::runtime_error("Invalid native model command offsets");
         models.push_back(std::move(m));
@@ -1729,6 +1821,11 @@ void gpu_init() {
         if (!modelProgram)
             modelProgram = std::make_unique<gpu::Program>("HdModel", std::vector<gpu::Slot>{{gpu::Slot::buffer}, {gpu::Slot::buffer}});
         m->mesh = modelProgram->bind({m->vertexBuffer.get(), m->indexBuffer.get()});
+        if (!m->shadow) continue;
+        if (!shadowProgram)
+            shadowProgram = std::make_unique<gpu::Program>("HdShadow", std::vector<gpu::Slot>{{gpu::Slot::texture},
+                {gpu::Slot::sampler, {.linear = true, .mipmaps = true}}});
+        upload_picture(*m->shadow);
     }
     if (trail.enabled) trailProgram = std::make_unique<gpu::Program>("HdTrail", std::vector<gpu::Slot>{});
     // Plate textures with mipmaps: the board shrinks to a few hundred pixels on screen.
@@ -1760,7 +1857,7 @@ void shutdown() {
         for (auto& m : models) {
             if (m->lazy && !m->classified && !m->original && !m->broken) continue;
             list.push_back({{"resource",m->resource},{"name",m->name},{"classified_commands",m->classified.load()},
-                {"native_draws",m->rendered},{"suppressed_commands",m->suppressed},{"original_draws",m->original.load()},
+                {"native_draws",m->rendered},{"shadow_draws",m->shadows},{"suppressed_commands",m->suppressed},{"original_draws",m->original.load()},
                 {"plate_classified",m->plateClassified.load()},{"plate_draws",m->plateRendered},{"plate_suppressed",m->plateSuppressed},
                 {"vertices",m->vertices.size()/m->stride},{"triangles",m->indices.size()/12}});
         }
@@ -1776,10 +1873,11 @@ void shutdown() {
     for (auto& m : models) {
         for (auto& set : m->plateSets) set.reset();
         for (auto& texture : m->plateTextures) texture.reset();
+        m->shadowSet.reset(); m->shadow.reset();
         m->mesh.reset(); m->pictures.clear(); m->vertexBuffer.reset(); m->indexBuffer.reset();
     }
     markerMesh.reset(); vertexBuffer.reset(); indexBuffer.reset();
-    markerProgram.reset(); ringProgram.reset(); modelProgram.reset(); trailProgram.reset(); plateProgram.reset();
+    markerProgram.reset(); ringProgram.reset(); modelProgram.reset(); shadowProgram.reset(); trailProgram.reset(); plateProgram.reset();
     bakedProgram.reset(); waterProgram.reset(); paintedProgram.reset(); sceneryProgram.reset();
 #endif
 }

@@ -120,6 +120,53 @@ class NativeModelPackTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'asset drift'):
                     models.validate(folder / 'pack')
 
+    def test_ship_packs_the_shadow_it_throws(self):
+        from PIL import Image
+        # A deck of 20 x 40 units at height 2, its bow half as wide.
+        mesh = {'positions': [[-10, 2, -20], [10, 2, -20], [5, 2, 20], [-5, 2, 20]], 'normals': [[0, 1, 0]] * 4,
+                'colors': [[255, 255, 255, 255]] * 4, 'faces': [[0, 3, 2], [0, 2, 1]]}
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(models, 'BOARDS', {}):
+            folder = Path(folder)
+            (folder / 'mesh.json').write_text(json.dumps(mesh))
+            argama = next(m for m in models.MODELS if m['resource_id'] == 5585)
+            with mock.patch.object(models, 'MODELS', [{**argama, 'mesh': folder / 'mesh.json'}]):
+                models.build(folder / 'pack')
+                manifest = folder / 'pack/manifest.json'
+                shadow = json.loads(manifest.read_text())['models'][0]['shadow']
+                margin = 3 * models.SHADOW_BLUR
+                for value, expected in zip(shadow['rect'] + [shadow['height']], [-13 - margin, -26 - margin, 13 + margin, 26 + margin, 2.6]):
+                    self.assertAlmostEqual(value, expected)
+                with Image.open(folder / 'pack' / shadow['picture']) as picture:
+                    self.assertEqual((picture.mode, picture.size), ('L', (128, 128)))
+                    self.assertGreater(picture.getpixel((64, 64)), 250)
+                    self.assertLess(picture.crop((0, 0, 128, 1)).getextrema()[1], 8)      # fades out before its edge
+                    self.assertGreater(picture.getpixel((32, 24)), 128)                  # the wide stern is at -z, the top row
+                    self.assertLess(picture.getpixel((32, 104)), 64)
+                # A pack from before the shadows is still good.
+                data = json.loads(manifest.read_text())
+                entry = data['models'][0]
+                del entry['shadow'], entry['sha256'][entry.pop('shadow_picture')]
+                (folder / 'pack' / shadow['picture']).unlink()
+                manifest.write_text(json.dumps(data))
+                models.validate(folder / 'pack')
+                entry['shadow'] = shadow
+                manifest.write_text(json.dumps(data))
+                with self.assertRaisesRegex(ValueError, 'ship shadow'):
+                    models.validate(folder / 'pack')
+
+    def test_axis_and_fifth_luna_throw_no_shadow(self):
+        mesh = {'positions': [[0, 0, 0], [1, 0, 0], [0, 1, 0]], 'normals': [[0, 0, 1]] * 3,
+                'colors': [[255, 255, 255, 255]] * 3, 'faces': [[0, 1, 2]]}
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(models, 'BOARDS', {}), mock.patch.object(models, 'PLATES', {}):
+            folder = Path(folder)
+            (folder / 'mesh.json').write_text(json.dumps(mesh))
+            table = [{**m, 'mesh': folder / 'mesh.json'} for m in models.MODELS if m['resource_id'] in (5598, 5607)]
+            with mock.patch.object(models, 'MODELS', table):
+                models.build(folder / 'pack')
+            for entry in json.loads((folder / 'pack/manifest.json').read_text())['models']:
+                self.assertEqual(entry['shading'], 'colour')   # Axis without a texture is vertex-coloured
+                self.assertNotIn('shadow', entry)
+
     def test_space_region_plates_pack_without_a_mesh(self):
         if not models.FONT.exists():
             self.skipTest('fonts not prepared (tools/content/prepare_fonts.py)')

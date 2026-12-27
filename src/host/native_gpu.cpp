@@ -26,6 +26,8 @@
 #include "HdTrailPS.hlsl.spirv.h"
 #include "HdPlateVS.hlsl.spirv.h"
 #include "HdPlatePS.hlsl.spirv.h"
+#include "HdShadowVS.hlsl.spirv.h"
+#include "HdShadowPS.hlsl.spirv.h"
 #include "HdBakedVS.hlsl.spirv.h"
 #include "HdBakedPS.hlsl.spirv.h"
 #include "HdWaterVS.hlsl.spirv.h"
@@ -53,6 +55,8 @@
 #include "HdTrailPS.hlsl.metal.h"
 #include "HdPlateVS.hlsl.metal.h"
 #include "HdPlatePS.hlsl.metal.h"
+#include "HdShadowVS.hlsl.metal.h"
+#include "HdShadowPS.hlsl.metal.h"
 #include "HdBakedVS.hlsl.metal.h"
 #include "HdBakedPS.hlsl.metal.h"
 #include "HdWaterVS.hlsl.metal.h"
@@ -80,6 +84,8 @@
 #include "HdTrailPS.hlsl.dxil.h"
 #include "HdPlateVS.hlsl.dxil.h"
 #include "HdPlatePS.hlsl.dxil.h"
+#include "HdShadowVS.hlsl.dxil.h"
+#include "HdShadowPS.hlsl.dxil.h"
 #include "HdBakedVS.hlsl.dxil.h"
 #include "HdBakedPS.hlsl.dxil.h"
 #include "HdWaterVS.hlsl.dxil.h"
@@ -102,7 +108,7 @@ template<size_t N> Bytes bytes(const char (&value)[N]) { return {reinterpret_cas
 struct Blobs { std::string_view name; Bytes vertex, pixel; RenderShaderFormat format; };
 
 // Every embedded program, for each shader format this platform builds.
-#define SRW64_NATIVE_PROGRAMS(X) X(HdMap) X(HdBackground) X(HdMarker) X(HdModel) X(HdRing) X(HdTrail) X(HdPlate) X(HdSprite) X(HdPortrait) X(HdBaked) X(HdWater) X(HdPainted) X(HdScenery)
+#define SRW64_NATIVE_PROGRAMS(X) X(HdMap) X(HdBackground) X(HdMarker) X(HdModel) X(HdRing) X(HdTrail) X(HdPlate) X(HdShadow) X(HdSprite) X(HdPortrait) X(HdBaked) X(HdWater) X(HdPainted) X(HdScenery)
 std::vector<Blobs> embedded() {
     std::vector<Blobs> all;
 #define SRW64_SPIRV(name) all.push_back({#name, bytes(name##VSBlobSPIRV), bytes(name##PSBlobSPIRV), RenderShaderFormat::SPIRV});

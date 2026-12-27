@@ -35,6 +35,9 @@ DEFAULT_OUTPUT = ROOT / 'build/recomp/native-models/assets'
 # display_scale is a presentation choice applied when packing (travelling ships are
 # drawn larger); the authored mesh keeps the design proportions in original units.
 # display_list is the descriptor replaced; name plates and other lists stay original.
+# Every vertex-coloured model but those with shadow False packs the footprint it throws on the map
+# as a sailing ship (shadow_picture). 'baked' holds for a mesh with a texture; one without is
+# vertex-coloured.
 SHIP = 1.3
 MODELS = [
     {'resource_id': 5584, 'name': 'Albion', 'key': 'albion', 'display_scale': SHIP,
@@ -63,9 +66,9 @@ MODELS = [
      'original_sha256': 'a732cef2ac9f3754c4b65bfc9d7c30d0e3f9ab9b24a26a5ebc487b9526a038bf'},
     {'resource_id': 5596, 'name': 'Barge', 'key': 'barge', 'display_list': 0,
      'original_sha256': '036e2dddd099ea685cc51f24b76b611b5f182a0940239c0c2af3bdc11f6d7e55'},
-    {'resource_id': 5598, 'name': 'Axis', 'key': 'axis', 'display_list': 1, 'shading': 'baked',
+    {'resource_id': 5598, 'name': 'Axis', 'key': 'axis', 'display_list': 1, 'shading': 'baked', 'shadow': False,
      'original_sha256': '4e4542dbd1a289773701a65c205c300787e08e1d6843d814aebcd7a046ae2ad8'},
-    {'resource_id': 5607, 'name': 'Fifth Luna', 'key': 'fifth-luna', 'display_list': 0,
+    {'resource_id': 5607, 'name': 'Fifth Luna', 'key': 'fifth-luna', 'display_list': 0, 'shadow': False,
      'original_sha256': 'efaae5560b4655bae2d10febb84e1519f1bd567237da2885d81d0b0091033c63'},
 ]
 # Battle backgrounds, not in the HD pack yet (2026-10-01: left out of 0.3.2; the host
@@ -137,6 +140,8 @@ WATER_PICTURES = {'texture': 'waves.png', 'mirror': 'shore.png', 'wavelets': 'wa
 TRAIL = {'code_vram': 0x801C4960, 'code_bytes': 0x40, 'vertex_buffer': 0x801C97C0, 'vertex_bytes': 0x3E800}
 OVERLAY_ROM, OVERLAY_VRAM = 0xAAF30, 0x801C5670  # load_000A7EC0 anchor: table 801C5670
 STRIDE = 28
+SHADOW_SIZE = 128   # the footprint's picture, one channel
+SHADOW_BLUR = 2.2   # its soft edge, in map units
 
 
 def digest(data: bytes) -> str:
@@ -254,6 +259,28 @@ def pack_vertices(mesh: dict, scale: float = 1.0) -> bytes:
                     for p, n, c in zip(mesh['positions'], mesh['normals'], mesh['colors']))
 
 
+def shadow_picture(mesh: dict, scale: float = 1.0):
+    """The blurred top-down footprint a sailing ship throws on the map: the picture (its rows run
+    along z), the rectangle it covers (x0, z0, x1, z1) and the mean height of what throws it."""
+    from PIL import Image, ImageDraw, ImageFilter
+    points = [[v * scale for v in p] for p in mesh['positions']]
+    margin = 3 * SHADOW_BLUR
+    x0, z0 = (min(p[k] for p in points) - margin for k in (0, 2))
+    x1, z1 = (max(p[k] for p in points) + margin for k in (0, 2))
+    unit = 8 * SHADOW_SIZE / max(x1 - x0, z1 - z0)   # pixels before it is reduced
+    canvas = Image.new('L', (math.ceil((x1 - x0) * unit), math.ceil((z1 - z0) * unit)), 0)
+    draw = ImageDraw.Draw(canvas)
+    area = height = 0.0
+    for face in mesh['faces']:
+        a, b, c = (points[i] for i in face)
+        draw.polygon([((p[0] - x0) * unit, (p[2] - z0) * unit) for p in (a, b, c)], fill=255)
+        cover = abs((b[0] - a[0]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[0] - a[0]))
+        area += cover
+        height += cover * (a[1] + b[1] + c[1]) / 3
+    picture = canvas.filter(ImageFilter.GaussianBlur(SHADOW_BLUR * unit)).resize((SHADOW_SIZE, SHADOW_SIZE), Image.BOX)
+    return picture, [x0, z0, x1, z1], height / area if area else 0.0
+
+
 def trail_code(rom: bytes) -> bytes:
     start = OVERLAY_ROM + TRAIL['code_vram'] - OVERLAY_VRAM
     return rom[start:start + TRAIL['code_bytes']]
@@ -305,6 +332,8 @@ def build(output: Path) -> dict:
             raise ValueError(f"resource {model['resource_id']} differs from the modelled original")
         mesh = water_mesh(model['water']) if shading in ('water', 'hidden') else json.loads(model['mesh'].read_text())
         check_mesh(mesh)
+        if shading == 'baked' and 'texture' not in mesh:
+            shading = 'colour'
         commands = triangle_commands(original, model.get('display_list'))
         files = {'vertices': f"{model['resource_id']}.vertices.bin",
                  'indices': f"{model['resource_id']}.indices.bin"}
@@ -318,6 +347,15 @@ def build(output: Path) -> dict:
             files[role] = f"{model['key']}.{name}" if shading == 'water' else f"{model['resource_id']}.{role}.png"
             (output / files[role]).write_bytes((folder / name).read_bytes())
         (output / files['indices']).write_bytes(pack_indices(mesh))
+        shadow = None
+        if shading == 'colour' and model.get('shadow', True):
+            files['shadow_picture'] = f"{model['resource_id']}.shadow.png"
+            picture, rect, height = shadow_picture(mesh, scale)
+            picture.save(output / files['shadow_picture'])
+            shadow = {'picture': files['shadow_picture'], 'rect': rect, 'height': height}
+        for role in ('texture', 'shadow'):   # an earlier build's
+            if f"{model['resource_id']}.{role}.png" not in files.values():
+                (output / f"{model['resource_id']}.{role}.png").unlink(missing_ok=True)
         plate = None
         if model['resource_id'] in PLATES:
             plate_list, text, key = PLATES[model['resource_id']]
@@ -333,6 +371,7 @@ def build(output: Path) -> dict:
                         'original_bytes': len(original), 'original_sha256': digest(original),
                         'display_list': model.get('display_list'), 'triangle_commands': commands, 'vertex_stride': stride,
                         'shading': shading, 'alpha': model.get('alpha', 1.0),
+                        **({'shadow': shadow} if shadow else {}),
                         **({'tone': model['tone']} if 'tone' in model else {}),
                         **({'mirror_rows': model['mirror_rows']} if 'mirror_rows' in model else {}),
                         'vertices_count': len(mesh['positions']), 'triangles': len(mesh['faces']),
@@ -368,6 +407,19 @@ def build(output: Path) -> dict:
                 'without_mesh': skipped, 'not_handled': {str(k): v for k, v in NOT_HANDLED.items()}}
     (output / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     return validate(output)
+
+
+def check_shadow(entry: dict, directory: Path) -> None:
+    from PIL import Image
+    shadow = entry['shadow']
+    if entry.get('shading', 'colour') != 'colour' or shadow['picture'] not in entry['sha256']:
+        raise ValueError('ship shadow on another kind of model or unchecked')
+    x0, z0, x1, z1 = shadow['rect']
+    if not all(math.isfinite(v) for v in (x0, z0, x1, z1, shadow['height'])) or x0 >= x1 or z0 >= z1:
+        raise ValueError('invalid ship shadow place')
+    with Image.open(directory / shadow['picture']) as picture:
+        if picture.mode != 'L' or picture.size != (SHADOW_SIZE, SHADOW_SIZE):
+            raise ValueError('ship shadow is not a one-channel footprint')
 
 
 def validate(directory: Path, rom: bytes | None = None) -> dict:
@@ -415,6 +467,8 @@ def validate(directory: Path, rom: bytes | None = None) -> dict:
             if set(plate['textures']) != set(PLATE_LOCALES) or set(plate['textures'].values()) - set(entry['sha256']):
                 raise ValueError('plate textures missing or unchecked')
         check_original(entry, known[entry['resource_id']]['original_sha256'], lists)
+        if entry.get('shadow') is not None:   # none in packs before 2026-12-27
+            check_shadow(entry, directory)
         vertices = (directory / entry['vertices']).read_bytes()
         indices = (directory / entry['indices']).read_bytes()
         if len(vertices) != entry['vertices_count'] * entry.get('vertex_stride', STRIDE) or len(indices) != entry['triangles'] * 12:
