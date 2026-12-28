@@ -25,6 +25,12 @@ class NativeModelPackTests(unittest.TestCase):
         from srw64_rom.resources import ResourceTable
         cls.resource, _ = ResourceTable(cls.rom).extract(5591)
 
+    def setUp(self):
+        # The battle backgrounds go into every pack; their packing is test_battle_scenery's.
+        patch = mock.patch.object(models.scenery, 'build', return_value=[])
+        self.scenery = patch.start()
+        self.addCleanup(patch.stop)
+
     def test_ra_cailum_is_world_map_vehicle_14(self):
         table = [struct.unpack_from('>H', self.rom, overlay(0x801C5670) + 2*i)[0] for i in range(25)]
         vehicles = [struct.unpack_from('>h', self.rom, overlay(0x801C5644) + 2*i)[0] for i in range(16)]
@@ -56,6 +62,7 @@ class NativeModelPackTests(unittest.TestCase):
             with mock.patch.object(models, 'MODELS', table):
                 report = models.build(Path(folder)/'pack')
                 self.assertEqual(report['models'][0]['triangles'], 4)
+                self.scenery.assert_called_once()
                 # No ROM bytes in the pack: the original is named by number and digest only.
                 entry = json.loads((Path(folder)/'pack/manifest.json').read_text())['models'][0]
                 self.assertEqual((entry['original_bytes'], entry['original_sha256']),

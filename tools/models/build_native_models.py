@@ -16,7 +16,6 @@ import argparse
 import hashlib
 import json
 import math
-import os
 from pathlib import Path
 import struct
 import sys
@@ -71,11 +70,10 @@ MODELS = [
     {'resource_id': 5607, 'name': 'Fifth Luna', 'key': 'fifth-luna', 'display_list': 0, 'shadow': False,
      'original_sha256': 'efaae5560b4655bae2d10febb84e1519f1bd567237da2885d81d0b0091033c63'},
 ]
-# Battle backgrounds, not in the HD pack yet (2026-10-01: left out of 0.3.2; the host
-# draws the originals when the pack has none). SRW64_BATTLE_BACKGROUNDS=1 packs them for a
-# local build.
+# The battle backgrounds' harbour of record 58; the other scenes are scenery.py's
+# (docs/design/battle-background-hd.md).
 HARBOUR_TONE = (.88, .89, .905)
-BATTLE_BACKGROUNDS = [
+MODELS += [
     # docs/design/battle-animation-rendering.md §10: 5837 is the Yokohama
     # harbour of background record 58, its skyline, quay and two ships.
     # shading 'painted': the mesh carries uvs into a sheet of tileable materials (1 - alpha:
@@ -98,8 +96,6 @@ BATTLE_BACKGROUNDS = [
      'water': ((-500.0, -340.0), (500.0, 1400.0), 0.0), 'mirror_rows': (-200.0, -470.0, 160.0), 'tone': HARBOUR_TONE,
      'original_sha256': 'fda1aab5ab26697ef51c47fc71440001aa1acd09a42208c1187896be1b169680'},
 ]
-if os.environ.get('SRW64_BATTLE_BACKGROUNDS') == '1':
-    MODELS += BATTLE_BACKGROUNDS
 # Not handled for now: 5597, index 21, plate 「デビルアクシズ」 (the game's Devil Axis), which
 # no scene places — the デビルアクシズ scenes place the plain Axis; 5601, index 16, a red
 # copy of the 5600 marker nothing creates.
@@ -399,11 +395,11 @@ def build(output: Path) -> dict:
              'vertex_buffer': TRAIL['vertex_buffer'], 'vertex_bytes': TRAIL['vertex_bytes']}
     for stale in output.glob('scene.*'):
         stale.unlink()
-    battle = scenery.build(output, table, triangle_commands, water_mesh, pack_textured) if os.environ.get('SRW64_BATTLE_BACKGROUNDS') == '1' else []
+    battle = scenery.build(output, table, triangle_commands, water_mesh, pack_textured)
     for stale in output.glob('*.reference.bin'):  # packs before v2 carried ROM bytes
         stale.unlink()
     manifest = {'schema': 'srw64.native-models.v2', 'rom_sha256': ROM_SHA256, 'models': entries, 'plates': boards, 'trail': trail,
-                **({'scenery': battle} if battle else {}),
+                'scenery': battle,
                 'without_mesh': skipped, 'not_handled': {str(k): v for k, v in NOT_HANDLED.items()}}
     (output / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     return validate(output)

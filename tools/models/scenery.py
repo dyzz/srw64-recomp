@@ -94,6 +94,8 @@ def rows(source: Path = SOURCE) -> list[dict]:
                     raise ValueError(f'{key} is in both {seen[key]} and {path.name}')
                 seen[key] = path.name
             found.append(row)
+    if not found:   # a pack without them would show the originals, with nothing said
+        raise ValueError(f'no battle background rows under {source}')
     return sorted(found, key=lambda row: 'records' not in row)   # the host takes the first that fits
 
 

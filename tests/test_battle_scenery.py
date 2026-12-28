@@ -68,6 +68,10 @@ class BattleSceneryTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.build(wrong)
 
+    def test_a_pack_without_backgrounds_is_refused(self):
+        with self.assertRaises(ValueError):
+            self.build([])
+
     def test_two_rows_for_one_list_and_damaged_files_are_refused(self):
         with self.assertRaises(ValueError):
             self.build([{'resource': 1, 'mesh': 'a'}, {'resource': 1, 'mesh': 'a'}])

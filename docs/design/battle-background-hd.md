@@ -87,10 +87,10 @@
 
 ## 6. 打包与检查
 
-- 打包：`SRW64_BATTLE_BACKGROUNDS=1 .venv/bin/python tools/models/build_native_models.py --output build/recomp/native-models/battle-city-test`。默认不打进 HD 包。启动时也要带这个变量，否则校验不认得港口的三个模型。
+- 打包：`.venv/bin/python tools/models/build_native_models.py`，和剧情舰船同一个模型包，随 HD 包发布（从 HD 1.6 起）。`assets/models/battle/rows` 里没有行表时报错，不会悄悄打出没有背景的包。
 - 文件按内容命名，几个模型共用的网格和图只存一份。
 - Switch 的贴图准备工具压缩各图集；地面纹理和水的几张图通道里是数值，保持 PNG。
-- 天空并进美术包时按 `inside`、`sky`、`space`、`harbour-modern` 的顺序，后面的覆盖前面的；6089/6148、6090/6149 有几个版本，以 `space` 的为准。
+- 天空在清单 `content/art/stage1-hd.json` 的 `backgrounds` 里（`backgrounds/whole-v9`，换了 106 张）。用 `battle_sky_hd.py merge --replace` 并入，按 `inside`、`sky`、`space`、`harbour-modern` 的顺序，后面的覆盖前面的；6089/6148、6090/6149 有几个版本，以 `space` 的为准。改了天空要并出新的一版，再把清单里的路径和摘要换掉。
 - 实机抽查：`game_live.py 输出目录 模型包 美术包 1280x800 记录号…` 在战斗鉴赏里逐条强制背景并截图，`game_pick.py` 拼图。`stage.py` 不画第二层天空。
 - 图集里上下相邻的两排要留空白：缩小时上一排的底边会渗进来，在树线上方画出一条虚线。
 - 素材只在本地：`assets/models/battle`（网格、图集、`rows/*.json`）、`assets/hd-ai/battle-skies`（天空）、`assets/models/generators/battle_scenes`（生成脚本；`stage.py` 用宿主的 GL 着色器离线画任意记录，可与原版并排）。
