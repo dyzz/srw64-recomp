@@ -23,7 +23,18 @@ PATCHES = {
         ('        bool depthCompare = false, depthWrite = false;\n    };',
          '        bool depthCompare = false, depthWrite = false;\n'
          '        RenderFormat colorFormat = RenderFormat::UNKNOWN, depthFormat = RenderFormat::UNKNOWN;\n'
-         '        RenderSampleCounts sampleCount = RenderSampleCount::COUNT_1;\n    };')],
+         '        RenderSampleCounts sampleCount = RenderSampleCount::COUNT_1;\n    };'),
+        # The marked draws of a framebuffer, before its pass opens: the host may draw into
+        # targets of its own there (the ships' tiles, native_marker.cpp) without breaking the
+        # scene pass. drawIndex tells the draws of one pass apart, in both hooks.
+        ('        RenderSampleCounts sampleCount = RenderSampleCount::COUNT_1;\n    };',
+         '        RenderSampleCounts sampleCount = RenderSampleCount::COUNT_1;\n'
+         '        uint32_t drawIndex = 0;\n    };'),
+        ('    NativeMeshRender *GetNativeMeshRender();',
+         '    NativeMeshRender *GetNativeMeshRender();\n'
+         '    using NativeMeshPrepare = void(RenderCommandList *, const NativeMeshDraw *, uint32_t);\n'
+         '    void SetNativeMeshPrepare(NativeMeshPrepare *);\n'
+         '    NativeMeshPrepare *GetNativeMeshPrepare();')],
     'src/rhi/rt64_render_hooks.cpp': [('    static RenderHookInit *init = nullptr;', '''    static NativeMeshClassify *nativeClassify = nullptr;
     static NativeMeshRender *nativeRender = nullptr;
     void SetNativeMeshHooks(NativeMeshClassify *classify, NativeMeshRender *render) {
@@ -31,7 +42,12 @@ PATCHES = {
     }
     NativeMeshClassify *GetNativeMeshClassify() { return nativeClassify; }
     NativeMeshRender *GetNativeMeshRender() { return nativeRender; }
-    static RenderHookInit *init = nullptr;''')],
+    static RenderHookInit *init = nullptr;'''),
+        ('    NativeMeshRender *GetNativeMeshRender() { return nativeRender; }\n',
+         '    NativeMeshRender *GetNativeMeshRender() { return nativeRender; }\n'
+         '    static NativeMeshPrepare *nativePrepare = nullptr;\n'
+         '    void SetNativeMeshPrepare(NativeMeshPrepare *prepare) { nativePrepare = prepare; }\n'
+         '    NativeMeshPrepare *GetNativeMeshPrepare() { return nativePrepare; }\n')],
     'src/hle/rt64_draw_call.h': [('    struct DrawCall {', '''    struct DrawCall {
         uint32_t nativeMeshId = 0;''')],
     'src/gbi/rt64_gbi_f3dex2.cpp': [
@@ -150,5 +166,67 @@ PATCHES = {
         # of range (a read past the vector that faulted on Linux). Only meshes use it.
         ('                    native.vertexIndex = drawData.faceIndices[call.meshDesc.faceIndicesStart];',
          '                    native.vertexIndex = (call.meshDesc.faceIndicesStart < drawData.faceIndices.size())\n'
-         '                        ? drawData.faceIndices[call.meshDesc.faceIndicesStart] : 0;')],
+         '                        ? drawData.faceIndices[call.meshDesc.faceIndicesStart] : 0;'),
+        # One place fills a draw for both hooks, the prepare hook's before the pass.
+        ('''                    auto native = drawCall.nativeMesh;
+                    native.scissor = triangles.scissor;
+                    native.viewport = framebuffer.viewport;
+                    native.screenScale[0] = triangles.screenScale.x;
+                    native.screenScale[1] = triangles.screenScale.y;
+                    native.screenOffset[0] = triangles.screenOffset.x;
+                    native.screenOffset[1] = triangles.screenOffset.y;
+                    native.colorFormat = (fbStorage->colorTarget != nullptr) ? fbStorage->colorTarget->format : RenderFormat::UNKNOWN;
+                    native.depthFormat = (fbStorage->depthTarget != nullptr) ? fbStorage->depthTarget->format : RenderFormat::UNKNOWN;
+                    native.sampleCount = (fbStorage->colorTarget != nullptr) ? fbStorage->colorTarget->multisampling.sampleCount : RenderSampleCount::COUNT_1;
+''', '''                    const NativeMeshDraw native = nativeMeshDraw(drawCall, i, framebuffer.viewport, fbStorage);
+'''),
+        ('    bool FramebufferRenderer::submitDepthAccess(RenderWorker *worker, RenderFramebufferStorage *fbStorage, bool readOnly, bool &depthState) {\n',
+         '''    static NativeMeshDraw nativeMeshDraw(const InstanceDrawCall &drawCall, uint32_t drawIndex, const RenderViewport &viewport, const RenderFramebufferStorage *fbStorage) {
+        const auto &triangles = drawCall.triangles;
+        NativeMeshDraw native = drawCall.nativeMesh;
+        native.drawIndex = drawIndex;
+        native.scissor = triangles.scissor;
+        native.viewport = viewport;
+        native.screenScale[0] = triangles.screenScale.x;
+        native.screenScale[1] = triangles.screenScale.y;
+        native.screenOffset[0] = triangles.screenOffset.x;
+        native.screenOffset[1] = triangles.screenOffset.y;
+        native.colorFormat = (fbStorage->colorTarget != nullptr) ? fbStorage->colorTarget->format : RenderFormat::UNKNOWN;
+        native.depthFormat = (fbStorage->depthTarget != nullptr) ? fbStorage->depthTarget->format : RenderFormat::UNKNOWN;
+        native.sampleCount = (fbStorage->colorTarget != nullptr) ? fbStorage->colorTarget->multisampling.sampleCount : RenderSampleCount::COUNT_1;
+        return native;
+    }
+
+    bool FramebufferRenderer::submitDepthAccess(RenderWorker *worker, RenderFramebufferStorage *fbStorage, bool readOnly, bool &depthState) {
+'''),
+        ('''        worker->commandList->barriers(RenderBarrierStage::GRAPHICS, startBarriers);
+
+        bool depthState = false;
+''', '''        if ((GetNativeMeshPrepare() != nullptr) && (colorTarget != nullptr)) {
+            thread_local std::vector<NativeMeshDraw> nativeDraws;
+            nativeDraws.clear();
+            for (const auto &pair : targetDrawCall.sceneIndices) {
+                if (pair.second) {
+                    continue;
+                }
+
+                for (uint32_t i : targetDrawCall.rasterScenes[pair.first].instanceIndices) {
+                    const InstanceDrawCall &drawCall = instanceDrawCallVector[i];
+                    const bool drawn = (drawCall.type == InstanceDrawCall::Type::IndexedTriangles) || (drawCall.type == InstanceDrawCall::Type::RawTriangles) ||
+                        (drawCall.type == InstanceDrawCall::Type::RegularRect);
+                    if (drawn && (drawCall.nativeMesh.id != 0) && !drawCall.triangles.scissor.isEmpty()) {
+                        nativeDraws.emplace_back(nativeMeshDraw(drawCall, i, framebuffer.viewport, targetDrawCall.fbStorage));
+                    }
+                }
+            }
+
+            if (!nativeDraws.empty()) {
+                GetNativeMeshPrepare()(worker->commandList.get(), nativeDraws.data(), uint32_t(nativeDraws.size()));
+            }
+        }
+
+        worker->commandList->barriers(RenderBarrierStage::GRAPHICS, startBarriers);
+
+        bool depthState = false;
+''')],
 }

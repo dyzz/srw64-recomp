@@ -505,6 +505,7 @@ void Renderer::draw(const Frame& frame) {
                 uint16_t hd_width = 0, hd_height = 0;
                 if (const GLuint hd = t.replacement && replacement ? replacement(t.replacement, t.wrap_s, t.wrap_t, t.linear, hd_width, hd_height) : 0) {
                     bound = hd;
+                    if (s.half_texel) { offset_u = -0.5f / t.width; offset_v = -0.5f / t.height; }
                     if (!t.wraps) {
                         bounds[0] = 0.5f / hd_width; bounds[1] = 0.5f / hd_height;
                         bounds[2] = 1 - 0.5f / hd_width; bounds[3] = 1 - 0.5f / hd_height;

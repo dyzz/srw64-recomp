@@ -35,6 +35,10 @@ struct DrawState {
     int16_t scissor[4] = {};  // left, top, right, bottom in pixels of the picture (Frame::picture_width wide)
     uint8_t blend = blend_opaque;
     uint8_t depth = 0;        // bit 0 test, bit 1 write
+    // Filtered triangles: u and v carry the half texel that puts whole numbers on texel centres.
+    // An HD picture in the tile's place is drawn without it, as RT64 does for an entry that
+    // does not ask for the half (gl_renderer.cpp).
+    bool half_texel = false;
     uint8_t alpha_ref = 0;    // the blend colour's alpha: alpha compare's threshold
     bool operator==(const DrawState&) const = default;
 };

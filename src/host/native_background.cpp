@@ -20,7 +20,9 @@
 #include <atomic>
 #include <chrono>
 #include <cmath>
+#include <condition_variable>
 #include <cstring>
+#include <exception>
 #include <fstream>
 #include <map>
 #include <mutex>
@@ -56,6 +58,7 @@ struct Asset {
     std::unique_ptr<gpu::Texture> texture;
     std::unique_ptr<plume::RenderDescriptorSet> textures;
     std::chrono::steady_clock::time_point used{};
+    bool loading = false;                      // a thread is decoding it without the lock
     // The GL renderer's (gl_quads): the picture as it uploads it, compressed or RGBA8.
     std::shared_ptr<const std::vector<uint8_t>> gl_pixels;
     uint32_t gl_format = 0, gl_levels = 1;
@@ -85,6 +88,7 @@ std::map<std::tuple<uint16_t, uint16_t, bool>, int> rom_ids;
 constexpr size_t kAssetCapacity = 1024;
 bool hooks_set = false;
 std::mutex asset_mutex;
+std::condition_variable asset_loaded;
 std::array<Draw, kRing> ring;
 std::mutex ring_mutex;
 uint32_t next_id = 1;
@@ -231,6 +235,49 @@ void gl_prepare(Asset& asset) {
     asset.levels.clear(); asset.sizes.clear();
 }
 
+#endif
+// Decoded for the running renderer, if it is not. The work is done without the lock (a sky
+// takes a phone some 200 ms, and the renderer looks up other pictures meanwhile); a thread
+// that finds another at it waits.
+void ensure(Asset& asset) {
+    std::unique_lock lock(asset_mutex);
+    asset_loaded.wait(lock, [&] { return !asset.loading; });
+    asset.used = std::chrono::steady_clock::now();
+#ifdef SRW64_GL_RENDERER
+    const bool gl = renderer_mode::gl();
+    if (gl ? asset.gl_pixels != nullptr : asset.textures || !asset.levels.empty()) return;
+#else
+    if (asset.textures || !asset.levels.empty()) return;
+#endif
+    Asset work;
+    work.image = asset.image; work.palette = asset.palette; work.rom = asset.rom; work.opaque = asset.opaque;
+    work.file = asset.file; work.width = asset.width; work.height = asset.height;
+    asset.loading = true;
+    lock.unlock();
+    std::exception_ptr error;
+    try {
+#ifdef SRW64_GL_RENDERER
+        if (gl) gl_prepare(work);
+        else
+#endif
+        decode(work);
+    } catch (...) { error = std::current_exception(); }
+    lock.lock();
+    asset.loading = false;
+    if (!error) {
+#ifdef SRW64_GL_RENDERER
+        if (gl) { asset.gl_pixels = std::move(work.gl_pixels); asset.gl_format = work.gl_format; asset.gl_levels = work.gl_levels; }
+        else
+#endif
+        { asset.levels = std::move(work.levels); asset.sizes = std::move(work.sizes); }
+    }
+    asset.used = std::chrono::steady_clock::now();
+    lock.unlock();
+    asset_loaded.notify_all();
+    if (error) std::rethrow_exception(error);
+}
+
+#ifdef SRW64_GL_RENDERER
 // What render() draws, as the GL renderer's quads: the opaque original first (its UVs in
 // the 4:3 picture), then the HD picture, PRIM as the tint.
 bool gl_quads(uint32_t id, std::vector<native_quads::Quad>& out) {
@@ -284,6 +331,9 @@ void release_idle() {
     std::vector<Asset*> large;
     for (auto& asset : assets)
         if (asset.textures && asset.texture->bytes() >= gpu::kLargePicture) large.push_back(&asset);
+    // Read ahead for a battle that did not come, or left undrawn.
+    for (auto& asset : assets)
+        if (!asset.textures && !asset.levels.empty() && now - asset.used > gpu::kIdle) { asset.levels = {}; asset.sizes.clear(); }
     std::sort(large.begin(), large.end(), [](const Asset* a, const Asset* b) { return a->used > b->used; });
     for (size_t i = 2; i < large.size(); ++i)
         if (now - large[i]->used > gpu::kIdle) { large[i]->textures.reset(); large[i]->texture.reset(); }
@@ -444,15 +494,19 @@ float unwrapped_x(uint32_t slot, float x) {
     last[slot] = x; seen[slot] = frame_count;
     return total[slot];
 }
-void sky_quads(Draw& record, float origin_x, float origin_y, float zoom) {
+// `below` says the picture tiles down as well (the rock wall 6078, its HD picture): under its
+// bottom edge comes its top, where the last rows again would cut the rock in a straight line.
+constexpr uint16_t kRockWall = 6078;
+void sky_quads(Draw& record, float origin_x, float origin_y, float zoom, bool below) {
     const float side = frame::wide ? (float(frame::picture_width) - frame::kWidth) / 2 : 0;
     const float period = source_width * zoom, bottom = origin_y + source_height, top = bottom - source_height * zoom;
     const float gap = frame::kHeight - bottom;            // rows below the picture's bottom edge
+    const float share = gap / (source_height * zoom), v0 = below ? 0 : 1 - share, v1 = below ? share : 1;
     float x = origin_x - period * std::ceil((origin_x + side) / period);
     record.quads.clear();
     for (; x < frame::kWidth + side; x += period) {
         record.quads.push_back({{x, top, x + period, bottom}, {0, 0, 1, 1}});
-        if (gap > 0.25f) record.quads.push_back({{x, bottom, x + period, frame::kHeight}, {0, 1 - gap / (source_height * zoom), 1, 1}});
+        if (gap > 0.25f) record.quads.push_back({{x, bottom, x + period, frame::kHeight}, {0, v0, 1, v1}});
     }
     record.wide = true;
 }
@@ -573,7 +627,8 @@ bool rewrite(uint8_t* rdram, const BackgroundDraw& draw) {
         if (oy > source_height / 2.f) oy -= source_height;
         if (oy <= -source_height / 2.f) oy += source_height;
         // Still skies keep their size; the ones the pitch places are enlarged (kSkyZoom).
-        sky_quads(record, unwrapped_x(draw.slot, ox), oy, pitch_kind(layer_kind(rdram, draw.slot)) ? kSkyZoom : 1.f);
+        sky_quads(record, unwrapped_x(draw.slot, ox), oy, pitch_kind(layer_kind(rdram, draw.slot)) ? kSkyZoom : 1.f,
+                  image == kRockWall && !assets[size_t(chosen)].rom);
     } else if (drift) {
         float ox = std::fmod(origin[0], float(source_width)), oy = std::fmod(origin[1], float(source_height));
         if (ox < 0) ox += source_width;
@@ -628,19 +683,8 @@ bool rewrite(uint8_t* rdram, const BackgroundDraw& draw) {
         record.quads.push_back({{frame::kWidth, top, frame::kWidth + side, bottom}, {1, v0, 1 - reach, v1}});
         record.wide = true;
     }
-    {
-        std::lock_guard lock(asset_mutex);
-        for (const int index : {record.asset, record.under}) {
-            if (index < 0) continue;
-            Asset& asset = assets[size_t(index)];
-#ifdef SRW64_GL_RENDERER
-            if (renderer_mode::gl()) { if (!asset.gl_pixels) gl_prepare(asset); }
-            else
-#endif
-            if (!asset.textures && asset.levels.empty()) decode(asset);
-            asset.used = std::chrono::steady_clock::now();
-        }
-    }
+    for (const int index : {record.asset, record.under})
+        if (index >= 0) ensure(assets[size_t(index)]);
     {
         std::lock_guard lock(ring_mutex);
         record.id = next_id;
@@ -668,6 +712,11 @@ bool rewrite(uint8_t* rdram, const BackgroundDraw& draw) {
     put(rdram, rects[marker] - 8, kTagW0); put(rdram, rects[marker] - 4, kTagW1 | record.id);
     ++rewritten;
     return record.wide;
+}
+
+void preload(uint16_t image, uint16_t palette) {
+    if (!hd_enabled()) return;
+    if (const auto found = by_ids.find({image, palette}); found != by_ids.end()) ensure(assets[size_t(found->second)]);
 }
 
 void trim_background() {

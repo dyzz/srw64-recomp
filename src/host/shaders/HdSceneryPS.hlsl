@@ -2,8 +2,10 @@
 // warm on its crests. Sheet: plain materials, cards and glass under the vertices' light.
 // Draw data from float4 12: the eye in the model's space, the positions' scale; the uvs'
 // scale, the layer's alpha, seconds; the scene's tone; the haze and how strong it gets; where
-// it starts, how far it takes, the pattern's strength; the clear sky the glass mirrors.
+// it starts, how far it takes, the pattern's strength; the clear sky the glass mirrors; the
+// light of a blast (HdBlastLight.hlsli).
 #include "NativeMarker.hlsli"
+#include "HdBlastLight.hlsli"
 
 Texture2D<float4> gGround : register(t2, space1);
 Texture2D<float4> gSheet : register(t3, space1);
@@ -45,6 +47,7 @@ float4 PSMain(float4 position : SV_Position, float2 uv : TEXCOORD0, float4 light
             c = lerp(c, sky, (1.0f - s.a) * (.55f + .35f * graze * graze));
         }
     }
+    c *= BlastLight(from_eye, material.x > 3.5f && material.x < 4.5f);
     c = lerp(c, 1.0f - .2f * exp(5.0f * (.8f - c)), step(.8f, c));
     c = lerp(c, haze.rgb, clamp((away - reach.x) / reach.y, 0.0f, 1.0f) * haze.a);
     return float4(c * NativeData(14).rgb, alpha * scale.z);

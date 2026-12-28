@@ -285,7 +285,9 @@ int run_standalone(const Options& requested,const GameIdentity& game,const HostM
                          // A GPU listed for the start-up check's test (windows/gpu_rules.hpp).
                          "SRW64_GPU_RULE_TEST",
                          // The battle animation as the original places it, to compare (src/host/battle_spread.hpp).
-                         "SRW64_BATTLE_SPREAD"})
+                         "SRW64_BATTLE_SPREAD",
+                         // 0: the world map's ships without their own anti-aliasing (src/host/native_marker.cpp).
+                         "SRW64_SHIP_AA"})
         if(const char* value=std::getenv(key);value && *value)inherited[key]=value;
     clear_runtime_environment();
     for(const auto& [key,value]:inherited)set_environment(key,value);

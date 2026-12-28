@@ -16,8 +16,11 @@ namespace srw64::wide_map {
 void frame(uint8_t* rdram);
 // Wv - 320 for this frame.
 int32_t extra();
-// The widened map is on screen: begin placed a draw within the last fifth of a second.
+// The widened map is on screen: begin placed a draw within the last fifth of a second, or a
+// stall is all that has happened since (Seen in wide_map.cpp).
 bool map_shown();
+// A new overlay: the scene before it is over, whatever time its loading takes.
+void overlay_loaded();
 // Draws placed in the widened view since the start (for the debug status).
 uint64_t placed_draws();
 // The map width (80172EC4) and X scroll (8010F5D4) the last frame boundary read.
@@ -48,7 +51,7 @@ struct Shape {
 // This frame draws 4:3 art (a background not drawn wider), or is the battle animation.
 void mark_original();
 void mark_battle();
-// The battle animation ran within the last fifth of a second (its step runs every frame).
+// The battle animation is on screen, by the same rule (its step runs every frame).
 bool battle_shown();
 // 801C3610 installs scrolling attack effects in slot 0x19. Fill the wide
 // picture with one scrolling viewport; the cloud art need not tile at x=320.

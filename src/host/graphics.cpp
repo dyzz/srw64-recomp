@@ -21,6 +21,7 @@
 #include "game_pause.hpp"
 #include "game_speed.hpp"
 #include "wide_map.hpp"
+#include "battle_preload.hpp"
 #include "native_marker.hpp"
 #include "hd_pack.hpp"
 #include "hd_replace.hpp"
@@ -658,6 +659,7 @@ public:
             // Nothing is in flight after RT64's last present wait; settle the UI anyway.
             run_after_present(false);
             srw64::post_filter::shutdown();
+            srw64::battle_preload::shutdown();
             srw64::marker::shutdown();
             srw64::hdmap::shutdown();
             srw64::portraits::shutdown();
@@ -1118,6 +1120,7 @@ private:
             cache.texturePool.clear();
         }
         // The HD layers' pictures, then everything they retired, while nothing in flight reads them.
+        srw64::marker::trim_background();
         srw64::sprites::trim_background();
         srw64::portraits::trim_background();
         srw64::backgrounds::trim_background();
@@ -1637,6 +1640,26 @@ public:
         // lays out both units with the camera on the attacker before its fade-in.
         const bool vi_black = ultramodern::renderer::get_vi_regs()->VI_H_START_REG == 0;
         SDL_GL_GetDrawableSize(window, &width, &height);
+        // A recording reads every present back. At 120 VIs a second that takes longer than a
+        // VI: the updates pile up in front of the game's display lists and it stands still.
+        // One present for each of the recording's frames is what it keeps anyway, and where a
+        // present costs more than such a frame, the game gets as long as the last one took.
+        struct RecordedCost {
+            std::chrono::steady_clock::time_point begin{};
+            std::chrono::steady_clock::time_point *end = nullptr;
+            std::chrono::steady_clock::duration *cost = nullptr;
+            ~RecordedCost() { if (end) { *end = std::chrono::steady_clock::now(); *cost = *end - begin; } }
+        } recorded;
+        if (srw64::debug::recording().active()) {
+            const int64_t tick = srw64::debug::recording().tick_at(srw64_current_vi());
+            const auto now = std::chrono::steady_clock::now();
+            if ((tick == recorded_tick || now - recorded_end < recorded_cost) &&
+                !srw64::debug::screenshots().wanted() && !player_shot_armed.load()) return;
+            recorded_tick = tick;
+            recorded.begin = now;
+            recorded.end = &recorded_end;
+            recorded.cost = &recorded_cost;
+        }
         // The game shows a new picture every second or third VI; the rest of the time the
         // screen would be drawn again as it is (as on the PS Vita, where that was 9 ms a VI).
         // The same colour image not drawn since, the same dialogue frame, the shared UI's
@@ -1817,6 +1840,7 @@ public:
 #ifdef __SWITCH__
         srw64::hd_replace::stop();
 #endif
+        srw64::battle_preload::shutdown();
         srw64::native_gl::shutdown();
         srw64::sprites::shutdown();
         srw64::hdmap::shutdown();
@@ -1866,6 +1890,9 @@ private:
     };
     ScreenKey last_screen{};
     std::chrono::steady_clock::time_point last_swap{};
+    int64_t recorded_tick = -1;   // the recording's frame presented last
+    std::chrono::steady_clock::time_point recorded_end{};    // when that present was done
+    std::chrono::steady_clock::duration recorded_cost{};     // and how long it took
 #if defined(__SWITCH__) || defined(_WIN32)
     // On Windows a 120 Hz VI asked for four swaps a picture, each a full redraw: three of
     // them the same, the most of a battle's cost on a CPU renderer.

@@ -265,7 +265,8 @@ Scene build(const Frame& frame,uint32_t width,uint32_t height,double picture_wid
     // the game's own text, placed as the game's are: whole original pixels (the task
     // truncates), and on a widened picture wide_map::wipe_end's mapping, a line from x <= 1
     // starting at the picture's left edge, one to x >= 319 ending at its right edge, the
-    // rest scaled to its width. Idle, the task still draws [0, 1) and [319, 320).
+    // rest scaled to its width. Idle, the task still draws [0, 1) and [319, 320): on
+    // a widened picture those are left out, here and there.
     constexpr double original_width=320;
     const double wide=picture_width>original_width+0.5?picture_width:original_width;
     const double left_edge=ox-(wide-original_width)/2*scale,factor=wide/original_width;
@@ -283,7 +284,7 @@ Scene build(const Frame& frame,uint32_t width,uint32_t height,double picture_wid
         size_t next=y+1;
         while(next<frame.cover.size() && next<240 && frame.cover[next]==frame.cover[y])++next;
         const int x0=std::isfinite(left)?int(std::clamp(left,0.f,320.f)):0,x1=std::isfinite(right)?int(std::clamp(right,0.f,320.f)):0;
-        if(x1>x0) {
+        if(x1-x0>(wide==original_width?0:1)) {
             const PixelRect bounds{int(std::lround(place(x0,false))),int(std::lround(oy+y*scale)),
                 int(std::lround(place(x1,true))),int(std::lround(oy+next*scale))};
             runs.push_back(bounds);

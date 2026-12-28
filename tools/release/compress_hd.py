@@ -16,7 +16,9 @@ The release stores them as JPEG, which the game's loaders already read:
   The pre-battle page, the largest place it is drawn, shows a pose at most
   360 dp x 1.15 (the LL share) x the screen density: about 830 px at density 2
   and 980 px at 3. 6x covers that for every size class, and the page draws the
-  file without mipmaps, so a larger file only aliases.
+  file without mipmaps, so a larger file only aliases;
+- a battle sprite's variants are split as the sprite is, and so are the pictures of the
+  big explosions (srw64-battle-sequences.json), at their own size.
 
 Portraits and tactical maps keep their resolution: a portrait is 96 ROM pixels
 on screen (about 720-785 px on a full-screen Retina Mac, 864 px at 4K), and the
@@ -51,6 +53,15 @@ def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def inside(art: Path, *parts: str) -> Path:
+    """A path the pack names, which must stay in the pack: pictures are replaced where they lie,
+    and an index still naming its sources elsewhere (an absolute root) would have them replaced."""
+    path = art.joinpath(*parts)
+    if not path.resolve().is_relative_to(art.resolve()):
+        raise ValueError(f"The pack names a file outside itself: {path}")
+    return path
+
+
 def jpeg(image: Image.Image, path: Path) -> None:
     image.convert("RGB").save(path, "JPEG", quality=QUALITY, subsampling=SUBSAMPLING, optimize=True)
 
@@ -59,7 +70,7 @@ def compress_backgrounds(art: Path) -> int:
     index_path = art / "srw64-backgrounds-hd.json"
     index = json.loads(index_path.read_text())
     for row in index["images"]:
-        source = art / row["file"]
+        source = inside(art, row["file"])
         with Image.open(source) as image:
             if image.mode not in ("RGB", "RGBA"):
                 raise ValueError(f"Unsupported background mode: {row['file']}")
@@ -85,7 +96,7 @@ def compress_portraits(art: Path) -> int:
     if len(set(grey)) != 1:
         raise ValueError("The silhouette colour must be a grey to live in a grey+alpha PNG")
     for row in index["images"]:
-        source = art / row["file"]
+        source = inside(art, row["file"])
         with Image.open(source) as image:
             image = image.convert("RGBA")
             target, alpha = source.with_suffix(".jpg"), source.with_suffix(".alpha.png")
@@ -104,11 +115,11 @@ def compress_tactical_maps(art: Path) -> int:
     runtime_path = art / "srw64-tactical-maps.json"
     if not runtime_path.is_file():
         return 0
-    root = art / json.loads(runtime_path.read_text())["root"]
+    root = inside(art, json.loads(runtime_path.read_text())["root"])
     index_path = root / "tactical-maps.json"
     index = json.loads(index_path.read_text())
-    for row in index["maps"]:
-        folder = root / row["folder"]
+    folders = [inside(art, str(root), row["folder"]) for row in index["maps"]]
+    for row, folder in zip(index["maps"], folders):
         source = folder / "base.png"
         with Image.open(source) as image:
             if image.mode not in ("RGB", "RGBA") or (image.mode == "RGBA" and image.getchannel("A").getextrema() != (255, 255)):
@@ -125,6 +136,26 @@ def compress_tactical_maps(art: Path) -> int:
     return len(index["maps"])
 
 
+def split_picture(art: Path, name: str, master: float | None = None) -> dict:
+    """A picture as JPEG colour and an alpha PNG beside it: its index fields. Made at
+    `master` times the ROM pixels it is first scaled to UNIT_SCALE (UNIT_LIMIT at most)."""
+    source = inside(art, name)
+    with Image.open(source) as image:
+        image = image.convert("RGBA")
+        factor = min(1.0, UNIT_SCALE / master, UNIT_LIMIT / max(image.size)) if master else 1.0
+        size = (max(1, round(image.width * factor)), max(1, round(image.height * factor)))
+        colour, alpha = image.convert("RGB"), image.getchannel("A")
+        if size != image.size:
+            colour = colour.resize(size, Image.Resampling.LANCZOS)
+            alpha = alpha.resize(size, Image.Resampling.LANCZOS)
+    target, alpha_file = source.with_suffix(".jpg"), source.with_suffix(".alpha.png")
+    jpeg(colour, target)
+    Image.merge("LA", (Image.new("L", size, 0), alpha)).save(alpha_file, optimize=True)
+    source.unlink()
+    return dict(file=target.relative_to(art).as_posix(), sha256=sha(target), width=size[0], height=size[1],
+                alpha=alpha_file.relative_to(art).as_posix(), alpha_sha256=sha(alpha_file))
+
+
 def compress_units(art: Path, index_name: str = "srw64-units-hd.json") -> int:
     """Whole HD unit poses (and the frames derived from them, srw64-unit-extras-hd.json):
     scaled to UNIT_SCALE (UNIT_LIMIT at most), then JPEG colour and an alpha PNG beside
@@ -136,30 +167,35 @@ def compress_units(art: Path, index_name: str = "srw64-units-hd.json") -> int:
     index = json.loads(index_path.read_text())
     master = index["scale"]
     done = {}                                     # rows sharing one file (cutin_hd.py share): compressed once
+
+    def split(name: str) -> dict:
+        if name not in done:
+            done[name] = split_picture(art, name, master)
+        return done[name]
     for row in index["images"]:
-        if row["file"] in done:
-            row.update(done[row["file"]])
-            continue
-        source = art / row["file"]
-        with Image.open(source) as image:
-            image = image.convert("RGBA")
-            factor = min(1.0, UNIT_SCALE / master, UNIT_LIMIT / max(image.size))
-            size = (max(1, round(image.width * factor)), max(1, round(image.height * factor)))
-            colour, alpha = image.convert("RGB"), image.getchannel("A")
-            if size != image.size:
-                colour = colour.resize(size, Image.Resampling.LANCZOS)
-                alpha = alpha.resize(size, Image.Resampling.LANCZOS)
-        target, alpha_file = source.with_suffix(".jpg"), source.with_suffix(".alpha.png")
-        jpeg(colour, target)
-        Image.merge("LA", (Image.new("L", size, 0), alpha)).save(alpha_file, optimize=True)
-        source.unlink()
-        fields = dict(file=target.relative_to(art).as_posix(), sha256=sha(target), width=size[0], height=size[1],
-                      alpha=alpha_file.relative_to(art).as_posix(), alpha_sha256=sha(alpha_file))
-        done[row["file"]] = fields
-        row.update(fields)
+        row.update(split(row["file"]))
+        if "variants" in row:
+            made = [split(name) for name in row["variants"]]
+            row.update(variants=[m["file"] for m in made], variants_sha256=[m["sha256"] for m in made])
     index.update(scale=UNIT_SCALE, limit=UNIT_LIMIT)
     index_path.write_text(json.dumps(index, indent=2) + "\n")
     return len(index["images"])
+
+
+def compress_sequences(art: Path) -> int:
+    """The big explosions' pictures: split like the sprites, at their own size."""
+    index_path = art / "srw64-battle-sequences.json"
+    if not index_path.is_file():
+        return 0
+    index = json.loads(index_path.read_text())
+    done = {}
+    for picture in (p for row in index["sequences"] for p in row["pictures"]):
+        name = picture["file"]
+        if name not in done:
+            done[name] = split_picture(art, name)
+        picture.update(done[name])
+    index_path.write_text(json.dumps(index, indent=2) + "\n")
+    return len(done)
 
 
 def compress_rt64(art: Path) -> int:
@@ -171,7 +207,7 @@ def compress_rt64(art: Path) -> int:
         return 0
     smaller = 0
     for row in json.loads(database.read_text())["textures"]:
-        path = art / row["path"]
+        path = inside(art, row["path"])
         if path.suffix != ".png" or not path.is_file():
             continue
         with Image.open(path) as image:
@@ -194,7 +230,7 @@ def compress(art: Path) -> dict:
     return {"backgrounds": compress_backgrounds(art), "portraits": compress_portraits(art),
             "units": compress_units(art), "unit_extras": compress_units(art, "srw64-unit-extras-hd.json"),
             "battle_sprites": compress_units(art, "srw64-battle-sprites-hd.json"),
-            "tactical_maps": compress_tactical_maps(art),
+            "battle_sequences": compress_sequences(art), "tactical_maps": compress_tactical_maps(art),
             "rt64_resaved": compress_rt64(art), "jpeg_quality": QUALITY, "jpeg_subsampling": SUBSAMPLING}
 
 

@@ -160,6 +160,12 @@ inline Screenshots& screenshots(){static Screenshots value;return value;}
 // whenever the queue is full, so a slow encoder slows the game rather than dropping frames.
 class Recording {
 public:
+    // A host that quits in the middle of a recording.
+    ~Recording() {
+        {std::lock_guard lock(mutex);on=false;stopping=true;}
+        ready.notify_all();
+        if(worker.joinable())worker.join();
+    }
     struct Options {
         uint32_t width=960, fps=30;
         std::string ffmpeg;       // "" : SRW64_FFMPEG, else "ffmpeg"
@@ -248,6 +254,9 @@ public:
     }
     // Render thread, once per present: whether to read this one back.
     bool active() const {return on.load() && gate.load();}
+    // The timeline's tick at this VI: a renderer that reads its presents back itself need not
+    // draw and read a second one within a tick (GL, where that falls behind the game).
+    int64_t tick_at(uint64_t vi) const {return int64_t(vi*opts.fps/60);}
     // Game thread, for a gated recording: the frames from here on are taken / none after this.
     void open_gate(){if(on.load() && !gate.exchange(true))gate_opened_vi=srw64_current_vi();}
     void close_gate(){if(on.load() && gate.exchange(false))gate_closed_vi=srw64_current_vi();}

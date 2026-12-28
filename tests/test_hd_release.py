@@ -69,7 +69,7 @@ class CompressHdTests(unittest.TestCase):
         compress = load("compress_hd")
         with tempfile.TemporaryDirectory() as tmp:
             art = self.art(Path(tmp))
-            self.assertEqual(compress.compress(art), {"backgrounds": 1, "portraits": 1, "units": 0, "unit_extras": 0, "battle_sprites": 0, "tactical_maps": 0,
+            self.assertEqual(compress.compress(art), {"backgrounds": 1, "portraits": 1, "units": 0, "unit_extras": 0, "battle_sprites": 0, "battle_sequences": 0, "tactical_maps": 0,
                                                       "rt64_resaved": 0, "jpeg_quality": 92, "jpeg_subsampling": "4:2:0"})
             row = json.loads((art / "srw64-portraits-hd.json").read_text())["images"][0]
             self.assertEqual((row["file"], row["alpha"]), ("portraits/portrait-9.jpg", "portraits/portrait-9.alpha.png"))
@@ -140,6 +140,49 @@ class CompressHdTests(unittest.TestCase):
             self.assertEqual((row["file"], row["alpha"], row["frame"]), ("unit-extras/2237-1636-2997-f0.jpg", "unit-extras/2237-1636-2997-f0.alpha.png", 0))
             self.assertEqual((row["width"], row["height"]), (48, 36))
 
+    def test_blast_variants_and_sequences_split_too(self):
+        compress = load("compress_hd")
+        with tempfile.TemporaryDirectory() as tmp:
+            art = Path(tmp)
+            for name, size in (("battle-sprites/f0", 48), ("battle-sprites/f0-b", 48), ("battle-sprites/f0-c", 48), ("kill-mob/k03", 1200)):
+                (art / name).parent.mkdir(exist_ok=True)
+                Image.new("RGBA", (size, size), (200, 90, 30, 128)).save(art / f"{name}.png")
+            rows = [{"scene": 4813, "atlas": 4853, "palette": palette, "frame": 0, "file": "battle-sprites/f0.png", "sha256": "x",
+                     "variants": ["battle-sprites/f0-b.png", "battle-sprites/f0-c.png"], "variants_sha256": ["x", "x"]} for palette in (1, 2)]
+            (art / "srw64-battle-sprites-hd.json").write_text(json.dumps({"schema": "srw64.unit-extra-images.v1", "scale": 5, "images": rows}))
+            (art / "srw64-battle-sequences.json").write_text(json.dumps({"schema": "srw64.battle-sequences.v1", "sequences": [
+                {"name": "kill-mob", "span": 384, "pictures": [{"k": 3, "file": "kill-mob/k03.png", "sha256": "x", "grow": 1.1}]}]}))
+            compress.compress_units(art, "srw64-battle-sprites-hd.json")
+            self.assertEqual(compress.compress_sequences(art), 1)
+            for row in json.loads((art / "srw64-battle-sprites-hd.json").read_text())["images"]:
+                self.assertEqual(row["variants"], ["battle-sprites/f0-b.jpg", "battle-sprites/f0-c.jpg"])
+                self.assertEqual(row["variants_sha256"], [compress.sha(art / name) for name in row["variants"]])
+            picture = json.loads((art / "srw64-battle-sequences.json").read_text())["sequences"][0]["pictures"][0]
+            self.assertEqual((picture["file"], picture["alpha"], picture["k"], picture["grow"]),
+                             ("kill-mob/k03.jpg", "kill-mob/k03.alpha.png", 3, 1.1))
+            self.assertEqual(picture["sha256"], compress.sha(art / picture["file"]))
+            self.assertEqual(Image.open(art / picture["file"]).size, (1200, 1200))   # as large as it was made
+            # The host finds a picture's alpha by its name (rgba_file.hpp): one beside each.
+            for name in ("battle-sprites/f0-b", "battle-sprites/f0-c", "kill-mob/k03"):
+                self.assertEqual(Image.open(art / f"{name}.alpha.png").getpixel((5, 5))[1], 128)
+                self.assertFalse((art / f"{name}.png").exists())
+
+    def test_an_index_naming_files_outside_the_pack_is_refused(self):
+        compress = load("compress_hd")
+        with tempfile.TemporaryDirectory() as tmp:
+            masters, art = Path(tmp) / "masters", Path(tmp) / "art"
+            (masters / "map-000").mkdir(parents=True)
+            art.mkdir()
+            Image.new("RGB", (8, 8), (1, 2, 3)).save(masters / "map-000/base.png")
+            (masters / "map-000/meta.json").write_text("{}")
+            (masters / "tactical-maps.json").write_text(json.dumps({"maps": [{"folder": "map-000", "files": {}}]}))
+            before = {p: p.read_bytes() for p in masters.rglob("*") if p.is_file()}
+            for root in (str(masters), "../masters"):
+                (art / "srw64-tactical-maps.json").write_text(json.dumps({"root": root}))
+                with self.assertRaises(ValueError):
+                    compress.compress_tactical_maps(art)
+            self.assertEqual({p: p.read_bytes() for p in masters.rglob("*") if p.is_file()}, before)
+
     def test_rt64_textures_lose_an_opaque_alpha_only(self):
         compress = load("compress_hd")
         with tempfile.TemporaryDirectory() as tmp:
@@ -176,6 +219,39 @@ class CompressHdTests(unittest.TestCase):
             self.assertEqual(alpha.getchannel("A").getpixel((0, 20)), 0)
             self.assertFalse((art / "backgrounds/background-5470-5478.png").exists())
 
+
+
+class CutinPackTests(unittest.TestCase):
+    """tools/hd_ai/cutin_hd.py keeps the pictures of `variants` when it writes a pack again."""
+
+    def test_shared_and_extended_packs_keep_the_variants(self):
+        sys.path[:0] = [str(ROOT), str(ROOT / "src")]
+        from unittest.mock import patch
+        from tools.hd_ai import cutin_hd
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            pack = root / "pack-v1"
+            pack.mkdir()
+            for name in ("4813-1-2-f0", "f0-b", "f0-c", "stray"):
+                (pack / f"{name}.png").write_bytes(name.encode())
+            row = {"scene": 4813, "atlas": 1, "palette": 2, "frame": 0, "file": "4813-1-2-f0.png", "sha256": "0" * 64,
+                   "variants": ["f0-b.png", "f0-c.png"], "variants_sha256": ["b", "c"]}
+            (pack / "battle-sprites.json").write_text(json.dumps({"images": [row, {**row, "palette": 3}]}))
+            (root / "manifest.json").write_text(json.dumps({"battle_sprites": {"path": "pack-v1"}}))
+            (root / "frames.json").write_text(json.dumps({"frames": [{**{k: row[k] for k in ("scene", "atlas", "palette", "frame")}, "set": "explosion"}]}))
+
+            def pack_row(r: dict, folder: Path) -> dict:
+                (folder / "4813-1-2-f0.png").write_bytes(b"new")
+                return {k: r[k] for k in ("scene", "atlas", "palette", "frame")} | {"file": "4813-1-2-f0.png", "sha256": "1" * 64}
+            with patch.multiple(cutin_hd, ROOT=root, OUT=root, MANIFEST=root / "manifest.json", pack_row=pack_row), patch("builtins.print"):
+                cutin_hd.share(root / "shared", False)
+                cutin_hd.extend(root / "replaced", False, ["explosion"], replace=True)
+            for name in ("shared", "replaced"):
+                rows = json.loads((root / name / "battle-sprites.json").read_text())["images"]
+                self.assertEqual([r["variants"] for r in rows], [row["variants"]] * 2)
+                self.assertEqual([r["variants_sha256"] for r in rows], [["b", "c"]] * 2)
+                self.assertTrue((root / name / "f0-c.png").exists())
+                self.assertFalse((root / name / "stray.png").exists())
 
 
 class HdVersionTests(unittest.TestCase):

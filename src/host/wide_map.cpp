@@ -14,10 +14,24 @@ namespace {
 int32_t view_extra = 0;       // Wv - 320
 float view_left = 0;          // the view's x = 0 in the picture
 bool drawing_wide = false;    // between begin and end
-// When begin last placed a draw. The frame boundary runs far more often than the game
-// builds a display list, so "shown" means within the last fifth of a second.
-std::atomic<int64_t> last_shown{INT64_MIN / 2};   // steady_clock nanoseconds; the debug status reads it too
+// When a scene (the widened map, the battle) last marked itself. The frame boundary runs far
+// more often than the game builds a display list, so "shown" means within the last fifth of a
+// second. A stall can last longer (a scene's models loading, a screenshot): until the game has
+// sent kLists display lists without a mark the scene still counts, or the frame after the stall
+// would be laid out for 4:3. A new overlay ends the scene, so a load after it does not count.
+struct Seen {
+    std::atomic<int64_t> time{INT64_MIN / 2};   // steady_clock nanoseconds; other threads read it too
+    std::atomic<uint64_t> list{};
+    std::atomic<bool> live{};
+};
+constexpr uint64_t kLists = 3;
+std::atomic<uint64_t> lists{};   // display lists taken (take_shape, once each)
+Seen map_seen, battle_seen;
 int64_t now() { return std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
+void mark(Seen& seen) { seen.time = now(); seen.list = lists.load(); seen.live = true; }
+bool shown(const Seen& seen) {
+    return now() - seen.time < 200'000'000 || (seen.live && lists - seen.list < kLists);
+}
 std::atomic<uint64_t> placed{};           // draws placed in the view, for the debug status
 std::atomic<int32_t> debug_map_width{}, debug_scroll{};
 // Game thread writes, the graphics thread takes.
@@ -68,7 +82,8 @@ void frame(uint8_t* rdram) {
     }
 }
 int32_t extra() { return view_extra; }
-bool map_shown() { return now() - last_shown < 200'000'000; }
+bool map_shown() { return shown(map_seen); }
+void overlay_loaded() { map_seen.live = false; battle_seen.live = false; }
 uint64_t placed_draws() { return placed; }
 int32_t map_width_seen() { return debug_map_width; }
 int32_t scroll_seen() { return debug_scroll; }
@@ -83,7 +98,7 @@ bool begin(uint8_t* rdram, int32_t cursor) {
         kExtended | kSetScissor, kOriginLeft << 2 | kOriginRight << 14, pair(left, 0), pair(-left, 240 * 4),
         kExtended | kSetRectAlign, kOriginLeft | kOriginLeft << 12, pair(left, 0), pair(left, 0)});
     drawing_wide = true;
-    last_shown = now();
+    mark(map_seen);
     ++placed;
     view_band_left = view_left;
     view_band_right = view_left + frame::kWidth + float(view_extra);
@@ -101,11 +116,8 @@ float view_offset() { return drawing_wide ? view_left : -1.f; }
 float view_left_now() { return view_left; }
 
 void mark_original() { frame_marks |= kOriginal; }
-namespace {
-std::atomic<int64_t> last_battle{INT64_MIN / 2};
-}
-void mark_battle() { frame_marks |= kBattle; last_battle = now(); }
-bool battle_shown() { return now() - last_battle < 200'000'000; }
+void mark_battle() { frame_marks |= kBattle; mark(battle_seen); }
+bool battle_shown() { return shown(battle_seen); }
 void open_sides(uint8_t* rdram, int32_t cursor) { open_rows(rdram, cursor, 0, 240); }
 void open_rows(uint8_t* rdram, int32_t cursor, float top, float bottom) {
     append(rdram, cursor, {kExtended | kPushScissor, 0,
@@ -136,6 +148,13 @@ void wipe_end(uint8_t* rdram, int32_t cursor, uint32_t begin) {
         uint32_t w0, w1;
         std::memcpy(&w0, rdram + at, 4); std::memcpy(&w1, rdram + at + 4, 4);
         if (w0 >> 24 != 0xF6) continue;
+        // Idle, the task draws its lines one pixel wide at the picture's two edges, lost in a
+        // television's border; scaled, they were a black strip down the right side.
+        if (((w0 >> 12) & 0xFFF) <= ((w1 >> 12) & 0xFFF) + 4) {
+            const uint32_t none = 0;   // G_NOOP
+            std::memcpy(rdram + at, &none, 4); std::memcpy(rdram + at + 4, &none, 4);
+            continue;
+        }
         w0 = (w0 & 0xFF000FFF) | std::min(scaled((w0 >> 12) & 0xFFF, true), 0xFFFu) << 12;
         w1 = (w1 & 0xFF000FFF) | std::min(scaled((w1 >> 12) & 0xFFF, false), 0xFFFu) << 12;
         std::memcpy(rdram + at, &w0, 4); std::memcpy(rdram + at + 4, &w1, 4);
@@ -150,6 +169,7 @@ void stretch_rects(uint8_t* rdram, int32_t cursor, bool on) {
 }
 Shape take_shape() {
     const int marks = frame_marks.exchange(0);
+    ++lists;
     Shape shape;
     shape.battle = marks & kBattle;
     if (marks & kOriginal) shape.fill = Shape::Fill::original;

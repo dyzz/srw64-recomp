@@ -521,6 +521,9 @@ def extend(into: Path, bind: bool, only: list[str] | None = None, replace: bool 
     for r in rows:                                # a hard link: drop it rather than write through to the bound pack
         (into / f"{r['scene']}-{r['atlas']}-{r['palette']}-f{r['frame']}.png").unlink(missing_ok=True)
     added = [pack_row(r, into) for r in rows]
+    old = {frame_key(r): r for r in index['images']}
+    for r in added:                               # a picture packed afresh keeps its frame's variants
+        r.update({k: v for k, v in old.get(frame_key(r), {}).items() if k in ('variants', 'variants_sha256')})
     keys = {frame_key(r) for r in added}
     keys.update((r['scene'], *HUMAN_EVADE_WRONG_ATLAS, r['frame'])
                 for r in rows if r['scene'] in HUMAN_EVADE_FOLLOW_ONS and r.get('set') == 'human')
@@ -564,6 +567,7 @@ def share_files(folder: Path, index: dict) -> None:
 
 def write_pack_index(folder: Path, index: dict) -> None:
     named = {r['file'] for r in index['images']} | {r['file'] for r in index.get('scenes', [])}
+    named |= {name for r in index['images'] for name in r.get('variants', [])}
     for path in folder.glob('*.png'):
         if path.name not in named:
             path.unlink()
@@ -602,6 +606,11 @@ def rescale(into: Path, bind: bool) -> None:
             done[r['file']] = {'file': name, 'sha256': hashlib.sha256((into / name).read_bytes()).hexdigest(),
                                'width': image.width, 'height': image.height, 'scale': EFFECT_SCALE}
         r.update(done[r['file']])
+        for i, name in enumerate(r.get('variants', [])):       # drawn over the same quad: the same size
+            image = pack_image(Image.open(current / name), PACK_SCALE * PACK_SCALE / EFFECT_SCALE)
+            (into / name).unlink(missing_ok=True)
+            image.save(into / name, optimize=True)
+            r['variants_sha256'][i] = hashlib.sha256((into / name).read_bytes()).hexdigest()
         count += 1
     share_files(into, index)
     print(count, 'effect rows at', EFFECT_SCALE, 'x,', len({r['file'] for r in index['images']}), 'files ->', into.name)

@@ -16,6 +16,7 @@
 #include <cstdint>
 #include <map>
 #include <memory>
+#include <mutex>
 #include <span>
 #include <tuple>
 #include <variant>
@@ -106,6 +107,40 @@ private:
     std::unique_ptr<plume::RenderTexture> texture;
 };
 
+// A texture and the view shaders read it through (one of a Tile's).
+struct View {
+    const plume::RenderTexture* texture = nullptr;
+    const plume::RenderTextureView* view = nullptr;
+};
+
+// False where Plume's allocation failed: it returns an object without its native handle
+// (native_gpu_made.cpp). `format` tells the backend.
+bool made(plume::RenderShaderFormat format, const plume::RenderTexture& texture);
+bool made(plume::RenderShaderFormat format, const plume::RenderTextureView& view);
+bool made(plume::RenderShaderFormat format, const plume::RenderFramebuffer& framebuffer);
+
+// A one-sample colour and depth target of the host's own, drawn before RT64's scene pass opens
+// (NativeMeshPrepare) and read in it.
+class Tile {
+public:
+    static constexpr plume::RenderFormat kColour = plume::RenderFormat::R8G8B8A8_UNORM, kDepth = plume::RenderFormat::D32_FLOAT;
+    Tile(uint32_t width, uint32_t height);   // throws where it cannot be made
+    ~Tile();
+    // Binds it, cleared to nothing (0) and the far depth (1).
+    void begin(plume::RenderCommandList* list);
+    // Ends its pass: shaders may read it.
+    void end(plume::RenderCommandList* list);
+    plume::RenderFramebuffer* framebuffer() const;
+    View colour() const;
+    View depth() const;
+    uint32_t width() const { return width_; }
+    uint32_t height() const { return height_; }
+private:
+    struct Parts;
+    uint32_t width_, height_;
+    std::shared_ptr<Parts> parts;
+};
+
 // Immutable shader-readable data (StructuredBuffer<uint>), such as mesh vertices and
 // indices. Needs gpu::init.
 class Buffer {
@@ -124,7 +159,7 @@ struct Slot {
     enum Kind : uint8_t { texture, buffer, sampler } kind = texture;
     Sampler filter{};  // for samplers (immutable)
 };
-using Resource = std::variant<Texture*, Buffer*>;
+using Resource = std::variant<Texture*, Buffer*, View>;
 
 // One shader pair with its own resources. Pipelines are made per RT64 target and State.
 class Program {
@@ -152,6 +187,7 @@ private:
     std::unique_ptr<plume::RenderPipelineLayout> layout;
     using Key = std::tuple<plume::RenderFormat, plume::RenderFormat, plume::RenderSampleCounts, State>;
     mutable std::map<Key, std::unique_ptr<plume::RenderPipeline>> pipelines;
+    mutable std::mutex pipelines_mutex;   // RT64 also draws the 1x picture for the RDRAM, on another thread
     void create() const;
 };
 }

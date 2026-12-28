@@ -69,6 +69,12 @@ void set_palette_sources(std::map<uint16_t, uint16_t> sources);
 // Render-hook init, after gpu::init (native_gpu.hpp).
 void gpu_init();
 void shutdown();
+// The light of a unit blowing up (kill_blast.hpp) with the art pack's sequence of pictures
+// (srw64-battle-sequences.json), for the ground's shading: where the blast is in the game's
+// world and in its camera's view, how far it reaches, its colour and strength. Strength 0:
+// none, or the original's pictures show. Any thread, when the ground's draw is classified.
+struct BlastLight { float at[3]{}, viewed[3]{}, radius = 0, rgb[3]{}, strength = 0; };
+BlastLight blast_light(const uint8_t* rdram);
 // Out of sight (graphics.cpp, Android), with the GPU idle: every texture and decoded picture
 // this layer can make again goes; each comes back when next drawn.
 void trim_background();

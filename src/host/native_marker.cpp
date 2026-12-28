@@ -17,6 +17,8 @@
 #include "../gl/display_list.hpp"
 #endif
 #include "hd_texture.hpp"
+#include "native_sprite.hpp"
+#include "ship_tile.hpp"
 #include "renderer_mode.hpp"
 #include "json/json.hpp"
 #include "stb/stb_image.h"
@@ -32,9 +34,11 @@
 #include <atomic>
 #include <chrono>
 #include <cmath>
+#include <condition_variable>
 #include <cstdio>
 #include <cstring>
 #include <fstream>
+#include <future>
 #include <map>
 #include <memory>
 #include <mutex>
@@ -53,8 +57,8 @@ using json = nlohmann::json;
 std::vector<uint8_t> reference, vertices, indices;
 std::filesystem::path output;
 #ifndef SRW64_GL_ONLY
-// src/host/shaders/Hd{Marker,Ring,Model,Shadow,Trail,Plate}{VS,PS}.hlsl (NativeMarker.hlsli).
-std::unique_ptr<gpu::Program> markerProgram, ringProgram, modelProgram, shadowProgram, trailProgram, plateProgram, bakedProgram, waterProgram, paintedProgram, sceneryProgram;
+// src/host/shaders/Hd{Marker,Ring,Model,ShipTile,Shadow,Trail,Plate}{VS,PS}.hlsl (NativeMarker.hlsli).
+std::unique_ptr<gpu::Program> markerProgram, ringProgram, modelProgram, shipTileProgram, shadowProgram, trailProgram, plateProgram, bakedProgram, waterProgram, paintedProgram, sceneryProgram;
 std::unique_ptr<gpu::Buffer> vertexBuffer, indexBuffer;
 std::unique_ptr<plume::RenderDescriptorSet> markerMesh;
 #endif
@@ -114,7 +118,7 @@ struct Model {
     bool solid = false;    // scenery on a layer without the depth test sorts itself (render_model)
     // Loaded when a battle first calls it and dropped some time after the last (load_scenery):
     // the pack holds hundreds.
-    bool lazy = false, broken = false, resident = false;
+    bool lazy = false, broken = false, resident = false, loading = false;
     std::filesystem::path verticesFile, indicesFile;
     std::vector<std::filesystem::path> pictureFiles;
     std::string referenceSha256;
@@ -128,6 +132,7 @@ struct Model {
         std::vector<uint8_t> pixels;
         int width = 0, height = 0;
 #ifndef SRW64_GL_ONLY
+        std::vector<std::vector<uint8_t>> levels;   // instead of the pixels: with the mips, made off the renderer's thread
         std::unique_ptr<gpu::Texture> texture;
 #endif
 #ifdef SRW64_GL_RENDERER
@@ -154,6 +159,7 @@ struct Model {
     std::shared_ptr<Picture> shadow;
     std::array<float, 4> shadowRect{};   // x0, z0, x1, z1 of the picture, in the model's units
     float shadowHeight = 0;              // the hull's mean height over its origin
+    std::array<float, 3> low{}, high{};  // colour: the mesh's box
     uint64_t shadows{};
 #ifndef SRW64_GL_ONLY
     std::unique_ptr<plume::RenderDescriptorSet> shadowSet;
@@ -177,7 +183,8 @@ struct Model {
 std::vector<std::unique_ptr<Model>> models;
 // The lazy ones by the place of their first triangle command.
 std::unordered_multimap<uint32_t, uint32_t> scenery;
-std::mutex sceneryMutex;   // residency: the game's display lists load, the renderer drops
+std::mutex sceneryMutex;   // residency: the game's display lists and the preload load, the renderer drops
+std::condition_variable sceneryLoaded;
 std::map<std::filesystem::path, std::weak_ptr<Model::Picture>> sceneryPictures;
 constexpr uint32_t kSkipTriangles = 0xFFFFFFFF;   // a replaced list's other commands: not even a draw (native_model_hook_patches.py)
 
@@ -315,18 +322,18 @@ std::shared_ptr<Model::Picture> read_picture(const std::filesystem::path& file) 
     return shared;
 }
 
-void check_mesh(const Model& m) {
-    if (m.vertices.empty() || m.vertices.size() % m.stride || m.indices.empty() || m.indices.size() % 12)
+void check_mesh(const Model& m, const std::vector<uint8_t>& vertices, const std::vector<uint8_t>& indices) {
+    if (vertices.empty() || vertices.size() % m.stride || indices.empty() || indices.size() % 12)
         throw std::runtime_error("Invalid native model sizes for resource " + std::to_string(m.resource));
-    const size_t count = m.vertices.size() / m.stride;
-    for (size_t i = 0; i < m.indices.size(); i += 4) {
-        uint32_t index; std::memcpy(&index, m.indices.data() + i, 4);
+    const size_t count = vertices.size() / m.stride;
+    for (size_t i = 0; i < indices.size(); i += 4) {
+        uint32_t index; std::memcpy(&index, indices.data() + i, 4);
         if (index >= count) throw std::runtime_error("Native model index out of range");
     }
     if (m.shading == Shading::scenery) return;   // whole numbers
     for (size_t v = 0; v < count; ++v)
         for (size_t k = 0; k < 6; ++k) {
-            float value; std::memcpy(&value, m.vertices.data() + v * m.stride + k * 4, 4);
+            float value; std::memcpy(&value, vertices.data() + v * m.stride + k * 4, 4);
             if (!std::isfinite(value)) throw std::runtime_error("Native model non-finite vertex");
         }
 }
@@ -444,34 +451,73 @@ uint32_t fingerprint(const uint8_t *image) {
     return hash;
 }
 
-// Everything a scenery model needs, read at once: a scene never shows half replaced. The
-// battle's own loading hides it.
-bool load_scenery(Model& m) {
+// A scenery picture, with its mips where RT64 draws: on the loading thread, not the renderer's.
+std::shared_ptr<Model::Picture> read_scenery_picture(const std::filesystem::path& file) {
+    auto picture = read_picture(file);
+#ifndef SRW64_GL_ONLY
+    if (!renderer_mode::gl()) {
+        picture->levels = gpu::rgba_mips(std::move(picture->pixels), picture->width, picture->height);
+        picture->pixels = {};
+    }
+#endif
+    return picture;
+}
+#ifdef SRW64_GL_ONLY
+constexpr auto kPictureLaunch = std::launch::deferred;   // prepared ones, a read each
+#else
+constexpr auto kPictureLaunch = std::launch::async;
+#endif
+
+// Everything a scenery model needs, read at once: a scene never shows half replaced. Read
+// ahead when the battle's place is known (preload_scenery), else at the first draw. The reading
+// is done without the lock, held on entry and on return; who finds another at it waits.
+bool load_scenery(Model& m, std::unique_lock<std::mutex>& lock) {
+    sceneryLoaded.wait(lock, [&] { return !m.loading; });
     if (m.resident || m.broken) return m.resident;
+    std::vector<std::shared_ptr<Model::Picture>> pictures;
+    if (m.shading != Shading::hidden)
+        for (const auto& file : m.pictureFiles) pictures.push_back(sceneryPictures[file].lock());
+    const bool original = m.reference.empty();
+    std::vector<uint8_t> reference, vertices, indices;
+    m.loading = true;
+    lock.unlock();
+    std::string failure;
     try {
+        if (original) reference = original_resource(m.resource, m.referenceBytes, m.referenceSha256);
         if (m.shading != Shading::hidden) {
-            m.vertices = read(m.verticesFile);
+            std::vector<std::future<std::shared_ptr<Model::Picture>>> loads(pictures.size());
+            for (size_t i = 0; i < loads.size(); ++i)   // side by side: a sheet takes a phone some 100 ms
+                if (!pictures[i]) loads[i] = std::async(kPictureLaunch, read_scenery_picture, m.pictureFiles[i]);
+            vertices = read(m.verticesFile);
             const auto packed = read(m.indicesFile);   // 16-bit
-            m.indices.resize(packed.size() * 2);
+            indices.resize(packed.size() * 2);
             for (size_t i = 0; i + 1 < packed.size(); i += 2) {
                 uint16_t index; std::memcpy(&index, packed.data() + i, 2);
                 const uint32_t wide = index;
-                std::memcpy(m.indices.data() + i * 2, &wide, 4);
+                std::memcpy(indices.data() + i * 2, &wide, 4);
             }
-            check_mesh(m);
-            m.pictures.clear();
-            for (const auto& file : m.pictureFiles) {
-                auto picture = sceneryPictures[file].lock();
-                if (!picture) sceneryPictures[file] = picture = read_picture(file);
-                m.pictures.push_back(std::move(picture));
-            }
+            check_mesh(m, vertices, indices);
+            for (size_t i = 0; i < loads.size(); ++i)
+                if (loads[i].valid()) pictures[i] = loads[i].get();
         }
+    } catch (const std::exception& error) { failure = error.what(); }
+    lock.lock();
+    m.loading = false;
+    if (failure.empty()) {
+        for (size_t i = 0; i < pictures.size(); ++i) {   // another model may have read the same meanwhile
+            auto& shared = sceneryPictures[m.pictureFiles[i]];
+            if (auto theirs = shared.lock()) pictures[i] = std::move(theirs);
+            else shared = pictures[i];
+        }
+        if (original) m.reference = std::move(reference);
+        m.vertices = std::move(vertices); m.indices = std::move(indices); m.pictures = std::move(pictures);
+        m.used = std::chrono::steady_clock::now();
         m.resident = true;
-    } catch (const std::exception& error) {
+    } else {
         m.broken = true;
-        m.vertices.clear(); m.indices.clear(); m.pictures.clear();
-        hd_texture::left_out(error.what());
+        hd_texture::left_out(failure);
     }
+    sceneryLoaded.notify_all();
     return m.resident;
 }
 
@@ -492,6 +538,42 @@ void read_backdrop_fade(const uint8_t *rdram) {
         left *= 1 - alpha;
     }
     backdropFade = uint32_t(colour[0]) << 24 | uint32_t(colour[1]) << 16 | uint32_t(colour[2]) << 8 | uint32_t(left * 255 + .5f);
+}
+
+// The light of a unit blowing up on this display list's ground (native_sprite.hpp).
+std::mutex blastMutex;
+sprites::BlastLight blastLight;
+
+void read_blast_light(const uint8_t *rdram) {
+    const auto light = sprites::blast_light(rdram);
+    std::lock_guard lock(blastMutex);
+    blastLight = light;
+}
+
+// It in a model's own space, by the model's transform (row vectors, to the game's world, or to
+// the view with `viewed`): the place and the radius, the colour and the strength. All 0 with
+// no blast. The models are scaled alike along every axis.
+void blast_lamp(const float *m, bool viewed, float *out) {
+    std::fill(out, out + 8, 0.f);
+    sprites::BlastLight light;
+    {
+        std::lock_guard lock(blastMutex);
+        light = blastLight;
+    }
+    if (light.strength <= 0) return;
+    const float *at = viewed ? light.viewed : light.at;
+    const float d[3] = {at[0] - m[12], at[1] - m[13], at[2] - m[14]};
+    const float a = m[0], b = m[1], c = m[2], e = m[4], f = m[5], g = m[6], h = m[8], i = m[9], j = m[10];
+    const float A = f * j - g * i, B = g * h - e * j, C = e * i - f * h, det = a * A + b * B + c * C;
+    const float scale = std::cbrt(std::fabs(det));
+    if (!(scale > 1e-6f) || !std::isfinite(scale)) return;
+    // d times the inverse, whose columns are the cofactors of each row over the determinant
+    out[0] = (d[0] * A + d[1] * B + d[2] * C) / det;
+    out[1] = (d[0] * (c * i - b * j) + d[1] * (a * j - c * h) + d[2] * (b * h - a * i)) / det;
+    out[2] = (d[0] * (b * g - c * f) + d[1] * (c * e - a * g) + d[2] * (a * f - b * e)) / det;
+    out[3] = light.radius / scale;
+    std::copy(light.rgb, light.rgb + 3, out + 4);
+    out[7] = light.strength;
 }
 
 // What a front layer of water keeps of its own colour (3) and what it takes on (0..2).
@@ -529,7 +611,8 @@ uint32_t classify_scenery(const uint8_t *rdram, uint32_t base, uintptr_t offset)
         Model& m = *models[it->second];
         if (!m.records.empty() && !std::binary_search(m.records.begin(), m.records.end(), record)) continue;
         if (m.fingerprint != print || m.broken || base > 0x800000 - m.referenceBytes) continue;
-        std::lock_guard lock(sceneryMutex);
+        std::unique_lock lock(sceneryMutex);
+        sceneryLoaded.wait(lock, [&] { return !m.loading; });
         if (m.reference.empty()) {
             try {
                 m.reference = original_resource(m.resource, m.referenceBytes, m.referenceSha256);
@@ -541,14 +624,33 @@ uint32_t classify_scenery(const uint8_t *rdram, uint32_t base, uintptr_t offset)
         }
         if (std::memcmp(rdram + base, m.reference.data(), m.reference.size())) continue;
         if (!hd_mode()) { ++m.original; return 0; }
-        if (!load_scenery(m)) return 0;
+        if (!load_scenery(m, lock)) return 0;
         m.used = std::chrono::steady_clock::now();
         ++m.classified;
         last = {true, base, it->second, offset};
         if (m.shading == Shading::water && m.alpha < 1) read_backdrop_fade(rdram);
+        if (m.shading == Shading::scenery || m.shading == Shading::painted) read_blast_light(rdram);
         return m.shading == Shading::hidden ? kSkipTriangles : kModelIdBase | it->second << 1;
     }
     return 0;
+}
+
+// The models a battle on this background draws (the ROM resources of its layers).
+void load_battle(uint32_t record, const std::vector<uint16_t>& resources) {
+    if (!hd_mode()) return;
+    for (size_t i = 0; i < models.size(); ++i) {
+        Model& m = *models[i];
+        if (!m.lazy || std::find(resources.begin(), resources.end(), m.resource) == resources.end()) continue;
+        if (!m.records.empty() && !std::binary_search(m.records.begin(), m.records.end(), record)) continue;
+        // The general entry of a list that has one for this record goes unused.
+        if (m.records.empty() && std::any_of(models.begin(), models.end(), [&](const auto& other) {
+                return other->lazy && other->resource == m.resource && other->draw_command == m.draw_command &&
+                    std::binary_search(other->records.begin(), other->records.end(), record);
+            })) continue;
+        std::unique_lock lock(sceneryMutex);
+        load_scenery(m, lock);
+        m.used = std::chrono::steady_clock::now();
+    }
 }
 
 // Scenes gone for a while give their memory back, on the renderer's thread.
@@ -562,7 +664,7 @@ void drop_scenery() {
         Model& m = *models[index];
         if (!m.resident || now - m.used < std::chrono::seconds(20)) continue;
 #ifndef SRW64_GL_ONLY
-        gpu::retire(std::shared_ptr<plume::RenderDescriptorSet>(m.mesh.release()));
+        if (m.mesh) gpu::retire(std::shared_ptr<plume::RenderDescriptorSet>(m.mesh.release()));
         m.vertexBuffer.reset(); m.indexBuffer.reset();
 #endif
 #ifdef SRW64_GL_RENDERER
@@ -600,6 +702,7 @@ uint32_t classify_models(const uint8_t *rdram, uint32_t base, uintptr_t offset) 
         }
         ++m.classified;
         if (m.shading == Shading::water && m.alpha < 1) read_backdrop_fade(rdram);
+        if (m.shading == Shading::painted && offset == m.draw_command) read_blast_light(rdram);
         const bool ground = offset == m.draw_command && m.shadow && ship_over_ground(rdram);
         return kModelIdBase | (ground ? kOverGround : 0) | uint32_t(i) << 1 | (offset == m.draw_command ? 0 : 1);
     }
@@ -690,7 +793,7 @@ struct Uniforms {
 
 // Transforms come from the immutable workload that carried the marked draw.
 Uniforms uniforms(const RT64::NativeMeshDraw& call, hlslpp::float4x4 *mvpOut = nullptr, uint32_t *worldIndexOut = nullptr,
-                  const hlslpp::float4x4 *local = nullptr) {
+                  const hlslpp::float4x4 *local = nullptr, hlslpp::float4x4 *worldOut = nullptr) {
     const auto& d = call.workload->drawData;
     const auto worldIndex = d.worldIndices.at(call.vertexIndex);
     const auto& guestWorld = d.lerpWorldTransforms.empty() ? d.worldTransforms.at(worldIndex) : d.lerpWorldTransforms.at(worldIndex);
@@ -708,6 +811,7 @@ Uniforms uniforms(const RT64::NativeMeshDraw& call, hlslpp::float4x4 *mvpOut = n
     u.screen[0] = call.screenScale[0]; u.screen[1] = call.screenScale[1];
     u.screen[2] = call.screenOffset[0]; u.screen[3] = call.screenOffset[1];
     if (mvpOut) *mvpOut = mvp;
+    if (worldOut) *worldOut = world;
     if (worldIndexOut) *worldIndexOut = worldIndex;
     return u;
 }
@@ -763,8 +867,8 @@ void log_draw(const RT64::NativeMeshDraw& call, uint64_t count, uint32_t resourc
 
 void upload_picture(Model::Picture& picture) {
     picture.texture = std::make_unique<gpu::Texture>(picture.width, picture.height, plume::RenderFormat::R8G8B8A8_UNORM,
-        gpu::rgba_mips(std::move(picture.pixels), picture.width, picture.height));
-    picture.pixels = {};
+        picture.levels.empty() ? gpu::rgba_mips(std::move(picture.pixels), picture.width, picture.height) : std::move(picture.levels));
+    picture.pixels = {}; picture.levels = {};
 }
 
 // Before the ship: over the map drawn already, under the trail and the marker that follow.
@@ -779,6 +883,172 @@ void render_shadow(plume::RenderCommandList *list, plume::RenderFramebuffer *fra
     if (draw(list, framebuffer, call, *shadowProgram, overlay_state(call), m.shadowSet.get(), u, 4, &quad, sizeof(quad))) ++m.shadows;
 }
 
+// A ship drawn larger into a target of its own, then averaged over its place in the scene: where
+// the scene has one sample (phones without VK_EXT_sample_locations, or MSAA off), its edges are
+// smooth all the same. RT64 calls prepare_ships before each scene pass, so that pass is not
+// broken; the tiles serve that pass only. The command list runs in order, with barriers in
+// Tile, so one recording may fill a tile again for a later pass.
+struct ShipTile {
+    std::shared_ptr<gpu::Tile> tile;
+    std::shared_ptr<plume::RenderDescriptorSet> set;
+    const RT64::Workload *workload = nullptr;   // with `draw`, the draw it holds; none: free
+    uint32_t draw = 0;
+    ship_tile::Rect rect;
+    int samples = 1;
+    std::chrono::steady_clock::time_point used{};
+};
+std::vector<ShipTile> shipTiles;
+std::mutex shipTileMutex;   // the idle check comes from either of RT64's drawing threads
+std::atomic<bool> shipTilesFailed{false};
+
+// The 1x picture RT64 draws for the RDRAM, on another thread, keeps the direct draw.
+bool ship_tiles_wanted(const RT64::NativeMeshDraw& call) {
+    return call.sampleCount == plume::RenderSampleCount::COUNT_1 && call.colorFormat != plume::RenderFormat::UNKNOWN
+        && call.viewport.height > call.fbHeight * 1.01f;
+}
+
+Model *ship_of(const RT64::NativeMeshDraw& call) {
+    if ((call.id & 0xFFFF0000u) != kModelIdBase || call.id & 1 || !call.workload) return nullptr;
+    const size_t index = (call.id & (kOverGround - 1)) >> 1;
+    if (index >= models.size()) return nullptr;
+    Model& m = *models[index];
+    return m.shading == Shading::colour && m.mesh ? &m : nullptr;
+}
+
+void drop_tile(ShipTile& slot) {
+    gpu::retire(std::move(slot.set));
+    slot.set = nullptr;
+    slot.tile.reset();
+}
+
+void drop_ship_tiles(std::chrono::steady_clock::duration unused) {
+    const auto now = std::chrono::steady_clock::now();
+    std::lock_guard lock(shipTileMutex);
+    std::erase_if(shipTiles, [&](ShipTile& slot) {
+        if (now - slot.used < unused) return false;
+        drop_tile(slot);
+        return true;
+    });
+}
+
+// Every ship is drawn directly from here on.
+void ship_tiles_off(const std::exception& error) {
+    shipTilesFailed = true;
+    std::fprintf(stderr, "SRW64_SHIP_AA off: %s\n", error.what());
+    std::lock_guard lock(shipTileMutex);
+    for (auto& slot : shipTiles) slot.workload = nullptr;   // RT64 uses its workloads again
+}
+
+void prepare_ship(plume::RenderCommandList *list, const RT64::NativeMeshDraw& call, Model& m) {
+    // Without both the ship's parts are not sorted as the tile's depth would tell.
+    if (call.depthCompare != call.depthWrite) return;
+    Uniforms u = uniforms(call);
+    const ship_tile::View view{call.viewport.x, call.viewport.y, call.viewport.width, call.viewport.height};
+    const ship_tile::Rect clip{std::max(call.scissor.left, int32_t(std::floor(view.x))), std::max(call.scissor.top, int32_t(std::floor(view.y))),
+                               std::min(call.scissor.right, int32_t(std::ceil(view.x + view.width))),
+                               std::min(call.scissor.bottom, int32_t(std::ceil(view.y + view.height)))};
+    const auto rect = ship_tile::bounds({u.mvp, u.viewportScale, u.viewportTranslate, u.resolution, u.screen}, m.low, m.high, view, clip);
+    if (!rect) return;
+    const int samples = ship_tile::samples(*rect);
+    if (samples < 2) return;
+    const int width = rect->width() * samples, height = rect->height() * samples;
+
+    std::shared_ptr<gpu::Tile> tile;
+    {
+        std::lock_guard lock(shipTileMutex);
+        // The smallest free texture that suits, else a new one: in the place of one no ship has
+        // taken for a second (a ship growing or shrinking on the way), or beside them.
+        const auto now = std::chrono::steady_clock::now();
+        const auto area = [](const ShipTile& slot) { return slot.tile->width() * slot.tile->height(); };
+        auto place = shipTiles.end(), stale = shipTiles.end();
+        for (auto slot = shipTiles.begin(); slot != shipTiles.end(); ++slot) {
+            if (slot->workload) continue;
+            if (slot->tile && ship_tile::suits(slot->tile->width(), slot->tile->height(), width, height)) {
+                if (place == shipTiles.end() || area(*slot) < area(*place)) place = slot;
+            } else if (now - slot->used > std::chrono::seconds(1)) stale = slot;
+        }
+        const bool fresh = place == shipTiles.end();
+        if (fresh) place = stale != shipTiles.end() ? stale : shipTiles.emplace(shipTiles.end());
+        ShipTile& slot = *place;
+        slot.used = now;
+        if (fresh) {
+            drop_tile(slot);
+            slot.tile = std::make_shared<gpu::Tile>(ship_tile::texture_side(width), ship_tile::texture_side(height));
+            slot.set = shipTileProgram->bind({slot.tile->colour(), slot.tile->depth()});
+        }
+        tile = slot.tile;
+    }
+
+    const auto screen = ship_tile::screen(u.screen, view, *rect);
+    std::copy(screen.begin(), screen.end(), u.screen);
+    RT64::NativeMeshDraw own = call;
+    own.viewport = plume::RenderViewport(0, 0, float(width), float(height));
+    own.scissor = plume::RenderRect(0, 0, width, height);
+    own.colorFormat = gpu::Tile::kColour;
+    own.depthFormat = gpu::Tile::kDepth;
+    tile->begin(list);
+    const bool drawn = draw(list, tile->framebuffer(), own, *modelProgram, mesh_state(call), m.mesh.get(), u, uint32_t(m.indices.size() / 4));
+    tile->end(list);
+    if (!drawn) return;
+
+    std::lock_guard lock(shipTileMutex);
+    const auto held = std::find_if(shipTiles.begin(), shipTiles.end(), [&](const ShipTile& slot) { return slot.tile == tile; });
+    if (held == shipTiles.end()) return;
+    ShipTile& slot = *held;
+    slot.workload = call.workload; slot.draw = call.drawIndex;
+    slot.rect = *rect; slot.samples = samples;
+    static bool logged = false;
+    if (!logged) std::fprintf(stderr, "SRW64_SHIP_AA active: tile %dx%d, %dx%d samples per scene pixel\n", width, height, samples, samples);
+    logged = true;
+}
+
+void prepare_ships(plume::RenderCommandList *list, const RT64::NativeMeshDraw *calls, uint32_t count) {
+    if (!count || shipTilesFailed || !shipTileProgram || !ship_tiles_wanted(calls[0])) return;
+    {
+        std::lock_guard lock(shipTileMutex);
+        for (auto& slot : shipTiles) slot.workload = nullptr;
+    }
+    try {
+        for (uint32_t i = 0; i < count; ++i)
+            if (Model *m = ship_of(calls[i])) prepare_ship(list, calls[i], *m);
+    } catch (const std::exception& error) {
+        ship_tiles_off(error);
+    }
+}
+
+// The ship's tile in its place. False without one: the ship is drawn directly.
+bool draw_ship_tile(plume::RenderCommandList *list, plume::RenderFramebuffer *framebuffer, const RT64::NativeMeshDraw& call) {
+    if (!shipTileProgram || !ship_tiles_wanted(call)) return false;
+    ShipTile slot;
+    {
+        std::lock_guard lock(shipTileMutex);
+        const auto found = std::find_if(shipTiles.begin(), shipTiles.end(), [&](const ShipTile& s) {
+            return s.workload && s.workload == call.workload && s.draw == call.drawIndex;
+        });
+        if (found == shipTiles.end()) return false;
+        slot = *found;
+    }
+    const auto quad = ship_tile::quad({call.viewport.x, call.viewport.y, call.viewport.width, call.viewport.height}, slot.rect);
+    float data[8] = {quad[0], quad[1], quad[2], quad[3], float(slot.rect.left), float(slot.rect.top), float(slot.samples), 0};
+    gpu::State state;
+    state.blend = gpu::Blend::premultiplied;
+    state.depth_test = call.depthCompare;
+    try {
+        // The colour, then the depth on its own (HdShipTilePS).
+        for (const bool depth : {false, true}) {
+            if (depth && !call.depthWrite) break;
+            state.depth_write = depth;
+            data[7] = depth ? 1.f : 0.f;
+            if (!shipTileProgram->begin(list, framebuffer, call, state, slot.set.get(), gpu::push_data(data, sizeof(data)))) return false;
+            list->drawInstanced(4, 1, 0, 0);
+        }
+    } catch (const std::exception& error) {
+        ship_tiles_off(error);
+        return false;
+    }
+    return true;
+}
+
 bool render_model(plume::RenderCommandList *list, plume::RenderFramebuffer *framebuffer, const RT64::NativeMeshDraw& call) {
     const size_t index = (call.id & (kOverGround - 1)) >> 1;
     if (index >= models.size()) return false;
@@ -788,8 +1058,8 @@ bool render_model(plume::RenderCommandList *list, plume::RenderFramebuffer *fram
     if (m.lazy) {
         if (!m.resident) return true;   // dropped with the draw still queued
     }
-    hlslpp::float4x4 mvp; uint32_t worldIndex{};
-    const Uniforms u = uniforms(call, &mvp, &worldIndex);
+    hlslpp::float4x4 mvp, world; uint32_t worldIndex{};
+    const Uniforms u = uniforms(call, &mvp, &worldIndex, nullptr, &world);
     const uint32_t count = uint32_t(m.indices.size() / 4);
     if (m.shading == Shading::hidden) {
         ++m.suppressed; return true;
@@ -800,7 +1070,7 @@ bool render_model(plume::RenderCommandList *list, plume::RenderFramebuffer *fram
         if (!m.mesh) {
             if (!program) return false;
             for (const auto& picture : m.pictures) {
-                if (!picture->texture && !picture->pixels.empty()) upload_picture(*picture);
+                if (!picture->texture && !(picture->pixels.empty() && picture->levels.empty())) upload_picture(*picture);
                 if (!picture->texture || !picture->texture->upload(list)) return false;
             }
             if (!m.vertexBuffer) {
@@ -817,12 +1087,17 @@ bool render_model(plume::RenderCommandList *list, plume::RenderFramebuffer *fram
         const bool scene = m.shading == Shading::scenery;
         const auto& w = m.waters;
         const auto fade = scene ? std::array<float, 4>{0, 0, 0, 1} : water_fade(m);
-        const float extra[24] = {eye[0], eye[1], eye[2], scene ? m.scale[0] : m.mirror[2],
+        float extra[32] = {eye[0], eye[1], eye[2], scene ? m.scale[0] : m.mirror[2],
             scene ? m.scale[1] : water_seconds(), scene ? m.scale[2] : m.alpha, scene ? m.alpha : m.mirror[0], m.mirror[1],
             m.tone[0] * fade[3], m.tone[1] * fade[3], m.tone[2] * fade[3], 0,
             scene ? m.haze[0] : w[0][0], scene ? m.haze[1] : w[0][1], scene ? m.haze[2] : w[0][2], scene ? m.haze[3] : fade[0],
             scene ? m.reach[0] : w[1][0], scene ? m.reach[1] : w[1][1], scene ? m.reach[2] : w[1][2], fade[1],
             scene ? m.glass[0] : w[2][0], scene ? m.glass[1] : w[2][1], scene ? m.glass[2] : w[2][2], fade[2]};
+        if (scene || m.shading == Shading::painted) {
+            float placed[16];
+            hlslpp::store(world, placed);
+            blast_lamp(placed, false, extra + 24);
+        }
         gpu::State state = mesh_state(call);
         if (scene) {
             state.blend = gpu::Blend::straight;   // the cards' edges; the rest is opaque
@@ -836,7 +1111,8 @@ bool render_model(plume::RenderCommandList *list, plume::RenderFramebuffer *fram
     } else {
         if (!modelProgram || !m.mesh) throw std::runtime_error("Native model missing immutable draw context");
         if (call.id & kOverGround) render_shadow(list, framebuffer, call, m, u);
-        if (!draw(list, framebuffer, call, *modelProgram, mesh_state(call), m.mesh.get(), u, count)) return false;
+        if (!draw_ship_tile(list, framebuffer, call) &&
+            !draw(list, framebuffer, call, *modelProgram, mesh_state(call), m.mesh.get(), u, count)) return false;
     }
     ++m.rendered;
     if (m.rendered == 1 || m.rendered % 60 == 0) log_draw(call, m.rendered, m.resource, m.indices.size()/12, u, mvp, worldIndex);
@@ -1021,7 +1297,20 @@ constexpr const char *kGlBakedPS =   // HdBakedPS
     "    vec3 sky = vec3(0.72, 0.82, 0.95);\n    float spec = pow(clamp(dot(n, normalize(key + view)), 0.0, 1.0), 90.0);\n"
     "    c = mix(c, sky, clamp(fresnel * 0.8, 0.0, 1.0)) + spec * 0.35;\n  }\n"
     "  gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);\n}\n";
+// HdBlastLight.hlsli; `from_eye` and the eye as each shader has them.
+#define SRW64_GL_BLAST_LIGHT \
+    "uniform vec4 u_lamp;\nuniform vec4 u_blast;\n" \
+    "vec3 blast_light(vec3 from_eye, bool card) {\n" \
+    "  vec3 n = cross(dFdx(from_eye), dFdy(from_eye));\n" \
+    "  if (u_blast.w <= 0.0) return vec3(1.0);\n" \
+    "  vec3 d = u_lamp.xyz - from_eye;\n" \
+    "  float a = clamp(1.0 - dot(d, d) / (u_lamp.w * u_lamp.w), 0.0, 1.0);\n" \
+    "  n *= inversesqrt(max(dot(n, n), 1e-20));\n" \
+    "  if (dot(n, from_eye) > 0.0) n = -n;\n" \
+    "  float facing = card ? 0.5 : clamp(dot(n, d * inversesqrt(max(dot(d, d), 1e-6))), 0.0, 1.0);\n" \
+    "  return 1.0 + u_blast.rgb * (u_blast.w * a * a * (0.35 + 0.65 * facing));\n}\n"
 constexpr const char *kGlPaintedPS =   // HdPaintedPS
+    SRW64_GL_BLAST_LIGHT
     "uniform sampler2D u_texture;\n"
     "uniform vec4 u_eye;\n"
     "uniform vec3 u_tone;\n"
@@ -1043,6 +1332,7 @@ constexpr const char *kGlPaintedPS =   // HdPaintedPS
     "  sky = mix(sky, vec3(0.93, 0.97, 1.0), 0.62 * cloud);\n"
     "  float graze = 1.0 + facing;\n"
     "  c = mix(c, sky, (1.0 - s.a) * (0.55 + 0.35 * graze * graze));\n"
+    "  c *= blast_light(v_model - u_eye.xyz, false);\n"
     "  c = mix(c, 1.0 - 0.2 * exp(5.0 * (0.8 - c)), step(0.8, c));\n"
     "  float haze = clamp((far - 460.0) / 2300.0, 0.0, 0.40);\n"
     "  gl_FragColor = vec4(mix(c, vec3(0.72, 0.85, 0.96), haze) * u_tone, 1.0);\n"
@@ -1054,6 +1344,7 @@ constexpr const char *kGlSceneryVS =   // HdSceneryVS
     "void main() {\n  vec3 p = a_position * u_eye.w;\n  gl_Position = u_mvp * vec4(p, 1.0);\n"
     "  v_normal = vec3(a_normal.x, a_normal.y / 255.0, 0.0);\n  v_color = a_color;\n  v_uv = a_uv * u_scale.xy;\n  v_model = p - u_eye.xyz;\n}\n";
 constexpr const char *kGlSceneryPS =   // HdSceneryPS
+    SRW64_GL_BLAST_LIGHT
     "uniform sampler2D u_texture;\n"
     "uniform sampler2D u_mirror;\n"
     "uniform vec3 u_scale;\n"
@@ -1091,6 +1382,7 @@ constexpr const char *kGlSceneryPS =   // HdSceneryPS
     "      c = mix(c, sky, (1.0 - s.a) * (0.55 + 0.35 * graze * graze));\n"
     "    }\n"
     "  }\n"
+    "  c *= blast_light(v_model, kind > 3.5 && kind < 4.5);\n"
     "  c = mix(c, 1.0 - 0.2 * exp(5.0 * (0.8 - c)), step(0.8, c));\n"
     "  c = mix(c, u_haze.rgb, clamp((away - u_reach.x) / u_reach.y, 0.0, 1.0) * u_haze.a);\n"
     "  gl_FragColor = vec4(c * u_tone, alpha * u_scale.z);\n"
@@ -1160,7 +1452,7 @@ constexpr const char *kGlWaterPS =   // HdWaterPS
     "}\n";
 
 enum GlKind { gl_model, gl_shadow, gl_marker, gl_ring, gl_trail, gl_plate, gl_baked, gl_water, gl_painted, gl_scenery, gl_kinds };
-struct GlProgram { GLuint id = 0; GLint mvp = -1, normal = -1, pull = -1, beacon = -1, halo = -1, water = -1, eye = -1, texture = -1, mirror = -1, extra = -1, tone = -1, scale = -1, haze = -1, reach = -1, glass = -1, deep = -1, clear = -1, low = -1, fade = -1, shadow = -1; };
+struct GlProgram { GLuint id = 0; GLint mvp = -1, normal = -1, pull = -1, beacon = -1, halo = -1, water = -1, eye = -1, texture = -1, mirror = -1, extra = -1, tone = -1, scale = -1, haze = -1, reach = -1, glass = -1, deep = -1, clear = -1, low = -1, fade = -1, shadow = -1, lamp = -1, blast = -1; };
 std::array<GlProgram, gl_kinds> glPrograms;
 GLuint glMarkerVertices = 0, glMarkerIndices = 0;
 std::atomic<uint64_t> glRendered{};
@@ -1186,6 +1478,7 @@ const GlProgram *gl_program(GlKind kind) {
     p.reach = glGetUniformLocation(p.id, "u_reach"); p.glass = glGetUniformLocation(p.id, "u_glass");
     p.deep = glGetUniformLocation(p.id, "u_deep"); p.clear = glGetUniformLocation(p.id, "u_clear"); p.low = glGetUniformLocation(p.id, "u_low"); p.fade = glGetUniformLocation(p.id, "u_fade");
     p.shadow = glGetUniformLocation(p.id, "u_shadow");
+    p.lamp = glGetUniformLocation(p.id, "u_lamp"); p.blast = glGetUniformLocation(p.id, "u_blast");
     return &p;
 }
 
@@ -1405,6 +1698,13 @@ bool gl_model_draw(const n64gl::Command& command) {
     if (p->deep >= 0) glUniform3fv(p->deep, 1, m.waters[0].data());
     if (p->clear >= 0) glUniform3fv(p->clear, 1, m.waters[1].data());
     if (p->low >= 0) glUniform3fv(p->low, 1, m.waters[2].data());
+    if (p->blast >= 0) {
+        float lamp[8];
+        blast_lamp(command.modelview, true, lamp);
+        const auto eye = eye_of(command.mvp);
+        glUniform4f(p->lamp, lamp[0] - eye[0], lamp[1] - eye[1], lamp[2] - eye[2], lamp[3]);
+        glUniform4fv(p->blast, 1, lamp + 4);
+    }
     if (p->water >= 0) glUniform4f(p->water, water_seconds(), m.alpha, m.mirror[0], m.mirror[1]);
     for (size_t i = m.pictures.size(); i-- > 0;) {   // unit 0 last: it stays the active one
         glActiveTexture(GLenum(GL_TEXTURE0 + i));
@@ -1599,7 +1899,15 @@ void load_models(const std::filesystem::path& pack) {
             m->pictures.push_back(shared);
         }
         if (m->commands.empty()) throw std::runtime_error("Native model without commands");
-        check_mesh(*m);
+        check_mesh(*m, m->vertices, m->indices);
+        if (m->shading == Shading::colour) {
+            m->low.fill(INFINITY); m->high.fill(-INFINITY);
+            for (size_t v = 0; v < m->vertices.size(); v += m->stride)
+                for (size_t k = 0; k < 3; ++k) {
+                    float value; std::memcpy(&value, m->vertices.data() + v + k * 4, 4);
+                    m->low[k] = std::min(m->low[k], value); m->high[k] = std::max(m->high[k], value);
+                }
+        }
         m->draw_command = m->commands.front();
         std::sort(m->commands.begin(), m->commands.end());
         if (entry.contains("plate") && !entry.at("plate").is_null()) load_plate(*m, pack, entry.at("plate"));
@@ -1737,7 +2045,12 @@ void configure_now(const std::filesystem::path& directory, const std::filesystem
     if (!markerPack && models.empty() && !trail.enabled) return;
     if (!output.empty()) draws.open(output / "native-model-draws.jsonl");
 #ifndef SRW64_GL_ONLY
-    if (!renderer_mode::gl()) RT64::SetNativeMeshHooks(classify, render);
+    if (!renderer_mode::gl()) {
+        RT64::SetNativeMeshHooks(classify, render);
+        // SRW64_SHIP_AA=0 leaves the ships' edges to the scene (development, for comparisons).
+        const char *ship_aa = std::getenv("SRW64_SHIP_AA");
+        if (!models.empty() && !(ship_aa && *ship_aa == '0')) RT64::SetNativeMeshPrepare(prepare_ships);
+    }
 #endif
 }
 }  // namespace
@@ -1775,6 +2088,13 @@ void configure(const std::filesystem::path& directory, const std::filesystem::pa
     if (renderer_mode::gl()) packs_loaded = true;
 #endif
 #endif
+}
+
+void preload_scenery(uint32_t record, const std::vector<uint16_t>& resources) {
+#ifdef SRW64_GL_RENDERER
+    if (renderer_mode::gl() && !packs_loaded.load(std::memory_order_acquire)) return;
+#endif
+    if (!scenery.empty()) load_battle(record, resources);
 }
 
 void gpu_init() {
@@ -1820,6 +2140,10 @@ void gpu_init() {
         }
         if (!modelProgram)
             modelProgram = std::make_unique<gpu::Program>("HdModel", std::vector<gpu::Slot>{{gpu::Slot::buffer}, {gpu::Slot::buffer}});
+        if (!shipTileProgram && RT64::GetNativeMeshPrepare()) {
+            shipTileProgram = std::make_unique<gpu::Program>("HdShipTile", std::vector<gpu::Slot>{{gpu::Slot::texture}, {gpu::Slot::texture}});
+            gpu::on_idle_check([] { drop_ship_tiles(gpu::kIdle); });
+        }
         m->mesh = modelProgram->bind({m->vertexBuffer.get(), m->indexBuffer.get()});
         if (!m->shadow) continue;
         if (!shadowProgram)
@@ -1841,6 +2165,12 @@ void gpu_init() {
             m->plateTextures[l] = std::make_unique<gpu::Texture>(m->plateWidth, m->plateHeight, plume::RenderFormat::R8G8B8A8_UNORM,
                 gpu::rgba_mips(std::move(pixels), m->plateWidth, m->plateHeight));
     }
+#endif
+}
+
+void trim_background() {
+#ifndef SRW64_GL_ONLY
+    drop_ship_tiles({});
 #endif
 }
 
@@ -1876,6 +2206,7 @@ void shutdown() {
         m->shadowSet.reset(); m->shadow.reset();
         m->mesh.reset(); m->pictures.clear(); m->vertexBuffer.reset(); m->indexBuffer.reset();
     }
+    drop_ship_tiles({}); shipTileProgram.reset();
     markerMesh.reset(); vertexBuffer.reset(); indexBuffer.reset();
     markerProgram.reset(); ringProgram.reset(); modelProgram.reset(); shadowProgram.reset(); trailProgram.reset(); plateProgram.reset();
     bakedProgram.reset(); waterProgram.reset(); paintedProgram.reset(); sceneryProgram.reset();

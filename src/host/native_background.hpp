@@ -21,6 +21,9 @@ void shutdown();
 // Out of sight (graphics.cpp, Android), with the GPU idle: every texture and decoded picture
 // this layer can make again goes; each comes back when next drawn.
 void trim_background();
+// Decodes the HD picture of an image and palette, if there is one, for a scene to come: on the
+// caller's thread (battle_preload.cpp's).
+void preload(uint16_t image, uint16_t palette);
 // The battle's sky layers that follow the camera's pitch (kinds 2, 3 and 9, 80084D90; the
 // still ones, 10 and 11, too, at their own size, so no seam shows between side copies),
 // without the bands (automatic aspect; at 4:3 they are drawn as the game draws them), in

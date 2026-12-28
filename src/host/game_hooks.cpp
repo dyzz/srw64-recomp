@@ -12,6 +12,7 @@
 #include "mod_combos.hpp"
 #include "mod_pilots.hpp"
 #include "battle_hud.hpp"
+#include "battle_preload.hpp"
 #include "battle_spread.hpp"
 #include "page_pose_fit.hpp"
 #include "battle_impact.hpp"
@@ -433,6 +434,7 @@ uint32_t srw64_battle_figure(uint8_t* ram,uint32_t shown) {
 }
 void load_000AB160_func_801D4CCC(uint8_t* ram,recomp_context* ctx) {
     srw64_original_battle_screen_build(ram,ctx);
+    if(!(srw64::guest::read(ram,0x8015DDA8,1)&4))srw64::battle_preload::sides_filled(ram);   // 4: the animation is off
     if(srw64_game_hooks.battle_built)srw64_game_hooks.battle_built(ram,ctx);
 }
 void load_000AB160_func_801D5064(uint8_t* ram,recomp_context* ctx) {
@@ -1098,6 +1100,7 @@ void resident_func_8009761C(uint8_t* rdram, recomp_context* ctx) {
 void resident_func_8009C2DC(uint8_t* rdram, recomp_context* ctx) {
     srw64_original_demo_battle_fill(rdram, ctx);
     if (srw64_game_hooks.demo_battle_filled) srw64_game_hooks.demo_battle_filled(rdram);
+    srw64::battle_preload::sides_filled(rdram);
 }
 // The battle viewer's demo battle (battle_viewer.hpp): the quote pick's rewritten checks.
 int srw64_quote_demo(uint8_t* rdram) {
