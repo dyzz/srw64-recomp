@@ -1096,6 +1096,13 @@ void unfit(Rml::Element* e,bool descendants);
 // size, not a long one smaller than the others (user, 2026-11-24). The group starts again
 // from its own faces each time, so a part patched in place cannot keep an old page's size.
 void fit_lines(Rml::ElementDocument* doc) {
+    // A window's tabs are equally wide; where one's name does not fit, they share the row by
+    // the length of their names instead (Russian «Обратная связь» beside «Читы»).
+    Rml::ElementList tabs;doc->QuerySelectorAll(tabs,".set-tabs button");
+    if(std::any_of(tabs.begin(),tabs.end(),[](auto* e){return e->GetClientWidth()>0 && e->GetScrollWidth()>e->GetClientWidth()+.5f;})) {
+        for(auto* e:tabs)e->SetProperty("flex","1 1 auto");
+        doc->UpdateDocument();
+    }
     Rml::ElementList grouped;doc->QuerySelectorAll(grouped,".fit-group");
     if(!grouped.empty()) {
         bool reset=false;
@@ -5019,7 +5026,7 @@ std::string weapon_table(const json& next,const std::string& id_prefix,float u,f
     const std::string terrain=sel.value("terrain",std::string("----"));
     const bool low_morale=sel.value("morale",0)>0 && unit.value("morale",-1)>=0 && sel.value("morale",0)>unit.value("morale",-1),low_en=sel.value("en",0)>0 && sel.value("en",0)>unit.value("en",0);
     const auto letter=[&](float x0,float x1,const char* key,const std::string& v){return cell(x0,x1,160,180,"<div class='im-row' style='padding:0 "+px(3)+";'>"+span(wl(key),16,"im-dim")+span(v,x1-x0-24,"im-right")+"</div>");};
-    body+=cell(21,100,160,180,"<div class='im-row' style='padding:0 "+px(3)+";'>"+span(wl("ammo"),30,"im-dim")+span(ammo,42,"im-right")+"</div>")+
+    body+=cell(21,100,160,180,"<div class='im-row' style='padding:0 "+px(3)+";'>"+span(wl("ammo"),34,"im-dim")+span(ammo,38,"im-right")+"</div>")+
         cell(100,140,160,180,"<div style='text-align:center;' class='im-dim fit fit-group' data-fit-group='weapon-label'>"+escape(wl("terrain"))+"</div>")+
         letter(140,180,"air",terrain.substr(0,1))+letter(180,220,"land",terrain.substr(1,1))+letter(220,260,"sea",terrain.substr(2,1))+letter(260,299,"space",terrain.substr(3,1))+
         cell(21,164,180,220,"<div class='im-row' style='height:"+px(19)+"; line-height:"+px(19)+"; padding:0 "+px(3)+";'>"+span(wl("morale"),60,"im-dim")+span(need(sel.value("morale",json()),unit.value("morale",-1)),76,low_morale?"im-right im-down":"im-right")+"</div>"
@@ -5796,7 +5803,7 @@ void ability_sync() {
         const auto& later=next.value("spirits_later",json::array());
         for(unsigned n=0;n<6;++n) {
             const float x=spirit_at[n][0]-18,y=spirit_at[n][1]-138,w=std::min(54.f,208-x);
-            if(n<sp.size())spirits+=at(x,y,escape(sp[n].get<std::string>()),"fit",10.5f,w);
+            if(n<sp.size())spirits+=at(x,y,escape(sp[n].get<std::string>()),"fit' data-fit-min='0.45",10.5f,w);
             else if(n-sp.size()<later.size()) {
                 const auto& l=later[n-sp.size()];
                 // The level small and raised right after the name, as on the map's pilot page
@@ -5817,7 +5824,7 @@ void ability_sync() {
         body+=box(18,10,110,101,art_img(p,88),10.f,"ability-art","display:flex; align-items:center; justify-content:center;")+
             box(111,10,299,35,"<div style='padding:0 "+px(6)+"; line-height:"+px(24)+"; text-align:right; font-size:"+px(fit(label_of("pilot"),176))+";' class='im-dim'>"+escape(label_of("pilot"))+"</div>",10.f,"ability-title")+
             box(111,36,299,101,at(9,4,escape(p.value("full_name",std::string())),"",fit(p.value("full_name",std::string()),170))+
-                at(17,28,dim("morale"),"fit",10,27)+at(46,28,number(next.value("morale",json())),"im-right",10.5f,28)+at(81,28,dim("level"),"fit",10,18)+at(100,28,number(p.value("level",json())),"im-right",10.5f,16)+
+                at(17,28,dim("morale"),"fit",10,27)+at(46,28,number(next.value("morale",json())),"im-right",10.5f,28)+at(81,28,dim("level"),"fit",10,22)+at(100,28,number(p.value("level",json())),"im-right",10.5f,16)+
                 // The 二回行動 crown right after the level, as the map's unit window puts it
                 // (user, 2026-10-30); NEXT moves 4 right to leave it the 14 it needs.
                 (p.value("double_move",false)?at(117,28,double_move_crown(next.value("icons",json::object()),u),"",0,14):std::string())+
@@ -5826,8 +5833,8 @@ void ability_sync() {
                 // the original page does not show (user, 2026-10-19).
                 at(17,46,dim("sp"),"",10)+at(80,46,number(next.value("sp",json()))+"/ "+number(next.value("sp_max",json())),"im-right",10.5f,44)+
                 at(128,46,"<span class='im-dim'>"+label("ability_kills")+"</span>","fit",10,32)+at(162,46,number(next.value("kills",json())),"im-right",10.5f,22),10.f,"ability-name")+
-            box(18,102,299,137,at(6,4,dim("melee"))+at(40,4,stat_value("melee"),"im-right",0,32)+at(94,4,dim("evade"))+at(126,4,plus_value("evade"),cls("evade"),0,70)+at(214,4,dim("reaction"))+at(248,4,stat_value("reaction"),"im-right",0,32)+
-                at(6,20,dim("ranged"))+at(40,20,stat_value("ranged"),"im-right",0,32)+at(94,20,dim("hit"))+at(126,20,plus_value("hit"),cls("hit"),0,70)+at(214,20,dim("skill"))+at(248,20,stat_value("skill"),"im-right",0,32),10.f,"ability-stats")+
+            box(18,102,299,137,at(6,4,dim("melee"),"fit",10,46)+at(40,4,stat_value("melee"),"im-right",0,32)+at(94,4,dim("evade"),"fit",10,58)+at(126,4,plus_value("evade"),cls("evade"),0,70)+at(214,4,dim("reaction"),"fit",10,46)+at(248,4,stat_value("reaction"),"im-right",0,32)+
+                at(6,20,dim("ranged"),"fit",10,46)+at(40,20,stat_value("ranged"),"im-right",0,32)+at(94,20,dim("hit"),"fit",10,58)+at(126,20,plus_value("hit"),cls("hit"),0,70)+at(214,20,dim("skill"),"fit",10,46)+at(248,20,stat_value("skill"),"im-right",0,32),10.f,"ability-stats")+
             box(18,138,230,177,at(6,6,dim("spirits"),"",fit(label_of("spirits"),86))+spirits,10.f,"ability-spirits")+
             box(18,178,230,219,at(6,6,dim("skills"),"",fit(label_of("skills"),70))+skills,10.f,"ability-skills")+
             box(231,138,299,167,"<div style='text-align:center; line-height:"+px(28)+";' class='im-dim'>"+escape(label_of("terrain"))+"</div>",10.f,"ability-terrain-title")+
