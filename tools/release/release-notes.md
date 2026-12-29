@@ -10,103 +10,43 @@ An unofficial native port of **Super Robot Wars 64** with full English, Chinese 
 | [`{hd_name}`]({hd_download}) | {hd_size} | Optional HD images (HD {hd_version}) for macOS, Windows, Linux and Android. |
 {switch_hd_row_en}
 
-## What's new in 0.5.5.1
+## What's new in 0.5.6
 
-A fix release for every platform. **From 0.5.5, install over it**; the HD pack stays 1.5, with nothing to replace.
+**Install over any 0.5 version** and **replace the whole `hd` folder with HD 1.6**. Saves, settings and installed MODs stay.
 
-- **Android: the music no longer stutters on some devices.** Where Android gives the game no low-latency audio (seen on the AYN Thor), 0.5.5 broke up all sound from the title screen on. The game now asks for it at the start and uses larger audio buffers where it is denied. Where it is given, sound effects are as quick as in 0.5.5.
-- **Switch: more of the HD pack is used**: the window frames, BANPRESTO, GAME OVER and Sandrock Custom's firing pose are now HD, and the MOD manager's art page no longer says that the pack is missing.
-- **Achievements in RecompLauncher**: No One Left Behind, Endless Waltz, Ugly Duckling and Operation Meteor are now checked by the game itself, as their rules were too long for the launcher.
+### Battles in HD 1.6
 
-## What's new in 0.5.5
+- **All of the battles' 3D backgrounds are new**: cities, harbours, bases, forests, deserts, snow, the sea, the Moon, space and the interiors, composed as in the original. The same place has its own colours by day, at dusk and at night.
+- **Every battle sky was redrawn** to go with them.
+- **Every weapon beam was redrawn**, with a brighter core, fine strands of energy and a soft glow. So were the breast fire and other cones of light, lightning, charging light and beam sabers.
+- **The big explosion of a unit shot down was remade**, about as large as the original's, and it lights the ground.
+- On a wide screen, beams and lightning that crossed the original's screen reach the picture's edges.
+- The pre-battle page starts reading both sides' backgrounds, so they are there when the battle begins.
+- With HD 1.5 left in place the game runs, but shows the earlier backgrounds, beams and explosions.
 
-**Install over 0.5.4 or 0.5.4.1** and **replace the whole `hd` folder with HD 1.5**. Saves, settings and installed MODs stay.
+### The story's world map
 
-### Play with the mouse
+- **The ships and landmarks were remodelled** after the designs of their series. The light on them is softer, and over the Earth a ship throws a shadow.
+- On phones whose GPU cannot smooth the 3D picture, the ships' edges are smooth too.
 
-On Windows, macOS and Linux the whole game can now be played with the mouse.
+### A randomizer for new games
 
-- **On the map** the cursor follows the pointer, and pushing the pointer to the picture's edge scrolls the map. A left click confirms; a right click goes back. A right click on a unit shows its information.
-- **In menus and lists** the row under the pointer is highlighted and a click chooses it. The wheel moves through the options.
-- **On the map the wheel** jumps to the next unit that has not acted.
-- **MAP weapons** aim at the square you point at, and the squares the weapon will hit are shown while you aim. The keys show them too.
-- **In dialogue** a click turns the page and the wheel opens the history.
-- **In a battle animation** a right click ends it.
-- Moving, attacking, repair and resupply, sortie selection, story choices and saving all work with the mouse.
-- Settings → Input → Mouse on Game Screens turns it off.
-
-### Esc cancels
-
-- **Esc now goes back**, like B: it closes a menu, takes back a move, leaves the weapon list. Before, it closed the game at once.
-- With nothing to go back from, Esc asks whether to quit, with Cancel selected.
-
-### Pause
-
-- **P pauses the game**: the picture and the music stop. The key can be changed, and Tools → Pause does the same.
-- **START pauses a battle animation**, in a stage and in the Battle Viewer.
-
-### Achievements
-
-- **42 achievements (540 points), a leaderboard and rich presence** when the game is started from RecompLauncher: story stages and routes, hidden recruits, upgrades, and feats in battle such as a combination attack, five kills with one MAP weapon and a single blow of 65,535.
-- Started any other way, nothing changes.
-- **A run counts as Casual** with a cheat or a difficulty rule turned on, with hidden recruits carried over from an earlier playthrough, or with a MOD that changes numbers, units or the story. MODs with only pictures, music, voices or text do not count.
-- The achievement list is in English for now.
-
-### Traditional Chinese for Hong Kong
-
-- With Traditional Chinese chosen, **Settings → General → Region** switches between Taiwan and Hong Kong.
-- The Hong Kong text uses Hong Kong's characters and words, and the names its broadcasts and releases used: 渣古Ⅱ, 自護號, 鐵甲萬能俠.
-- A system set to Hong Kong or Macau starts in it.
-
-### A new rule: EW machines keep their TV weapons
-
-- In the original, a Gundam that becomes its Endless Waltz version loses some of its TV weapons, such as Altron's long beam and Sandrock Custom's ranged weapons.
-- With the new difficulty rule **"EW keeps weapons"** turned on (it is off by default), they stay, with their upgrade levels.
-- With the "upgrade limit break" rule, a machine already upgraded past its original limit now changes to its Endless Waltz version as it should.
-
-### Picture
-
-- **Older PCs and the Switch: HD units are no longer covered by the scenery.** On GPUs that use the compatible renderer (Intel before the 6th generation, older NVIDIA and AMD cards) and on the Switch, with HD images:
-  - the night shore's embankment no longer cuts a unit in half;
-  - water no longer covers the legs of a unit standing in the sea, harbour and snow backdrops;
-  - God Gundam's red halo is behind the unit again, and a dodged attack no longer passes in front of it;
-  - the colonies are back on the HD space maps;
-  - on Windows the world map shows its HD ships, marker and translated name plates.
-- **Wide screens**: a muzzle flash stays on the gun, and a beam reaches the picture's edge.
-- The original confirmation screen no longer flashes as the pre-battle page opens.
-- A combination attack's partners line no longer stays on screen after the weapon list closes.
-- **Start in Full Screen** in Settings → General, on Windows, macOS and Linux.
-- **Speeding the game up is smoother**: on some devices 2x ran no faster than normal speed with the frame rate set to 60 or to follow the display.
-
-### HD 1.5
-
-- **The later scenes of nine attacks are in HD**; they showed the original pictures before: Ishinryu Akatsuki's helicopters over the target, the Dragon Claw's reaching claw, the Dual Fist's punches, the Slash Nail, the thrown beam sabers of Wing Zero Custom, Cobra Gundam, the Neue Ziel and the GP03, and Zambot 3's punch when the Space Combination Attack shoots down.
-- Every other battle picture that can appear has its HD version too.
-- **Sandrock Custom's Beam Machine Gun firing pose** is a new picture, for the "EW keeps weapons" rule.
-- With HD 1.4 left in place the game shows no error, but none of these pictures.
-- **An HD pack with files missing no longer closes the game** before the title. The missing pictures show the original instead, and the title screen and Settings → About say how many are missing: unzip the pack again and replace the whole `hd` folder.
+- With the **Randomizer** MOD on, a new game has one more page after the review: choose which of the pilots' **stats**, **spirits** and **skills** to shuffle, each on its own, and roll the die.
+- Stats keep their total. Skills are dealt out again among the pilots; Newtype, Enhanced and Holy Warrior, which some weapons need, can be kept.
+- It changes the characters who have spirits, mostly those who can join. Other enemies stay as they are.
+- The result is kept in the saves. Games already started do not change, and a randomized game counts as Casual for achievements.
 
 ### Text
 
-- **Simplified Chinese reads more naturally in places**: musings no longer come out as questions, drawn-out shouts are written as Chinese shouts, and the interface uses one word for each thing. Traditional Chinese for Taiwan follows. 0.5.3 and later already received these as a text update.
-- **English chapter cards** use a new brush face that is easier to read.
-- Domon's 明鏡止水 skill and the terrain window's Plains are translated; in English the skill is Meikyou-Shisui.
-- Translated text no longer touches the line of its frame.
-- The stage information page names the Black Tri-Stars' Gaia correctly in Japanese and Traditional Chinese.
+- **Chinese and English were polished throughout**: a repeated line now has one translation, wrong pronouns are corrected, and lines whose sense had shifted were checked against the Japanese again. 0.5.3 and later already received these as a text update.
+- **Japanese uses a Japanese font**: kanji no longer appear in their Chinese forms.
+- **Japanese story lines fill the text box**; the original's line breaks no longer leave a character or two alone on a line.
 
-### MOD packages
+### Fixes
 
-- **A voiced battle quote no longer freezes the picture**: each page of the quote waits for its own part of the voice, and the background keeps moving meanwhile.
-- **MODs can change the SP cost of spirit commands**, and **a new unit's crew can be the MOD's own new characters**. A package that does either needs 0.5.5.
-- A MOD unit's long name is centred in its frame, a pose too large for the map's unit page is drawn smaller there, and a new pose no longer shows a cut-off thruster flame.
-- A MOD's own beams and backdrops spread across a wide screen as the original's do.
-- On the website, the makers edit names in all six languages, and the number maker can change spirit costs and original units' move types.
-
-### Android
-
-- **Sound effects follow a press about 60 ms sooner.**
-- Opened from RecompLauncher, the game leaves updates to the launcher.
-- A graphics compatibility setting that an older version turned on no longer stays on after an update.
+- With a language MOD based on Japanese chosen, names from other MODs show, such as 「ファイナルダンクーガ」.
+- Text in Cyrillic, Greek and accented Latin letters is no longer drawn too small in the intermission menu and the unit and pilot pages.
+- HD pictures that have not been shown for a while are freed, so long sessions use less memory.
 
 Earlier changes are on the [website blog](https://srw64.dreamquest.club/en/blog/).
 
@@ -125,7 +65,7 @@ Please report problems on [GitHub Issues](https://github.com/dyzz/srw64-recomp/i
 - This is an unofficial fan work, unrelated to Bandai Namco, BANPRESTO or the rights holders of the series. The original characters, art and trademarks belong to their owners.
 - The macOS app is signed locally and not notarized: if it is blocked the first time, allow it under System Settings → Privacy & Security.
 - Z+START in battle is the original game's soft reset: it returns to the title, and unsaved progress is lost.
-- The font is HarmonyOS Sans; its license comes with the app.
+- The fonts are HarmonyOS Sans and, for Japanese, a subset of Noto Sans JP; their licenses come with the app.
 
 ---
 
@@ -143,103 +83,43 @@ Please report problems on [GitHub Issues](https://github.com/dyzz/srw64-recomp/i
 | [`{hd_name}`]({hd_download}) | {hd_size} | 可选的 HD 图片包（HD {hd_version}），macOS、Windows、Linux、安卓通用。 |
 {switch_hd_row}
 
-### 0.5.5.1 更新
+### 本版更新（0.5.6）
 
-全平台的修正版。**从 0.5.5 升级直接覆盖安装**；HD 包仍是 1.5，不用换。
+**0.5 的任何版本都可以直接覆盖安装**，**HD 包要整个换成 1.6**（替换整个 `hd` 文件夹）。存档、设置和已装的 MOD 都会保留。
 
-- **安卓：修正部分设备上音乐严重卡顿。** 系统不给低延迟音频的设备上（已知有 AYN Thor），0.5.5 从标题画面起所有声音都断断续续。现在启动时先问系统给不给低延迟音频，不给就用更大的音频缓冲。拿得到低延迟音频的设备，按键音和 0.5.5 一样快。
-- **Switch：更多画面用上 HD 包**：窗口边框、BANPRESTO、GAME OVER 和 沙漠特装型的射击姿势现在是高清图，MOD 管理的美术页也不再误报没装 HD 包。
-- **RecompLauncher 的成就**：No One Left Behind、Endless Waltz、Ugly Duckling、Operation Meteor 这四个改由游戏自己判断，它们的规则太长，启动器放不下。
+#### 战斗画面（HD 1.6）
 
-### 本版更新（0.5.5）
+- **战斗的 3D 背景全部重做**：城市、港口、基地、森林、沙漠、雪地、海面、月面、宇宙和各种室内，构图照原版。同一个地方在白天、黄昏和夜里各有自己的配色。
+- **战斗天空全部重画**，和新的背景配套。
+- **武器光束全部重画**：光芯更亮，带细密的能量丝和一圈柔光。胸部火焰一类的锥形光束、雷、蓄力的光和光剑也一起重画了。
+- **机体被击坠时的大爆炸重做**，范围和原版接近，爆炸的光会照亮地面。
+- 宽屏下，原版里横贯屏幕的光束和雷能到达画面两边。
+- 战前确认页会提前读取双方的背景，进入战斗时背景已经就绪。
+- HD 1.5 留在原处时游戏照常运行，但显示的是以前的背景、光束和爆炸。
 
-**从 0.5.4 或 0.5.4.1 直接覆盖安装**，**HD 包要整个换成 1.5**（替换整个 `hd` 文件夹）。存档、设置和已装的 MOD 都会保留。
+#### 剧情世界地图
 
-#### 可以用鼠标玩了
+- **舰船和地标的模型重做**，外形按各作品的设定。光照更柔和，在地球上航行的舰船有影子。
+- 部分手机的显卡不支持 3D 画面的抗锯齿，舰船的边缘现在也是平滑的。
 
-Windows、macOS、Linux 上，现在只用鼠标就能玩完整个游戏。
+#### 新游戏随机化
 
-- **地图上**光标跟随指针，指针推到画面边缘时卷动地图。左键确定，右键返回；右键点在单位上是看它的情报。
-- **菜单和列表里**指到哪行高亮哪行，点哪行选哪行，滚轮切换选项。
-- **在地图上滚动滚轮**，跳到下一个还没行动的单位。
-- **MAP 武器**瞄准你指的那一格，瞄准时会显示这一下能打到哪些格子；用按键瞄准时也一样显示。
-- **对白里**点一下翻页，滚轮打开对白记录。
-- **战斗演出中**点右键直接结束演出。
-- 移动、攻击、修理补给、出击选择、剧情中的选项和存档都能用鼠标完成。
-- 「设置 → 操作 → 鼠标操作」可以关掉。
-
-#### Esc 变成取消键
-
-- **按 Esc 就是返回**，和 B 一样：关菜单、取消移动、退出武器列表。以前按 Esc 会直接关掉游戏。
-- 没有东西可返回时，Esc 会先问是否退出，默认选在「取消」上。
-
-#### 暂停
-
-- **按 P 暂停游戏**：画面和音乐一起停住。这个键可以改，「工具 → 暂停」也一样。
-- **战斗动画中按 START 暂停**，关卡里和战斗查看器里都可以。
-
-#### 成就
-
-- 从 RecompLauncher 启动游戏时，有 **42 个成就（共 540 分）、排行榜和状态显示**：剧情关卡与路线、隐藏同伴、改造，以及战斗里的表现，比如打出合体技、一发 MAP 武器击坠五机、单发打出 65,535 伤害。
-- 用别的方式启动时没有任何变化。
-- **以下情况这一局记为休闲模式**：开了金手指或难度规则，继承了上一周目的隐藏同伴，或启用了改数值、机体、剧情的 MOD。只带图片、音乐、语音、文字的 MOD 不算。
-- 成就列表目前只有英文。
-
-#### 香港繁体中文
-
-- 选了繁体中文之后，**「设置 → 通用 → 地区」**可以在台湾和香港之间切换。
-- 香港版用香港的用字和用语，译名取香港播映和发行时的叫法：渣古Ⅱ、自護號、鐵甲萬能俠。
-- 系统设为香港或澳门时，首次启动自动选它。
-
-#### 新规则：EW 机体保留 TV 版武器
-
-- 原版里，高达换成 EW 版之后会丢掉一部分 TV 版的武器，比如双头龙的长光束、沙漠特装型的远程武器。
-- 打开新的难度规则**「EW 保留武器」**（默认关）后，这些武器会留下来，改造段数也带过去。
-- 开了「改造上限突破」时，已经改过原版上限的机体现在能正常换成 EW 版。
-
-#### 画面
-
-- **较老的电脑和 Switch：HD 机体不再被景物盖住。** 用兼容渲染的显卡（第 6 代之前的 Intel 核显、较老的 NVIDIA 和 AMD 显卡）和 Switch 上，开着 HD 时：
-  - 夜间岸边的岸堤不再把机体拦腰挡住；
-  - 海面、港口、雪地等背景的水面不再盖住站在水里的腿；
-  - 神高达的红色光环回到机体后面，被闪避的攻击不再从机体前面穿过；
-  - HD 宇宙地图上的殖民地回来了；
-  - Windows 上，世界地图显示 HD 的舰船、标记和翻译后的地名牌。
-- **宽屏**：枪口的闪光留在枪上，光束能打到画面边缘。
-- 打开战前确认页时，原版的确认画面不再闪一下。
-- 关掉武器列表后，合体技的搭档提示不再留在画面上。
-- **「启动时全屏」**：在「设置 → 通用」里，Windows、macOS、Linux 可用。
-- **加速更顺**：帧率设成 60 或跟随显示器时，部分设备上 2 倍速和原速一样快，现在正常了。
-
-#### HD 1.5
-
-- **九招武器演出的后半段换成 HD**，这些画面以前显示的是原图：维新龙·晓飞到敌人上方的直升机，龙爪伸出的爪，双重铁拳的飞拳，斩裂爪，飞翼零式特装型、眼镜蛇高达、诺耶·吉尔和 GP03 飞出的光束剑，以及赞波特3 宇宙组合攻击击坠时的出拳。
-- 其余可能出场的战斗画面也都有了 HD 版。
-- **沙漠特装型的光束机枪射击姿势**是新画的图，给「EW 保留武器」规则用。
-- HD 1.4 留在原处时游戏不会报错，但这些图都不会显示。
-- **HD 包缺文件时游戏不再在标题前闪退**。缺的图显示原版画面，标题画面和「设置 › 关于」会告诉你缺了几张：重新解压 zip，并替换整个 `hd` 文件夹。
+- 启用**「随机化」MOD** 后，新游戏在确认主角之后多一页：选择打乱机师的**能力值**、**精神**和**技能**，各自可选，然后掷骰子。
+- 能力值的总和不变。技能在机师之间重新分配；新人类、强化人、圣战士是部分武器的使用条件，可以选择保留。
+- 会变的是有精神的人物，主要是能加入的人，其他敌人不变。
+- 结果随存档保存。对已经开始的进度不起作用；随机化的一局在成就里记为休闲模式。
 
 #### 文字
 
-- **简体中文有些地方读起来更自然**：自言自语不再译成问句，拖长的喊声改成中文的喊法，界面里同一样东西只用一个词。台湾繁体中文随之更新。这些已经以文本更新的方式发给了 0.5.3 及之后的版本。
-- **英文章节标题**换了更好认的毛笔字体。
-- 多蒙的技能「明镜止水」和地形窗口里的「平原」有了译文。
-- 译文不再压到窗口的框线上。
-- 本关情报页里，黑色三连星的盖亚在日文和繁体中文下名字写对了。
+- **中文和英文全面润色**：重复出现的台词统一了译法，改正了用错的人称，意思有偏差的句子对照日文重新核对过。这些已经以文本更新的方式发给了 0.5.3 及之后的版本。
+- **日文换用日文字体**，汉字不再显示成中文字形。
+- **日文剧情对白排满文本框**，不再因为原版的换行让一行只剩一两个字。
 
-#### MOD 包
+#### 修正
 
-- **配了语音的战斗台词不再让画面停住**：每一页文字等它对应的那段语音，等的时候背景照常在动。
-- **MOD 可以改精神指令的 SP 消耗**，**新机体的乘员可以是 MOD 自己的新人物**。用到这两项的包要 0.5.5。
-- MOD 机体较长的名字在框里居中；太大的立绘在地图的机体页里缩小显示；新立绘不再露出被切平的推进器火焰。
-- MOD 自己的光束和背景在宽屏上和原版一样铺开。
-- 官网的制作器可以编辑全部六种语言的名字，数值制作器可以改精神消耗和原版机体的移动类型。
-
-#### 安卓
-
-- **按键音比以前早约 60 毫秒。**
-- 从 RecompLauncher 打开时，更新交给启动器。
-- 旧版本打开的图形兼容设置，升级后不再一直开着。
+- 选了以日文为基础的语言 MOD 时，其他 MOD 改的名字能正常显示，比如「ファイナルダンクーガ」。
+- 西里尔字母、希腊字母和带重音的拉丁字母，在场间菜单、机体页和机师页里不再显示得过小。
+- 一段时间没有显示的 HD 图会释放，长时间游玩占用的内存更少。
 
 更早版本的更新见[官网博客](https://srw64.dreamquest.club/zh/blog/)。
 
@@ -258,7 +138,7 @@ Windows、macOS、Linux 上，现在只用鼠标就能玩完整个游戏。
 - 这是非官方的粉丝作品，与万代南梦宫、万普（BANPRESTO）及各作品的版权方无关。原作角色、美术与商标的权利归各自的权利人所有。
 - macOS 应用只有本地签名，没有经过 Apple 公证。第一次打开被拦下时，到“系统设置 → 隐私与安全性”里点“仍要打开”。
 - 战斗中按 Z+START 是原版的软复位，会回到标题画面，未存档的进度会丢失。
-- 字体使用 HarmonyOS Sans，许可全文随应用附带。
+- 字体使用 HarmonyOS Sans，日文使用 Noto Sans JP 的子集，许可全文随应用附带。
 
 ## Checksums / 校验
 
