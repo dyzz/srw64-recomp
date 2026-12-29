@@ -2220,7 +2220,13 @@ std::string mod_installed_page() {
         if(p.manifest)if(const auto description=campaign_library::text(p.manifest->description,locale);!description.empty())body+=wrap_paragraph(description);
         body+="<p class='dlc-meta'>"+escape(meta.empty()?id:meta+"  ·  "+id)+"</p>";
         body+="<p class='dlc-meta'>"+escape(mod_contents_text(p.contents))+"</p>";
-        body+="<p class='dlc-meta'>"+escape(status)+"</p></div>";
+        body+="<p class='dlc-meta'>"+escape(status)+"</p>";
+        // The seed of the game being played, to pass on or play again.
+        if(const auto game=randomizer::game();game && p.active && p.contents.rules) {
+            char seed[16];std::snprintf(seed,sizeof seed,"%08u",game->seed);
+            body+="<p class='dlc-meta'>"+escape(filled("random_current",{{"{seed}",seed}}))+"</p>";
+        }
+        body+="</div>";
     }
     // What of a package takes effect in this version, and what is only installed and kept.
     if(!list.empty())body+=wrap_label("mod_not_applied","dlc-meta");
@@ -3257,23 +3263,24 @@ std::string stage_panel(const json& snap) {
           (others?"<span>"+stage_text("stage_info_others",{{"n",std::to_string(others)}})+"</span>":std::string())+"</div>"+enemies+"</div></div>";
     return body+foot;
 }
-// After layout: each paragraph broken into lines that fit its column, in its own font.
-void wrap_paragraphs(Rml::ElementDocument* doc) {
-    if(!doc)return;
+// An element's text broken into lines that fit it, in its own font (the caller lays out again).
+void wrap_element(Rml::Element* e,const std::string& text) {
     auto* engine=Rml::GetFontEngineInterface();
+    if(!e || !engine)return;
     const Rml::String language;
     const Rml::TextShapingContext shaping{language};
-    for(size_t i=0;i<wrap_texts.size();++i) {
-        auto* e=doc->GetElementById("wrap:"+std::to_string(i));
-        if(!e)continue;
-        const auto handle=e->GetFontFaceHandle();
-        const float width=e->GetClientWidth();
-        if(!engine || !handle || width<=0)continue;
-        std::string rml;
-        for(const auto& line:text_wrap::lines(wrap_texts[i],width,[&](const std::string& s){return float(engine->GetStringWidth(handle,Rml::StringView(s),shaping));}))
-            rml+=(rml.empty()?"":"<br/>")+escape(line);
-        e->SetInnerRML(rml);
-    }
+    const auto handle=e->GetFontFaceHandle();
+    const float width=e->GetClientWidth();
+    if(!handle || width<=0)return;
+    std::string rml;
+    for(const auto& line:text_wrap::lines(text,width,[&](const std::string& s){return float(engine->GetStringWidth(handle,Rml::StringView(s),shaping));}))
+        rml+=(rml.empty()?"":"<br/>")+escape(line);
+    e->SetInnerRML(rml);
+}
+// After layout: each paragraph broken into lines that fit its column.
+void wrap_paragraphs(Rml::ElementDocument* doc) {
+    if(!doc)return;
+    for(size_t i=0;i<wrap_texts.size();++i)wrap_element(doc->GetElementById("wrap:"+std::to_string(i)),wrap_texts[i]);
     doc->UpdateDocument();
 }
 void wrap_paragraphs(){wrap_paragraphs(settings_doc);}
@@ -7313,7 +7320,7 @@ void initialize() {
     context=Rml::CreateContext("game-ui",{pixels_w,pixels_h},nullptr,&input);
     if(!context)throw std::runtime_error("Cannot create shared UI context");input.bind(*context);
     name_page=std::make_unique<NamePage>(*context,NameActions{names::select,names::choose,names::review,
-        [](const std::string& path,int dp){return image_async(path,dp_pixels(dp),true);},fit_lines});
+        [](const std::string& path,int dp){return image_async(path,dp_pixels(dp),true);},fit_lines,wrap_element,randomizer::offer,randomizer::choose,touch_active});
     std::ofstream(output/"shared-ui.json")<<json({{"schema","srw64.shared-ui.v1"},{"backend","SDL2/RmlUi/RT64"},{"font",path.string()},{"chinese_font",chinese_font_family()},{"traditional_font",traditional_font_family()},{"japanese_font",japanese_font_family()},{"english_font",english_font_family()}}).dump(2)<<'\n';
 }
 bool held() {

@@ -240,6 +240,13 @@ export class Builder {
   stages: Record<string, number> | null;            // a campaign's stages (key -> scene); null in the main story
 
   constructor(texts: Line[], stages: Record<string, number> | null = null) { this.texts = texts; this.stages = stages; }
+  // A variable an event writes. In the main story 176-199 hold the randomizer's seed
+  // (docs/design/randomizer.md §2); a campaign has no randomized game.
+  private written(value: any, name: string): number {
+    const n = int(value, name, 0, 199);
+    if (this.stages === null && n >= 176) throw new CompileError(`${name} ${n}：176–199 留给随机化，剧情包不能写`);
+    return n;
+  }
 
   op(opcode: number, ...args: Operand[]): void {
     const values = args.map((a, k) => {
@@ -337,7 +344,7 @@ export class Builder {
       case 'bump': {   // 3E0E / 3E0F: a variable one up or down, round the four values
         const v = isObj(value) ? obj(['var', 'by'], '{"var": 变量号, "by": 1 或 -1}') : { var: value, by: 1 };
         if (v.by !== 1 && v.by !== -1) throw new CompileError('bump.by 只能是 1 或 -1');
-        this.op(v.by === 1 ? 0x3E0E : 0x3E0F, int(v.var, 'bump.var', 0, 199));
+        this.op(v.by === 1 ? 0x3E0E : 0x3E0F, this.written(v.var, 'bump.var'));
         return true;
       }
       case 'morale_down': if (value !== true) throw new CompileError('morale_down 写 true'); this.op(0x3D5F, 0); return true;
@@ -448,7 +455,10 @@ export class Builder {
 
   action(row: unknown): void {
     if (!isObj(row)) throw new CompileError('每个动作是一个对象');
-    if ('op' in row) { this.commands.push({ op: row.op, args: row.args ?? [] }); return; }
+    if ('op' in row) {
+      const code = typeof row.op === 'string' ? parseInt(row.op, 16) : row.op;
+      if (this.stages === null && [0x3E13, 0x3E0E, 0x3E0F].includes(code) && Array.isArray(row.args) && row.args.length) this.written(row.args[0], 'op 变量');
+      this.commands.push({ op: row.op, args: row.args ?? [] }); return; }
     if ('say' in row) {
       const mode = int(row.mode ?? 0, 'mode', 0, 5);
       if (Object.keys(row).some((k) => !['say', 'text', 'mode', 'silhouette'].includes(k))) throw new CompileError('say 只写 say、text、mode、silhouette');
@@ -525,7 +535,7 @@ export class Builder {
       else this.op(({ win: 0x3D4A, lose: 0x3D4C, ending: 0x3D71, to_map: 0x3D4D } as Record<string, number>)[kind]);
     } else if (kind === 'set') {
       if (!isObj(value) || !Object.keys(value).length) throw new CompileError('set 写 {"变量号": 值}');
-      for (const [key, x] of Object.entries(value)) this.op(0x3E13, int(Number(key), 'set 变量', 0, 199), int(x, 'set 值', 0, 3));
+      for (const [key, x] of Object.entries(value)) this.op(0x3E13, this.written(Number(key), 'set 变量'), int(x, 'set 值', 0, 3));
     } else if (kind === 'join') {
       const level = value?.level ?? { offset: 0 };
       if (!isObj(level) || Object.keys(level).length !== 1 || !['offset', 'like'].includes(Object.keys(level)[0])) throw new CompileError('join.level 写 {"offset": n} 或 {"like": 人物号}');

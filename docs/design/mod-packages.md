@@ -120,7 +120,7 @@ audio/      音乐与语音
 
 ## 6. 规则类
 
-经验倍率、资金倍率、敌人等级加成这类要改逻辑的，由宿主实现成规则（沿用现有[可选规则](../gameplay/rule-fixes.md)），包里的 `rules.json` 只负责打开并给参数。包不能带新逻辑。
+经验倍率、资金倍率、敌人等级加成这类要改逻辑的，由宿主实现成规则（沿用现有[可选规则](../gameplay/rule-fixes.md)），包里的 `rules.json` 只负责打开并给参数。包不能带新逻辑。目前做了一项：[随机化](randomizer.md)（`{"randomizer": {"stats": true, "spirits": true, "skills": "keep"}}`）。
 
 ## 7. 剧情类：改主线
 

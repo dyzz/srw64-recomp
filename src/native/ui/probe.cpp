@@ -1,4 +1,5 @@
 #include "name_page.hpp"
+#include "text_wrap.hpp"
 #include "slant_decorator.hpp"
 #include "text/button_prompts.hpp"
 #include "probe_surface.hpp"
@@ -60,8 +61,18 @@ struct Fixture {
         [this](uint64_t serial,bool confirm){if(serial!=request.serial)return;
             if(confirm){++starts;request.visible=false;}else{++backs;open(srw64::names::Selection);}},
         // Fixture images are registered by name; the page's requested width is ignored.
-        [](const std::string& path,int){return path;}
+        [](const std::string& path,int){return path;},{},
+        [](Rml::Element* e,const std::string& text){
+            auto* engine=Rml::GetFontEngineInterface();const Rml::String language;const Rml::TextShapingContext shaping{language};
+            if(!e || !e->GetFontFaceHandle())return;
+            std::string rml;
+            for(const auto& line:srw64::text_wrap::lines(text,e->GetClientWidth(),[&](const std::string& s){return float(engine->GetStringWidth(e->GetFontFaceHandle(),Rml::StringView(s),shaping));}))
+                rml+=(rml.empty()?"":"<br/>")+Rml::StringUtilities::EncodeRml(line);
+            e->SetInnerRML(rml);
+        },
+        [this]{return offer;},[this](const std::optional<srw64::randomizer::Options>& o){chosen=o;}
     };}
+    std::optional<srw64::randomizer::Options> offer,chosen;   // --randomizer 1
 };
 }
 int main(int argc,char** argv){try{
@@ -69,7 +80,7 @@ int main(int argc,char** argv){try{
     for(int i=1;i<argc;++i){std::string key=argv[i];if(key=="--help"){
         std::cout<<"srw64-ui-probe --catalog-dir content/locales --font local.ttf --output NEW_DIR [--script actions.json] [--dialogue local/dialogue.json] [--language ja|zh-Hans|zh-Hant|zh-Hant-HK|en|ko] [--density 1.48] [--pad deck|xbox|playstation|nintendo]\n";return 0;}
         if(i+1==argc || !key.starts_with("--") || options.contains(key))throw std::runtime_error("Invalid probe arguments");options[key]=argv[++i];}
-    for(const auto& [key,value]:options)if(key!="--catalog-dir" && key!="--font" && key!="--output" && key!="--script" && key!="--dialogue" && key!="--language" && key!="--density" && key!="--pad")throw std::runtime_error("Unknown option: "+key);
+    for(const auto& [key,value]:options)if(key!="--catalog-dir" && key!="--font" && key!="--output" && key!="--script" && key!="--dialogue" && key!="--language" && key!="--density" && key!="--pad" && key!="--randomizer")throw std::runtime_error("Unknown option: "+key);
     for(auto key:{"--catalog-dir","--font","--output"})if(!options.contains(key))throw std::runtime_error(std::string("Required: ")+key);
     fs::path output=fs::absolute(options.at("--output"));if(!fs::create_directory(output))throw std::runtime_error("Output must be a new directory");
     std::map<std::string,std::map<std::string,std::string>> catalogs;
@@ -99,6 +110,7 @@ int main(int argc,char** argv){try{
     json script=json::array();if(options.contains("--script")){
         const auto data=load(options.at("--script"));if(data.at("schema")!="srw64.ui-probe-script.v1")throw std::runtime_error("Invalid script schema");script=data.at("actions");}
     Fixture fixture;
+    if(options.contains("--randomizer"))fixture.offer=srw64::randomizer::Options{true,true,srw64::randomizer::Skills::keep,0};
     for(auto language:{"zh-Hans","zh-Hant","en"}){
         const auto path=fs::path(options.at("--catalog-dir"))/"terms"/(std::string(language)+".json");
         if(fs::exists(path))fixture.terms[language]=load(path).at("sections");

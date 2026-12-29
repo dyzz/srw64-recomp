@@ -7,6 +7,7 @@
 #include "game_hooks.hpp"
 #include "presentation_settings.hpp"
 #include "mini_stage.hpp"
+#include "randomizer.hpp"
 #include "localization/catalog.hpp"
 #include "funcs.h"
 #include "json/json.hpp"
@@ -160,7 +161,9 @@ void begin_selection(uint8_t* ram) {
 void begin(uint8_t* ram,unsigned person) {
     if(!enabled || !ready || overlay!=0x1090A0)return;
     std::lock_guard lock(mutex);current={};owning=false;closed=false;cursor_moves=0;
-    if(!settings::native_name_entry_ui())return;   // the original pages, chosen in the settings window
+    if(person==Selection)randomizer::choose({});   // the page's choices are the last new game's
+    // The original pages, chosen in the settings window; they have no place for the randomizer.
+    if(!settings::native_name_entry_ui() && !randomizer::offer())return;
     if(person==Selection){begin_selection(ram);return;}
     // The name editors are never opened: both names are committed on selection.
     if(person!=Review)return;
@@ -232,6 +235,7 @@ bool step(uint8_t* ram,recomp_context* ctx,unsigned person) {
         record(committed?"selected":"defaults-rejected");
     } else if(review_confirm) {
         ram[leave^3]=2;state=word(ram,page_state);record("started");
+        randomizer::start([&](uint32_t at,uint16_t value){half(ram,at-0x80000000,value);});
     } else record("back");   // to the selection
     word(ram,page_state,state);
     // Keep the page and input ownership through the guest fade/next init.

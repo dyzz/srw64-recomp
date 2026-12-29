@@ -920,6 +920,94 @@ int main(int argc,char** argv) {
         check(bs::shown(298)==298,"and not after it");
     }
 
+    // The randomizer (randomizer.hpp, docs/design/randomizer.md).
+    {
+        namespace rn=randomizer;
+        const auto records=mod_data::randomized_records(rom);
+        check(records.size()==150,"the pilots with spirits");
+        const auto made=[&](rn::Options o){mod_data::Bytes b;mod_data::randomize(b,rom,o);return b;};
+        const auto value=[&](const mod_data::Bytes& b,uint32_t at){const auto f=b.find(at);return f!=b.end()?f->second:rom[at];};
+        const rn::Options all{true,true,rn::Skills::full,12345678};
+        const auto b=made(all);
+        check(b==made(all),"a seed gives the same numbers again");
+        auto other=all;other.seed=12345679;
+        check(b!=made(other),"another seed gives others");
+        unsigned moved=0,left=0;
+        for(const auto r:records) {
+            const uint32_t at=mod_data::pilot_records+r*16+1;
+            int before=0,after=0;bool in=true;
+            for(unsigned i=0;i<6;++i){before+=rom[at+i];after+=value(b,at+i);in=in && value(b,at+i)>=60 && value(b,at+i)<=200;moved+=value(b,at+i)!=rom[at+i];}
+            if(before<360){check(!b.count(at),"a crew member with next to no stats: left");++left;}
+            else check(before==after && in,"stats of record "+std::to_string(r)+": the sum kept, 60 to 200");
+        }
+        check(moved>800 && left==8,"the stats move");
+        std::set<unsigned> seen;
+        for(unsigned p=0;p<mod_data::pilot_count;++p)if(const int r=mod_data::spirit_record(rom,p);r>=0) {
+            const uint32_t at=mod_data::spirit_records+unsigned(r)*12;
+            std::set<unsigned> six;
+            for(unsigned n=0;n<6;++n){six.insert(value(b,at+n*2+1));check(value(b,at+n*2)==rom[at+n*2],"a spirit's level stays");}
+            check(six.size()==6 && *six.rbegin()<30,"six different spirits");
+            seen.insert(six.begin(),six.end());
+        }
+        check(seen.size()==30,"all thirty come up");
+        const auto count=[&](const mod_data::Bytes& from,uint8_t bit){unsigned n=0;for(const auto r:records)n+=(value(from,mod_data::pilot_records+r*16+15)&bit)!=0;return n;};
+        for(const auto& skill:mod_data::skills)check(count({},skill.bit)==count(b,skill.bit),"as many with "+std::string(skill.key)+" as before");
+        const auto unpaired=[&](const mod_data::Bytes& from){
+            unsigned n=0;
+            for(const auto r:records)if(r<256)for(unsigned row=0;row<3;++row) {
+                const uint8_t mask=row==0?0x7C:row==1?1:2;
+                const bool bit=value(from,mod_data::pilot_records+r*16+15)&mask;
+                const uint8_t first=value(from,mod_data::threshold_records+r*30+row*10);
+                n+=bit!=(first!=0);
+            }
+            return n;
+        };
+        check(unpaired({})==unpaired(b),"a skill keeps its levels");
+        const auto keep=made({false,false,rn::Skills::keep,12345678});
+        for(const auto r:records)if(const uint32_t at=mod_data::pilot_records+r*16+15;rom[at]&0x38)check((value(keep,at)&0x7C)==(rom[at]&0x7C),"Newtype, Enhanced and Holy Warrior stay");
+        for(const auto& [at,_]:made({true,false,rn::Skills::off,12345678}))check(b.at(at)==made({true,false,rn::Skills::off,12345678}).at(at),"one choice does not change another");
+        const uint32_t past=table_window::base(table_window::thresholds)+256*30;
+        const auto quess=[&](uint32_t at){return at>=past && at<past+30;};
+        for(const auto& [at,_]:b)check((at>=mod_data::pilot_records && at<mod_data::spirit_records+148*12) || quess(at),"inside the pilots' tables");
+        // Record 256's skill levels lie in the spirits' bytes: kept, whatever the spirits become.
+        for(unsigned i=0;i<30;++i)check(b.at(past+i)==rom[mod_data::spirit_records+i],"Quess's skill levels stay");
+        check(made({true,false,rn::Skills::full,1}).count(past)==0,"and are the ROM's while spirits are off");
+        // Any sum a package can give ends at once, the highest with its only split.
+        for(const int sum:{360,361,779,780,781,1000,1180,1199,1200}) {
+            rn::Stream numbers(7,1,unsigned(sum));
+            const auto six=mod_data::split(sum,60,200,numbers);
+            int total=0;bool in=bool(six);
+            if(six)for(const int v:*six){total+=v;in=in && v>=60 && v<=200;}
+            check(in && total==sum,"six numbers of sum "+std::to_string(sum));
+        }
+        {rn::Stream numbers(7,1,0);check(!mod_data::split(359,60,200,numbers) && !mod_data::split(1201,60,200,numbers),"no split outside 360 to 1200");}
+        // Pinned: a change here breaks the games in progress; raise rn::version instead.
+        const auto digest_of=[&](const mod_data::Bytes& from){uint64_t d=0;for(const auto& [at,v]:from)if(!quess(at))d=rn::mix(d^(uint64_t(at)<<8|v));return d;};
+        const uint64_t digest=digest_of(b),kept=digest_of(made({true,true,rn::Skills::keep,12345678}));
+        check(kept==9535705538158646368ull,"the numbers of version 1, key skills kept: "+std::to_string(kept));
+        check(digest==15805356555424742237ull,"the numbers of version 1: "+std::to_string(digest));
+        // In the story variables.
+        std::map<uint32_t,uint16_t> ram;
+        const auto read=[&](uint32_t at){const auto f=ram.find(at);return f==ram.end()?uint16_t(0xFFFF):f->second;};
+        check(!rn::load(rn::variables,read),"a new game's variables: none");
+        check(!rn::load(rn::variables,[](uint32_t){return 0;}),"a cleared record: none");
+        for(const auto& o:{all,rn::Options{false,true,rn::Skills::off,0},rn::Options{true,false,rn::Skills::keep,99999999}}) {
+            rn::store(o,[&](uint32_t at,uint16_t v){ram[at]=v;});
+            check(rn::load(rn::variables,read)==o,"saved and read again");
+            check(ram.begin()->first==rn::variables+2*22 && ram.rbegin()->first==rn::variables+2*24,"variables 176 to 199");
+        }
+        rn::forget(read,[&](uint32_t at,uint16_t v){ram[at]=v;});
+        check(!rn::load(rn::variables,read) && ram.begin()->second==0xFFFF,"forgotten on the title");
+        rn::store(all,[&](uint32_t at,uint16_t v){ram[at]=v;});
+        ram.begin()->second^=1;check(!rn::load(rn::variables,read),"a damaged word: none");
+        // rules.json.
+        std::optional<rn::Options> offer;
+        check(rn::parse_rules(json::parse(R"({"randomizer":{"stats":true,"skills":"keep"}})"),offer).empty() && offer==rn::Options{true,false,rn::Skills::keep,0},"rules.json");
+        for(const char* bad:{"[]",R"({"other":1})",R"({"randomizer":1})",R"({"randomizer":{"stats":1}})",R"({"randomizer":{"skills":"some"}})",R"({"randomizer":{"units":true}})"})
+            check(!rn::parse_rules(json::parse(bad),offer).empty(),std::string("refused: ")+bad);
+        check(rn::parse_rules(json::parse("{}"),offer).empty(),"no rule");
+    }
+
     if(failures)std::fprintf(stderr,"%d failures\n",failures);
     else std::puts("mod data: ok");
     return failures?1:0;

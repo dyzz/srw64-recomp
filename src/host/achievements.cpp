@@ -32,16 +32,20 @@ srw64::mods::Version mods_game{-2, -2, -2};
 srw64::achievement_roster::Tracker roster;
 
 // Whether a package in use, or the rules file, changes the game's numbers, units or story.
-// Pictures, music, voices and text change nothing a rule reads.
+// Pictures, music, voices and text change nothing a rule reads. The randomizer (rules.json)
+// counts from a game that uses it on, not for being switched on.
 bool mods_change_play() {
     if (!srw64::mod_data::state().rules.empty()) return true;
     for (const auto& package : srw64::mods::installed(srw64::mods::game_version())) {
         if (!package.active) continue;
         const auto& c = package.contents;
-        if (c.data || c.story || c.rules || c.challenge) return true;
+        if (c.data || c.story || c.challenge) return true;
     }
     return false;
 }
+
+// Whether this game's pilots are randomized now (its package may be off).
+bool randomized() { return srw64::randomizer::game() && srw64::randomizer::offer(); }
 
 // N64Recomp keeps RDRAM word-swapped: the byte at address A sits at rdram[A ^ 3].
 uint32_t read_rdram(uint32_t address, uint8_t* buffer, uint32_t count, void*) {
@@ -79,6 +83,7 @@ void frame(uint8_t* ram) {
             mods_seen = revision; mods_game = game;
             if (mods_change_play()) { mods_noted = true; casual("mods"); }
         }
+        if (!mods_noted && randomized()) { mods_noted = true; casual("mods"); }
     }
     // A MOD campaign borrows the original's scene numbers and its memory: the list's rules
     // would read its stages as the story's. They wait until the player is back in the game.

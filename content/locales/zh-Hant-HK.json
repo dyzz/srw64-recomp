@@ -9,6 +9,7 @@
   "scope": "Hong Kong labels and records over zh-Hant (Taiwan), generated from zh-Hans by tools/translation/make_zh_hant.py: what this leaves out reads as content/locales/zh-Hant.json. Dialogue text lives in content/dialogue/zh-Hant-HK, over content/dialogue/zh-Hant.",
   "ui": {
     "select_keyboard_hint": "{KeyLeft}{KeyRight} 切換   ·   {Enter} / {A} 確定   ·   也可以點擊卡片",
+    "random_skills_note": "技能在機師之間重新分配。新類型人、強化人、聖戰士是部分武器的使用條件，可以選擇保留。",
     "settings_error": "語言切換或設定保存失敗",
     "rules_all": "全部開啓",
     "rules_note": "立即生效；不影響存檔格式，下次啓動沿用",

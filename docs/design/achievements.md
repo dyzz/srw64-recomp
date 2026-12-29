@@ -22,7 +22,7 @@
 | `rl_ach_casual("cheats")` | 金手指每打开一个新开关 | |
 | `rl_ach_casual("inherited")` | 周目继承补登记同伴/机体（`legacy.cpp`） | 这一周目没赚到的入队 |
 | `rl_ach_casual("rules")` | `rule_fixes.hpp` 里归为难度选项的规则每打开一条新的（`inherit-hidden` 除外，它在真正补登记时才记） | 纯修正类规则默认开着，不记 |
-| `rl_ach_casual("mods")` | 启用中的包带 `data/`、`story/`、`rules.json` 或 `challenge/`，或改造规则文件改了数值；包有变动时重新看一次 | 只带图、音乐、语音、文字的包不记 |
+| `rl_ach_casual("mods")` | 启用中的包带 `data/`、`story/` 或 `challenge/`，改造规则文件改了数值，或这一局开着随机化（只启用随机化的包不记）；包有变动时重新看一次 | 只带图、音乐、语音、文字的包不记 |
 | 不跑规则 | MOD 战役进行中 | 战役借用原版关卡号和内存，规则会误判 |
 
 ## 3. 列表与提交

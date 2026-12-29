@@ -203,7 +203,7 @@ class UpgradePageSourceTests(unittest.TestCase):
         self.assertNotIn("native_intermission_ui", (ROOT / "src/host/link_page.cpp").read_text())
 
     def test_name_entry_follows_its_ui_setting(self):
-        self.assertIn("if(!settings::native_name_entry_ui())return;", (ROOT / "src/host/native_name_entry.cpp").read_text())
+        self.assertIn("if(!settings::native_name_entry_ui() && !randomizer::offer())return;", (ROOT / "src/host/native_name_entry.cpp").read_text())
         settings = (ROOT / "src/native/ui/presentation_settings.cpp").read_text()
         self.assertIn('{"name_entry_ui",native_name_entry?"native":"original"}', settings)
         self.assertIn('saved.value("name_entry_ui","native")', settings)

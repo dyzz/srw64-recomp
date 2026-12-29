@@ -206,6 +206,21 @@ class WebConditionTests(WebCompilerTests):
         self.assertEqual(block[checks[0]["at"]:checks[0]["at"] + 2], b"\xff\xfc")
         self.assertEqual(block[checks[0]["at"] - 2:checks[0]["at"]], b"\x3e\x14")
 
+    def test_the_randomizers_variables(self):
+        # A campaign may write them; a main-story package may not (docs/design/randomizer.md).
+        self.events({"id": "a", "when": {"turn": {"turn": 2}}, "do": [{"set": {"180": 1}}, {"bump": 199}, {"op": "3E13", "args": [181, 1]}]})
+        script = """
+import { compileStory } from %s;
+const run = step => { try { compileStory({schema: 'srw64.story.v1', events: [{id: 'e', scene: 129, when: {defeated: 18}, do: [step]}]}); return 'ok'; } catch (e) { return e.message; } };
+console.log(JSON.stringify([{set: {'175': 1}}, {set: {'176': 1}}, {bump: 199}, {op: '3E13', args: [180, 1]}, {op: '3E0E', args: [55]}].map(run)));
+""" % json.dumps((ROOT / "web/src/lib/compiler/story.ts").as_uri())
+        ok, refused, bumped, raw, raw_ok = json.loads(subprocess.run([NODE, "--input-type=module", "-e", script], capture_output=True, text=True, check=True).stdout)
+        self.assertEqual(ok, "ok")
+        self.assertIn("176–199", refused)
+        self.assertIn("176–199", bumped)
+        self.assertIn("176–199", raw)
+        self.assertEqual(raw_ok, "ok")
+
     def test_a_units_behaviour(self):
         place = [{"group": 1, "x": 22, "y": 5, "pilot": 28, "unit": 36, "faction": 0},
                  {"group": 0, "x": 21, "y": 5, "pilot": 287, "unit": 266, "faction": 1, "ai": {"mode": "goto", "wait": 2, "to": [9, 4]}, "drop": 5, "entry": 3},

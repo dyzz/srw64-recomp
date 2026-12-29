@@ -558,6 +558,12 @@ void resident_func_80085F30(uint8_t* ram,recomp_context* ctx) {
     if(srw64_game_hooks.swap_frame)srw64_game_hooks.swap_frame(ram);
     if(srw64_game_hooks.save_frame)srw64_game_hooks.save_frame(ram);
     if(srw64_game_hooks.cheats_frame)srw64_game_hooks.cheats_frame(ram);
+    // A campaign or stage has no page to choose on, and its saves no seed.
+    const auto clear_randomizer=[&] {
+        srw64::randomizer::set_game({});
+        srw64::randomizer::choose({});
+        srw64::randomizer::forget([&](uint32_t at){return srw64::guest::read(ram,at,2);},[&](uint32_t at,uint16_t v){srw64::guest::write16(ram,at,v);});
+    };
     // The map's own return to the title (801DFDBC: 800836CC(0) and the dispatcher) runs the
     // same hand-over, so a stage loaded off the title (mini_stage::take_restart) enters the
     // way the armed title does; not while an overlay is still being copied in.
@@ -571,6 +577,7 @@ void resident_func_80085F30(uint8_t* ram,recomp_context* ctx) {
         // A campaign started from its first stage: nothing has fired, no flag is set (the
         // main story's new game clears them in 800A4790, which this entry does not pass).
         if(srw64::campaign::active())story::new_game();
+        clear_randomizer();   // off a running game's map (take_restart) the title is not passed
         srw64::mini_stage::direct_scene(ram);
         call(resident_func_80080188,0xC);call(resident_func_8007F510,0x800801A4,0,1);
     }
@@ -587,7 +594,10 @@ void resident_func_80085F30(uint8_t* ram,recomp_context* ctx) {
     // On the title the game loads nothing, and the packages are read again on loads (mod_data
     // refresh): a package the web maker link just put in (web_link.cpp) is read here, before
     // the viewer starts with it.
-    if(const int major=srw64::intro::title_major();major==2 || major==3)srw64::mod_data::refresh(ram);
+    if(const int major=srw64::intro::title_major();major==2 || major==3) {
+        clear_randomizer();   // the title's Library and viewer show the unchanged numbers
+        srw64::mod_data::refresh(ram);
+    }
     // Going to the background (Android): the background save's note, and on the title the
     // offer to go back to a game the system closed there (autosave.hpp).
     if(!srw64_overlay_loading())srw64::autosave::frame(ram,ctx);
@@ -774,9 +784,14 @@ void resident_func_80085CD4(uint8_t* ram,recomp_context* ctx) {
     srw64_original_slot_headers(ram,ctx);
     srw64::save_page::headers_read(ram,ctx,medium,table);
 }
+// Before the game rebuilds its pilots from a save record: the record's own choices (randomizer.hpp).
+static void random_restore(const uint8_t* ram,uint32_t record_variables) {
+    srw64::randomizer::set_game(srw64::randomizer::load(record_variables,[&](uint32_t at){return srw64::guest::read(ram,at,2);}));
+}
 void resident_func_800927A4(uint8_t* ram,recomp_context* ctx) {
     // A package's unit or weapon whose number moved is read under its number now (mod_saves.hpp).
     const auto moved=srw64::mod_saves::remap(ram,story::Record::slot);
+    random_restore(ram,0x801C2602);   // 80091ED0(0) keeps the story variables there
     srw64_original_intermission_restore(ram,ctx);
     srw64::mod_saves::undo(ram,moved);
     srw64::ew_weapons::restored(ram);
@@ -793,6 +808,7 @@ void resident_func_800936A0(uint8_t* ram,recomp_context* ctx) {
     if(from_sram){resident_func_8009365C(ram,ctx);read=uint8_t(ctx->r2)!=0;}
     if(read) {
         const auto moved=srw64::mod_saves::remap(ram,story::Record::suspend);
+        random_restore(ram,0x800FC0FE);   // 80091ED0(1)'s copy
         ctx->r4=0;
         srw64_original_tactical_restore(ram,ctx);
         srw64::mod_saves::undo(ram,moved);
@@ -1430,6 +1446,7 @@ void resident_func_800A4790(uint8_t* rdram, recomp_context* ctx) {
     // Every story variable set to 3: a new game (the protagonist select, 801C69E4).
     srw64_original_variables_reset(rdram, ctx);
     story::new_game();
+    srw64::randomizer::start([&](uint32_t at, uint16_t v) {srw64::guest::write16(rdram, at, v);});
 }
 // A story event just started: the combined units it builds, before its first step.
 static void story_builds(uint8_t* rdram, const recomp_context* ctx) {

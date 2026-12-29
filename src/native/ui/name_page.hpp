@@ -1,5 +1,7 @@
 #pragma once
 #include "native_name_entry.hpp"
+#include "randomizer.hpp"
+#include <chrono>
 #include <RmlUi/Core.h>
 #include <SDL.h>
 #include <functional>
@@ -16,6 +18,14 @@ struct NameActions {
     std::function<std::string(const std::string&,int)> image;
     // Shrinks the page's one-line texts marked 'fit' that run past their box (frontend.cpp fit_lines).
     std::function<void(Rml::ElementDocument*)> fit;
+    // Breaks an element's text into lines that fit it: RmlUi breaks only at spaces (text_wrap.hpp).
+    std::function<void(Rml::Element*,const std::string&)> wrap;
+    // The randomizer (randomizer.hpp): what a package offers, if one does, and the player's
+    // choices when the story starts. With an offer the review leads to a third page.
+    std::function<std::optional<randomizer::Options>()> random_offer;
+    std::function<void(const std::optional<randomizer::Options>&)> random_choose;
+    // Whether the touch controls are drawn over the page (touch_pad.hpp).
+    std::function<bool()> touch;
 };
 // The protagonist selection and the review of both names (docs/native/native-name-entry.md).
 // Consumes an immutable Request whose names are already in the reading language, and
@@ -33,6 +43,19 @@ class NamePage final : public Rml::EventListener {
     bool waiting{}, hd{}, art_changed{};
     struct Picture { std::string id, path; int width; std::string style; };
     std::vector<Picture> pictures;   // the pictures still being read, by their holders' ids
+    std::optional<randomizer::Options> random;   // the page's choices, for one visit of the pages
+    bool random_page{},visited{};
+    unsigned random_row{};                       // stats, spirits, skills, the die, start
+    std::chrono::steady_clock::time_point rolling_until{},rolling_next{};   // the die still tumbling
+    std::chrono::steady_clock::time_point random_opened{};   // a double press of the review's button ends here
+    void roll();
+    void show_seed(uint32_t value);
+    void tumble();
+    std::string random_body(float margin) const;
+    void refresh_random();
+    bool random_key(int key);
+    bool just_opened() const;
+    void random_action(const std::string& what);
     void build();
     std::string label(const std::string& key) const;
     void advance();

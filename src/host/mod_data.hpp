@@ -4,6 +4,7 @@
 #include "mod_quotes.hpp"
 #include "mod_tables.hpp"
 #include "mod_units.hpp"
+#include "randomizer.hpp"
 #include "upgrade_rules.hpp"
 #include <atomic>
 #include <functional>
@@ -380,7 +381,94 @@ inline std::string parse_spirits(const json& document,Bytes& out) {
     return {};
 }
 
+// --- The randomizer (docs/design/randomizer.md) ------------------------------------
+
+// The pilots it changes: the ROM's ability records of characters with spirits: everyone who
+// can join and a few others. Most enemies, named ones too, have no spirits and stay as they are.
+inline std::vector<unsigned> randomized_records(std::span<const uint8_t> rom) {
+    std::set<unsigned> out;
+    for(unsigned pilot=0;pilot<pilot_count;++pilot)
+        if(const int r=pilot_record(rom,pilot);r>=0 && spirit_record(rom,pilot)>=0)out.insert(unsigned(r));
+    return {out.begin(),out.end()};
+}
+// Six numbers of at least `low` and at most `high` with the given sum, every split as likely.
+inline std::optional<std::array<int,6>> split(int sum,int low,int high,randomizer::Stream& numbers) {
+    if(sum<6*low || sum>6*high)return std::nullopt;
+    // Past the middle nearly every try would break `high`, and at 6*high only one split is
+    // left: what each number lacks of `high` is split instead.
+    const bool lacking=sum>3*(low+high);
+    const int rest=lacking?6*high-sum:sum-6*low;
+    for(;;) {
+        std::array<int,7> cuts{};cuts[6]=rest;
+        for(int i=1;i<6;++i)cuts[i]=int(numbers.below(unsigned(rest)+1));
+        std::sort(cuts.begin(),cuts.end());
+        std::array<int,6> out;bool fits=true;
+        for(int i=0;i<6;++i){const int part=cuts[i+1]-cuts[i];out[i]=lacking?high-part:low+part;fits=fits && part<=high-low;}
+        if(fits)return out;
+    }
+}
+inline constexpr int lowest_stat=60, highest_stat=200;
+// On top of the packages' bytes. Stats: the six redistributed, their sum kept. Spirits: any
+// six, at the levels the pilot learns them. Skills: handed round among the pilots, each with
+// its levels, so there are as many of each as before.
+inline void randomize(Bytes& bytes,std::span<const uint8_t> rom,const randomizer::Options& o) {
+    enum Use : unsigned {use_stats=1,use_spirits,use_first_skill,use_parry,use_shield};
+    const auto here=[&](uint32_t at){const auto found=bytes.find(at);return found!=bytes.end()?found->second:rom[at];};
+    const auto records=randomized_records(rom);
+    if(o.stats)for(const auto r:records) {
+        const uint32_t at=pilot_records+r*pilot_record_size+1;   // melee .. skill
+        int sum=0;for(unsigned i=0;i<6;++i)sum+=here(at+i);
+        randomizer::Stream numbers(o.seed,use_stats,r);
+        if(const auto values=split(sum,lowest_stat,highest_stat,numbers))
+            for(unsigned i=0;i<6;++i)bytes[at+i]=uint8_t((*values)[i]);
+    }
+    if(o.spirits) {
+        // Ability record 256 (Quess on our side) is past the thresholds' 256 rows: the original
+        // reads the first spirit records there as her skill levels. She keeps those bytes.
+        const uint32_t past=table_window::base(table_window::thresholds)+256*threshold_record_size;
+        for(unsigned i=0;i<threshold_record_size;++i)if(!bytes.count(past+i))bytes[past+i]=here(spirit_records+i);
+        std::set<unsigned> done;
+        for(unsigned pilot=0;pilot<pilot_count;++pilot) {
+            const int r=spirit_record(rom,pilot);
+            if(r<0 || !done.insert(unsigned(r)).second)continue;
+            randomizer::Stream numbers(o.seed,use_spirits,unsigned(r));
+            std::array<uint8_t,spirits.size()> all;
+            for(unsigned i=0;i<all.size();++i)all[i]=uint8_t(i);
+            for(unsigned n=0;n<6;++n) {
+                std::swap(all[n],all[n+numbers.below(unsigned(all.size())-n)]);
+                bytes[spirit_records+unsigned(r)*spirit_record_size+n*2+1]=all[n];
+            }
+        }
+    }
+    if(o.skills!=randomizer::Skills::off) {
+        struct Held { uint8_t bits; std::array<uint8_t,10> levels; };
+        const auto pass=[&](unsigned row,uint8_t mask,uint8_t kept,unsigned use) {
+            std::vector<unsigned> who;std::vector<Held> held;
+            for(const auto r:records) {
+                const uint32_t bits=pilot_records+r*pilot_record_size+0x0F,levels=threshold_records+r*threshold_record_size+row*10;
+                // The table has 256 rows: past them the original reads the spirits' bytes.
+                if(levels+10>spirit_records || (here(bits)&kept))continue;
+                Held h{uint8_t(here(bits)&mask),{}};
+                for(unsigned i=0;i<10;++i)h.levels[i]=here(levels+i);
+                who.push_back(r);held.push_back(h);
+            }
+            randomizer::Stream numbers(o.seed,use);
+            for(size_t n=held.size();n>1;--n)std::swap(held[n-1],held[numbers.below(unsigned(n))]);
+            for(size_t n=0;n<who.size();++n) {
+                const uint32_t bits=pilot_records+who[n]*pilot_record_size+0x0F,levels=threshold_records+who[n]*threshold_record_size+row*10;
+                bytes[bits]=uint8_t((here(bits)&~mask)|held[n].bits);
+                for(unsigned i=0;i<10;++i)bytes[levels+i]=held[n].levels[i];
+            }
+        };
+        // Newtype, Enhanced and Holy Warrior open weapons (weapon_requires).
+        pass(0,0x7C,o.skills==randomizer::Skills::keep?0x38:0,use_first_skill);
+        pass(1,0x01,0,use_parry);
+        pass(2,0x02,0,use_shield);
+    }
+}
+
 struct Collected {
+    std::optional<randomizer::Options> randomizer;   // rules.json of the top package that offers it
     Bytes bytes;
     std::vector<std::string> problems;   // "<id> data/<file>: why"; such a file is left out
     std::map<unsigned,std::string> units;   // a new unit's number -> the package that adds it
@@ -414,6 +502,11 @@ inline Collected collect(const std::vector<mods::Package>& packages,std::span<co
     for(const auto& p:packages) {
         if(!p.active)continue;
         const auto package=mods::files_of(p);   // its folder or its .srw64mod (mod_library.hpp)
+        if(const auto text=package->read_text("rules.json")) {
+            const auto document=json::parse(*text,nullptr,false);
+            if(auto why=document.is_discarded()?std::string("JSON 无效"):randomizer::parse_rules(document,c.randomizer);!why.empty())
+                c.problems.push_back(p.id()+" rules.json："+why);
+        }
         if(!package->has_folder("data"))continue;
         for(const auto& name:package->list("data"))
             if(fs::path(name).extension()==".json" && name!="new_units.json" && name!="spirits.json" && std::find(files.begin(),files.end(),name)==files.end())
@@ -468,7 +561,7 @@ struct State {
     std::span<const uint8_t> rom;
     std::vector<std::pair<uint32_t,uint8_t>> rules;   // the upgrade rules file's, underneath
     fs::path output;
-    unsigned revision{};
+    unsigned revision{},randomizer{};         // randomizer: its revision as last applied
     mods::Version game{-1,-1,-1};
     std::atomic<bool> kinds_changed{false};   // some weapon's printed kind bits differ from the ROM's
     std::mutex owners_mutex;
@@ -637,7 +730,7 @@ inline std::optional<std::pair<uint8_t,uint8_t>> kind_change(unsigned weapon) {
 // Host start-up, after upgrades::configure().
 inline void configure(std::span<const uint8_t> rom,const fs::path& output) {
     auto& s=state();
-    s.rom=rom;s.rules=upgrades::patches();s.output=output;s.revision=0;s.game={-1,-1,-1};
+    s.rom=rom;s.rules=upgrades::patches();s.output=output;s.revision=0;s.randomizer=0;s.game={-1,-1,-1};
 }
 // Before each copy from ROM, on the game thread: again when the packages change, or
 // once the front end has told the game its version (until then a package's "game"
@@ -657,18 +750,25 @@ inline void sync_resident(uint8_t* ram,const std::vector<std::pair<uint32_t,uint
 // Whether the packages as they are now have been read (refresh caught up with an install).
 inline bool current() {
     auto& s=state();
-    return s.revision==mods::revision() && s.game==mods::game_version();
+    return s.revision==mods::revision() && s.game==mods::game_version() && s.randomizer==randomizer::state().revision.load();
 }
 inline void refresh(uint8_t* ram=nullptr) {
     auto& s=state();
     if(s.rom.empty())return;
     const unsigned now=mods::revision();
     const auto game=mods::game_version();
-    if(now==s.revision && game==s.game)return;
-    s.revision=now;s.game=game;
+    const unsigned random=randomizer::state().revision.load(std::memory_order_relaxed);
+    if(now==s.revision && game==s.game && random==s.randomizer)return;
+    s.revision=now;s.game=game;s.randomizer=random;
     const auto found=collect(mods::installed(game),s.rom);
     Bytes merged(s.rules.begin(),s.rules.end());
     for(const auto& [at,value]:found.bytes)merged[at]=value;
+    // The game's own randomizing, while a package that offers it is on.
+    randomizer::set_offer(found.randomizer);
+    if(const auto chosen=randomizer::game();chosen && found.randomizer) {
+        randomize(merged,s.rom,*chosen);
+        std::fprintf(stderr,"SRW64_RANDOMIZER seed=%08u stats=%d spirits=%d skills=%u\n",chosen->seed,chosen->stats,chosen->spirits,unsigned(chosen->skills));
+    }
     std::vector<std::pair<uint32_t,uint8_t>> list;
     // The ROM's bytes that differ, and every byte of the table window (the new rows).
     for(const auto& [at,value]:merged)

@@ -198,6 +198,7 @@
 | [扩展架构方案](design/native-extensibility-architecture.md) | 内容分层与语义接口，暂缓的外部 MOD 扩展 |
 | [自定义战役](design/custom-campaign.md) | 多关串联（借场景号、开局结局、存档附加文件）、新台词的虚拟记录、整张绘制的新地图（地形表、资源替换、原版降级版原型）与分阶段 |
 | [MOD 包](design/mod-packages.md) | 包格式与依赖、包文件不解压直接读（§10.1）、外观／数值／规则／剧情分类、按键叠加、挑战奖励带回主线、存档记录、分发与投稿（§13：只读索引、GitHub Release 正本、网盘镜像、PR 投稿与校验） |
+| [随机化](design/randomizer.md) | 开新游戏时选要打乱的项目（能力值、精神、技能）、种子怎么随存档走、数字怎么算、敌方随机的下一步 |
 | [MOD 上架](design/mod-platforms.md) | Thunderstore、GameBanana 与 RecompLauncher 各自要求什么、我们的包能不能用、怎么上 |
 | [语言包 MOD](design/mod-language-packs.md) | MOD 增加阅读语言或改现有语言：包格式、退回链与排版跟退回语言、宿主登记与重启生效、字体与按语言换图、韩文断行、测试记录 |
 | [新机体、新武器用真正的新编号](design/new-unit-ids.md) | 按机体号、武器号读的表挪进宿主的虚拟窗口：读取点审计、名字记录、号码分配、存档校验；终极断空我已迁移 |

@@ -1079,6 +1079,28 @@ def spirits_problem(document) -> str:
     return ""
 
 
+def rules_problem(document) -> str:
+    """rules.json by the host's rules (src/host/randomizer.hpp parse_rules)."""
+    if not isinstance(document, dict):
+        return "要是对象"
+    for key in document:
+        if key != "randomizer":
+            return f"未知规则 {key}（randomizer）"
+    options = document.get("randomizer", {})
+    if not isinstance(options, dict):
+        return "randomizer：要是对象"
+    for key, value in options.items():
+        if key in ("stats", "spirits"):
+            if not isinstance(value, bool):
+                return f"randomizer.{key}：要是 true 或 false"
+        elif key == "skills":
+            if value not in ("off", "keep", "full"):
+                return "randomizer.skills：要是 off、keep 或 full"
+        else:
+            return f"randomizer：未知字段 {key}（stats、spirits、skills）"
+    return ""
+
+
 def sha256_of(path: Path) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -1183,6 +1205,13 @@ def check(path: Path, *, host_only: bool = False, require_license: bool = True, 
                 why = f"JSON 无效：{error}"
             if why:
                 problems.append(Problem("data", f"{e.name}: {why}"))
+        elif top == "rules.json" and rest == "":
+            try:
+                why = rules_problem(json.loads(e.read().decode("utf-8")))
+            except (ValueError, UnicodeDecodeError) as error:
+                why = f"JSON 无效：{error}"
+            if why:
+                problems.append(Problem("rules", f"{e.name}: {why}"))
         elif top == "data" and rest == "spirits.json":
             try:
                 why = spirits_problem(json.loads(e.read().decode("utf-8")))
