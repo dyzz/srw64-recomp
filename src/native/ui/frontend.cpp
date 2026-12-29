@@ -4865,15 +4865,15 @@ void intermission_sync() {
     const auto fit=[&](const std::string& text,float width){return std::min(10.5f,width/std::max(1.f,text_units(text)));};
     const auto& items=next.at("items");const bool restricted=next.value("restricted",false),submenu=next.value("submenu",false);
     const unsigned cursor=next.value("cursor",0u);
-    float item_font=10.5f;for(const auto& item:items)item_font=std::min(item_font,fit(item.get<std::string>(),67));
     // The original's panels with the row it gets (intermission_row.hpp): the menu a row
     // taller, (33,41)-(103,199) or (33,41)-(103,87), and the nine-item menu's chapter panel
     // 16 lower; the items include 返回标题画面 before 次のマップへ.
     const float menu_bottom=restricted?87.f:199.f,chapter_y=restricted?193.f:209.f;
     const float row=(menu_bottom-41)/items.size();
     std::string menu;
+    // Each item at its own size: one long name does not make the others small (user, 2026-12-29).
     for(unsigned n=0;n<items.size();++n)
-        menu+="<button id='intermission:"+std::to_string(n)+"' class='"+(n==cursor?"on":"")+"'"+(submenu?" disabled":"")+" style='height:"+px(row)+"; line-height:"+px(row)+"; padding:0 "+px(1)+";'>"+escape(items[n].get<std::string>())+"</button>";
+        menu+="<button id='intermission:"+std::to_string(n)+"' class='fit"+(n==cursor?" on":"")+"' data-fit-min='0.5'"+(submenu?" disabled":"")+" style='height:"+px(row)+"; line-height:"+px(row)+"; padding:0 "+px(1)+";'>"+escape(items[n].get<std::string>())+"</button>";
     const auto title=next.value("title",std::string());
     const auto turns_label=next.value("turns_label",std::string()),funds_label=next.value("funds_label",std::string());
     const float info_font=std::min(fit(turns_label,78),fit(funds_label,78));
@@ -4884,16 +4884,15 @@ void intermission_sync() {
     const auto footer=episode+" "+next.value("scene_title",std::string())+" "+next.value("clear_label",std::string());
     std::string body="<div class='im-root' id='intermission' style='left:"+px((ox-page_area().x)/u)+"; top:"+px((oy-page_area().y)/u)+"; width:"+px(320)+"; height:"+px(240)+";'>"+
         panel(120,25,199,39,"<div style='text-align:center;'>"+escape(title)+"</div>",fit(title,76),"intermission-title")+
-        panel(33,41,103,menu_bottom,menu,item_font,"intermission-menu")+
+        panel(33,41,103,menu_bottom,menu,10.5f,"intermission-menu")+
         panel(145,49,287,79,info,info_font,"intermission-info")+
         panel(34,chapter_y,287,chapter_y+14,"<div id='intermission-scene' style='padding:0 "+px(1)+";'>"+escape(footer)+"</div>",fit(footer,250),"intermission-footer");
     if(submenu) {
         const auto& swap=next.at("swap_items");const unsigned chosen=next.value("swap_cursor",0u);
-        float swap_font=10.5f;std::string options;
-        for(const auto& item:swap)swap_font=std::min(swap_font,fit(item.get<std::string>(),43));
+        std::string options;
         for(unsigned n=0;n<swap.size();++n)
-            options+="<button id='intermission-swap:"+std::to_string(n)+"' class='"+(n==chosen?"on":"")+"' style='height:"+px(20)+"; line-height:"+px(20)+"; padding:0 "+px(2)+";'>"+escape(swap[n].get<std::string>())+"</button>";
-        body+=panel(109,121,155,160,options,swap_font,"intermission-swap");
+            options+="<button id='intermission-swap:"+std::to_string(n)+"' class='fit"+(n==chosen?" on":"")+"' data-fit-min='0.5' style='height:"+px(20)+"; line-height:"+px(20)+"; padding:0 "+px(2)+";'>"+escape(swap[n].get<std::string>())+"</button>";
+        body+=panel(109,121,155,160,options,10.5f,"intermission-swap");
     }
     const auto hint=label(next.value("swap_refused",false)?"intermission_swap_refused":submenu?"intermission_swap_hint":funds_editing=="intermission"?"funds_edit_hint":"intermission_hint");
     body+="<div class='im-hint"+std::string(next.value("swap_refused",false)?" im-refused":"")+"' style='left:0; top:"+px(restricted?222:228)+"; width:"+px(320)+"; font-size:"+px(6.5f)+";'>"+hint+"</div></div>";
