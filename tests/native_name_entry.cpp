@@ -3,6 +3,7 @@
 #include "native_name_entry.hpp"
 #include "game_adapter/name_codec.hpp"
 #include "game_hooks.hpp"
+#include "dialogue_data.hpp"
 #include "native_dialogue.hpp"
 #include "presentation_settings.hpp"
 #include "localization/catalog.hpp"
@@ -20,7 +21,12 @@ std::u16string utf16(const std::string& s) {return std::wstring_convert<std::cod
 std::string utf8(const std::u16string& s) {return std::wstring_convert<std::codecvt_utf8_utf16<char16_t>,char16_t>{}.to_bytes(s);}
 std::string ui_text(const uint8_t*,uint16_t id) {return "text"+std::to_string(id);}
 }
-namespace srw64::localization {const Catalog& catalog() {static Catalog c;return c;}}
+namespace srw64::localization {Catalog::Catalog() {} const Catalog& catalog() {static Catalog c;return c;}}
+namespace srw64::dialogue_data {
+const nlohmann::json* document() {
+    static const auto data=nlohmann::json::parse(std::ifstream(std::getenv("SRW64_DIALOGUE_DATA")));return &data;
+}
+}
 namespace srw64::settings {bool native=true;bool native_name_entry_ui() {return native;}}
 int fade=-1;bool reject=false,original_yes=false;unsigned transitions{},defaults_loaded{};
 std::vector<uint32_t> sounds;
