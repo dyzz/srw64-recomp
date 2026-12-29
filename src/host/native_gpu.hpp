@@ -12,9 +12,11 @@
 #else
 #include "plume_render_interface.h"
 #include "rhi/rt64_render_hooks.h"
+#include <chrono>
 #include <cstdint>
 #include <map>
 #include <memory>
+#include <mutex>
 #include <span>
 #include <tuple>
 #include <variant>
@@ -39,6 +41,7 @@ struct State {
 struct Sampler {
     bool linear = true, mipmaps = false;
     bool repeat_u = false, repeat_v = false;  // otherwise clamped
+    bool slanted = false;                     // grounds seen at a low angle: anisotropic
 };
 
 // A draw's resolution as the HD layers' shaders take it (NativeFrame in NativeGpu.hlsli):
@@ -68,6 +71,18 @@ std::vector<std::vector<uint8_t>> rgba_mips(std::vector<uint8_t> level0, uint32_
 void retire(std::shared_ptr<void> object);
 // With the GPU idle (graphics.cpp's background trim): what was retired goes now.
 void flush_retired();
+// Render thread, every two seconds while anything native draws and before that draw is
+// recorded: what a layer has not used for a while goes, whichever layer is drawing now.
+// `release` takes the layer's own locks.
+void on_idle_check(void (*release)());
+// Pictures not drawn for this long may go. A large one (a battle's sky, a whole HD page) goes
+// then; small ones only beyond the budget, the longest unused first, since each is decoded
+// again when it returns.
+inline constexpr auto kIdle = std::chrono::seconds(20);
+inline constexpr uint64_t kLargePicture = 8u << 20, kSmallPictures = 64u << 20;
+// Bytes the layers' Textures and Buffers hold, for the debug status.
+struct Held { uint64_t textures = 0, buffers = 0; };
+Held held();
 
 // A texture in shader-read layout, filled on first use from CPU levels.
 class Texture {
@@ -79,6 +94,7 @@ public:
     // Records the upload the first time; false without a device.
     bool upload(plume::RenderCommandList* list);
     plume::RenderTexture* get() const { return texture.get(); }
+    uint64_t bytes() const { return bytes_; }   // on the GPU, mips included
     uint32_t width() const { return width_; }
     uint32_t height() const { return height_; }
     // The top level's pixels while not uploaded (the GL renderer never uploads: native_quads.hpp).
@@ -87,7 +103,42 @@ private:
     uint32_t width_, height_;
     plume::RenderFormat format;
     std::vector<std::vector<uint8_t>> levels;
+    uint64_t bytes_ = 0;
     std::unique_ptr<plume::RenderTexture> texture;
+};
+
+// A texture and the view shaders read it through (one of a Tile's).
+struct View {
+    const plume::RenderTexture* texture = nullptr;
+    const plume::RenderTextureView* view = nullptr;
+};
+
+// False where Plume's allocation failed: it returns an object without its native handle
+// (native_gpu_made.cpp). `format` tells the backend.
+bool made(plume::RenderShaderFormat format, const plume::RenderTexture& texture);
+bool made(plume::RenderShaderFormat format, const plume::RenderTextureView& view);
+bool made(plume::RenderShaderFormat format, const plume::RenderFramebuffer& framebuffer);
+
+// A one-sample colour and depth target of the host's own, drawn before RT64's scene pass opens
+// (NativeMeshPrepare) and read in it.
+class Tile {
+public:
+    static constexpr plume::RenderFormat kColour = plume::RenderFormat::R8G8B8A8_UNORM, kDepth = plume::RenderFormat::D32_FLOAT;
+    Tile(uint32_t width, uint32_t height);   // throws where it cannot be made
+    ~Tile();
+    // Binds it, cleared to nothing (0) and the far depth (1).
+    void begin(plume::RenderCommandList* list);
+    // Ends its pass: shaders may read it.
+    void end(plume::RenderCommandList* list);
+    plume::RenderFramebuffer* framebuffer() const;
+    View colour() const;
+    View depth() const;
+    uint32_t width() const { return width_; }
+    uint32_t height() const { return height_; }
+private:
+    struct Parts;
+    uint32_t width_, height_;
+    std::shared_ptr<Parts> parts;
 };
 
 // Immutable shader-readable data (StructuredBuffer<uint>), such as mesh vertices and
@@ -108,7 +159,7 @@ struct Slot {
     enum Kind : uint8_t { texture, buffer, sampler } kind = texture;
     Sampler filter{};  // for samplers (immutable)
 };
-using Resource = std::variant<Texture*, Buffer*>;
+using Resource = std::variant<Texture*, Buffer*, View>;
 
 // One shader pair with its own resources. Pipelines are made per RT64 target and State.
 class Program {
@@ -136,6 +187,7 @@ private:
     std::unique_ptr<plume::RenderPipelineLayout> layout;
     using Key = std::tuple<plume::RenderFormat, plume::RenderFormat, plume::RenderSampleCounts, State>;
     mutable std::map<Key, std::unique_ptr<plume::RenderPipeline>> pipelines;
+    mutable std::mutex pipelines_mutex;   // RT64 also draws the 1x picture for the RDRAM, on another thread
     void create() const;
 };
 }

@@ -62,6 +62,7 @@
 #include "native_dialogue.hpp"
 #include "native_map.hpp"
 #include "menu_widen.hpp"
+#include "battle_preload.hpp"
 #include "wide_map.hpp"
 #include "battle_hud.hpp"
 #include "game_frame.hpp"
@@ -545,6 +546,7 @@ extern "C" void resident_func_8007F704(uint8_t* rdram, recomp_context* ctx) {
     if(srw64::upgrades::read_text(rom,rdram,ram,size)) {ctx->r2=0;return;}
     if(srw64::story_mod::read_text(rom,rdram,ram,size)) {ctx->r2=0;return;}
     if(srw64::map_mod::read(rom,rdram,ram,size)) {ctx->r2=0;return;}
+    if(size==srw64::battle_preload::kRecordSize)srw64::battle_preload::record_read(rom);
     srw64::mod_data::refresh(rdram);   // number MODs join the copy patches (mod_data.hpp)
     // The tables the game reads by unit or weapon number, moved to a window with the new
     // numbers' rows (mod_tables.hpp).
@@ -579,6 +581,7 @@ extern "C" void resident_func_8007F704(uint8_t* rdram, recomp_context* ctx) {
         loaded_sections.push_back(index);
         srw64::upgrades::patch_copy(rdram, rom, ram, size);
         if(rom==0xAB160)srw64::mod_tables::fill_map_icons(recomp::get_rom(),rdram);   // the tactical map's
+        srw64::wide_map::overlay_loaded();
         srw64::intro::overlay_loaded(rom,ram,size);
         srw64::title_page::overlay_loaded(rom,ram,size);
         srw64::names::overlay_loaded(rom,ram,size);

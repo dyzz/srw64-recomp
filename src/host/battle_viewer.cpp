@@ -1,4 +1,5 @@
 #include "battle_viewer.hpp"
+#include "battle_preload.hpp"
 #include "battle_speaker.hpp"
 #include "table_window.hpp"
 #include "mod_data.hpp"
@@ -411,6 +412,10 @@ json request(const json& params) {
     route=wanted_route>=0 || !choice.is_object()?wanted_route:route_for(choice);
     recording_armed=!recorded.is_null();demo_frames=0;gate_open=false;
     pending=true;armed=false;returned=false;listen=-1;
+    if(choice.is_object()) {   // while the title fades
+        const auto place=[](size_t side)->const Scene& { return scenes_table[std::min<size_t>(choice.at("scene").at(side).get<size_t>(),std::size(scenes_table)-1)]; };
+        battle_preload::coming(place(0).a,place(0).b,place(1).a,place(1).b);
+    }
     return {{"pending",true},{"writes",raw.size()},{"choice",choice.is_object()},{"route",route},{"recording",recorded}};
 }
 

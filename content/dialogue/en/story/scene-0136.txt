@@ -775,7 +775,7 @@ opposed to OZ came over to us, design data and all.”
 # 审校：全局：弯撇号／弯引号
 > 「なるほどな。それで合点がいった。
 >  で、あれのパイロットはどこだ?」
-“I see. That explains it. So, where’s the pilot for that thing?”
+“I see. That explains it. So, who’s piloting that thing?”
 
 @31740 Alan · アラン
 > 「パイロットは君だ、{HeroName}」
@@ -916,7 +916,7 @@ design for Earth conditions. Your Svanheld is the prototype
 ---
 >  試作型の“TYPE27”だから
 >  その直系といっていい
-‘TYPE27,’ so you could call it a direct descendant.
+‘TYPE27,’ so the ‘TYPE33’ is a direct descendant of yours.
 ---
 >  OZの月面制圧後、
 >  OZに反抗するZ&Rの
@@ -958,7 +958,7 @@ That’s also where we got the God and the Rising.”
 # 审校：全局：弯撇号／弯引号
 > 「なるほどな。それで合点がいった。
 >  で、あれのパイロットはどこだ?」
-“I see. That explains it. So, where’s the pilot for that thing?”
+“I see. That explains it. So, who’s piloting that thing?”
 
 @31762 Alan · アラン
 > 「パイロットは君だ、{HeroName}」

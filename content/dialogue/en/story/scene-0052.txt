@@ -208,7 +208,7 @@ and someone you know was with them.”
 ---
 >  帝国軍に勝てるとは、正直
 >  いまだに信じられない気持ちだよ」
-can’t believe you people actually beat the Imperial army.”
+can’t believe you people actually beat the Imperial Army.”
 
 @35087 Eiji · エイジ
 # 审校：先輩：英文统一直呼 Gale
@@ -551,7 +551,7 @@ Things over at Barge are supposed to be pretty hectic too.”
 # 审校：全局：弯撇号／弯引号
 > 「まさか、帝国軍がもうもどって
 >  来やがったってんじゃねぇだろうな!?」
-“Don’t tell me the Imperial army’s already come back?!”
+“Don’t tell me the Imperial Army’s already come back?!”
 
 @35134 Roux · ルー
 > 「そんなこと、わかんないわよ」

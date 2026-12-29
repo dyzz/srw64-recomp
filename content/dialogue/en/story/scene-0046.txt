@@ -2361,15 +2361,15 @@ is OZ.”
 # 检查提示：未用必用译名：ジャミトフ→Jamitov
 > 「私も多少は状況を確認させて
 >  いただきました。OZ総帥の
-“I took the liberty of assessing the situation myself. Rather than OZ’s supreme commander
+“I took the liberty of assessing the situation myself. I concluded that my loyalty
 ---
 >  トレーズ・クシュリナーダよりも、ローム
 >  フェラ財団のジャミトフ閣下にこそ
-Treize Khushrenada, I judged it was Your Excellency Jamitov of the Romefeller Foundation
+should be sworn not to OZ’s supreme commander, Treize Khushrenada,
 ---
 >  忠誠を誓うべきだと、判断した
 >  のです」
-to whom I should swear my loyalty.”
+but to you, Your Excellency Jamitov of the Romefeller Foundation.”
 
 @32131 Jamitov · ジャミトフ
 # 审校：全局：弯撇号／弯引号

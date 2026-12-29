@@ -1582,7 +1582,7 @@ what needs doing.”
 # 审校：原意是反驳“骗人”
 # 检查提示：未用必用译名：ミ・フェラリオ→Mi Ferario
 > 「ウソはないだろう、ミ・フェラリオの……」
-“What do you mean, ‘no way’, you little Mi Ferario...”
+“What do you mean, ‘no way,’ you little Mi Ferario...”
 
 @44544 Chum · チャム
 # 审校：全局：弯撇号／弯引号

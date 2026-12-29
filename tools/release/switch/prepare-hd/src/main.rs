@@ -10,7 +10,7 @@
 //! its mips; BC7 the GPU reads itself (docs/design/switch-port.md, S3). A tactical map's index.png goes raw (GL_R8): its palette
 //! indices pick each texel's palette shift on the GPU. The JPEGs and PNGs stay out of the romfs,
 //! except the portraits (the pages show them too) and the sprite layer's (units, unit extras,
-//! battle sprites, scene images): a frame the game recolours (a hit flash, a gold mode) is made
+//! battle sprites and their variants, scene images; not the big explosions' sequences): a frame the game recolours (a hit flash, a gold mode) is made
 //! from the picture (native_sprite.cpp), and the battle scenes' thumbnails are shown as they are. The RT64 texture pack (rt64.json: map
 //! unit icons, the dialogue frame, the world map, space, battle grounds and props) keeps straight
 //! alpha, as RT64 samples it (src/host/hd_replace.cpp): its pixel-art icons and frame as RGBA8,
@@ -287,12 +287,31 @@ fn main() {
     let models = pack.join("native-models");
     if models.join("manifest.json").exists() {
         for row in json(&models.join("manifest.json"))["models"].as_array().unwrap_or(&Vec::new()) {
+            // Water's waves are numbers in four channels, not a colour with alpha: they stay PNG.
+            if row["shading"].as_str() == Some("water") {
+                continue;
+            }
             if let Some(texture) = row["texture"].as_str() {
                 let picture = models.join(texture);
                 let target = out.join("native-models").join(texture).with_extension("mwtex");
                 if stale(&picture, &target) {
                     jobs.push(Job { picture, target, kind: Kind::Bc7 { straight: true } });
                 }
+            }
+        }
+        // The battle backgrounds' sheets, shared by many rows; their ground patterns are numbers too.
+        let sheets: std::collections::BTreeSet<String> = json(&models.join("manifest.json"))["scenery"]
+            .as_array()
+            .unwrap_or(&Vec::new())
+            .iter()
+            .filter(|row| row["shading"].as_str() == Some("scenery"))
+            .filter_map(|row| row["pictures"][1].as_str().map(String::from))
+            .collect();
+        for sheet in sheets {
+            let picture = models.join(&sheet);
+            let target = out.join("native-models").join(&sheet).with_extension("mwtex");
+            if stale(&picture, &target) {
+                jobs.push(Job { picture, target, kind: Kind::Bc7 { straight: true } });
             }
         }
     }
@@ -356,16 +375,36 @@ fn main() {
                     let spec = json(&art.join(spec));
                     for row in spec["images"].as_array().unwrap_or(&Vec::new()) {
                         let file = row["file"].as_str().unwrap_or_else(|| fail("an image without a file"));
-                        let picture = art.join(file);
-                        copy_picture(&picture, &out_art.join(file));
-                        let target = out_art.join(file).with_extension("mwtex");
-                        if stale(&picture, &target) {
-                            jobs.push(Job { picture, target, kind: Kind::Bc7 { straight: false } });
+                        let variants = row["variants"].as_array().into_iter().flatten()
+                            .map(|v| v.as_str().unwrap_or_else(|| fail("a variant without a file")));
+                        let steps = row["steps"].as_array().into_iter().flatten()
+                            .map(|v| v["file"].as_str().unwrap_or_else(|| fail("a palette step without a file")));
+                        for file in std::iter::once(file).chain(variants).chain(steps) {
+                            let picture = art.join(file);
+                            copy_picture(&picture, &out_art.join(file));
+                            let target = out_art.join(file).with_extension("mwtex");
+                            if stale(&picture, &target) {
+                                jobs.push(Job { picture, target, kind: Kind::Bc7 { straight: false } });
+                            }
                         }
                     }
                     for row in spec["scenes"].as_array().unwrap_or(&Vec::new()) {
                         let file = row["file"].as_str().unwrap_or_else(|| fail("a scene without a file"));
                         copy_picture(&art.join(file), &out_art.join(file));
+                    }
+                }
+                // The big explosions' pictures: never recoloured, so prepared only.
+                let sequences = art.join("srw64-battle-sequences.json");
+                if sequences.exists() {
+                    for row in json(&sequences)["sequences"].as_array().unwrap_or(&Vec::new()) {
+                        for picture in row["pictures"].as_array().unwrap_or(&Vec::new()) {
+                            let file = picture["file"].as_str().unwrap_or_else(|| fail("a sequence picture without a file"));
+                            let picture = art.join(file);
+                            let target = out_art.join(file).with_extension("mwtex");
+                            if stale(&picture, &target) {
+                                jobs.push(Job { picture, target, kind: Kind::Bc7 { straight: false } });
+                            }
+                        }
                     }
                 }
                 // The host's own pictures (ew_weapons_sprite.hpp): the host reads them as PNG.

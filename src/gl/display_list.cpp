@@ -712,7 +712,7 @@ struct Interpreter::State {
         const DrawState state_base = draw_state(texture_on, false, vertices_wide);
         DrawState state = state_base;
         Bound bound;
-        if (state.shader & shader_textured) { bound = texture(texture_tile); state.texture = bound.key; }
+        if (state.shader & shader_textured) { bound = texture(texture_tile); state.texture = bound.key; state.half_texel = bound.linear; }
         const Tile& tile = tiles[texture_tile];
         auto shifted = [](float value, uint8_t shift) {
             if (shift == 0) return value;

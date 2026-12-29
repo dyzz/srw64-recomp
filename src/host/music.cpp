@@ -199,7 +199,7 @@ void mixer(int16_t* stereo,size_t frames,uint32_t rate) {
     std::lock_guard lock(engine_mutex);
     if(rate)last_rate=rate;
     // A line ends with its battle: the animation steps every frame (wide_map::mark_battle),
-    // so 200 ms without one is its end (an abort fades it earlier, battle_aborted).
+    // so 200 ms of frames without one is its end (an abort fades it earlier, battle_aborted).
     if(speech && !wide_map::battle_shown())stop_speech_locked(20);
     else if(speech && !mix(*speech,stereo,frames,rate,mono))stop_speech_locked(0);
     if(tail && !mix(*tail,stereo,frames,rate,mono))tail.reset();

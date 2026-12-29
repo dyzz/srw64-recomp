@@ -700,7 +700,7 @@ Don’t chase him too far.”
 # 审校：全局：弯撇号／弯引号
 > 「だめよドモン。あなた1人で
 >  帝国軍と戦うつもり?」
-“No, Domon. You’re not planning to fight the Imperial army all by yourself, are you?”
+“No, Domon. You’re not planning to fight the Imperial Army all by yourself, are you?”
 
 @19683 Domon · ドモン
 > 「クッ……」
@@ -734,7 +734,7 @@ Don’t chase him too far.”
 # 审校：全局：弯撇号／弯引号
 > 「待って、ドモン。あなた1人で
 >  帝国軍と戦うつもり?」
-“Wait, Domon. You’re not planning to fight the Imperial army all by yourself, are you?”
+“Wait, Domon. You’re not planning to fight the Imperial Army all by yourself, are you?”
 
 @19689 Domon · ドモン
 > 「クッ……」

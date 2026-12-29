@@ -1,4 +1,4 @@
-// The world-map marker, ring, ship models, trail and name plates (native_marker.cpp).
+// The world-map marker, ring, ship models and their shadows, trail and name plates (native_marker.cpp).
 // Each draw's data starts with its transform: mvp rows 0-3, normal-view rows 4-7,
 // then RT64's viewport scale and translate, the target resolution and the screen
 // scale/offset; extras follow from float4 12.

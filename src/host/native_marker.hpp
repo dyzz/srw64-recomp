@@ -1,6 +1,7 @@
 #pragma once
 #include <cstdint>
 #include <filesystem>
+#include <vector>
 namespace plume { struct RenderDevice; }
 namespace srw64::n64gl { struct Command; struct MeshTag; }
 namespace srw64::marker {
@@ -9,8 +10,13 @@ namespace srw64::marker {
 void configure(const std::filesystem::path& output, const std::filesystem::path& marker_pack = {},
                const std::filesystem::path& models_pack = {});
 bool replacement_enabled();
+// A battle on this background record is coming: reads what its layers' models need, on the
+// caller's thread (battle_preload.cpp's).
+void preload_scenery(uint32_t record, const std::vector<uint16_t>& resources);
 // Render-hook init, after gpu::init (native_gpu.hpp).
 void gpu_init();
+// With the GPU idle, in the background: the ships' tiles go (graphics.cpp).
+void trim_background();
 void shutdown();
 #ifdef SRW64_GL_RENDERER
 // The GL renderer's (src/gl): the interpreter's model hook, and the draw of a model in place.

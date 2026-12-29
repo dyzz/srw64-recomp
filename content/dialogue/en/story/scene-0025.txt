@@ -133,7 +133,7 @@ chased by a golden SPT... I was so...”
 # 审校：全局：弯撇号／弯引号
 > 「……そうだ。それよりブライト艦長たち
 >  は? 帝国軍の動きをつかんだんだ」
-“...That’s right. More importantly, where are Captain Bright and the others? I’ve found out what the Imperial army is up to.”
+“...That’s right. More importantly, where are Captain Bright and the others? I’ve found out what the Imperial Army is up to.”
 
 @21611 Anna · アンナ
 > 「艦長たちなら、

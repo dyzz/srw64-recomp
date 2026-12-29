@@ -269,7 +269,24 @@ class Exporter:
             if picture is None:
                 continue
             self.save(picture, f'04-战斗演出/{kind}/{safe(owner or "未归属")}', f'{s}-{a}-{p}-f{f:02d}.png',
-                      f'场景 {s} / 图集 {a} / 调色板 {p} / 帧 {f}', folder / row['file'], label)
+                      f'场景 {s} / 图集 {a} / 调色板 {p} / 帧 {f}', folder / row['file'],
+                      label + (f"；变体 {'、'.join(row['variants'])}" if row.get('variants') else ''))
+
+    def battle_sequences(self, art: dict) -> None:
+        """The big explosions the pack draws as one run of whole pictures: every frame of the
+        two layers each run stands for."""
+        if 'battle_sequences' not in art:
+            return
+        folder = ROOT / art['battle_sequences']['path']
+        for row in json.loads((folder / 'battle-sequences.json').read_text())['sequences']:
+            files = [p['file'] for p in row['pictures']]
+            for layer in row['layers']:
+                s, a, p = layer['scene'], layer['atlas'], layer['palette']
+                for f in range(len(self.scene(s, a, p)[0].frames)):
+                    picture = self.frame(s, a, p, f)
+                    if picture is not None:
+                        self.save(picture, f"04-战斗演出/击坠爆炸/整图序列-{safe(row['name'])}", f'{s}-{a}-{p}-f{f:02d}.png',
+                                  f'场景 {s} / 图集 {a} / 调色板 {p} / 帧 {f}', folder / files[0], f'整串 {len(files)} 张，到 {files[-1]}')
 
     def unit_icons(self, art: dict) -> None:
         from tools.hd_ai.unit_icon_hd import read_ci4, read_palette, render
@@ -341,7 +358,7 @@ class Exporter:
             shutil.rmtree(self.out)
         self.out.mkdir(parents=True)
         for step in (self.portraits, self.unit_poses, self.unit_extras, self.battle_sprites,
-                     self.unit_icons, self.backgrounds, self.title, self.frames):
+                     self.battle_sequences, self.unit_icons, self.backgrounds, self.title, self.frames):
             before = len(self.rows)
             step(art)
             print(f'{step.__name__}: {len(self.rows) - before}', flush=True)

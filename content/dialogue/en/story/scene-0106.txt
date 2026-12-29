@@ -288,7 +288,7 @@ knew, we know as well.”
 # 检查提示：未用必用译名：フリード星人→Fleedian
 > 「お前はフリード星人だネ……
 >  少しは知っている奴もいるんダ」
-“You are a Fleedian, aren’t you... So some of you do know a thing or two.”
+“You are from Planet Fleed, aren’t you... So some of you do know a thing or two.”
 
 @50275 Daisuke · 大介
 # 审校：全局：弯撇号／弯引号
@@ -1654,7 +1654,7 @@ limit. We can no longer predict when destruction will come to us, Val-A.
 ---
 >  滅びが訪れるか、もはや予想が
 >  つかないのだぞ、ヴァル＝ア
-If there is no one to inherit the memory of ‘Al-E-Quis’,
+If there is no one to inherit the memory of ‘Al-E-Quis,’
 ---
 >  “アル＝イー＝クイス”の記憶を継ぐ
 >  者がなければ、この銀河は……」

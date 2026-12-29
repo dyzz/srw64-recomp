@@ -14990,8 +14990,8 @@
     "manifest_sha256": "cd70a11af022e7d49a75213e3c0ccf3d6cd2690a3fff07d06378a5665a44aad0"
   },
   "backgrounds": {
-    "path": "assets/hd-ai/backgrounds/whole-v8",
-    "manifest_sha256": "d59954feb6d256a1bc7fab2465c4e8caafca38451f083eff86729439a95156a6"
+    "path": "assets/hd-ai/backgrounds/whole-v9",
+    "manifest_sha256": "8e3e312c608004e3d2a07ce47931a76f38b89a39c40e1c3a33f7ff1d9baa9424"
   },
   "units": {
     "path": "assets/hd-ai/unit-poses/whole-v2",
@@ -15006,7 +15006,11 @@
     "manifest_sha256": "6d94e8e4ddb693ce9d79c6eafa2b8b2b308b135116cfc08d2448604827607c55"
   },
   "battle_sprites": {
-    "path": "assets/hd-ai/cutins/pack-v28",
-    "manifest_sha256": "5aa50167824a5a761bc9142944306699ada031bd6b6b1b65b820329646468ae9"
+    "path": "assets/hd-ai/cutins/pack-v33",
+    "manifest_sha256": "1079ee9cecc2eae28ff3d46757273d45c96d687ec88c96386ee05f47a66944db"
+  },
+  "battle_sequences": {
+    "path": "assets/hd-ai/battle-fx/kill-blast-v1",
+    "manifest_sha256": "50a5f7ea59be62808b6b3dc9b478587b1669061b003ca7627bcef42914125c48"
   }
 }

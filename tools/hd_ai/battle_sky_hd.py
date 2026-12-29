@@ -10,6 +10,8 @@ little enlarged so the rows the camera uncovers above them are real picture
 (docs/design/battle-animation-rendering.md §5). Still vortex layers 6107/6213 and
 6106/6212 have separate image_gen outpaints: wide-prepare and wide-compose retain
 the exact source RGBA in the centre (docs/design/battle-vortex-wide.md).
+Since whole-v9 the pack's skies are the redrawn ones (docs/design/battle-background-hd.md);
+these remain for the scrolling layers.
 
     build/esrgan-venv/bin/python -m tools.hd_ai.battle_sky_hd build --output assets/hd-ai/battle-skies/v1
     build/esrgan-venv/bin/python -m tools.hd_ai.battle_sky_hd build --scroll --output assets/hd-ai/battle-skies/scroll-v1
@@ -17,6 +19,9 @@ the exact source RGBA in the centre (docs/design/battle-vortex-wide.md).
         --output assets/hd-ai/battle-skies/missing-v1
     .venv/bin/python -m tools.hd_ai.battle_sky_hd merge --skies assets/hd-ai/battle-skies/v1 \\
         --base assets/hd-ai/backgrounds/whole-v3 --output assets/hd-ai/backgrounds/whole-v4
+    .venv/bin/python -m tools.hd_ai.battle_sky_hd merge --replace \\
+        --skies assets/hd-ai/battle-skies/{inside,sky,space,harbour-modern} \\
+        --base assets/hd-ai/backgrounds/whole-v8 --output assets/hd-ai/backgrounds/whole-v9
     .venv/bin/python -m tools.hd_ai.battle_sky_hd sheet --skies assets/hd-ai/battle-skies/v1
 """
 from __future__ import annotations
@@ -174,20 +179,24 @@ def build(args: argparse.Namespace) -> None:
 
 
 def merge(args: argparse.Namespace) -> None:
-    """A background set: the base set's rows (intermission pictures) and the skies."""
+    """A background set: the base set's rows (intermission pictures) and the skies. With
+    --replace the skies take the place of those the base set has, a later folder's over an
+    earlier one's; without it a sky the set already has is refused."""
     base = json.loads((args.base / 'backgrounds.json').read_text())
-    skies_index = json.loads((args.skies / 'skies.json').read_text())
+    found = {(row['image'], row['palette']): (args.base, row) for row in base['images']}
+    for folder in args.skies:
+        for row in json.loads((folder / 'skies.json').read_text())['images']:
+            key = (row['image'], row['palette'])
+            if key in found and not args.replace:
+                raise ValueError(f"sky {row['image']}/{row['palette']} already in the base set")
+            if sha(folder / row['file']) != row['sha256']:
+                raise ValueError(f"{folder / row['file']} differs from its index")
+            found[key] = (folder, {k: row[k] for k in ('image', 'palette', 'file', 'sha256', 'model', 'size', 'extent') if k in row})
     args.output.mkdir(parents=True, exist_ok=False)
     rows = []
-    for row in base['images']:
-        os.link(args.base / row['file'], args.output / row['file'])
+    for folder, row in found.values():
+        os.link(folder / row['file'], args.output / row['file'])
         rows.append(row)
-    taken = {(r['image'], r['palette']) for r in rows}
-    for row in skies_index['images']:
-        if (row['image'], row['palette']) in taken:
-            raise ValueError(f"sky {row['image']}/{row['palette']} already in the base set")
-        os.link(args.skies / row['file'], args.output / row['file'])
-        rows.append({k: row[k] for k in ('image', 'palette', 'file', 'sha256', 'model', 'size', 'extent') if k in row})
     index = {'schema': 'srw64.background-images.v1', 'size': base['size'], 'source_size': base['source_size'], 'images': rows}
     (args.output / 'backgrounds.json').write_text(json.dumps(index, indent=2) + '\n')
     print(len(rows), 'rows in', args.output, 'manifest_sha256', sha(args.output / 'backgrounds.json'))
@@ -224,7 +233,8 @@ def main() -> None:
     command.add_argument('--scroll', action='store_true', help='the scrolling effect layer pictures instead of the skies')
     command.add_argument('--missing', type=Path, help='only the skies this background set does not have')
     command = commands.add_parser('merge')
-    command.add_argument('--skies', type=Path, required=True)
+    command.add_argument('--skies', type=Path, nargs='+', required=True)
+    command.add_argument('--replace', action='store_true', help="the skies replace the base set's; later folders win")
     command.add_argument('--base', type=Path, required=True)
     command.add_argument('--output', type=Path, required=True)
     command = commands.add_parser('sheet')

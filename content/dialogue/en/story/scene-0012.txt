@@ -277,11 +277,11 @@ They’re fast. We might not make it. We’re launching now.”
 ---
 >  レジスタンスへの新兵器の
 >  輸送が目的だと思っていたが
-I assumed it was delivering new weapons to the Resistance,
+I assumed it was delivering a new weapon to the Resistance,
 ---
 >  乗っているのはそれを操縦する
 >  戦闘パイロットだ」
-but there’s a combat pilot aboard, flying it.”
+but the one aboard is the combat pilot who operates it.”
 
 @18787 Heero · ヒイロ
 > 「帝国にかぎつけられている

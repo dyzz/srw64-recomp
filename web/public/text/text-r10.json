@@ -1,0 +1,7788 @@
+{
+ "schema": "srw64.text-update.v1",
+ "revision": 10,
+ "oldest": "0.5.3",
+ "release": "0.5.5.1",
+ "date": "2026-12-25",
+ "commit": "da73c0a222dbc23d11b53c5fa73b626f493cd5e7",
+ "notes": {
+  "zh": "中文与英文台词全面润色：修正误译、人称代词和前后不一的译名；韩文几处用词修正。",
+  "tw": "中文與英文台詞全面潤色：修正誤譯、人稱代詞和前後不一的譯名；韓文幾處用詞修正。",
+  "en": "A full polish of the Chinese and English lines: mistranslations, pronouns and names that differed between scenes; a few Korean wording fixes.",
+  "ja": "中国語と英語のセリフを全面的に見直し、誤訳・人称・表記の不統一を修正。韓国語も数か所修正。"
+ },
+ "files": {
+  "dialogue/en/battle/other.txt": {
+   "hash": "348ba2bbf81b",
+   "bytes": 6085
+  },
+  "dialogue/en/battle/speaker-003.txt": {
+   "hash": "8edee42b19bc",
+   "bytes": 9918
+  },
+  "dialogue/en/battle/speaker-004.txt": {
+   "hash": "af62858667c0",
+   "bytes": 37523
+  },
+  "dialogue/en/battle/speaker-007.txt": {
+   "hash": "92ddab01e302",
+   "bytes": 10801
+  },
+  "dialogue/en/battle/speaker-008.txt": {
+   "hash": "8af2a01a2d00",
+   "bytes": 6823
+  },
+  "dialogue/en/battle/speaker-009.txt": {
+   "hash": "011accef60d4",
+   "bytes": 10841
+  },
+  "dialogue/en/battle/speaker-010.txt": {
+   "hash": "c61f7bd3ac60",
+   "bytes": 6657
+  },
+  "dialogue/en/battle/speaker-011.txt": {
+   "hash": "73aa3db07338",
+   "bytes": 12585
+  },
+  "dialogue/en/battle/speaker-012.txt": {
+   "hash": "a4883cbef705",
+   "bytes": 13328
+  },
+  "dialogue/en/battle/speaker-013.txt": {
+   "hash": "88c926b4f171",
+   "bytes": 12997
+  },
+  "dialogue/en/battle/speaker-014.txt": {
+   "hash": "5ebb7dbc20ef",
+   "bytes": 5494
+  },
+  "dialogue/en/battle/speaker-015.txt": {
+   "hash": "bdd435ab9196",
+   "bytes": 3818
+  },
+  "dialogue/en/battle/speaker-016.txt": {
+   "hash": "a58f84629fdf",
+   "bytes": 3797
+  },
+  "dialogue/en/battle/speaker-017.txt": {
+   "hash": "877349958e61",
+   "bytes": 6065
+  },
+  "dialogue/en/battle/speaker-018.txt": {
+   "hash": "cdc5ded6a0b4",
+   "bytes": 14416
+  },
+  "dialogue/en/battle/speaker-024.txt": {
+   "hash": "2e477a8570dd",
+   "bytes": 1249
+  },
+  "dialogue/en/battle/speaker-025.txt": {
+   "hash": "1c0ed7c81dfc",
+   "bytes": 13992
+  },
+  "dialogue/en/battle/speaker-026.txt": {
+   "hash": "a450a6787039",
+   "bytes": 13519
+  },
+  "dialogue/en/battle/speaker-027.txt": {
+   "hash": "0d080259f74c",
+   "bytes": 28918
+  },
+  "dialogue/en/battle/speaker-028.txt": {
+   "hash": "d5c8b7f8da02",
+   "bytes": 36510
+  },
+  "dialogue/en/battle/speaker-029.txt": {
+   "hash": "d395741d87b0",
+   "bytes": 12225
+  },
+  "dialogue/en/battle/speaker-030.txt": {
+   "hash": "63fe87413235",
+   "bytes": 12778
+  },
+  "dialogue/en/battle/speaker-031.txt": {
+   "hash": "95cff4d31d61",
+   "bytes": 25462
+  },
+  "dialogue/en/battle/speaker-032.txt": {
+   "hash": "d0517813a268",
+   "bytes": 14893
+  },
+  "dialogue/en/battle/speaker-033.txt": {
+   "hash": "d27ec1c8885b",
+   "bytes": 5960
+  },
+  "dialogue/en/battle/speaker-034.txt": {
+   "hash": "1d26dbcedf1e",
+   "bytes": 7120
+  },
+  "dialogue/en/battle/speaker-035.txt": {
+   "hash": "0c5956deeda3",
+   "bytes": 5459
+  },
+  "dialogue/en/battle/speaker-036.txt": {
+   "hash": "ebceab8d003d",
+   "bytes": 11701
+  },
+  "dialogue/en/battle/speaker-037.txt": {
+   "hash": "690237ab21e4",
+   "bytes": 4147
+  },
+  "dialogue/en/battle/speaker-038.txt": {
+   "hash": "32714e954f39",
+   "bytes": 12704
+  },
+  "dialogue/en/battle/speaker-039.txt": {
+   "hash": "a94c0de675dd",
+   "bytes": 8800
+  },
+  "dialogue/en/battle/speaker-040.txt": {
+   "hash": "cc5ee41ceb01",
+   "bytes": 5772
+  },
+  "dialogue/en/battle/speaker-041.txt": {
+   "hash": "0af249c0930a",
+   "bytes": 12702
+  },
+  "dialogue/en/battle/speaker-042.txt": {
+   "hash": "be66f6ccb4cd",
+   "bytes": 11961
+  },
+  "dialogue/en/battle/speaker-043.txt": {
+   "hash": "cb5e7bc8805c",
+   "bytes": 10086
+  },
+  "dialogue/en/battle/speaker-045.txt": {
+   "hash": "11c126171bc0",
+   "bytes": 7085
+  },
+  "dialogue/en/battle/speaker-046.txt": {
+   "hash": "6554743c59d9",
+   "bytes": 11612
+  },
+  "dialogue/en/battle/speaker-049.txt": {
+   "hash": "39f571938a95",
+   "bytes": 6197
+  },
+  "dialogue/en/battle/speaker-050.txt": {
+   "hash": "deda86af65ec",
+   "bytes": 10246
+  },
+  "dialogue/en/battle/speaker-051.txt": {
+   "hash": "331af65fde78",
+   "bytes": 5444
+  },
+  "dialogue/en/battle/speaker-052.txt": {
+   "hash": "501549ed6d8b",
+   "bytes": 12472
+  },
+  "dialogue/en/battle/speaker-053.txt": {
+   "hash": "939e76d30cbd",
+   "bytes": 6924
+  },
+  "dialogue/en/battle/speaker-054.txt": {
+   "hash": "80403afd9f8d",
+   "bytes": 5803
+  },
+  "dialogue/en/battle/speaker-055.txt": {
+   "hash": "ed7b039a2c73",
+   "bytes": 11283
+  },
+  "dialogue/en/battle/speaker-056.txt": {
+   "hash": "7dfc25cc0e81",
+   "bytes": 7293
+  },
+  "dialogue/en/battle/speaker-057.txt": {
+   "hash": "870b32f64c3f",
+   "bytes": 7190
+  },
+  "dialogue/en/battle/speaker-058.txt": {
+   "hash": "a727f2f03a59",
+   "bytes": 9336
+  },
+  "dialogue/en/battle/speaker-059.txt": {
+   "hash": "07c4082f10b3",
+   "bytes": 6726
+  },
+  "dialogue/en/battle/speaker-060.txt": {
+   "hash": "335e9e9b7295",
+   "bytes": 5124
+  },
+  "dialogue/en/battle/speaker-061.txt": {
+   "hash": "7f50f5c194ba",
+   "bytes": 6311
+  },
+  "dialogue/en/battle/speaker-062.txt": {
+   "hash": "3cf14ec830f1",
+   "bytes": 5406
+  },
+  "dialogue/en/battle/speaker-063.txt": {
+   "hash": "506c6d811089",
+   "bytes": 5681
+  },
+  "dialogue/en/battle/speaker-064.txt": {
+   "hash": "9d8e4906fb50",
+   "bytes": 5667
+  },
+  "dialogue/en/battle/speaker-065.txt": {
+   "hash": "8450f7a0e42c",
+   "bytes": 9041
+  },
+  "dialogue/en/battle/speaker-066.txt": {
+   "hash": "a76903e19b73",
+   "bytes": 9585
+  },
+  "dialogue/en/battle/speaker-067.txt": {
+   "hash": "9c7eeee82a88",
+   "bytes": 7031
+  },
+  "dialogue/en/battle/speaker-068.txt": {
+   "hash": "dcfdbe97653b",
+   "bytes": 4854
+  },
+  "dialogue/en/battle/speaker-069.txt": {
+   "hash": "d0a9dc01b30a",
+   "bytes": 8047
+  },
+  "dialogue/en/battle/speaker-070.txt": {
+   "hash": "a13befa8219c",
+   "bytes": 9756
+  },
+  "dialogue/en/battle/speaker-072.txt": {
+   "hash": "42db6a9b2fdc",
+   "bytes": 5615
+  },
+  "dialogue/en/battle/speaker-073.txt": {
+   "hash": "dc8e954c583f",
+   "bytes": 9256
+  },
+  "dialogue/en/battle/speaker-074.txt": {
+   "hash": "89740110460c",
+   "bytes": 9313
+  },
+  "dialogue/en/battle/speaker-075.txt": {
+   "hash": "17e242d292ba",
+   "bytes": 6996
+  },
+  "dialogue/en/battle/speaker-077.txt": {
+   "hash": "90a83508691e",
+   "bytes": 5590
+  },
+  "dialogue/en/battle/speaker-078.txt": {
+   "hash": "04192157badd",
+   "bytes": 5622
+  },
+  "dialogue/en/battle/speaker-079.txt": {
+   "hash": "4f8812902ed9",
+   "bytes": 9443
+  },
+  "dialogue/en/battle/speaker-080.txt": {
+   "hash": "9c2d7d2971d7",
+   "bytes": 5183
+  },
+  "dialogue/en/battle/speaker-081.txt": {
+   "hash": "77c4d903b4ff",
+   "bytes": 6750
+  },
+  "dialogue/en/battle/speaker-082.txt": {
+   "hash": "c5585e976323",
+   "bytes": 6312
+  },
+  "dialogue/en/battle/speaker-086.txt": {
+   "hash": "acf97136d37e",
+   "bytes": 5952
+  },
+  "dialogue/en/battle/speaker-087.txt": {
+   "hash": "40085aaa9441",
+   "bytes": 3733
+  },
+  "dialogue/en/battle/speaker-089.txt": {
+   "hash": "a6b40fdff008",
+   "bytes": 12611
+  },
+  "dialogue/en/battle/speaker-091.txt": {
+   "hash": "f0223c6915ae",
+   "bytes": 14536
+  },
+  "dialogue/en/battle/speaker-092.txt": {
+   "hash": "f36aeda2c1ba",
+   "bytes": 18486
+  },
+  "dialogue/en/battle/speaker-093.txt": {
+   "hash": "d0f7b6888703",
+   "bytes": 7758
+  },
+  "dialogue/en/battle/speaker-095.txt": {
+   "hash": "2fbbf4a77142",
+   "bytes": 18486
+  },
+  "dialogue/en/battle/speaker-096.txt": {
+   "hash": "cd22edd0a971",
+   "bytes": 9004
+  },
+  "dialogue/en/battle/speaker-097.txt": {
+   "hash": "29113ad71a58",
+   "bytes": 8134
+  },
+  "dialogue/en/battle/speaker-098.txt": {
+   "hash": "116dda0eb18f",
+   "bytes": 7414
+  },
+  "dialogue/en/battle/speaker-099.txt": {
+   "hash": "7f3c3230f7ab",
+   "bytes": 3828
+  },
+  "dialogue/en/battle/speaker-100.txt": {
+   "hash": "e2e8e6dde884",
+   "bytes": 7029
+  },
+  "dialogue/en/battle/speaker-101.txt": {
+   "hash": "aadf18bad458",
+   "bytes": 13174
+  },
+  "dialogue/en/battle/speaker-103.txt": {
+   "hash": "7200bd87f935",
+   "bytes": 6866
+  },
+  "dialogue/en/battle/speaker-104.txt": {
+   "hash": "00510b28f986",
+   "bytes": 1204
+  },
+  "dialogue/en/battle/speaker-105.txt": {
+   "hash": "def132a9e243",
+   "bytes": 3548
+  },
+  "dialogue/en/battle/speaker-106.txt": {
+   "hash": "cf05de4e7ab5",
+   "bytes": 3238
+  },
+  "dialogue/en/battle/speaker-107.txt": {
+   "hash": "1818e6a4a35b",
+   "bytes": 31753
+  },
+  "dialogue/en/battle/speaker-108.txt": {
+   "hash": "6da0cc6ac0d7",
+   "bytes": 35648
+  },
+  "dialogue/en/battle/speaker-109.txt": {
+   "hash": "5d5a253ef6da",
+   "bytes": 14769
+  },
+  "dialogue/en/battle/speaker-110.txt": {
+   "hash": "c09bda519bce",
+   "bytes": 14631
+  },
+  "dialogue/en/battle/speaker-111.txt": {
+   "hash": "c465521340ae",
+   "bytes": 15144
+  },
+  "dialogue/en/battle/speaker-112.txt": {
+   "hash": "ac2355ef56eb",
+   "bytes": 64488
+  },
+  "dialogue/en/battle/speaker-113.txt": {
+   "hash": "4261140234b3",
+   "bytes": 24667
+  },
+  "dialogue/en/battle/speaker-114.txt": {
+   "hash": "e6c4fbce6b42",
+   "bytes": 18185
+  },
+  "dialogue/en/battle/speaker-115.txt": {
+   "hash": "0dc13603daa9",
+   "bytes": 12239
+  },
+  "dialogue/en/battle/speaker-116.txt": {
+   "hash": "5a71fa6968d3",
+   "bytes": 13737
+  },
+  "dialogue/en/battle/speaker-117.txt": {
+   "hash": "195eadc81037",
+   "bytes": 10904
+  },
+  "dialogue/en/battle/speaker-118.txt": {
+   "hash": "d4f1bcc2edba",
+   "bytes": 7372
+  },
+  "dialogue/en/battle/speaker-119.txt": {
+   "hash": "d5a77c34bac5",
+   "bytes": 9733
+  },
+  "dialogue/en/battle/speaker-120.txt": {
+   "hash": "89d66d70b4a9",
+   "bytes": 9870
+  },
+  "dialogue/en/battle/speaker-121.txt": {
+   "hash": "338a5ca960cc",
+   "bytes": 9445
+  },
+  "dialogue/en/battle/speaker-123.txt": {
+   "hash": "6628e3129913",
+   "bytes": 6128
+  },
+  "dialogue/en/battle/speaker-124.txt": {
+   "hash": "bec57781b5d3",
+   "bytes": 26770
+  },
+  "dialogue/en/battle/speaker-125.txt": {
+   "hash": "e9ae1354d4a6",
+   "bytes": 5639
+  },
+  "dialogue/en/battle/speaker-126.txt": {
+   "hash": "78030d8417cd",
+   "bytes": 9356
+  },
+  "dialogue/en/battle/speaker-127.txt": {
+   "hash": "b49827b358c1",
+   "bytes": 4123
+  },
+  "dialogue/en/battle/speaker-128.txt": {
+   "hash": "51869b411e4a",
+   "bytes": 5694
+  },
+  "dialogue/en/battle/speaker-129.txt": {
+   "hash": "df4e53641d51",
+   "bytes": 13660
+  },
+  "dialogue/en/battle/speaker-130.txt": {
+   "hash": "8adac161ad91",
+   "bytes": 6155
+  },
+  "dialogue/en/battle/speaker-131.txt": {
+   "hash": "c3aa45351cc2",
+   "bytes": 1159
+  },
+  "dialogue/en/battle/speaker-132.txt": {
+   "hash": "af76a3310c5e",
+   "bytes": 1150
+  },
+  "dialogue/en/battle/speaker-133.txt": {
+   "hash": "09d41dfbc3d7",
+   "bytes": 11246
+  },
+  "dialogue/en/battle/speaker-134.txt": {
+   "hash": "79bd2652bc3a",
+   "bytes": 1159
+  },
+  "dialogue/en/battle/speaker-136.txt": {
+   "hash": "47dcae8becf4",
+   "bytes": 1123
+  },
+  "dialogue/en/battle/speaker-137.txt": {
+   "hash": "ebf649ae53ba",
+   "bytes": 13433
+  },
+  "dialogue/en/battle/speaker-138.txt": {
+   "hash": "1163d69521bc",
+   "bytes": 7698
+  },
+  "dialogue/en/battle/speaker-139.txt": {
+   "hash": "625c7a5ae53c",
+   "bytes": 1159
+  },
+  "dialogue/en/battle/speaker-140.txt": {
+   "hash": "e87f3db9f87e",
+   "bytes": 4244
+  },
+  "dialogue/en/battle/speaker-141.txt": {
+   "hash": "bb780ac13f76",
+   "bytes": 7662
+  },
+  "dialogue/en/battle/speaker-142.txt": {
+   "hash": "2550d91c0e03",
+   "bytes": 4832
+  },
+  "dialogue/en/battle/speaker-143.txt": {
+   "hash": "82bd1ebc0ce7",
+   "bytes": 3852
+  },
+  "dialogue/en/battle/speaker-144.txt": {
+   "hash": "c1449261d734",
+   "bytes": 4332
+  },
+  "dialogue/en/battle/speaker-145.txt": {
+   "hash": "4ce97f34e597",
+   "bytes": 11220
+  },
+  "dialogue/en/battle/speaker-146.txt": {
+   "hash": "6884e0e9cf56",
+   "bytes": 4757
+  },
+  "dialogue/en/battle/speaker-147.txt": {
+   "hash": "2707d4d7702d",
+   "bytes": 4248
+  },
+  "dialogue/en/battle/speaker-148.txt": {
+   "hash": "c5665ed17687",
+   "bytes": 5114
+  },
+  "dialogue/en/battle/speaker-149.txt": {
+   "hash": "16964a0587f6",
+   "bytes": 5092
+  },
+  "dialogue/en/battle/speaker-150.txt": {
+   "hash": "4a8284f0749b",
+   "bytes": 6142
+  },
+  "dialogue/en/battle/speaker-151.txt": {
+   "hash": "2e3d2055eaa6",
+   "bytes": 4477
+  },
+  "dialogue/en/battle/speaker-152.txt": {
+   "hash": "502902f146d5",
+   "bytes": 16072
+  },
+  "dialogue/en/battle/speaker-153.txt": {
+   "hash": "e40c775991cb",
+   "bytes": 4011
+  },
+  "dialogue/en/battle/speaker-154.txt": {
+   "hash": "634449187145",
+   "bytes": 6369
+  },
+  "dialogue/en/battle/speaker-156.txt": {
+   "hash": "f5926c5e15a8",
+   "bytes": 8341
+  },
+  "dialogue/en/battle/speaker-157.txt": {
+   "hash": "47fc270aeaaf",
+   "bytes": 4191
+  },
+  "dialogue/en/battle/speaker-158.txt": {
+   "hash": "3ac5949f0e7e",
+   "bytes": 5683
+  },
+  "dialogue/en/battle/speaker-159.txt": {
+   "hash": "16db27440818",
+   "bytes": 4249
+  },
+  "dialogue/en/battle/speaker-161.txt": {
+   "hash": "243dc96ef196",
+   "bytes": 5332
+  },
+  "dialogue/en/battle/speaker-165.txt": {
+   "hash": "fee127c31a60",
+   "bytes": 11975
+  },
+  "dialogue/en/battle/speaker-166.txt": {
+   "hash": "4dcc8e29a073",
+   "bytes": 6009
+  },
+  "dialogue/en/battle/speaker-168.txt": {
+   "hash": "3576948d10b7",
+   "bytes": 9587
+  },
+  "dialogue/en/battle/speaker-169.txt": {
+   "hash": "57f7b39b346f",
+   "bytes": 4919
+  },
+  "dialogue/en/battle/speaker-170.txt": {
+   "hash": "61f5ffa05710",
+   "bytes": 10782
+  },
+  "dialogue/en/battle/speaker-171.txt": {
+   "hash": "48071d439a05",
+   "bytes": 29997
+  },
+  "dialogue/en/battle/speaker-173.txt": {
+   "hash": "673dd9385b21",
+   "bytes": 6142
+  },
+  "dialogue/en/battle/speaker-174.txt": {
+   "hash": "eab987ad3241",
+   "bytes": 6205
+  },
+  "dialogue/en/battle/speaker-175.txt": {
+   "hash": "4e5f102888aa",
+   "bytes": 6332
+  },
+  "dialogue/en/battle/speaker-176.txt": {
+   "hash": "4ce75a42e089",
+   "bytes": 7412
+  },
+  "dialogue/en/battle/speaker-177.txt": {
+   "hash": "6d4d65a1aa99",
+   "bytes": 6156
+  },
+  "dialogue/en/battle/speaker-178.txt": {
+   "hash": "e1d19c964a14",
+   "bytes": 1150
+  },
+  "dialogue/en/battle/speaker-179.txt": {
+   "hash": "0f10b6d6cada",
+   "bytes": 14100
+  },
+  "dialogue/en/battle/speaker-180.txt": {
+   "hash": "71c15e10b8b8",
+   "bytes": 15819
+  },
+  "dialogue/en/battle/speaker-181.txt": {
+   "hash": "9155ea772568",
+   "bytes": 21713
+  },
+  "dialogue/en/battle/speaker-182.txt": {
+   "hash": "76f4a60d5937",
+   "bytes": 1195
+  },
+  "dialogue/en/battle/speaker-183.txt": {
+   "hash": "876a3388105d",
+   "bytes": 1159
+  },
+  "dialogue/en/battle/speaker-184.txt": {
+   "hash": "1d6ba78e078a",
+   "bytes": 16969
+  },
+  "dialogue/en/battle/speaker-185.txt": {
+   "hash": "1951c6370c07",
+   "bytes": 15780
+  },
+  "dialogue/en/battle/speaker-186.txt": {
+   "hash": "e2b46246981e",
+   "bytes": 16962
+  },
+  "dialogue/en/battle/speaker-187.txt": {
+   "hash": "473f052effeb",
+   "bytes": 7251
+  },
+  "dialogue/en/battle/speaker-188.txt": {
+   "hash": "793fa2f44363",
+   "bytes": 7480
+  },
+  "dialogue/en/battle/speaker-189.txt": {
+   "hash": "2f8d93648fc2",
+   "bytes": 5116
+  },
+  "dialogue/en/battle/speaker-190.txt": {
+   "hash": "5defd72ea5d7",
+   "bytes": 7171
+  },
+  "dialogue/en/battle/speaker-191.txt": {
+   "hash": "9696f6fac78d",
+   "bytes": 6694
+  },
+  "dialogue/en/battle/speaker-192.txt": {
+   "hash": "24647a7abc8b",
+   "bytes": 5830
+  },
+  "dialogue/en/battle/speaker-193.txt": {
+   "hash": "87be1782c6ea",
+   "bytes": 7044
+  },
+  "dialogue/en/battle/speaker-194.txt": {
+   "hash": "cd114845fc9c",
+   "bytes": 7525
+  },
+  "dialogue/en/battle/speaker-195.txt": {
+   "hash": "978ba206fd15",
+   "bytes": 41614
+  },
+  "dialogue/en/battle/speaker-196.txt": {
+   "hash": "073fb2535935",
+   "bytes": 45257
+  },
+  "dialogue/en/battle/speaker-197.txt": {
+   "hash": "486a1500bd8b",
+   "bytes": 27748
+  },
+  "dialogue/en/battle/speaker-199.txt": {
+   "hash": "bf3d7ebeb9f5",
+   "bytes": 11106
+  },
+  "dialogue/en/battle/speaker-201.txt": {
+   "hash": "f5bea732c36a",
+   "bytes": 15316
+  },
+  "dialogue/en/battle/speaker-204.txt": {
+   "hash": "7f56ae1313ba",
+   "bytes": 7302
+  },
+  "dialogue/en/battle/speaker-205.txt": {
+   "hash": "b28f8e683a2a",
+   "bytes": 6657
+  },
+  "dialogue/en/battle/speaker-206.txt": {
+   "hash": "9315057e0a92",
+   "bytes": 5161
+  },
+  "dialogue/en/battle/speaker-207.txt": {
+   "hash": "862114ebb46a",
+   "bytes": 4224
+  },
+  "dialogue/en/battle/speaker-208.txt": {
+   "hash": "e560e90ac4dc",
+   "bytes": 4199
+  },
+  "dialogue/en/battle/speaker-209.txt": {
+   "hash": "8c2268b864c7",
+   "bytes": 5180
+  },
+  "dialogue/en/battle/speaker-210.txt": {
+   "hash": "92db5742ac72",
+   "bytes": 3964
+  },
+  "dialogue/en/battle/speaker-213.txt": {
+   "hash": "ad55304b973f",
+   "bytes": 4560
+  },
+  "dialogue/en/battle/speaker-214.txt": {
+   "hash": "664ae959783a",
+   "bytes": 7360
+  },
+  "dialogue/en/battle/speaker-215.txt": {
+   "hash": "2d69a72217e2",
+   "bytes": 4694
+  },
+  "dialogue/en/battle/speaker-216.txt": {
+   "hash": "84564f5ab540",
+   "bytes": 4763
+  },
+  "dialogue/en/battle/speaker-217.txt": {
+   "hash": "335e82733e5d",
+   "bytes": 6113
+  },
+  "dialogue/en/battle/speaker-218.txt": {
+   "hash": "7b270a35dfd7",
+   "bytes": 7440
+  },
+  "dialogue/en/battle/speaker-220.txt": {
+   "hash": "4a90fb14241d",
+   "bytes": 4685
+  },
+  "dialogue/en/battle/speaker-221.txt": {
+   "hash": "45b5c9f8480c",
+   "bytes": 6244
+  },
+  "dialogue/en/battle/speaker-222.txt": {
+   "hash": "3c882f953538",
+   "bytes": 4972
+  },
+  "dialogue/en/battle/speaker-223.txt": {
+   "hash": "8effb11e52b9",
+   "bytes": 4901
+  },
+  "dialogue/en/battle/speaker-224.txt": {
+   "hash": "bc9834780c64",
+   "bytes": 4719
+  },
+  "dialogue/en/battle/speaker-225.txt": {
+   "hash": "d81764ee33d7",
+   "bytes": 5175
+  },
+  "dialogue/en/battle/speaker-226.txt": {
+   "hash": "adf7806b702d",
+   "bytes": 5286
+  },
+  "dialogue/en/battle/speaker-227.txt": {
+   "hash": "93cc0439a25e",
+   "bytes": 5265
+  },
+  "dialogue/en/battle/speaker-228.txt": {
+   "hash": "e8cb310e2c58",
+   "bytes": 5489
+  },
+  "dialogue/en/battle/speaker-230.txt": {
+   "hash": "f3754558af60",
+   "bytes": 6183
+  },
+  "dialogue/en/battle/speaker-232.txt": {
+   "hash": "0f771cddfa35",
+   "bytes": 7931
+  },
+  "dialogue/en/battle/speaker-233.txt": {
+   "hash": "18ddf16f146d",
+   "bytes": 7742
+  },
+  "dialogue/en/battle/speaker-234.txt": {
+   "hash": "0d0001c62abd",
+   "bytes": 8753
+  },
+  "dialogue/en/battle/speaker-235.txt": {
+   "hash": "420728228f79",
+   "bytes": 8471
+  },
+  "dialogue/en/battle/speaker-236.txt": {
+   "hash": "5eff0301a21f",
+   "bytes": 5208
+  },
+  "dialogue/en/battle/speaker-237.txt": {
+   "hash": "90cbc330ec42",
+   "bytes": 5736
+  },
+  "dialogue/en/battle/speaker-238.txt": {
+   "hash": "551dbf1f5760",
+   "bytes": 5338
+  },
+  "dialogue/en/battle/speaker-242.txt": {
+   "hash": "e047ff95de6f",
+   "bytes": 5440
+  },
+  "dialogue/en/battle/speaker-243.txt": {
+   "hash": "d5fda98d16d9",
+   "bytes": 5488
+  },
+  "dialogue/en/battle/speaker-245.txt": {
+   "hash": "01444b4a865c",
+   "bytes": 1150
+  },
+  "dialogue/en/battle/speaker-246.txt": {
+   "hash": "54a36d179e40",
+   "bytes": 9429
+  },
+  "dialogue/en/battle/speaker-248.txt": {
+   "hash": "7c08efe4500d",
+   "bytes": 4098
+  },
+  "dialogue/en/battle/speaker-249.txt": {
+   "hash": "0c0afc99f1b4",
+   "bytes": 6153
+  },
+  "dialogue/en/battle/speaker-250.txt": {
+   "hash": "7bdb15410f62",
+   "bytes": 3592
+  },
+  "dialogue/en/battle/speaker-251.txt": {
+   "hash": "bb24f003ac91",
+   "bytes": 3960
+  },
+  "dialogue/en/battle/speaker-252.txt": {
+   "hash": "2c76263c3724",
+   "bytes": 5346
+  },
+  "dialogue/en/battle/speaker-253.txt": {
+   "hash": "f12da2642d17",
+   "bytes": 4848
+  },
+  "dialogue/en/battle/speaker-258.txt": {
+   "hash": "ae16b0c932bd",
+   "bytes": 5408
+  },
+  "dialogue/en/battle/speaker-259.txt": {
+   "hash": "c8f80684da06",
+   "bytes": 9803
+  },
+  "dialogue/en/battle/speaker-260.txt": {
+   "hash": "5f3e5860836a",
+   "bytes": 10128
+  },
+  "dialogue/en/battle/speaker-261.txt": {
+   "hash": "1c65de591acf",
+   "bytes": 9372
+  },
+  "dialogue/en/battle/speaker-262.txt": {
+   "hash": "f225a63bc039",
+   "bytes": 11773
+  },
+  "dialogue/en/battle/speaker-263.txt": {
+   "hash": "f3ef33423e55",
+   "bytes": 8252
+  },
+  "dialogue/en/battle/speaker-264.txt": {
+   "hash": "19d38ca30ca9",
+   "bytes": 1830
+  },
+  "dialogue/en/battle/speaker-265.txt": {
+   "hash": "204011517f3e",
+   "bytes": 6978
+  },
+  "dialogue/en/battle/speaker-266.txt": {
+   "hash": "56fb45b0be8f",
+   "bytes": 5945
+  },
+  "dialogue/en/battle/speaker-268.txt": {
+   "hash": "10f09b2fd78a",
+   "bytes": 7550
+  },
+  "dialogue/en/battle/speaker-269.txt": {
+   "hash": "fd38a5faaf14",
+   "bytes": 9492
+  },
+  "dialogue/en/battle/speaker-270.txt": {
+   "hash": "cf409a3ecdfa",
+   "bytes": 6483
+  },
+  "dialogue/en/battle/speaker-271.txt": {
+   "hash": "384814939bce",
+   "bytes": 18128
+  },
+  "dialogue/en/battle/speaker-272.txt": {
+   "hash": "171da1de4eb7",
+   "bytes": 4587
+  },
+  "dialogue/en/battle/speaker-279.txt": {
+   "hash": "6be222eedf31",
+   "bytes": 6484
+  },
+  "dialogue/en/battle/speaker-284.txt": {
+   "hash": "31135df43914",
+   "bytes": 10106
+  },
+  "dialogue/en/battle/speaker-285.txt": {
+   "hash": "dc898d191a25",
+   "bytes": 5647
+  },
+  "dialogue/en/battle/speaker-286.txt": {
+   "hash": "4b749bb609c2",
+   "bytes": 13151
+  },
+  "dialogue/en/battle/speaker-287.txt": {
+   "hash": "f4cd7f941a91",
+   "bytes": 1776
+  },
+  "dialogue/en/battle/speaker-288.txt": {
+   "hash": "9cfd73d916e1",
+   "bytes": 7494
+  },
+  "dialogue/en/battle/speaker-289.txt": {
+   "hash": "24e6e7aab4b0",
+   "bytes": 7617
+  },
+  "dialogue/en/battle/speaker-290.txt": {
+   "hash": "c4275591e124",
+   "bytes": 8151
+  },
+  "dialogue/en/battle/speaker-291.txt": {
+   "hash": "0f32d533f72f",
+   "bytes": 8123
+  },
+  "dialogue/en/battle/speaker-292.txt": {
+   "hash": "41be2bb991a1",
+   "bytes": 7241
+  },
+  "dialogue/en/battle/speaker-293.txt": {
+   "hash": "b84876f0caaa",
+   "bytes": 7870
+  },
+  "dialogue/en/battle/speaker-294.txt": {
+   "hash": "6e0afab3603a",
+   "bytes": 7914
+  },
+  "dialogue/en/battle/speaker-295.txt": {
+   "hash": "d3a0268083c4",
+   "bytes": 6408
+  },
+  "dialogue/en/battle/speaker-296.txt": {
+   "hash": "d546c55bc09f",
+   "bytes": 7529
+  },
+  "dialogue/en/battle/speaker-297.txt": {
+   "hash": "3187ec69b33c",
+   "bytes": 7313
+  },
+  "dialogue/en/battle/speaker-298.txt": {
+   "hash": "49df739e08e9",
+   "bytes": 6565
+  },
+  "dialogue/en/battle/speaker-299.txt": {
+   "hash": "61b8b6b667d7",
+   "bytes": 3052
+  },
+  "dialogue/en/battle/speaker-300.txt": {
+   "hash": "934a9f73736d",
+   "bytes": 7477
+  },
+  "dialogue/en/battle/speaker-301.txt": {
+   "hash": "679345588e10",
+   "bytes": 7224
+  },
+  "dialogue/en/battle/speaker-302.txt": {
+   "hash": "ceba7df61a19",
+   "bytes": 6995
+  },
+  "dialogue/en/battle/speaker-303.txt": {
+   "hash": "76856f826bc2",
+   "bytes": 5784
+  },
+  "dialogue/en/battle/speaker-304.txt": {
+   "hash": "fa24fda7bf0a",
+   "bytes": 7378
+  },
+  "dialogue/en/battle/speaker-305.txt": {
+   "hash": "10bf7100fb91",
+   "bytes": 6641
+  },
+  "dialogue/en/battle/speaker-306.txt": {
+   "hash": "9dbf999ea076",
+   "bytes": 7617
+  },
+  "dialogue/en/battle/speaker-307.txt": {
+   "hash": "5f24d480c41e",
+   "bytes": 8198
+  },
+  "dialogue/en/battle/speaker-308.txt": {
+   "hash": "c7b351044587",
+   "bytes": 7920
+  },
+  "dialogue/en/battle/speaker-309.txt": {
+   "hash": "6bc39aa674b9",
+   "bytes": 7483
+  },
+  "dialogue/en/battle/speaker-310.txt": {
+   "hash": "8b54af0d7d85",
+   "bytes": 7716
+  },
+  "dialogue/en/battle/speaker-311.txt": {
+   "hash": "8a7e14c85f13",
+   "bytes": 8470
+  },
+  "dialogue/en/battle/speaker-312.txt": {
+   "hash": "4ee524397d3d",
+   "bytes": 8010
+  },
+  "dialogue/en/battle/speaker-313.txt": {
+   "hash": "47e23f70412b",
+   "bytes": 1645
+  },
+  "dialogue/en/battle/speaker-314.txt": {
+   "hash": "e6486f3b811c",
+   "bytes": 4466
+  },
+  "dialogue/en/battle/speaker-315.txt": {
+   "hash": "2c6831fc9837",
+   "bytes": 2971
+  },
+  "dialogue/en/battle/speaker-316.txt": {
+   "hash": "35d2263f8086",
+   "bytes": 3081
+  },
+  "dialogue/en/battle/special.txt": {
+   "hash": "097481d1cb6c",
+   "bytes": 3458
+  },
+  "dialogue/en/credits.txt": {
+   "hash": "1c4581cceef2",
+   "bytes": 5200
+  },
+  "dialogue/en/ending.txt": {
+   "hash": "ff7fdeae87fa",
+   "bytes": 2354
+  },
+  "dialogue/en/intro.txt": {
+   "hash": "edd90201a6de",
+   "bytes": 13830
+  },
+  "dialogue/en/story/scene-0000.txt": {
+   "hash": "a06e7763467c",
+   "bytes": 18145
+  },
+  "dialogue/en/story/scene-0001.txt": {
+   "hash": "d4f46f3231e5",
+   "bytes": 24348
+  },
+  "dialogue/en/story/scene-0002.txt": {
+   "hash": "2b055b97b092",
+   "bytes": 26530
+  },
+  "dialogue/en/story/scene-0003.txt": {
+   "hash": "ac54ac51fe85",
+   "bytes": 18066
+  },
+  "dialogue/en/story/scene-0004.txt": {
+   "hash": "e1852902d219",
+   "bytes": 28215
+  },
+  "dialogue/en/story/scene-0005.txt": {
+   "hash": "3b72f6ab5700",
+   "bytes": 24123
+  },
+  "dialogue/en/story/scene-0006.txt": {
+   "hash": "eb9db8a90507",
+   "bytes": 20585
+  },
+  "dialogue/en/story/scene-0007.txt": {
+   "hash": "bc19df5f519d",
+   "bytes": 39105
+  },
+  "dialogue/en/story/scene-0008.txt": {
+   "hash": "34be1471cf7d",
+   "bytes": 14194
+  },
+  "dialogue/en/story/scene-0009.txt": {
+   "hash": "3ae5f1d36715",
+   "bytes": 32432
+  },
+  "dialogue/en/story/scene-0010.txt": {
+   "hash": "ab3cee41a65c",
+   "bytes": 47574
+  },
+  "dialogue/en/story/scene-0011.txt": {
+   "hash": "60b5919b0984",
+   "bytes": 43300
+  },
+  "dialogue/en/story/scene-0012.txt": {
+   "hash": "3d1973d82097",
+   "bytes": 33648
+  },
+  "dialogue/en/story/scene-0013.txt": {
+   "hash": "ba0ad187f320",
+   "bytes": 41616
+  },
+  "dialogue/en/story/scene-0014.txt": {
+   "hash": "ef050c91aea7",
+   "bytes": 39940
+  },
+  "dialogue/en/story/scene-0015.txt": {
+   "hash": "6f084f57c136",
+   "bytes": 68696
+  },
+  "dialogue/en/story/scene-0016.txt": {
+   "hash": "554cc6868c4b",
+   "bytes": 56937
+  },
+  "dialogue/en/story/scene-0017.txt": {
+   "hash": "5cf2972a1064",
+   "bytes": 47061
+  },
+  "dialogue/en/story/scene-0018.txt": {
+   "hash": "9cfc0e193dbf",
+   "bytes": 51511
+  },
+  "dialogue/en/story/scene-0019.txt": {
+   "hash": "d6a55a9d56d8",
+   "bytes": 41465
+  },
+  "dialogue/en/story/scene-0020.txt": {
+   "hash": "76f087431518",
+   "bytes": 68161
+  },
+  "dialogue/en/story/scene-0021.txt": {
+   "hash": "984945b3e5e0",
+   "bytes": 35613
+  },
+  "dialogue/en/story/scene-0022.txt": {
+   "hash": "6cd18a872e71",
+   "bytes": 32347
+  },
+  "dialogue/en/story/scene-0023.txt": {
+   "hash": "a50d1c9b37a4",
+   "bytes": 42912
+  },
+  "dialogue/en/story/scene-0024.txt": {
+   "hash": "c43fa96a2745",
+   "bytes": 51517
+  },
+  "dialogue/en/story/scene-0025.txt": {
+   "hash": "e2889f822d59",
+   "bytes": 41798
+  },
+  "dialogue/en/story/scene-0026.txt": {
+   "hash": "0c827c7e0947",
+   "bytes": 57877
+  },
+  "dialogue/en/story/scene-0027.txt": {
+   "hash": "448f19690c88",
+   "bytes": 58460
+  },
+  "dialogue/en/story/scene-0028.txt": {
+   "hash": "e2d746595778",
+   "bytes": 54837
+  },
+  "dialogue/en/story/scene-0029.txt": {
+   "hash": "e04f59fa15ab",
+   "bytes": 57854
+  },
+  "dialogue/en/story/scene-0030.txt": {
+   "hash": "e642896d9308",
+   "bytes": 149063
+  },
+  "dialogue/en/story/scene-0031.txt": {
+   "hash": "86ec544aa86b",
+   "bytes": 67628
+  },
+  "dialogue/en/story/scene-0032.txt": {
+   "hash": "604b0fcb8134",
+   "bytes": 69603
+  },
+  "dialogue/en/story/scene-0033.txt": {
+   "hash": "2d69d030c73c",
+   "bytes": 73475
+  },
+  "dialogue/en/story/scene-0034.txt": {
+   "hash": "3a000577ae2d",
+   "bytes": 40927
+  },
+  "dialogue/en/story/scene-0035.txt": {
+   "hash": "988cf0f9a6f5",
+   "bytes": 46133
+  },
+  "dialogue/en/story/scene-0036.txt": {
+   "hash": "7f9f2b9c65fe",
+   "bytes": 59523
+  },
+  "dialogue/en/story/scene-0037.txt": {
+   "hash": "d29c31ae18c7",
+   "bytes": 58605
+  },
+  "dialogue/en/story/scene-0038.txt": {
+   "hash": "c2ddc01d0807",
+   "bytes": 62505
+  },
+  "dialogue/en/story/scene-0039.txt": {
+   "hash": "ec73bbb4efbc",
+   "bytes": 64952
+  },
+  "dialogue/en/story/scene-0040.txt": {
+   "hash": "e5135e64bed5",
+   "bytes": 81687
+  },
+  "dialogue/en/story/scene-0041.txt": {
+   "hash": "c1df0234efc7",
+   "bytes": 66785
+  },
+  "dialogue/en/story/scene-0042.txt": {
+   "hash": "04b30924142e",
+   "bytes": 51392
+  },
+  "dialogue/en/story/scene-0043.txt": {
+   "hash": "aea1cbaea994",
+   "bytes": 114418
+  },
+  "dialogue/en/story/scene-0044.txt": {
+   "hash": "2790c4b2a3a2",
+   "bytes": 86993
+  },
+  "dialogue/en/story/scene-0045.txt": {
+   "hash": "3ce687151444",
+   "bytes": 61930
+  },
+  "dialogue/en/story/scene-0046.txt": {
+   "hash": "37c49f6a39b6",
+   "bytes": 96494
+  },
+  "dialogue/en/story/scene-0047.txt": {
+   "hash": "77aa204a28ce",
+   "bytes": 104941
+  },
+  "dialogue/en/story/scene-0048.txt": {
+   "hash": "5fe515bbdae3",
+   "bytes": 86518
+  },
+  "dialogue/en/story/scene-0049.txt": {
+   "hash": "47cfdfaaed8a",
+   "bytes": 95978
+  },
+  "dialogue/en/story/scene-0050.txt": {
+   "hash": "1291c11e656b",
+   "bytes": 92483
+  },
+  "dialogue/en/story/scene-0051.txt": {
+   "hash": "ddc42b89c4b9",
+   "bytes": 84380
+  },
+  "dialogue/en/story/scene-0052.txt": {
+   "hash": "75175a699d7a",
+   "bytes": 46624
+  },
+  "dialogue/en/story/scene-0053.txt": {
+   "hash": "a99cadf99895",
+   "bytes": 71819
+  },
+  "dialogue/en/story/scene-0054.txt": {
+   "hash": "065d73f52deb",
+   "bytes": 129785
+  },
+  "dialogue/en/story/scene-0055.txt": {
+   "hash": "1b4388d0077a",
+   "bytes": 102586
+  },
+  "dialogue/en/story/scene-0056.txt": {
+   "hash": "96fd2a33b909",
+   "bytes": 131704
+  },
+  "dialogue/en/story/scene-0057.txt": {
+   "hash": "f420fcb3aa52",
+   "bytes": 95669
+  },
+  "dialogue/en/story/scene-0059.txt": {
+   "hash": "8e31db2063e3",
+   "bytes": 86127
+  },
+  "dialogue/en/story/scene-0060.txt": {
+   "hash": "b0e161ad7941",
+   "bytes": 48636
+  },
+  "dialogue/en/story/scene-0061.txt": {
+   "hash": "ce040307f641",
+   "bytes": 89041
+  },
+  "dialogue/en/story/scene-0062.txt": {
+   "hash": "d27da66d1701",
+   "bytes": 61788
+  },
+  "dialogue/en/story/scene-0063.txt": {
+   "hash": "eae6bdf2ef69",
+   "bytes": 67059
+  },
+  "dialogue/en/story/scene-0064.txt": {
+   "hash": "37ec17d9a9aa",
+   "bytes": 61018
+  },
+  "dialogue/en/story/scene-0065.txt": {
+   "hash": "cca46010d18d",
+   "bytes": 36392
+  },
+  "dialogue/en/story/scene-0066.txt": {
+   "hash": "8e24a52b473d",
+   "bytes": 71815
+  },
+  "dialogue/en/story/scene-0067.txt": {
+   "hash": "b4ea55c14c89",
+   "bytes": 41927
+  },
+  "dialogue/en/story/scene-0068.txt": {
+   "hash": "20150045bd7e",
+   "bytes": 29672
+  },
+  "dialogue/en/story/scene-0069.txt": {
+   "hash": "f24b7c89fa04",
+   "bytes": 92167
+  },
+  "dialogue/en/story/scene-0070.txt": {
+   "hash": "8f4ace32c1ef",
+   "bytes": 65280
+  },
+  "dialogue/en/story/scene-0071.txt": {
+   "hash": "900a8477d460",
+   "bytes": 55948
+  },
+  "dialogue/en/story/scene-0072.txt": {
+   "hash": "c3474016c6e2",
+   "bytes": 39031
+  },
+  "dialogue/en/story/scene-0073.txt": {
+   "hash": "bb20c0e2ea9f",
+   "bytes": 30242
+  },
+  "dialogue/en/story/scene-0074.txt": {
+   "hash": "23258e910bbe",
+   "bytes": 72607
+  },
+  "dialogue/en/story/scene-0075.txt": {
+   "hash": "d6610880be86",
+   "bytes": 51821
+  },
+  "dialogue/en/story/scene-0076.txt": {
+   "hash": "8a765e9f8949",
+   "bytes": 72501
+  },
+  "dialogue/en/story/scene-0077.txt": {
+   "hash": "0a014dcee60c",
+   "bytes": 109864
+  },
+  "dialogue/en/story/scene-0078.txt": {
+   "hash": "883ccdbf94c1",
+   "bytes": 87637
+  },
+  "dialogue/en/story/scene-0079.txt": {
+   "hash": "d2483acca514",
+   "bytes": 29450
+  },
+  "dialogue/en/story/scene-0080.txt": {
+   "hash": "5a1601d48363",
+   "bytes": 34314
+  },
+  "dialogue/en/story/scene-0081.txt": {
+   "hash": "49e351600694",
+   "bytes": 84630
+  },
+  "dialogue/en/story/scene-0082.txt": {
+   "hash": "838d7fcca43d",
+   "bytes": 38765
+  },
+  "dialogue/en/story/scene-0083.txt": {
+   "hash": "aaceeebef170",
+   "bytes": 33852
+  },
+  "dialogue/en/story/scene-0084.txt": {
+   "hash": "204efd2789a0",
+   "bytes": 105877
+  },
+  "dialogue/en/story/scene-0085.txt": {
+   "hash": "0bfe95f65bd4",
+   "bytes": 56318
+  },
+  "dialogue/en/story/scene-0086.txt": {
+   "hash": "66293dc5db5b",
+   "bytes": 40616
+  },
+  "dialogue/en/story/scene-0087.txt": {
+   "hash": "9e9ad43f3384",
+   "bytes": 29951
+  },
+  "dialogue/en/story/scene-0088.txt": {
+   "hash": "e87ef999ee92",
+   "bytes": 21244
+  },
+  "dialogue/en/story/scene-0089.txt": {
+   "hash": "34f3f1a30051",
+   "bytes": 105930
+  },
+  "dialogue/en/story/scene-0090.txt": {
+   "hash": "f8b405ba6b33",
+   "bytes": 51880
+  },
+  "dialogue/en/story/scene-0091.txt": {
+   "hash": "842feda96432",
+   "bytes": 134689
+  },
+  "dialogue/en/story/scene-0092.txt": {
+   "hash": "70e21f095d1e",
+   "bytes": 109068
+  },
+  "dialogue/en/story/scene-0093.txt": {
+   "hash": "895e763889e1",
+   "bytes": 65785
+  },
+  "dialogue/en/story/scene-0094.txt": {
+   "hash": "f4cc7322d1b4",
+   "bytes": 58349
+  },
+  "dialogue/en/story/scene-0095.txt": {
+   "hash": "453e1b9f372a",
+   "bytes": 38215
+  },
+  "dialogue/en/story/scene-0096.txt": {
+   "hash": "0a68f6a812be",
+   "bytes": 37411
+  },
+  "dialogue/en/story/scene-0097.txt": {
+   "hash": "f7db725a5f9b",
+   "bytes": 74013
+  },
+  "dialogue/en/story/scene-0098.txt": {
+   "hash": "74e870aec160",
+   "bytes": 92681
+  },
+  "dialogue/en/story/scene-0099.txt": {
+   "hash": "403a4414fef3",
+   "bytes": 64972
+  },
+  "dialogue/en/story/scene-0100.txt": {
+   "hash": "c0da10e9d308",
+   "bytes": 75088
+  },
+  "dialogue/en/story/scene-0101.txt": {
+   "hash": "b5250a89e17c",
+   "bytes": 86604
+  },
+  "dialogue/en/story/scene-0102.txt": {
+   "hash": "6478ade85509",
+   "bytes": 51991
+  },
+  "dialogue/en/story/scene-0103.txt": {
+   "hash": "71c00c4c34b4",
+   "bytes": 118653
+  },
+  "dialogue/en/story/scene-0104.txt": {
+   "hash": "4c9919d341bf",
+   "bytes": 76009
+  },
+  "dialogue/en/story/scene-0105.txt": {
+   "hash": "9ff59a72694e",
+   "bytes": 120481
+  },
+  "dialogue/en/story/scene-0106.txt": {
+   "hash": "bc5c1ba526a8",
+   "bytes": 82632
+  },
+  "dialogue/en/story/scene-0107.txt": {
+   "hash": "3ecc71cdf7e8",
+   "bytes": 95159
+  },
+  "dialogue/en/story/scene-0108.txt": {
+   "hash": "ac0a44001ffd",
+   "bytes": 98578
+  },
+  "dialogue/en/story/scene-0109.txt": {
+   "hash": "89e96e2a2ad8",
+   "bytes": 2847
+  },
+  "dialogue/en/story/scene-0111.txt": {
+   "hash": "aaf3c8c87f4e",
+   "bytes": 6108
+  },
+  "dialogue/en/story/scene-0113.txt": {
+   "hash": "0d5da9b91a57",
+   "bytes": 5376
+  },
+  "dialogue/en/story/scene-0115.txt": {
+   "hash": "f4c2d813f432",
+   "bytes": 5453
+  },
+  "dialogue/en/story/scene-0117.txt": {
+   "hash": "facd553803ee",
+   "bytes": 5553
+  },
+  "dialogue/en/story/scene-0119.txt": {
+   "hash": "938fc3b51775",
+   "bytes": 5762
+  },
+  "dialogue/en/story/scene-0121.txt": {
+   "hash": "973915b2faa3",
+   "bytes": 8105
+  },
+  "dialogue/en/story/scene-0123.txt": {
+   "hash": "c744a7b048d7",
+   "bytes": 12507
+  },
+  "dialogue/en/story/scene-0124.txt": {
+   "hash": "f1e246b7d3fa",
+   "bytes": 26867
+  },
+  "dialogue/en/story/scene-0128.txt": {
+   "hash": "fc38fb85e8fa",
+   "bytes": 37691
+  },
+  "dialogue/en/story/scene-0129.txt": {
+   "hash": "7bcf41b28deb",
+   "bytes": 65230
+  },
+  "dialogue/en/story/scene-0130.txt": {
+   "hash": "e1253606b8ea",
+   "bytes": 18761
+  },
+  "dialogue/en/story/scene-0131.txt": {
+   "hash": "28f354fd5dc5",
+   "bytes": 26657
+  },
+  "dialogue/en/story/scene-0132.txt": {
+   "hash": "a502eb1a0e60",
+   "bytes": 18355
+  },
+  "dialogue/en/story/scene-0133.txt": {
+   "hash": "47c58ffd6df1",
+   "bytes": 18992
+  },
+  "dialogue/en/story/scene-0134.txt": {
+   "hash": "351bd5fd9926",
+   "bytes": 17355
+  },
+  "dialogue/en/story/scene-0135.txt": {
+   "hash": "cb5935269e74",
+   "bytes": 26439
+  },
+  "dialogue/en/story/scene-0136.txt": {
+   "hash": "291014d3db1d",
+   "bytes": 37136
+  },
+  "dialogue/en/story/scene-0137.txt": {
+   "hash": "228db3779bdb",
+   "bytes": 116315
+  },
+  "dialogue/en/story/scene-0138.txt": {
+   "hash": "daaa5a51e3ff",
+   "bytes": 77067
+  },
+  "dialogue/en/story/scene-0139.txt": {
+   "hash": "e10bc2d153f5",
+   "bytes": 104904
+  },
+  "dialogue/en/story/scene-0140.txt": {
+   "hash": "21e0b718b1ff",
+   "bytes": 92377
+  },
+  "dialogue/en/story/scene-0141.txt": {
+   "hash": "00e673771650",
+   "bytes": 35638
+  },
+  "dialogue/ko/battle/other.txt": {
+   "hash": "e1d154de7367",
+   "bytes": 3337
+  },
+  "dialogue/ko/battle/speaker-003.txt": {
+   "hash": "fd4e8d8c6501",
+   "bytes": 5702
+  },
+  "dialogue/ko/battle/speaker-004.txt": {
+   "hash": "2136e042dcba",
+   "bytes": 21134
+  },
+  "dialogue/ko/battle/speaker-007.txt": {
+   "hash": "0cede32e153b",
+   "bytes": 5555
+  },
+  "dialogue/ko/battle/speaker-008.txt": {
+   "hash": "d7534f8f1519",
+   "bytes": 3645
+  },
+  "dialogue/ko/battle/speaker-009.txt": {
+   "hash": "14e9dd5d143d",
+   "bytes": 5826
+  },
+  "dialogue/ko/battle/speaker-010.txt": {
+   "hash": "a113ac8df466",
+   "bytes": 3733
+  },
+  "dialogue/ko/battle/speaker-011.txt": {
+   "hash": "1208a6d89fa9",
+   "bytes": 7098
+  },
+  "dialogue/ko/battle/speaker-012.txt": {
+   "hash": "e7093684597d",
+   "bytes": 7450
+  },
+  "dialogue/ko/battle/speaker-013.txt": {
+   "hash": "4fcf4fb72dbb",
+   "bytes": 6882
+  },
+  "dialogue/ko/battle/speaker-014.txt": {
+   "hash": "53ae5a345f27",
+   "bytes": 3422
+  },
+  "dialogue/ko/battle/speaker-015.txt": {
+   "hash": "9b8611a39a5a",
+   "bytes": 1938
+  },
+  "dialogue/ko/battle/speaker-016.txt": {
+   "hash": "5f594f6fd1fd",
+   "bytes": 2033
+  },
+  "dialogue/ko/battle/speaker-017.txt": {
+   "hash": "0b5d5b8bb458",
+   "bytes": 3394
+  },
+  "dialogue/ko/battle/speaker-018.txt": {
+   "hash": "08920b2c665e",
+   "bytes": 8234
+  },
+  "dialogue/ko/battle/speaker-024.txt": {
+   "hash": "ccdcd482f6e2",
+   "bytes": 839
+  },
+  "dialogue/ko/battle/speaker-025.txt": {
+   "hash": "13ba7e88ae62",
+   "bytes": 7417
+  },
+  "dialogue/ko/battle/speaker-026.txt": {
+   "hash": "05dc490a6831",
+   "bytes": 7467
+  },
+  "dialogue/ko/battle/speaker-027.txt": {
+   "hash": "692557eda455",
+   "bytes": 16260
+  },
+  "dialogue/ko/battle/speaker-028.txt": {
+   "hash": "60ded9a29212",
+   "bytes": 18964
+  },
+  "dialogue/ko/battle/speaker-029.txt": {
+   "hash": "317355740f29",
+   "bytes": 6919
+  },
+  "dialogue/ko/battle/speaker-030.txt": {
+   "hash": "61e34017332d",
+   "bytes": 7144
+  },
+  "dialogue/ko/battle/speaker-031.txt": {
+   "hash": "c2167c8328e2",
+   "bytes": 14123
+  },
+  "dialogue/ko/battle/speaker-032.txt": {
+   "hash": "da2e6a84a0d6",
+   "bytes": 8490
+  },
+  "dialogue/ko/battle/speaker-033.txt": {
+   "hash": "d9d98adbd3a5",
+   "bytes": 3824
+  },
+  "dialogue/ko/battle/speaker-034.txt": {
+   "hash": "6df2cb09d7a5",
+   "bytes": 4152
+  },
+  "dialogue/ko/battle/speaker-035.txt": {
+   "hash": "5e15e639edb3",
+   "bytes": 3385
+  },
+  "dialogue/ko/battle/speaker-036.txt": {
+   "hash": "d4558948fb22",
+   "bytes": 5872
+  },
+  "dialogue/ko/battle/speaker-037.txt": {
+   "hash": "82e4da314b10",
+   "bytes": 2139
+  },
+  "dialogue/ko/battle/speaker-038.txt": {
+   "hash": "9544bd366668",
+   "bytes": 6777
+  },
+  "dialogue/ko/battle/speaker-039.txt": {
+   "hash": "27e2ca5034ee",
+   "bytes": 4585
+  },
+  "dialogue/ko/battle/speaker-040.txt": {
+   "hash": "9dac60df8cc4",
+   "bytes": 2984
+  },
+  "dialogue/ko/battle/speaker-041.txt": {
+   "hash": "98fb3a2d0b70",
+   "bytes": 6843
+  },
+  "dialogue/ko/battle/speaker-042.txt": {
+   "hash": "4fe1e36daaf5",
+   "bytes": 6165
+  },
+  "dialogue/ko/battle/speaker-043.txt": {
+   "hash": "e8f134d8ae69",
+   "bytes": 5260
+  },
+  "dialogue/ko/battle/speaker-045.txt": {
+   "hash": "189681e78b82",
+   "bytes": 3681
+  },
+  "dialogue/ko/battle/speaker-046.txt": {
+   "hash": "0ee36bd48058",
+   "bytes": 6695
+  },
+  "dialogue/ko/battle/speaker-049.txt": {
+   "hash": "f8cb7c5fa7db",
+   "bytes": 3594
+  },
+  "dialogue/ko/battle/speaker-050.txt": {
+   "hash": "0e2a85cdbed2",
+   "bytes": 4999
+  },
+  "dialogue/ko/battle/speaker-051.txt": {
+   "hash": "20c85cc50b51",
+   "bytes": 2882
+  },
+  "dialogue/ko/battle/speaker-052.txt": {
+   "hash": "c2b043b65fb8",
+   "bytes": 6430
+  },
+  "dialogue/ko/battle/speaker-053.txt": {
+   "hash": "f134914110b0",
+   "bytes": 3448
+  },
+  "dialogue/ko/battle/speaker-054.txt": {
+   "hash": "eb2f712a0c32",
+   "bytes": 3056
+  },
+  "dialogue/ko/battle/speaker-055.txt": {
+   "hash": "24799e9bb506",
+   "bytes": 5899
+  },
+  "dialogue/ko/battle/speaker-056.txt": {
+   "hash": "3cfe219071f6",
+   "bytes": 3680
+  },
+  "dialogue/ko/battle/speaker-057.txt": {
+   "hash": "45eafd481b7a",
+   "bytes": 4216
+  },
+  "dialogue/ko/battle/speaker-058.txt": {
+   "hash": "d6b05cc4a244",
+   "bytes": 5648
+  },
+  "dialogue/ko/battle/speaker-059.txt": {
+   "hash": "cce24dcaad25",
+   "bytes": 3487
+  },
+  "dialogue/ko/battle/speaker-060.txt": {
+   "hash": "39f82a607b2f",
+   "bytes": 2853
+  },
+  "dialogue/ko/battle/speaker-061.txt": {
+   "hash": "fde9a7d05a55",
+   "bytes": 3502
+  },
+  "dialogue/ko/battle/speaker-062.txt": {
+   "hash": "af12b31fd8d2",
+   "bytes": 3004
+  },
+  "dialogue/ko/battle/speaker-063.txt": {
+   "hash": "b510aa199ae4",
+   "bytes": 3227
+  },
+  "dialogue/ko/battle/speaker-064.txt": {
+   "hash": "033bcbebd440",
+   "bytes": 3136
+  },
+  "dialogue/ko/battle/speaker-065.txt": {
+   "hash": "9fef436a0e4a",
+   "bytes": 4976
+  },
+  "dialogue/ko/battle/speaker-066.txt": {
+   "hash": "eaca161ba25a",
+   "bytes": 5445
+  },
+  "dialogue/ko/battle/speaker-067.txt": {
+   "hash": "205dbc771008",
+   "bytes": 3804
+  },
+  "dialogue/ko/battle/speaker-068.txt": {
+   "hash": "27ee468ad3e2",
+   "bytes": 2762
+  },
+  "dialogue/ko/battle/speaker-069.txt": {
+   "hash": "668ef6ec0cbe",
+   "bytes": 4613
+  },
+  "dialogue/ko/battle/speaker-070.txt": {
+   "hash": "87afa7525239",
+   "bytes": 5259
+  },
+  "dialogue/ko/battle/speaker-072.txt": {
+   "hash": "ac124d672581",
+   "bytes": 3257
+  },
+  "dialogue/ko/battle/speaker-073.txt": {
+   "hash": "d258b7982ce4",
+   "bytes": 6136
+  },
+  "dialogue/ko/battle/speaker-074.txt": {
+   "hash": "38536212ef2d",
+   "bytes": 5390
+  },
+  "dialogue/ko/battle/speaker-075.txt": {
+   "hash": "9d09cf0425a9",
+   "bytes": 3870
+  },
+  "dialogue/ko/battle/speaker-077.txt": {
+   "hash": "9f0aa4aaf966",
+   "bytes": 3141
+  },
+  "dialogue/ko/battle/speaker-078.txt": {
+   "hash": "73392b209c99",
+   "bytes": 2995
+  },
+  "dialogue/ko/battle/speaker-079.txt": {
+   "hash": "e9fd794d1c60",
+   "bytes": 5381
+  },
+  "dialogue/ko/battle/speaker-080.txt": {
+   "hash": "154def3a7ebd",
+   "bytes": 2781
+  },
+  "dialogue/ko/battle/speaker-081.txt": {
+   "hash": "4ffc42acb2c1",
+   "bytes": 3781
+  },
+  "dialogue/ko/battle/speaker-082.txt": {
+   "hash": "d5861752772c",
+   "bytes": 3507
+  },
+  "dialogue/ko/battle/speaker-086.txt": {
+   "hash": "6ac730c1fdbf",
+   "bytes": 3093
+  },
+  "dialogue/ko/battle/speaker-087.txt": {
+   "hash": "b216bedbba4f",
+   "bytes": 2113
+  },
+  "dialogue/ko/battle/speaker-089.txt": {
+   "hash": "55fe70a0454b",
+   "bytes": 5632
+  },
+  "dialogue/ko/battle/speaker-091.txt": {
+   "hash": "4711d56db043",
+   "bytes": 8292
+  },
+  "dialogue/ko/battle/speaker-092.txt": {
+   "hash": "17ddf855bebc",
+   "bytes": 9719
+  },
+  "dialogue/ko/battle/speaker-093.txt": {
+   "hash": "3aa37fc485b3",
+   "bytes": 4955
+  },
+  "dialogue/ko/battle/speaker-095.txt": {
+   "hash": "0bf217e68189",
+   "bytes": 9109
+  },
+  "dialogue/ko/battle/speaker-096.txt": {
+   "hash": "481067f76c43",
+   "bytes": 5478
+  },
+  "dialogue/ko/battle/speaker-097.txt": {
+   "hash": "bbf54e72b1cf",
+   "bytes": 4282
+  },
+  "dialogue/ko/battle/speaker-098.txt": {
+   "hash": "3aef0a1730ae",
+   "bytes": 3899
+  },
+  "dialogue/ko/battle/speaker-099.txt": {
+   "hash": "d97c08983b4e",
+   "bytes": 2277
+  },
+  "dialogue/ko/battle/speaker-100.txt": {
+   "hash": "915190aa015f",
+   "bytes": 4272
+  },
+  "dialogue/ko/battle/speaker-101.txt": {
+   "hash": "77d2dfc8ffd1",
+   "bytes": 7659
+  },
+  "dialogue/ko/battle/speaker-103.txt": {
+   "hash": "9d32badcd2c9",
+   "bytes": 3802
+  },
+  "dialogue/ko/battle/speaker-104.txt": {
+   "hash": "dce083a99a04",
+   "bytes": 821
+  },
+  "dialogue/ko/battle/speaker-105.txt": {
+   "hash": "9928ed4876eb",
+   "bytes": 2249
+  },
+  "dialogue/ko/battle/speaker-106.txt": {
+   "hash": "e09da2109610",
+   "bytes": 2155
+  },
+  "dialogue/ko/battle/speaker-107.txt": {
+   "hash": "652e6ba7b971",
+   "bytes": 14412
+  },
+  "dialogue/ko/battle/speaker-108.txt": {
+   "hash": "ed9bc6a6adda",
+   "bytes": 16958
+  },
+  "dialogue/ko/battle/speaker-109.txt": {
+   "hash": "0abbc858463c",
+   "bytes": 8680
+  },
+  "dialogue/ko/battle/speaker-110.txt": {
+   "hash": "adf9f8b431e8",
+   "bytes": 7829
+  },
+  "dialogue/ko/battle/speaker-111.txt": {
+   "hash": "715853d5b48a",
+   "bytes": 8287
+  },
+  "dialogue/ko/battle/speaker-112.txt": {
+   "hash": "9bd68d78f20e",
+   "bytes": 24543
+  },
+  "dialogue/ko/battle/speaker-113.txt": {
+   "hash": "5eadde7f5347",
+   "bytes": 11487
+  },
+  "dialogue/ko/battle/speaker-114.txt": {
+   "hash": "60777852dd79",
+   "bytes": 8884
+  },
+  "dialogue/ko/battle/speaker-115.txt": {
+   "hash": "dc4c0814035e",
+   "bytes": 7014
+  },
+  "dialogue/ko/battle/speaker-116.txt": {
+   "hash": "3c41b13b334e",
+   "bytes": 7374
+  },
+  "dialogue/ko/battle/speaker-117.txt": {
+   "hash": "fcee13d82432",
+   "bytes": 6914
+  },
+  "dialogue/ko/battle/speaker-118.txt": {
+   "hash": "b2937ae0a1d8",
+   "bytes": 4462
+  },
+  "dialogue/ko/battle/speaker-119.txt": {
+   "hash": "1cb8b8ed1319",
+   "bytes": 6275
+  },
+  "dialogue/ko/battle/speaker-120.txt": {
+   "hash": "f6a3cf1b0b2a",
+   "bytes": 5334
+  },
+  "dialogue/ko/battle/speaker-121.txt": {
+   "hash": "d8ff16523d58",
+   "bytes": 5598
+  },
+  "dialogue/ko/battle/speaker-123.txt": {
+   "hash": "ba6e7d4ffb83",
+   "bytes": 3539
+  },
+  "dialogue/ko/battle/speaker-124.txt": {
+   "hash": "ce2dcc6c2d4d",
+   "bytes": 14122
+  },
+  "dialogue/ko/battle/speaker-125.txt": {
+   "hash": "eb116c3e679e",
+   "bytes": 3312
+  },
+  "dialogue/ko/battle/speaker-126.txt": {
+   "hash": "4f4d14a73ebb",
+   "bytes": 5149
+  },
+  "dialogue/ko/battle/speaker-127.txt": {
+   "hash": "fe91def9e7cd",
+   "bytes": 2361
+  },
+  "dialogue/ko/battle/speaker-128.txt": {
+   "hash": "ae2b6b420b38",
+   "bytes": 3219
+  },
+  "dialogue/ko/battle/speaker-129.txt": {
+   "hash": "a1917fbdd66a",
+   "bytes": 7072
+  },
+  "dialogue/ko/battle/speaker-130.txt": {
+   "hash": "cdc8f81b6728",
+   "bytes": 3494
+  },
+  "dialogue/ko/battle/speaker-131.txt": {
+   "hash": "bcb8bf60ca85",
+   "bytes": 749
+  },
+  "dialogue/ko/battle/speaker-132.txt": {
+   "hash": "cce8a2c14cfb",
+   "bytes": 767
+  },
+  "dialogue/ko/battle/speaker-133.txt": {
+   "hash": "4589d1d9a7ae",
+   "bytes": 6072
+  },
+  "dialogue/ko/battle/speaker-134.txt": {
+   "hash": "54e977e20b0a",
+   "bytes": 749
+  },
+  "dialogue/ko/battle/speaker-136.txt": {
+   "hash": "1a7a94e1f6ca",
+   "bytes": 740
+  },
+  "dialogue/ko/battle/speaker-137.txt": {
+   "hash": "da999490482e",
+   "bytes": 6243
+  },
+  "dialogue/ko/battle/speaker-138.txt": {
+   "hash": "ace2b42f6824",
+   "bytes": 3962
+  },
+  "dialogue/ko/battle/speaker-139.txt": {
+   "hash": "26d847950ae3",
+   "bytes": 749
+  },
+  "dialogue/ko/battle/speaker-140.txt": {
+   "hash": "4ab3a44ceafa",
+   "bytes": 2158
+  },
+  "dialogue/ko/battle/speaker-141.txt": {
+   "hash": "6157697afc9f",
+   "bytes": 5339
+  },
+  "dialogue/ko/battle/speaker-142.txt": {
+   "hash": "5f3b3a6a599d",
+   "bytes": 2916
+  },
+  "dialogue/ko/battle/speaker-143.txt": {
+   "hash": "c1bc94773977",
+   "bytes": 2009
+  },
+  "dialogue/ko/battle/speaker-144.txt": {
+   "hash": "8476346cea24",
+   "bytes": 2281
+  },
+  "dialogue/ko/battle/speaker-145.txt": {
+   "hash": "cd25e9929b78",
+   "bytes": 5984
+  },
+  "dialogue/ko/battle/speaker-146.txt": {
+   "hash": "0c3bac17f12b",
+   "bytes": 2389
+  },
+  "dialogue/ko/battle/speaker-147.txt": {
+   "hash": "e54406dfd13e",
+   "bytes": 2417
+  },
+  "dialogue/ko/battle/speaker-148.txt": {
+   "hash": "2cb9247b8c1c",
+   "bytes": 2924
+  },
+  "dialogue/ko/battle/speaker-149.txt": {
+   "hash": "da732f493cfb",
+   "bytes": 2660
+  },
+  "dialogue/ko/battle/speaker-150.txt": {
+   "hash": "9f9950177820",
+   "bytes": 3027
+  },
+  "dialogue/ko/battle/speaker-151.txt": {
+   "hash": "cd78d4caaadc",
+   "bytes": 2316
+  },
+  "dialogue/ko/battle/speaker-152.txt": {
+   "hash": "04ba583069c5",
+   "bytes": 8238
+  },
+  "dialogue/ko/battle/speaker-153.txt": {
+   "hash": "3928c35ddfd8",
+   "bytes": 2144
+  },
+  "dialogue/ko/battle/speaker-154.txt": {
+   "hash": "43e82cb1c91c",
+   "bytes": 3300
+  },
+  "dialogue/ko/battle/speaker-156.txt": {
+   "hash": "8ee26d6ebde4",
+   "bytes": 4744
+  },
+  "dialogue/ko/battle/speaker-157.txt": {
+   "hash": "c8c3cce7a549",
+   "bytes": 2396
+  },
+  "dialogue/ko/battle/speaker-158.txt": {
+   "hash": "f57b29d6f217",
+   "bytes": 3516
+  },
+  "dialogue/ko/battle/speaker-159.txt": {
+   "hash": "3a5ac72881ef",
+   "bytes": 2349
+  },
+  "dialogue/ko/battle/speaker-161.txt": {
+   "hash": "eb20117b43da",
+   "bytes": 3108
+  },
+  "dialogue/ko/battle/speaker-165.txt": {
+   "hash": "1623b55a674d",
+   "bytes": 6271
+  },
+  "dialogue/ko/battle/speaker-166.txt": {
+   "hash": "7167d7ff63de",
+   "bytes": 3059
+  },
+  "dialogue/ko/battle/speaker-168.txt": {
+   "hash": "c1c185c7d306",
+   "bytes": 4552
+  },
+  "dialogue/ko/battle/speaker-169.txt": {
+   "hash": "c833cb5f5bee",
+   "bytes": 2363
+  },
+  "dialogue/ko/battle/speaker-170.txt": {
+   "hash": "09a9111ad66b",
+   "bytes": 5346
+  },
+  "dialogue/ko/battle/speaker-171.txt": {
+   "hash": "5dde4e1ea420",
+   "bytes": 14826
+  },
+  "dialogue/ko/battle/speaker-173.txt": {
+   "hash": "ddcfe2aefe2b",
+   "bytes": 3534
+  },
+  "dialogue/ko/battle/speaker-174.txt": {
+   "hash": "0028650633e0",
+   "bytes": 3903
+  },
+  "dialogue/ko/battle/speaker-175.txt": {
+   "hash": "033c98bd4e5b",
+   "bytes": 3462
+  },
+  "dialogue/ko/battle/speaker-176.txt": {
+   "hash": "e83d2e396296",
+   "bytes": 4390
+  },
+  "dialogue/ko/battle/speaker-177.txt": {
+   "hash": "0212a54e095c",
+   "bytes": 3980
+  },
+  "dialogue/ko/battle/speaker-178.txt": {
+   "hash": "14d84f2c73af",
+   "bytes": 740
+  },
+  "dialogue/ko/battle/speaker-179.txt": {
+   "hash": "2dafc0387193",
+   "bytes": 6970
+  },
+  "dialogue/ko/battle/speaker-180.txt": {
+   "hash": "e22e7926e07c",
+   "bytes": 7729
+  },
+  "dialogue/ko/battle/speaker-181.txt": {
+   "hash": "187167e34f6c",
+   "bytes": 8493
+  },
+  "dialogue/ko/battle/speaker-182.txt": {
+   "hash": "c71542d5a39d",
+   "bytes": 785
+  },
+  "dialogue/ko/battle/speaker-183.txt": {
+   "hash": "a84fbc44ebba",
+   "bytes": 749
+  },
+  "dialogue/ko/battle/speaker-184.txt": {
+   "hash": "1c848c60e0d5",
+   "bytes": 7655
+  },
+  "dialogue/ko/battle/speaker-185.txt": {
+   "hash": "1304f31e6e25",
+   "bytes": 6998
+  },
+  "dialogue/ko/battle/speaker-186.txt": {
+   "hash": "e0d3117563fd",
+   "bytes": 7164
+  },
+  "dialogue/ko/battle/speaker-187.txt": {
+   "hash": "776940b5f9b7",
+   "bytes": 3662
+  },
+  "dialogue/ko/battle/speaker-188.txt": {
+   "hash": "51446adde5fb",
+   "bytes": 4349
+  },
+  "dialogue/ko/battle/speaker-189.txt": {
+   "hash": "8262090b7468",
+   "bytes": 3087
+  },
+  "dialogue/ko/battle/speaker-190.txt": {
+   "hash": "ba30cade5324",
+   "bytes": 3762
+  },
+  "dialogue/ko/battle/speaker-191.txt": {
+   "hash": "b248b7a79c76",
+   "bytes": 3399
+  },
+  "dialogue/ko/battle/speaker-192.txt": {
+   "hash": "4d57f8a7564b",
+   "bytes": 3027
+  },
+  "dialogue/ko/battle/speaker-193.txt": {
+   "hash": "f789374b1aa0",
+   "bytes": 3904
+  },
+  "dialogue/ko/battle/speaker-194.txt": {
+   "hash": "80be4a861179",
+   "bytes": 3894
+  },
+  "dialogue/ko/battle/speaker-195.txt": {
+   "hash": "d25c216c4759",
+   "bytes": 18953
+  },
+  "dialogue/ko/battle/speaker-196.txt": {
+   "hash": "9f8d8636e55b",
+   "bytes": 19855
+  },
+  "dialogue/ko/battle/speaker-197.txt": {
+   "hash": "b770d38bd65a",
+   "bytes": 12534
+  },
+  "dialogue/ko/battle/speaker-199.txt": {
+   "hash": "044e6741fa5c",
+   "bytes": 6613
+  },
+  "dialogue/ko/battle/speaker-201.txt": {
+   "hash": "806c06b0e641",
+   "bytes": 7077
+  },
+  "dialogue/ko/battle/speaker-204.txt": {
+   "hash": "22824011012b",
+   "bytes": 3859
+  },
+  "dialogue/ko/battle/speaker-205.txt": {
+   "hash": "0a6ef1b9e125",
+   "bytes": 3680
+  },
+  "dialogue/ko/battle/speaker-206.txt": {
+   "hash": "593a747f1726",
+   "bytes": 2790
+  },
+  "dialogue/ko/battle/speaker-207.txt": {
+   "hash": "062be5613daa",
+   "bytes": 2405
+  },
+  "dialogue/ko/battle/speaker-208.txt": {
+   "hash": "84a37d0756b0",
+   "bytes": 2237
+  },
+  "dialogue/ko/battle/speaker-209.txt": {
+   "hash": "ba59ad08e83d",
+   "bytes": 2799
+  },
+  "dialogue/ko/battle/speaker-210.txt": {
+   "hash": "3609d974aa54",
+   "bytes": 1901
+  },
+  "dialogue/ko/battle/speaker-213.txt": {
+   "hash": "6461fb9849ea",
+   "bytes": 2450
+  },
+  "dialogue/ko/battle/speaker-214.txt": {
+   "hash": "3697bf88a266",
+   "bytes": 4413
+  },
+  "dialogue/ko/battle/speaker-215.txt": {
+   "hash": "a157c43aed3e",
+   "bytes": 2656
+  },
+  "dialogue/ko/battle/speaker-216.txt": {
+   "hash": "7d57e8a74cd5",
+   "bytes": 2853
+  },
+  "dialogue/ko/battle/speaker-217.txt": {
+   "hash": "9882bf16e310",
+   "bytes": 3699
+  },
+  "dialogue/ko/battle/speaker-218.txt": {
+   "hash": "f00198594beb",
+   "bytes": 4137
+  },
+  "dialogue/ko/battle/speaker-220.txt": {
+   "hash": "ec546df3966d",
+   "bytes": 2602
+  },
+  "dialogue/ko/battle/speaker-221.txt": {
+   "hash": "6434232d3d15",
+   "bytes": 3459
+  },
+  "dialogue/ko/battle/speaker-222.txt": {
+   "hash": "fd0e545f9e05",
+   "bytes": 2826
+  },
+  "dialogue/ko/battle/speaker-223.txt": {
+   "hash": "e44f5e3f5983",
+   "bytes": 2519
+  },
+  "dialogue/ko/battle/speaker-224.txt": {
+   "hash": "8fa75cc09e2c",
+   "bytes": 2657
+  },
+  "dialogue/ko/battle/speaker-225.txt": {
+   "hash": "8eb71a1679be",
+   "bytes": 3000
+  },
+  "dialogue/ko/battle/speaker-226.txt": {
+   "hash": "b0b9be7c9962",
+   "bytes": 3080
+  },
+  "dialogue/ko/battle/speaker-227.txt": {
+   "hash": "f9aac0374558",
+   "bytes": 2710
+  },
+  "dialogue/ko/battle/speaker-228.txt": {
+   "hash": "9e009e33effe",
+   "bytes": 2799
+  },
+  "dialogue/ko/battle/speaker-230.txt": {
+   "hash": "f14b757b2e5d",
+   "bytes": 3321
+  },
+  "dialogue/ko/battle/speaker-232.txt": {
+   "hash": "6b0c8b13b37a",
+   "bytes": 4112
+  },
+  "dialogue/ko/battle/speaker-233.txt": {
+   "hash": "1c915d1468fa",
+   "bytes": 3762
+  },
+  "dialogue/ko/battle/speaker-234.txt": {
+   "hash": "39949c0c448f",
+   "bytes": 4549
+  },
+  "dialogue/ko/battle/speaker-235.txt": {
+   "hash": "c83c45801113",
+   "bytes": 4486
+  },
+  "dialogue/ko/battle/speaker-236.txt": {
+   "hash": "dcc445317fc8",
+   "bytes": 2854
+  },
+  "dialogue/ko/battle/speaker-237.txt": {
+   "hash": "194c28d9c708",
+   "bytes": 2810
+  },
+  "dialogue/ko/battle/speaker-238.txt": {
+   "hash": "dc6f1c6298b6",
+   "bytes": 2774
+  },
+  "dialogue/ko/battle/speaker-242.txt": {
+   "hash": "1028f8b539dc",
+   "bytes": 2785
+  },
+  "dialogue/ko/battle/speaker-243.txt": {
+   "hash": "7b5d88a14e48",
+   "bytes": 3323
+  },
+  "dialogue/ko/battle/speaker-245.txt": {
+   "hash": "d9b26d0ff753",
+   "bytes": 740
+  },
+  "dialogue/ko/battle/speaker-246.txt": {
+   "hash": "74e8fc86cd86",
+   "bytes": 4976
+  },
+  "dialogue/ko/battle/speaker-248.txt": {
+   "hash": "b8dd6d654b8e",
+   "bytes": 2571
+  },
+  "dialogue/ko/battle/speaker-249.txt": {
+   "hash": "de47bbd88e67",
+   "bytes": 3337
+  },
+  "dialogue/ko/battle/speaker-250.txt": {
+   "hash": "785b4f20e848",
+   "bytes": 2099
+  },
+  "dialogue/ko/battle/speaker-251.txt": {
+   "hash": "e35ad2ad98c6",
+   "bytes": 2366
+  },
+  "dialogue/ko/battle/speaker-252.txt": {
+   "hash": "c6738ce9c01e",
+   "bytes": 3106
+  },
+  "dialogue/ko/battle/speaker-253.txt": {
+   "hash": "52448bae4822",
+   "bytes": 2990
+  },
+  "dialogue/ko/battle/speaker-258.txt": {
+   "hash": "42593332d684",
+   "bytes": 2776
+  },
+  "dialogue/ko/battle/speaker-259.txt": {
+   "hash": "0c600e23d24c",
+   "bytes": 5350
+  },
+  "dialogue/ko/battle/speaker-260.txt": {
+   "hash": "d5f87d28e51d",
+   "bytes": 5550
+  },
+  "dialogue/ko/battle/speaker-261.txt": {
+   "hash": "1752928f7eb5",
+   "bytes": 4786
+  },
+  "dialogue/ko/battle/speaker-262.txt": {
+   "hash": "411d3e7afdb4",
+   "bytes": 5851
+  },
+  "dialogue/ko/battle/speaker-263.txt": {
+   "hash": "2fd97d617087",
+   "bytes": 4474
+  },
+  "dialogue/ko/battle/speaker-264.txt": {
+   "hash": "057e3c0d8737",
+   "bytes": 938
+  },
+  "dialogue/ko/battle/speaker-265.txt": {
+   "hash": "857a35d8fc32",
+   "bytes": 3451
+  },
+  "dialogue/ko/battle/speaker-266.txt": {
+   "hash": "1a353ada9a93",
+   "bytes": 3085
+  },
+  "dialogue/ko/battle/speaker-268.txt": {
+   "hash": "73d7187b8aa1",
+   "bytes": 4691
+  },
+  "dialogue/ko/battle/speaker-269.txt": {
+   "hash": "93d45c0db041",
+   "bytes": 4881
+  },
+  "dialogue/ko/battle/speaker-270.txt": {
+   "hash": "65368638b443",
+   "bytes": 3824
+  },
+  "dialogue/ko/battle/speaker-271.txt": {
+   "hash": "44cee959a7bb",
+   "bytes": 10175
+  },
+  "dialogue/ko/battle/speaker-272.txt": {
+   "hash": "65352dd930a6",
+   "bytes": 2445
+  },
+  "dialogue/ko/battle/speaker-279.txt": {
+   "hash": "b952d1e24f29",
+   "bytes": 3849
+  },
+  "dialogue/ko/battle/speaker-284.txt": {
+   "hash": "cc1a057c2003",
+   "bytes": 5348
+  },
+  "dialogue/ko/battle/speaker-285.txt": {
+   "hash": "7f46a7ff6843",
+   "bytes": 3396
+  },
+  "dialogue/ko/battle/speaker-286.txt": {
+   "hash": "536c622245b7",
+   "bytes": 7326
+  },
+  "dialogue/ko/battle/speaker-287.txt": {
+   "hash": "0e51af0aa25d",
+   "bytes": 1046
+  },
+  "dialogue/ko/battle/speaker-288.txt": {
+   "hash": "24a82e28046d",
+   "bytes": 4116
+  },
+  "dialogue/ko/battle/speaker-289.txt": {
+   "hash": "947a39d4779d",
+   "bytes": 4504
+  },
+  "dialogue/ko/battle/speaker-290.txt": {
+   "hash": "fb1d07d32cd7",
+   "bytes": 4632
+  },
+  "dialogue/ko/battle/speaker-291.txt": {
+   "hash": "be92c2251371",
+   "bytes": 5268
+  },
+  "dialogue/ko/battle/speaker-292.txt": {
+   "hash": "512b537136ea",
+   "bytes": 4152
+  },
+  "dialogue/ko/battle/speaker-293.txt": {
+   "hash": "0dc765db7673",
+   "bytes": 4451
+  },
+  "dialogue/ko/battle/speaker-294.txt": {
+   "hash": "320071e196da",
+   "bytes": 4366
+  },
+  "dialogue/ko/battle/speaker-295.txt": {
+   "hash": "ce6548b73c6a",
+   "bytes": 3618
+  },
+  "dialogue/ko/battle/speaker-296.txt": {
+   "hash": "6819d5dae3df",
+   "bytes": 4224
+  },
+  "dialogue/ko/battle/speaker-297.txt": {
+   "hash": "59328ca2c270",
+   "bytes": 4366
+  },
+  "dialogue/ko/battle/speaker-298.txt": {
+   "hash": "c4157d42d3b6",
+   "bytes": 3725
+  },
+  "dialogue/ko/battle/speaker-299.txt": {
+   "hash": "6c12a72249a3",
+   "bytes": 2011
+  },
+  "dialogue/ko/battle/speaker-300.txt": {
+   "hash": "99fd57905bd8",
+   "bytes": 4120
+  },
+  "dialogue/ko/battle/speaker-301.txt": {
+   "hash": "df6333a15afc",
+   "bytes": 3948
+  },
+  "dialogue/ko/battle/speaker-302.txt": {
+   "hash": "779d9a074316",
+   "bytes": 3828
+  },
+  "dialogue/ko/battle/speaker-303.txt": {
+   "hash": "dc9f2ff6ffd4",
+   "bytes": 3008
+  },
+  "dialogue/ko/battle/speaker-304.txt": {
+   "hash": "8bfc982a7a78",
+   "bytes": 3828
+  },
+  "dialogue/ko/battle/speaker-305.txt": {
+   "hash": "fa157acd72ce",
+   "bytes": 3944
+  },
+  "dialogue/ko/battle/speaker-306.txt": {
+   "hash": "1c1e098afc3c",
+   "bytes": 4448
+  },
+  "dialogue/ko/battle/speaker-307.txt": {
+   "hash": "01b98eebb1b5",
+   "bytes": 4504
+  },
+  "dialogue/ko/battle/speaker-308.txt": {
+   "hash": "c04ed01ec8b4",
+   "bytes": 4116
+  },
+  "dialogue/ko/battle/speaker-309.txt": {
+   "hash": "83e74b35ab9c",
+   "bytes": 4489
+  },
+  "dialogue/ko/battle/speaker-310.txt": {
+   "hash": "e28174361523",
+   "bytes": 4290
+  },
+  "dialogue/ko/battle/speaker-311.txt": {
+   "hash": "f8c4140b93e9",
+   "bytes": 4776
+  },
+  "dialogue/ko/battle/speaker-312.txt": {
+   "hash": "abb2a5ff7061",
+   "bytes": 4816
+  },
+  "dialogue/ko/battle/speaker-313.txt": {
+   "hash": "51d2e59a71c9",
+   "bytes": 999
+  },
+  "dialogue/ko/battle/speaker-314.txt": {
+   "hash": "68354fdad6b4",
+   "bytes": 2560
+  },
+  "dialogue/ko/battle/speaker-315.txt": {
+   "hash": "8c17fc480525",
+   "bytes": 1835
+  },
+  "dialogue/ko/battle/speaker-316.txt": {
+   "hash": "badc35067118",
+   "bytes": 1945
+  },
+  "dialogue/ko/battle/special.txt": {
+   "hash": "636398b6a803",
+   "bytes": 1732
+  },
+  "dialogue/ko/ending.txt": {
+   "hash": "12cd11f19f99",
+   "bytes": 2257
+  },
+  "dialogue/ko/intro.txt": {
+   "hash": "69c0c487cf4b",
+   "bytes": 12717
+  },
+  "dialogue/ko/story/scene-0000.txt": {
+   "hash": "ca39e352c28a",
+   "bytes": 16769
+  },
+  "dialogue/ko/story/scene-0001.txt": {
+   "hash": "b5dcea4c575f",
+   "bytes": 22476
+  },
+  "dialogue/ko/story/scene-0002.txt": {
+   "hash": "8b38361436f7",
+   "bytes": 24604
+  },
+  "dialogue/ko/story/scene-0003.txt": {
+   "hash": "7f9ced9f5066",
+   "bytes": 15982
+  },
+  "dialogue/ko/story/scene-0004.txt": {
+   "hash": "5adc7871d650",
+   "bytes": 25349
+  },
+  "dialogue/ko/story/scene-0005.txt": {
+   "hash": "812dbd72a9f8",
+   "bytes": 21393
+  },
+  "dialogue/ko/story/scene-0006.txt": {
+   "hash": "2ee60f19a495",
+   "bytes": 19190
+  },
+  "dialogue/ko/story/scene-0007.txt": {
+   "hash": "eced670e0391",
+   "bytes": 34647
+  },
+  "dialogue/ko/story/scene-0008.txt": {
+   "hash": "643a0c039625",
+   "bytes": 13029
+  },
+  "dialogue/ko/story/scene-0009.txt": {
+   "hash": "7e3244afe4be",
+   "bytes": 29264
+  },
+  "dialogue/ko/story/scene-0010.txt": {
+   "hash": "35d3bf5c1ccc",
+   "bytes": 43497
+  },
+  "dialogue/ko/story/scene-0011.txt": {
+   "hash": "60e0ab0ecdb2",
+   "bytes": 39581
+  },
+  "dialogue/ko/story/scene-0012.txt": {
+   "hash": "dc4b3890291c",
+   "bytes": 30492
+  },
+  "dialogue/ko/story/scene-0013.txt": {
+   "hash": "fce4d630740b",
+   "bytes": 38461
+  },
+  "dialogue/ko/story/scene-0014.txt": {
+   "hash": "7db4f4ffaff0",
+   "bytes": 37137
+  },
+  "dialogue/ko/story/scene-0015.txt": {
+   "hash": "b0c722b4306a",
+   "bytes": 61095
+  },
+  "dialogue/ko/story/scene-0016.txt": {
+   "hash": "0c879529cfc4",
+   "bytes": 49688
+  },
+  "dialogue/ko/story/scene-0017.txt": {
+   "hash": "f888487b7885",
+   "bytes": 41555
+  },
+  "dialogue/ko/story/scene-0018.txt": {
+   "hash": "d93803c57889",
+   "bytes": 45038
+  },
+  "dialogue/ko/story/scene-0019.txt": {
+   "hash": "961b26457c56",
+   "bytes": 36684
+  },
+  "dialogue/ko/story/scene-0020.txt": {
+   "hash": "e08de6e07945",
+   "bytes": 60822
+  },
+  "dialogue/ko/story/scene-0021.txt": {
+   "hash": "233ee05306eb",
+   "bytes": 31675
+  },
+  "dialogue/ko/story/scene-0022.txt": {
+   "hash": "cd0fcf49fec6",
+   "bytes": 28352
+  },
+  "dialogue/ko/story/scene-0023.txt": {
+   "hash": "758bc86f92c7",
+   "bytes": 39601
+  },
+  "dialogue/ko/story/scene-0024.txt": {
+   "hash": "ecf5c01aaa80",
+   "bytes": 46923
+  },
+  "dialogue/ko/story/scene-0025.txt": {
+   "hash": "90c1c73b088f",
+   "bytes": 38349
+  },
+  "dialogue/ko/story/scene-0026.txt": {
+   "hash": "c5d77050e031",
+   "bytes": 53282
+  },
+  "dialogue/ko/story/scene-0027.txt": {
+   "hash": "c9b2b3dbf8ef",
+   "bytes": 53971
+  },
+  "dialogue/ko/story/scene-0028.txt": {
+   "hash": "cbb14a6ab5cf",
+   "bytes": 48897
+  },
+  "dialogue/ko/story/scene-0029.txt": {
+   "hash": "6b1b743a0bef",
+   "bytes": 52800
+  },
+  "dialogue/ko/story/scene-0030.txt": {
+   "hash": "1543ee89ba12",
+   "bytes": 135208
+  },
+  "dialogue/ko/story/scene-0031.txt": {
+   "hash": "c3c844b423a9",
+   "bytes": 61551
+  },
+  "dialogue/ko/story/scene-0032.txt": {
+   "hash": "962931c268c6",
+   "bytes": 62784
+  },
+  "dialogue/ko/story/scene-0033.txt": {
+   "hash": "749389d23b10",
+   "bytes": 67321
+  },
+  "dialogue/ko/story/scene-0034.txt": {
+   "hash": "3a47fdd8f4ff",
+   "bytes": 37166
+  },
+  "dialogue/ko/story/scene-0035.txt": {
+   "hash": "299379aceab9",
+   "bytes": 42427
+  },
+  "dialogue/ko/story/scene-0036.txt": {
+   "hash": "31e9086b85b5",
+   "bytes": 54138
+  },
+  "dialogue/ko/story/scene-0037.txt": {
+   "hash": "0ba014566690",
+   "bytes": 52830
+  },
+  "dialogue/ko/story/scene-0038.txt": {
+   "hash": "b282e0bcf1b5",
+   "bytes": 52163
+  },
+  "dialogue/ko/story/scene-0039.txt": {
+   "hash": "adb62645cb4b",
+   "bytes": 60218
+  },
+  "dialogue/ko/story/scene-0040.txt": {
+   "hash": "4a4847c844fc",
+   "bytes": 74214
+  },
+  "dialogue/ko/story/scene-0041.txt": {
+   "hash": "a0998f8f691c",
+   "bytes": 60629
+  },
+  "dialogue/ko/story/scene-0042.txt": {
+   "hash": "1e4b46ffbaad",
+   "bytes": 46111
+  },
+  "dialogue/ko/story/scene-0043.txt": {
+   "hash": "6ff0f0ad741d",
+   "bytes": 103133
+  },
+  "dialogue/ko/story/scene-0044.txt": {
+   "hash": "6bbffbc59a17",
+   "bytes": 78193
+  },
+  "dialogue/ko/story/scene-0045.txt": {
+   "hash": "d967b9cf0887",
+   "bytes": 57712
+  },
+  "dialogue/ko/story/scene-0046.txt": {
+   "hash": "353064a0457c",
+   "bytes": 86453
+  },
+  "dialogue/ko/story/scene-0047.txt": {
+   "hash": "50abd9093ecc",
+   "bytes": 96115
+  },
+  "dialogue/ko/story/scene-0048.txt": {
+   "hash": "7e022e7b692c",
+   "bytes": 79049
+  },
+  "dialogue/ko/story/scene-0049.txt": {
+   "hash": "bd2ddde63c23",
+   "bytes": 86461
+  },
+  "dialogue/ko/story/scene-0050.txt": {
+   "hash": "b6361a2bd024",
+   "bytes": 83505
+  },
+  "dialogue/ko/story/scene-0051.txt": {
+   "hash": "10254d5e2159",
+   "bytes": 76795
+  },
+  "dialogue/ko/story/scene-0052.txt": {
+   "hash": "a44f9976e682",
+   "bytes": 42109
+  },
+  "dialogue/ko/story/scene-0053.txt": {
+   "hash": "db6f5a542228",
+   "bytes": 64535
+  },
+  "dialogue/ko/story/scene-0054.txt": {
+   "hash": "c1e211e60cb3",
+   "bytes": 119116
+  },
+  "dialogue/ko/story/scene-0055.txt": {
+   "hash": "d58f533993db",
+   "bytes": 90050
+  },
+  "dialogue/ko/story/scene-0056.txt": {
+   "hash": "93910b1d6580",
+   "bytes": 120311
+  },
+  "dialogue/ko/story/scene-0057.txt": {
+   "hash": "2c4cb99bf9c6",
+   "bytes": 86769
+  },
+  "dialogue/ko/story/scene-0059.txt": {
+   "hash": "305c09728d29",
+   "bytes": 78051
+  },
+  "dialogue/ko/story/scene-0060.txt": {
+   "hash": "d213f6ca12ae",
+   "bytes": 43622
+  },
+  "dialogue/ko/story/scene-0061.txt": {
+   "hash": "db1c3c2b4de4",
+   "bytes": 81882
+  },
+  "dialogue/ko/story/scene-0062.txt": {
+   "hash": "cc68b3f75848",
+   "bytes": 55839
+  },
+  "dialogue/ko/story/scene-0063.txt": {
+   "hash": "6eaf63a20388",
+   "bytes": 61647
+  },
+  "dialogue/ko/story/scene-0064.txt": {
+   "hash": "3dc8150c15a6",
+   "bytes": 57636
+  },
+  "dialogue/ko/story/scene-0065.txt": {
+   "hash": "8402808f2ee8",
+   "bytes": 34192
+  },
+  "dialogue/ko/story/scene-0066.txt": {
+   "hash": "90c455ff1c77",
+   "bytes": 68088
+  },
+  "dialogue/ko/story/scene-0067.txt": {
+   "hash": "fe9c13f7812c",
+   "bytes": 39251
+  },
+  "dialogue/ko/story/scene-0068.txt": {
+   "hash": "0e1c9ea93b6d",
+   "bytes": 26701
+  },
+  "dialogue/ko/story/scene-0069.txt": {
+   "hash": "a76afa70e747",
+   "bytes": 82429
+  },
+  "dialogue/ko/story/scene-0070.txt": {
+   "hash": "025baa84c96a",
+   "bytes": 60126
+  },
+  "dialogue/ko/story/scene-0071.txt": {
+   "hash": "496412010e68",
+   "bytes": 52118
+  },
+  "dialogue/ko/story/scene-0072.txt": {
+   "hash": "54aa3ce578da",
+   "bytes": 37043
+  },
+  "dialogue/ko/story/scene-0073.txt": {
+   "hash": "1f5368e1f0da",
+   "bytes": 28188
+  },
+  "dialogue/ko/story/scene-0074.txt": {
+   "hash": "cdf8d28da772",
+   "bytes": 68169
+  },
+  "dialogue/ko/story/scene-0075.txt": {
+   "hash": "ce2b51639d50",
+   "bytes": 48081
+  },
+  "dialogue/ko/story/scene-0076.txt": {
+   "hash": "d053e8523e8d",
+   "bytes": 66858
+  },
+  "dialogue/ko/story/scene-0077.txt": {
+   "hash": "6b60789cd529",
+   "bytes": 102211
+  },
+  "dialogue/ko/story/scene-0078.txt": {
+   "hash": "5ca89113e80e",
+   "bytes": 78556
+  },
+  "dialogue/ko/story/scene-0079.txt": {
+   "hash": "73a8f4eaa26f",
+   "bytes": 26472
+  },
+  "dialogue/ko/story/scene-0080.txt": {
+   "hash": "7fa5bab100a9",
+   "bytes": 30099
+  },
+  "dialogue/ko/story/scene-0081.txt": {
+   "hash": "5853e81343ad",
+   "bytes": 77988
+  },
+  "dialogue/ko/story/scene-0082.txt": {
+   "hash": "f8c1c8e687f4",
+   "bytes": 35986
+  },
+  "dialogue/ko/story/scene-0083.txt": {
+   "hash": "48c85726aa9e",
+   "bytes": 30959
+  },
+  "dialogue/ko/story/scene-0084.txt": {
+   "hash": "e5543aa57298",
+   "bytes": 98923
+  },
+  "dialogue/ko/story/scene-0085.txt": {
+   "hash": "76c80114b02a",
+   "bytes": 51689
+  },
+  "dialogue/ko/story/scene-0086.txt": {
+   "hash": "6702f1b77a22",
+   "bytes": 37529
+  },
+  "dialogue/ko/story/scene-0087.txt": {
+   "hash": "7afd90f31865",
+   "bytes": 27468
+  },
+  "dialogue/ko/story/scene-0088.txt": {
+   "hash": "49b0de44ae95",
+   "bytes": 19406
+  },
+  "dialogue/ko/story/scene-0089.txt": {
+   "hash": "804518c3ac9d",
+   "bytes": 95245
+  },
+  "dialogue/ko/story/scene-0090.txt": {
+   "hash": "d99c47a649ba",
+   "bytes": 46820
+  },
+  "dialogue/ko/story/scene-0091.txt": {
+   "hash": "c4f56fef0589",
+   "bytes": 122945
+  },
+  "dialogue/ko/story/scene-0092.txt": {
+   "hash": "74af31e0d786",
+   "bytes": 99599
+  },
+  "dialogue/ko/story/scene-0093.txt": {
+   "hash": "286f19c757a4",
+   "bytes": 60453
+  },
+  "dialogue/ko/story/scene-0094.txt": {
+   "hash": "4ab10ead434a",
+   "bytes": 53311
+  },
+  "dialogue/ko/story/scene-0095.txt": {
+   "hash": "2f8e5c2c4998",
+   "bytes": 34898
+  },
+  "dialogue/ko/story/scene-0096.txt": {
+   "hash": "c53e11ae0baa",
+   "bytes": 34229
+  },
+  "dialogue/ko/story/scene-0097.txt": {
+   "hash": "12e4904bc7f0",
+   "bytes": 66387
+  },
+  "dialogue/ko/story/scene-0098.txt": {
+   "hash": "02406c074f40",
+   "bytes": 83928
+  },
+  "dialogue/ko/story/scene-0099.txt": {
+   "hash": "6d98cc62672b",
+   "bytes": 57551
+  },
+  "dialogue/ko/story/scene-0100.txt": {
+   "hash": "c9b26f7fec96",
+   "bytes": 66091
+  },
+  "dialogue/ko/story/scene-0101.txt": {
+   "hash": "7ca6075bf5c3",
+   "bytes": 79371
+  },
+  "dialogue/ko/story/scene-0102.txt": {
+   "hash": "57c662acae72",
+   "bytes": 47014
+  },
+  "dialogue/ko/story/scene-0103.txt": {
+   "hash": "e66a58d9c107",
+   "bytes": 107773
+  },
+  "dialogue/ko/story/scene-0104.txt": {
+   "hash": "f13624ccf11e",
+   "bytes": 70452
+  },
+  "dialogue/ko/story/scene-0105.txt": {
+   "hash": "8a8021b0b3be",
+   "bytes": 108312
+  },
+  "dialogue/ko/story/scene-0106.txt": {
+   "hash": "2eade4399dd5",
+   "bytes": 76392
+  },
+  "dialogue/ko/story/scene-0107.txt": {
+   "hash": "e4e75a2b28dd",
+   "bytes": 88515
+  },
+  "dialogue/ko/story/scene-0108.txt": {
+   "hash": "3628205821bf",
+   "bytes": 89981
+  },
+  "dialogue/ko/story/scene-0109.txt": {
+   "hash": "33d958a5999d",
+   "bytes": 2568
+  },
+  "dialogue/ko/story/scene-0111.txt": {
+   "hash": "9eeb8a14e8fe",
+   "bytes": 5250
+  },
+  "dialogue/ko/story/scene-0113.txt": {
+   "hash": "8b54a61710fa",
+   "bytes": 4624
+  },
+  "dialogue/ko/story/scene-0115.txt": {
+   "hash": "6bd496c5bb3f",
+   "bytes": 4407
+  },
+  "dialogue/ko/story/scene-0117.txt": {
+   "hash": "2a80c54dfcae",
+   "bytes": 4914
+  },
+  "dialogue/ko/story/scene-0119.txt": {
+   "hash": "acd0221911ff",
+   "bytes": 5036
+  },
+  "dialogue/ko/story/scene-0121.txt": {
+   "hash": "821f2c839e2c",
+   "bytes": 6314
+  },
+  "dialogue/ko/story/scene-0123.txt": {
+   "hash": "7c133429d3f1",
+   "bytes": 11603
+  },
+  "dialogue/ko/story/scene-0124.txt": {
+   "hash": "1570dd59f8b6",
+   "bytes": 25219
+  },
+  "dialogue/ko/story/scene-0128.txt": {
+   "hash": "22b269284f08",
+   "bytes": 34841
+  },
+  "dialogue/ko/story/scene-0129.txt": {
+   "hash": "f2916f733b11",
+   "bytes": 59277
+  },
+  "dialogue/ko/story/scene-0130.txt": {
+   "hash": "ff3cfdcf081e",
+   "bytes": 17614
+  },
+  "dialogue/ko/story/scene-0131.txt": {
+   "hash": "e74157bcbd0f",
+   "bytes": 25051
+  },
+  "dialogue/ko/story/scene-0132.txt": {
+   "hash": "076e5db6d9a6",
+   "bytes": 16337
+  },
+  "dialogue/ko/story/scene-0133.txt": {
+   "hash": "7f8bb0d59805",
+   "bytes": 17331
+  },
+  "dialogue/ko/story/scene-0134.txt": {
+   "hash": "42d093393da0",
+   "bytes": 15577
+  },
+  "dialogue/ko/story/scene-0135.txt": {
+   "hash": "b3f2c3847e4e",
+   "bytes": 23565
+  },
+  "dialogue/ko/story/scene-0136.txt": {
+   "hash": "aefa95d669d4",
+   "bytes": 34151
+  },
+  "dialogue/ko/story/scene-0137.txt": {
+   "hash": "7acd3de95c8d",
+   "bytes": 106494
+  },
+  "dialogue/ko/story/scene-0138.txt": {
+   "hash": "bac5b6b5275b",
+   "bytes": 70069
+  },
+  "dialogue/ko/story/scene-0139.txt": {
+   "hash": "53cb280c2352",
+   "bytes": 94898
+  },
+  "dialogue/ko/story/scene-0140.txt": {
+   "hash": "5292c68f3d52",
+   "bytes": 83164
+  },
+  "dialogue/ko/story/scene-0141.txt": {
+   "hash": "ef1cec3f434b",
+   "bytes": 32175
+  },
+  "dialogue/zh-Hans/battle/other.txt": {
+   "hash": "c3e64dcaa051",
+   "bytes": 5820
+  },
+  "dialogue/zh-Hans/battle/speaker-003.txt": {
+   "hash": "8243f44929fb",
+   "bytes": 8903
+  },
+  "dialogue/zh-Hans/battle/speaker-004.txt": {
+   "hash": "f6906246f60c",
+   "bytes": 36172
+  },
+  "dialogue/zh-Hans/battle/speaker-007.txt": {
+   "hash": "dc379aca705d",
+   "bytes": 9366
+  },
+  "dialogue/zh-Hans/battle/speaker-008.txt": {
+   "hash": "6982348dcb45",
+   "bytes": 6207
+  },
+  "dialogue/zh-Hans/battle/speaker-009.txt": {
+   "hash": "561e138003a5",
+   "bytes": 9993
+  },
+  "dialogue/zh-Hans/battle/speaker-010.txt": {
+   "hash": "c17526ed31cb",
+   "bytes": 5986
+  },
+  "dialogue/zh-Hans/battle/speaker-011.txt": {
+   "hash": "816ac0b59e2f",
+   "bytes": 11997
+  },
+  "dialogue/zh-Hans/battle/speaker-012.txt": {
+   "hash": "2c8c2a0d7530",
+   "bytes": 12038
+  },
+  "dialogue/zh-Hans/battle/speaker-013.txt": {
+   "hash": "ab1ece22286c",
+   "bytes": 11702
+  },
+  "dialogue/zh-Hans/battle/speaker-014.txt": {
+   "hash": "bdfddc46750e",
+   "bytes": 5294
+  },
+  "dialogue/zh-Hans/battle/speaker-015.txt": {
+   "hash": "3b308596c1a5",
+   "bytes": 4008
+  },
+  "dialogue/zh-Hans/battle/speaker-016.txt": {
+   "hash": "5b7407c0b2a5",
+   "bytes": 3295
+  },
+  "dialogue/zh-Hans/battle/speaker-017.txt": {
+   "hash": "d967822d232a",
+   "bytes": 4870
+  },
+  "dialogue/zh-Hans/battle/speaker-018.txt": {
+   "hash": "14bd205815b3",
+   "bytes": 13176
+  },
+  "dialogue/zh-Hans/battle/speaker-024.txt": {
+   "hash": "8738b342cd8a",
+   "bytes": 1294
+  },
+  "dialogue/zh-Hans/battle/speaker-025.txt": {
+   "hash": "297e0ece09fa",
+   "bytes": 12383
+  },
+  "dialogue/zh-Hans/battle/speaker-026.txt": {
+   "hash": "13348e1ba546",
+   "bytes": 11778
+  },
+  "dialogue/zh-Hans/battle/speaker-027.txt": {
+   "hash": "ffc1f5d404c9",
+   "bytes": 26275
+  },
+  "dialogue/zh-Hans/battle/speaker-028.txt": {
+   "hash": "8de7d1ea9995",
+   "bytes": 31895
+  },
+  "dialogue/zh-Hans/battle/speaker-029.txt": {
+   "hash": "c4972f51165b",
+   "bytes": 11042
+  },
+  "dialogue/zh-Hans/battle/speaker-030.txt": {
+   "hash": "050dfe6ca14c",
+   "bytes": 11981
+  },
+  "dialogue/zh-Hans/battle/speaker-031.txt": {
+   "hash": "729c2f6ce258",
+   "bytes": 22237
+  },
+  "dialogue/zh-Hans/battle/speaker-032.txt": {
+   "hash": "2e340aa152d0",
+   "bytes": 13394
+  },
+  "dialogue/zh-Hans/battle/speaker-033.txt": {
+   "hash": "1b3eb4dd2a20",
+   "bytes": 5853
+  },
+  "dialogue/zh-Hans/battle/speaker-034.txt": {
+   "hash": "973e83dbcbab",
+   "bytes": 6590
+  },
+  "dialogue/zh-Hans/battle/speaker-035.txt": {
+   "hash": "a17887c0bc85",
+   "bytes": 4950
+  },
+  "dialogue/zh-Hans/battle/speaker-036.txt": {
+   "hash": "35c3e1ee1385",
+   "bytes": 9995
+  },
+  "dialogue/zh-Hans/battle/speaker-037.txt": {
+   "hash": "0e9d89d665b4",
+   "bytes": 3574
+  },
+  "dialogue/zh-Hans/battle/speaker-038.txt": {
+   "hash": "0df0c39302f1",
+   "bytes": 11391
+  },
+  "dialogue/zh-Hans/battle/speaker-039.txt": {
+   "hash": "9b40d5799e60",
+   "bytes": 7970
+  },
+  "dialogue/zh-Hans/battle/speaker-040.txt": {
+   "hash": "103b0f08a156",
+   "bytes": 5252
+  },
+  "dialogue/zh-Hans/battle/speaker-041.txt": {
+   "hash": "7d27acf2f4f7",
+   "bytes": 10733
+  },
+  "dialogue/zh-Hans/battle/speaker-042.txt": {
+   "hash": "dbffd56360cf",
+   "bytes": 10272
+  },
+  "dialogue/zh-Hans/battle/speaker-043.txt": {
+   "hash": "b3623de9be60",
+   "bytes": 9997
+  },
+  "dialogue/zh-Hans/battle/speaker-045.txt": {
+   "hash": "f94f68a41f8c",
+   "bytes": 5918
+  },
+  "dialogue/zh-Hans/battle/speaker-046.txt": {
+   "hash": "a1403de03215",
+   "bytes": 11536
+  },
+  "dialogue/zh-Hans/battle/speaker-049.txt": {
+   "hash": "8c84d937a7dd",
+   "bytes": 5654
+  },
+  "dialogue/zh-Hans/battle/speaker-050.txt": {
+   "hash": "271f2590da76",
+   "bytes": 8025
+  },
+  "dialogue/zh-Hans/battle/speaker-051.txt": {
+   "hash": "c090091abc75",
+   "bytes": 4640
+  },
+  "dialogue/zh-Hans/battle/speaker-052.txt": {
+   "hash": "903ad06f416c",
+   "bytes": 10748
+  },
+  "dialogue/zh-Hans/battle/speaker-053.txt": {
+   "hash": "b75c52ca6556",
+   "bytes": 5958
+  },
+  "dialogue/zh-Hans/battle/speaker-054.txt": {
+   "hash": "bf3ad2e875ca",
+   "bytes": 5329
+  },
+  "dialogue/zh-Hans/battle/speaker-055.txt": {
+   "hash": "78d17f7aedd7",
+   "bytes": 10439
+  },
+  "dialogue/zh-Hans/battle/speaker-056.txt": {
+   "hash": "d9375351fd27",
+   "bytes": 5829
+  },
+  "dialogue/zh-Hans/battle/speaker-057.txt": {
+   "hash": "ff5ff70dea9d",
+   "bytes": 6802
+  },
+  "dialogue/zh-Hans/battle/speaker-058.txt": {
+   "hash": "9f1c559e18c4",
+   "bytes": 8491
+  },
+  "dialogue/zh-Hans/battle/speaker-059.txt": {
+   "hash": "344bef8c21db",
+   "bytes": 5500
+  },
+  "dialogue/zh-Hans/battle/speaker-060.txt": {
+   "hash": "a576add4337d",
+   "bytes": 4645
+  },
+  "dialogue/zh-Hans/battle/speaker-061.txt": {
+   "hash": "f29bde774d51",
+   "bytes": 5440
+  },
+  "dialogue/zh-Hans/battle/speaker-062.txt": {
+   "hash": "fcf7018ee0e0",
+   "bytes": 4909
+  },
+  "dialogue/zh-Hans/battle/speaker-063.txt": {
+   "hash": "7e1ec541ef0a",
+   "bytes": 4891
+  },
+  "dialogue/zh-Hans/battle/speaker-064.txt": {
+   "hash": "46462185af14",
+   "bytes": 5084
+  },
+  "dialogue/zh-Hans/battle/speaker-065.txt": {
+   "hash": "c6f5d69f4918",
+   "bytes": 7630
+  },
+  "dialogue/zh-Hans/battle/speaker-066.txt": {
+   "hash": "dc477432d621",
+   "bytes": 8350
+  },
+  "dialogue/zh-Hans/battle/speaker-067.txt": {
+   "hash": "3fb2f6dd394a",
+   "bytes": 6251
+  },
+  "dialogue/zh-Hans/battle/speaker-068.txt": {
+   "hash": "35544d82ad11",
+   "bytes": 4472
+  },
+  "dialogue/zh-Hans/battle/speaker-069.txt": {
+   "hash": "d48303ab3e2b",
+   "bytes": 7202
+  },
+  "dialogue/zh-Hans/battle/speaker-070.txt": {
+   "hash": "8575124f8290",
+   "bytes": 9004
+  },
+  "dialogue/zh-Hans/battle/speaker-072.txt": {
+   "hash": "3c691581cc5b",
+   "bytes": 5487
+  },
+  "dialogue/zh-Hans/battle/speaker-073.txt": {
+   "hash": "bf0ecdc2850d",
+   "bytes": 8524
+  },
+  "dialogue/zh-Hans/battle/speaker-074.txt": {
+   "hash": "0d2fd3ce8a06",
+   "bytes": 7943
+  },
+  "dialogue/zh-Hans/battle/speaker-075.txt": {
+   "hash": "66b639452df6",
+   "bytes": 5986
+  },
+  "dialogue/zh-Hans/battle/speaker-077.txt": {
+   "hash": "06eed1589325",
+   "bytes": 4980
+  },
+  "dialogue/zh-Hans/battle/speaker-078.txt": {
+   "hash": "7dc6912a2a19",
+   "bytes": 4909
+  },
+  "dialogue/zh-Hans/battle/speaker-079.txt": {
+   "hash": "f4d442f4d0aa",
+   "bytes": 9178
+  },
+  "dialogue/zh-Hans/battle/speaker-080.txt": {
+   "hash": "787a562abd8a",
+   "bytes": 4601
+  },
+  "dialogue/zh-Hans/battle/speaker-081.txt": {
+   "hash": "65b1c999cc9f",
+   "bytes": 5890
+  },
+  "dialogue/zh-Hans/battle/speaker-082.txt": {
+   "hash": "aa6a8741d321",
+   "bytes": 5780
+  },
+  "dialogue/zh-Hans/battle/speaker-086.txt": {
+   "hash": "20ad1e659933",
+   "bytes": 5190
+  },
+  "dialogue/zh-Hans/battle/speaker-087.txt": {
+   "hash": "a630f3644490",
+   "bytes": 3591
+  },
+  "dialogue/zh-Hans/battle/speaker-089.txt": {
+   "hash": "3404c37e0563",
+   "bytes": 10758
+  },
+  "dialogue/zh-Hans/battle/speaker-091.txt": {
+   "hash": "348eacd2a07b",
+   "bytes": 12204
+  },
+  "dialogue/zh-Hans/battle/speaker-092.txt": {
+   "hash": "7ba4b8f203a4",
+   "bytes": 14601
+  },
+  "dialogue/zh-Hans/battle/speaker-093.txt": {
+   "hash": "fd17a62014db",
+   "bytes": 7816
+  },
+  "dialogue/zh-Hans/battle/speaker-095.txt": {
+   "hash": "54b84258648d",
+   "bytes": 14573
+  },
+  "dialogue/zh-Hans/battle/speaker-096.txt": {
+   "hash": "e683f8b7087b",
+   "bytes": 8597
+  },
+  "dialogue/zh-Hans/battle/speaker-097.txt": {
+   "hash": "717009aacc42",
+   "bytes": 6958
+  },
+  "dialogue/zh-Hans/battle/speaker-098.txt": {
+   "hash": "d1473a4919dd",
+   "bytes": 6391
+  },
+  "dialogue/zh-Hans/battle/speaker-099.txt": {
+   "hash": "7819245d3a97",
+   "bytes": 3772
+  },
+  "dialogue/zh-Hans/battle/speaker-100.txt": {
+   "hash": "67063ba57340",
+   "bytes": 6443
+  },
+  "dialogue/zh-Hans/battle/speaker-101.txt": {
+   "hash": "06521ca88e26",
+   "bytes": 12998
+  },
+  "dialogue/zh-Hans/battle/speaker-103.txt": {
+   "hash": "03ca1f593a0d",
+   "bytes": 5645
+  },
+  "dialogue/zh-Hans/battle/speaker-104.txt": {
+   "hash": "151d0659ea6e",
+   "bytes": 1258
+  },
+  "dialogue/zh-Hans/battle/speaker-105.txt": {
+   "hash": "3536de4a671e",
+   "bytes": 3375
+  },
+  "dialogue/zh-Hans/battle/speaker-106.txt": {
+   "hash": "1d354f0a2ceb",
+   "bytes": 3150
+  },
+  "dialogue/zh-Hans/battle/speaker-107.txt": {
+   "hash": "1565ec344bae",
+   "bytes": 30794
+  },
+  "dialogue/zh-Hans/battle/speaker-108.txt": {
+   "hash": "f907e4c347e5",
+   "bytes": 33411
+  },
+  "dialogue/zh-Hans/battle/speaker-109.txt": {
+   "hash": "a5d47033c10c",
+   "bytes": 14215
+  },
+  "dialogue/zh-Hans/battle/speaker-110.txt": {
+   "hash": "77809b3118a9",
+   "bytes": 12606
+  },
+  "dialogue/zh-Hans/battle/speaker-111.txt": {
+   "hash": "1854499dad58",
+   "bytes": 14001
+  },
+  "dialogue/zh-Hans/battle/speaker-112.txt": {
+   "hash": "f2c4bab4da2d",
+   "bytes": 59061
+  },
+  "dialogue/zh-Hans/battle/speaker-113.txt": {
+   "hash": "5f98da0bc5e8",
+   "bytes": 24163
+  },
+  "dialogue/zh-Hans/battle/speaker-114.txt": {
+   "hash": "c6b4f70ea1ce",
+   "bytes": 17519
+  },
+  "dialogue/zh-Hans/battle/speaker-115.txt": {
+   "hash": "d6c5cf074ecc",
+   "bytes": 12243
+  },
+  "dialogue/zh-Hans/battle/speaker-116.txt": {
+   "hash": "26f73a29ab3d",
+   "bytes": 13477
+  },
+  "dialogue/zh-Hans/battle/speaker-117.txt": {
+   "hash": "611ce5a69a69",
+   "bytes": 10638
+  },
+  "dialogue/zh-Hans/battle/speaker-118.txt": {
+   "hash": "b9bef16e18e3",
+   "bytes": 6485
+  },
+  "dialogue/zh-Hans/battle/speaker-119.txt": {
+   "hash": "735977d33689",
+   "bytes": 9227
+  },
+  "dialogue/zh-Hans/battle/speaker-120.txt": {
+   "hash": "a5fa29b472e5",
+   "bytes": 9137
+  },
+  "dialogue/zh-Hans/battle/speaker-121.txt": {
+   "hash": "6464e291d9e7",
+   "bytes": 9077
+  },
+  "dialogue/zh-Hans/battle/speaker-123.txt": {
+   "hash": "73c13fb49386",
+   "bytes": 5480
+  },
+  "dialogue/zh-Hans/battle/speaker-124.txt": {
+   "hash": "53c15ff87d9f",
+   "bytes": 26368
+  },
+  "dialogue/zh-Hans/battle/speaker-125.txt": {
+   "hash": "6cd7136d29bf",
+   "bytes": 4991
+  },
+  "dialogue/zh-Hans/battle/speaker-126.txt": {
+   "hash": "76c5cb08f588",
+   "bytes": 7991
+  },
+  "dialogue/zh-Hans/battle/speaker-127.txt": {
+   "hash": "b44187a1c070",
+   "bytes": 3470
+  },
+  "dialogue/zh-Hans/battle/speaker-128.txt": {
+   "hash": "b4643cea1e53",
+   "bytes": 4733
+  },
+  "dialogue/zh-Hans/battle/speaker-129.txt": {
+   "hash": "5f14afb64614",
+   "bytes": 11402
+  },
+  "dialogue/zh-Hans/battle/speaker-130.txt": {
+   "hash": "09b36f673780",
+   "bytes": 5109
+  },
+  "dialogue/zh-Hans/battle/speaker-131.txt": {
+   "hash": "a4ad94782f92",
+   "bytes": 1204
+  },
+  "dialogue/zh-Hans/battle/speaker-132.txt": {
+   "hash": "03e342c0f9a5",
+   "bytes": 1204
+  },
+  "dialogue/zh-Hans/battle/speaker-133.txt": {
+   "hash": "8af07926d68a",
+   "bytes": 10299
+  },
+  "dialogue/zh-Hans/battle/speaker-134.txt": {
+   "hash": "d803ddeb4e16",
+   "bytes": 1204
+  },
+  "dialogue/zh-Hans/battle/speaker-136.txt": {
+   "hash": "54f8a2856330",
+   "bytes": 1177
+  },
+  "dialogue/zh-Hans/battle/speaker-137.txt": {
+   "hash": "b5e97fbc173b",
+   "bytes": 11687
+  },
+  "dialogue/zh-Hans/battle/speaker-138.txt": {
+   "hash": "ae33dfbbe2c2",
+   "bytes": 6950
+  },
+  "dialogue/zh-Hans/battle/speaker-139.txt": {
+   "hash": "799adfe8d4b0",
+   "bytes": 1177
+  },
+  "dialogue/zh-Hans/battle/speaker-140.txt": {
+   "hash": "bb672ce5acb1",
+   "bytes": 4517
+  },
+  "dialogue/zh-Hans/battle/speaker-141.txt": {
+   "hash": "8844bd7bb5e4",
+   "bytes": 8869
+  },
+  "dialogue/zh-Hans/battle/speaker-142.txt": {
+   "hash": "bc8971df863c",
+   "bytes": 5427
+  },
+  "dialogue/zh-Hans/battle/speaker-143.txt": {
+   "hash": "7bfb03be0402",
+   "bytes": 3401
+  },
+  "dialogue/zh-Hans/battle/speaker-144.txt": {
+   "hash": "407d6a56d12b",
+   "bytes": 3993
+  },
+  "dialogue/zh-Hans/battle/speaker-145.txt": {
+   "hash": "777d2e312a4f",
+   "bytes": 9995
+  },
+  "dialogue/zh-Hans/battle/speaker-146.txt": {
+   "hash": "2de0eb85189c",
+   "bytes": 4089
+  },
+  "dialogue/zh-Hans/battle/speaker-147.txt": {
+   "hash": "7967f8846ae7",
+   "bytes": 3862
+  },
+  "dialogue/zh-Hans/battle/speaker-148.txt": {
+   "hash": "f4604a08db0f",
+   "bytes": 4335
+  },
+  "dialogue/zh-Hans/battle/speaker-149.txt": {
+   "hash": "9b71431cdec4",
+   "bytes": 4587
+  },
+  "dialogue/zh-Hans/battle/speaker-150.txt": {
+   "hash": "06afa4ea6b4a",
+   "bytes": 4647
+  },
+  "dialogue/zh-Hans/battle/speaker-151.txt": {
+   "hash": "3bd37c9e43d6",
+   "bytes": 4430
+  },
+  "dialogue/zh-Hans/battle/speaker-152.txt": {
+   "hash": "45a51dfaddeb",
+   "bytes": 14181
+  },
+  "dialogue/zh-Hans/battle/speaker-153.txt": {
+   "hash": "f0b9467170f9",
+   "bytes": 3717
+  },
+  "dialogue/zh-Hans/battle/speaker-154.txt": {
+   "hash": "27c28f20a3f1",
+   "bytes": 5734
+  },
+  "dialogue/zh-Hans/battle/speaker-156.txt": {
+   "hash": "b60c1bfd858d",
+   "bytes": 8259
+  },
+  "dialogue/zh-Hans/battle/speaker-157.txt": {
+   "hash": "121cc3fa826c",
+   "bytes": 3850
+  },
+  "dialogue/zh-Hans/battle/speaker-158.txt": {
+   "hash": "ae94ca9debec",
+   "bytes": 5371
+  },
+  "dialogue/zh-Hans/battle/speaker-159.txt": {
+   "hash": "855ec5ddd5d4",
+   "bytes": 3986
+  },
+  "dialogue/zh-Hans/battle/speaker-161.txt": {
+   "hash": "5dd9d03c1ea0",
+   "bytes": 5254
+  },
+  "dialogue/zh-Hans/battle/speaker-165.txt": {
+   "hash": "2e81d6f89d3d",
+   "bytes": 11006
+  },
+  "dialogue/zh-Hans/battle/speaker-166.txt": {
+   "hash": "b08fc29c43ca",
+   "bytes": 4906
+  },
+  "dialogue/zh-Hans/battle/speaker-168.txt": {
+   "hash": "e2ac495957e7",
+   "bytes": 7675
+  },
+  "dialogue/zh-Hans/battle/speaker-169.txt": {
+   "hash": "7e13d0c3aa3d",
+   "bytes": 4053
+  },
+  "dialogue/zh-Hans/battle/speaker-170.txt": {
+   "hash": "5bede0c781bd",
+   "bytes": 8828
+  },
+  "dialogue/zh-Hans/battle/speaker-171.txt": {
+   "hash": "890a43c8e00f",
+   "bytes": 25997
+  },
+  "dialogue/zh-Hans/battle/speaker-173.txt": {
+   "hash": "453338bf7b3b",
+   "bytes": 5630
+  },
+  "dialogue/zh-Hans/battle/speaker-174.txt": {
+   "hash": "f172b9bac75e",
+   "bytes": 6173
+  },
+  "dialogue/zh-Hans/battle/speaker-175.txt": {
+   "hash": "7462bc36b4aa",
+   "bytes": 5465
+  },
+  "dialogue/zh-Hans/battle/speaker-176.txt": {
+   "hash": "06b1c280d302",
+   "bytes": 6810
+  },
+  "dialogue/zh-Hans/battle/speaker-177.txt": {
+   "hash": "3286ae91106c",
+   "bytes": 5822
+  },
+  "dialogue/zh-Hans/battle/speaker-178.txt": {
+   "hash": "215111504b78",
+   "bytes": 1204
+  },
+  "dialogue/zh-Hans/battle/speaker-179.txt": {
+   "hash": "ba685a112ebe",
+   "bytes": 13261
+  },
+  "dialogue/zh-Hans/battle/speaker-180.txt": {
+   "hash": "25ac57a02e5c",
+   "bytes": 14007
+  },
+  "dialogue/zh-Hans/battle/speaker-181.txt": {
+   "hash": "bf01cf398bab",
+   "bytes": 22103
+  },
+  "dialogue/zh-Hans/battle/speaker-182.txt": {
+   "hash": "718daacff87c",
+   "bytes": 1267
+  },
+  "dialogue/zh-Hans/battle/speaker-183.txt": {
+   "hash": "f0a7c411950a",
+   "bytes": 1213
+  },
+  "dialogue/zh-Hans/battle/speaker-184.txt": {
+   "hash": "fa0139bce17b",
+   "bytes": 15985
+  },
+  "dialogue/zh-Hans/battle/speaker-185.txt": {
+   "hash": "f5d4ce723e59",
+   "bytes": 15072
+  },
+  "dialogue/zh-Hans/battle/speaker-186.txt": {
+   "hash": "33b8b5c82452",
+   "bytes": 15047
+  },
+  "dialogue/zh-Hans/battle/speaker-187.txt": {
+   "hash": "0fc34b58d33b",
+   "bytes": 5961
+  },
+  "dialogue/zh-Hans/battle/speaker-188.txt": {
+   "hash": "1024f0e90087",
+   "bytes": 7035
+  },
+  "dialogue/zh-Hans/battle/speaker-189.txt": {
+   "hash": "2f1c907b4389",
+   "bytes": 4722
+  },
+  "dialogue/zh-Hans/battle/speaker-190.txt": {
+   "hash": "da54ccd1ec3e",
+   "bytes": 5933
+  },
+  "dialogue/zh-Hans/battle/speaker-191.txt": {
+   "hash": "eaa36f0e9a65",
+   "bytes": 5654
+  },
+  "dialogue/zh-Hans/battle/speaker-192.txt": {
+   "hash": "6d696d3ad35e",
+   "bytes": 5962
+  },
+  "dialogue/zh-Hans/battle/speaker-193.txt": {
+   "hash": "ba6d6ba39fe2",
+   "bytes": 5781
+  },
+  "dialogue/zh-Hans/battle/speaker-194.txt": {
+   "hash": "2bf63bad368f",
+   "bytes": 7299
+  },
+  "dialogue/zh-Hans/battle/speaker-195.txt": {
+   "hash": "44ee55baeff5",
+   "bytes": 41752
+  },
+  "dialogue/zh-Hans/battle/speaker-196.txt": {
+   "hash": "3924eeb2b7a4",
+   "bytes": 42961
+  },
+  "dialogue/zh-Hans/battle/speaker-197.txt": {
+   "hash": "f00d26c4aa5c",
+   "bytes": 27747
+  },
+  "dialogue/zh-Hans/battle/speaker-199.txt": {
+   "hash": "21a6a48a3dcc",
+   "bytes": 11582
+  },
+  "dialogue/zh-Hans/battle/speaker-201.txt": {
+   "hash": "211aabbc60f6",
+   "bytes": 13305
+  },
+  "dialogue/zh-Hans/battle/speaker-204.txt": {
+   "hash": "3b4e71254ddc",
+   "bytes": 6435
+  },
+  "dialogue/zh-Hans/battle/speaker-205.txt": {
+   "hash": "5b2d7aa5f8d9",
+   "bytes": 6101
+  },
+  "dialogue/zh-Hans/battle/speaker-206.txt": {
+   "hash": "04b30ce64099",
+   "bytes": 4614
+  },
+  "dialogue/zh-Hans/battle/speaker-207.txt": {
+   "hash": "d3582acd319d",
+   "bytes": 4273
+  },
+  "dialogue/zh-Hans/battle/speaker-208.txt": {
+   "hash": "53d12c14ae0b",
+   "bytes": 3725
+  },
+  "dialogue/zh-Hans/battle/speaker-209.txt": {
+   "hash": "f52e08ddbea7",
+   "bytes": 4386
+  },
+  "dialogue/zh-Hans/battle/speaker-210.txt": {
+   "hash": "8a744f0528a9",
+   "bytes": 3087
+  },
+  "dialogue/zh-Hans/battle/speaker-213.txt": {
+   "hash": "4f93cfbfdf6e",
+   "bytes": 4274
+  },
+  "dialogue/zh-Hans/battle/speaker-214.txt": {
+   "hash": "4586a905fb96",
+   "bytes": 7057
+  },
+  "dialogue/zh-Hans/battle/speaker-215.txt": {
+   "hash": "5493d8e02a47",
+   "bytes": 4044
+  },
+  "dialogue/zh-Hans/battle/speaker-216.txt": {
+   "hash": "a3551623c83a",
+   "bytes": 4320
+  },
+  "dialogue/zh-Hans/battle/speaker-217.txt": {
+   "hash": "5dde0ca9d72c",
+   "bytes": 5635
+  },
+  "dialogue/zh-Hans/battle/speaker-218.txt": {
+   "hash": "7a72230c0d94",
+   "bytes": 6257
+  },
+  "dialogue/zh-Hans/battle/speaker-220.txt": {
+   "hash": "140c11326015",
+   "bytes": 4169
+  },
+  "dialogue/zh-Hans/battle/speaker-221.txt": {
+   "hash": "d66ed4c177d5",
+   "bytes": 7111
+  },
+  "dialogue/zh-Hans/battle/speaker-222.txt": {
+   "hash": "3fbc82942951",
+   "bytes": 6097
+  },
+  "dialogue/zh-Hans/battle/speaker-223.txt": {
+   "hash": "e86762561f3e",
+   "bytes": 5493
+  },
+  "dialogue/zh-Hans/battle/speaker-224.txt": {
+   "hash": "4ebb15d45eee",
+   "bytes": 3953
+  },
+  "dialogue/zh-Hans/battle/speaker-225.txt": {
+   "hash": "f66509ff1858",
+   "bytes": 4412
+  },
+  "dialogue/zh-Hans/battle/speaker-226.txt": {
+   "hash": "ef66ac3d7913",
+   "bytes": 4514
+  },
+  "dialogue/zh-Hans/battle/speaker-227.txt": {
+   "hash": "b5bbc69be5f3",
+   "bytes": 4850
+  },
+  "dialogue/zh-Hans/battle/speaker-228.txt": {
+   "hash": "a079e8bcfd77",
+   "bytes": 5228
+  },
+  "dialogue/zh-Hans/battle/speaker-230.txt": {
+   "hash": "970b409854eb",
+   "bytes": 5770
+  },
+  "dialogue/zh-Hans/battle/speaker-232.txt": {
+   "hash": "f1604934b3f4",
+   "bytes": 8039
+  },
+  "dialogue/zh-Hans/battle/speaker-233.txt": {
+   "hash": "163708196ad1",
+   "bytes": 6402
+  },
+  "dialogue/zh-Hans/battle/speaker-234.txt": {
+   "hash": "9bac0e9c513e",
+   "bytes": 7702
+  },
+  "dialogue/zh-Hans/battle/speaker-235.txt": {
+   "hash": "3bad1ff6a079",
+   "bytes": 6968
+  },
+  "dialogue/zh-Hans/battle/speaker-236.txt": {
+   "hash": "3eed61efeddd",
+   "bytes": 4598
+  },
+  "dialogue/zh-Hans/battle/speaker-237.txt": {
+   "hash": "2d4bd66fc5d3",
+   "bytes": 4658
+  },
+  "dialogue/zh-Hans/battle/speaker-238.txt": {
+   "hash": "ce9b0ee1b03b",
+   "bytes": 4616
+  },
+  "dialogue/zh-Hans/battle/speaker-242.txt": {
+   "hash": "16147b03e759",
+   "bytes": 4279
+  },
+  "dialogue/zh-Hans/battle/speaker-243.txt": {
+   "hash": "fb4ce8eb5aa7",
+   "bytes": 4957
+  },
+  "dialogue/zh-Hans/battle/speaker-245.txt": {
+   "hash": "b543db71d85f",
+   "bytes": 1204
+  },
+  "dialogue/zh-Hans/battle/speaker-246.txt": {
+   "hash": "c27b58c4bd7a",
+   "bytes": 8378
+  },
+  "dialogue/zh-Hans/battle/speaker-248.txt": {
+   "hash": "77bd919b73f6",
+   "bytes": 3910
+  },
+  "dialogue/zh-Hans/battle/speaker-249.txt": {
+   "hash": "fc3e8cebab4a",
+   "bytes": 5094
+  },
+  "dialogue/zh-Hans/battle/speaker-250.txt": {
+   "hash": "30920992fc1e",
+   "bytes": 3125
+  },
+  "dialogue/zh-Hans/battle/speaker-251.txt": {
+   "hash": "bb2b092d4b1e",
+   "bytes": 3456
+  },
+  "dialogue/zh-Hans/battle/speaker-252.txt": {
+   "hash": "b2ec9c98e452",
+   "bytes": 4975
+  },
+  "dialogue/zh-Hans/battle/speaker-253.txt": {
+   "hash": "fc4ad6c10752",
+   "bytes": 4400
+  },
+  "dialogue/zh-Hans/battle/speaker-258.txt": {
+   "hash": "e1a8cf44fafe",
+   "bytes": 5067
+  },
+  "dialogue/zh-Hans/battle/speaker-259.txt": {
+   "hash": "0ab6eca80e09",
+   "bytes": 8991
+  },
+  "dialogue/zh-Hans/battle/speaker-260.txt": {
+   "hash": "97d7b69cb898",
+   "bytes": 9153
+  },
+  "dialogue/zh-Hans/battle/speaker-261.txt": {
+   "hash": "69fb465bc147",
+   "bytes": 8597
+  },
+  "dialogue/zh-Hans/battle/speaker-262.txt": {
+   "hash": "1d0d8d0cf221",
+   "bytes": 10810
+  },
+  "dialogue/zh-Hans/battle/speaker-263.txt": {
+   "hash": "51403ba404c6",
+   "bytes": 7739
+  },
+  "dialogue/zh-Hans/battle/speaker-264.txt": {
+   "hash": "282f8cd50d04",
+   "bytes": 1501
+  },
+  "dialogue/zh-Hans/battle/speaker-265.txt": {
+   "hash": "51f89a106aa0",
+   "bytes": 6979
+  },
+  "dialogue/zh-Hans/battle/speaker-266.txt": {
+   "hash": "20a5df7efe35",
+   "bytes": 5291
+  },
+  "dialogue/zh-Hans/battle/speaker-268.txt": {
+   "hash": "f170c7440b8e",
+   "bytes": 7158
+  },
+  "dialogue/zh-Hans/battle/speaker-269.txt": {
+   "hash": "0cb0563af132",
+   "bytes": 8902
+  },
+  "dialogue/zh-Hans/battle/speaker-270.txt": {
+   "hash": "0cb766de14f8",
+   "bytes": 5815
+  },
+  "dialogue/zh-Hans/battle/speaker-271.txt": {
+   "hash": "1570be85e566",
+   "bytes": 17763
+  },
+  "dialogue/zh-Hans/battle/speaker-272.txt": {
+   "hash": "7830c017b7db",
+   "bytes": 4049
+  },
+  "dialogue/zh-Hans/battle/speaker-279.txt": {
+   "hash": "69277261b469",
+   "bytes": 5612
+  },
+  "dialogue/zh-Hans/battle/speaker-284.txt": {
+   "hash": "953c02aa58a4",
+   "bytes": 9318
+  },
+  "dialogue/zh-Hans/battle/speaker-285.txt": {
+   "hash": "5396655104cc",
+   "bytes": 5348
+  },
+  "dialogue/zh-Hans/battle/speaker-286.txt": {
+   "hash": "2b71dbc8a8cf",
+   "bytes": 13115
+  },
+  "dialogue/zh-Hans/battle/speaker-287.txt": {
+   "hash": "a1f65abdeaae",
+   "bytes": 1906
+  },
+  "dialogue/zh-Hans/battle/speaker-288.txt": {
+   "hash": "6580542b5101",
+   "bytes": 6480
+  },
+  "dialogue/zh-Hans/battle/speaker-289.txt": {
+   "hash": "718fcc87fcf3",
+   "bytes": 6921
+  },
+  "dialogue/zh-Hans/battle/speaker-290.txt": {
+   "hash": "af00b8111b37",
+   "bytes": 6863
+  },
+  "dialogue/zh-Hans/battle/speaker-291.txt": {
+   "hash": "b65197c68e58",
+   "bytes": 7647
+  },
+  "dialogue/zh-Hans/battle/speaker-292.txt": {
+   "hash": "21f0f5c933cf",
+   "bytes": 6315
+  },
+  "dialogue/zh-Hans/battle/speaker-293.txt": {
+   "hash": "5adfb6796ca6",
+   "bytes": 6620
+  },
+  "dialogue/zh-Hans/battle/speaker-294.txt": {
+   "hash": "b80a712bf0f4",
+   "bytes": 6830
+  },
+  "dialogue/zh-Hans/battle/speaker-295.txt": {
+   "hash": "da654850948e",
+   "bytes": 5548
+  },
+  "dialogue/zh-Hans/battle/speaker-296.txt": {
+   "hash": "a98ef75b1968",
+   "bytes": 6354
+  },
+  "dialogue/zh-Hans/battle/speaker-297.txt": {
+   "hash": "8afc2210c6f4",
+   "bytes": 6740
+  },
+  "dialogue/zh-Hans/battle/speaker-298.txt": {
+   "hash": "b54cee6ddbb9",
+   "bytes": 6143
+  },
+  "dialogue/zh-Hans/battle/speaker-299.txt": {
+   "hash": "4fc1bec5e10e",
+   "bytes": 3146
+  },
+  "dialogue/zh-Hans/battle/speaker-300.txt": {
+   "hash": "a48e68ed6cee",
+   "bytes": 6949
+  },
+  "dialogue/zh-Hans/battle/speaker-301.txt": {
+   "hash": "39fb9164076e",
+   "bytes": 6698
+  },
+  "dialogue/zh-Hans/battle/speaker-302.txt": {
+   "hash": "ded2f0d11ddc",
+   "bytes": 6240
+  },
+  "dialogue/zh-Hans/battle/speaker-303.txt": {
+   "hash": "5cb9a51c3d1c",
+   "bytes": 5088
+  },
+  "dialogue/zh-Hans/battle/speaker-304.txt": {
+   "hash": "c17163cd0274",
+   "bytes": 6741
+  },
+  "dialogue/zh-Hans/battle/speaker-305.txt": {
+   "hash": "cabda1d479f5",
+   "bytes": 6239
+  },
+  "dialogue/zh-Hans/battle/speaker-306.txt": {
+   "hash": "3d2e2e630f8f",
+   "bytes": 7234
+  },
+  "dialogue/zh-Hans/battle/speaker-307.txt": {
+   "hash": "5f9a77048c1a",
+   "bytes": 7986
+  },
+  "dialogue/zh-Hans/battle/speaker-308.txt": {
+   "hash": "f652835b436d",
+   "bytes": 6780
+  },
+  "dialogue/zh-Hans/battle/speaker-309.txt": {
+   "hash": "ea7dbf703a59",
+   "bytes": 7105
+  },
+  "dialogue/zh-Hans/battle/speaker-310.txt": {
+   "hash": "0d7e67e667db",
+   "bytes": 6896
+  },
+  "dialogue/zh-Hans/battle/speaker-311.txt": {
+   "hash": "bdae12f32fd2",
+   "bytes": 7747
+  },
+  "dialogue/zh-Hans/battle/speaker-312.txt": {
+   "hash": "c4f5799b4c0e",
+   "bytes": 7878
+  },
+  "dialogue/zh-Hans/battle/speaker-313.txt": {
+   "hash": "99ada5ca04bf",
+   "bytes": 1757
+  },
+  "dialogue/zh-Hans/battle/speaker-314.txt": {
+   "hash": "0e5f2f75f966",
+   "bytes": 4358
+  },
+  "dialogue/zh-Hans/battle/speaker-315.txt": {
+   "hash": "973c6747be32",
+   "bytes": 3164
+  },
+  "dialogue/zh-Hans/battle/speaker-316.txt": {
+   "hash": "d03e58c6aa42",
+   "bytes": 3278
+  },
+  "dialogue/zh-Hans/battle/special.txt": {
+   "hash": "19613af61734",
+   "bytes": 3149
+  },
+  "dialogue/zh-Hans/credits.txt": {
+   "hash": "746cbe3fc2ee",
+   "bytes": 4618
+  },
+  "dialogue/zh-Hans/ending.txt": {
+   "hash": "93093f5ae30a",
+   "bytes": 2254
+  },
+  "dialogue/zh-Hans/intro.txt": {
+   "hash": "56387f65f146",
+   "bytes": 13031
+  },
+  "dialogue/zh-Hans/story/scene-0000.txt": {
+   "hash": "eff920b4c17c",
+   "bytes": 17468
+  },
+  "dialogue/zh-Hans/story/scene-0001.txt": {
+   "hash": "dd418fa45aa0",
+   "bytes": 22980
+  },
+  "dialogue/zh-Hans/story/scene-0002.txt": {
+   "hash": "dae897e3ab85",
+   "bytes": 26023
+  },
+  "dialogue/zh-Hans/story/scene-0003.txt": {
+   "hash": "0d6e7275d923",
+   "bytes": 16401
+  },
+  "dialogue/zh-Hans/story/scene-0004.txt": {
+   "hash": "3906cd61cff1",
+   "bytes": 26178
+  },
+  "dialogue/zh-Hans/story/scene-0005.txt": {
+   "hash": "d1d117b2f021",
+   "bytes": 22016
+  },
+  "dialogue/zh-Hans/story/scene-0006.txt": {
+   "hash": "996f1fae1b6e",
+   "bytes": 20284
+  },
+  "dialogue/zh-Hans/story/scene-0007.txt": {
+   "hash": "9536f929e6e1",
+   "bytes": 35748
+  },
+  "dialogue/zh-Hans/story/scene-0008.txt": {
+   "hash": "261ee41f21a7",
+   "bytes": 12863
+  },
+  "dialogue/zh-Hans/story/scene-0009.txt": {
+   "hash": "86817ac91138",
+   "bytes": 29539
+  },
+  "dialogue/zh-Hans/story/scene-0010.txt": {
+   "hash": "28111ba9b71c",
+   "bytes": 43943
+  },
+  "dialogue/zh-Hans/story/scene-0011.txt": {
+   "hash": "7c31d3557135",
+   "bytes": 40422
+  },
+  "dialogue/zh-Hans/story/scene-0012.txt": {
+   "hash": "d6879997497e",
+   "bytes": 32138
+  },
+  "dialogue/zh-Hans/story/scene-0013.txt": {
+   "hash": "3a95c872de9e",
+   "bytes": 40454
+  },
+  "dialogue/zh-Hans/story/scene-0014.txt": {
+   "hash": "7605f03dbdfa",
+   "bytes": 37446
+  },
+  "dialogue/zh-Hans/story/scene-0015.txt": {
+   "hash": "63bb7c41ec3d",
+   "bytes": 64367
+  },
+  "dialogue/zh-Hans/story/scene-0016.txt": {
+   "hash": "d4ee3926bef3",
+   "bytes": 50894
+  },
+  "dialogue/zh-Hans/story/scene-0017.txt": {
+   "hash": "599d9dc0c990",
+   "bytes": 42671
+  },
+  "dialogue/zh-Hans/story/scene-0018.txt": {
+   "hash": "c5a55b4d4c62",
+   "bytes": 47163
+  },
+  "dialogue/zh-Hans/story/scene-0019.txt": {
+   "hash": "fd672bb04d4a",
+   "bytes": 38024
+  },
+  "dialogue/zh-Hans/story/scene-0020.txt": {
+   "hash": "a392650b3ba3",
+   "bytes": 64509
+  },
+  "dialogue/zh-Hans/story/scene-0021.txt": {
+   "hash": "70ab1aeadccf",
+   "bytes": 32408
+  },
+  "dialogue/zh-Hans/story/scene-0022.txt": {
+   "hash": "ae499de3f383",
+   "bytes": 29841
+  },
+  "dialogue/zh-Hans/story/scene-0023.txt": {
+   "hash": "92ee33728166",
+   "bytes": 39018
+  },
+  "dialogue/zh-Hans/story/scene-0024.txt": {
+   "hash": "f88aa67a2519",
+   "bytes": 48148
+  },
+  "dialogue/zh-Hans/story/scene-0025.txt": {
+   "hash": "20e125847502",
+   "bytes": 39823
+  },
+  "dialogue/zh-Hans/story/scene-0026.txt": {
+   "hash": "e2221595d17b",
+   "bytes": 53466
+  },
+  "dialogue/zh-Hans/story/scene-0027.txt": {
+   "hash": "a05949b319a1",
+   "bytes": 54758
+  },
+  "dialogue/zh-Hans/story/scene-0028.txt": {
+   "hash": "45c5b82d744c",
+   "bytes": 49842
+  },
+  "dialogue/zh-Hans/story/scene-0029.txt": {
+   "hash": "04c33afef8c1",
+   "bytes": 55449
+  },
+  "dialogue/zh-Hans/story/scene-0030.txt": {
+   "hash": "3e145c4accee",
+   "bytes": 136169
+  },
+  "dialogue/zh-Hans/story/scene-0031.txt": {
+   "hash": "76fcc8641b8a",
+   "bytes": 64228
+  },
+  "dialogue/zh-Hans/story/scene-0032.txt": {
+   "hash": "6677a50911d0",
+   "bytes": 63267
+  },
+  "dialogue/zh-Hans/story/scene-0033.txt": {
+   "hash": "f02baedf7d10",
+   "bytes": 68605
+  },
+  "dialogue/zh-Hans/story/scene-0034.txt": {
+   "hash": "1dd771777132",
+   "bytes": 37470
+  },
+  "dialogue/zh-Hans/story/scene-0035.txt": {
+   "hash": "f88f27e8a65a",
+   "bytes": 43758
+  },
+  "dialogue/zh-Hans/story/scene-0036.txt": {
+   "hash": "17573e5b59dc",
+   "bytes": 54843
+  },
+  "dialogue/zh-Hans/story/scene-0037.txt": {
+   "hash": "4b0ced245298",
+   "bytes": 54526
+  },
+  "dialogue/zh-Hans/story/scene-0038.txt": {
+   "hash": "a9011740cef4",
+   "bytes": 53492
+  },
+  "dialogue/zh-Hans/story/scene-0039.txt": {
+   "hash": "21186e64dc5b",
+   "bytes": 60707
+  },
+  "dialogue/zh-Hans/story/scene-0040.txt": {
+   "hash": "5f51f7ee3459",
+   "bytes": 75129
+  },
+  "dialogue/zh-Hans/story/scene-0041.txt": {
+   "hash": "841a20438457",
+   "bytes": 62282
+  },
+  "dialogue/zh-Hans/story/scene-0042.txt": {
+   "hash": "5eb8e7080c04",
+   "bytes": 47656
+  },
+  "dialogue/zh-Hans/story/scene-0043.txt": {
+   "hash": "96345372a3ef",
+   "bytes": 104511
+  },
+  "dialogue/zh-Hans/story/scene-0044.txt": {
+   "hash": "55e03a5a958d",
+   "bytes": 79658
+  },
+  "dialogue/zh-Hans/story/scene-0045.txt": {
+   "hash": "6bed3d1363da",
+   "bytes": 61080
+  },
+  "dialogue/zh-Hans/story/scene-0046.txt": {
+   "hash": "8ccd00902059",
+   "bytes": 86615
+  },
+  "dialogue/zh-Hans/story/scene-0047.txt": {
+   "hash": "cc3a55a8f96a",
+   "bytes": 98151
+  },
+  "dialogue/zh-Hans/story/scene-0048.txt": {
+   "hash": "1ffd1700215e",
+   "bytes": 81940
+  },
+  "dialogue/zh-Hans/story/scene-0049.txt": {
+   "hash": "1dd4e90f1ba0",
+   "bytes": 90172
+  },
+  "dialogue/zh-Hans/story/scene-0050.txt": {
+   "hash": "dfc6947d21aa",
+   "bytes": 85740
+  },
+  "dialogue/zh-Hans/story/scene-0051.txt": {
+   "hash": "1a785ba66072",
+   "bytes": 77908
+  },
+  "dialogue/zh-Hans/story/scene-0052.txt": {
+   "hash": "41a76322c958",
+   "bytes": 43397
+  },
+  "dialogue/zh-Hans/story/scene-0053.txt": {
+   "hash": "4858bb8e535c",
+   "bytes": 64726
+  },
+  "dialogue/zh-Hans/story/scene-0054.txt": {
+   "hash": "390d87ec7e29",
+   "bytes": 123135
+  },
+  "dialogue/zh-Hans/story/scene-0055.txt": {
+   "hash": "d4004837746c",
+   "bytes": 91819
+  },
+  "dialogue/zh-Hans/story/scene-0056.txt": {
+   "hash": "7448a9976577",
+   "bytes": 122941
+  },
+  "dialogue/zh-Hans/story/scene-0057.txt": {
+   "hash": "752729a90234",
+   "bytes": 91451
+  },
+  "dialogue/zh-Hans/story/scene-0059.txt": {
+   "hash": "458bf0996340",
+   "bytes": 84771
+  },
+  "dialogue/zh-Hans/story/scene-0060.txt": {
+   "hash": "edb2e6959a5b",
+   "bytes": 46191
+  },
+  "dialogue/zh-Hans/story/scene-0061.txt": {
+   "hash": "ec2fb249cdb1",
+   "bytes": 88175
+  },
+  "dialogue/zh-Hans/story/scene-0062.txt": {
+   "hash": "ceb6f480c3fa",
+   "bytes": 57740
+  },
+  "dialogue/zh-Hans/story/scene-0063.txt": {
+   "hash": "b942c35c0df4",
+   "bytes": 63672
+  },
+  "dialogue/zh-Hans/story/scene-0064.txt": {
+   "hash": "5564f865f05f",
+   "bytes": 58330
+  },
+  "dialogue/zh-Hans/story/scene-0065.txt": {
+   "hash": "52ff497aa7d6",
+   "bytes": 34123
+  },
+  "dialogue/zh-Hans/story/scene-0066.txt": {
+   "hash": "bc1aeba08c2f",
+   "bytes": 68018
+  },
+  "dialogue/zh-Hans/story/scene-0067.txt": {
+   "hash": "d4516ae88ca0",
+   "bytes": 38889
+  },
+  "dialogue/zh-Hans/story/scene-0068.txt": {
+   "hash": "cb9be2ff3283",
+   "bytes": 28068
+  },
+  "dialogue/zh-Hans/story/scene-0069.txt": {
+   "hash": "dc81150cd322",
+   "bytes": 84253
+  },
+  "dialogue/zh-Hans/story/scene-0070.txt": {
+   "hash": "2f90431525a5",
+   "bytes": 62698
+  },
+  "dialogue/zh-Hans/story/scene-0071.txt": {
+   "hash": "0010a4586b73",
+   "bytes": 54718
+  },
+  "dialogue/zh-Hans/story/scene-0072.txt": {
+   "hash": "35a76096f42d",
+   "bytes": 39222
+  },
+  "dialogue/zh-Hans/story/scene-0073.txt": {
+   "hash": "5dbc92539c1b",
+   "bytes": 29172
+  },
+  "dialogue/zh-Hans/story/scene-0074.txt": {
+   "hash": "66d92d765c4b",
+   "bytes": 70212
+  },
+  "dialogue/zh-Hans/story/scene-0075.txt": {
+   "hash": "70903d26f1c9",
+   "bytes": 50637
+  },
+  "dialogue/zh-Hans/story/scene-0076.txt": {
+   "hash": "a8df1e74939b",
+   "bytes": 72650
+  },
+  "dialogue/zh-Hans/story/scene-0077.txt": {
+   "hash": "5c4416d7645e",
+   "bytes": 109170
+  },
+  "dialogue/zh-Hans/story/scene-0078.txt": {
+   "hash": "3628a618ce99",
+   "bytes": 81847
+  },
+  "dialogue/zh-Hans/story/scene-0079.txt": {
+   "hash": "0ac2cfffb98a",
+   "bytes": 28450
+  },
+  "dialogue/zh-Hans/story/scene-0080.txt": {
+   "hash": "70304eca832c",
+   "bytes": 31794
+  },
+  "dialogue/zh-Hans/story/scene-0081.txt": {
+   "hash": "7e50b3600e99",
+   "bytes": 78960
+  },
+  "dialogue/zh-Hans/story/scene-0082.txt": {
+   "hash": "da1ade3b19f1",
+   "bytes": 36412
+  },
+  "dialogue/zh-Hans/story/scene-0083.txt": {
+   "hash": "bae95df764f2",
+   "bytes": 31334
+  },
+  "dialogue/zh-Hans/story/scene-0084.txt": {
+   "hash": "80ca91434cd2",
+   "bytes": 106369
+  },
+  "dialogue/zh-Hans/story/scene-0085.txt": {
+   "hash": "ba25bf5e0119",
+   "bytes": 53552
+  },
+  "dialogue/zh-Hans/story/scene-0086.txt": {
+   "hash": "10d61de0b1c8",
+   "bytes": 38941
+  },
+  "dialogue/zh-Hans/story/scene-0087.txt": {
+   "hash": "f68f5b9caf4f",
+   "bytes": 27803
+  },
+  "dialogue/zh-Hans/story/scene-0088.txt": {
+   "hash": "af55721b670d",
+   "bytes": 20136
+  },
+  "dialogue/zh-Hans/story/scene-0089.txt": {
+   "hash": "13e2431900d3",
+   "bytes": 96472
+  },
+  "dialogue/zh-Hans/story/scene-0090.txt": {
+   "hash": "c9f15e3eeb3f",
+   "bytes": 47991
+  },
+  "dialogue/zh-Hans/story/scene-0091.txt": {
+   "hash": "1b9cef149a1c",
+   "bytes": 128608
+  },
+  "dialogue/zh-Hans/story/scene-0092.txt": {
+   "hash": "dc4759f4657d",
+   "bytes": 103251
+  },
+  "dialogue/zh-Hans/story/scene-0093.txt": {
+   "hash": "be69ca9389d4",
+   "bytes": 61139
+  },
+  "dialogue/zh-Hans/story/scene-0094.txt": {
+   "hash": "344456d8ec0e",
+   "bytes": 53864
+  },
+  "dialogue/zh-Hans/story/scene-0095.txt": {
+   "hash": "aa7bba5e762f",
+   "bytes": 35351
+  },
+  "dialogue/zh-Hans/story/scene-0096.txt": {
+   "hash": "b120c2e32cad",
+   "bytes": 35096
+  },
+  "dialogue/zh-Hans/story/scene-0097.txt": {
+   "hash": "3ae9143075a8",
+   "bytes": 69912
+  },
+  "dialogue/zh-Hans/story/scene-0098.txt": {
+   "hash": "b91e4518565a",
+   "bytes": 86672
+  },
+  "dialogue/zh-Hans/story/scene-0099.txt": {
+   "hash": "7ad6b71abb17",
+   "bytes": 59142
+  },
+  "dialogue/zh-Hans/story/scene-0100.txt": {
+   "hash": "c74664c7b1b7",
+   "bytes": 68717
+  },
+  "dialogue/zh-Hans/story/scene-0101.txt": {
+   "hash": "02d90d7de026",
+   "bytes": 80967
+  },
+  "dialogue/zh-Hans/story/scene-0102.txt": {
+   "hash": "495207be4a7e",
+   "bytes": 47862
+  },
+  "dialogue/zh-Hans/story/scene-0103.txt": {
+   "hash": "4f69cfbc81e4",
+   "bytes": 110268
+  },
+  "dialogue/zh-Hans/story/scene-0104.txt": {
+   "hash": "aea3deded29f",
+   "bytes": 71240
+  },
+  "dialogue/zh-Hans/story/scene-0105.txt": {
+   "hash": "488fd2dba103",
+   "bytes": 109360
+  },
+  "dialogue/zh-Hans/story/scene-0106.txt": {
+   "hash": "afa5e0ac1300",
+   "bytes": 78560
+  },
+  "dialogue/zh-Hans/story/scene-0107.txt": {
+   "hash": "98586210cfbb",
+   "bytes": 88102
+  },
+  "dialogue/zh-Hans/story/scene-0108.txt": {
+   "hash": "622b16816252",
+   "bytes": 90735
+  },
+  "dialogue/zh-Hans/story/scene-0109.txt": {
+   "hash": "4c83ecf4792d",
+   "bytes": 2666
+  },
+  "dialogue/zh-Hans/story/scene-0111.txt": {
+   "hash": "ecaf72bfd2d6",
+   "bytes": 5235
+  },
+  "dialogue/zh-Hans/story/scene-0113.txt": {
+   "hash": "0be7d46df9c5",
+   "bytes": 4729
+  },
+  "dialogue/zh-Hans/story/scene-0115.txt": {
+   "hash": "2df6c72fb545",
+   "bytes": 4461
+  },
+  "dialogue/zh-Hans/story/scene-0117.txt": {
+   "hash": "acb30e67a618",
+   "bytes": 4828
+  },
+  "dialogue/zh-Hans/story/scene-0119.txt": {
+   "hash": "83fa85129385",
+   "bytes": 4874
+  },
+  "dialogue/zh-Hans/story/scene-0121.txt": {
+   "hash": "c0f179569946",
+   "bytes": 6216
+  },
+  "dialogue/zh-Hans/story/scene-0123.txt": {
+   "hash": "fcf0bf583567",
+   "bytes": 12022
+  },
+  "dialogue/zh-Hans/story/scene-0124.txt": {
+   "hash": "726ff8551e0f",
+   "bytes": 24285
+  },
+  "dialogue/zh-Hans/story/scene-0128.txt": {
+   "hash": "ff7d69f39036",
+   "bytes": 37666
+  },
+  "dialogue/zh-Hans/story/scene-0129.txt": {
+   "hash": "e002f5516ac8",
+   "bytes": 60554
+  },
+  "dialogue/zh-Hans/story/scene-0130.txt": {
+   "hash": "0d526438ef1d",
+   "bytes": 19145
+  },
+  "dialogue/zh-Hans/story/scene-0131.txt": {
+   "hash": "a4d27b2587a7",
+   "bytes": 25142
+  },
+  "dialogue/zh-Hans/story/scene-0132.txt": {
+   "hash": "0717aa2773ec",
+   "bytes": 16747
+  },
+  "dialogue/zh-Hans/story/scene-0133.txt": {
+   "hash": "340a7bbb2bd5",
+   "bytes": 17527
+  },
+  "dialogue/zh-Hans/story/scene-0134.txt": {
+   "hash": "2dc59c7804f1",
+   "bytes": 15792
+  },
+  "dialogue/zh-Hans/story/scene-0135.txt": {
+   "hash": "d2372989b414",
+   "bytes": 25286
+  },
+  "dialogue/zh-Hans/story/scene-0136.txt": {
+   "hash": "2a0b70332418",
+   "bytes": 36050
+  },
+  "dialogue/zh-Hans/story/scene-0137.txt": {
+   "hash": "38380bfbe19d",
+   "bytes": 109637
+  },
+  "dialogue/zh-Hans/story/scene-0138.txt": {
+   "hash": "59a843e59d40",
+   "bytes": 73925
+  },
+  "dialogue/zh-Hans/story/scene-0139.txt": {
+   "hash": "60d41544bd48",
+   "bytes": 95979
+  },
+  "dialogue/zh-Hans/story/scene-0140.txt": {
+   "hash": "3ab5150ff58a",
+   "bytes": 85597
+  },
+  "dialogue/zh-Hans/story/scene-0141.txt": {
+   "hash": "065edbe73410",
+   "bytes": 34034
+  },
+  "dialogue/zh-Hant-HK/battle/other.txt": {
+   "hash": "1c0756f7d387",
+   "bytes": 1866
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-003.txt": {
+   "hash": "76646aac35ab",
+   "bytes": 8866
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-004.txt": {
+   "hash": "b8a5ad0ea67f",
+   "bytes": 35135
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-007.txt": {
+   "hash": "f349440e14a6",
+   "bytes": 2148
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-008.txt": {
+   "hash": "8113a6474e7a",
+   "bytes": 6338
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-009.txt": {
+   "hash": "97ed55d28501",
+   "bytes": 3123
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-010.txt": {
+   "hash": "d470c8a65a5d",
+   "bytes": 6105
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-011.txt": {
+   "hash": "2a30f88ea087",
+   "bytes": 12116
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-012.txt": {
+   "hash": "ac2261e98491",
+   "bytes": 12193
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-013.txt": {
+   "hash": "998e4f1eae0f",
+   "bytes": 11821
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-014.txt": {
+   "hash": "0474db3252a6",
+   "bytes": 794
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-015.txt": {
+   "hash": "8ed495fd2d17",
+   "bytes": 4127
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-016.txt": {
+   "hash": "b5dcfa0a74e4",
+   "bytes": 816
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-017.txt": {
+   "hash": "2f0fd96218c3",
+   "bytes": 1169
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-018.txt": {
+   "hash": "35db97527562",
+   "bytes": 650
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-025.txt": {
+   "hash": "aa1f5d839fda",
+   "bytes": 1454
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-026.txt": {
+   "hash": "248a82b54793",
+   "bytes": 1247
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-027.txt": {
+   "hash": "fa1fe6203f35",
+   "bytes": 5267
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-028.txt": {
+   "hash": "be869b12c344",
+   "bytes": 3844
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-029.txt": {
+   "hash": "0a2de422666a",
+   "bytes": 841
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-030.txt": {
+   "hash": "6c227fae140a",
+   "bytes": 1854
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-031.txt": {
+   "hash": "39eaa3d6436f",
+   "bytes": 5166
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-032.txt": {
+   "hash": "c9fe79dc19d8",
+   "bytes": 2205
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-033.txt": {
+   "hash": "089dff688fcf",
+   "bytes": 475
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-034.txt": {
+   "hash": "a78a730ef6f3",
+   "bytes": 1321
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-035.txt": {
+   "hash": "6fd78a91e693",
+   "bytes": 745
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-036.txt": {
+   "hash": "f44356a40cfd",
+   "bytes": 9934
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-037.txt": {
+   "hash": "1752c419dc45",
+   "bytes": 3693
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-038.txt": {
+   "hash": "28798795e6ae",
+   "bytes": 11726
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-039.txt": {
+   "hash": "7b5341956e6e",
+   "bytes": 8101
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-040.txt": {
+   "hash": "44ff8a31e78d",
+   "bytes": 1227
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-041.txt": {
+   "hash": "417a89b3d26a",
+   "bytes": 1737
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-042.txt": {
+   "hash": "a4a63e7dd5a5",
+   "bytes": 10409
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-043.txt": {
+   "hash": "fcdb32e43be2",
+   "bytes": 10116
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-045.txt": {
+   "hash": "b036322c08d7",
+   "bytes": 1571
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-046.txt": {
+   "hash": "eb741d8054b8",
+   "bytes": 11655
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-049.txt": {
+   "hash": "22e324b705ba",
+   "bytes": 1714
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-050.txt": {
+   "hash": "db4e370a9473",
+   "bytes": 1115
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-051.txt": {
+   "hash": "8e9fbbc3678d",
+   "bytes": 4759
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-052.txt": {
+   "hash": "c3396571a20a",
+   "bytes": 10867
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-053.txt": {
+   "hash": "61f7af8211a2",
+   "bytes": 6077
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-054.txt": {
+   "hash": "176de756c61a",
+   "bytes": 5460
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-055.txt": {
+   "hash": "47eaccacdad2",
+   "bytes": 10570
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-056.txt": {
+   "hash": "0d03676fd76e",
+   "bytes": 1286
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-057.txt": {
+   "hash": "ab8c291e2278",
+   "bytes": 7032
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-058.txt": {
+   "hash": "3c281fddf58b",
+   "bytes": 8610
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-059.txt": {
+   "hash": "c47eb99d1c58",
+   "bytes": 1070
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-060.txt": {
+   "hash": "e9aaedd2dd97",
+   "bytes": 515
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-061.txt": {
+   "hash": "d3e62b431814",
+   "bytes": 811
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-062.txt": {
+   "hash": "4433e3f96043",
+   "bytes": 4944
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-063.txt": {
+   "hash": "b74a30952a19",
+   "bytes": 5001
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-064.txt": {
+   "hash": "f7e3c5175c18",
+   "bytes": 5110
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-065.txt": {
+   "hash": "d4570bb2b451",
+   "bytes": 7749
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-066.txt": {
+   "hash": "cb2496a4eb08",
+   "bytes": 8469
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-067.txt": {
+   "hash": "4f03b3bc65e9",
+   "bytes": 6370
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-068.txt": {
+   "hash": "bbe0b4f07fd9",
+   "bytes": 438
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-069.txt": {
+   "hash": "e1e09d5a6a92",
+   "bytes": 7327
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-070.txt": {
+   "hash": "93188a5bd72e",
+   "bytes": 9135
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-072.txt": {
+   "hash": "d995a0682c6c",
+   "bytes": 5606
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-073.txt": {
+   "hash": "9b4541afe724",
+   "bytes": 8643
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-074.txt": {
+   "hash": "07c0960373c8",
+   "bytes": 958
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-075.txt": {
+   "hash": "12a14bd4d93f",
+   "bytes": 6093
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-077.txt": {
+   "hash": "642bacd8838c",
+   "bytes": 534
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-078.txt": {
+   "hash": "57b231911476",
+   "bytes": 1350
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-079.txt": {
+   "hash": "bc887b218d66",
+   "bytes": 9297
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-080.txt": {
+   "hash": "e6fa6aeec51b",
+   "bytes": 4720
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-081.txt": {
+   "hash": "848421abd708",
+   "bytes": 6009
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-082.txt": {
+   "hash": "9424dc4ad5f5",
+   "bytes": 5902
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-086.txt": {
+   "hash": "3134a2ab4fdd",
+   "bytes": 436
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-087.txt": {
+   "hash": "c8495f8a41b0",
+   "bytes": 3722
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-089.txt": {
+   "hash": "940969b3d4d9",
+   "bytes": 10877
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-091.txt": {
+   "hash": "9b88f310b374",
+   "bytes": 600
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-092.txt": {
+   "hash": "5e6b8347c235",
+   "bytes": 14720
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-093.txt": {
+   "hash": "3429ffa22e21",
+   "bytes": 7935
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-095.txt": {
+   "hash": "e749d17d4e4a",
+   "bytes": 14692
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-096.txt": {
+   "hash": "dc0ab94811ad",
+   "bytes": 1783
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-097.txt": {
+   "hash": "a713f3031dc5",
+   "bytes": 6948
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-098.txt": {
+   "hash": "6fd2555e977b",
+   "bytes": 6510
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-099.txt": {
+   "hash": "b2d315ef1dce",
+   "bytes": 571
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-100.txt": {
+   "hash": "6016c3a0f987",
+   "bytes": 1775
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-101.txt": {
+   "hash": "8ea31a2c199f",
+   "bytes": 13117
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-103.txt": {
+   "hash": "6f4df506505f",
+   "bytes": 5761
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-104.txt": {
+   "hash": "97a926d68164",
+   "bytes": 1377
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-106.txt": {
+   "hash": "c81e9d1f4f84",
+   "bytes": 891
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-107.txt": {
+   "hash": "a0a6e94aabef",
+   "bytes": 12155
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-108.txt": {
+   "hash": "5f42341ba819",
+   "bytes": 10089
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-109.txt": {
+   "hash": "38267459643e",
+   "bytes": 4635
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-110.txt": {
+   "hash": "d8d3bdc05a06",
+   "bytes": 2100
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-111.txt": {
+   "hash": "afc0ea09f8ee",
+   "bytes": 3578
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-112.txt": {
+   "hash": "9c2729a9dd5c",
+   "bytes": 11202
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-113.txt": {
+   "hash": "ee785b28b92a",
+   "bytes": 7158
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-114.txt": {
+   "hash": "988e53a4eef5",
+   "bytes": 6044
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-115.txt": {
+   "hash": "2f5c67e7515c",
+   "bytes": 5330
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-116.txt": {
+   "hash": "d30c458fcb61",
+   "bytes": 5813
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-117.txt": {
+   "hash": "dac9da4ec7d9",
+   "bytes": 826
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-118.txt": {
+   "hash": "16c135532c68",
+   "bytes": 1409
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-119.txt": {
+   "hash": "60fd52c1ed7c",
+   "bytes": 2138
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-120.txt": {
+   "hash": "130de63b80e8",
+   "bytes": 1311
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-121.txt": {
+   "hash": "98436ac42da3",
+   "bytes": 2030
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-123.txt": {
+   "hash": "eb178d932f77",
+   "bytes": 1130
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-124.txt": {
+   "hash": "52fcd504ffab",
+   "bytes": 5612
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-125.txt": {
+   "hash": "2cb2655b168b",
+   "bytes": 558
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-126.txt": {
+   "hash": "c135c2367004",
+   "bytes": 2513
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-127.txt": {
+   "hash": "e9a0ca5d536f",
+   "bytes": 474
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-129.txt": {
+   "hash": "1d38b20bf949",
+   "bytes": 4794
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-130.txt": {
+   "hash": "917f1687f976",
+   "bytes": 444
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-133.txt": {
+   "hash": "8c6cc002c6fa",
+   "bytes": 1690
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-134.txt": {
+   "hash": "76dffef22026",
+   "bytes": 1323
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-136.txt": {
+   "hash": "12bdeade3bfb",
+   "bytes": 1296
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-137.txt": {
+   "hash": "d8f046114cad",
+   "bytes": 9993
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-138.txt": {
+   "hash": "3f04ccbd3698",
+   "bytes": 1350
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-140.txt": {
+   "hash": "4674bbe0edc5",
+   "bytes": 4636
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-141.txt": {
+   "hash": "463b586e01a7",
+   "bytes": 8988
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-142.txt": {
+   "hash": "6ee01e96efef",
+   "bytes": 1690
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-143.txt": {
+   "hash": "3719251f5ead",
+   "bytes": 3520
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-144.txt": {
+   "hash": "2f915316f7d6",
+   "bytes": 780
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-145.txt": {
+   "hash": "e3b6c9574916",
+   "bytes": 9422
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-146.txt": {
+   "hash": "97a89907776d",
+   "bytes": 468
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-147.txt": {
+   "hash": "6805c41cb798",
+   "bytes": 3975
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-148.txt": {
+   "hash": "367b8d49e5d4",
+   "bytes": 1358
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-149.txt": {
+   "hash": "650654a42033",
+   "bytes": 4706
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-151.txt": {
+   "hash": "9f18d962a7fa",
+   "bytes": 1906
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-152.txt": {
+   "hash": "a3c7cc4439d0",
+   "bytes": 1790
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-153.txt": {
+   "hash": "50f495ea7f37",
+   "bytes": 1252
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-154.txt": {
+   "hash": "08f26e223cf6",
+   "bytes": 1441
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-156.txt": {
+   "hash": "27b697f9077f",
+   "bytes": 3628
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-158.txt": {
+   "hash": "b731674f955d",
+   "bytes": 1967
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-159.txt": {
+   "hash": "ad26634aae17",
+   "bytes": 708
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-161.txt": {
+   "hash": "3d7fd23a709b",
+   "bytes": 699
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-165.txt": {
+   "hash": "3f89dba84e01",
+   "bytes": 2679
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-166.txt": {
+   "hash": "42bf83eda71c",
+   "bytes": 5025
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-168.txt": {
+   "hash": "427f0647317d",
+   "bytes": 1203
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-169.txt": {
+   "hash": "989555c7d9f5",
+   "bytes": 392
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-170.txt": {
+   "hash": "4c7ea6a5bf64",
+   "bytes": 1113
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-171.txt": {
+   "hash": "a33be668006f",
+   "bytes": 4087
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-175.txt": {
+   "hash": "e4c45948b105",
+   "bytes": 754
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-176.txt": {
+   "hash": "be4f6a09ca1b",
+   "bytes": 2250
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-177.txt": {
+   "hash": "4851fcbcb2e1",
+   "bytes": 731
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-179.txt": {
+   "hash": "aac370125c03",
+   "bytes": 3785
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-180.txt": {
+   "hash": "b826584bd9e1",
+   "bytes": 2622
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-181.txt": {
+   "hash": "0e9de3bcc1eb",
+   "bytes": 4710
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-184.txt": {
+   "hash": "49a9d0962fc9",
+   "bytes": 4535
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-185.txt": {
+   "hash": "a894ba6ad968",
+   "bytes": 1573
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-186.txt": {
+   "hash": "9107e71f0ce5",
+   "bytes": 1043
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-187.txt": {
+   "hash": "9b74176ce86e",
+   "bytes": 648
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-188.txt": {
+   "hash": "1d40d8dc6bea",
+   "bytes": 1201
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-189.txt": {
+   "hash": "0927d34fc4c6",
+   "bytes": 1063
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-190.txt": {
+   "hash": "9a97a730082e",
+   "bytes": 1394
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-192.txt": {
+   "hash": "e954664f7aa6",
+   "bytes": 1626
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-193.txt": {
+   "hash": "60a11b1c5e65",
+   "bytes": 734
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-194.txt": {
+   "hash": "20b6c2792375",
+   "bytes": 828
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-195.txt": {
+   "hash": "23ee955040f1",
+   "bytes": 16157
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-196.txt": {
+   "hash": "7bf7f4a06178",
+   "bytes": 15052
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-197.txt": {
+   "hash": "d45c4746ea8b",
+   "bytes": 22795
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-199.txt": {
+   "hash": "5b493f321ca3",
+   "bytes": 5838
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-201.txt": {
+   "hash": "f56827ee4eb2",
+   "bytes": 13424
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-204.txt": {
+   "hash": "dfdc7495c089",
+   "bytes": 1399
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-205.txt": {
+   "hash": "e1782c79c867",
+   "bytes": 6220
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-208.txt": {
+   "hash": "c563dc9f4e9a",
+   "bytes": 551
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-209.txt": {
+   "hash": "f3396c991ffd",
+   "bytes": 951
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-210.txt": {
+   "hash": "cdfcff52eed2",
+   "bytes": 488
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-213.txt": {
+   "hash": "12b737dd3a7a",
+   "bytes": 771
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-214.txt": {
+   "hash": "111b2910f73c",
+   "bytes": 680
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-215.txt": {
+   "hash": "c9e3dc6084c6",
+   "bytes": 436
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-217.txt": {
+   "hash": "9d0d2edff839",
+   "bytes": 798
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-218.txt": {
+   "hash": "fe16cbe22891",
+   "bytes": 1502
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-221.txt": {
+   "hash": "6079006d0c63",
+   "bytes": 925
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-222.txt": {
+   "hash": "83ee1d9c2fd5",
+   "bytes": 481
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-223.txt": {
+   "hash": "e92d646f8930",
+   "bytes": 682
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-224.txt": {
+   "hash": "d26afc732d06",
+   "bytes": 520
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-225.txt": {
+   "hash": "b332eaf5b672",
+   "bytes": 520
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-226.txt": {
+   "hash": "6058042c0b6a",
+   "bytes": 739
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-227.txt": {
+   "hash": "fe25439dd56a",
+   "bytes": 4969
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-228.txt": {
+   "hash": "60f9b7abbd2b",
+   "bytes": 5347
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-230.txt": {
+   "hash": "38811d88655f",
+   "bytes": 5895
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-232.txt": {
+   "hash": "86d935f0d268",
+   "bytes": 2325
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-233.txt": {
+   "hash": "9dd77d52801b",
+   "bytes": 1685
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-234.txt": {
+   "hash": "1c22aef8f292",
+   "bytes": 7833
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-235.txt": {
+   "hash": "35d02b4456e5",
+   "bytes": 7093
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-236.txt": {
+   "hash": "38076c620297",
+   "bytes": 4717
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-237.txt": {
+   "hash": "5b2a9873663b",
+   "bytes": 555
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-238.txt": {
+   "hash": "7efa0c53a1cb",
+   "bytes": 676
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-243.txt": {
+   "hash": "83ae67a51a4b",
+   "bytes": 1128
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-245.txt": {
+   "hash": "f21339785209",
+   "bytes": 1323
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-246.txt": {
+   "hash": "01fc50216e51",
+   "bytes": 8497
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-248.txt": {
+   "hash": "f90739cf3d6a",
+   "bytes": 456
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-249.txt": {
+   "hash": "3a7445bcc4ea",
+   "bytes": 5213
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-250.txt": {
+   "hash": "4f275810005a",
+   "bytes": 948
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-251.txt": {
+   "hash": "c1d1c3b72a38",
+   "bytes": 913
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-252.txt": {
+   "hash": "66bca9f9be19",
+   "bytes": 491
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-253.txt": {
+   "hash": "03c2244cc8d2",
+   "bytes": 915
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-258.txt": {
+   "hash": "0590ca076256",
+   "bytes": 5192
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-259.txt": {
+   "hash": "7a5d58e10285",
+   "bytes": 9110
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-260.txt": {
+   "hash": "7b3a34978eaf",
+   "bytes": 9302
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-261.txt": {
+   "hash": "c287077aa1d0",
+   "bytes": 8716
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-262.txt": {
+   "hash": "ee9a7accb01b",
+   "bytes": 10749
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-263.txt": {
+   "hash": "f321fa3805af",
+   "bytes": 7987
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-265.txt": {
+   "hash": "259c1a47882d",
+   "bytes": 7098
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-266.txt": {
+   "hash": "43af542a5810",
+   "bytes": 432
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-268.txt": {
+   "hash": "bb06f2946caa",
+   "bytes": 7277
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-269.txt": {
+   "hash": "71e11355a517",
+   "bytes": 8886
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-270.txt": {
+   "hash": "28dd658a95a0",
+   "bytes": 5934
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-271.txt": {
+   "hash": "c0f0c40a0f22",
+   "bytes": 5737
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-272.txt": {
+   "hash": "c1363faf1e5b",
+   "bytes": 551
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-279.txt": {
+   "hash": "8a4882cba111",
+   "bytes": 5731
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-284.txt": {
+   "hash": "d2a592ff790a",
+   "bytes": 9449
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-285.txt": {
+   "hash": "c2d9284bc290",
+   "bytes": 624
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-286.txt": {
+   "hash": "8c535c74433a",
+   "bytes": 13234
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-287.txt": {
+   "hash": "d5a36f335d9c",
+   "bytes": 570
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-289.txt": {
+   "hash": "93e7c58785c9",
+   "bytes": 709
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-290.txt": {
+   "hash": "a0c496e5ce99",
+   "bytes": 1209
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-291.txt": {
+   "hash": "a2beef880faa",
+   "bytes": 651
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-292.txt": {
+   "hash": "c82b45dbac0a",
+   "bytes": 6434
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-293.txt": {
+   "hash": "d3a64de70bd2",
+   "bytes": 781
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-294.txt": {
+   "hash": "6424da5405d3",
+   "bytes": 6949
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-295.txt": {
+   "hash": "0fbf83584362",
+   "bytes": 5667
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-297.txt": {
+   "hash": "c184674fbed0",
+   "bytes": 1014
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-300.txt": {
+   "hash": "63e1a17eba80",
+   "bytes": 1247
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-301.txt": {
+   "hash": "6e05c3bfcfbc",
+   "bytes": 1011
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-302.txt": {
+   "hash": "210a72c408da",
+   "bytes": 555
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-304.txt": {
+   "hash": "8d82778d42c5",
+   "bytes": 781
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-305.txt": {
+   "hash": "aba9badd20ba",
+   "bytes": 653
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-306.txt": {
+   "hash": "ee7a16734e4f",
+   "bytes": 889
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-307.txt": {
+   "hash": "681b08d2759e",
+   "bytes": 778
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-308.txt": {
+   "hash": "9d8e891a4639",
+   "bytes": 564
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-309.txt": {
+   "hash": "3e15cc57f492",
+   "bytes": 7224
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-310.txt": {
+   "hash": "396df38e2bb6",
+   "bytes": 7015
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-311.txt": {
+   "hash": "529f67431ae2",
+   "bytes": 686
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-312.txt": {
+   "hash": "2b0404a5025d",
+   "bytes": 445
+  },
+  "dialogue/zh-Hant-HK/battle/speaker-314.txt": {
+   "hash": "a797993b2621",
+   "bytes": 4477
+  },
+  "dialogue/zh-Hant-HK/battle/special.txt": {
+   "hash": "de06afc3197e",
+   "bytes": 3262
+  },
+  "dialogue/zh-Hant-HK/credits.txt": {
+   "hash": "0021a1a9ca5d",
+   "bytes": 2295
+  },
+  "dialogue/zh-Hant-HK/ending.txt": {
+   "hash": "5e2e4d8e0eb8",
+   "bytes": 733
+  },
+  "dialogue/zh-Hant-HK/intro.txt": {
+   "hash": "66da40dd6025",
+   "bytes": 8712
+  },
+  "dialogue/zh-Hant-HK/story/scene-0000.txt": {
+   "hash": "ac0a879b1e59",
+   "bytes": 5550
+  },
+  "dialogue/zh-Hant-HK/story/scene-0001.txt": {
+   "hash": "e42f5b1ff2a0",
+   "bytes": 8256
+  },
+  "dialogue/zh-Hant-HK/story/scene-0002.txt": {
+   "hash": "3d1c51ac6576",
+   "bytes": 13501
+  },
+  "dialogue/zh-Hant-HK/story/scene-0003.txt": {
+   "hash": "e2cc2cd3066c",
+   "bytes": 10096
+  },
+  "dialogue/zh-Hant-HK/story/scene-0004.txt": {
+   "hash": "c416aac2f5cf",
+   "bytes": 10955
+  },
+  "dialogue/zh-Hant-HK/story/scene-0005.txt": {
+   "hash": "33a080723e2c",
+   "bytes": 10001
+  },
+  "dialogue/zh-Hant-HK/story/scene-0006.txt": {
+   "hash": "6bba131aadd0",
+   "bytes": 9942
+  },
+  "dialogue/zh-Hant-HK/story/scene-0007.txt": {
+   "hash": "c176afb698fa",
+   "bytes": 24731
+  },
+  "dialogue/zh-Hant-HK/story/scene-0008.txt": {
+   "hash": "d98c9e5da3de",
+   "bytes": 4512
+  },
+  "dialogue/zh-Hant-HK/story/scene-0009.txt": {
+   "hash": "88c4e1b6e5d9",
+   "bytes": 17394
+  },
+  "dialogue/zh-Hant-HK/story/scene-0010.txt": {
+   "hash": "d09faf667b66",
+   "bytes": 37327
+  },
+  "dialogue/zh-Hant-HK/story/scene-0011.txt": {
+   "hash": "bddcecaf88e3",
+   "bytes": 32053
+  },
+  "dialogue/zh-Hant-HK/story/scene-0012.txt": {
+   "hash": "556cd08789c1",
+   "bytes": 21795
+  },
+  "dialogue/zh-Hant-HK/story/scene-0013.txt": {
+   "hash": "3c76ae570694",
+   "bytes": 34381
+  },
+  "dialogue/zh-Hant-HK/story/scene-0014.txt": {
+   "hash": "6a1d523a0c86",
+   "bytes": 26756
+  },
+  "dialogue/zh-Hant-HK/story/scene-0015.txt": {
+   "hash": "dfc253a1ca37",
+   "bytes": 50550
+  },
+  "dialogue/zh-Hant-HK/story/scene-0016.txt": {
+   "hash": "5cc9df4fdc4d",
+   "bytes": 42647
+  },
+  "dialogue/zh-Hant-HK/story/scene-0017.txt": {
+   "hash": "1b2496d0f78b",
+   "bytes": 23773
+  },
+  "dialogue/zh-Hant-HK/story/scene-0018.txt": {
+   "hash": "bff3157f89ec",
+   "bytes": 33159
+  },
+  "dialogue/zh-Hant-HK/story/scene-0019.txt": {
+   "hash": "d96242f77c5e",
+   "bytes": 25646
+  },
+  "dialogue/zh-Hant-HK/story/scene-0020.txt": {
+   "hash": "abc45d70a6c3",
+   "bytes": 41170
+  },
+  "dialogue/zh-Hant-HK/story/scene-0021.txt": {
+   "hash": "5509e525ec1b",
+   "bytes": 21630
+  },
+  "dialogue/zh-Hant-HK/story/scene-0022.txt": {
+   "hash": "2d948dedd683",
+   "bytes": 15635
+  },
+  "dialogue/zh-Hant-HK/story/scene-0023.txt": {
+   "hash": "609c6d611f31",
+   "bytes": 22966
+  },
+  "dialogue/zh-Hant-HK/story/scene-0024.txt": {
+   "hash": "26532fc2eb19",
+   "bytes": 36844
+  },
+  "dialogue/zh-Hant-HK/story/scene-0025.txt": {
+   "hash": "059aac6af69a",
+   "bytes": 19072
+  },
+  "dialogue/zh-Hant-HK/story/scene-0026.txt": {
+   "hash": "c1cf2ea71a4d",
+   "bytes": 31211
+  },
+  "dialogue/zh-Hant-HK/story/scene-0027.txt": {
+   "hash": "49a4d12065de",
+   "bytes": 31384
+  },
+  "dialogue/zh-Hant-HK/story/scene-0028.txt": {
+   "hash": "33940f11f8d7",
+   "bytes": 37078
+  },
+  "dialogue/zh-Hant-HK/story/scene-0029.txt": {
+   "hash": "b3ab2ad382f0",
+   "bytes": 38354
+  },
+  "dialogue/zh-Hant-HK/story/scene-0030.txt": {
+   "hash": "229b4bccd734",
+   "bytes": 82867
+  },
+  "dialogue/zh-Hant-HK/story/scene-0031.txt": {
+   "hash": "e601fc3e890d",
+   "bytes": 39022
+  },
+  "dialogue/zh-Hant-HK/story/scene-0032.txt": {
+   "hash": "e62bc55cc1d2",
+   "bytes": 37570
+  },
+  "dialogue/zh-Hant-HK/story/scene-0033.txt": {
+   "hash": "9a7ff8b6f92d",
+   "bytes": 41507
+  },
+  "dialogue/zh-Hant-HK/story/scene-0034.txt": {
+   "hash": "995025484df1",
+   "bytes": 30746
+  },
+  "dialogue/zh-Hant-HK/story/scene-0035.txt": {
+   "hash": "328bc2aa2d80",
+   "bytes": 36151
+  },
+  "dialogue/zh-Hant-HK/story/scene-0036.txt": {
+   "hash": "d5c3825ab945",
+   "bytes": 34734
+  },
+  "dialogue/zh-Hant-HK/story/scene-0037.txt": {
+   "hash": "1fbc8a62b343",
+   "bytes": 42801
+  },
+  "dialogue/zh-Hant-HK/story/scene-0038.txt": {
+   "hash": "92588b1047a3",
+   "bytes": 41703
+  },
+  "dialogue/zh-Hant-HK/story/scene-0039.txt": {
+   "hash": "4de6a71db6c6",
+   "bytes": 50409
+  },
+  "dialogue/zh-Hant-HK/story/scene-0040.txt": {
+   "hash": "39db19998ccb",
+   "bytes": 51991
+  },
+  "dialogue/zh-Hant-HK/story/scene-0041.txt": {
+   "hash": "91795a708638",
+   "bytes": 40354
+  },
+  "dialogue/zh-Hant-HK/story/scene-0042.txt": {
+   "hash": "52668cd5b7cf",
+   "bytes": 29517
+  },
+  "dialogue/zh-Hant-HK/story/scene-0043.txt": {
+   "hash": "04f49a8e1857",
+   "bytes": 55684
+  },
+  "dialogue/zh-Hant-HK/story/scene-0044.txt": {
+   "hash": "247191e25830",
+   "bytes": 50807
+  },
+  "dialogue/zh-Hant-HK/story/scene-0045.txt": {
+   "hash": "eabea8ad0a2f",
+   "bytes": 47806
+  },
+  "dialogue/zh-Hant-HK/story/scene-0046.txt": {
+   "hash": "a22512def445",
+   "bytes": 52950
+  },
+  "dialogue/zh-Hant-HK/story/scene-0047.txt": {
+   "hash": "6412048c1062",
+   "bytes": 50275
+  },
+  "dialogue/zh-Hant-HK/story/scene-0048.txt": {
+   "hash": "608b0616a5d2",
+   "bytes": 39415
+  },
+  "dialogue/zh-Hant-HK/story/scene-0049.txt": {
+   "hash": "48dd007525c8",
+   "bytes": 60196
+  },
+  "dialogue/zh-Hant-HK/story/scene-0050.txt": {
+   "hash": "5146bdeb689b",
+   "bytes": 51457
+  },
+  "dialogue/zh-Hant-HK/story/scene-0051.txt": {
+   "hash": "39a77a8f23d9",
+   "bytes": 49000
+  },
+  "dialogue/zh-Hant-HK/story/scene-0052.txt": {
+   "hash": "7fd8c940f276",
+   "bytes": 34505
+  },
+  "dialogue/zh-Hant-HK/story/scene-0053.txt": {
+   "hash": "3eb2a0b703c4",
+   "bytes": 48325
+  },
+  "dialogue/zh-Hant-HK/story/scene-0054.txt": {
+   "hash": "ef27e8e7ed60",
+   "bytes": 100068
+  },
+  "dialogue/zh-Hant-HK/story/scene-0055.txt": {
+   "hash": "4beb7f998fe6",
+   "bytes": 69851
+  },
+  "dialogue/zh-Hant-HK/story/scene-0056.txt": {
+   "hash": "f494336c77c3",
+   "bytes": 88291
+  },
+  "dialogue/zh-Hant-HK/story/scene-0057.txt": {
+   "hash": "72dba85aab5b",
+   "bytes": 69199
+  },
+  "dialogue/zh-Hant-HK/story/scene-0059.txt": {
+   "hash": "750fad415a4d",
+   "bytes": 70921
+  },
+  "dialogue/zh-Hant-HK/story/scene-0060.txt": {
+   "hash": "082f3a4ab5c5",
+   "bytes": 36878
+  },
+  "dialogue/zh-Hant-HK/story/scene-0061.txt": {
+   "hash": "91d41b4915f0",
+   "bytes": 69171
+  },
+  "dialogue/zh-Hant-HK/story/scene-0062.txt": {
+   "hash": "a74144b83b7e",
+   "bytes": 34912
+  },
+  "dialogue/zh-Hant-HK/story/scene-0063.txt": {
+   "hash": "31fbf8014464",
+   "bytes": 33782
+  },
+  "dialogue/zh-Hant-HK/story/scene-0064.txt": {
+   "hash": "f03118b711ca",
+   "bytes": 42564
+  },
+  "dialogue/zh-Hant-HK/story/scene-0065.txt": {
+   "hash": "277f09582cca",
+   "bytes": 23335
+  },
+  "dialogue/zh-Hant-HK/story/scene-0066.txt": {
+   "hash": "864b98ee2e70",
+   "bytes": 50767
+  },
+  "dialogue/zh-Hant-HK/story/scene-0067.txt": {
+   "hash": "59e2a0062db2",
+   "bytes": 27373
+  },
+  "dialogue/zh-Hant-HK/story/scene-0068.txt": {
+   "hash": "e8f84870580a",
+   "bytes": 20039
+  },
+  "dialogue/zh-Hant-HK/story/scene-0069.txt": {
+   "hash": "2cf7e612319d",
+   "bytes": 58367
+  },
+  "dialogue/zh-Hant-HK/story/scene-0070.txt": {
+   "hash": "512d4d9a6a85",
+   "bytes": 40921
+  },
+  "dialogue/zh-Hant-HK/story/scene-0071.txt": {
+   "hash": "6983dc8ea391",
+   "bytes": 40474
+  },
+  "dialogue/zh-Hant-HK/story/scene-0072.txt": {
+   "hash": "390bde2064a6",
+   "bytes": 31952
+  },
+  "dialogue/zh-Hant-HK/story/scene-0073.txt": {
+   "hash": "ce78d30e67ab",
+   "bytes": 23552
+  },
+  "dialogue/zh-Hant-HK/story/scene-0074.txt": {
+   "hash": "c38e630d41fb",
+   "bytes": 59193
+  },
+  "dialogue/zh-Hant-HK/story/scene-0075.txt": {
+   "hash": "0596ae1f6978",
+   "bytes": 42410
+  },
+  "dialogue/zh-Hant-HK/story/scene-0076.txt": {
+   "hash": "ad9897217e14",
+   "bytes": 59504
+  },
+  "dialogue/zh-Hant-HK/story/scene-0077.txt": {
+   "hash": "d99321e7f602",
+   "bytes": 73755
+  },
+  "dialogue/zh-Hant-HK/story/scene-0078.txt": {
+   "hash": "2f514dae24f3",
+   "bytes": 49402
+  },
+  "dialogue/zh-Hant-HK/story/scene-0079.txt": {
+   "hash": "cf6808c4dc0d",
+   "bytes": 23789
+  },
+  "dialogue/zh-Hant-HK/story/scene-0080.txt": {
+   "hash": "e47c57f700b5",
+   "bytes": 18393
+  },
+  "dialogue/zh-Hant-HK/story/scene-0081.txt": {
+   "hash": "8b9c57cc5137",
+   "bytes": 49538
+  },
+  "dialogue/zh-Hant-HK/story/scene-0082.txt": {
+   "hash": "c5a2f4a0597f",
+   "bytes": 18288
+  },
+  "dialogue/zh-Hant-HK/story/scene-0083.txt": {
+   "hash": "ea7ee8ccbaea",
+   "bytes": 19265
+  },
+  "dialogue/zh-Hant-HK/story/scene-0084.txt": {
+   "hash": "674d48ac7755",
+   "bytes": 85441
+  },
+  "dialogue/zh-Hant-HK/story/scene-0085.txt": {
+   "hash": "94116ab0c0eb",
+   "bytes": 38156
+  },
+  "dialogue/zh-Hant-HK/story/scene-0086.txt": {
+   "hash": "b1daae120d4d",
+   "bytes": 33078
+  },
+  "dialogue/zh-Hant-HK/story/scene-0087.txt": {
+   "hash": "d288e73f8f16",
+   "bytes": 22071
+  },
+  "dialogue/zh-Hant-HK/story/scene-0088.txt": {
+   "hash": "1220a8dd0670",
+   "bytes": 17088
+  },
+  "dialogue/zh-Hant-HK/story/scene-0089.txt": {
+   "hash": "f37187ad9fa8",
+   "bytes": 59551
+  },
+  "dialogue/zh-Hant-HK/story/scene-0090.txt": {
+   "hash": "c88ade329fe9",
+   "bytes": 22909
+  },
+  "dialogue/zh-Hant-HK/story/scene-0091.txt": {
+   "hash": "140fbf5afa99",
+   "bytes": 85037
+  },
+  "dialogue/zh-Hant-HK/story/scene-0092.txt": {
+   "hash": "aec3ed1fa209",
+   "bytes": 64749
+  },
+  "dialogue/zh-Hant-HK/story/scene-0093.txt": {
+   "hash": "70f7ff15cedb",
+   "bytes": 38520
+  },
+  "dialogue/zh-Hant-HK/story/scene-0094.txt": {
+   "hash": "b406078d8523",
+   "bytes": 34810
+  },
+  "dialogue/zh-Hant-HK/story/scene-0095.txt": {
+   "hash": "ff8085ba29f7",
+   "bytes": 27048
+  },
+  "dialogue/zh-Hant-HK/story/scene-0096.txt": {
+   "hash": "8105ceb1970f",
+   "bytes": 26336
+  },
+  "dialogue/zh-Hant-HK/story/scene-0097.txt": {
+   "hash": "63e8029f0946",
+   "bytes": 64435
+  },
+  "dialogue/zh-Hant-HK/story/scene-0098.txt": {
+   "hash": "9f0f5f8a6617",
+   "bytes": 71225
+  },
+  "dialogue/zh-Hant-HK/story/scene-0099.txt": {
+   "hash": "c22e95ad98e7",
+   "bytes": 48095
+  },
+  "dialogue/zh-Hant-HK/story/scene-0100.txt": {
+   "hash": "97ba85e41902",
+   "bytes": 53707
+  },
+  "dialogue/zh-Hant-HK/story/scene-0101.txt": {
+   "hash": "ca95a7df7bf7",
+   "bytes": 63730
+  },
+  "dialogue/zh-Hant-HK/story/scene-0102.txt": {
+   "hash": "e4957c45e787",
+   "bytes": 22907
+  },
+  "dialogue/zh-Hant-HK/story/scene-0103.txt": {
+   "hash": "52791607dca6",
+   "bytes": 95215
+  },
+  "dialogue/zh-Hant-HK/story/scene-0104.txt": {
+   "hash": "fe357ba9bbc6",
+   "bytes": 56805
+  },
+  "dialogue/zh-Hant-HK/story/scene-0105.txt": {
+   "hash": "3307e6c031ab",
+   "bytes": 86930
+  },
+  "dialogue/zh-Hant-HK/story/scene-0106.txt": {
+   "hash": "d99c01390731",
+   "bytes": 36748
+  },
+  "dialogue/zh-Hant-HK/story/scene-0107.txt": {
+   "hash": "8d5b22371ab9",
+   "bytes": 73933
+  },
+  "dialogue/zh-Hant-HK/story/scene-0108.txt": {
+   "hash": "efa511e77718",
+   "bytes": 58480
+  },
+  "dialogue/zh-Hant-HK/story/scene-0109.txt": {
+   "hash": "f58b9f8cc000",
+   "bytes": 1830
+  },
+  "dialogue/zh-Hant-HK/story/scene-0111.txt": {
+   "hash": "10e0a7aa1e6f",
+   "bytes": 1654
+  },
+  "dialogue/zh-Hant-HK/story/scene-0113.txt": {
+   "hash": "29c4152029f8",
+   "bytes": 2073
+  },
+  "dialogue/zh-Hant-HK/story/scene-0115.txt": {
+   "hash": "e837e1179f53",
+   "bytes": 1918
+  },
+  "dialogue/zh-Hant-HK/story/scene-0117.txt": {
+   "hash": "238275ce4177",
+   "bytes": 1970
+  },
+  "dialogue/zh-Hant-HK/story/scene-0119.txt": {
+   "hash": "405f9be8f117",
+   "bytes": 1263
+  },
+  "dialogue/zh-Hant-HK/story/scene-0121.txt": {
+   "hash": "90b52616c0f8",
+   "bytes": 2198
+  },
+  "dialogue/zh-Hant-HK/story/scene-0123.txt": {
+   "hash": "d361d705c22f",
+   "bytes": 7667
+  },
+  "dialogue/zh-Hant-HK/story/scene-0124.txt": {
+   "hash": "d101ab64f860",
+   "bytes": 12419
+  },
+  "dialogue/zh-Hant-HK/story/scene-0128.txt": {
+   "hash": "478c51f35895",
+   "bytes": 31679
+  },
+  "dialogue/zh-Hant-HK/story/scene-0129.txt": {
+   "hash": "28740978f975",
+   "bytes": 49967
+  },
+  "dialogue/zh-Hant-HK/story/scene-0130.txt": {
+   "hash": "bcfff5e2dfb2",
+   "bytes": 15066
+  },
+  "dialogue/zh-Hant-HK/story/scene-0131.txt": {
+   "hash": "5a4fbcf50ab5",
+   "bytes": 13715
+  },
+  "dialogue/zh-Hant-HK/story/scene-0132.txt": {
+   "hash": "bf68100ed42c",
+   "bytes": 14653
+  },
+  "dialogue/zh-Hant-HK/story/scene-0133.txt": {
+   "hash": "3f7aad4d2069",
+   "bytes": 12374
+  },
+  "dialogue/zh-Hant-HK/story/scene-0134.txt": {
+   "hash": "36f447d95c45",
+   "bytes": 12970
+  },
+  "dialogue/zh-Hant-HK/story/scene-0135.txt": {
+   "hash": "5c17605e7adb",
+   "bytes": 17758
+  },
+  "dialogue/zh-Hant-HK/story/scene-0136.txt": {
+   "hash": "ba47f1ded2a8",
+   "bytes": 29237
+  },
+  "dialogue/zh-Hant-HK/story/scene-0137.txt": {
+   "hash": "394d9bdee8f0",
+   "bytes": 89339
+  },
+  "dialogue/zh-Hant-HK/story/scene-0138.txt": {
+   "hash": "8d392cc95797",
+   "bytes": 55743
+  },
+  "dialogue/zh-Hant-HK/story/scene-0139.txt": {
+   "hash": "181677ba970a",
+   "bytes": 60276
+  },
+  "dialogue/zh-Hant-HK/story/scene-0140.txt": {
+   "hash": "6950ac535016",
+   "bytes": 35997
+  },
+  "dialogue/zh-Hant-HK/story/scene-0141.txt": {
+   "hash": "fce0a9752161",
+   "bytes": 25333
+  },
+  "dialogue/zh-Hant/battle/other.txt": {
+   "hash": "6a1fd09757c0",
+   "bytes": 5857
+  },
+  "dialogue/zh-Hant/battle/speaker-003.txt": {
+   "hash": "a6634df3307d",
+   "bytes": 8784
+  },
+  "dialogue/zh-Hant/battle/speaker-004.txt": {
+   "hash": "7cf0a1846a3e",
+   "bytes": 36215
+  },
+  "dialogue/zh-Hant/battle/speaker-007.txt": {
+   "hash": "0df73494d7d6",
+   "bytes": 9403
+  },
+  "dialogue/zh-Hant/battle/speaker-008.txt": {
+   "hash": "cae8296352de",
+   "bytes": 6256
+  },
+  "dialogue/zh-Hant/battle/speaker-009.txt": {
+   "hash": "119b3b5c69b1",
+   "bytes": 10033
+  },
+  "dialogue/zh-Hant/battle/speaker-010.txt": {
+   "hash": "aa61e789c918",
+   "bytes": 6023
+  },
+  "dialogue/zh-Hant/battle/speaker-011.txt": {
+   "hash": "c96ef198a4b8",
+   "bytes": 12034
+  },
+  "dialogue/zh-Hant/battle/speaker-012.txt": {
+   "hash": "b602606d8f05",
+   "bytes": 12075
+  },
+  "dialogue/zh-Hant/battle/speaker-013.txt": {
+   "hash": "d37fd19aaa79",
+   "bytes": 11739
+  },
+  "dialogue/zh-Hant/battle/speaker-014.txt": {
+   "hash": "f252e7d96ef5",
+   "bytes": 5331
+  },
+  "dialogue/zh-Hant/battle/speaker-015.txt": {
+   "hash": "3b9f87d9bb52",
+   "bytes": 4045
+  },
+  "dialogue/zh-Hant/battle/speaker-016.txt": {
+   "hash": "156e2c5feb53",
+   "bytes": 3332
+  },
+  "dialogue/zh-Hant/battle/speaker-017.txt": {
+   "hash": "a173c14de763",
+   "bytes": 4907
+  },
+  "dialogue/zh-Hant/battle/speaker-018.txt": {
+   "hash": "2883609cada5",
+   "bytes": 13213
+  },
+  "dialogue/zh-Hant/battle/speaker-024.txt": {
+   "hash": "d18c26b37d99",
+   "bytes": 1331
+  },
+  "dialogue/zh-Hant/battle/speaker-025.txt": {
+   "hash": "31b389df6afe",
+   "bytes": 12426
+  },
+  "dialogue/zh-Hant/battle/speaker-026.txt": {
+   "hash": "853dc00a69ca",
+   "bytes": 11815
+  },
+  "dialogue/zh-Hant/battle/speaker-027.txt": {
+   "hash": "2f89fefef05d",
+   "bytes": 26312
+  },
+  "dialogue/zh-Hant/battle/speaker-028.txt": {
+   "hash": "562ff0514ecf",
+   "bytes": 31932
+  },
+  "dialogue/zh-Hant/battle/speaker-029.txt": {
+   "hash": "dc784f5b72e0",
+   "bytes": 11082
+  },
+  "dialogue/zh-Hant/battle/speaker-030.txt": {
+   "hash": "8741a1a8a226",
+   "bytes": 12024
+  },
+  "dialogue/zh-Hant/battle/speaker-031.txt": {
+   "hash": "489c459d2fa6",
+   "bytes": 22274
+  },
+  "dialogue/zh-Hant/battle/speaker-032.txt": {
+   "hash": "3926953b1880",
+   "bytes": 13443
+  },
+  "dialogue/zh-Hant/battle/speaker-033.txt": {
+   "hash": "3890fd093511",
+   "bytes": 5890
+  },
+  "dialogue/zh-Hant/battle/speaker-034.txt": {
+   "hash": "7603831ff365",
+   "bytes": 6627
+  },
+  "dialogue/zh-Hant/battle/speaker-035.txt": {
+   "hash": "0ccffdd54913",
+   "bytes": 4990
+  },
+  "dialogue/zh-Hant/battle/speaker-036.txt": {
+   "hash": "32359f18ed57",
+   "bytes": 10032
+  },
+  "dialogue/zh-Hant/battle/speaker-037.txt": {
+   "hash": "26dc560e0064",
+   "bytes": 3611
+  },
+  "dialogue/zh-Hant/battle/speaker-038.txt": {
+   "hash": "ca59430dabcf",
+   "bytes": 11626
+  },
+  "dialogue/zh-Hant/battle/speaker-039.txt": {
+   "hash": "e1dd1acec830",
+   "bytes": 8010
+  },
+  "dialogue/zh-Hant/battle/speaker-040.txt": {
+   "hash": "f9857baf8e3b",
+   "bytes": 5289
+  },
+  "dialogue/zh-Hant/battle/speaker-041.txt": {
+   "hash": "cc6b2f024a0e",
+   "bytes": 10770
+  },
+  "dialogue/zh-Hant/battle/speaker-042.txt": {
+   "hash": "b70a688b5478",
+   "bytes": 10312
+  },
+  "dialogue/zh-Hant/battle/speaker-043.txt": {
+   "hash": "4a1752f9e736",
+   "bytes": 10034
+  },
+  "dialogue/zh-Hant/battle/speaker-045.txt": {
+   "hash": "c6b7ae96dfcb",
+   "bytes": 5958
+  },
+  "dialogue/zh-Hant/battle/speaker-046.txt": {
+   "hash": "9353a6fc6a4b",
+   "bytes": 11573
+  },
+  "dialogue/zh-Hant/battle/speaker-049.txt": {
+   "hash": "420dec96be7b",
+   "bytes": 5691
+  },
+  "dialogue/zh-Hant/battle/speaker-050.txt": {
+   "hash": "e0a4c0ef131e",
+   "bytes": 8062
+  },
+  "dialogue/zh-Hant/battle/speaker-051.txt": {
+   "hash": "72815b3976f0",
+   "bytes": 4677
+  },
+  "dialogue/zh-Hant/battle/speaker-052.txt": {
+   "hash": "ec22c3c8f89b",
+   "bytes": 10785
+  },
+  "dialogue/zh-Hant/battle/speaker-053.txt": {
+   "hash": "ede3cb90e0c1",
+   "bytes": 5995
+  },
+  "dialogue/zh-Hant/battle/speaker-054.txt": {
+   "hash": "6f97b787029c",
+   "bytes": 5366
+  },
+  "dialogue/zh-Hant/battle/speaker-055.txt": {
+   "hash": "be49f18d9664",
+   "bytes": 10476
+  },
+  "dialogue/zh-Hant/battle/speaker-056.txt": {
+   "hash": "5a11a2221439",
+   "bytes": 5869
+  },
+  "dialogue/zh-Hant/battle/speaker-057.txt": {
+   "hash": "80574ae502f1",
+   "bytes": 6845
+  },
+  "dialogue/zh-Hant/battle/speaker-058.txt": {
+   "hash": "9fda516ab0da",
+   "bytes": 8528
+  },
+  "dialogue/zh-Hant/battle/speaker-059.txt": {
+   "hash": "782650dbd4c4",
+   "bytes": 5537
+  },
+  "dialogue/zh-Hant/battle/speaker-060.txt": {
+   "hash": "cca5176c93c9",
+   "bytes": 4682
+  },
+  "dialogue/zh-Hant/battle/speaker-061.txt": {
+   "hash": "083118edd5f0",
+   "bytes": 5477
+  },
+  "dialogue/zh-Hant/battle/speaker-062.txt": {
+   "hash": "61490b708e85",
+   "bytes": 4946
+  },
+  "dialogue/zh-Hant/battle/speaker-063.txt": {
+   "hash": "06aaca989bdd",
+   "bytes": 4928
+  },
+  "dialogue/zh-Hant/battle/speaker-064.txt": {
+   "hash": "aeeb1fa0f9dd",
+   "bytes": 5121
+  },
+  "dialogue/zh-Hant/battle/speaker-065.txt": {
+   "hash": "9aa39e0b35c4",
+   "bytes": 7667
+  },
+  "dialogue/zh-Hant/battle/speaker-066.txt": {
+   "hash": "ab2fdbb2ad70",
+   "bytes": 8387
+  },
+  "dialogue/zh-Hant/battle/speaker-067.txt": {
+   "hash": "c60ea6240cf4",
+   "bytes": 6288
+  },
+  "dialogue/zh-Hant/battle/speaker-068.txt": {
+   "hash": "9779a20a236a",
+   "bytes": 4509
+  },
+  "dialogue/zh-Hant/battle/speaker-069.txt": {
+   "hash": "2887772e5654",
+   "bytes": 7239
+  },
+  "dialogue/zh-Hant/battle/speaker-070.txt": {
+   "hash": "f9c1c5d6ff3d",
+   "bytes": 9041
+  },
+  "dialogue/zh-Hant/battle/speaker-072.txt": {
+   "hash": "2ed685cdaafd",
+   "bytes": 5524
+  },
+  "dialogue/zh-Hant/battle/speaker-073.txt": {
+   "hash": "3317d28058a8",
+   "bytes": 8561
+  },
+  "dialogue/zh-Hant/battle/speaker-074.txt": {
+   "hash": "ce39272a4f55",
+   "bytes": 7980
+  },
+  "dialogue/zh-Hant/battle/speaker-075.txt": {
+   "hash": "378f11ac6f2a",
+   "bytes": 6035
+  },
+  "dialogue/zh-Hant/battle/speaker-077.txt": {
+   "hash": "1e2612d1b7b4",
+   "bytes": 5017
+  },
+  "dialogue/zh-Hant/battle/speaker-078.txt": {
+   "hash": "6c48de7fa03b",
+   "bytes": 4949
+  },
+  "dialogue/zh-Hant/battle/speaker-079.txt": {
+   "hash": "4a06be4fb11f",
+   "bytes": 9221
+  },
+  "dialogue/zh-Hant/battle/speaker-080.txt": {
+   "hash": "3a30323d4294",
+   "bytes": 4644
+  },
+  "dialogue/zh-Hant/battle/speaker-081.txt": {
+   "hash": "ebecbef21a86",
+   "bytes": 5927
+  },
+  "dialogue/zh-Hant/battle/speaker-082.txt": {
+   "hash": "693d468adf31",
+   "bytes": 5817
+  },
+  "dialogue/zh-Hant/battle/speaker-086.txt": {
+   "hash": "8cae30b79cbd",
+   "bytes": 5227
+  },
+  "dialogue/zh-Hant/battle/speaker-087.txt": {
+   "hash": "cac470d57baa",
+   "bytes": 3640
+  },
+  "dialogue/zh-Hant/battle/speaker-089.txt": {
+   "hash": "f2007fc0dd4c",
+   "bytes": 10795
+  },
+  "dialogue/zh-Hant/battle/speaker-091.txt": {
+   "hash": "25d3e39e6ae3",
+   "bytes": 12241
+  },
+  "dialogue/zh-Hant/battle/speaker-092.txt": {
+   "hash": "ed4979d3a9ec",
+   "bytes": 14638
+  },
+  "dialogue/zh-Hant/battle/speaker-093.txt": {
+   "hash": "e94f0e1bf573",
+   "bytes": 7853
+  },
+  "dialogue/zh-Hant/battle/speaker-095.txt": {
+   "hash": "d0f306fb9c95",
+   "bytes": 14610
+  },
+  "dialogue/zh-Hant/battle/speaker-096.txt": {
+   "hash": "374118ad3738",
+   "bytes": 8640
+  },
+  "dialogue/zh-Hant/battle/speaker-097.txt": {
+   "hash": "3ef8a36441a2",
+   "bytes": 6998
+  },
+  "dialogue/zh-Hant/battle/speaker-098.txt": {
+   "hash": "14a47f29ed36",
+   "bytes": 6431
+  },
+  "dialogue/zh-Hant/battle/speaker-099.txt": {
+   "hash": "07d04d3be04e",
+   "bytes": 3809
+  },
+  "dialogue/zh-Hant/battle/speaker-100.txt": {
+   "hash": "9ed6ba308fc4",
+   "bytes": 6483
+  },
+  "dialogue/zh-Hant/battle/speaker-101.txt": {
+   "hash": "83e196e67b43",
+   "bytes": 13035
+  },
+  "dialogue/zh-Hant/battle/speaker-103.txt": {
+   "hash": "7a7550b7fbf9",
+   "bytes": 5682
+  },
+  "dialogue/zh-Hant/battle/speaker-104.txt": {
+   "hash": "dc0ddfd93f34",
+   "bytes": 1295
+  },
+  "dialogue/zh-Hant/battle/speaker-105.txt": {
+   "hash": "e0bdf480f120",
+   "bytes": 3412
+  },
+  "dialogue/zh-Hant/battle/speaker-106.txt": {
+   "hash": "9c4200ac46fe",
+   "bytes": 3187
+  },
+  "dialogue/zh-Hant/battle/speaker-107.txt": {
+   "hash": "df48c67ebb90",
+   "bytes": 30819
+  },
+  "dialogue/zh-Hant/battle/speaker-108.txt": {
+   "hash": "04876fa3fe4d",
+   "bytes": 33455
+  },
+  "dialogue/zh-Hant/battle/speaker-109.txt": {
+   "hash": "393950d80efa",
+   "bytes": 14252
+  },
+  "dialogue/zh-Hant/battle/speaker-110.txt": {
+   "hash": "f5c07b8a910f",
+   "bytes": 12643
+  },
+  "dialogue/zh-Hant/battle/speaker-111.txt": {
+   "hash": "f3d4eaa4c873",
+   "bytes": 14038
+  },
+  "dialogue/zh-Hant/battle/speaker-112.txt": {
+   "hash": "876535b77725",
+   "bytes": 59095
+  },
+  "dialogue/zh-Hant/battle/speaker-113.txt": {
+   "hash": "6077cf8282f6",
+   "bytes": 24185
+  },
+  "dialogue/zh-Hant/battle/speaker-114.txt": {
+   "hash": "6aae0c7e0a91",
+   "bytes": 17538
+  },
+  "dialogue/zh-Hant/battle/speaker-115.txt": {
+   "hash": "69b7ddc09b2d",
+   "bytes": 12259
+  },
+  "dialogue/zh-Hant/battle/speaker-116.txt": {
+   "hash": "80540a9cb223",
+   "bytes": 13493
+  },
+  "dialogue/zh-Hant/battle/speaker-117.txt": {
+   "hash": "f1540f434dbb",
+   "bytes": 10675
+  },
+  "dialogue/zh-Hant/battle/speaker-118.txt": {
+   "hash": "4c900f37235e",
+   "bytes": 6531
+  },
+  "dialogue/zh-Hant/battle/speaker-119.txt": {
+   "hash": "7611cb52620a",
+   "bytes": 9285
+  },
+  "dialogue/zh-Hant/battle/speaker-120.txt": {
+   "hash": "c35e4b9e007b",
+   "bytes": 9192
+  },
+  "dialogue/zh-Hant/battle/speaker-121.txt": {
+   "hash": "6686b4bade28",
+   "bytes": 9114
+  },
+  "dialogue/zh-Hant/battle/speaker-123.txt": {
+   "hash": "4bebf8ee34db",
+   "bytes": 5523
+  },
+  "dialogue/zh-Hant/battle/speaker-124.txt": {
+   "hash": "30b9eafa168e",
+   "bytes": 26405
+  },
+  "dialogue/zh-Hant/battle/speaker-125.txt": {
+   "hash": "21061de4fada",
+   "bytes": 5028
+  },
+  "dialogue/zh-Hant/battle/speaker-126.txt": {
+   "hash": "5b27fa2e261a",
+   "bytes": 8028
+  },
+  "dialogue/zh-Hant/battle/speaker-127.txt": {
+   "hash": "3c908f692351",
+   "bytes": 3507
+  },
+  "dialogue/zh-Hant/battle/speaker-128.txt": {
+   "hash": "90f70c715102",
+   "bytes": 4770
+  },
+  "dialogue/zh-Hant/battle/speaker-129.txt": {
+   "hash": "214943039932",
+   "bytes": 11439
+  },
+  "dialogue/zh-Hant/battle/speaker-130.txt": {
+   "hash": "f1abf1357a78",
+   "bytes": 5146
+  },
+  "dialogue/zh-Hant/battle/speaker-131.txt": {
+   "hash": "91eb6fdaebbf",
+   "bytes": 1241
+  },
+  "dialogue/zh-Hant/battle/speaker-132.txt": {
+   "hash": "963720c31f30",
+   "bytes": 1241
+  },
+  "dialogue/zh-Hant/battle/speaker-133.txt": {
+   "hash": "63e10c9e56a2",
+   "bytes": 10336
+  },
+  "dialogue/zh-Hant/battle/speaker-134.txt": {
+   "hash": "53bdd9e7fdf2",
+   "bytes": 1241
+  },
+  "dialogue/zh-Hant/battle/speaker-136.txt": {
+   "hash": "accb9ad2d3cb",
+   "bytes": 1214
+  },
+  "dialogue/zh-Hant/battle/speaker-137.txt": {
+   "hash": "5f1b064f3130",
+   "bytes": 11724
+  },
+  "dialogue/zh-Hant/battle/speaker-138.txt": {
+   "hash": "15e101a8027d",
+   "bytes": 6996
+  },
+  "dialogue/zh-Hant/battle/speaker-139.txt": {
+   "hash": "506112ee8d0c",
+   "bytes": 1214
+  },
+  "dialogue/zh-Hant/battle/speaker-140.txt": {
+   "hash": "806b0f71eac1",
+   "bytes": 4554
+  },
+  "dialogue/zh-Hant/battle/speaker-141.txt": {
+   "hash": "552c63cc5ab7",
+   "bytes": 8909
+  },
+  "dialogue/zh-Hant/battle/speaker-142.txt": {
+   "hash": "8d440f94a288",
+   "bytes": 5482
+  },
+  "dialogue/zh-Hant/battle/speaker-143.txt": {
+   "hash": "f7e11268e7d4",
+   "bytes": 3438
+  },
+  "dialogue/zh-Hant/battle/speaker-144.txt": {
+   "hash": "ef0344a825b4",
+   "bytes": 4030
+  },
+  "dialogue/zh-Hant/battle/speaker-145.txt": {
+   "hash": "104159508c85",
+   "bytes": 10038
+  },
+  "dialogue/zh-Hant/battle/speaker-146.txt": {
+   "hash": "cf66418606d3",
+   "bytes": 4126
+  },
+  "dialogue/zh-Hant/battle/speaker-147.txt": {
+   "hash": "7bf1261c0db8",
+   "bytes": 3899
+  },
+  "dialogue/zh-Hant/battle/speaker-148.txt": {
+   "hash": "fbba62e2aeec",
+   "bytes": 4372
+  },
+  "dialogue/zh-Hant/battle/speaker-149.txt": {
+   "hash": "8f95481246d8",
+   "bytes": 4624
+  },
+  "dialogue/zh-Hant/battle/speaker-150.txt": {
+   "hash": "7f2d7b47eb74",
+   "bytes": 4684
+  },
+  "dialogue/zh-Hant/battle/speaker-151.txt": {
+   "hash": "4de6ff460089",
+   "bytes": 4470
+  },
+  "dialogue/zh-Hant/battle/speaker-152.txt": {
+   "hash": "147068a7ece8",
+   "bytes": 14227
+  },
+  "dialogue/zh-Hant/battle/speaker-153.txt": {
+   "hash": "c005df62ad52",
+   "bytes": 3754
+  },
+  "dialogue/zh-Hant/battle/speaker-154.txt": {
+   "hash": "acfd0ce5e760",
+   "bytes": 5771
+  },
+  "dialogue/zh-Hant/battle/speaker-156.txt": {
+   "hash": "291f999ab71e",
+   "bytes": 8326
+  },
+  "dialogue/zh-Hant/battle/speaker-157.txt": {
+   "hash": "ff8704c15bd6",
+   "bytes": 3887
+  },
+  "dialogue/zh-Hant/battle/speaker-158.txt": {
+   "hash": "508a76b2f58b",
+   "bytes": 5408
+  },
+  "dialogue/zh-Hant/battle/speaker-159.txt": {
+   "hash": "220851fbde46",
+   "bytes": 4023
+  },
+  "dialogue/zh-Hant/battle/speaker-161.txt": {
+   "hash": "1537ff3a4f4d",
+   "bytes": 5291
+  },
+  "dialogue/zh-Hant/battle/speaker-165.txt": {
+   "hash": "feabd0afaea9",
+   "bytes": 11046
+  },
+  "dialogue/zh-Hant/battle/speaker-166.txt": {
+   "hash": "5fdccac10df3",
+   "bytes": 4943
+  },
+  "dialogue/zh-Hant/battle/speaker-168.txt": {
+   "hash": "7859e11bb9f1",
+   "bytes": 7712
+  },
+  "dialogue/zh-Hant/battle/speaker-169.txt": {
+   "hash": "372b7bce9999",
+   "bytes": 4090
+  },
+  "dialogue/zh-Hant/battle/speaker-170.txt": {
+   "hash": "cafebda99daa",
+   "bytes": 8865
+  },
+  "dialogue/zh-Hant/battle/speaker-171.txt": {
+   "hash": "dfeba242b6c1",
+   "bytes": 26040
+  },
+  "dialogue/zh-Hant/battle/speaker-173.txt": {
+   "hash": "db0811a60bc1",
+   "bytes": 5667
+  },
+  "dialogue/zh-Hant/battle/speaker-174.txt": {
+   "hash": "d4f4e713deab",
+   "bytes": 6210
+  },
+  "dialogue/zh-Hant/battle/speaker-175.txt": {
+   "hash": "ba6181db5f63",
+   "bytes": 5505
+  },
+  "dialogue/zh-Hant/battle/speaker-176.txt": {
+   "hash": "43a022bd0eca",
+   "bytes": 6856
+  },
+  "dialogue/zh-Hant/battle/speaker-177.txt": {
+   "hash": "f48fbdb708a5",
+   "bytes": 5859
+  },
+  "dialogue/zh-Hant/battle/speaker-178.txt": {
+   "hash": "799788e7dff4",
+   "bytes": 1241
+  },
+  "dialogue/zh-Hant/battle/speaker-179.txt": {
+   "hash": "19bb89f90b52",
+   "bytes": 13310
+  },
+  "dialogue/zh-Hant/battle/speaker-180.txt": {
+   "hash": "5e6a4d86813c",
+   "bytes": 14044
+  },
+  "dialogue/zh-Hant/battle/speaker-181.txt": {
+   "hash": "9fe5285b5be5",
+   "bytes": 22167
+  },
+  "dialogue/zh-Hant/battle/speaker-182.txt": {
+   "hash": "4b96c899b319",
+   "bytes": 1304
+  },
+  "dialogue/zh-Hant/battle/speaker-183.txt": {
+   "hash": "d6157b693942",
+   "bytes": 1250
+  },
+  "dialogue/zh-Hant/battle/speaker-184.txt": {
+   "hash": "82bd7124adbc",
+   "bytes": 16049
+  },
+  "dialogue/zh-Hant/battle/speaker-185.txt": {
+   "hash": "d29f39a3a5c5",
+   "bytes": 15115
+  },
+  "dialogue/zh-Hant/battle/speaker-186.txt": {
+   "hash": "a33b314a6507",
+   "bytes": 15087
+  },
+  "dialogue/zh-Hant/battle/speaker-187.txt": {
+   "hash": "b0df7bdb8b04",
+   "bytes": 5998
+  },
+  "dialogue/zh-Hant/battle/speaker-188.txt": {
+   "hash": "03b364305884",
+   "bytes": 7078
+  },
+  "dialogue/zh-Hant/battle/speaker-189.txt": {
+   "hash": "5ae75cd6193a",
+   "bytes": 4759
+  },
+  "dialogue/zh-Hant/battle/speaker-190.txt": {
+   "hash": "7e002661814d",
+   "bytes": 5970
+  },
+  "dialogue/zh-Hant/battle/speaker-191.txt": {
+   "hash": "4decfd121926",
+   "bytes": 5691
+  },
+  "dialogue/zh-Hant/battle/speaker-192.txt": {
+   "hash": "e4f7a51b9fe7",
+   "bytes": 6005
+  },
+  "dialogue/zh-Hant/battle/speaker-193.txt": {
+   "hash": "7a30e416891a",
+   "bytes": 5821
+  },
+  "dialogue/zh-Hant/battle/speaker-194.txt": {
+   "hash": "542fa2a587f1",
+   "bytes": 7339
+  },
+  "dialogue/zh-Hant/battle/speaker-195.txt": {
+   "hash": "0203958aa168",
+   "bytes": 41789
+  },
+  "dialogue/zh-Hant/battle/speaker-196.txt": {
+   "hash": "41bfacde0aa4",
+   "bytes": 42999
+  },
+  "dialogue/zh-Hant/battle/speaker-197.txt": {
+   "hash": "ef3274f17688",
+   "bytes": 27778
+  },
+  "dialogue/zh-Hant/battle/speaker-199.txt": {
+   "hash": "d74100027c28",
+   "bytes": 11598
+  },
+  "dialogue/zh-Hant/battle/speaker-201.txt": {
+   "hash": "0da8bcc87f8c",
+   "bytes": 13342
+  },
+  "dialogue/zh-Hant/battle/speaker-204.txt": {
+   "hash": "309ee984d085",
+   "bytes": 6472
+  },
+  "dialogue/zh-Hant/battle/speaker-205.txt": {
+   "hash": "1cafd0a20b4b",
+   "bytes": 6138
+  },
+  "dialogue/zh-Hant/battle/speaker-206.txt": {
+   "hash": "0ac90e7a154b",
+   "bytes": 4651
+  },
+  "dialogue/zh-Hant/battle/speaker-207.txt": {
+   "hash": "d6b014071a97",
+   "bytes": 4310
+  },
+  "dialogue/zh-Hant/battle/speaker-208.txt": {
+   "hash": "243466feda37",
+   "bytes": 3762
+  },
+  "dialogue/zh-Hant/battle/speaker-209.txt": {
+   "hash": "1b3a183f9841",
+   "bytes": 4423
+  },
+  "dialogue/zh-Hant/battle/speaker-210.txt": {
+   "hash": "163b5f5b14dc",
+   "bytes": 3124
+  },
+  "dialogue/zh-Hant/battle/speaker-213.txt": {
+   "hash": "3203412e5500",
+   "bytes": 4311
+  },
+  "dialogue/zh-Hant/battle/speaker-214.txt": {
+   "hash": "d1c39f165463",
+   "bytes": 7094
+  },
+  "dialogue/zh-Hant/battle/speaker-215.txt": {
+   "hash": "1399840013c5",
+   "bytes": 4081
+  },
+  "dialogue/zh-Hant/battle/speaker-216.txt": {
+   "hash": "55ba9098984e",
+   "bytes": 4357
+  },
+  "dialogue/zh-Hant/battle/speaker-217.txt": {
+   "hash": "7dd4eab2d0f9",
+   "bytes": 5672
+  },
+  "dialogue/zh-Hant/battle/speaker-218.txt": {
+   "hash": "8ea9e63549b2",
+   "bytes": 6294
+  },
+  "dialogue/zh-Hant/battle/speaker-220.txt": {
+   "hash": "d0fa760486bf",
+   "bytes": 4206
+  },
+  "dialogue/zh-Hant/battle/speaker-221.txt": {
+   "hash": "3d7872d95ae1",
+   "bytes": 7148
+  },
+  "dialogue/zh-Hant/battle/speaker-222.txt": {
+   "hash": "3ad89527d5a5",
+   "bytes": 6134
+  },
+  "dialogue/zh-Hant/battle/speaker-223.txt": {
+   "hash": "d225e94c96ef",
+   "bytes": 5530
+  },
+  "dialogue/zh-Hant/battle/speaker-224.txt": {
+   "hash": "81ab4d9c2e6c",
+   "bytes": 3990
+  },
+  "dialogue/zh-Hant/battle/speaker-225.txt": {
+   "hash": "dcb8a4d6377e",
+   "bytes": 4449
+  },
+  "dialogue/zh-Hant/battle/speaker-226.txt": {
+   "hash": "c9e043ebeb13",
+   "bytes": 4551
+  },
+  "dialogue/zh-Hant/battle/speaker-227.txt": {
+   "hash": "fadd93a2c69d",
+   "bytes": 4881
+  },
+  "dialogue/zh-Hant/battle/speaker-228.txt": {
+   "hash": "59f27d62f3b7",
+   "bytes": 5181
+  },
+  "dialogue/zh-Hant/battle/speaker-230.txt": {
+   "hash": "da3b5100c526",
+   "bytes": 5807
+  },
+  "dialogue/zh-Hant/battle/speaker-232.txt": {
+   "hash": "c5d3502d9cd2",
+   "bytes": 8076
+  },
+  "dialogue/zh-Hant/battle/speaker-233.txt": {
+   "hash": "3568401ead2c",
+   "bytes": 6439
+  },
+  "dialogue/zh-Hant/battle/speaker-234.txt": {
+   "hash": "2901a6d9058f",
+   "bytes": 7739
+  },
+  "dialogue/zh-Hant/battle/speaker-235.txt": {
+   "hash": "b95892cccbbb",
+   "bytes": 7005
+  },
+  "dialogue/zh-Hant/battle/speaker-236.txt": {
+   "hash": "22249815765e",
+   "bytes": 4635
+  },
+  "dialogue/zh-Hant/battle/speaker-237.txt": {
+   "hash": "6efc13333916",
+   "bytes": 4695
+  },
+  "dialogue/zh-Hant/battle/speaker-238.txt": {
+   "hash": "3bee11a5f87f",
+   "bytes": 4653
+  },
+  "dialogue/zh-Hant/battle/speaker-242.txt": {
+   "hash": "61c27c587a8f",
+   "bytes": 4316
+  },
+  "dialogue/zh-Hant/battle/speaker-243.txt": {
+   "hash": "736fd4f753df",
+   "bytes": 5156
+  },
+  "dialogue/zh-Hant/battle/speaker-245.txt": {
+   "hash": "f0f7aa5ee06e",
+   "bytes": 1241
+  },
+  "dialogue/zh-Hant/battle/speaker-246.txt": {
+   "hash": "5300dc203eff",
+   "bytes": 8415
+  },
+  "dialogue/zh-Hant/battle/speaker-248.txt": {
+   "hash": "968935bb6ba7",
+   "bytes": 3947
+  },
+  "dialogue/zh-Hant/battle/speaker-249.txt": {
+   "hash": "1a252def3c79",
+   "bytes": 5131
+  },
+  "dialogue/zh-Hant/battle/speaker-250.txt": {
+   "hash": "70ffa4314de0",
+   "bytes": 3114
+  },
+  "dialogue/zh-Hant/battle/speaker-251.txt": {
+   "hash": "2f1efe82a774",
+   "bytes": 3493
+  },
+  "dialogue/zh-Hant/battle/speaker-252.txt": {
+   "hash": "07212b40f001",
+   "bytes": 5012
+  },
+  "dialogue/zh-Hant/battle/speaker-253.txt": {
+   "hash": "ed77dfa223c2",
+   "bytes": 4437
+  },
+  "dialogue/zh-Hant/battle/speaker-258.txt": {
+   "hash": "5c7896f9fee3",
+   "bytes": 5110
+  },
+  "dialogue/zh-Hant/battle/speaker-259.txt": {
+   "hash": "53b6ee53acf0",
+   "bytes": 9028
+  },
+  "dialogue/zh-Hant/battle/speaker-260.txt": {
+   "hash": "b4d06a08a641",
+   "bytes": 9190
+  },
+  "dialogue/zh-Hant/battle/speaker-261.txt": {
+   "hash": "69e37e0bdd7c",
+   "bytes": 8634
+  },
+  "dialogue/zh-Hant/battle/speaker-262.txt": {
+   "hash": "81c209df41ab",
+   "bytes": 10847
+  },
+  "dialogue/zh-Hant/battle/speaker-263.txt": {
+   "hash": "181f3e86ac4d",
+   "bytes": 7905
+  },
+  "dialogue/zh-Hant/battle/speaker-264.txt": {
+   "hash": "8e0ebcc188f8",
+   "bytes": 1538
+  },
+  "dialogue/zh-Hant/battle/speaker-265.txt": {
+   "hash": "3663e13aacc0",
+   "bytes": 7016
+  },
+  "dialogue/zh-Hant/battle/speaker-266.txt": {
+   "hash": "3187cea5b7a1",
+   "bytes": 5328
+  },
+  "dialogue/zh-Hant/battle/speaker-268.txt": {
+   "hash": "36134b7fb982",
+   "bytes": 7195
+  },
+  "dialogue/zh-Hant/battle/speaker-269.txt": {
+   "hash": "79ad11423e9a",
+   "bytes": 8939
+  },
+  "dialogue/zh-Hant/battle/speaker-270.txt": {
+   "hash": "8e2e89ff9b35",
+   "bytes": 5852
+  },
+  "dialogue/zh-Hant/battle/speaker-271.txt": {
+   "hash": "02dc42203f58",
+   "bytes": 17777
+  },
+  "dialogue/zh-Hant/battle/speaker-272.txt": {
+   "hash": "5ed6ae2cea12",
+   "bytes": 4086
+  },
+  "dialogue/zh-Hant/battle/speaker-279.txt": {
+   "hash": "8162a6ca9b18",
+   "bytes": 5649
+  },
+  "dialogue/zh-Hant/battle/speaker-284.txt": {
+   "hash": "ebe00fb9cd8f",
+   "bytes": 9355
+  },
+  "dialogue/zh-Hant/battle/speaker-285.txt": {
+   "hash": "abdaf34e5320",
+   "bytes": 5385
+  },
+  "dialogue/zh-Hant/battle/speaker-286.txt": {
+   "hash": "ae4b5a21979f",
+   "bytes": 13152
+  },
+  "dialogue/zh-Hant/battle/speaker-287.txt": {
+   "hash": "1dd07d20336b",
+   "bytes": 1949
+  },
+  "dialogue/zh-Hant/battle/speaker-288.txt": {
+   "hash": "f893520fb5c3",
+   "bytes": 6517
+  },
+  "dialogue/zh-Hant/battle/speaker-289.txt": {
+   "hash": "52a47e391141",
+   "bytes": 6958
+  },
+  "dialogue/zh-Hant/battle/speaker-290.txt": {
+   "hash": "b9d3526af6e6",
+   "bytes": 7014
+  },
+  "dialogue/zh-Hant/battle/speaker-291.txt": {
+   "hash": "82e68fe6b6f2",
+   "bytes": 7684
+  },
+  "dialogue/zh-Hant/battle/speaker-292.txt": {
+   "hash": "1606ec965e2d",
+   "bytes": 6352
+  },
+  "dialogue/zh-Hant/battle/speaker-293.txt": {
+   "hash": "42611e75a7fa",
+   "bytes": 6657
+  },
+  "dialogue/zh-Hant/battle/speaker-294.txt": {
+   "hash": "0396349908a4",
+   "bytes": 6867
+  },
+  "dialogue/zh-Hant/battle/speaker-295.txt": {
+   "hash": "365fe7f60093",
+   "bytes": 5588
+  },
+  "dialogue/zh-Hant/battle/speaker-296.txt": {
+   "hash": "f06ab806767a",
+   "bytes": 6391
+  },
+  "dialogue/zh-Hant/battle/speaker-297.txt": {
+   "hash": "b3540c0441d4",
+   "bytes": 6777
+  },
+  "dialogue/zh-Hant/battle/speaker-298.txt": {
+   "hash": "dceb454e87f0",
+   "bytes": 6180
+  },
+  "dialogue/zh-Hant/battle/speaker-299.txt": {
+   "hash": "2f76075b6c73",
+   "bytes": 3183
+  },
+  "dialogue/zh-Hant/battle/speaker-300.txt": {
+   "hash": "1bef65d159ea",
+   "bytes": 6995
+  },
+  "dialogue/zh-Hant/battle/speaker-301.txt": {
+   "hash": "811cc16d37fa",
+   "bytes": 6741
+  },
+  "dialogue/zh-Hant/battle/speaker-302.txt": {
+   "hash": "b7b758424d73",
+   "bytes": 6280
+  },
+  "dialogue/zh-Hant/battle/speaker-303.txt": {
+   "hash": "96cef584a0fc",
+   "bytes": 5125
+  },
+  "dialogue/zh-Hant/battle/speaker-304.txt": {
+   "hash": "eee9f3ee9fd9",
+   "bytes": 6781
+  },
+  "dialogue/zh-Hant/battle/speaker-305.txt": {
+   "hash": "54981985e838",
+   "bytes": 6276
+  },
+  "dialogue/zh-Hant/battle/speaker-306.txt": {
+   "hash": "61f1a7038c6e",
+   "bytes": 7271
+  },
+  "dialogue/zh-Hant/battle/speaker-307.txt": {
+   "hash": "ffb2afba89d8",
+   "bytes": 8023
+  },
+  "dialogue/zh-Hant/battle/speaker-308.txt": {
+   "hash": "6602ea280fe7",
+   "bytes": 6820
+  },
+  "dialogue/zh-Hant/battle/speaker-309.txt": {
+   "hash": "ee5859f3a89d",
+   "bytes": 7151
+  },
+  "dialogue/zh-Hant/battle/speaker-310.txt": {
+   "hash": "a61765ad81b1",
+   "bytes": 6939
+  },
+  "dialogue/zh-Hant/battle/speaker-311.txt": {
+   "hash": "779d521a9966",
+   "bytes": 7784
+  },
+  "dialogue/zh-Hant/battle/speaker-312.txt": {
+   "hash": "356d4b638ffd",
+   "bytes": 7915
+  },
+  "dialogue/zh-Hant/battle/speaker-313.txt": {
+   "hash": "006ec8225522",
+   "bytes": 1794
+  },
+  "dialogue/zh-Hant/battle/speaker-314.txt": {
+   "hash": "5cfcc7f7ed2d",
+   "bytes": 4395
+  },
+  "dialogue/zh-Hant/battle/speaker-315.txt": {
+   "hash": "c14252a85de2",
+   "bytes": 3201
+  },
+  "dialogue/zh-Hant/battle/speaker-316.txt": {
+   "hash": "8bc9e773c578",
+   "bytes": 3315
+  },
+  "dialogue/zh-Hant/battle/special.txt": {
+   "hash": "5577634ff0f6",
+   "bytes": 3180
+  },
+  "dialogue/zh-Hant/credits.txt": {
+   "hash": "7d433291634b",
+   "bytes": 4621
+  },
+  "dialogue/zh-Hant/ending.txt": {
+   "hash": "c6c047cf4f65",
+   "bytes": 2257
+  },
+  "dialogue/zh-Hant/intro.txt": {
+   "hash": "47398ae81955",
+   "bytes": 13038
+  },
+  "dialogue/zh-Hant/story/scene-0000.txt": {
+   "hash": "5d22bcc36c1f",
+   "bytes": 17505
+  },
+  "dialogue/zh-Hant/story/scene-0001.txt": {
+   "hash": "ac1689f27d57",
+   "bytes": 23029
+  },
+  "dialogue/zh-Hant/story/scene-0002.txt": {
+   "hash": "5801382ba78f",
+   "bytes": 26066
+  },
+  "dialogue/zh-Hant/story/scene-0003.txt": {
+   "hash": "0e1b8ffdcbaa",
+   "bytes": 16447
+  },
+  "dialogue/zh-Hant/story/scene-0004.txt": {
+   "hash": "23546ba5998d",
+   "bytes": 26312
+  },
+  "dialogue/zh-Hant/story/scene-0005.txt": {
+   "hash": "274ba62a9496",
+   "bytes": 22061
+  },
+  "dialogue/zh-Hant/story/scene-0006.txt": {
+   "hash": "c746977752df",
+   "bytes": 20336
+  },
+  "dialogue/zh-Hant/story/scene-0007.txt": {
+   "hash": "b0adaf3a24e3",
+   "bytes": 35797
+  },
+  "dialogue/zh-Hant/story/scene-0008.txt": {
+   "hash": "33f6899b9afe",
+   "bytes": 12900
+  },
+  "dialogue/zh-Hant/story/scene-0009.txt": {
+   "hash": "1f83c66988f9",
+   "bytes": 29582
+  },
+  "dialogue/zh-Hant/story/scene-0010.txt": {
+   "hash": "1913363f8726",
+   "bytes": 43980
+  },
+  "dialogue/zh-Hant/story/scene-0011.txt": {
+   "hash": "85d7ff15f5dd",
+   "bytes": 40474
+  },
+  "dialogue/zh-Hant/story/scene-0012.txt": {
+   "hash": "90396d4150cf",
+   "bytes": 32199
+  },
+  "dialogue/zh-Hant/story/scene-0013.txt": {
+   "hash": "8e57db5903d9",
+   "bytes": 40629
+  },
+  "dialogue/zh-Hant/story/scene-0014.txt": {
+   "hash": "4c64f07672ef",
+   "bytes": 37489
+  },
+  "dialogue/zh-Hant/story/scene-0015.txt": {
+   "hash": "af007c0096d6",
+   "bytes": 64482
+  },
+  "dialogue/zh-Hant/story/scene-0016.txt": {
+   "hash": "f2073cd3a3a2",
+   "bytes": 51000
+  },
+  "dialogue/zh-Hant/story/scene-0017.txt": {
+   "hash": "a987581d26b6",
+   "bytes": 42723
+  },
+  "dialogue/zh-Hant/story/scene-0018.txt": {
+   "hash": "bc0482bf2efc",
+   "bytes": 47403
+  },
+  "dialogue/zh-Hant/story/scene-0019.txt": {
+   "hash": "3b62de285b1f",
+   "bytes": 38095
+  },
+  "dialogue/zh-Hant/story/scene-0020.txt": {
+   "hash": "3ba0a1b9fb11",
+   "bytes": 64705
+  },
+  "dialogue/zh-Hant/story/scene-0021.txt": {
+   "hash": "b20b12c255d9",
+   "bytes": 32472
+  },
+  "dialogue/zh-Hant/story/scene-0022.txt": {
+   "hash": "2fad1e45068b",
+   "bytes": 29902
+  },
+  "dialogue/zh-Hant/story/scene-0023.txt": {
+   "hash": "011a09d724a8",
+   "bytes": 39064
+  },
+  "dialogue/zh-Hant/story/scene-0024.txt": {
+   "hash": "8488378cf4d5",
+   "bytes": 48242
+  },
+  "dialogue/zh-Hant/story/scene-0025.txt": {
+   "hash": "bc985990464f",
+   "bytes": 39892
+  },
+  "dialogue/zh-Hant/story/scene-0026.txt": {
+   "hash": "ef41f1fe97f5",
+   "bytes": 53551
+  },
+  "dialogue/zh-Hant/story/scene-0027.txt": {
+   "hash": "ef05706c81fd",
+   "bytes": 54819
+  },
+  "dialogue/zh-Hant/story/scene-0028.txt": {
+   "hash": "80efc6716211",
+   "bytes": 49885
+  },
+  "dialogue/zh-Hant/story/scene-0029.txt": {
+   "hash": "3b4e82027095",
+   "bytes": 55465
+  },
+  "dialogue/zh-Hant/story/scene-0030.txt": {
+   "hash": "a3a46119ffbf",
+   "bytes": 136328
+  },
+  "dialogue/zh-Hant/story/scene-0031.txt": {
+   "hash": "c4914a90508b",
+   "bytes": 64286
+  },
+  "dialogue/zh-Hant/story/scene-0032.txt": {
+   "hash": "aad5a66230ae",
+   "bytes": 63298
+  },
+  "dialogue/zh-Hant/story/scene-0033.txt": {
+   "hash": "996a3d9acaa1",
+   "bytes": 68696
+  },
+  "dialogue/zh-Hant/story/scene-0034.txt": {
+   "hash": "a593e7579646",
+   "bytes": 37537
+  },
+  "dialogue/zh-Hant/story/scene-0035.txt": {
+   "hash": "393adf11aba3",
+   "bytes": 43807
+  },
+  "dialogue/zh-Hant/story/scene-0036.txt": {
+   "hash": "605f5ceb056c",
+   "bytes": 54910
+  },
+  "dialogue/zh-Hant/story/scene-0037.txt": {
+   "hash": "003988e5ef37",
+   "bytes": 54707
+  },
+  "dialogue/zh-Hant/story/scene-0038.txt": {
+   "hash": "13a0a1f0b244",
+   "bytes": 53520
+  },
+  "dialogue/zh-Hant/story/scene-0039.txt": {
+   "hash": "07df469b4540",
+   "bytes": 60621
+  },
+  "dialogue/zh-Hant/story/scene-0040.txt": {
+   "hash": "a4db828c98cd",
+   "bytes": 75184
+  },
+  "dialogue/zh-Hant/story/scene-0041.txt": {
+   "hash": "74ba5924a087",
+   "bytes": 62370
+  },
+  "dialogue/zh-Hant/story/scene-0042.txt": {
+   "hash": "6285151827dd",
+   "bytes": 47783
+  },
+  "dialogue/zh-Hant/story/scene-0043.txt": {
+   "hash": "c2954ecd342e",
+   "bytes": 104631
+  },
+  "dialogue/zh-Hant/story/scene-0044.txt": {
+   "hash": "ccb796585bbf",
+   "bytes": 79775
+  },
+  "dialogue/zh-Hant/story/scene-0045.txt": {
+   "hash": "f8e276d3c4ef",
+   "bytes": 61189
+  },
+  "dialogue/zh-Hant/story/scene-0046.txt": {
+   "hash": "963651f8c836",
+   "bytes": 86733
+  },
+  "dialogue/zh-Hant/story/scene-0047.txt": {
+   "hash": "11df86bf9d2c",
+   "bytes": 98194
+  },
+  "dialogue/zh-Hant/story/scene-0048.txt": {
+   "hash": "e3d6599f61b4",
+   "bytes": 82001
+  },
+  "dialogue/zh-Hant/story/scene-0049.txt": {
+   "hash": "555377f0bb17",
+   "bytes": 90190
+  },
+  "dialogue/zh-Hant/story/scene-0050.txt": {
+   "hash": "9d888cfb975f",
+   "bytes": 85754
+  },
+  "dialogue/zh-Hant/story/scene-0051.txt": {
+   "hash": "1458c67bf045",
+   "bytes": 77951
+  },
+  "dialogue/zh-Hant/story/scene-0052.txt": {
+   "hash": "e8fb5d98e61f",
+   "bytes": 43533
+  },
+  "dialogue/zh-Hant/story/scene-0053.txt": {
+   "hash": "934730515f13",
+   "bytes": 64784
+  },
+  "dialogue/zh-Hant/story/scene-0054.txt": {
+   "hash": "a5340af7cd68",
+   "bytes": 123296
+  },
+  "dialogue/zh-Hant/story/scene-0055.txt": {
+   "hash": "bc80b7a73354",
+   "bytes": 91727
+  },
+  "dialogue/zh-Hant/story/scene-0056.txt": {
+   "hash": "002acca3cc57",
+   "bytes": 123122
+  },
+  "dialogue/zh-Hant/story/scene-0057.txt": {
+   "hash": "31300ce92b65",
+   "bytes": 91881
+  },
+  "dialogue/zh-Hant/story/scene-0059.txt": {
+   "hash": "7b3e3571d88f",
+   "bytes": 84966
+  },
+  "dialogue/zh-Hant/story/scene-0060.txt": {
+   "hash": "44082318fd5c",
+   "bytes": 46294
+  },
+  "dialogue/zh-Hant/story/scene-0061.txt": {
+   "hash": "0603143cc47d",
+   "bytes": 88425
+  },
+  "dialogue/zh-Hant/story/scene-0062.txt": {
+   "hash": "71ffdb57c6e4",
+   "bytes": 57795
+  },
+  "dialogue/zh-Hant/story/scene-0063.txt": {
+   "hash": "193b953194b0",
+   "bytes": 63763
+  },
+  "dialogue/zh-Hant/story/scene-0064.txt": {
+   "hash": "c4a5f9be589d",
+   "bytes": 58417
+  },
+  "dialogue/zh-Hant/story/scene-0065.txt": {
+   "hash": "44bba9d31b08",
+   "bytes": 34184
+  },
+  "dialogue/zh-Hant/story/scene-0066.txt": {
+   "hash": "309d262d40e6",
+   "bytes": 68212
+  },
+  "dialogue/zh-Hant/story/scene-0067.txt": {
+   "hash": "8167c0914c11",
+   "bytes": 38947
+  },
+  "dialogue/zh-Hant/story/scene-0068.txt": {
+   "hash": "40ead269a4a7",
+   "bytes": 28116
+  },
+  "dialogue/zh-Hant/story/scene-0069.txt": {
+   "hash": "500cc5e81cd3",
+   "bytes": 84380
+  },
+  "dialogue/zh-Hant/story/scene-0070.txt": {
+   "hash": "056d17795256",
+   "bytes": 62813
+  },
+  "dialogue/zh-Hant/story/scene-0071.txt": {
+   "hash": "27a651c775db",
+   "bytes": 54806
+  },
+  "dialogue/zh-Hant/story/scene-0072.txt": {
+   "hash": "f841c4fd51f1",
+   "bytes": 39346
+  },
+  "dialogue/zh-Hant/story/scene-0073.txt": {
+   "hash": "60dd468e481e",
+   "bytes": 29224
+  },
+  "dialogue/zh-Hant/story/scene-0074.txt": {
+   "hash": "339053c714af",
+   "bytes": 70308
+  },
+  "dialogue/zh-Hant/story/scene-0075.txt": {
+   "hash": "5ab3d93d95f4",
+   "bytes": 50779
+  },
+  "dialogue/zh-Hant/story/scene-0076.txt": {
+   "hash": "4d3864028740",
+   "bytes": 72903
+  },
+  "dialogue/zh-Hant/story/scene-0077.txt": {
+   "hash": "10acc97b849e",
+   "bytes": 109492
+  },
+  "dialogue/zh-Hant/story/scene-0078.txt": {
+   "hash": "44c8d7a030f2",
+   "bytes": 81902
+  },
+  "dialogue/zh-Hant/story/scene-0079.txt": {
+   "hash": "179dd5196afa",
+   "bytes": 28451
+  },
+  "dialogue/zh-Hant/story/scene-0080.txt": {
+   "hash": "b20a9a184494",
+   "bytes": 31915
+  },
+  "dialogue/zh-Hant/story/scene-0081.txt": {
+   "hash": "ed397cd89c9b",
+   "bytes": 79000
+  },
+  "dialogue/zh-Hant/story/scene-0082.txt": {
+   "hash": "4b1f07e8c012",
+   "bytes": 36509
+  },
+  "dialogue/zh-Hant/story/scene-0083.txt": {
+   "hash": "de917fa7a282",
+   "bytes": 31377
+  },
+  "dialogue/zh-Hant/story/scene-0084.txt": {
+   "hash": "9adb55ee2166",
+   "bytes": 106511
+  },
+  "dialogue/zh-Hant/story/scene-0085.txt": {
+   "hash": "7a25fb92cd9b",
+   "bytes": 53643
+  },
+  "dialogue/zh-Hant/story/scene-0086.txt": {
+   "hash": "3ce3ad498706",
+   "bytes": 39074
+  },
+  "dialogue/zh-Hant/story/scene-0087.txt": {
+   "hash": "786db6bb789c",
+   "bytes": 27852
+  },
+  "dialogue/zh-Hant/story/scene-0088.txt": {
+   "hash": "1395cb764aba",
+   "bytes": 20182
+  },
+  "dialogue/zh-Hant/story/scene-0089.txt": {
+   "hash": "3d8ea0b3637a",
+   "bytes": 96503
+  },
+  "dialogue/zh-Hant/story/scene-0090.txt": {
+   "hash": "6122217e53ae",
+   "bytes": 48021
+  },
+  "dialogue/zh-Hant/story/scene-0091.txt": {
+   "hash": "2b8e7d5fb854",
+   "bytes": 128782
+  },
+  "dialogue/zh-Hant/story/scene-0092.txt": {
+   "hash": "906d2085a779",
+   "bytes": 103318
+  },
+  "dialogue/zh-Hant/story/scene-0093.txt": {
+   "hash": "0313294a4e16",
+   "bytes": 61191
+  },
+  "dialogue/zh-Hant/story/scene-0094.txt": {
+   "hash": "35703efb8bdf",
+   "bytes": 53958
+  },
+  "dialogue/zh-Hant/story/scene-0095.txt": {
+   "hash": "78d78a6644a8",
+   "bytes": 35361
+  },
+  "dialogue/zh-Hant/story/scene-0096.txt": {
+   "hash": "5e35de23813f",
+   "bytes": 35220
+  },
+  "dialogue/zh-Hant/story/scene-0097.txt": {
+   "hash": "aab59f314b64",
+   "bytes": 69984
+  },
+  "dialogue/zh-Hant/story/scene-0098.txt": {
+   "hash": "af08c22cf948",
+   "bytes": 86853
+  },
+  "dialogue/zh-Hant/story/scene-0099.txt": {
+   "hash": "3b5dacd57a2a",
+   "bytes": 59194
+  },
+  "dialogue/zh-Hant/story/scene-0100.txt": {
+   "hash": "1199bdc952ed",
+   "bytes": 68793
+  },
+  "dialogue/zh-Hant/story/scene-0101.txt": {
+   "hash": "256fdd90fa4a",
+   "bytes": 81051
+  },
+  "dialogue/zh-Hant/story/scene-0102.txt": {
+   "hash": "63afe0c80a29",
+   "bytes": 47895
+  },
+  "dialogue/zh-Hant/story/scene-0103.txt": {
+   "hash": "8184be171bf0",
+   "bytes": 110356
+  },
+  "dialogue/zh-Hant/story/scene-0104.txt": {
+   "hash": "d7c0c284c4e3",
+   "bytes": 71319
+  },
+  "dialogue/zh-Hant/story/scene-0105.txt": {
+   "hash": "aa4fa7b4b088",
+   "bytes": 109424
+  },
+  "dialogue/zh-Hant/story/scene-0106.txt": {
+   "hash": "fbce07598e35",
+   "bytes": 78636
+  },
+  "dialogue/zh-Hant/story/scene-0107.txt": {
+   "hash": "f4d912d952f5",
+   "bytes": 88244
+  },
+  "dialogue/zh-Hant/story/scene-0108.txt": {
+   "hash": "6334b4d5cfb4",
+   "bytes": 90772
+  },
+  "dialogue/zh-Hant/story/scene-0109.txt": {
+   "hash": "cd78d64f9821",
+   "bytes": 2703
+  },
+  "dialogue/zh-Hant/story/scene-0111.txt": {
+   "hash": "ff0640dbb45f",
+   "bytes": 5272
+  },
+  "dialogue/zh-Hant/story/scene-0113.txt": {
+   "hash": "d97c1ea0514b",
+   "bytes": 4766
+  },
+  "dialogue/zh-Hant/story/scene-0115.txt": {
+   "hash": "03c174c37478",
+   "bytes": 4498
+  },
+  "dialogue/zh-Hant/story/scene-0117.txt": {
+   "hash": "94854fda3678",
+   "bytes": 4865
+  },
+  "dialogue/zh-Hant/story/scene-0119.txt": {
+   "hash": "d39f84c4616c",
+   "bytes": 4911
+  },
+  "dialogue/zh-Hant/story/scene-0121.txt": {
+   "hash": "3fca0df83f61",
+   "bytes": 6253
+  },
+  "dialogue/zh-Hant/story/scene-0123.txt": {
+   "hash": "7aed5ec6ee33",
+   "bytes": 12068
+  },
+  "dialogue/zh-Hant/story/scene-0124.txt": {
+   "hash": "b2cd32282c68",
+   "bytes": 24322
+  },
+  "dialogue/zh-Hant/story/scene-0128.txt": {
+   "hash": "70a83baddd51",
+   "bytes": 38018
+  },
+  "dialogue/zh-Hant/story/scene-0129.txt": {
+   "hash": "677e85396994",
+   "bytes": 60477
+  },
+  "dialogue/zh-Hant/story/scene-0130.txt": {
+   "hash": "46d64a604e8d",
+   "bytes": 19293
+  },
+  "dialogue/zh-Hant/story/scene-0131.txt": {
+   "hash": "940f46de7586",
+   "bytes": 25206
+  },
+  "dialogue/zh-Hant/story/scene-0132.txt": {
+   "hash": "9b5f58fab55a",
+   "bytes": 16787
+  },
+  "dialogue/zh-Hant/story/scene-0133.txt": {
+   "hash": "35d9d25943ad",
+   "bytes": 17579
+  },
+  "dialogue/zh-Hant/story/scene-0134.txt": {
+   "hash": "1997c3b46213",
+   "bytes": 15829
+  },
+  "dialogue/zh-Hant/story/scene-0135.txt": {
+   "hash": "81e32910b440",
+   "bytes": 25335
+  },
+  "dialogue/zh-Hant/story/scene-0136.txt": {
+   "hash": "4356f27d960d",
+   "bytes": 36141
+  },
+  "dialogue/zh-Hant/story/scene-0137.txt": {
+   "hash": "32b8c4243007",
+   "bytes": 109568
+  },
+  "dialogue/zh-Hant/story/scene-0138.txt": {
+   "hash": "9bbfd1b57d5a",
+   "bytes": 74076
+  },
+  "dialogue/zh-Hant/story/scene-0139.txt": {
+   "hash": "ab2a466007c7",
+   "bytes": 95996
+  },
+  "dialogue/zh-Hant/story/scene-0140.txt": {
+   "hash": "53074084e08e",
+   "bytes": 85658
+  },
+  "dialogue/zh-Hant/story/scene-0141.txt": {
+   "hash": "1788f79f603c",
+   "bytes": 34124
+  },
+  "library-names.json": {
+   "hash": "1dae8783991a",
+   "bytes": 6448
+  },
+  "locales/en.json": {
+   "hash": "3e781239bbb8",
+   "bytes": 266967
+  },
+  "locales/ja.json": {
+   "hash": "e7b2a8dcd3bc",
+   "bytes": 78871
+  },
+  "locales/ko.json": {
+   "hash": "6de63babc5a8",
+   "bytes": 287893
+  },
+  "locales/zh-Hans.json": {
+   "hash": "846d23aec0d8",
+   "bytes": 269484
+  },
+  "locales/zh-Hant-HK.json": {
+   "hash": "0cf6533791c6",
+   "bytes": 148321
+  },
+  "locales/zh-Hant.json": {
+   "hash": "0314b486d469",
+   "bytes": 270001
+  }
+ }
+}

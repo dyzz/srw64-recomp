@@ -196,7 +196,7 @@
 @16377 Beecha · ビーチャ
 # 触发：使用〈ファンネル／マザーファンネル〉
 > 「俺だってファンネルくらいっ!!」
-“Even I can handle a Funnels!!”
+“Even I can handle Funnels!!”
 
 @16378 Beecha · ビーチャ
 # 触发：使用〈フィンファンネル〉

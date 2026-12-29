@@ -284,7 +284,7 @@ json pad_buttons(const json& params) {
 }
 
 json status(const json& params) {
-    json state={{"vi",srw64_current_vi()},{"mode",srw64_rdram?guest::read(srw64_rdram,0x8015DA02,1):0},{"pid",transport::process_id()},{"run",output.string()},{"host",host_info},
+    json state={{"vi",srw64_current_vi()},{"mode",srw64_rdram?guest::read(srw64_rdram,0x8015DA02,1):0},{"pid",transport::process_id()},{"run",output.string()},{"host",host_info},{"graphics",srw64_graphics_info()},
         {"image_mode",{{"current",presentation::image_mode.current()},{"requested",presentation::image_mode.requested()},
                        {"hd_available",presentation::image_mode.enabled()}}},
         {"aspect",settings::wide_picture()?"auto":"4:3"},{"picture_width",frame::picture_width.load()},

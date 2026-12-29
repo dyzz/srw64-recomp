@@ -179,7 +179,7 @@ it can’t be done.”
 ---
 >  まず帝国軍を倒すっていう
 >  はっきりとした目的があったんだがな」
-we at least had a clear goal: defeat the Imperial army.”
+we at least had a clear goal: defeat the Imperial Army.”
 
 @35294 Quattro · クワトロ
 # 审校：去掉 It can’t be helped
@@ -1821,7 +1821,7 @@ If we detect any targeting, you’ll be shot down without warning.”
 ---
 >  正直いまだに
 >  信じられない気持ちだよ」
-you people actually beat the Imperial army.”
+you people actually beat the Imperial Army.”
 
 @35564 Eiji · エイジ
 # 审校：先輩：英文统一直呼 Gale

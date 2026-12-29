@@ -16,14 +16,14 @@ import argparse
 import hashlib
 import json
 import math
-import os
 from pathlib import Path
 import struct
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / 'src'))
+sys.path[:0] = [str(ROOT / 'src'), str(Path(__file__).resolve().parent)]
 from srw64_rom.resources import ResourceTable  # noqa: E402
+import scenery  # noqa: E402
 
 ROM_SHA256 = 'ee5f4a21d8e5f7827d21199e27800edf250df9a8e4d10befb1a6992df597b13e'
 DEFAULT_OUTPUT = ROOT / 'build/recomp/native-models/assets'
@@ -34,6 +34,9 @@ DEFAULT_OUTPUT = ROOT / 'build/recomp/native-models/assets'
 # display_scale is a presentation choice applied when packing (travelling ships are
 # drawn larger); the authored mesh keeps the design proportions in original units.
 # display_list is the descriptor replaced; name plates and other lists stay original.
+# Every vertex-coloured model but those with shadow False packs the footprint it throws on the map
+# as a sailing ship (shadow_picture). 'baked' holds for a mesh with a texture; one without is
+# vertex-coloured.
 SHIP = 1.3
 MODELS = [
     {'resource_id': 5584, 'name': 'Albion', 'key': 'albion', 'display_scale': SHIP,
@@ -62,35 +65,37 @@ MODELS = [
      'original_sha256': 'a732cef2ac9f3754c4b65bfc9d7c30d0e3f9ab9b24a26a5ebc487b9526a038bf'},
     {'resource_id': 5596, 'name': 'Barge', 'key': 'barge', 'display_list': 0,
      'original_sha256': '036e2dddd099ea685cc51f24b76b611b5f182a0940239c0c2af3bdc11f6d7e55'},
-    {'resource_id': 5598, 'name': 'Axis', 'key': 'axis', 'display_list': 1, 'shading': 'baked',
+    {'resource_id': 5598, 'name': 'Axis', 'key': 'axis', 'display_list': 1, 'shading': 'baked', 'shadow': False,
      'original_sha256': '4e4542dbd1a289773701a65c205c300787e08e1d6843d814aebcd7a046ae2ad8'},
-    {'resource_id': 5607, 'name': 'Fifth Luna', 'key': 'fifth-luna', 'display_list': 0,
+    {'resource_id': 5607, 'name': 'Fifth Luna', 'key': 'fifth-luna', 'display_list': 0, 'shadow': False,
      'original_sha256': 'efaae5560b4655bae2d10febb84e1519f1bd567237da2885d81d0b0091033c63'},
 ]
-# Battle backgrounds, not in the HD pack yet (2026-10-01: left out of 0.3.2; the host
-# draws the originals when the pack has none). SRW64_BATTLE_BACKGROUNDS=1 packs them for a
-# local build.
-BATTLE_BACKGROUNDS = [
+# The battle backgrounds' harbour of record 58; the other scenes are scenery.py's
+# (docs/design/battle-background-hd.md).
+HARBOUR_TONE = (.88, .89, .905)
+MODELS += [
     # docs/design/battle-animation-rendering.md §10: 5837 is the Yokohama
     # harbour of background record 58, its skyline, quay and two ships.
-    # shading 'baked': the mesh carries uvs and an atlas with the lighting baked in
-    # (baked locally in Blender); 'water': no authored mesh, the host shades a plane
-    # with moving waves (HdWaterPS.hlsl). The original's water is two layers: a flat opaque
+    # shading 'painted': the mesh carries uvs into a sheet of tileable materials (1 - alpha:
+    # how much sky it mirrors) and in its vertex colours the light (sun, shadow, sky, occlusion) and, in their
+    # alpha, the way the wall faces (HdPaintedPS.hlsl);
+    # 'water': no authored mesh, a plane of moving swells (waves.png) and wavelets
+    # (wavelets.png) with the shore mirrored in it (shore.png: its near row above its far one, each `mirror_rows`
+    # z and as high as the third number; HdWaterPS.hlsl). The original's water is two layers: a flat opaque
     # plane (5836, y 0) and a wave layer over the whole ground drawn at vertex alpha 178 without
     # depth writes (5838, y 3..14); what is under the surface (a unit's legs) shows through
-    # it. Both keep that: the plane opaque, the surface at the original's alpha.
+    # it. Ours run on behind the camera (the original ends at z 397), so that no edge shows
+    # when it circles. Both keep that: the plane opaque, the surface at the original's alpha.
     # 'hidden' drops a list without drawing.
-    {'resource_id': 5837, 'name': 'Battle harbour city', 'key': 'battle-city', 'shading': 'baked',
+    {'resource_id': 5837, 'name': 'Battle harbour city', 'key': 'battle-city', 'shading': 'painted', 'tone': HARBOUR_TONE,
      'original_sha256': '7e218a6f2ef80b72d2c7a5277de829c074a50de83cf258fa3e5bbd0a7b3d0110'},
-    {'resource_id': 5838, 'name': 'Battle harbour water', 'key': None, 'shading': 'water', 'alpha': 178 / 255,
-     'water': ((-500.0, -341.0), (500.0, 397.0), 6.0),
+    {'resource_id': 5838, 'name': 'Battle harbour water', 'key': 'battle-city', 'shading': 'water', 'alpha': 178 / 255,
+     'water': ((-500.0, -341.0), (500.0, 1400.0), 6.0), 'mirror_rows': (-200.0, -470.0, 160.0), 'tone': HARBOUR_TONE,
      'original_sha256': 'b72663a69ec9274fefea239461d07c2e14f858d391e7d41a93bbae2ece49e511'},
-    {'resource_id': 5836, 'name': 'Battle harbour water (under)', 'key': None, 'shading': 'water', 'alpha': 1.0,
-     'water': ((-500.0, -340.0), (500.0, 389.0), 0.0),
+    {'resource_id': 5836, 'name': 'Battle harbour water (under)', 'key': 'battle-city', 'shading': 'water', 'alpha': 1.0,
+     'water': ((-500.0, -340.0), (500.0, 1400.0), 0.0), 'mirror_rows': (-200.0, -470.0, 160.0), 'tone': HARBOUR_TONE,
      'original_sha256': 'fda1aab5ab26697ef51c47fc71440001aa1acd09a42208c1187896be1b169680'},
 ]
-if os.environ.get('SRW64_BATTLE_BACKGROUNDS') == '1':
-    MODELS += BATTLE_BACKGROUNDS
 # Not handled for now: 5597, index 21, plate 「デビルアクシズ」 (the game's Devil Axis), which
 # no scene places — the デビルアクシズ scenes place the plain Axis; 5601, index 16, a red
 # copy of the 5600 marker nothing creates.
@@ -123,13 +128,16 @@ KOREAN_PLATE_NAMES = {'リーブラ': '리브라', 'ラビアンローズ': '라
                       'フィフス・ルナ': '피프스 루나', 'サイド': '사이드', 'スウィートウォーター': '스위트워터'}
 for _model in MODELS:
     _model['mesh'] = ROOT / f"assets/models/{_model['key']}/mesh.json" if _model['key'] else None
-TEXTURED_STRIDE = 36  # float3 position, float3 normal, float2 uv, uchar4 colour (alpha: 200 glass, 255 matte)
+TEXTURED_STRIDE = 36  # float3 position, float3 normal, float2 uv, uchar4 colour (baked: alpha 200 glass, 255 matte; painted: the light, 127.5 = 1, alpha the wall's azimuth)
+WATER_PICTURES = {'texture': 'waves.png', 'mirror': 'shore.png', 'wavelets': 'wavelets.png'}
 # World-map travel trail (3D33): drawn by load_000A7EC0 801C4960 as one quad per step
 # from the vertex buffer 801C97C0. The host checks this code is resident before it
 # replaces the quads with one smooth ribbon (docs/native/native-ship-model.md).
 TRAIL = {'code_vram': 0x801C4960, 'code_bytes': 0x40, 'vertex_buffer': 0x801C97C0, 'vertex_bytes': 0x3E800}
 OVERLAY_ROM, OVERLAY_VRAM = 0xAAF30, 0x801C5670  # load_000A7EC0 anchor: table 801C5670
 STRIDE = 28
+SHADOW_SIZE = 128   # the footprint's picture, one channel
+SHADOW_BLUR = 2.2   # its soft edge, in map units
 
 
 def digest(data: bytes) -> str:
@@ -247,6 +255,28 @@ def pack_vertices(mesh: dict, scale: float = 1.0) -> bytes:
                     for p, n, c in zip(mesh['positions'], mesh['normals'], mesh['colors']))
 
 
+def shadow_picture(mesh: dict, scale: float = 1.0):
+    """The blurred top-down footprint a sailing ship throws on the map: the picture (its rows run
+    along z), the rectangle it covers (x0, z0, x1, z1) and the mean height of what throws it."""
+    from PIL import Image, ImageDraw, ImageFilter
+    points = [[v * scale for v in p] for p in mesh['positions']]
+    margin = 3 * SHADOW_BLUR
+    x0, z0 = (min(p[k] for p in points) - margin for k in (0, 2))
+    x1, z1 = (max(p[k] for p in points) + margin for k in (0, 2))
+    unit = 8 * SHADOW_SIZE / max(x1 - x0, z1 - z0)   # pixels before it is reduced
+    canvas = Image.new('L', (math.ceil((x1 - x0) * unit), math.ceil((z1 - z0) * unit)), 0)
+    draw = ImageDraw.Draw(canvas)
+    area = height = 0.0
+    for face in mesh['faces']:
+        a, b, c = (points[i] for i in face)
+        draw.polygon([((p[0] - x0) * unit, (p[2] - z0) * unit) for p in (a, b, c)], fill=255)
+        cover = abs((b[0] - a[0]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[0] - a[0]))
+        area += cover
+        height += cover * (a[1] + b[1] + c[1]) / 3
+    picture = canvas.filter(ImageFilter.GaussianBlur(SHADOW_BLUR * unit)).resize((SHADOW_SIZE, SHADOW_SIZE), Image.BOX)
+    return picture, [x0, z0, x1, z1], height / area if area else 0.0
+
+
 def trail_code(rom: bytes) -> bytes:
     start = OVERLAY_ROM + TRAIL['code_vram'] - OVERLAY_VRAM
     return rom[start:start + TRAIL['code_bytes']]
@@ -288,7 +318,9 @@ def build(output: Path) -> dict:
     skipped = []
     for model in MODELS:
         shading = model.get('shading', 'colour')
-        if shading not in ('water', 'hidden') and (model['mesh'] is None or not model['mesh'].exists()):
+        folder = model['mesh'].parent if model['mesh'] else None
+        pictures = WATER_PICTURES if shading == 'water' else {}
+        if shading != 'hidden' and not (folder and all((folder / name).exists() for name in pictures.values() or ['mesh.json'])):
             skipped.append(model['resource_id'])
             continue
         original, _ = table.extract(model['resource_id'])
@@ -296,16 +328,30 @@ def build(output: Path) -> dict:
             raise ValueError(f"resource {model['resource_id']} differs from the modelled original")
         mesh = water_mesh(model['water']) if shading in ('water', 'hidden') else json.loads(model['mesh'].read_text())
         check_mesh(mesh)
+        if shading == 'baked' and 'texture' not in mesh:
+            shading = 'colour'
         commands = triangle_commands(original, model.get('display_list'))
         files = {'vertices': f"{model['resource_id']}.vertices.bin",
                  'indices': f"{model['resource_id']}.indices.bin"}
         scale = model.get('display_scale', 1.0)
         stride = STRIDE if shading == 'colour' else TEXTURED_STRIDE
         (output / files['vertices']).write_bytes(pack_vertices(mesh, scale) if shading == 'colour' else pack_textured(mesh))
-        if shading == 'baked':
-            files['texture'] = f"{model['resource_id']}.texture.png"
-            (output / files['texture']).write_bytes((model['mesh'].parent / mesh['texture']).read_bytes())
+        if shading in ('baked', 'painted'):
+            pictures = {'texture': mesh['texture']}
+        for role, name in pictures.items():
+            # One file however many models use it (a scene's two water layers).
+            files[role] = f"{model['key']}.{name}" if shading == 'water' else f"{model['resource_id']}.{role}.png"
+            (output / files[role]).write_bytes((folder / name).read_bytes())
         (output / files['indices']).write_bytes(pack_indices(mesh))
+        shadow = None
+        if shading == 'colour' and model.get('shadow', True):
+            files['shadow_picture'] = f"{model['resource_id']}.shadow.png"
+            picture, rect, height = shadow_picture(mesh, scale)
+            picture.save(output / files['shadow_picture'])
+            shadow = {'picture': files['shadow_picture'], 'rect': rect, 'height': height}
+        for role in ('texture', 'shadow'):   # an earlier build's
+            if f"{model['resource_id']}.{role}.png" not in files.values():
+                (output / f"{model['resource_id']}.{role}.png").unlink(missing_ok=True)
         plate = None
         if model['resource_id'] in PLATES:
             plate_list, text, key = PLATES[model['resource_id']]
@@ -321,9 +367,12 @@ def build(output: Path) -> dict:
                         'original_bytes': len(original), 'original_sha256': digest(original),
                         'display_list': model.get('display_list'), 'triangle_commands': commands, 'vertex_stride': stride,
                         'shading': shading, 'alpha': model.get('alpha', 1.0),
+                        **({'shadow': shadow} if shadow else {}),
+                        **({'tone': model['tone']} if 'tone' in model else {}),
+                        **({'mirror_rows': model['mirror_rows']} if 'mirror_rows' in model else {}),
                         'vertices_count': len(mesh['positions']), 'triangles': len(mesh['faces']),
                         'display_scale': scale, 'bounds': [[v * scale for v in b] for b in mesh['bounds']] if mesh.get('bounds') else None,
-                        'mesh_sha256': digest(model['mesh'].read_bytes()) if model['mesh'] else None,
+                        'mesh_sha256': digest(model['mesh'].read_bytes()) if shading not in ('water', 'hidden') else None,
                         'sha256': {name: digest((output / name).read_bytes()) for name in files.values()}})
     boards = []
     for resource, board in BOARDS.items():
@@ -344,12 +393,29 @@ def build(output: Path) -> dict:
     trail = {'code_vram': TRAIL['code_vram'], 'code_rom': OVERLAY_ROM + TRAIL['code_vram'] - OVERLAY_VRAM,
              'code_bytes': len(code), 'code_sha256': digest(code),
              'vertex_buffer': TRAIL['vertex_buffer'], 'vertex_bytes': TRAIL['vertex_bytes']}
+    for stale in output.glob('scene.*'):
+        stale.unlink()
+    battle = scenery.build(output, table, triangle_commands, water_mesh, pack_textured)
     for stale in output.glob('*.reference.bin'):  # packs before v2 carried ROM bytes
         stale.unlink()
     manifest = {'schema': 'srw64.native-models.v2', 'rom_sha256': ROM_SHA256, 'models': entries, 'plates': boards, 'trail': trail,
+                'scenery': battle,
                 'without_mesh': skipped, 'not_handled': {str(k): v for k, v in NOT_HANDLED.items()}}
     (output / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     return validate(output)
+
+
+def check_shadow(entry: dict, directory: Path) -> None:
+    from PIL import Image
+    shadow = entry['shadow']
+    if entry.get('shading', 'colour') != 'colour' or shadow['picture'] not in entry['sha256']:
+        raise ValueError('ship shadow on another kind of model or unchecked')
+    x0, z0, x1, z1 = shadow['rect']
+    if not all(math.isfinite(v) for v in (x0, z0, x1, z1, shadow['height'])) or x0 >= x1 or z0 >= z1:
+        raise ValueError('invalid ship shadow place')
+    with Image.open(directory / shadow['picture']) as picture:
+        if picture.mode != 'L' or picture.size != (SHADOW_SIZE, SHADOW_SIZE):
+            raise ValueError('ship shadow is not a one-channel footprint')
 
 
 def validate(directory: Path, rom: bytes | None = None) -> dict:
@@ -397,6 +463,8 @@ def validate(directory: Path, rom: bytes | None = None) -> dict:
             if set(plate['textures']) != set(PLATE_LOCALES) or set(plate['textures'].values()) - set(entry['sha256']):
                 raise ValueError('plate textures missing or unchecked')
         check_original(entry, known[entry['resource_id']]['original_sha256'], lists)
+        if entry.get('shadow') is not None:   # none in packs before 2026-12-27
+            check_shadow(entry, directory)
         vertices = (directory / entry['vertices']).read_bytes()
         indices = (directory / entry['indices']).read_bytes()
         if len(vertices) != entry['vertices_count'] * entry.get('vertex_stride', STRIDE) or len(indices) != entry['triangles'] * 12:
@@ -412,6 +480,7 @@ def validate(directory: Path, rom: bytes | None = None) -> dict:
         if set(entry['textures']) != set(PLATE_LOCALES) or set(entry['textures'].values()) - set(entry['sha256']):
             raise ValueError('plate textures missing or unchecked')
         check_original(entry, board['original_sha256'], [(entry['display_list'], entry['triangle_commands'])])
+    listed |= scenery.validate(manifest.get('scenery', []), directory, table, triangle_commands)
     trail = manifest.get('trail')
     if trail is not None:
         if (trail['code_vram'], trail['code_rom'], trail['code_bytes']) != (
@@ -427,7 +496,7 @@ def validate(directory: Path, rom: bytes | None = None) -> dict:
     return {'path': str(directory), 'manifest_sha256': digest((directory / 'manifest.json').read_bytes()),
             'trail': trail is not None,
             'models': [{k: e[k] for k in ('resource_id', 'name', 'vertices_count', 'triangles')} for e in manifest['models']],
-            'plates': [e['name'] for e in manifest.get('plates', [])]}
+            'plates': [e['name'] for e in manifest.get('plates', [])], 'scenery': len(manifest.get('scenery', []))}
 
 
 def main() -> None:

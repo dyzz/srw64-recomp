@@ -242,7 +242,7 @@ I am not reproaching you.”
 @41791 Haman · ハマーン
 > 「グレミー・トト……
 >  ザビ家の血をひくというが……」
-“Glemy Toto... They say you carry the blood of the Zabi family...”
+“Glemy Toto... They say he carries the blood of the Zabi family...”
 
 @41792 Glemy · グレミー
 # 审校：全局：弯撇号／弯引号

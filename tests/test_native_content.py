@@ -162,6 +162,67 @@ class NativeArtTests(unittest.TestCase):
                 compile_art(root, manifest, root / "failed")
             self.assertFalse((root / "failed").exists())
 
+    def test_sprite_variants_are_copied_and_checked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "input").mkdir()
+            (root / "input/rt64.json").write_text(json.dumps({"configuration": {}, "textures": []}))
+            folder = root / "sprites"
+            folder.mkdir()
+            row = {"scene": 4813, "atlas": 4853, "palette": 4856, "frame": 0, "file": "f0.png", "sha256": sha(b"a"),
+                   "variants": ["f0-b.png", "f0-c.png"], "variants_sha256": [sha(b"b"), sha(b"c")]}
+            for name, data in (("f0.png", b"a"), ("f0-b.png", b"b"), ("f0-c.png", b"c")):
+                (folder / name).write_bytes(data)
+
+            def compiled(row: dict, name: str) -> dict:
+                (folder / "battle-sprites.json").write_text(json.dumps({"schema": "srw64.unit-extra-images.v1", "scale": 5, "images": [row]}))
+                return compile_art(root, {"schema": "srw64.art-pack.v1", "locale": "neutral", "textures": [],
+                                          "source": {"path": "input", "manifest_sha256": sha((root / "input/rt64.json").read_bytes())},
+                                          "battle_sprites": {"path": "sprites", "manifest_sha256": sha((folder / "battle-sprites.json").read_bytes())}},
+                                   root / name)
+            compiled(row, "out")
+            runtime = json.loads((root / "out/srw64-battle-sprites-hd.json").read_text())["images"][0]
+            self.assertEqual(runtime["variants"], ["battle-sprites/f0-b.png", "battle-sprites/f0-c.png"])
+            self.assertEqual((root / "out/battle-sprites/f0-c.png").read_bytes(), b"c")
+            self.assertFalse((root / "out/srw64-battle-sequences.json").exists())
+            with self.assertRaisesRegex(ValueError, "one digest each"):
+                compiled({k: v for k, v in row.items() if k != "variants_sha256"}, "failed")
+            (folder / "f0-c.png").write_bytes(b"edited")
+            with self.assertRaisesRegex(ValueError, "Battle sprite pixels changed: f0-c.png"):
+                compiled(row, "failed")
+            self.assertFalse((root / "failed").exists())
+
+    def test_battle_sequences_land_at_their_own_paths(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "input").mkdir()
+            (root / "input/rt64.json").write_text(json.dumps({"configuration": {}, "textures": []}))
+            folder = root / "blast"
+            (folder / "kill-mob").mkdir(parents=True)
+            for k in (3, 5):
+                (folder / f"kill-mob/k0{k}.png").write_bytes(b"%d" % k)
+
+            def compiled(name: str, **changes) -> dict:
+                row = {"name": "kill-mob", "layers": [{"scene": 4817, "atlas": 4854, "palette": 4857, "actor": 5},
+                                                      {"scene": 4860, "atlas": 4855, "palette": 4858, "actor": 6}],
+                       "growth_end": 26, "end": 37, "span": 384,
+                       "pictures": [{"k": k, "file": f"kill-mob/k0{k}.png", "sha256": sha(b"%d" % k)} for k in (3, 5)], **changes}
+                (folder / "battle-sequences.json").write_text(json.dumps({"schema": "srw64.battle-sequences.v1", "sequences": [row]}))
+                return compile_art(root, {"schema": "srw64.art-pack.v1", "locale": "neutral", "textures": [],
+                                          "source": {"path": "input", "manifest_sha256": sha((root / "input/rt64.json").read_bytes())},
+                                          "battle_sequences": {"path": "blast", "manifest_sha256": sha((folder / "battle-sequences.json").read_bytes())}},
+                                   root / name)
+            self.assertEqual(compiled("out")["battle_sequences"], 2)
+            self.assertEqual((root / "out/kill-mob/k05.png").read_bytes(), b"5")
+            runtime = json.loads((root / "out/srw64-battle-sequences.json").read_text())
+            self.assertEqual(runtime, json.loads((folder / "battle-sequences.json").read_text()))
+            for changes, message in (({"layers": []}, "actors 5 and 6"), ({"end": 20}, "growth_end, end or span"), ({"pictures": []}, "ascending k"),
+                                     ({"pictures": [{"k": 3, "file": "kill-mob/k09.png"}]}, "no picture kill-mob/k09.png"),
+                                     ({"pictures": [{"k": 3, "file": "kill-mob/k03.png"}]}, "pixels changed: kill-mob/k03.png")):
+                with self.assertRaisesRegex(ValueError, message):
+                    compiled("failed", **changes)
+            self.assertFalse((root / "failed").exists())
+
     def test_page_portraits_pick_base_or_silhouette(self):
         from PIL import Image
         with tempfile.TemporaryDirectory() as tmp:

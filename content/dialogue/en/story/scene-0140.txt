@@ -2489,7 +2489,7 @@ lets me return to Byston Well, then I’ll do it. Is that good enough for you?�
 # 审校：全局：弯撇号／弯引号
 > 「自分の部屋ん中に閉じ
 >  こもってますよ。まったく」
-“Locked away alone in that room. Honestly.”
+“He’s shut himself up in his room. Honestly.”
 
 @39164 Roux · ルー
 # 审校：全局：弯撇号／弯引号
@@ -2510,7 +2510,7 @@ Anyone who falls apart over something like this... will never make it through th
 # 审校：全局：弯撇号／弯引号
 > 「それは{HeroNick}だってわかってるわよ。
 >  でも、今は……今だけは、悲しむな
-“{HeroNick} knows that too. But right now... just for now, you can’t tell them not to
+“{HeroNick} knows that too. But right now... just for now, you can’t tell him not to
 ---
 >  なんて、いえないでしょう」
 grieve, can you?”

@@ -80,6 +80,60 @@ def whole_images(root: Path, spec: dict, index_name: str, schema: str, what: str
         if sha(path.read_bytes()) != row["sha256"]:
             raise ValueError(f"{what} pixels changed: {row.get('image', row['file'])}")
         files.append((path, row))
+        # `variants`: more pictures of the same frame (the small explosions), each with its
+        # digest in `variants_sha256`; the host takes them in turn.
+        variants, digests = row.get("variants", []), row.get("variants_sha256", [])
+        if len(variants) != len(digests):
+            raise ValueError(f"{what} variants need one digest each (variants_sha256): {row['file']}")
+        for name, digest in zip(variants, digests):
+            path = inside(folder, name)
+            if sha(path.read_bytes()) != digest:
+                raise ValueError(f"{what} pixels changed: {name}")
+            files.append((path, {"file": name}))
+        # `steps`: the frame drawn again for each step of the palette animation the game plays
+        # on it (the cones of light), each a file, its digest and the colours it stands for.
+        for step in row.get("steps", []):
+            path = inside(folder, step["file"])
+            if not step.get("colors"):
+                raise ValueError(f"{what} palette step needs its colors: {step['file']}")
+            if sha(path.read_bytes()) != step["sha256"]:
+                raise ValueError(f"{what} pixels changed: {step['file']}")
+            files.append((path, {"file": step["file"]}))
+    return index, files
+
+
+def battle_sequences(root: Path, spec: dict) -> tuple[dict, list]:
+    """The big explosions as whole pictures (docs/design/battle-animation-rendering.md §6.4):
+    battle-sequences.json, the list as the host reads it with a sha256 for each picture, and
+    the folders it names. The host leaves a list it cannot use out with a line in its log
+    only, so what it asks for (native_sprite.cpp load_sequences) is asked for here."""
+    folder = inside(root, spec["path"])
+    index_bytes = (folder / "battle-sequences.json").read_bytes()
+    if sha(index_bytes) != spec["manifest_sha256"]:
+        raise ValueError("Battle sequence manifest changed")
+    index = json.loads(index_bytes)
+    if index.get("schema") != "srw64.battle-sequences.v1":
+        raise ValueError("Unsupported battle sequence set")
+
+    def ascending(rows: list) -> bool:
+        ticks = [row["k"] for row in rows]
+        return all(a < b for a, b in zip(ticks, ticks[1:]))
+    files = []
+    for row in index["sequences"]:
+        name, pictures = row["name"], row.get("pictures", [])
+        if sorted(layer["actor"] for layer in row.get("layers", [])) != [5, 6]:
+            raise ValueError(f"Battle sequence {name}: needs the layers of actors 5 and 6")
+        if not 1 <= row.get("growth_end", 0) <= row.get("end", 0) or not row.get("span", 0) > 0:
+            raise ValueError(f"Battle sequence {name}: growth_end, end or span is missing or wrong")
+        if not pictures or not ascending(pictures) or not ascending(row.get("light", [])):
+            raise ValueError(f"Battle sequence {name}: pictures and light must be there in ascending k")
+        for picture in pictures:
+            path = inside(folder, picture["file"])
+            if not path.is_file():
+                raise ValueError(f"Battle sequence {name}: no picture {picture['file']}")
+            if sha(path.read_bytes()) != picture.get("sha256"):
+                raise ValueError(f"Battle sequence pixels changed: {picture['file']}")
+            files.append((path, picture["file"]))
     return index, files
 
 
@@ -100,7 +154,11 @@ def copy_whole_images(index: dict, files: list, output: Path, folder: str, runti
     for path, row in files:
         if not (output / folder / row["file"]).exists():   # rows may share a file
             place(path, output / folder / row["file"], link)
-    runtime = {**index, **{key: [{**row, "file": f"{folder}/{row['file']}"} for row in index[key]] for key in ("images", "scenes") if key in index}}
+    def placed(row: dict) -> dict:
+        variants = {"variants": [f"{folder}/{name}" for name in row["variants"]]} if "variants" in row else {}
+        steps = {"steps": [{**step, "file": f"{folder}/{step['file']}"} for step in row["steps"]]} if "steps" in row else {}
+        return {**row, "file": f"{folder}/{row['file']}", **variants, **steps}
+    runtime = {**index, **{key: [placed(row) for row in index[key]] for key in ("images", "scenes") if key in index}}
     (output / runtime_name).write_text(json.dumps(runtime, indent=2) + "\n")
 
 
@@ -175,6 +233,9 @@ def compile_art(root: Path, manifest: dict, output: Path, maps_in_place: bool = 
     if "battle_sprites" in manifest:
         sprite_index, sprite_files = whole_images(root, manifest["battle_sprites"], "battle-sprites.json",
                                                   "srw64.unit-extra-images.v1", "Battle sprite")
+    sequence_index, sequence_files = None, []
+    if "battle_sequences" in manifest:
+        sequence_index, sequence_files = battle_sequences(root, manifest["battle_sequences"])
     background_index, background_files = None, []
     if "backgrounds" in manifest:
         background_index, background_files = whole_images(root, manifest["backgrounds"], "backgrounds.json",
@@ -215,6 +276,13 @@ def compile_art(root: Path, manifest: dict, output: Path, maps_in_place: bool = 
         copy_whole_images(extra_index, extra_files, output, "unit-extras", "srw64-unit-extras-hd.json", maps_in_place)
     if sprite_index is not None:
         copy_whole_images(sprite_index, sprite_files, output, "battle-sprites", "srw64-battle-sprites-hd.json", maps_in_place)
+    if sequence_index is not None:
+        for path, name in sequence_files:              # kill-mob/k03.png: at the list's own paths
+            target = inside(output, name)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if not target.exists():                    # pictures may share a file
+                place(path, target, maps_in_place)
+        (output / "srw64-battle-sequences.json").write_text(json.dumps(sequence_index, indent=2) + "\n")
     if background_index is not None:
         copy_whole_images(background_index, background_files, output, "backgrounds", "srw64-backgrounds-hd.json", maps_in_place)
     if scene_index is not None:
@@ -248,6 +316,6 @@ def compile_art(root: Path, manifest: dict, output: Path, maps_in_place: bool = 
         (output / "srw64-tactical-maps.json").write_text(json.dumps(
             {"schema": "srw64.tactical-maps-runtime.v1", "root": root_name, "maps": len(maps_index["maps"]),
              "colony_frames": len(maps_index["colony_frames"])}, indent=2) + "\n")
-    return {"path": str(output), "count": len(textures), "portraits": len(portrait_files), "units": len(unit_files), "unit_extras": len(extra_files), "battle_sprites": len(sprite_files), "backgrounds": len(background_files), "scene_images": len(scene_files), "host_images": len(host_files),
+    return {"path": str(output), "count": len(textures), "portraits": len(portrait_files), "units": len(unit_files), "unit_extras": len(extra_files), "battle_sprites": len(sprite_files), "battle_sequences": len(sequence_files), "backgrounds": len(background_files), "scene_images": len(scene_files), "host_images": len(host_files),
             "tactical_maps": len(maps_index["maps"]) if maps_index else 0,
             "manifest_sha256": sha((output / "rt64.json").read_bytes())}

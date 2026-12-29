@@ -21,7 +21,9 @@
 // - a beam (kBeamScenes: drawn to one side of where it stands) has its far end placed the
 //   same way and is stretched between the two, about where it stands;
 // - a backdrop (kBackdropScenes: it covered the original's screen) is enlarged whole about
-//   the screen's centre by the picture's width over the original's.
+//   the screen's centre by the picture's width over the original's;
+// - a strip (kStripScenes: light across the original's screen from edge to edge) is widened
+//   the same way, its height kept.
 // What a scene is comes from all its frames together (battle_spread_scenes.py), never from
 // the frame shown, so a sprite is treated one way for the whole of its animation.
 #include <algorithm>
@@ -226,6 +228,8 @@ inline void apply(uint8_t* ram, std::vector<Saved>& saved) {
             float moved = d, wide = 1, tall = 1, rise = 0;
             if (mode != 0xE && backdrop(scene)) {
                 moved = d * edge; wide = tall = edge; rise = (p[1] - at[1]) * (edge - 1);
+            } else if (mode != 0xE && listed(kStripScenes, scene)) {
+                moved = d * edge; wide = edge;
             } else {
                 // Where it stands: placed() across the picture, except that by its unit, for
                 // an actor that follows one, it keeps its own place, the unit being where the
@@ -252,7 +256,10 @@ inline void apply(uint8_t* ram, std::vector<Saved>& saved) {
                     // between them. (Carried by the correction of where it stands, a beam that
                     // passes a unit out past kInner fell short of the picture's edge.)
                     const float reach = (high > -low ? std::max(now_high, 0.f) : std::min(now_low, 0.f)) * scale[0];
-                    if (std::abs(reach) > 1) wide = std::clamp((placed(d + reach) - moved) / reach, 1.f, 2.f);
+                    float end = d + reach;
+                    // (Some lean into the picture, so their end shows nearer the middle than this has it.)
+                    if (listed(kToEdgeScenes, scene) && std::abs(end) > .75f * half) end = std::copysign(std::max(1.02f * half, 1.12f * std::abs(end)), end);
+                    if (std::abs(reach) > 1) wide = std::clamp((placed(end) - moved) / reach, 1.f, 2.f);
                 }
             }
             if (std::abs(moved - d) < 0.01f && std::abs(wide - 1) < 1e-4f) continue;

@@ -2,6 +2,7 @@
 #include "native_gpu.hpp"
 #include "plume_render_interface_builders.h"
 #include <algorithm>
+#include <atomic>
 #include <chrono>
 #include <cstring>
 #include <deque>
@@ -25,10 +26,18 @@
 #include "HdTrailPS.hlsl.spirv.h"
 #include "HdPlateVS.hlsl.spirv.h"
 #include "HdPlatePS.hlsl.spirv.h"
+#include "HdShadowVS.hlsl.spirv.h"
+#include "HdShadowPS.hlsl.spirv.h"
+#include "HdShipTileVS.hlsl.spirv.h"
+#include "HdShipTilePS.hlsl.spirv.h"
 #include "HdBakedVS.hlsl.spirv.h"
 #include "HdBakedPS.hlsl.spirv.h"
 #include "HdWaterVS.hlsl.spirv.h"
 #include "HdWaterPS.hlsl.spirv.h"
+#include "HdPaintedVS.hlsl.spirv.h"
+#include "HdPaintedPS.hlsl.spirv.h"
+#include "HdSceneryVS.hlsl.spirv.h"
+#include "HdSceneryPS.hlsl.spirv.h"
 #include "HdSpriteVS.hlsl.spirv.h"
 #include "HdSpritePS.hlsl.spirv.h"
 #include "HdPortraitVS.hlsl.spirv.h"
@@ -48,10 +57,18 @@
 #include "HdTrailPS.hlsl.metal.h"
 #include "HdPlateVS.hlsl.metal.h"
 #include "HdPlatePS.hlsl.metal.h"
+#include "HdShadowVS.hlsl.metal.h"
+#include "HdShadowPS.hlsl.metal.h"
+#include "HdShipTileVS.hlsl.metal.h"
+#include "HdShipTilePS.hlsl.metal.h"
 #include "HdBakedVS.hlsl.metal.h"
 #include "HdBakedPS.hlsl.metal.h"
 #include "HdWaterVS.hlsl.metal.h"
 #include "HdWaterPS.hlsl.metal.h"
+#include "HdPaintedVS.hlsl.metal.h"
+#include "HdPaintedPS.hlsl.metal.h"
+#include "HdSceneryVS.hlsl.metal.h"
+#include "HdSceneryPS.hlsl.metal.h"
 #include "HdSpriteVS.hlsl.metal.h"
 #include "HdSpritePS.hlsl.metal.h"
 #include "HdPortraitVS.hlsl.metal.h"
@@ -71,10 +88,18 @@
 #include "HdTrailPS.hlsl.dxil.h"
 #include "HdPlateVS.hlsl.dxil.h"
 #include "HdPlatePS.hlsl.dxil.h"
+#include "HdShadowVS.hlsl.dxil.h"
+#include "HdShadowPS.hlsl.dxil.h"
+#include "HdShipTileVS.hlsl.dxil.h"
+#include "HdShipTilePS.hlsl.dxil.h"
 #include "HdBakedVS.hlsl.dxil.h"
 #include "HdBakedPS.hlsl.dxil.h"
 #include "HdWaterVS.hlsl.dxil.h"
 #include "HdWaterPS.hlsl.dxil.h"
+#include "HdPaintedVS.hlsl.dxil.h"
+#include "HdPaintedPS.hlsl.dxil.h"
+#include "HdSceneryVS.hlsl.dxil.h"
+#include "HdSceneryPS.hlsl.dxil.h"
 #include "HdSpriteVS.hlsl.dxil.h"
 #include "HdSpritePS.hlsl.dxil.h"
 #include "HdPortraitVS.hlsl.dxil.h"
@@ -89,7 +114,7 @@ template<size_t N> Bytes bytes(const char (&value)[N]) { return {reinterpret_cas
 struct Blobs { std::string_view name; Bytes vertex, pixel; RenderShaderFormat format; };
 
 // Every embedded program, for each shader format this platform builds.
-#define SRW64_NATIVE_PROGRAMS(X) X(HdMap) X(HdBackground) X(HdMarker) X(HdModel) X(HdRing) X(HdTrail) X(HdPlate) X(HdSprite) X(HdPortrait) X(HdBaked) X(HdWater)
+#define SRW64_NATIVE_PROGRAMS(X) X(HdMap) X(HdBackground) X(HdMarker) X(HdModel) X(HdRing) X(HdTrail) X(HdPlate) X(HdShadow) X(HdShipTile) X(HdSprite) X(HdPortrait) X(HdBaked) X(HdWater) X(HdPainted) X(HdScenery)
 std::vector<Blobs> embedded() {
     std::vector<Blobs> all;
 #define SRW64_SPIRV(name) all.push_back({#name, bytes(name##VSBlobSPIRV), bytes(name##PSBlobSPIRV), RenderShaderFormat::SPIRV});
@@ -130,6 +155,7 @@ struct Context {
     std::mutex mutex;
 };
 std::unique_ptr<Context> context;
+std::atomic<uint64_t> held_textures{}, held_buffers{};
 using Retired = std::deque<std::pair<std::chrono::steady_clock::time_point, std::shared_ptr<void>>>;
 
 // Moves the expired objects out; the caller drops them after unlocking, because dropping
@@ -191,6 +217,22 @@ uint32_t push_data(const void* data, size_t bytes) {
     return index;
 }
 
+namespace {
+std::vector<void (*)()> idle_checks;
+void check_idle() {
+    static auto next = std::chrono::steady_clock::time_point{};
+    const auto now = std::chrono::steady_clock::now();
+    if (now < next) return;
+    next = now + std::chrono::seconds(2);
+    for (const auto release : idle_checks) release();
+}
+}
+void on_idle_check(void (*release)()) {
+    if (std::find(idle_checks.begin(), idle_checks.end(), release) == idle_checks.end()) idle_checks.push_back(release);
+}
+
+Held held() { return {held_textures.load(), held_buffers.load()}; }
+
 void flush_retired() {
     if (!context) return;
     // As shutdown(): dropping one can retire more, so in rounds, each dropped after unlocking.
@@ -221,7 +263,9 @@ Texture::Texture(uint32_t width, uint32_t height, RenderFormat format, std::vect
 
 Texture::~Texture() {
     // A texture dropped while a recorded draw may still read it waits for that work.
-    if (texture) retire(std::shared_ptr<RenderTexture>(texture.release()));
+    if (!texture) return;
+    held_textures -= bytes_;
+    retire(std::shared_ptr<RenderTexture>(texture.release()));
 }
 
 bool Texture::upload(RenderCommandList* list) {
@@ -254,6 +298,8 @@ bool Texture::upload(RenderCommandList* list) {
     staging->unmap();
     texture = require(context->device->createTexture(RenderTextureDesc::Texture2D(width_, height_, uint32_t(levels.size()), format)),
                       "HD layer texture allocation failed");
+    for (const auto& level : levels) bytes_ += level.size();
+    held_textures += bytes_;
     list->barriers(RenderBarrierStage::COPY, RenderTextureBarrier(texture.get(), RenderTextureLayout::COPY_DEST));
     for (size_t i = 0; i < levels.size(); ++i) {
         const auto& level = layout[i];
@@ -266,6 +312,56 @@ bool Texture::upload(RenderCommandList* list) {
     return true;
 }
 
+struct Tile::Parts {   // destroyed from the last: the framebuffer and views before their textures
+    std::unique_ptr<RenderTexture> colour, depth;
+    std::unique_ptr<RenderTextureView> colour_view, depth_view;
+    std::unique_ptr<RenderFramebuffer> framebuffer;
+};
+
+Tile::Tile(uint32_t width, uint32_t height) : width_(width), height_(height), parts(std::make_shared<Parts>()) {
+    if (!context) throw std::runtime_error("HD layer tile created before the GPU context");
+    const RenderClearValue clear = RenderClearValue::Color(RenderColor(0, 0, 0, 0), kColour);
+    const RenderClearValue far_depth = RenderClearValue::Depth(RenderDepth(1), kDepth);
+    const auto checked = [](auto object, const char* what) {
+        if (!object || !made(context->format, *object)) throw std::runtime_error(what);
+        return object;
+    };
+    parts->colour = checked(context->device->createTexture(RenderTextureDesc::ColorTarget(width, height, kColour, RenderMultisampling(), &clear)),
+                            "HD layer tile colour allocation failed");
+    parts->depth = checked(context->device->createTexture(RenderTextureDesc::DepthTarget(width, height, kDepth, RenderMultisampling(), &far_depth)),
+                           "HD layer tile depth allocation failed");
+    parts->colour_view = checked(parts->colour->createTextureView(RenderTextureViewDesc::Texture2D(kColour)), "HD layer tile view failed");
+    parts->depth_view = checked(parts->depth->createTextureView(RenderTextureViewDesc::Texture2D(kDepth)), "HD layer tile view failed");
+    const RenderTexture* colour = parts->colour.get();
+    parts->framebuffer = checked(context->device->createFramebuffer(RenderFramebufferDesc(&colour, 1, parts->depth.get())),
+                                 "HD layer tile framebuffer failed");
+    held_textures += uint64_t(width) * height * 8;
+}
+
+Tile::~Tile() {
+    held_textures -= uint64_t(width_) * height_ * 8;
+    retire(std::move(parts));
+}
+
+void Tile::begin(RenderCommandList* list) {
+    const RenderTextureBarrier barriers[] = {{parts->colour.get(), RenderTextureLayout::COLOR_WRITE},
+                                             {parts->depth.get(), RenderTextureLayout::DEPTH_WRITE}};
+    list->barriers(RenderBarrierStage::GRAPHICS, barriers, 2);
+    list->setFramebuffer(parts->framebuffer.get());
+    list->clearColor(0, RenderColor(0, 0, 0, 0));
+    list->clearDepth(true, 1);
+}
+
+void Tile::end(RenderCommandList* list) {
+    const RenderTextureBarrier barriers[] = {{parts->colour.get(), RenderTextureLayout::SHADER_READ},
+                                             {parts->depth.get(), RenderTextureLayout::SHADER_READ}};
+    list->barriers(RenderBarrierStage::GRAPHICS, barriers, 2);
+}
+
+RenderFramebuffer* Tile::framebuffer() const { return parts->framebuffer.get(); }
+View Tile::colour() const { return {parts->colour.get(), parts->colour_view.get()}; }
+View Tile::depth() const { return {parts->depth.get(), parts->depth_view.get()}; }
+
 Buffer::Buffer(const std::vector<uint8_t>& bytes) : size_(bytes.size()) {
     if (!context) throw std::runtime_error("HD layer buffer created before the GPU context");
     if (bytes.empty() || bytes.size() % 4) throw std::runtime_error("HD layer buffer size must be a positive multiple of 4");
@@ -275,10 +371,13 @@ Buffer::Buffer(const std::vector<uint8_t>& bytes) : size_(bytes.size()) {
     if (!destination) throw std::runtime_error("Cannot map an HD layer buffer");
     std::memcpy(destination, bytes.data(), bytes.size());
     buffer->unmap();
+    held_buffers += size_;
 }
 
 Buffer::~Buffer() {
-    if (buffer) retire(std::shared_ptr<RenderBuffer>(buffer.release()));
+    if (!buffer) return;
+    held_buffers -= size_;
+    retire(std::shared_ptr<RenderBuffer>(buffer.release()));
 }
 
 std::vector<std::vector<uint8_t>> rgba_mips(std::vector<uint8_t> level0, uint32_t width, uint32_t height) {
@@ -335,6 +434,8 @@ Program::Program(const char* name, std::vector<Slot> slot_list)
             sampler.minFilter = sampler.magFilter = slot.filter.linear ? RenderFilter::LINEAR : RenderFilter::NEAREST;
             sampler.mipmapMode = slot.filter.linear ? RenderMipmapMode::LINEAR : RenderMipmapMode::NEAREST;
             if (!slot.filter.mipmaps) sampler.maxLOD = 0;
+            sampler.anisotropyEnabled = slot.filter.slanted;   // Metal's back end has it on for every sampler
+            sampler.maxAnisotropy = slot.filter.slanted ? 8 : 16;
             sampler.addressU = slot.filter.repeat_u ? RenderTextureAddressMode::WRAP : RenderTextureAddressMode::CLAMP;
             sampler.addressV = slot.filter.repeat_v ? RenderTextureAddressMode::WRAP : RenderTextureAddressMode::CLAMP;
             sampler.addressW = RenderTextureAddressMode::CLAMP;
@@ -363,7 +464,9 @@ std::unique_ptr<RenderDescriptorSet> Program::bind(std::initializer_list<Resourc
     for (const auto& slot : slots) {
         if (slot.kind != Slot::sampler) {
             if (next == resources.end()) throw std::runtime_error(std::string("Too few resources for ") + name);
-            if (slot.kind == Slot::texture) {
+            if (const auto* view = std::get_if<View>(&*next); view && slot.kind == Slot::texture) {
+                set->setTexture(index, view->texture, RenderTextureLayout::SHADER_READ, view->view);
+            } else if (slot.kind == Slot::texture) {
                 auto* texture = std::get<Texture*>(*next);
                 if (!texture->get()) throw std::runtime_error("HD layer texture bound before its upload");
                 set->setTexture(index, texture->get(), RenderTextureLayout::SHADER_READ);
@@ -389,7 +492,9 @@ std::unique_ptr<RenderDescriptorSet> Program::bind_textures(std::span<Texture* c
 bool Program::begin(RenderCommandList* list, RenderFramebuffer* framebuffer, const RT64::NativeMeshDraw& call,
                     const State& state, RenderDescriptorSet* textures, uint32_t data, uint32_t flags) const {
     if (!context || call.colorFormat == RenderFormat::UNKNOWN) return false;
+    check_idle();
     const Key key{call.colorFormat, call.depthFormat, call.sampleCount, state};
+    std::unique_lock lock(pipelines_mutex);
     auto found = pipelines.find(key);
     if (found == pipelines.end()) {
         RenderGraphicsPipelineDesc desc;
@@ -419,13 +524,15 @@ bool Program::begin(RenderCommandList* list, RenderFramebuffer* framebuffer, con
         }
         found = pipelines.emplace(key, require(context->device->createGraphicsPipeline(desc), "HD layer pipeline failed")).first;
     }
+    const RenderPipeline* pipeline = found->second.get();
+    lock.unlock();
     const uint32_t params[4] = {data, flags, 0, 0};
     // The hook's framebuffer is the one RT64 has bound (switchToDepthWrite just before);
     // setting it again would end RT64's render pass and start another for every draw, a
     // full store and load of the picture on a tiler. Draws reopen the pass after a copy.
     (void)framebuffer;
     list->setGraphicsPipelineLayout(layout.get());
-    list->setPipeline(found->second.get());
+    list->setPipeline(pipeline);
     list->setGraphicsDescriptorSet(context->data_set.get(), 0);
     if (textures) list->setGraphicsDescriptorSet(textures, 1);
     list->setGraphicsPushConstants(0, params);
