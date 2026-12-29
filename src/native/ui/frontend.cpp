@@ -4819,9 +4819,17 @@ void focus_funds(Rml::ElementDocument* doc,const std::string& page) {
     // The old figure is selected, so typing replaces it.
     if(auto* field=dynamic_cast<Rml::ElementFormControlInput*>(doc->GetElementById(page+"-funds-input"))){context->Update();field->Focus();field->SetSelectionRange(0,int(field->GetValue().size()));}
 }
+// About how many ems a line takes, before layout. The accented Latin, Greek and Cyrillic
+// letters (U+00C0-U+052F: lead bytes C3-D4) are as narrow as ASCII's, Cyrillic capitals a
+// little wider; everything else (kanji, kana, Hangul, symbols, and × at C3 97) counts as a full em.
 float text_units(const std::string& text) {
     float units=0;
-    for(unsigned char c:text)if((c&0xC0)!=0x80)units+=c<0x80?0.58f:1.f;
+    for(size_t n=0;n<text.size();++n) {
+        const unsigned char c=text[n],next=n+1<text.size()?text[n+1]:0;
+        if((c&0xC0)==0x80)continue;
+        if(c==0xD0 && next<0xB0)units+=0.7f;   // U+0400-U+042F
+        else units+=c<0x80 || (c>=0xC3 && c<=0xD4 && !(c==0xC3 && next==0x97))?0.58f:1.f;
+    }
     return units;
 }
 void intermission_sync() {
