@@ -46,6 +46,8 @@ An unofficial native port of **Super Robot Wars 64** with full English, Chinese 
 
 - With a language MOD based on Japanese chosen, names from other MODs show, such as 「ファイナルダンクーガ」.
 - Text in Cyrillic, Greek and accented Latin letters is no longer drawn too small in the intermission menu and the unit and pilot pages.
+- Long names in the intermission menu shrink one by one instead of making the whole menu small. English gains the most.
+- Long labels of a language MOD stay inside their cells in the settings, the pilot page and the weapon and status windows.
 - HD pictures that have not been shown for a while are freed, so long sessions use less memory.
 
 Earlier changes are on the [website blog](https://srw64.dreamquest.club/en/blog/).
@@ -119,6 +121,8 @@ Please report problems on [GitHub Issues](https://github.com/dyzz/srw64-recomp/i
 
 - 选了以日文为基础的语言 MOD 时，其他 MOD 改的名字能正常显示，比如「ファイナルダンクーガ」。
 - 西里尔字母、希腊字母和带重音的拉丁字母，在场间菜单、机体页和机师页里不再显示得过小。
+- 场间菜单里名字太长的那一项单独缩小，不再让整个菜单的字都变小，英文最明显。
+- 语言 MOD 的长文字不再挤出格子，包括设置页签、机师页、武器窗和机体状态窗。
 - 一段时间没有显示的 HD 图会释放，长时间游玩占用的内存更少。
 
 更早版本的更新见[官网博客](https://srw64.dreamquest.club/zh/blog/)。
