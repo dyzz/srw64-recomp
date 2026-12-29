@@ -880,7 +880,8 @@ void load_sequences(const std::filesystem::path& art_directory) {
             for (const auto& layer : row.at("layers")) {
                 const int actor = layer.at("actor");
                 if (actor != kill_blast::kDisc && actor != kill_blast::kLast) throw std::runtime_error(s.name + ": actor");
-                (actor == kill_blast::kDisc ? s.disc : s.last) = {layer.at("scene"), layer.at("atlas"), layer.at("palette")};
+                Sequence::Layer& to = actor == kill_blast::kDisc ? s.disc : s.last;
+                to.scene = layer.at("scene"); to.atlas = layer.at("atlas"); to.palette = layer.at("palette");
             }
             s.growth_end = row.at("growth_end"); s.end = row.at("end");
             const float span = row.at("span");

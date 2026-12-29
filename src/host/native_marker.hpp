@@ -1,6 +1,7 @@
 #pragma once
 #include <cstdint>
 #include <filesystem>
+#include <vector>
 namespace plume { struct RenderDevice; }
 namespace srw64::n64gl { struct Command; struct MeshTag; }
 namespace srw64::marker {
