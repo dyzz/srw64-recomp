@@ -167,6 +167,39 @@ class CompressHdTests(unittest.TestCase):
                 self.assertEqual(Image.open(art / f"{name}.alpha.png").getpixel((5, 5))[1], 128)
                 self.assertFalse((art / f"{name}.png").exists())
 
+    def test_the_steps_of_a_palette_animation_are_checked_copied_and_split(self):
+        sys.path.insert(0, str(ROOT / "src"))
+        from srw64_native.assets import copy_whole_images, whole_images
+        from srw64_native.catalog import sha
+        compress = load("compress_hd")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            pack, art = root / "pack", root / "art"
+            pack.mkdir()
+            art.mkdir()
+            for name in ("f0", "f0-s0", "f0-s1"):
+                Image.new("RGBA", (40, 40), (200, 90, 30, 128)).save(pack / f"{name}.png")
+            digest = sha((pack / "f0.png").read_bytes())
+            steps = [{"file": f"f0-s{k}.png", "sha256": digest, "colors": {"1": 0xF801 + k}} for k in (0, 1)]
+            row = {"scene": 3895, "atlas": 1, "palette": 2, "frame": 0, "file": "f0.png", "sha256": digest, "margin": 14, "steps": steps}
+
+            def read(row: dict):
+                data = json.dumps({"schema": "s", "scale": 5, "images": [row]}).encode()
+                (pack / "i.json").write_bytes(data)
+                return whole_images(root, {"path": "pack", "manifest_sha256": sha(data)}, "i.json", "s", "Battle sprite")
+            with self.assertRaisesRegex(ValueError, "needs its colors"):
+                read({**row, "steps": [{**steps[0], "colors": {}}]})
+            with self.assertRaisesRegex(ValueError, "pixels changed"):
+                read({**row, "steps": [{**steps[0], "sha256": "0" * 64}]})
+            copy_whole_images(*read(row), art, "battle-sprites", "srw64-battle-sprites-hd.json")
+            compress.compress_units(art, "srw64-battle-sprites-hd.json")
+            made = json.loads((art / "srw64-battle-sprites-hd.json").read_text())["images"][0]
+            self.assertEqual((made["margin"], [s["colors"] for s in made["steps"]]), (14, [s["colors"] for s in steps]))
+            self.assertEqual([s["file"] for s in made["steps"]], ["battle-sprites/f0-s0.jpg", "battle-sprites/f0-s1.jpg"])
+            for step in made["steps"]:
+                self.assertEqual(step["sha256"], compress.sha(art / step["file"]))
+                self.assertTrue((art / step["file"]).with_suffix(".alpha.png").exists())
+
     def test_an_index_naming_files_outside_the_pack_is_refused(self):
         compress = load("compress_hd")
         with tempfile.TemporaryDirectory() as tmp:
@@ -232,10 +265,10 @@ class CutinPackTests(unittest.TestCase):
             root = Path(tmp).resolve()
             pack = root / "pack-v1"
             pack.mkdir()
-            for name in ("4813-1-2-f0", "f0-b", "f0-c", "stray"):
+            for name in ("4813-1-2-f0", "f0-b", "f0-c", "f0-s0", "stray"):
                 (pack / f"{name}.png").write_bytes(name.encode())
             row = {"scene": 4813, "atlas": 1, "palette": 2, "frame": 0, "file": "4813-1-2-f0.png", "sha256": "0" * 64,
-                   "variants": ["f0-b.png", "f0-c.png"], "variants_sha256": ["b", "c"]}
+                   "variants": ["f0-b.png", "f0-c.png"], "variants_sha256": ["b", "c"], "steps": [{"file": "f0-s0.png", "sha256": "d", "colors": {"1": 1}}]}
             (pack / "battle-sprites.json").write_text(json.dumps({"images": [row, {**row, "palette": 3}]}))
             (root / "manifest.json").write_text(json.dumps({"battle_sprites": {"path": "pack-v1"}}))
             (root / "frames.json").write_text(json.dumps({"frames": [{**{k: row[k] for k in ("scene", "atlas", "palette", "frame")}, "set": "explosion"}]}))
@@ -252,6 +285,9 @@ class CutinPackTests(unittest.TestCase):
                 self.assertEqual([r["variants_sha256"] for r in rows], [["b", "c"]] * 2)
                 self.assertTrue((root / name / "f0-c.png").exists())
                 self.assertFalse((root / name / "stray.png").exists())
+                # A palette animation's steps go with the picture they were painted with: one packed afresh has none.
+                self.assertEqual(sum("steps" in r for r in rows), 2 if name == "shared" else 1)
+                self.assertTrue((root / name / "f0-s0.png").exists())
 
 
 class HdVersionTests(unittest.TestCase):

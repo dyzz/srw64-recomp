@@ -15006,8 +15006,8 @@
     "manifest_sha256": "6d94e8e4ddb693ce9d79c6eafa2b8b2b308b135116cfc08d2448604827607c55"
   },
   "battle_sprites": {
-    "path": "assets/hd-ai/cutins/pack-v29",
-    "manifest_sha256": "3660a17558cc4a38cbf7c73093373333bceea5c15004c495df4ed367cf27cf56"
+    "path": "assets/hd-ai/cutins/pack-v33",
+    "manifest_sha256": "1079ee9cecc2eae28ff3d46757273d45c96d687ec88c96386ee05f47a66944db"
   },
   "battle_sequences": {
     "path": "assets/hd-ai/battle-fx/kill-blast-v1",

@@ -177,6 +177,8 @@ def compress_units(art: Path, index_name: str = "srw64-units-hd.json") -> int:
         if "variants" in row:
             made = [split(name) for name in row["variants"]]
             row.update(variants=[m["file"] for m in made], variants_sha256=[m["sha256"] for m in made])
+        for step in row.get("steps", []):
+            step.update({key: split(step["file"])[key] for key in ("file", "sha256")})
     index.update(scale=UNIT_SCALE, limit=UNIT_LIMIT)
     index_path.write_text(json.dumps(index, indent=2) + "\n")
     return len(index["images"])

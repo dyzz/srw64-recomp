@@ -97,6 +97,21 @@ struct Image {
     std::map<std::string, int> localized;
     // Other drawings of the same frame, for the fireballs of a unit shot down (fireball()).
     std::vector<int> variants;
+    // The picture reaches this many of the original's pixels past the frame's parts on every
+    // side: a beam's glow (docs/design/beam-effects.md).
+    float margin = 0;
+    // The game's alpha at which the picture is drawn solid: a script gives its beams three
+    // quarters (190 of 255) for all their life, which on a light's white core shows the sky
+    // through it. Below it the beam fades as the game has it.
+    float solid = 1;
+    // The frame drawn again for each step of the palette animation the game plays on it (the
+    // cones of light, whose colours run along them): used while the live palette has these
+    // colours, in place of a recoloured copy.
+    struct Step { std::vector<std::pair<uint16_t, uint16_t>> colors; int asset = -1; std::vector<uint16_t> ahead; };
+    std::vector<Step> steps;
+    // The scenes an attack is set up with that lead to this frame: read as soon as one of them
+    // is in a running script (watch_attack).
+    std::vector<uint16_t> ahead;
 };
 // A unit's big blast as whole pictures (srw64-battle-sequences.json, battle-animation-rendering.md
 // §6.4), in place of the two layers the game enlarges. Times are ticks of the blast, k in
@@ -149,6 +164,7 @@ struct OwnImage { Image image; std::string file; };
 std::vector<OwnImage> own_images;
 std::mutex asset_mutex;                      // assets, levels and states cross threads
 std::deque<int> queue;
+std::deque<int> later;   // read ahead (watch_attack): taken only when nothing in `queue` waits
 std::condition_variable queue_ready;
 std::condition_variable preload_ready;
 std::thread worker;
@@ -390,9 +406,10 @@ void work() {
         std::vector<uint16_t> from, to;
         {
             std::unique_lock lock(asset_mutex);
-            queue_ready.wait(lock, [] { return stopping || !queue.empty(); });
+            queue_ready.wait(lock, [] { return stopping || !queue.empty() || !later.empty(); });
             if (stopping) return;
-            index = queue.front(); queue.pop_front();
+            auto& next = queue.empty() ? later : queue;
+            index = next.front(); next.pop_front();
             file = assets[size_t(index)]->file;
             file_key = assets[size_t(index)]->key;
             render = assets[size_t(index)]->render;
@@ -484,7 +501,7 @@ void work() {
         asset.units[0] = units[0]; asset.units[1] = units[1];
         asset.origin[0] = origin[0]; asset.origin[1] = origin[1];
         asset.levels = std::move(levels);
-        if (sequence) asset.used = Clock::now();
+        asset.used = Clock::now();   // one read ahead is not stale before its first draw
         asset.state = Asset::ready;
         ++decoded;
         if (asset.preload) preload_ready.notify_all();
@@ -513,15 +530,18 @@ bool is_ready(int index) {
     std::lock_guard lock(asset_mutex);
     return assets[size_t(index)]->state == Asset::ready;
 }
-// Game thread. Ready: drawable now. Otherwise queue it once.
-bool ready(int index) {
+// Game thread. Ready: drawable now. Otherwise queue it once; `ahead`, behind everything a
+// draw is waiting for, until a draw wants it too.
+bool ready(int index, bool ahead = false) {
     std::lock_guard lock(asset_mutex);
     Asset& asset = *assets[size_t(index)];
     if (asset.state == Asset::ready) { asset.used = Clock::now(); return true; }   // not released before its draw
     if (asset.state == Asset::idle) {
         asset.state = Asset::queued;
-        queue.push_back(index);
+        (ahead ? later : queue).push_back(index);
         queue_ready.notify_one();
+    } else if (asset.state == Asset::queued && !ahead) {
+        if (const auto at = std::find(later.begin(), later.end(), index); at != later.end()) { later.erase(at); queue.push_back(index); }
     }
     return false;
 }
@@ -558,8 +578,9 @@ void release_idle() {
     for (auto& asset : assets) {
         if (asset->preload) continue;
         const bool stale = now - asset->used > gpu::kIdle;
-        // A blast's pictures decoded and never drawn (the fight broken off) go as well.
-        if (asset->sequence && !asset->set && asset->state == Asset::ready && stale) {
+        // Pictures decoded and never drawn go as well: a blast's when the fight is broken off,
+        // the ends of a beam that did not happen (a barrier, a miss).
+        if (!asset->set && asset->state == Asset::ready && stale) {
             asset->levels = {}; asset->state = Asset::idle; ++released;
         }
         if (!asset->set) continue;
@@ -1005,6 +1026,53 @@ void watch_kill(const uint8_t* rdram) {
         note("kill-ready:" + std::to_string(kill->since), {{"kind", "kill pictures ready"}, {"pictures", there}, {"after_vi", vi - kill->since}});
 }
 
+// Once a tick in a battle: the pictures of the beams the running scripts are set up with (an
+// attack's actors are all there from its first tick, its beam often seconds from showing), its
+// later scenes and palette steps too, asked for until the script is over. Each frame is a
+// picture of its own, and one not read yet shows the original's for a tick. A hit's script has
+// everything it is set up with read (its explosions, which come one after another).
+void watch_attack(const uint8_t* rdram) {
+    static uint64_t seen = ~0ull;
+    const uint64_t vi = srw64_current_vi();
+    if (vi == seen) return;
+    seen = vi;
+    if (!wide_map::battle_shown() || !hd_enabled()) return;
+    // battle_scenes, the registrations' (scene, atlas, palette) (src/srw64_native/battle_graphics.py).
+    constexpr uint32_t kRegistrations = 0x11E3D0, kRegistrationCount = 1053;
+    static std::map<std::pair<uint16_t, bool>, std::vector<int>> pictures;   // by registration: `images` is complete before a battle
+    const auto wanted = [](uint16_t registration, bool all) -> const std::vector<int>& {
+        const auto [at, fresh] = pictures.try_emplace({registration, all});
+        const auto rom = recomp::get_rom();
+        if (!fresh || registration >= kRegistrationCount || rom.size() < kRegistrations + (registration + 1) * 6u) return at->second;
+        const uint8_t* row = rom.data() + kRegistrations + registration * 6u;
+        const auto field = [&](int i) { return uint16_t(row[2 * i] << 8 | row[2 * i + 1]); };
+        std::lock_guard lock(image_mutex);
+        for (const auto& image : images) {
+            if (image.atlas != field(1) || image.palette != field(2)) continue;
+            if (!(all && image.scene == field(0)) && std::find(image.ahead.begin(), image.ahead.end(), field(0)) == image.ahead.end()) continue;
+            at->second.push_back(image.asset);
+            for (const auto& step : image.steps)   // a strip two weapons colour each its own way names the one a step is for
+                if (step.ahead.empty() || std::find(step.ahead.begin(), step.ahead.end(), field(0)) != step.ahead.end()) at->second.push_back(step.asset);
+        }
+        return at->second;
+    };
+    const auto script = [&](uint32_t block, bool all) {
+        const uint32_t count = std::min<uint32_t>(byte(rdram, block + 0x26), battle_spread::kActorCount);
+        for (uint32_t i = 0; i < count; ++i) {
+            const uint32_t actor = block + battle_spread::kActors + i * battle_spread::kActorSize;
+            if (!byte(rdram, actor + 0x36)) continue;
+            const auto& list = wanted(half(rdram, actor + 4), all);
+            size_t there = 0;
+            for (const int asset : list) there += ready(asset, true);
+            if (!list.empty() && there == list.size())
+                note("attack-ready:" + std::to_string(half(rdram, actor + 4)), {{"kind", "beam pictures ready"}, {"registration", half(rdram, actor + 4)}, {"pictures", there}});
+        }
+    };
+    for (uint32_t side = 0; side < 2; ++side)
+        for (const uint32_t block : battle_spread::kBlocks) script(battle_spread::kSides + side * battle_spread::kSideSize + block, false);
+    script(battle_spread::kHitBlock, true);
+}
+
 // One of the big blast's two layers with the pack's sequence: what `record` paints (nothing
 // for the disc once the other layer is on, which is drawn after it). False: as without one.
 bool sequence_draw(const uint8_t* rdram, const SceneId& id, Draw& record) {
@@ -1191,6 +1259,27 @@ void configure(const std::filesystem::path& art_directory, const std::filesystem
                 image.variants.push_back(int(assets.size()));
                 assets.push_back(std::move(variant));
             }
+            image.margin = std::clamp(row.value("margin", 0.f), 0.f, 64.f);
+            image.solid = std::clamp(row.value("solid", 1.f), .25f, 1.f);
+            for (const auto& scene : row.value("ahead", json::array())) image.ahead.push_back(scene.get<uint16_t>());
+            for (const auto& step : row.value("steps", json::array())) {
+                const auto name = step.at("file").get<std::string>();
+                const auto file = art_directory / name;
+                auto alpha = file.extension() == ".jpg" ? file : std::filesystem::path();
+                if (!alpha.empty()) alpha.replace_extension(".alpha.png");
+                if (!hd_texture::present(file, alpha)) { image.steps.clear(); break; }
+                Image::Step made;
+                for (const auto& [entry, color] : step.at("colors").items())
+                    made.colors.emplace_back(uint16_t(std::stoul(entry)), color.get<uint16_t>());
+                for (const auto& scene : step.value("ahead", json::array())) made.ahead.push_back(scene.get<uint16_t>());
+                auto picture = std::make_unique<Asset>();
+                picture->file = file;
+                picture->key = "unit:" + name;
+                std::lock_guard lock(asset_mutex);
+                made.asset = int(assets.size());
+                assets.push_back(std::move(picture));
+                image.steps.push_back(std::move(made));
+            }
             // Rows can share one file (identical pictures, tools/hd_ai/cutin_hd.py share); the key
             // keeps their recoloured variants apart, each made from its own registered palette.
             asset->key = "unit:" + row.at("file").get<std::string>() + "#" + std::to_string(image.scene) + "-" +
@@ -1364,6 +1453,7 @@ int vertex_set(const uint8_t* rdram, const SceneDraw& draw, uint8_t frame, uint3
 void rewrite(uint8_t* rdram, const SceneDraw& draw) {
     if (!installed || draw.dl_end <= draw.dl_begin) return;
     watch_kill(rdram);
+    watch_attack(rdram);
     SceneId id;
     if (!identify(rdram, draw, id)) return;
     // What goes in place of the parts: text in the reading language, else an HD frame.
@@ -1371,6 +1461,8 @@ void rewrite(uint8_t* rdram, const SceneDraw& draw) {
     TextJob job;
     int picture = -1;   // the HD picture drawn (its base asset), whatever colours it takes
     bool blast = false, mirrored = false;
+    float margin = 0;   // the picture's glow past the parts
+    float solid = 1;
     const bool text = describe && describe(rdram, id, job);
     if (text) {
         record.asset = text_asset(job);
@@ -1429,6 +1521,13 @@ void rewrite(uint8_t* rdram, const SceneDraw& draw) {
         if (used->empty()) { for (size_t i = 0; i < live.size(); ++i) every.push_back(uint16_t(i)); used = &every; }
         bool changed = false;
         for (const uint16_t i : *used) changed = changed || (i < live.size() && live[i] != (*colors)[i]);
+        if (changed)
+            for (const auto& step : found->steps)
+                if (std::all_of(step.colors.begin(), step.colors.end(), [&](const auto& c) { return c.first < live.size() && live[c.first] == c.second; })) {
+                    record.asset = step.asset;
+                    changed = false;
+                    break;
+                }
         if (colors && changed) {
             std::lock_guard lock(asset_mutex);
             const Asset& base = *assets[size_t(chosen)];
@@ -1461,6 +1560,8 @@ void rewrite(uint8_t* rdram, const SceneDraw& draw) {
         }
         record.wrap = found->wrap;
         std::copy(std::begin(found->uv), std::end(found->uv), record.uv);
+        margin = found->margin;
+        solid = found->solid;
     }
     // 80096CD8: per part F2 SETTILESIZE, then TEXRECT (E4, E1, F1).
     // 8009761C: per part G_VTX of its 4 vertices, the texture load, two F2 SETTILESIZE, G_QUAD.
@@ -1538,10 +1639,10 @@ void rewrite(uint8_t* rdram, const SceneDraw& draw) {
     // (A sequence never turns: of its two layers only the disc has a mirrored set.)
     if (draw.quads && (flipped == 1) != mirrored && !text && !blast) std::swap(record.uv[0], record.uv[2]);   // a unit facing the other way
     record.z = z;
-    record.color[3] = blast ? 1.f : alpha;   // a sequence fades in its pictures
+    record.color[3] = blast ? 1.f : std::min(1.f, alpha / solid);   // a sequence fades in its pictures
     if (blast) {}   // sequence_draw placed it
-    else if (draw.quads) { record.rect[0] = x0; record.rect[1] = y1; record.rect[2] = x1; record.rect[3] = y0; }
-    else { record.rect[0] = x0; record.rect[1] = y0; record.rect[2] = x1; record.rect[3] = y1; }
+    else if (draw.quads) { record.rect[0] = x0 - margin; record.rect[1] = y1 + margin; record.rect[2] = x1 + margin; record.rect[3] = y0 - margin; }
+    else { record.rect[0] = x0 - margin; record.rect[1] = y0 - margin; record.rect[2] = x1 + margin; record.rect[3] = y1 + margin; }
     if (!draw.quads) {   // a battle window's sprite moves with the window (battle_hud.hpp)
         float dx, dy;
         battle_hud::sprite_offset(int32_t(id.slot), (x0 + x1) / 2, dx, dy);

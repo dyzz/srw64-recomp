@@ -377,7 +377,9 @@ fn main() {
                         let file = row["file"].as_str().unwrap_or_else(|| fail("an image without a file"));
                         let variants = row["variants"].as_array().into_iter().flatten()
                             .map(|v| v.as_str().unwrap_or_else(|| fail("a variant without a file")));
-                        for file in std::iter::once(file).chain(variants) {
+                        let steps = row["steps"].as_array().into_iter().flatten()
+                            .map(|v| v["file"].as_str().unwrap_or_else(|| fail("a palette step without a file")));
+                        for file in std::iter::once(file).chain(variants).chain(steps) {
                             let picture = art.join(file);
                             copy_picture(&picture, &out_art.join(file));
                             let target = out_art.join(file).with_extension("mwtex");

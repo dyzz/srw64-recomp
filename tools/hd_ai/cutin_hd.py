@@ -568,6 +568,7 @@ def share_files(folder: Path, index: dict) -> None:
 def write_pack_index(folder: Path, index: dict) -> None:
     named = {r['file'] for r in index['images']} | {r['file'] for r in index.get('scenes', [])}
     named |= {name for r in index['images'] for name in r.get('variants', [])}
+    named |= {step['file'] for r in index['images'] for step in r.get('steps', [])}
     for path in folder.glob('*.png'):
         if path.name not in named:
             path.unlink()

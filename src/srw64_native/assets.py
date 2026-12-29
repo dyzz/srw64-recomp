@@ -90,6 +90,15 @@ def whole_images(root: Path, spec: dict, index_name: str, schema: str, what: str
             if sha(path.read_bytes()) != digest:
                 raise ValueError(f"{what} pixels changed: {name}")
             files.append((path, {"file": name}))
+        # `steps`: the frame drawn again for each step of the palette animation the game plays
+        # on it (the cones of light), each a file, its digest and the colours it stands for.
+        for step in row.get("steps", []):
+            path = inside(folder, step["file"])
+            if not step.get("colors"):
+                raise ValueError(f"{what} palette step needs its colors: {step['file']}")
+            if sha(path.read_bytes()) != step["sha256"]:
+                raise ValueError(f"{what} pixels changed: {step['file']}")
+            files.append((path, {"file": step["file"]}))
     return index, files
 
 
@@ -147,7 +156,8 @@ def copy_whole_images(index: dict, files: list, output: Path, folder: str, runti
             place(path, output / folder / row["file"], link)
     def placed(row: dict) -> dict:
         variants = {"variants": [f"{folder}/{name}" for name in row["variants"]]} if "variants" in row else {}
-        return {**row, "file": f"{folder}/{row['file']}", **variants}
+        steps = {"steps": [{**step, "file": f"{folder}/{step['file']}"} for step in row["steps"]]} if "steps" in row else {}
+        return {**row, "file": f"{folder}/{row['file']}", **variants, **steps}
     runtime = {**index, **{key: [placed(row) for row in index[key]] for key in ("images", "scenes") if key in index}}
     (output / runtime_name).write_text(json.dumps(runtime, indent=2) + "\n")
 
