@@ -9,7 +9,8 @@ src/host/menu_widen.cpp applied), and each label's room runs from its start to t
 line on its row, or to the next label on that row. The translation is measured with the font
 the game uses (HarmonyOS Sans Condensed for English, SC otherwise) at the overlay's label size
 and compared with that room under the overlay's rules (src/host/ui_text.cpp): narrowed to 70 %
-first, then down to 1.5 points smaller.
+first, then down to 1.5 points smaller; one that still does not fit is narrowed to as little
+as 50 % (tight_style), which is reported as "tight".
 
 A label whose Japanese starts with a particle (のデータをロードします after ROMカートリッジ)
 continues text the game prints before it at run time, and the overlay sets the two as one
@@ -20,7 +21,7 @@ within a cell of where the first's original ends, 主人公|：名前を入力) 
 The unit command menu is built at run time (801CA4D8): its commands are checked against the
 widened panel's room.
 
-Kinds of finding: "overflow" (does not fit even narrowed and shrunk) and "squeezed" (fits only
+Kinds of finding: "overflow" (does not fit even at the narrowest), "tight" (above) and "squeezed" (fits only
 narrowed below --squeeze, default 80 %, so it looks visibly smaller than its neighbours)."""
 import argparse
 import json
@@ -42,7 +43,7 @@ LAYOUTS, LAYOUT_COUNT, LAYOUT_SIZE = 0x800C8BB8, 150, 24
 LINES = 1295
 # ui_text.cpp label_style: size, smallest size, narrowest squeeze; kInset.
 SIZE = {'en': 12.0, 'zh-Hans': 12.5, 'ja': 12.5}
-CONDENSE, SHRINK, INSET = .7, 1.5, 1
+CONDENSE, TIGHT, SHRINK, INSET = .7, .5, 1.5, 1
 FONT = {'en': 'HarmonyOS_Sans_Condensed.ttf', 'zh-Hans': 'HarmonyOS_Sans_SC.ttf', 'ja': 'SRW64SansJP.ttf'}
 # menu_widen.cpp: scene -> rows top..bottom, stretched column, shifted columns, delta.
 WIDEN = {**{s: (0, 176, 16, 32, 48, 16) for s in range(1161, 1172)}, 1177: (32, 176, 80, 96, 112, 8), 1329: (32, 64, 80, 96, 112, 8)}
@@ -158,6 +159,8 @@ def fit(font, size, text, space):
         return 'squeezed', natural, squeeze
     if natural * CONDENSE * (size - SHRINK) / size <= space:
         return 'shrunk', natural, squeeze
+    if natural * TIGHT * (size - SHRINK) / size <= space:
+        return 'tight', natural, squeeze
     return 'overflow', natural, squeeze
 
 
@@ -231,7 +234,7 @@ def main():
             kind, natural, squeeze = fit(font, size, text, UNIT_MENU_ROOM)
             rows.append({'layout': 'unit menu', 'scene': 1161, 'text_id': None, 'x': None, 'y': None, 'text': text,
                          'room': UNIT_MENU_ROOM, 'natural': round(natural, 1), 'squeeze': round(squeeze, 2), 'kind': kind})
-    bad = [r for r in rows if r['kind'] in ('overflow', 'shrunk') or r['squeeze'] < args.squeeze]
+    bad = [r for r in rows if r['kind'] in ('overflow', 'tight', 'shrunk') or r['squeeze'] < args.squeeze]
     seen = set()
     for r in sorted(bad, key=lambda r: r['squeeze']):
         if (r['text'], r['room']) in seen:

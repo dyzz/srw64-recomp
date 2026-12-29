@@ -140,6 +140,19 @@ Style label_style(const std::string& locale, double max_width, bool single) {
     s.outline_px = .8; s.outline_alpha = .65; s.shadow_px = .7; s.shadow_alpha = .45;
     return s;
 }
+// A label still wider than its room at label_style's smallest runs into the next one: it alone
+// is narrowed further, down to half. `natural` is its width at the full size (image_width);
+// `cell` is the original's width where another text follows right after it, else 0: a table's
+// column line, which the host does not know, lies between the two, so such a label keeps to
+// the original's width (Russian «Дальность» beside «Попадание» in the weapon window). Only a
+// language package's text takes this: our own languages' labels were written to fit.
+Style tight_style(Style s, double natural, double cell) {
+    const double smallest = natural * s.min_size / s.size;
+    if (s.max_width <= 0) return s;
+    if (cell > 0 && smallest * s.condense_min > cell) s.max_width = std::min(s.max_width, std::max(cell, smallest * .5));
+    if (smallest * s.condense_min > s.max_width) s.condense_min = std::max(.5, s.max_width / smallest);
+    return s;
+}
 // How wide a label's text comes out in N64 pixels, drawn once and remembered (the host's
 // multi-colour lines lay their segments out by it).
 // The image is wider than its glyphs by the outline and shadow on both sides, the same
@@ -667,6 +680,7 @@ void drawn(uint8_t* ram, uint32_t begin, uint32_t end, bool front) {
     // A translation bounded by its frame stops this much short of the inner edge: there its
     // outline met the line art (Meikyou at the weapon page's Skill Req. cell, 2026-12-04).
     constexpr int kEdgeGap = 2;
+    const bool package = localization::is_package(locale);
     const auto frame_of = [&](int x, int y) {
         std::optional<menu_widen::Window> inner;
         for (const auto& b : boxes) {
@@ -960,7 +974,12 @@ void drawn(uint8_t* ram, uint32_t begin, uint32_t end, bool front) {
                         for (const auto& start : starts) {
                             if (start.owner < 0 || size_t(start.owner) == i || found[size_t(start.owner)].consumed || std::abs(start.y - y) > 6 || start.x >= x) continue;
                             for (const auto& part : parts_of(found[size_t(start.owner)]))
-                                if (std::abs(part.y - y) <= 6 && part.x < x) left = std::max(left, part.x + part.width + 4);
+                                if (std::abs(part.y - y) <= 6 && part.x < x) {
+                                    const int end = part.x + part.width;
+                                    left = std::max(left, end + 4);
+                                    // Right beside it: a column line is halfway between the two (tight_style).
+                                    if (package && x - end <= 14) left = std::max(left, std::min(x, (end + x) / 2 + 3));
+                                }
                         }
                         shift = std::max(0.0, std::min(double(x - left), natural - width));
                         lx -= float(shift); width += shift;
@@ -969,10 +988,20 @@ void drawn(uint8_t* ram, uint32_t begin, uint32_t end, bool front) {
                     if (natural > width + 1 || shift > 0)
                         note("squeeze:" + locale + ":" + text, {{"kind", "squeeze"}, {"text", text}, {"natural", natural}, {"room", width}, {"shift", shift}, {"x", x}, {"y", y}});
                 }
+                double cell = 0;
+                if (package && l.translated && one_line && lx == float(parts.front().x + inset) && parts.back().x + parts.back().width - parts.front().x >= 20) {
+                    const int end = parts.back().x + parts.back().width;
+                    for (const auto& start : starts)
+                        if (start.owner >= 0 && size_t(start.owner) != i && !found[size_t(start.owner)].consumed && std::abs(start.y - parts.front().y) <= 6
+                            && start.x >= end - 2 && start.x <= end + 14) cell = end - parts.front().x - inset;
+                }
                 if (centre[i] && one_line && l.translated) {
-                    items.push_back(placed(label_style(locale, width, true), locale, catalog_form(text), "label", *centre[i], ly, tint));
+                    Style style = label_style(locale, width, true);
+                    if (package) style = tight_style(style, image_width(locale, catalog_form(text)), 0);
+                    items.push_back(placed(style, locale, catalog_form(text), "label", *centre[i], ly, tint));
                 } else {
-                    const Style style = label_style(locale, width, false);
+                    Style style = label_style(locale, width, false);
+                    if (package && l.translated && one_line) style = tight_style(style, image_width(locale, catalog_form(text)), cell);
                     items.push_back(placed(style, locale, catalog_form(text), "label", lx, ly, tint));
                 }
             }
