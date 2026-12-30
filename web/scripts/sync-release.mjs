@@ -7,10 +7,12 @@
 // is added by hand once the files are uploaded there. The date is the tag's
 // commit date. `hd` is the HD pack the build names: a new one with its own release
 // (hd-<version>), or the one already listed here when the pack has not changed;
-// build_release.py compares the next pack's content_sha256 with it.
+// build_release.py compares the next pack's content_sha256 with it. `hd_packs` keeps, after it,
+// the earlier packs that programs too old for it are still offered (src/lib/hd-packs.ts).
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { publishPack } from '../src/lib/hd-packs.ts';
 
 const [dir, ...rest] = process.argv.slice(2);
 if (!dir) throw new Error('usage: sync-release.mjs <build/release/VERSION-COMMIT> [--quark URL] [--baidu URL]');
@@ -38,6 +40,12 @@ const files = Object.entries(build.artifacts).map(([name, a]) => ({
 // is the Switch's pack in the same release.
 const { changed: _changed, ...hd } = build.hd;
 if (!hd.version || !hd.content_sha256 || !hd.url) throw new Error('release.json has no versioned HD pack');
+const target = new URL('../src/data/release.json', import.meta.url);
+const listed = JSON.parse(readFileSync(target, 'utf8'));
+// A new pack says which program it needs (prepare_hd_bundle.py NEEDS): without it every older
+// program would offer it.
+if (hd.content_sha256 !== listed.hd?.content_sha256 && !hd.needs)
+  throw new Error(`HD ${hd.version} does not say which program it needs: add "needs" to hd in ${join(dir, 'release.json')}`);
 
 const out = {
   published: true,
@@ -50,6 +58,7 @@ const out = {
   baidu,
   files,
   hd,
+  hd_packs: publishPack(hd, listed.hd_packs ?? (listed.hd?.version ? [listed.hd] : [])),
 };
-writeFileSync(new URL('../src/data/release.json', import.meta.url), JSON.stringify(out, null, 2) + '\n');
-console.log(`release.json: ${out.version} (${date}), ${files.length} files, HD ${hd.version}${build.hd.changed ? ' (new)' : ''}`);
+writeFileSync(target, JSON.stringify(out, null, 2) + '\n');
+console.log(`release.json: ${out.version} (${date}), ${files.length} files, HD ${out.hd_packs.map((p) => p.version + (p.needs ? ` (needs ${p.needs})` : '')).join(', ')}${build.hd.changed ? ' (new)' : ''}`);

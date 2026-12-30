@@ -91,12 +91,12 @@ Mac 包由 `build_release.py` 放在 `Marchwind64.app` 旁边（所以 Mac zip �
   这种只有部分键、没有 schema 的文件 `launch.cpp` 当作部分设置接受，语言仍按系统（`tests/native_launch.cpp` 的 `launcher_partial_settings`）。
 - 它每个系统只装 Release 里的一个文件（按文件名里的 `windows-x64`、`linux-x64` 挑），HD 包这种第二个下载它不装，也不会误认（`Marchwind64-HD-<版本>.zip` 不带系统名）。
   从启动器装的玩家要默认有 HD（2026-10-28 用户定，只限这条渠道；官网、网盘照旧自己下载），所以文件里写了 `prepare`：安装画面的「Getting the extras」一步
-  无窗口跑 `Marchwind64 --prepare`（Linux 经 `marchwind64.sh` 变成 `srw64 --play --prepare`，入口两种写法都认），程序读官网 `/latest.json` 的 `hd`，
+  无窗口跑 `Marchwind64 --prepare`（Linux 经 `marchwind64.sh` 变成 `srw64 --play --prepare`，入口两种写法都认），程序从官网 `/latest.json` 的 `hd_packs` 里取本版能用的最新 HD 包，
   把包下载到用户目录 `downloads/`、核对 SHA-256、解压到暂存文件夹再改名成 `hd/`，所以失败不会留下半个包；用户目录（或游戏旁、应用内）已有同版本就直接结束。
   进度按启动器的格式打印 `progress <0..1> <文字>`；下载失败也退出 0，末行说明没装上：退出码非 0 时启动器不保存 ROM、主按钮一直是「配置」，玩家进不了本来能跑的游戏（11-06 Win 实测）。玩家再配置一次就会重试，游戏先以原版画面运行。
   实现在 `src/host/hd_prepare.{hpp,cpp}`，下载走 `update_http.cpp`（Windows WinHTTP、Linux 运行时 libcurl）和 `macos/update_http_macos.mm`（NSURLSession）的
   `http_download`，空闲 60 秒无数据才算超时。`make recomp-hd-prepare-test` 测解压与替换（含符号链接的 `hd/`、不完整的包、越界路径）；联网部分手动验证：
-  `SRW64_UPDATE_URL=file:///…/latest.json srw64-gfx-host --prepare --user-dir DIR`，`latest.json` 的 `hd.url` 可指向本地 `file://` 的 zip。
+  `SRW64_UPDATE_URL=file:///…/latest.json srw64-gfx-host --prepare --user-dir DIR`，`latest.json` 里那个包的 `url` 可指向本地 `file://` 的 zip。
   「打开数据文件夹」的按钮（`folders.data`＋`actions`）说明 HD 包装在这里、删掉就回原版。
 - 它的 MOD 页只接 Thunderstore 和 GameBanana，我们的 `.srw64mod` 照旧走官网，文件里不写 `mods`。
 - 提交游戏在开发者中心的 Submit a game 填 GitHub 仓库；页面图（图标、背景、logo、截图）在本地 `local/store-pictures/`。

@@ -141,6 +141,14 @@ def next_hd_version(listed: str) -> str:
     return ".".join([*parts[:-1], str(int(parts[-1]) + 1)])
 
 
+def version_key(version: str) -> tuple[int, ...]:
+    """0.5.10 after 0.5.9, 0.5.6 the same as 0.5.6.0."""
+    parts = [int(part) for part in version.split(".")]
+    while parts and not parts[-1]:
+        parts.pop()
+    return tuple(parts)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--commit", default="HEAD")
@@ -263,13 +271,16 @@ def main() -> int:
         hd = {**listed, "changed": False}
         print(f"     HD unchanged: keeps HD {hd['version']}", flush=True)
     else:
+        # Checked before anything is zipped: this release has to be able to draw its own pack.
+        if version_key(hd_about["needs"]) > version_key(args.version):
+            raise SystemExit(f"the HD pack needs {hd_about['needs']}, and this is {args.version}: see NEEDS in prepare_hd_bundle.py")
         hd_version = args.hd_version or next_hd_version(listed.get("version", ""))
         hd_about["version"] = hd_version
         (pack_dir / "hd/hd.json").write_text(json.dumps(hd_about, indent=2) + "\n")
         hd_zip = output / f"Marchwind64-HD-{hd_version}.zip"
         zip_folder(steps, "zip-hd", pack_dir, "hd", hd_zip)
         tag = f"hd-{hd_version}"
-        hd = {"version": hd_version, "tag": tag, "content_sha256": hd_about["content_sha256"], "commit": commit,
+        hd = {"version": hd_version, "tag": tag, "needs": hd_about["needs"], "content_sha256": hd_about["content_sha256"], "commit": commit,
               "github": f"https://github.com/{REPO}/releases/tag/{tag}", "name": hd_zip.name, "bytes": hd_zip.stat().st_size,
               "sha256": sha256(hd_zip), "url": f"https://github.com/{REPO}/releases/download/{tag}/{hd_zip.name}", "changed": True}
 

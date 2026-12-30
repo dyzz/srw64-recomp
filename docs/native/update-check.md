@@ -15,7 +15,11 @@
 
 - 版本号和应用一样是数字（第一个是 `1.0`，之后默认末位加一：`1.1`、`1.2`…；大改时用 `--hd-version 2.0` 指定），写在包里 `hd.json` 的 `version`；`hd.json` 还有 `content_sha256`，是包内全部文件（路径＋内容，除 `hd.json`、`NOTICE.txt`）的摘要（`prepare_hd_bundle.py`）。HD 包可以复现：同一份素材连建两次，6644 个文件逐字节相同。
 - `build_release.py` 每次都建 HD 包，把摘要和所建提交里的 `web/src/data/release.json` 的 `hd.content_sha256` 比较：相同就沿用那一版，不打包；不同就取新版本号（默认末位加一，`--hd-version` 可指定），打成 `Marchwind64-HD-<版本>.zip`，`release.json` 里多一条 `publish_hd`（标签 `hd-<版本>`，`--latest=false`，先于应用发布），另写 `hd-release-notes.md`。应用的发布说明只链接当前 HD 包的发布页。
-- 发布后 `web/scripts/sync-release.mjs` 把 `hd` 写进官网的 `release.json`；`/latest.json` 的 `hd` 给出版本、各语言下载页（安装页 `#hd`）、文件与校验值。没有版本号的旧包（0.3.5 随应用发布的那个）不出现在 `latest.json`。
+- 发布后 `web/scripts/sync-release.mjs` 把 `hd` 写进官网的 `release.json`；`/latest.json` 给出各包的版本、各语言下载页、文件与校验值（见下一条）。没有版本号的旧包（0.3.5 随应用发布的那个）不出现在 `latest.json`。
+- **包要求的程序版本（2026-12-30）。** HD 1.6 的战斗背景、爆炸和光束要 0.5.6 才画得出来，而 0.5.5.1 及以前的程序只比较 `hd.version`，见到新号就提示。所以每个包带 `needs`（能画出全部内容的最早程序版本），来源是 `prepare_hd_bundle.py` 的 `NEEDS`，写进 `hd.json` 和构建的 `release.json`；包里加了只有新程序才认得的东西时要把它调高。`build_release.py` 拒绝比所建版本还新的 `needs`，`sync-release.mjs` 拒绝没有 `needs` 的新包。
+  - `/latest.json` 的 `hd_packs` 从新到旧列出还在提供的包；程序（0.5.6 起）用 `hd_offer()`（`hd_offer.hpp`）取第一个自己能用的，更新提示和 `--prepare` 共用。没有 `hd_packs` 时读 `hd`。
+  - `hd` 只留给 0.5.5.1 及以前的程序：最新的一个没有 `needs` 的包，即 HD 1.5，以后不再变。它们先看到程序的新版，升级后才看到新的 HD 包。
+  - 发布新包时 `publishPack()`（`web/src/lib/hd-packs.ts`）留下要求更低的旧包，去掉要求相同或更高的。安装页只有最新的包，旧包的下载页指向它自己的 GitHub 发布页，所以旧的 `hd-*` 发布不能删。
 - 游戏读已装的包：`hd_pack::source()` 的美术目录（桌面、安卓是 `SRW64_ART_PACK`，即 `hd/art`）旁边的 `hd/hd.json`。开发运行的美术目录没有 `hd.json`，算没装。`hd_newer()`（`update_version.hpp`）：装了包、官网的版本比它新，或装的包没有版本号，才提示；没装 HD 的玩家不提示。
 
 ## 安卓与 Switch
@@ -34,8 +38,8 @@
 
 ## RecompLauncher 的安装步骤
 
-2026-10-28 起 `/latest.json` 的 `hd` 还有第二个读者：`srw64-gfx-host --prepare`（`src/host/hd_prepare.cpp`），RecompLauncher 安装游戏时无窗口运行，
-按 `hd` 的 `url`／`sha256`／`bytes` 下载 HD 包装进用户目录。它用同一个 `SRW64_UPDATE_URL` 覆盖和同一个 User-Agent；`http_download` 是流式写文件的版本，
+2026-10-28 起 `/latest.json` 的 HD 包还有第二个读者：`srw64-gfx-host --prepare`（`src/host/hd_prepare.cpp`），RecompLauncher 安装游戏时无窗口运行，
+按 `hd_offer()` 选出的包的 `url`／`sha256`／`bytes` 下载 HD 包装进用户目录。它用同一个 `SRW64_UPDATE_URL` 覆盖和同一个 User-Agent；`http_download` 是流式写文件的版本，
 无大小上限、按「多久没有数据」超时。细节见 `docs/guide/release.md` 的 RecompLauncher 一节。
 
 ## 入口

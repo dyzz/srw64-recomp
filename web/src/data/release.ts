@@ -1,4 +1,5 @@
 import data from './release.json';
+import type { HdPack } from '../lib/hd-packs';
 
 export type Platform = 'windows' | 'macos' | 'linux' | 'android' | 'switch' | 'hd' | 'switch-hd';
 export const release = data;
@@ -8,6 +9,8 @@ export const published = (data as { published?: boolean }).published !== false;
 // The HD pack has versions of its own (1.0, 1.1 …) and its own GitHub release; an empty
 // version is a pack from before that, released with the app.
 export const hd = data.hd;
+// Every HD pack on offer, newest first: `hd`, and the ones older programs take instead.
+export const hdPacks: HdPack[] = (data as { hd_packs?: HdPack[] }).hd_packs ?? [data.hd];
 // The Switch's HD pack (the same pictures in the formats its GPU reads), in the HD pack's release.
 type File = { name: string; bytes: number; sha256: string; url: string };
 const switchHd = (data.hd as { switch?: File }).switch;
