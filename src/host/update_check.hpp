@@ -14,7 +14,7 @@
 // title and kept in update.json (SRW64_UPDATE_STATE), at most one a day; the About page
 // and the macOS application menu check on demand. Desktop, Android and the Switch; not the Vita.
 // The HD pack has versions of its own (1.0, 1.1 …, in its hd.json); /latest.json names the
-// newest, and a player with an older pack installed is told so too.
+// newest this program can draw (hd_offer.hpp), and a player with an older pack is told so too.
 namespace srw64::update {
 constexpr const char* kLatestUrl = "https://srw64.dreamquest.club/latest.json";
 constexpr const char* kSite = "https://srw64.dreamquest.club";
@@ -30,7 +30,7 @@ struct Release {
 struct HdPack {
     bool installed = false;
     std::string version;   // installed; empty for a pack from before HD versions
-    std::string latest;    // the website's, once a check has read it
+    std::string latest;    // the website's newest this program can use, once a check has read it
     std::string download;  // its download page, in the player's language
     bool available = false;  // hd_newer(): latest is one to offer
     size_t missing = 0;    // pictures its lists name that are not in the folder (hd_texture.hpp)

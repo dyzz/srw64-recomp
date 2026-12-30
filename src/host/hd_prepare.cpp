@@ -1,4 +1,5 @@
 #include "hd_prepare.hpp"
+#include "hd_offer.hpp"
 #include "update_check.hpp"
 #include "app/runtime.hpp"
 #include "app/sha256.hpp"
@@ -184,11 +185,11 @@ int prepare(const fs::path& user_dir, std::ostream& out) {
         if (const char* other = std::getenv("SRW64_UPDATE_URL"); other && *other) url = other;  // a test's
         const auto latest = json::parse(update::http_get(url, update::user_agent(SRW64_VERSION), 15), nullptr, false);
         if (!latest.is_object() || latest.value("schema", "") != "srw64.latest.v1") throw std::runtime_error("not a release description: " + url);
-        if (!latest.contains("hd") || !latest["hd"].is_object()) {
+        const auto hd = update::hd_offer(latest, SRW64_VERSION);
+        if (!hd.is_object()) {
             report(1.0, "No HD pack is published for this release");
             return 0;
         }
-        const auto& hd = latest["hd"];
         const auto version = hd.value("version", ""), name = hd.value("name", ""), pack_url = hd.value("url", ""), sha = hd.value("sha256", "");
         const uint64_t bytes = hd.value("bytes", uint64_t(0));
         if (version.empty() || name.empty() || pack_url.empty() || sha.size() != 64 || name.find('/') != std::string::npos || name.find('\\') != std::string::npos)

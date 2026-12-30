@@ -5,6 +5,7 @@
 // SRW64_UPDATE_URL (docs/guide/release.md); here only that a failed one still lets the
 // launcher finish its setup.
 #include "hd_prepare.hpp"
+#include "hd_offer.hpp"
 #include "update_check.hpp"
 #include "json/json.hpp"
 #include "miniz.h"
@@ -113,6 +114,21 @@ int main(int argc, char** argv) {
     check(srw64::hd::prepare(user, lines) == 0, "a failed download does not fail the setup");
     check(lines.str().find("progress 1.000 The HD pack was not installed") != std::string::npos, "the last line says so");
     check(read(user / "hd/art/portraits/one.jpg") == "picture 1.5", "the pack stays");
+
+    // The pack to offer is the newest this program can use (hd_offer.hpp).
+    const auto offer = [](const json& latest, const char* program) {
+        const auto pack = srw64::update::hd_offer(latest, program);
+        return pack.is_object() ? pack["version"].get<std::string>() : std::string("none");
+    };
+    const json hd15 = {{"version", "1.5"}}, hd16 = {{"version", "1.6"}, {"needs", "0.5.6"}}, hd17 = {{"version", "1.7"}, {"needs", "0.5.10"}};
+    const json latest = {{"hd", hd15}, {"hd_packs", {hd17, hd16, hd15}}};
+    check(offer(latest, "0.5.5.1") == "1.5", "a program too old for the newer packs");
+    check(offer(latest, "0.5.6") == "1.6" && offer(latest, "0.5.6.1") == "1.6", "the release a pack needs, and a fix of it");
+    check(offer(latest, "0.5.10") == "1.7", "the newest program gets the newest pack");
+    check(offer({{"hd_packs", json::array({hd16})}}, "0.5.5") == "none", "nothing it can use: no offer");
+    check(offer({{"hd", hd15}}, "0.5.6") == "1.5", "a description from before the list");
+    check(offer({{"version", "0.5.6"}}, "0.5.6") == "none" && offer(nullptr, "0.5.6") == "none", "no pack published");
+    check(offer({{"hd_packs", json::array({"x", json::object(), {{"version", 2}}, hd15})}}, "0.5.6") == "1.5", "malformed rows are passed over");
 
     fs::remove_all(root);
     std::printf("%s\n", failures ? "FAILED" : "ok");

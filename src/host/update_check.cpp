@@ -1,5 +1,6 @@
 #include "update_check.hpp"
 #include "launcher_env.hpp"
+#include "hd_offer.hpp"
 #include "hd_pack.hpp"
 #include "hd_texture.hpp"
 #include "app/runtime.hpp"
@@ -237,8 +238,8 @@ Status status(std::string_view language) {
     status.hd.installed = s.hd_installed;
     status.hd.version = s.hd_version;
     status.hd.missing = hd_texture::missing();
-    if (const auto hd = s.latest.is_object() ? s.latest.value("hd", json()) : json();
-        hd.is_object() && hd.contains("version") && hd["version"].is_string()) {
+    // The newest pack this program can draw, not the newest there is.
+    if (const auto hd = hd_offer(s.latest, s.version); hd.is_object()) {
         status.hd.latest = hd["version"].get<std::string>();
         const auto page = hd.value("download", json());
         for (const auto& key : {std::string(language), std::string("en")})

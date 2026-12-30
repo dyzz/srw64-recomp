@@ -35,6 +35,10 @@ from srw64_native.catalog import sha  # noqa: E402
 ART = ROOT / "content/art/stage1-hd.json"
 MARKER = ROOT / "build/recomp/native-marker/assets"
 MODELS = ROOT / "build/recomp/native-models/assets"
+# The oldest release that draws everything in the pack, for the website's /latest.json: older
+# programs are not offered it (docs/native/update-check.md). Raise it when the pack gains
+# something only a newer program reads. 0.5.6: the battle backgrounds, explosions and beams.
+NEEDS = "0.5.6"
 
 
 def load(path: Path, name: str):
@@ -73,7 +77,7 @@ def prepare(output: Path, art_manifest: Path = ART, marker: Path = MARKER, model
               "art": {key: art[key] for key in ("count", "portraits", "units", "unit_extras", "battle_sprites", "battle_sequences", "backgrounds", "scene_images", "host_images", "tactical_maps")},
               "page_portraits": len(pages), "compressed": compressed,
               "native_marker": marker_check["manifest_sha256"], "native_models": models_check["manifest_sha256"],
-              "content_sha256": content_sha256(output)}
+              "needs": NEEDS, "content_sha256": content_sha256(output)}
     (output / "hd.json").write_text(json.dumps(report, indent=2) + "\n")
     return report
 

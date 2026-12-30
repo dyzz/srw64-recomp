@@ -3,7 +3,7 @@
 // `Marchwind64 --prepare` installs the newest HD pack into the user directory without a
 // window, printing `progress <0..1> <text>` lines for the launcher's setup screen, so a
 // player who installs from the launcher gets HD by default. The pack is the one the
-// website's /latest.json names (update_check.hpp): downloaded into the user directory,
+// website's /latest.json names for this release (hd_offer.hpp): downloaded into the user directory,
 // checked against its SHA-256, unpacked into a staging folder and renamed into place, so a
 // failure leaves whatever pack was there. A pack of that version already where the game
 // looks first (launch.cpp: the user directory, beside the game, bundled) means nothing to do.

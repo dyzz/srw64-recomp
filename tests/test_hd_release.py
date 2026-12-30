@@ -1,6 +1,8 @@
 import importlib.util
 import json
 from pathlib import Path
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -315,6 +317,46 @@ class HdVersionTests(unittest.TestCase):
         self.assertEqual(release.next_hd_version("1.0"), "1.1")
         self.assertEqual(release.next_hd_version("1.9"), "1.10")
         self.assertEqual(release.next_hd_version("2.0.3"), "2.0.4")
+
+    def test_versions_compare_as_numbers(self):
+        key = load("build_release").version_key
+        self.assertGreater(key("0.5.10"), key("0.5.9"))
+        self.assertGreater(key("0.5.6"), key("0.5.5.1"))
+        self.assertEqual(key("0.5.6"), key("0.5.6.0"))
+        self.assertTrue(key(load("prepare_hd_bundle").NEEDS))
+
+
+NODE = shutil.which("node")
+
+
+def node_version() -> int:
+    try:
+        return int(subprocess.run([NODE, "--version"], capture_output=True, text=True).stdout.strip().lstrip("v").split(".")[0])
+    except (OSError, ValueError, TypeError):
+        return 0
+
+
+@unittest.skipUnless(NODE and node_version() >= 23, "node 23 or later is needed")
+class HdPacksOnOfferTests(unittest.TestCase):
+    """The website's side (web/src/lib/hd-packs.ts): what stays on offer after a new pack."""
+
+    def publish(self, *packs: dict) -> dict:
+        script = ("import(process.argv[1]).then(({publishPack, packForOldPrograms}) => {"
+                  "const packs = JSON.parse(process.argv[2]).reduce((listed, p) => publishPack(p, listed), []);"
+                  "console.log(JSON.stringify({packs: packs.map((p) => p.version), old: packForOldPrograms(packs)?.version}))})")
+        done = subprocess.run([NODE, "-e", script, (ROOT / "web/src/lib/hd-packs.ts").as_uri(), json.dumps(packs)],
+                              capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        return json.loads(done.stdout)
+
+    def test_old_programs_keep_the_last_pack_they_can_use(self):
+        first, second = {"version": "1.5"}, {"version": "1.6", "needs": "0.5.6"}
+        self.assertEqual(self.publish(first, second), {"packs": ["1.6", "1.5"], "old": "1.5"})
+        # The same pack again (a release without a new one) changes nothing.
+        self.assertEqual(self.publish(first, second, second), {"packs": ["1.6", "1.5"], "old": "1.5"})
+        # One that needs no more takes its place; one that needs more leaves it to 0.5.6.
+        self.assertEqual(self.publish(first, second, {"version": "1.7", "needs": "0.5.6"}), {"packs": ["1.7", "1.5"], "old": "1.5"})
+        self.assertEqual(self.publish(first, second, {"version": "1.7", "needs": "0.5.10"}), {"packs": ["1.7", "1.6", "1.5"], "old": "1.5"})
 
 
 if __name__ == "__main__":
