@@ -1,6 +1,12 @@
 ---
-// Rendered Markdown with its pictures' smaller copies (lib/picture.ts).
+// Rendered Markdown with its pictures' smaller copies (lib/picture.ts). The Traditional Chinese
+// pages come from the Simplified text: a screenshot x-zh.webp there is x-tw.webp when there is one.
+import { existsSync } from 'node:fs';
 import { withPictures } from '../lib/picture';
-const html = withPictures(await Astro.slots.render('default'), Astro.props.sizes ?? '(max-width: 800px) 94vw, 760px');
+let source = await Astro.slots.render('default');
+if (Astro.props.lang === 'tw')
+  source = source.replace(/\/media\/([\w-]+)-zh\.webp/g, (same: string, name: string) =>
+    existsSync(`public/media/${name}-tw.webp`) ? `/media/${name}-tw.webp` : same);
+const html = withPictures(source, Astro.props.sizes ?? '(max-width: 800px) 94vw, 760px');
 ---
 <Fragment set:html={html} />

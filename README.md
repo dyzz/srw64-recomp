@@ -49,9 +49,10 @@ The Korean translation and Korean title logo are by [테오 (jung5441)](https://
 | --- | --- |
 | ![Original 4:3 view](web/public/media/compare-original-en.webp) | ![HD widescreen view](web/public/media/compare-hd-en.webp) |
 
-Left: the original 4:3 view, with N64-resolution portraits and maps. Right: Marchwind 64
-with the HD pack, showing redrawn portraits and world map in 16:9. Switch between
-original and HD art at any time in game; both use the same saves.
+The same attack on both sides. Left: the original 4:3 view, with units, portraits and
+backgrounds in N64 resolution. Right: Marchwind 64 with the HD pack, showing the redrawn
+unit, portrait, background and beam in 16:9. Switch between original and HD art at any
+time in game; both use the same saves.
 
 ## Interface and control updates
 

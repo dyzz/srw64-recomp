@@ -46,11 +46,12 @@ Windows, macOS, Linux, Steam Deck, Android, Nintendo Switch에서 네이티브�
 
 | 원본 · 4:3 | MARCHWIND 64 · HD 와이드 |
 | --- | --- |
-| ![원본 4:3 화면](web/public/media/compare-original-en.webp) | ![HD 와이드 화면](web/public/media/compare-hd-en.webp) |
+| ![원본 4:3 화면](web/public/media/compare-original-ko.webp) | ![HD 와이드 화면](web/public/media/compare-hd-ko.webp) |
 
-왼쪽은 원본 4:3 화면으로, 얼굴 그래픽과 맵이 N64 해상도입니다. 오른쪽은 HD 팩을 적용한
-Marchwind 64로, 새로 그린 얼굴 그래픽과 월드맵을 16:9로 보여 줍니다. 게임 중 언제든 원본과
-HD 그래픽을 전환할 수 있으며, 세이브는 공통입니다.
+양쪽은 같은 공격 장면입니다. 왼쪽은 원본 4:3 화면으로, 기체, 얼굴 그래픽, 배경이 N64
+해상도입니다. 오른쪽은 HD 팩을 적용한 Marchwind 64로, 새로 그린 기체, 얼굴 그래픽,
+배경, 빔을 16:9로 보여 줍니다. 게임 중 언제든 원본과 HD 그래픽을 전환할 수 있으며,
+세이브는 공통입니다.
 
 ## 화면과 조작 개선
 
@@ -61,7 +62,7 @@ N64 원작을 바탕으로 화면을 새로 만들고 전문 번역과 조작 �
 
 | | |
 | --- | --- |
-| ![자동 진행](web/public/media/auto-en.webp) | ![대사 기록](web/public/media/history-en.webp) |
+| ![자동 진행](web/public/media/auto-ko.webp) | ![대사 기록](web/public/media/history-ko.webp) |
 
 모든 대사를 고해상도 글꼴로 다시 조판했습니다. 대사는 끊김 없이 이어서 배치하고 글자
 크기에 맞춰 페이지를 나누므로, 문장 중간에서 페이지가 끊기지 않습니다. 지난 대사는 언제든
@@ -81,7 +82,7 @@ N64 원작을 바탕으로 화면을 새로 만들고 전문 번역과 조작 �
 
 | | |
 | --- | --- |
-| ![전투 준비 화면](web/public/media/prebattle-en.webp) | ![가장 먼 칸으로 이동](web/public/media/move-jump.webp) |
+| ![전투 준비 화면](web/public/media/prebattle-ko.webp) | ![가장 먼 칸으로 이동](web/public/media/move-jump.webp) |
 
 전투 준비 화면을 최근 슈퍼로봇대전 시리즈 스타일로 새로 만들었습니다. 양측의 피해량,
 명중률, 크리티컬 확률을 실드 방어와 배리어 효과와 함께 나란히 보여 주고, 정신기, 무기
@@ -95,7 +96,7 @@ N64 원작을 바탕으로 화면을 새로 만들고 전문 번역과 조작 �
 
 ### 모드: 음악, 수치, 이름, 아이콘
 
-![모드](web/public/media/mods-en.webp)
+![모드](web/public/media/mods-ko.webp)
 
 .srw64mod 파일을 게임 창에 끌어다 놓으면 설치됩니다. Android에서는 “파일” 앱의 Marchwind64
 폴더 안 mods/에 넣습니다. 패키지에는 코드 없이 데이터만 들어 있고 세이브에는 게임 본래의 값이
@@ -114,7 +115,7 @@ N64 원작을 바탕으로 화면을 새로 만들고 전문 번역과 조작 �
 
 | | |
 | --- | --- |
-| ![맵에서의 4배속](web/public/media/speed-en.webp) | ![배속 설정](web/public/media/speedset-en.webp) |
+| ![맵에서의 4배속](web/public/media/speed-ko.webp) | ![배속 설정](web/public/media/speedset-ko.webp) |
 
 속도 키로 보통, 2배속, 3배속, 4배속을 차례로 바꿉니다. 키보드는 Tab, Steam Deck은 뒷면의 R4,
 스마트폰은 배속 버튼을 쓰며, 옵션 → 일반에서 직접 고를 수도 있습니다. 맵 위의 스토리 장면, 적
@@ -127,7 +128,7 @@ N64 원작을 바탕으로 화면을 새로 만들고 전문 번역과 조작 �
 
 ### 게임보이 카트리지 없는 링크 배틀러 연동
 
-![링크 배틀러 연동](web/public/media/link-en.webp)
+![링크 배틀러 연동](web/public/media/link-ko.webp)
 
 인터미션 메뉴에서 링크를 고르고 작품을 체크하면 F91, 고쇼군, 점보트 3가 원작의 링크 스테이지를
 통해 합류합니다. 64GB 팩이나 게임보이 카트리지는 필요 없습니다.
@@ -137,7 +138,7 @@ N64 원작을 바탕으로 화면을 새로 만들고 전문 번역과 조작 �
 
 ### 게임 내 설정
 
-![설정](web/public/media/settings-en.webp)
+![설정](web/public/media/settings-ko.webp)
 
 플레이 중에 언어, 원본/HD 그래픽, 화면 비율, 전체 화면, 인터페이스 크기를 바꿀 수
 있습니다. 규칙 수정을 항목별로 켜고 끄거나 키보드와 게임패드 조작을 다시 배정할 수도
@@ -168,7 +169,7 @@ RetroArch의 slang 셰이더 프리셋(.slangp)을 그대로 사용해 CRT 주�
 
 ### 도감: 기체 353종, 인물 293명
 
-![도감](web/public/media/library-en.webp)
+![도감](web/public/media/library-ko.webp)
 
 작품별로 기체의 능력치, 지형 적응, 무기와 풀개조 시 위력, 개조 상한, 파일럿의 성장,
 정신기, 특수 기능을 정리했습니다. 모든 항목은 게임 데이터에서 직접 가져왔습니다.
@@ -178,7 +179,7 @@ RetroArch의 slang 셰이더 프리셋(.slangp)을 그대로 사용해 CRT 주�
 
 ### 전투 뷰어
 
-![전투 뷰어](web/public/media/viewer-en.webp)
+![전투 뷰어](web/public/media/viewer-ko.webp)
 
 공격 측과 방어 측의 기체와 파일럿을 고르고, 무기, 방어 측의 대응, 피해량, 배경을 정한 뒤
 전투 애니메이션을 처음부터 끝까지 재생합니다.
@@ -193,8 +194,8 @@ RetroArch의 slang 셰이더 프리셋(.slangp)을 그대로 사용해 CRT 주�
 
 | | |
 | --- | --- |
-| ![컷인](web/public/media/cutin-en.webp) | ![전투](web/public/media/spin-en.webp) |
-| ![빔 공격](web/public/media/beam-en.webp) | ![전투](web/public/media/sekiha-en.webp) |
+| ![컷인](web/public/media/cutin-ko.webp) | ![전투](web/public/media/spin-ko.webp) |
+| ![빔 공격](web/public/media/beam-ko.webp) | ![전투](web/public/media/sekiha-ko.webp) |
 
 ## 버그 수정과 선택 규칙
 

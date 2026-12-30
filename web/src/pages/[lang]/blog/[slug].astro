@@ -23,7 +23,7 @@ const { Content } = await render(post);
       <h1>{post.data.title}</h1>
       <p>{post.data.summary}</p>
     </header>
-    <article class="prose"><Pictures><Content /></Pictures></article>
+    <article class="prose"><Pictures lang={lang}><Content /></Pictures></article>
   </div>
 </Base>
 
