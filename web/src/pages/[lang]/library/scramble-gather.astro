@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import ScrambleCard from '../../../components/ScrambleCard.astro';
-import { cards, dictionaries, featured, groups, faceLabels, faceLanguages } from '../../../lib/scramble-gather';
+import { cards, dictionaries, featured, groups, faceLabels, faceLanguages, saveLabels, setZip } from '../../../lib/scramble-gather';
 import { langPaths, langInfo, pick, type Lang } from '../../../i18n';
 
 import steelChecklist from '../../../data/scramble-gather/steel-checklist.json';
@@ -31,6 +31,7 @@ const labels = japanese ? {
 };
 const cnSets: Record<string,string> = {'鋼鉄の拳編':'钢铁之拳篇','超弩級の激突編':'超弩级激突篇','プロモーションカード':'推广卡'};
 const initial = lang;
+const saving = pick(lang, saveLabels);
 function setLabel(set:string) {
   if(lang==='ja') return set;
   if(lang==='zh'||lang==='tw') return cnSets[set] ?? set.replace('弾','弹');
@@ -45,6 +46,7 @@ function setLabel(set:string) {
     <div class="toolbar" role="group" aria-label={labels.language}><b>{labels.language}</b>
       {faceLanguages.map(mode=><button lang={langInfo(mode).tag} data-mode={mode} aria-pressed={mode===initial}>{faceLabels[mode]}</button>)}
     </div>
+    <p class="set-zips">{saving.set}{lang==='en'||lang==='ko'?': ':'：'}{faceLanguages.map((mode,i)=><>{i>0&&' · '}<a lang={langInfo(mode).tag} href={setZip(mode)}>{faceLabels[mode]}</a></>)}</p>
     <section id="steel-fist">
       <h2>{pick(lang,{zh:'第7弹「钢铁之拳篇」与《机战64》',ja:'第7弾「鋼鉄の拳編」と『スーパーロボット大戦64』',en:'Set 7 · Fists of Steel and Super Robot Wars 64',ko:'제7탄 「강철의 주먹 편」과 슈퍼로봇대전64'})}</h2>
       <p>{pick(lang,{zh:'「钢铁之拳篇」共206种，同包还能抽到魔神、高达与盖塔。夺地者与斩空者的合体技也占了一张独立的卡。',ja:'1999年12月発売の全206種。『64』の主人公4人とその機体が、マジンガーやガンダム、ゲッターと同じセットに登場。アースゲインとヴァイローズの合体技も独立したカードになった。',en:'Released in December 1999, this 206-card set brings the four SRW64 protagonists and their machines into the same release as Mazinger, Gundam and Getter Robo. Earthgain and Vairose even share a dedicated combination attack card.',ko:'1999년 12월 발매된 전 206종 세트. 슈퍼로봇대전64의 주인공 네 명과 전용기가 마징가, 건담, 겟타와 함께 등장한다. 어스게인과 바이로즈의 합체기도 별도 카드로 수록됐다.'})}</p>
@@ -68,12 +70,13 @@ function setLabel(set:string) {
       <div class="actions"><button data-prev aria-label="上一张 / 前へ">←</button>
         <div role="group" aria-label={labels.language}>{faceLanguages.map(mode=><button lang={langInfo(mode).tag} data-mode={mode} aria-pressed={mode===initial}>{faceLabels[mode]}</button>)}</div>
         <button data-next aria-label="下一张 / 次へ">→</button></div>
-      <a data-scan-link>{pick(lang,{zh:'日文原扫描',ja:'日本語版の原画像',en:'Original Japanese scan',ko:'일본어 원본 스캔'})}</a> · <a data-source-link>{labels.source}</a>
+      <button data-save data-failed={saving.failed}>{saving.save}</button> <a data-scan-link>{pick(lang,{zh:'日文原扫描',ja:'日本語版の原画像',en:'Original Japanese scan',ko:'일본어 원본 스캔'})}</a> · <a data-source-link>{labels.source}</a>
     </dialog>
   </div>
 </Base>
 <script>
   import { showCardLanguage } from '../../../scripts/scramble-card-language';
+  import { saveButton } from '../../../scripts/save-card-image';
   const archive = document.querySelector<HTMLElement>('[data-archive]')!;
   const dialog = archive.querySelector('dialog')!;
   const cards = [...archive.querySelectorAll<HTMLAnchorElement>('[data-card]')];
@@ -121,6 +124,9 @@ function setLabel(set:string) {
   }
   dialog.querySelector('[data-prev]')!.addEventListener('click', () => step(-1));
   dialog.querySelector('[data-next]')!.addEventListener('click', () => step(1));
+  saveButton(dialog.querySelector<HTMLButtonElement>('[data-save]')!, () => ({
+    face: large.querySelector<HTMLElement>('[data-composed-card]')!, number: active!.dataset.number!,
+  }));
   dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
   dialog.addEventListener('keydown', event => {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); step(event.key === 'ArrowLeft' ? -1 : 1); }
@@ -148,7 +154,8 @@ function setLabel(set:string) {
   dialog { margin:auto; padding:.8rem; max-width:96vw; max-height:97dvh; overflow:auto; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:8px; }
   dialog::backdrop { background:#020813e6; }
   dialog header,.actions { justify-content:space-between; }
-  dialog .large { width:min(81vw,calc((100dvh - 180px)*.703),720px); height:auto; aspect-ratio:900/1280; object-fit:contain; margin:.55rem auto; }
-  dialog a { display:inline-block; margin-top:.4rem; }
+  dialog .large { width:min(81vw,calc((100dvh - 215px)*.703),720px); height:auto; aspect-ratio:900/1280; object-fit:contain; margin:.55rem auto; }
+  dialog a,[data-save] { display:inline-block; margin-top:.4rem; }
+  .set-zips { margin-top:.8rem; }
   @media(max-width:640px){.heroes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>

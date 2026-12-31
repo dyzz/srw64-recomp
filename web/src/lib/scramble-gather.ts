@@ -10,6 +10,15 @@ import ko from '../data/scramble-gather/ko.json';
 export const faceLabels = { zh:'简体中文', tw:'繁體中文', ja:'日本語', en:'English', ko:'한국어' } as const;
 export type FaceLanguage = keyof typeof faceLabels;
 export const faceLanguages = Object.keys(faceLabels) as FaceLanguage[];
+// The whole set as flat pictures, made by scripts/export_card_images.mjs.
+export const setZip = (lang: FaceLanguage) =>
+  `https://github.com/dyzz/srw64-recomp/releases/download/scramble-gather-cards-1/scramble-gather-${lang}.zip`;
+export const saveLabels = {
+  zh: { save:'保存图片', failed:'保存失败', set:'下载全套卡图（整张 JPG，每种语言一个 zip，各约 75 MB）' },
+  ja: { save:'画像を保存', failed:'保存できませんでした', set:'全カード画像をダウンロード（1枚ずつのJPG、言語別zip、各約75 MB）' },
+  en: { save:'Save image', failed:'Could not save', set:'Download every card as a whole image (JPG, one zip per language, about 75 MB each)' },
+  ko: { save:'이미지 저장', failed:'저장하지 못했습니다', set:'전체 카드 이미지 다운로드(카드별 JPG, 언어별 zip, 각 약 75 MB)' },
+};
 export type Category = 'U' | 'LU' | 'P' | 'I' | 'S';
 interface Copy {
   name: string; rule: string; tag?: string; weapons?: string[]; spirits?: string[];
