@@ -79,17 +79,21 @@ fn rgba(picture: &Path) -> Result<image::RgbaImage> {
     Ok(image)
 }
 
-/// Level 0 premultiplied (rounded as decode() does), then 2 x 2 averages down to 1 x 1, an odd
-/// edge clamped (native_background.cpp's decode, gpu::rgba_mips).
-fn mips(image: image::RgbaImage) -> Vec<(u32, u32, Vec<u8>)> {
-    let (mut w, mut h) = image.dimensions();
-    let mut level = image.into_raw();
-    for px in level.chunks_exact_mut(4) {
+/// The colours times alpha, rounded as decode() does.
+fn premultiply(image: &mut image::RgbaImage) {
+    for px in image.pixels_mut() {
         let a = px[3] as u32;
         for c in 0..3 {
             px[c] = ((px[c] as u32 * a + 127) / 255) as u8;
         }
     }
+}
+
+/// Level 0, premultiplied already, then 2 x 2 averages down to 1 x 1, an odd edge clamped
+/// (native_background.cpp's decode, gpu::rgba_mips).
+fn mips(image: image::RgbaImage) -> Vec<(u32, u32, Vec<u8>)> {
+    let (mut w, mut h) = image.dimensions();
+    let level = image.into_raw();
     let mut levels = vec![(w, h, level)];
     while w > 1 || h > 1 {
         let (sw, sh) = (w as usize, h as usize);
@@ -125,8 +129,9 @@ fn write(target: &Path, format: u32, width: u32, height: u32, levels: u32, data:
 }
 
 /// The mips with straight alpha again: level 0 as it was, the smaller ones averaged by alpha.
-fn straight_mips(image: image::RgbaImage) -> Vec<(u32, u32, Vec<u8>)> {
+fn straight_mips(mut image: image::RgbaImage) -> Vec<(u32, u32, Vec<u8>)> {
     let original = image.as_raw().clone();
+    premultiply(&mut image);
     let mut levels = mips(image);
     levels[0].2 = original;
     for (_, _, level) in levels.iter_mut().skip(1) {
@@ -154,15 +159,28 @@ fn raw(job: &Job) -> Result<usize> {
 /// repeating its edge.
 fn encode(job: &Job, straight: bool, widest: Option<u32>) -> Result<usize> {
     let mut image = rgba(&job.picture)?;
+    let mut premultiplied = false;
     if let Some((w, h)) = widest.and_then(|_| background_size(image.width(), image.height())) {
-        if image.pixels().any(|p| p[3] != 255) {
-            return Err(format!("{}: a background with alpha is not made smaller here", job.picture.display()));
-        }
+        // Premultiplied before the filter, as a sky's clear edge has no colour of its own to mix in.
+        premultiply(&mut image);
         image = image::imageops::resize(&image, w, h, image::imageops::FilterType::Lanczos3);
+        for px in image.pixels_mut() {
+            for c in 0..3 {
+                px[c] = px[c].min(px[3]);
+            }
+        }
+        premultiplied = true;
     }
     let (w, h) = image.dimensions();
     let opaque = image.pixels().all(|p| p[3] == 255);
-    let levels = if straight { straight_mips(image) } else { mips(image) };
+    let levels = if straight {
+        straight_mips(image)
+    } else {
+        if !premultiplied {
+            premultiply(&mut image);
+        }
+        mips(image)
+    };
     let settings = if opaque { intel_tex_2::bc7::opaque_basic_settings() } else { intel_tex_2::bc7::alpha_basic_settings() };
     let mut blocks = Vec::new();
     for (lw, lh, level) in &levels {
