@@ -56,6 +56,21 @@ class PackTest(unittest.TestCase):
                 self.assertEqual(offset % pack_hd.ALIGN, 0)
                 self.assertEqual(names[name_offset:names.index(b"\0", name_offset)].decode(), name)
 
+    def test_equal_files_share_their_bytes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = Path(temporary)
+            same = bytes(range(256)) * 8
+            self.write(folder, {"a.mwtex": same, "b/c.mwtex": same, "d.mwtex": same[:-1], "hd.json": b"{}"})
+            pack_hd.pack(folder)
+            blob = (folder / "art.pack").read_bytes()
+            rows = {e[0]: e for e in self.table(blob)[2]}
+            at = {name: rows[pack_hd.fnv1a(name)][1] for name in ("a.mwtex", "b/c.mwtex", "d.mwtex")}
+            self.assertEqual(at["a.mwtex"], at["b/c.mwtex"])
+            self.assertNotEqual(at["a.mwtex"], at["d.mwtex"])
+            self.assertEqual(blob[at["b/c.mwtex"]:at["b/c.mwtex"] + len(same)], same)
+            pack_hd.pack(folder)
+            self.assertEqual((folder / "art.pack").read_bytes(), blob, "packing it again changes nothing")
+
     def test_a_version_1_pack_is_carried_over(self):
         """A folder packed before (pictures only, no names) packs again without preparing them again."""
         with tempfile.TemporaryDirectory() as temporary:

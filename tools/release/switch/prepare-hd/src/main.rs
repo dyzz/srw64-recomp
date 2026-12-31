@@ -16,6 +16,11 @@
 //! alpha, as RT64 samples it (src/host/hd_replace.cpp): its pixel-art icons and frame as RGBA8,
 //! the rest BC7, each with mips averaged by alpha.
 //!
+//! The pack's zip has to stay under the 2 GiB a GitHub release takes in one file, so two things
+//! differ from the desktop's: a background is at most BACKGROUND_WIDTH wide (the console draws
+//! 1920 x 1080 at most; the size its manifest gives goes along), and a model's picture with a
+//! prepared copy is not there a second time as PNG.
+//!
 //!   cargo run --release --manifest-path tools/release/switch/prepare-hd/Cargo.toml -- \
 //!       [--pack DIR] [--layers portraits,backgrounds,maps,sprites,rt64] [--jobs N]
 //!
@@ -34,12 +39,14 @@ const VERSION: u32 = 1;
 const BC7: u32 = 0x8E8C;   // GL_COMPRESSED_RGBA_BPTC_UNORM
 const R8: u32 = 0x8229;
 const RGBA8: u32 = 0x8058;
+const BACKGROUND_WIDTH: u32 = 1920;
 
 type Result<T> = std::result::Result<T, String>;
 
 #[derive(Clone)]
 enum Kind {
     Bc7 { straight: bool },
+    Background,
     Rgba,
     Index,
 }
@@ -145,8 +152,14 @@ fn raw(job: &Job) -> Result<usize> {
 
 /// Each level as BC7 blocks (Intel's ISPC encoder), the level padded to whole blocks by
 /// repeating its edge.
-fn encode(job: &Job, straight: bool) -> Result<usize> {
-    let image = rgba(&job.picture)?;
+fn encode(job: &Job, straight: bool, widest: Option<u32>) -> Result<usize> {
+    let mut image = rgba(&job.picture)?;
+    if let Some((w, h)) = widest.and_then(|_| background_size(image.width(), image.height())) {
+        if image.pixels().any(|p| p[3] != 255) {
+            return Err(format!("{}: a background with alpha is not made smaller here", job.picture.display()));
+        }
+        image = image::imageops::resize(&image, w, h, image::imageops::FilterType::Lanczos3);
+    }
     let (w, h) = image.dimensions();
     let opaque = image.pixels().all(|p| p[3] == 255);
     let levels = if straight { straight_mips(image) } else { mips(image) };
@@ -169,6 +182,12 @@ fn encode(job: &Job, straight: bool) -> Result<usize> {
     }
     write(&job.target, BC7, w, h, levels.len() as u32, &blocks)?;
     Ok(blocks.len())
+}
+
+/// The size a background wider than BACKGROUND_WIDTH is kept at, its shape as it was.
+fn background_size(width: u32, height: u32) -> Option<(u32, u32)> {
+    (width > BACKGROUND_WIDTH && height * BACKGROUND_WIDTH % width == 0)
+        .then(|| (BACKGROUND_WIDTH, height * BACKGROUND_WIDTH / width))
 }
 
 fn index(job: &Job) -> Result<usize> {
@@ -261,20 +280,6 @@ fn main() {
             fs::copy(pack.join(name), out.join(name)).unwrap_or_else(|e| fail(&e.to_string()));
         }
     }
-    // The model packs as they are (native_marker.cpp reads them).
-    for folder in ["native-marker", "native-models"] {
-        let mut stack = vec![pack.join(folder)];
-        while let Some(dir) = stack.pop() {
-            for entry in fs::read_dir(&dir).into_iter().flatten().flatten() {
-                let path = entry.path();
-                if path.is_dir() {
-                    stack.push(path);
-                } else {
-                    copy_picture(&path, &out.join(path.strip_prefix(&pack).unwrap()));
-                }
-            }
-        }
-    }
     for entry in fs::read_dir(&art).unwrap_or_else(|e| fail(&format!("{}: {e}", art.display()))).flatten() {
         let path = entry.path();
         if path.extension().is_some_and(|x| x == "json") {
@@ -285,6 +290,7 @@ fn main() {
     let mut jobs = Vec::new();
     // The baked battle scenery's atlas (16 MB of PNG for 5598) as BC7 too.
     let models = pack.join("native-models");
+    let mut prepared = std::collections::BTreeSet::new();
     if models.join("manifest.json").exists() {
         for row in json(&models.join("manifest.json"))["models"].as_array().unwrap_or(&Vec::new()) {
             // Water's waves are numbers in four channels, not a colour with alpha: they stay PNG.
@@ -293,6 +299,7 @@ fn main() {
             }
             if let Some(texture) = row["texture"].as_str() {
                 let picture = models.join(texture);
+                prepared.insert(picture.clone());
                 let target = out.join("native-models").join(texture).with_extension("mwtex");
                 if stale(&picture, &target) {
                     jobs.push(Job { picture, target, kind: Kind::Bc7 { straight: true } });
@@ -309,9 +316,24 @@ fn main() {
             .collect();
         for sheet in sheets {
             let picture = models.join(&sheet);
+            prepared.insert(picture.clone());
             let target = out.join("native-models").join(&sheet).with_extension("mwtex");
             if stale(&picture, &target) {
                 jobs.push(Job { picture, target, kind: Kind::Bc7 { straight: true } });
+            }
+        }
+    }
+    // The model packs as they are (native_marker.cpp reads them), but for the pictures it reads prepared.
+    for folder in ["native-marker", "native-models"] {
+        let mut stack = vec![pack.join(folder)];
+        while let Some(dir) = stack.pop() {
+            for entry in fs::read_dir(&dir).into_iter().flatten().flatten() {
+                let path = entry.path();
+                if path.is_dir() {
+                    stack.push(path);
+                } else if !prepared.contains(&path) {
+                    copy_picture(&path, &out.join(path.strip_prefix(&pack).unwrap()));
+                }
             }
         }
     }
@@ -321,9 +343,22 @@ fn main() {
                 let (spec, kind) = if layer == "portraits" {
                     ("srw64-portraits-hd.json", Kind::Bc7 { straight: false })
                 } else {
-                    ("srw64-backgrounds-hd.json", Kind::Bc7 { straight: false })
+                    ("srw64-backgrounds-hd.json", Kind::Background)
                 };
-                for row in json(&art.join(spec))["images"].as_array().unwrap_or(&Vec::new()) {
+                let mut document = json(&art.join(spec));
+                if layer == "backgrounds" {
+                    // The game takes a picture only at the size its manifest gives.
+                    let default = document["size"].clone();
+                    for row in document["images"].as_array_mut().into_iter().flatten() {
+                        let size = if row["size"].is_array() { &row["size"] } else { &default };
+                        let side = |i: usize| size[i].as_u64().unwrap_or_else(|| fail("a background without a size")) as u32;
+                        if let Some((w, h)) = background_size(side(0), side(1)) {
+                            row["size"] = serde_json::json!([w, h]);
+                        }
+                    }
+                    fs::write(out_art.join(spec), document.to_string()).unwrap_or_else(|e| fail(&e.to_string()));
+                }
+                for row in document["images"].as_array().unwrap_or(&Vec::new()) {
                     let file = row["file"].as_str().unwrap_or_else(|| fail("an image without a file"));
                     let picture = art.join(file);
                     // The pages show the portraits too, decoded as they are (launch.cpp attach_hd_art).
@@ -444,7 +479,8 @@ fn main() {
         .par_iter()
         .map(|job| {
             let made = match &job.kind {
-                Kind::Bc7 { straight } => encode(job, *straight),
+                Kind::Bc7 { straight } => encode(job, *straight, None),
+                Kind::Background => encode(job, false, Some(BACKGROUND_WIDTH)),
                 Kind::Rgba => raw(job),
                 Kind::Index => index(job),
             };

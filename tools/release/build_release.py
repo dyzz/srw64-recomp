@@ -40,6 +40,7 @@ DEPS = ROOT / "build/macos-deps/14.0-arm64/prefix"
 NOTES = ROOT / "tools/release/release-notes.md"
 HD_NOTES = ROOT / "tools/release/hd-release-notes.md"
 REPO = "dyzz/srw64-recomp"
+GITHUB_FILE_LIMIT = 2 * 1024 ** 3
 HD_NOTICE = ROOT / "tools/release/hd-notice.txt"
 # Built once by make recomp-bootstrap / recomp-scan; they depend on the pinned
 # toolchain and the ROM, not on the project's sources.
@@ -306,10 +307,11 @@ def main() -> int:
         switch_hd = output / f"Marchwind64-HD-{hd['version']}-switch.zip"
         with zipfile.ZipFile(switch_hd, "w") as archive:
             for path in sorted(prepared.rglob("*")):
-                if path.is_file():   # the pictures are zstd frames already: stored, the manifests deflated
-                    archive.write(path, "switch/Marchwind64/hd/" + path.relative_to(prepared).as_posix(),
-                                  zipfile.ZIP_STORED if path.suffix == ".pack" else zipfile.ZIP_DEFLATED)
+                if path.is_file():   # the pictures are zstd frames already; the models and the padding deflate
+                    archive.write(path, "switch/Marchwind64/hd/" + path.relative_to(prepared).as_posix(), zipfile.ZIP_DEFLATED)
     if switch_hd:
+        if switch_hd.stat().st_size >= GITHUB_FILE_LIMIT:
+            raise SystemExit(f"{switch_hd.name} is {switch_hd.stat().st_size / 2**30:.2f} GiB: a GitHub release takes files under 2 GiB")
         hd["switch"] = {"name": switch_hd.name, "bytes": switch_hd.stat().st_size, "sha256": sha256(switch_hd),
                         "url": f"https://github.com/{REPO}/releases/download/{hd.get('tag', 'hd-' + hd['version'])}/{switch_hd.name}"}
 

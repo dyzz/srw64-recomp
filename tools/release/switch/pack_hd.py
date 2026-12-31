@@ -13,7 +13,8 @@ pack this is to whoever looks at the folder or its zip (build_release.py, a play
 art.pack, little-endian: "MWPK", version 2, entry count, the names' byte count; then that
 many entries sorted by hash (the path relative to the HD folder, FNV-1a 64: hash u64,
 offset u64, size u32, the name's offset in the names u32); then the names, each ended by a
-zero; then the files, each at a multiple of ALIGN.
+zero; then the files, each at a multiple of ALIGN. Files with the same bytes are there once,
+their entries at the same offset.
 
 Version 1 held only the .mwtex files and no names. A folder that already has an art.pack
 keeps its entries: a version 1 pack's come over without names (NO_NAME: found by hash,
@@ -23,6 +24,7 @@ pictures being prepared again.
 from __future__ import annotations
 
 import argparse
+import hashlib
 from pathlib import Path
 import struct
 
@@ -107,6 +109,7 @@ def pack(folder: Path) -> tuple[int, int]:
     target = folder / (NAME + ".part")
     table = bytearray(HEADER.pack(MAGIC, VERSION, len(ordered), len(names)))
     old = old_pack.open("rb") if carried else None
+    placed: dict[bytes, int] = {}   # what is in the pack already, by its bytes' hash
     with target.open("wb") as out:
         out.write(b"\0" * offset)
         for (value, (name, path, old_offset, size)), name_offset in zip(ordered, name_offsets):
@@ -117,6 +120,11 @@ def pack(folder: Path) -> tuple[int, int]:
                 data = old.read(size)
             if len(data) >= 1 << 32:
                 raise SystemExit(f"{name} is too large for the pack")
+            digest = hashlib.sha256(data).digest()
+            if data and digest in placed:
+                table += ENTRY.pack(value, placed[digest], len(data), name_offset)
+                continue
+            placed[digest] = offset
             table += ENTRY.pack(value, offset, len(data), name_offset)
             out.write(data)
             offset += len(data)
