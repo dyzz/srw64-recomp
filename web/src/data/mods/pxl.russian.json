@@ -1,0 +1,43 @@
+{
+  "id": "pxl.russian",
+  "version": "0.1.2",
+  "name": {
+    "ja": "ロシア語",
+    "zh-Hans": "俄语",
+    "zh-Hant": "俄語",
+    "en": "Russian language",
+    "ko": "러시아어",
+    "ru": "Русский язык"
+  },
+  "description": {
+    "ja": "表示言語にロシア語を追加する：シナリオ、戦闘セリフ、インターフェース。",
+    "zh-Hans": "加入俄语作为阅读语言：剧情、战斗台词和界面。",
+    "zh-Hant": "加入俄語作為閱讀語言：劇情、戰鬥台詞和介面。",
+    "en": "Adds Russian as a reading language: story, battle lines and interface.",
+    "ko": "표시 언어에 러시아어를 추가합니다: 스토리, 전투 대사, 인터페이스.",
+    "ru": "Перевод игры на русский язык: сюжет, реплики в бою и интерфейс."
+  },
+  "authors": [
+    "xordone"
+  ],
+  "license": "CC-BY-4.0",
+  "game": ">=0.5.3",
+  "requires": {},
+  "optional": {},
+  "conflicts": {},
+  "contents": [
+    "dialogue"
+  ],
+  "file": "pxl.russian-0.1.2.srw64mod",
+  "bytes": 3739291,
+  "sha256": "0b4143434a291d909efbb96d5cf1bc27311377414e4b31024bb95705a9ebf67c",
+  "languages": [
+    "ru"
+  ],
+  "url": "/mods/pxl.russian-0.1.2.srw64mod",
+  "page": "/mods/#pxl.russian",
+  "source": "https://github.com/xordone/marchwind-rus-mod/releases/tag/v0.1.2",
+  "published": "2026-12-29",
+  "yanked": null,
+  "community": true
+}

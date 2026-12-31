@@ -23,8 +23,8 @@ export interface Chip {
   note?: L;
 }
 
-export const asOf = '0.5.5.1';
-export const updated = '2026-12-24';
+export const asOf = '0.5.6';
+export const updated = '2026-12-31';
 
 const same = (s: string): L => ({ zh: s, en: s, ja: s, ko: s });
 const snapdragon = (n: string): L => ({ zh: `骁龙 ${n}`, en: `Snapdragon ${n}`, ja: `Snapdragon ${n}`, ko: `Snapdragon ${n}` });

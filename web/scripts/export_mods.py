@@ -35,7 +35,8 @@ import validate  # noqa: E402
 
 # The packages the site hosts: source folders under the repository.
 HOSTED = ["config/recomp/mods/space-a", "config/recomp/mods/funnels-p", "config/recomp/mods/master-asia",
-          "config/recomp/mods/final-dancouga", "config/recomp/mods/super-earthgain"]
+          "config/recomp/mods/final-dancouga", "config/recomp/mods/super-earthgain",
+          "config/recomp/mods/randomizer"]
 PUBLIC = ROOT / "web/public/mods"
 DATA = ROOT / "web/src/data/mods"
 REPO = "https://github.com/dyzz/srw64-recomp"
@@ -85,7 +86,13 @@ def main() -> int:
     # Hosted files no longer produced (a package removed or versioned up). Entries whose file is
     # on a GitHub Release rather than this site are written by hand and kept.
     keep = {a.name for a, *_ in files} | {p.name for *_, p, _ in files}
-    keep |= {p.name for p in DATA.glob("*.json") if json.loads(p.read_text(encoding="utf-8"))["url"].startswith("https://")}
+    # So are community packages hosted here with the author's agreement, and their files.
+    for path in DATA.glob("*.json"):
+        listed = json.loads(path.read_text(encoding="utf-8"))
+        if listed["url"].startswith("https://"):
+            keep.add(path.name)
+        elif listed.get("community"):
+            keep |= {path.name, listed["file"]}
     for old in [*PUBLIC.glob("*.srw64mod"), *DATA.glob("*.json")]:
         if old.name not in keep:
             stale.append(str(old.relative_to(ROOT)) + " (no longer hosted)")

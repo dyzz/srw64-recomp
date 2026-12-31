@@ -1,0 +1,38 @@
+{
+  "id": "srw64.randomizer",
+  "version": "0.1.0",
+  "name": {
+    "ja": "ランダマイザー",
+    "zh-Hans": "随机化",
+    "zh-Hant": "隨機化",
+    "en": "Randomizer",
+    "ko": "랜더마이저"
+  },
+  "description": {
+    "ja": "ニューゲームの確認のあとに、ランダムにする項目を選ぶ画面を足す。能力値（合計はそのまま）、精神コマンド、特殊技能を別々に選べる。結果はサイコロで決まる。すでに始めたゲームには効かない。",
+    "zh-Hans": "开始新游戏时，确认主角之后多一页，选这一局要打乱什么：能力值（总和不变）、精神、技能，各自可选。每一局的结果由掷骰子决定。对已经开始的进度不起作用。",
+    "zh-Hant": "開始新遊戲時，確認主角之後多一頁，選這一局要打亂什麼：能力值（總和不變）、精神、技能，各自可選。每一局的結果由擲骰子決定。對已經開始的進度不起作用。",
+    "en": "Adds a page after the new game's review to choose what this game shuffles: stats (their total kept), spirits and skills, each on its own. A roll of the die decides each game's result. Games already started do not change.",
+    "ko": "새 게임의 확인 화면 다음에, 이번 게임에서 섞을 항목을 고르는 화면을 추가합니다. 능력치(합계 유지), 정신 커맨드, 특수 기능을 따로 고를 수 있습니다. 결과는 주사위로 정해집니다. 이미 시작한 게임은 바뀌지 않습니다."
+  },
+  "authors": [
+    "SRW64"
+  ],
+  "license": "CC0-1.0",
+  "game": ">=0.5.6",
+  "requires": {},
+  "optional": {},
+  "conflicts": {},
+  "contents": [
+    "rules.json"
+  ],
+  "file": "srw64.randomizer-0.1.0.srw64mod",
+  "bytes": 1329,
+  "sha256": "ed4ea667506b73fd1313b0c11c8627210c8f761fc1fea5acdc4358cf272af11a",
+  "languages": [],
+  "url": "/mods/srw64.randomizer-0.1.0.srw64mod",
+  "page": "/mods/#srw64.randomizer",
+  "source": "https://github.com/dyzz/srw64-recomp/tree/main/config/recomp/mods/randomizer",
+  "published": "2026-12-29",
+  "yanked": null
+}
