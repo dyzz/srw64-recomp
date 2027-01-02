@@ -2498,7 +2498,7 @@ std::string about_rows() {
     if(s.hd.missing)hd+=" "+update_hd_words("update_hd_incomplete",s);
     if(s.hd.available)hd+=" "+update_hd_words("update_hd_available",s);
 #if !defined(__SWITCH__) && !defined(__vita__)
-    if(s.hd.available && s.hd.installed)hd+=" "+label("update_hd_manual");
+    if(s.hd.missing || (s.hd.available && s.hd.installed))hd+=" "+label("update_hd_manual");
 #endif
     rows+="<div class='set-row nav'><div class='set-line'><div class='set-name'>"+label("settings_update_hd")+"</div><div class='set-seg'>"+
         button("update-hd-download",label("update_hd_download"),s.hd.available)+"</div></div><p>"+hd+"</p></div>";
