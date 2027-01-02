@@ -188,6 +188,54 @@ class UnitMakerTests(unittest.TestCase):
         self.assertEqual(files["dialogue/names.json"]["models"], {"@z": {"en": "MSZ-T"}})
         self.assertNotIn("@wr", files["data/units.json"])        # nothing changed
 
+    def test_weapon_slot_copy_and_round_trip(self):
+        result = run(f"import * as m from {json.dumps(MODULE.as_uri())}; const a={json.dumps(MODEL)};" + """
+            const [u,v] = a.units;
+            v.weapons.push(193);
+            const edit = data => m.editWeaponSlot(a,u,0,data);
+            edit({});
+            const before = u.weapons[0];
+            edit({power:3500});
+            const first = u.weapons[0];
+            edit({power:3500,post_move:true,terrain:{sea:'A'}});
+            const files = structuredClone(m.toFiles(a)), errors = m.problems(a);
+            const b = m.fromFiles(files);
+            const again = m.toFiles(b.model,b.kept);
+            edit({});
+            console.log(JSON.stringify({before,first,files,errors,again,a}));
+        """)
+        self.assertEqual(result["before"], 193)
+        self.assertEqual(result["errors"], [])
+        files, key = result["files"], result["first"]
+        self.assertEqual(files, result["again"])
+        doc = files["data/new_units.json"]
+        self.assertEqual(doc["weapons"][key[1:]], {"copy": 193, "inherits_from": 193})
+        self.assertEqual(doc["units"]["z"]["weapons"], [key, 194, "@duo"])
+        self.assertEqual(doc["units"]["wr"]["weapons"], [199, 193])
+        rows = files["data/weapons.json"]
+        self.assertEqual(set(rows), {"@duo", key})
+        self.assertEqual(rows[key], {"power": 3500, "post_move": True, "terrain": {"sea": "A"}})
+        self.assertEqual(validate.new_units_problem(doc, {"art/kai.png", "art/kai-hd.png"}), "")
+        self.assertEqual(validate.data_problem("weapons.json", rows), "")
+        self.assertEqual(result["a"]["weapons"], MODEL["weapons"])
+        self.assertEqual(result["a"]["units"][0]["weapons"], MODEL["units"][0]["weapons"])
+
+    def test_shared_weapon_slot_keeps_original_and_nested_data(self):
+        a = run(f"import * as m from {json.dumps(MODULE.as_uri())}; const a={json.dumps(MODEL)};" + """
+            a.units[1].weapons.push('@duo');
+            a.weapons[0].animation = {copy: 196};
+            const data = {en:30,ammo:-1};
+            m.editWeaponSlot(a,a.units[0],2,data);
+            data.en = 40;
+            a.weapons[1].names.en = 'Custom';
+            a.weapons[1].animation.copy = 195;
+            console.log(JSON.stringify(a));
+        """)
+        self.assertEqual(a["units"][1]["weapons"], [199, "@duo"])
+        self.assertEqual(a["units"][0]["weapons"][2], "@" + a["weapons"][1]["slug"])
+        self.assertEqual(a["weapons"][0], dict(MODEL["weapons"][0], animation={"copy": 196}))
+        self.assertEqual(a["weapons"][1]["data"], {"en": 30, "ammo": -1})
+
     def test_read_back(self):
         files = call("toFiles", MODEL)
         again = run(f"import * as m from {json.dumps(MODULE.as_uri())}; const f = {json.dumps(files)};"

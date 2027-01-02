@@ -105,6 +105,48 @@ export interface Model {
   // What this maker does not edit yet but keeps: the scenes the animations name.
   scenes?: Record<string, unknown>;
 }
+// An inline edit owns one loadout slot. Keep the draft detached even for a local
+// weapon: another unit may start carrying it before the next change.
+export function weaponAt(model: Model, ref: Ref) {
+  return model.weapons.find(w => '@' + w.slug === ref);
+}
+
+export function sharedWeapon(model: Model, ref: Ref) {
+  return model.units.flatMap(u => u.weapons).filter(v => v === ref).length > 1;
+}
+
+// Only discard copies we created here. Imported rows may be used by other files.
+const automatic = new WeakSet<Weapon>();
+export function editWeaponSlot(model: Model, unit: Unit, index: number, data: Changes) {
+  const ref = unit.weapons[index];
+  let w = weaponAt(model, ref);
+  if (typeof ref === 'string' && !w) throw new Error('Unknown weapon ' + ref);
+  if (JSON.stringify(w?.data ?? {}) === JSON.stringify(data)) return;
+  if (!w || sharedWeapon(model, ref)) {
+    const stem = ('w-' + (w?.slug ?? ref) + '-' + unit.slug).slice(0, 35);
+    let slug = stem, n = 2;
+    while (weaponAt(model, '@' + slug)) slug = stem + '-' + n++;
+    if (w) w = { ...structuredClone(w), slug };
+    else {
+      w = { slug, copy: ref, inherits_from: ref, names: {}, data: {} };
+      automatic.add(w);
+    }
+    model.weapons.push(w);
+    unit.weapons[index] = '@' + slug;
+  }
+  w.data = structuredClone(data);
+  if (!Object.keys(data).length && automatic.has(w) && !w.animation && !w.combination &&
+      w.copy === w.inherits_from && !Object.values(w.names).some(Boolean)) {
+    const key = '@' + w.slug;
+    const used = model.weapons.some(other => other.copy === key || other.inherits_from === key || other.combination?.parts.includes(key))
+      || model.pilots.some(p => p.quotes?.special?.some(s => s.weapon === key));
+    if (!used) {
+      unit.weapons[index] = w.copy;
+      model.weapons.splice(model.weapons.indexOf(w), 1);
+    }
+  }
+}
+
 export const emptyModel = (): Model => ({ pilots: [], units: [], weapons: [] });
 
 const DATA_FILES = { pilots: 'data/pilots.json', units: 'data/units.json', weapons: 'data/weapons.json' } as const;
@@ -342,7 +384,8 @@ export function problems(model: Model, packages: Set<string> = new Set(), langua
   }
   for (const w of model.weapons) {
     const where = `weapons.${w.slug}`;
-    if (!Object.values(w.names).some((v) => v?.trim())) add(where, 'needs_name');
+    // A stat-only copy inherits the original's localized name records in mod_units.hpp.
+    if (!(typeof w.copy === 'number' && w.copy === w.inherits_from) && !Object.values(w.names).some((v) => v?.trim())) add(where, 'needs_name');
     for (const [loc, v] of Object.entries(w.names)) if (v && nameProblem(v, NAME_LONGEST)) add(where, nameProblem(v, NAME_LONGEST), { locale: loc, longest: NAME_LONGEST });
     if (!known('weapons', w.copy)) add(where, 'copy_missing');
     const c = w.combination;
