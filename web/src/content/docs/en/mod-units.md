@@ -33,6 +33,8 @@ The website's [unit maker](/en/mods/units/) writes such a package in the browser
 
 The maker has ready templates to start from. A switch on the About page (off by default) lets the maker send the package straight to a running game to try in the Battle Viewer; the game asks you before it takes it.
 
+Choose **Edit stats** beside a weapon on a new unit to change power, range, hit and other values. Open **Terrain, traits and upgrades** for options such as attacking after moving. The first change to an original or shared weapon creates a copy for this slot only. Other units keep their weapons. Gold numbers mark changes. MAP weapons and combination attacks are read-only here.
+
 For now the maker offers only common generic weapons to copy, borrow animations from and give to a unit (beam rifle, beam saber, Vulcan, machine gun, missiles, bazooka, beam cannon, cannon, punches and kicks, ramming, axe, saber), plus the weapons of the unit it was copied from; other weapons will follow. For a more complex package, write it by hand in the format below, or hand it to an AI assistant.
 
 ## What goes in the package
