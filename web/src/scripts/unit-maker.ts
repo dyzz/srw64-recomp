@@ -9,7 +9,7 @@ import { GameLink, PORT } from '../lib/game-link';
 import * as ts from '../lib/thunderstore';
 import { picker, type Pickable } from './picker';
 import { dataUrl, encodeIcon, frame, framer, loadIcon, type Picture } from './framer';
-import { LOCALES, LOCALE_LABEL, displayName, packageLocales, KINDS, SLUG, QUOTE_SITUATIONS, emptyModel, fromFiles, placeSprite, voicesOf, problems, rename, renameSprite, spriteFiles, toFiles, type Changes, type Model, type Pilot, type Problem, type Ref, type Unit, type Weapon, type Line, type Quotes, type Special } from '../lib/unit-package';
+import { weaponAt, sharedWeapon, editWeaponSlot, LOCALES, LOCALE_LABEL, displayName, packageLocales, KINDS, SLUG, QUOTE_SITUATIONS, emptyModel, fromFiles, placeSprite, voicesOf, problems, rename, renameSprite, spriteFiles, toFiles, type Changes, type Model, type Pilot, type Problem, type Ref, type Unit, type Weapon, type Line, type Quotes, type Special } from '../lib/unit-package';
 import { audioKit, newClip, recordOfFile, FIRST_RECORD, LAST_RECORD, type Clip, type ClipText } from './audio-clip';
 import * as storyImage from '../lib/story-image';
 import * as anim from '../lib/weapon-animation';
@@ -91,7 +91,8 @@ export function initUnitMaker() {
   const find = (k: Kind, slug: string | null) => entries(k).find((e) => e.slug === slug) ?? null;
   // A new entry's shown name: the page language's, else any, else its slug.
   const shownName = (e: AnyNew) => {
-    return displayName(e.names, locale) || e.slug;
+    const original = model.weapons.includes(e as Weapon) ? baseOf('weapons', e) : undefined;
+    return displayName(e.names, locale) || (original ? nameOf(original) : e.slug);
   };
   const refName = (k: Kind, v: Ref) => {
     if (typeof v === 'number') { const e = byId[k].get(v); return e ? `${v} ${nameOf(e)}` : String(v); }
@@ -139,7 +140,7 @@ export function initUnitMaker() {
     for (let hop = 0; hop < 16 && typeof copy === 'string' && copy.startsWith('@'); hop++) copy = (find(k, copy.slice(1)) as any)?.copy;
     return typeof copy === 'number' ? byId[k].get(copy) : undefined;
   }
-  function dataEditor(k: Kind, e: AnyNew): Node[] {
+  function dataEditor(k: Kind, e: AnyNew, onEdit?: () => void): Node[] {
     const base = baseOf(k, e);
     if (!base) return [el('p', { class: 'hint' }, T('copyNewHint'))];
     const chained = typeof (e as any).copy === 'string' ? [el('p', { class: 'hint' }, T('copyChainHint', { from: String((e as any).copy), original: `${base.id} ${nameOf(base)}` }))] : [];
@@ -168,7 +169,7 @@ export function initUnitMaker() {
         if (Object.keys(s).length) row.skills = s; else delete row.skills;
       } else if (same(key, v, original(key))) delete row[key];
       else row[key] = v;
-      changed(false);
+      if (onEdit) onEdit(); else changed(false);
     };
     const mark = (wrap: HTMLElement, key: string) => wrap.classList.toggle('changed', !same(key, value(key), original(key)));
     const number = (f: Field) => {
@@ -197,11 +198,18 @@ export function initUnitMaker() {
     const plain = (options: string[]) => options.map((o) => ({ value: o, label: o }));
     const parts: Node[] = [...chained];
     const fields = [...labels.fields[k], ...(k !== 'weapons' ? [{ key: 'swap_class', label: T('swapClass'), low: 0, high: 8 }] : [])];
-    parts.push(el('div', { class: 'grid' }, ...fields.map(number), k === 'units' ? select(text.size, 'size', plain(labels.sizes)) : null));
+    const advanced = k === 'weapons' && onEdit ? fields.filter(f => f.key === 'upgrade_type') : [];
+    parts.push(el('div', { class: 'grid' }, ...fields.filter(f => !advanced.includes(f)).map(number), k === 'units' ? select(text.size, 'size', plain(labels.sizes)) : null));
+    const basic = parts.length;
     parts.push(el('div', { class: 'sub' }, text.terrain), el('div', { class: 'grid' }, ...CHANNELS.map((c, n) => select(text.terrainNames[n], `terrain.${c}`, plain(RANKS)))));
     if (k === 'weapons') parts.push(el('div', { class: 'sub' }, text.weaponKind),
       el('div', { class: 'grid' }, select(text.attack, 'attack', labels.choices.attack), select(text.terrainAt, 'terrain_at', labels.choices.terrain_at), select(text.requires, 'requires', labels.choices.requires)),
       el('div', { class: 'checks' }, check(text.postMove, 'post_move'), check(text.beam, 'beam'), check(text.parryable, 'parryable'), check(text.locked, 'locked')));
+    if (advanced.length) {
+      const extra = parts.splice(basic);
+      parts.push(el('details', { class: 'slot-extra' }, el('summary', {}, T('slotExtra')),
+        el('div', {}, ...extra, ...advanced.map(number))));
+    }
     if (k === 'units') {
       parts.push(el('div', { class: 'sub' }, text.equipment), el('div', { class: 'checks' }, check(text.shield, 'shield'), check(text.sword, 'sword')));
       // Where it can move (units.json move_types): at least one.
@@ -785,6 +793,90 @@ export function initUnitMaker() {
       el('div', { class: 'sub' }, T('stats')), el('p', { class: 'hint' }, text.stats1), ...dataEditor('pilots', p),
     ];
   }
+  function loadout(u: Unit) {
+    const choices = el('div', { class: 'checks' });
+    const refreshChoices = () => {
+      choices.replaceChildren(...model.weapons.map(w => {
+        const ref = '@' + w.slug;
+        const c = el('input', { type: 'checkbox', checked: u.weapons.includes(ref) });
+        c.addEventListener('change', () => {
+          if (c.checked) u.weapons.push(ref);
+          else u.weapons = u.weapons.filter(x => x !== ref);
+          changed();
+        });
+        return el('label', { class: 'check' }, c, T('carries') + ' ' + shownName(w) + ' · ' + ref);
+      }));
+      root!.querySelector('[data-kind="weapons"] .count')!.textContent = String(model.weapons.length);
+    };
+    refreshChoices();
+    const summaries: (() => void)[] = [];
+    const rows = u.weapons.map((ref, i) => {
+      const source = weaponAt(model, ref);
+      const base = source ? baseOf('weapons', source) : typeof ref === 'number' ? byId.weapons.get(ref) : undefined;
+      const special = base && (data.map_weapons.includes(base.id) ? 'MAP' :
+        data.combo_weapons.includes(base.id) || source?.combination ? T('combination') : '');
+      const draft: Weapon = source ? structuredClone(source) : { slug: '', copy: ref, names: {}, data: {} };
+      const title = el('strong');
+      const state = el('span', { class: 'slot-state' });
+      const stats = el('div', { class: 'slot-stats' });
+      const panel = el('div', { class: 'slot-panel', hidden: true, id: 'slot-panel-' + i });
+      const toggle = el('button', { type: 'button', class: 'mini slot-toggle', 'aria-controls': panel.id, 'aria-expanded': 'false' }, T('slotEdit'));
+      const reset = el('button', { type: 'button', class: 'mini' }, text.reset);
+      const error = el('span', { class: 'warn', role: 'alert' });
+      const refresh = () => {
+        const now = u.weapons[i], w = weaponAt(model, now);
+        title.textContent = (w && displayName(w.names, locale)) || (base ? nameOf(base) : String(now));
+        toggle.setAttribute('aria-label', title.textContent + ' · ' + toggle.textContent);
+        state.textContent = !w ? '#' + now : (sharedWeapon(model, now) ? T('slotShared') : T('slotOwn')) + ' · ' + now;
+        state.classList.toggle('custom', !!w);
+        if (!base) return;
+        const d = w?.data ?? {};
+        reset.disabled = !Object.keys(d).length;
+        const value = (key: string) => d[key] ?? base[key];
+        const invalid = labels.fields.weapons.find(f => f.key in d && (value(f.key) < f.low || value(f.key) > f.high));
+        error.textContent = invalid ? fill(text.outOfRange, { field: invalid.label, low: invalid.low, high: invalid.high })
+          : value('power') % 100 ? text.power100 : value('range_min') > value('range_max') ? text.rangeOrder : '';
+        const stat = (label: string, key: string, v = value(key), dirty = key in d) =>
+          el('span', {}, label, el('b', { class: dirty ? 'modified' : '' }, String(v)));
+        stats.replaceChildren(stat(T('slotPower'), 'power'),
+          stat(T('slotRange'), 'range_min', value('range_min') + '–' + value('range_max'), 'range_min' in d || 'range_max' in d),
+          stat(T('slotHit'), 'hit'), stat(T('slotCrit'), 'critical'), stat('EN', 'en'),
+          stat(T('slotAmmo'), 'ammo', value('ammo') === -1 ? '—' : value('ammo')), stat(T('slotMorale'), 'morale'));
+      };
+      summaries.push(refresh);
+      refresh();
+      const commit = () => {
+        const before = u.weapons[i];
+        editWeaponSlot(model, u, i, draft.data);
+        if (before !== u.weapons[i]) {
+          refreshChoices();
+          summaries.forEach(update => update());
+        } else refresh();
+        changed(false);
+      };
+      const fields = () => panel.replaceChildren(...dataEditor('weapons', draft, commit), el('div', { class: 'slot-foot' }, reset, error));
+      reset.onclick = () => { draft.data = {}; commit(); fields(); toggle.focus(); };
+      toggle.onclick = () => {
+        panel.hidden = !panel.hidden;
+        if (!panel.hidden) fields();
+        toggle.setAttribute('aria-expanded', String(!panel.hidden));
+        toggle.textContent = T(panel.hidden ? 'slotEdit' : 'slotClose');
+        toggle.setAttribute('aria-label', title.textContent + ' · ' + toggle.textContent);
+      };
+      return el('div', { class: 'slot' },
+        el('div', { class: 'slot-head' },
+          el('div', { class: 'slot-title' }, title, state),
+          base && !special ? toggle : el('span', { class: 'hint' }, special ? special + ' · ' + T('slotFixed') : T('p_copy_missing')),
+          el('button', { type: 'button', class: 'mini', title: T('slotUp'), disabled: !i, onclick: () => {
+            [u.weapons[i - 1], u.weapons[i]] = [u.weapons[i], u.weapons[i - 1]]; changed();
+          } }, '↑'),
+          el('button', { type: 'button', class: 'mini danger', onclick: () => { u.weapons.splice(i, 1); changed(); } }, text.remove)),
+        stats, panel);
+    });
+    return el('section', { class: 'loadout' }, el('div', { class: 'sub' }, T('weaponList') + ' · ' + rows.length + '/63'),
+      el('p', { class: 'hint' }, T('weaponListHint')), ...rows, choices);
+  }
+
   function unitEditor(u: Unit): Node[] {
     u.crew ??= [];
     const others = model.units.filter((x) => x !== u);
@@ -806,13 +898,7 @@ export function initUnitMaker() {
       el('div', { class: 'grid' }, el('label', { class: 'field' }, T('work'), work, el('span', { class: 'was' }, T('workHint')))),
       ...picturesEditor(u),
       ...battleSongEditor(u),
-      listEditor(T('weaponList'), T('weaponListHint'), u.weapons, (w) => el('span', { class: 'ref-name' }, refName('weapons', w)), () => {}, 63),
-      addWeapon,
-      model.weapons.length ? el('div', { class: 'checks' }, ...model.weapons.map((w) => {
-        const c = el('input', { type: 'checkbox', checked: u.weapons.includes(`@${w.slug}`) }) as HTMLInputElement;
-        c.addEventListener('change', () => { const ref = `@${w.slug}`; if (c.checked) u.weapons.push(ref); else u.weapons = u.weapons.filter((x) => x !== ref); changed(); });
-        return el('label', { class: 'check' }, c, `${T('carries')} ${shownName(w)}`);
-      })) : null,
+      loadout(u), addWeapon,
       others.length ? el('div', {}, el('div', { class: 'sub' }, T('forms')), el('p', { class: 'hint' }, T('formsHint')), el('div', { class: 'checks' }, ...others.map((o) => {
         const ref = `@${o.slug}`, c = el('input', { type: 'checkbox', checked: !!u.forms?.includes(ref) }) as HTMLInputElement;
         c.addEventListener('change', () => { const f = new Set(u.forms ?? []); if (c.checked) f.add(ref); else f.delete(ref); u.forms = [...f]; changed(); });

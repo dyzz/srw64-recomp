@@ -226,3 +226,31 @@
 /* Six quote locales keep their labels after typing and wrap on narrow screens. */
 .maker .quote-locale { display: flex; flex-direction: column; gap: 3px; flex: 1 1 180px; min-width: 0; color: var(--muted); font-size: 13px; }
 .maker .quote-locale input { flex: none; width: 100%; box-sizing: border-box; }
+
+/* Unit loadout. Keep the summary visible while editing a slot. */
+.maker .loadout { display: grid; gap: 8px; min-width: 0; container-type: inline-size; }
+.maker .slot { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; }
+.maker .slot:has(.slot-panel:not([hidden])) { border-color: var(--gold); }
+.maker .slot-head, .maker .slot-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.maker .slot-title { flex: 1; overflow-wrap: anywhere; font-size: 15px; }
+.maker .slot-state { font-size: 12px; color: var(--dim); }
+.maker .slot-state.custom, .maker .slot-toggle { color: var(--cyan); }
+.maker .slot-stats { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.maker .slot-stats span { display: grid; gap: 2px; color: var(--muted); font-size: 12px; }
+.maker .slot-stats b { font-size: 15px; color: var(--text); }
+.maker .slot-stats .modified { color: var(--gold); }
+.maker .slot-panel:not([hidden]) { display: grid; gap: 12px; padding-top: 14px; margin-top: 12px; border-top: 1px solid var(--line); }
+.maker .slot-panel .field { align-content: end; }
+.maker .slot .mini:disabled { opacity: .45; cursor: default; }
+.maker .slot-panel > .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.maker .slot-extra summary { cursor: pointer; color: var(--cyan); font-size: 14px; }
+.maker .slot-extra > div { display: grid; gap: 10px; margin-top: 12px; }
+.maker .slot-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.maker .loadout .check { overflow-wrap: anywhere; }
+.maker .slot-panel :is(input, select) { scroll-margin-top: 110px; }
+@container (max-width: 710px) {
+  .maker .slot-title { flex-basis: 100%; }
+  .maker .slot-stats { grid-template-columns: repeat(4, 1fr); }
+  .maker .slot-panel .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .maker .slot .mini { min-height: 38px; }
+}
