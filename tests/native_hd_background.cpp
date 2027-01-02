@@ -78,7 +78,8 @@ int main(int argc, char** argv) {
         {"image":6,"palette":6117,"file":"clean.jpg","size":[1,1]},
         {"image":7,"palette":6117,"file":"split.jpg","alpha":"split.alpha.png","size":[2,1]},
         {"image":8,"palette":6117,"file":"same.jpg","alpha":"absent.png","size":[2,1]},
-        {"image":9,"palette":6117,"file":"same.jpg","alpha":"broken.png","size":[2,1]}
+        {"image":9,"palette":6117,"file":"same.jpg","alpha":"broken.png","size":[2,1]},
+        {"image":10,"palette":6117,"file":"clean.jpg","size":[2,1]}
     ]})";
     backgrounds::configure(dir, dir);
     const auto clean = draw(1);
@@ -119,4 +120,18 @@ int main(int argc, char** argv) {
     assert(draw(9).empty());    // unreadable declared alpha
     assert(hd_texture::missing() == 6);
     assert(draw(1) == clean && draw(6067) == clean);
+
+    // A programming error still propagates and leaves the loading flag clear.
+    const presentation::FileSource unexpected{[](const fs::path&) -> std::optional<std::vector<unsigned char>> {
+        throw std::logic_error("test reader");
+    }};
+    presentation::file_source() = &unexpected;
+    try {
+        backgrounds::preload(10, 6117);
+        assert(false);
+    } catch (const std::logic_error& error) {
+        assert(std::string(error.what()) == "test reader");
+    }
+    presentation::file_source() = nullptr;
+    assert(draw(10) == clean && hd_texture::missing() == 6);
 }
