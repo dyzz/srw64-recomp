@@ -49,6 +49,7 @@ struct Asset {
     bool rom = false;                          // the original picture, decoded from the ROM (rom_art)
     bool opaque = false;                       // ... with entry 0 in its colour (a sky's first layer)
     std::filesystem::path file;
+    std::filesystem::path alpha;
     int width = 0, height = 0;                 // the picture's pixels
     // The original's pixels the picture covers: 0, 0, 320, 240, or wider for a picture
     // drawn out to 16:9 (tools/hd_ai/background_wide.py; docs/design/deck-16x10.md).
@@ -194,7 +195,7 @@ void decode(Asset& asset) {
         w = picture.width; h = picture.height; level = std::move(picture.rgba);
     } else {
         // PNG, or the released pack's JPEG with its alpha beside it (compress_hd.py).
-        auto picture = presentation::load_rgba(asset.file);
+        auto picture = presentation::load_rgba(asset.file, asset.alpha);
         if (picture.width != asset.width || picture.height != asset.height)
             throw std::runtime_error("HD background size differs from the manifest: " + asset.file.string());
         w = picture.width; h = picture.height; level = std::move(picture.pixels);
@@ -251,7 +252,7 @@ void ensure(Asset& asset) {
 #endif
     Asset work;
     work.image = asset.image; work.palette = asset.palette; work.rom = asset.rom; work.opaque = asset.opaque;
-    work.file = asset.file; work.width = asset.width; work.height = asset.height;
+    work.file = asset.file; work.alpha = asset.alpha; work.width = asset.width; work.height = asset.height;
     asset.loading = true;
     lock.unlock();
     std::exception_ptr error;
@@ -450,7 +451,8 @@ void configure(const std::filesystem::path& art_directory, const std::filesystem
         if (asset.width <= 0 || asset.height <= 0 || asset.width > 8192 || asset.height > 8192 ||
             asset.extent[0] > 0 || asset.extent[1] > 0 || asset.extent[2] < source_width || asset.extent[3] < source_height)
             throw std::runtime_error("Unsupported HD background size or extent: " + asset.file.string());
-        if (!hd_texture::present(asset.file, row.contains("alpha") ? art_directory / row["alpha"].get<std::string>() : std::filesystem::path())) continue;
+        asset.alpha = row.contains("alpha") ? art_directory / row["alpha"].get<std::string>() : std::filesystem::path();
+        if (!hd_texture::present(asset.file, asset.alpha)) continue;
         if (!by_ids.emplace(std::make_pair(asset.image, asset.palette), int(assets.size())).second)
             throw std::runtime_error("Duplicate HD background identity");
         if (assets.size() >= assets.capacity()) throw std::runtime_error("Too many HD backgrounds");

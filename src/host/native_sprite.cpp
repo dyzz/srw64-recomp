@@ -38,6 +38,7 @@
 #include <fstream>
 #include <list>
 #include <map>
+#include <optional>
 #include <mutex>
 #include <set>
 #include <stdexcept>
@@ -63,6 +64,7 @@ constexpr uint32_t kHandles = 0x00160340, kHandleSize = 20, kHandleCount = 200; 
 struct Asset {
     std::string key;
     std::filesystem::path file;              // HD frame image
+    std::optional<std::filesystem::path> alpha;
     std::function<TextImage()> render;       // native text
     bool preload = false;                   // short frames that cannot wait for on-demand decoding
     bool sequence = false;                  // of a blast (Sequence): always enlarged, so no mips, and gone when idle
@@ -287,15 +289,18 @@ struct RecolorMap {
     std::vector<std::array<uint8_t, kNearest>> nearest;   // per pixel: indices into src (255: none)
 };
 
-std::shared_ptr<RecolorMap> recolor_map(const std::filesystem::path& file, const std::vector<uint16_t>& from) {
+std::shared_ptr<RecolorMap> recolor_map(const std::filesystem::path& file,
+                                        const std::optional<std::filesystem::path>& alpha,
+                                        const std::vector<uint16_t>& from) {
     static std::list<std::shared_ptr<RecolorMap>> cache;   // a few pictures, most recent first
     std::string key = file.string();
+    if (alpha) key += "|" + alpha->string();
     for (const uint16_t c : from) { key += ','; key += std::to_string(c); }
     for (auto it = cache.begin(); it != cache.end(); ++it)
         if ((*it)->key == key) { auto map = *it; cache.erase(it); cache.push_front(map); return map; }
     auto map = std::make_shared<RecolorMap>();
     map->key = key;
-    auto image = presentation::load_rgba(file);
+    auto image = presentation::load_rgba(file, alpha);
     map->width = uint32_t(image.width); map->height = uint32_t(image.height);
     map->rgba = std::move(image.pixels);
     for (const uint16_t c : from)
@@ -401,6 +406,7 @@ void work() {
         int index;
         std::string file_key;
         std::filesystem::path file;
+        std::optional<std::filesystem::path> alpha;
         std::function<TextImage()> render;
         bool recolor = false, sequence = false;
         std::vector<uint16_t> from, to;
@@ -411,6 +417,7 @@ void work() {
             auto& next = queue.empty() ? later : queue;
             index = next.front(); next.pop_front();
             file = assets[size_t(index)]->file;
+            alpha = assets[size_t(index)]->alpha;
             file_key = assets[size_t(index)]->key;
             render = assets[size_t(index)]->render;
             recolor = assets[size_t(index)]->recolor;
@@ -437,7 +444,7 @@ void work() {
             } else {
                 if (recolor) {
                     const auto started = Clock::now();
-                    const auto map = recolor_map(file, from);
+                    const auto map = recolor_map(file, alpha, from);
                     const auto mapped = Clock::now();
                     w = map->width; h = map->height;
                     pixels = recolor_pixels(*map, from, to);
@@ -446,7 +453,7 @@ void work() {
                          {"recolor_ms", std::chrono::duration<double, std::milli>(Clock::now() - mapped).count()}});
                 } else {
                     // PNG, or the released pack's JPEG with its alpha beside it (compress_hd.py).
-                    auto image = presentation::load_rgba(file);
+                    auto image = presentation::load_rgba(file, alpha);
                     w = uint32_t(image.width); h = uint32_t(image.height);
                     pixels = std::move(image.pixels);
                 }
@@ -929,6 +936,7 @@ void load_sequences(const std::filesystem::path& art_directory) {
             for (size_t i = 0; i < files.size(); ++i) {
                 auto asset = std::make_unique<Asset>();
                 asset->file = files[i].first;
+                asset->alpha = files[i].second;
                 asset->key = "sequence:" + s.name + ":" + files[i].first.filename().string();
                 asset->sequence = true;
                 s.pictures[i].asset = int(assets.size());
@@ -1245,7 +1253,8 @@ void configure(const std::filesystem::path& art_directory, const std::filesystem
             auto asset = std::make_unique<Asset>();
             asset->preload = row.value("preload", false);
             asset->file = art_directory / row.at("file").get<std::string>();
-            if (!hd_texture::present(asset->file, row.contains("alpha") ? art_directory / row["alpha"].get<std::string>() : std::filesystem::path())) continue;
+            asset->alpha = row.contains("alpha") ? art_directory / row["alpha"].get<std::string>() : std::filesystem::path();
+            if (!hd_texture::present(asset->file, *asset->alpha)) continue;
             for (const auto& name : row.value("variants", json::array())) {
                 const auto file = art_directory / name.get<std::string>();
                 // A released pack's JPEG has its transparency beside it (rgba_file.hpp alpha_beside).
@@ -1253,7 +1262,7 @@ void configure(const std::filesystem::path& art_directory, const std::filesystem
                 if (!alpha.empty()) alpha.replace_extension(".alpha.png");
                 if (!hd_texture::present(file, alpha)) { image.variants.clear(); break; }
                 auto variant = std::make_unique<Asset>();
-                variant->file = file;
+                variant->file = file; variant->alpha = alpha;
                 variant->key = "unit:" + name.get<std::string>();
                 std::lock_guard lock(asset_mutex);
                 image.variants.push_back(int(assets.size()));
@@ -1273,7 +1282,7 @@ void configure(const std::filesystem::path& art_directory, const std::filesystem
                     made.colors.emplace_back(uint16_t(std::stoul(entry)), color.get<uint16_t>());
                 for (const auto& scene : step.value("ahead", json::array())) made.ahead.push_back(scene.get<uint16_t>());
                 auto picture = std::make_unique<Asset>();
-                picture->file = file;
+                picture->file = file; picture->alpha = alpha;
                 picture->key = "unit:" + name;
                 std::lock_guard lock(asset_mutex);
                 made.asset = int(assets.size());
@@ -1549,7 +1558,7 @@ void rewrite(uint8_t* rdram, const SceneDraw& draw) {
                 else {
                     ++variants[chosen];
                     auto variant = std::make_unique<Asset>();
-                    variant->key = key; variant->file = base.file; variant->recolor = true;
+                    variant->key = key; variant->file = base.file; variant->alpha = base.alpha; variant->recolor = true;
                     for (const uint16_t i : *used)
                         if (i < live.size()) { variant->recolor_from.push_back((*colors)[i]); variant->recolor_to.push_back(live[i]); }
                     assets.push_back(std::move(variant));

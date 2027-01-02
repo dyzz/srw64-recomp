@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <filesystem>
 #include <fstream>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -49,7 +50,10 @@ inline std::vector<char> read_image_bytes(const std::string& path) {
     return bytes;
 }
 
-inline RgbaFile load_rgba(const std::filesystem::path& file) {
+// A manifest supplies the exact alpha path, or an empty path for opaque colour.
+// Only unindexed callers (including MODs) discover a sibling by name.
+inline RgbaFile load_rgba(const std::filesystem::path& file,
+                          const std::optional<std::filesystem::path>& alpha_path = std::nullopt) {
     const frame_cost::Timer cost("picture file", file.filename().string());   // read and decoded where it is asked for
     RgbaFile image;
     int n = 0;
@@ -68,7 +72,7 @@ inline RgbaFile load_rgba(const std::filesystem::path& file) {
     if (!colour) throw std::runtime_error("Cannot read image " + file.string());
     image.pixels.assign(colour, colour + size_t(image.width) * image.height * 4);
     stbi_image_free(colour);
-    const auto alpha_file = alpha_beside(file);
+    const auto alpha_file = alpha_path ? *alpha_path : alpha_beside(file);
     if (alpha_file.empty()) return image;
     int w = 0, h = 0;
     const auto alpha_bytes = read_file(alpha_file);

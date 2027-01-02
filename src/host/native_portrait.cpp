@@ -49,6 +49,7 @@ struct Asset {
     uint16_t image = 0;
     int size = 0;                            // square; the manifest's, or a MOD picture's own
     std::filesystem::path file;
+    std::optional<std::filesystem::path> alpha;
     std::filesystem::file_time_type stamp{}; // a MOD picture's, to know a replaced file
     std::vector<std::vector<uint8_t>> levels;  // premultiplied RGBA8 mip chain, dropped after upload
     std::unique_ptr<gpu::Texture> texture;
@@ -128,7 +129,7 @@ bool hd_enabled() {
 // Premultiplied RGBA with a box-filtered mip chain, so linear sampling at any window
 // scale never pulls colour from transparent texels.
 void decode(Asset& asset) {
-    auto image = presentation::load_rgba(asset.file);
+    auto image = presentation::load_rgba(asset.file, asset.alpha);
     if (image.width != asset.size || image.height != asset.size) throw std::runtime_error("HD portrait size differs from the manifest: " + asset.file.string());
     std::vector<uint8_t> level = std::move(image.pixels);
     for (size_t i = 0; i < level.size(); i += 4)
@@ -317,7 +318,8 @@ void configure(const std::filesystem::path& art_directory, const std::filesystem
         asset.image = row.at("image").get<uint16_t>();
         asset.size = size;
         asset.file = art_directory / row.at("file").get<std::string>();
-        if (!hd_texture::present(asset.file, row.contains("alpha") ? art_directory / row["alpha"].get<std::string>() : std::filesystem::path())) continue;
+        asset.alpha = row.contains("alpha") ? art_directory / row["alpha"].get<std::string>() : std::filesystem::path();
+        if (!hd_texture::present(asset.file, *asset.alpha)) continue;
         if (assets.size() >= kCapacity) throw std::runtime_error("Too many portraits");
         const uint64_t pixels = hex64(row.at("pixels_fnv1a64"));
         if (!by_content.emplace(std::make_pair(pixels, hex64(row.at("palette_fnv1a64"))), std::make_pair(int(assets.size()), false)).second)

@@ -177,6 +177,14 @@ recomp-mod-library-test:
 	build/recomp/mod-library-test/test build/recomp/mod-library-test/run tests/mods/manifests.json
 
 # The HD pack's setup step (src/host/hd_prepare.hpp): unpacking and replacing, without the network.
+.PHONY: recomp-hd-background-test
+recomp-hd-background-test:
+	mkdir -p build/recomp/hd-background-test
+	$(NATIVE_CXX) $(NATIVE_TEST_FLAGS) -Isrc/host -I$(RECOMP_BUILD)/upstream/RT64/src/contrib -DSRW64_GL_ONLY -DSRW64_GL_RENDERER \
+		tests/native_hd_background.cpp src/host/native_background.cpp src/host/native_quads.cpp src/host/hd_texture.cpp \
+		-o build/recomp/hd-background-test/test
+	build/recomp/hd-background-test/test build/recomp/hd-background-test/run
+
 .PHONY: recomp-hd-prepare-test
 recomp-hd-prepare-test:
 	mkdir -p build/recomp/hd-prepare-test
