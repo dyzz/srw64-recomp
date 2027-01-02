@@ -185,6 +185,9 @@ def main() -> None:
                    for a, n, r, shared, t, d in pilots if n[0]],
         'weapons': [{'id': w, 'name': names3(n, WEAPON_NAMES + w), 'terrain': ''.join(t), 'units': c, **d}
                     for w, n, t, d, c in weapons if n[0]],
+        # Their shapes and partner tables are keyed by original ID, not copied with the row.
+        'map_weapons': [w for w in range(WEAPONS) if u8(WEAPON_RECORDS + w * WEAPON_SIZE) & 1],
+        'combo_weapons': [w for w in range(WEAPONS) if u8(WEAPON_RECORDS + w * WEAPON_SIZE + 15) & 2],
         'spirit_costs': {k: u8(SPIRIT_COSTS + n) for n, k in enumerate(SPIRITS)},
     }
     WEB.write_text(json.dumps(web, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
