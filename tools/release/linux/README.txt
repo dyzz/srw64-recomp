@@ -43,6 +43,7 @@ Marchwind64, Steam Deck edition (experimental). English below.
   从 Steam 菜单选「退出游戏」会正常保存退出。
 
 HD 画面
+  电脑手动更新时，先退出游戏，把旧的 hd 文件夹改名为 hd-old，再解压新版。请勿覆盖或合并文件夹。
   HD 素材包与 macOS 版是同一个下载。把它解压成
        ~/.local/share/srw64-recomp/hd
   或者放在本文件夹里（和 marchwind64.sh 同级的 hd/），
@@ -88,6 +89,7 @@ HD: unpack the HD pack (the same download as for macOS) as
 ~/.local/share/srw64-recomp/hd or as hd/ in this folder, next to marchwind64.sh
 (hd.json and art/ directly inside; the first wins when both exist); the game then
 starts in HD, and the settings window switches back to Original.
+For manual desktop updates, quit the game and rename hd to hd-old before extracting the new pack. Do not merge folders.
 Runs on other x86-64 Linux too (glibc 2.35+, a Vulkan driver).
 
 

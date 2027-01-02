@@ -10,7 +10,7 @@ Marchwind64 — HD 图片包 / HD image pack
   两处都有时用用户目录里的。macOS 上放在应用旁边时，应用要先在访达里移动过一次
   （比如拖进「应用程序」），否则系统从别处运行一份副本，看不到旁边的 hd。
 打开游戏即为 HD。F6 或设置窗口的“图片”可以随时切回原版。
-这个包只能配同一版本的应用使用；换版本时整个替换。
+电脑手动更新时，先退出游戏，把旧的 hd 文件夹改名为 hd-old，再解压新版。请勿覆盖或合并文件夹。
 
 来源说明
 - 头像、场间背景、宇宙物件和标题 Logo 与火焰，
@@ -44,8 +44,8 @@ Install: put this hd folder in the user directory, or in the game's own folder.
   once the app has been moved in Finder (into Applications, say): an app opened where
   it was downloaded runs from a copy elsewhere and sees nothing beside it.
 The game then starts in HD;
-F6 or Images in the settings window switches back to the original. Use the pack with
-the app of the same version, and replace it as a whole when you update.
+F6 or Images in the settings window switches back to the original.
+For manual desktop updates, quit the game and rename hd to hd-old before extracting the new pack. Do not merge folders.
 
 The portraits, intermission backgrounds, space objects and the title logo and flames
 are AI-generated with Alibaba Cloud Model Studio (Qwen image models qwen-image-3.0 /
