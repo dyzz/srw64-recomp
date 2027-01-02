@@ -509,6 +509,7 @@
     "update_hd_unknown": "インストール済みの HD パックにはバージョン番号がありません（初期のものです）。",
     "update_hd_missing": "インストールされていません。HD パックは任意で、別にダウンロードします。",
     "update_hd_incomplete": "パックの画像が {count} 枚見つからないため、その部分はオリジナルの画像で表示します。zip を展開し直し、hd フォルダーごと入れ替えてください。",
+    "update_hd_manual": "手動更新時は終了後に hd を hd-old に改名してから新版を展開してください。フォルダーの結合は避けてください。",
     "update_hd_available": "新しい HD {version} があります（別途ダウンロード）。",
     "update_hd_download": "HD パックをダウンロード",
     "update_hd_import": "HD パックを読み込む",

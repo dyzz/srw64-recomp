@@ -509,6 +509,7 @@
     "update_hd_unknown": "The installed HD pack has no version number: it is an early one.",
     "update_hd_missing": "Not installed. The HD pack is optional and downloaded separately.",
     "update_hd_incomplete": "{count} pictures are missing from the pack, so the original ones show in their place. Extract the zip again and replace the whole hd folder.",
+    "update_hd_manual": "For manual updates, quit and rename hd to hd-old before extracting the new pack. Do not merge folders.",
     "update_hd_available": "HD {version} is available as a separate download.",
     "update_hd_download": "Download HD Pack",
     "update_hd_import": "Import HD Pack",

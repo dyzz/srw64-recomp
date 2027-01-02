@@ -509,6 +509,7 @@
     "update_hd_unknown": "已安裝的 HD 包沒有版本號，是較早發布的。",
     "update_hd_missing": "未安裝。HD 包可選，單獨下載。",
     "update_hd_incomplete": "包裡缺 {count} 張圖片，缺的部分顯示原版畫面。請重新解壓 zip，並替換整個 hd 資料夾。",
+    "update_hd_manual": "手動更新時，請結束遊戲，將舊的 hd 資料夾重新命名為 hd-old，再解壓縮新版。請勿合併資料夾。",
     "update_hd_available": "有新版 HD {version}，需要另外下載。",
     "update_hd_download": "下載 HD 包",
     "update_hd_import": "匯入 HD 包",
