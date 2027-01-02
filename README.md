@@ -343,6 +343,8 @@ crashes at start or freezes, update your graphics drivers first. Step-by-step
 instructions for each platform are on the
 [install page](https://srw64.dreamquest.club/en/install/).
 
+> **To update the HD pack manually on a computer, quit the game and rename the old `hd` folder to `hd-old` before extracting the new pack. Do not merge or overwrite folders.**
+
 ## Help improve the translation
 
 Browse the [full script by stage](https://srw64.dreamquest.club/en/story/), with the

@@ -327,6 +327,8 @@ SD 카드의 루트에 압축을 풀고 ROM을 `/switch/Marchwind64/`에 `rom.z6
 멈추면 먼저 그래픽 드라이버를 업데이트하세요. 플랫폼별 설치 방법은
 [설치 페이지](https://srw64.dreamquest.club/ko/install/)에 있습니다.
 
+> **PC에서 HD 팩을 직접 업데이트할 때는 게임을 종료하고 기존 `hd` 폴더 이름을 `hd-old`로 바꾼 뒤 새 팩의 압축을 푸세요. 폴더를 덮어쓰거나 병합하지 마세요.**
+
 ## 번역 개선에 참여하기
 
 [화수별 전체 시나리오](https://srw64.dreamquest.club/ko/story/)에서 일본어 원문과 번역을

@@ -12,7 +12,8 @@ An unofficial native port of **Super Robot Wars 64** with full English, Chinese 
 
 ## What's new in 0.5.6
 
-**Install over any 0.5 version** and **replace the whole `hd` folder with HD 1.6**. Saves, settings and installed MODs stay.
+- **Game:** Install over any 0.5 version. Saves, settings and installed MODs stay.
+- **HD 1.6 (manual desktop update):** Quit the game, rename the old `hd` folder to `hd-old`, then extract the new pack. **Do not merge folders.** Even “Replace all files” can leave old files that cause crashes when a battle starts.
 
 ### Battles in HD 1.6
 
@@ -87,7 +88,8 @@ Please report problems on [GitHub Issues](https://github.com/dyzz/srw64-recomp/i
 
 ### 本版更新（0.5.6）
 
-**0.5 的任何版本都可以直接覆盖安装**，**HD 包要整个换成 1.6**（替换整个 `hd` 文件夹）。存档、设置和已装的 MOD 都会保留。
+- **主程序**可直接覆盖安装到任意 0.5 版本。存档、设置和已装的 MOD 都会保留。
+- **HD 1.6（电脑手动更新）**：退出游戏，把旧的 `hd` 文件夹改名为 `hd-old`，再解压新版。**请勿合并文件夹。** 即使选择「替换所有文件」，旧文件也可能残留，导致进入战斗时闪退。
 
 #### 战斗画面（HD 1.6）
 

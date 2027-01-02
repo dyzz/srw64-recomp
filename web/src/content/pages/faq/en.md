@@ -137,6 +137,12 @@ In HD you can keep the original unit icons on the map: “Map unit icons” on t
 
 The HD pack has versions of its own and only gets a new one when its contents change, so you do not need to download it again with every app update. The game’s update check says when there is a new one; replace the whole `hd` folder when you update.
 
+### Why does the game crash when a battle starts with HD enabled?
+
+Try the same battle with original graphics. If it works, reinstall the HD pack. Even “Replace all files” can leave files from the old pack behind.
+
+To update the HD pack manually on a computer, quit the game and rename the old `hd` folder to `hd-old` before extracting the new pack. Do not merge or overwrite folders. Once the game works, you can delete `hd-old`. Your saves are unaffected. If it still crashes, please attach a problem report.
+
 ## Language and controls
 
 ### How do I change the language?

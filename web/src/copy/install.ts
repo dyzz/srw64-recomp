@@ -202,7 +202,7 @@ export const INSTALL: Record<TextLang, Install> = {
         summary: '可选下载。电脑和 Android 通用，Switch 另有一份。',
         need: '可选下载，有新版时游戏会提示。Android 和 Switch 的装法不同，见<a href="/zh/faq/#hd">常见问题</a>。',
         steps: [
-          { title: '下载并解压', file: 'hd', body: '解压得到 <code>hd</code> 文件夹，其根目录应包含 <code>hd.json</code> 和 <code>art/</code>。' },
+          { title: '下载并解压', file: 'hd', body: '<strong>电脑上手动更新 HD 包时，先退出游戏，把旧的 <code>hd</code> 文件夹改名为 <code>hd-old</code>，再解压新版。请勿覆盖或合并文件夹。</strong><br>解压得到 <code>hd</code> 文件夹，其根目录应包含 <code>hd.json</code> 和 <code>art/</code>。' },
           { title: '放入用户数据目录', body: [
             'macOS：<code>~/Library/Application Support/SRW64Recomp/hd</code><br>Linux／Steam Deck：<code>~/.local/share/srw64-recomp/hd</code><br>Windows：<code>%LOCALAPPDATA%\\SRW64Recomp\\hd</code>',
             '也可以放在游戏所在的文件夹里。',
@@ -360,7 +360,7 @@ export const INSTALL: Record<TextLang, Install> = {
         summary: 'Optional download, for computers and Android; the Switch has one of its own.',
         need: 'An optional download; the game tells you when a new one is out. Android and the Switch install it differently: see the <a href="/en/faq/#hd">FAQ</a>.',
         steps: [
-          { title: 'Download and extract', file: 'hd', body: 'Extract the <code>hd</code> folder. It should contain <code>hd.json</code> and <code>art/</code> directly inside.' },
+          { title: 'Download and extract', file: 'hd', body: '<strong>To update the HD pack manually on a computer, quit the game and rename the old <code>hd</code> folder to <code>hd-old</code> before extracting the new pack. Do not merge or overwrite folders.</strong><br>Extract the <code>hd</code> folder. It should contain <code>hd.json</code> and <code>art/</code> directly inside.' },
           { title: 'Place it in the user data directory', body: [
             'macOS: <code>~/Library/Application Support/SRW64Recomp/hd</code><br>Linux and Steam Deck: <code>~/.local/share/srw64-recomp/hd</code><br>Windows: <code>%LOCALAPPDATA%\\SRW64Recomp\\hd</code>',
             'It can also go in the game’s own folder.',
@@ -518,7 +518,7 @@ export const INSTALL: Record<TextLang, Install> = {
         summary: '任意で導入できます。パソコンと Android 共通で、Switch には専用のものがあります。',
         need: '任意のダウンロードで、新しい版が出るとゲームが知らせます。Android と Switch は導入方法が異なります（<a href="/ja/faq/#hd">よくある質問</a>）。',
         steps: [
-          { title: 'ダウンロードして展開', file: 'hd', body: '<code>hd</code> フォルダーの直下に <code>hd.json</code> と <code>art/</code> があることを確認します。' },
+          { title: 'ダウンロードして展開', file: 'hd', body: '<strong>PC で HD パックを手動更新するときは、ゲームを終了し、古い <code>hd</code> フォルダーを <code>hd-old</code> に改名してから新版を展開してください。上書きやフォルダーの結合は避けてください。</strong><br><code>hd</code> フォルダーの直下に <code>hd.json</code> と <code>art/</code> があることを確認します。' },
           { title: 'ユーザーデータフォルダーに配置', body: [
             'macOS：<code>~/Library/Application Support/SRW64Recomp/hd</code><br>Linux／Steam Deck：<code>~/.local/share/srw64-recomp/hd</code><br>Windows：<code>%LOCALAPPDATA%\\SRW64Recomp\\hd</code>',
             'ゲームのフォルダーに置くこともできます。',
@@ -676,7 +676,7 @@ export const INSTALL: Record<TextLang, Install> = {
         summary: '선택 사항입니다. 컴퓨터와 Android용 하나와 Switch 전용 팩이 있습니다.',
         need: '선택 다운로드이며, 새 버전이 나오면 게임이 알려 줍니다. Android와 Switch는 설치 방법이 다릅니다(<a href="/ko/faq/#hd">자주 묻는 질문</a>).',
         steps: [
-          { title: '내려받아 압축 풀기', file: 'hd', body: '<code>hd</code> 폴더를 꺼냅니다. 폴더 바로 안에 <code>hd.json</code>과 <code>art/</code>가 있어야 합니다.' },
+          { title: '내려받아 압축 풀기', file: 'hd', body: '<strong>PC에서 HD 팩을 직접 업데이트할 때는 게임을 종료하고 기존 <code>hd</code> 폴더 이름을 <code>hd-old</code>로 바꾼 뒤 새 팩의 압축을 푸세요. 폴더를 덮어쓰거나 병합하지 마세요.</strong><br><code>hd</code> 폴더를 꺼냅니다. 폴더 바로 안에 <code>hd.json</code>과 <code>art/</code>가 있어야 합니다.' },
           { title: '사용자 데이터 폴더에 넣기', body: [
             'macOS: <code>~/Library/Application Support/SRW64Recomp/hd</code><br>Linux와 Steam Deck: <code>~/.local/share/srw64-recomp/hd</code><br>Windows: <code>%LOCALAPPDATA%\\SRW64Recomp\\hd</code>',
             '게임 폴더에 두어도 됩니다.',
