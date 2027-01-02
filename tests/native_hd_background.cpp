@@ -12,6 +12,8 @@
 #include "wide_map.hpp"
 #include <cassert>
 #include <cstring>
+#include <thread>
+#include <latch>
 
 namespace fs = std::filesystem;
 using namespace srw64;
@@ -20,8 +22,10 @@ std::string srw64::app::read_text(const fs::path& path, size_t) {
     return std::string(std::istreambuf_iterator<char>(in), {});
 }
 bool srw64::wide_map::battle_shown() { return true; }
-bool srw64::rom_art::ready() { return false; }
-rom_art::RgbaImage srw64::rom_art::picture_ci4(uint16_t, uint16_t, bool) { return {}; }
+bool srw64::rom_art::ready() { return true; }
+rom_art::RgbaImage srw64::rom_art::picture_ci4(uint16_t, uint16_t, bool) {
+    return {320, 240, std::vector<uint8_t>(320 * 240 * 4, 255)};
+}
 
 // One LOADTILE, SETTILESIZE and TEXRECT. If the game keeps the original
 // rectangle, no marker is written and the caller gets no replacement pixels.
@@ -36,6 +40,7 @@ static std::vector<uint8_t> draw(uint16_t image, uint8_t kind = 0) {
     uint32_t commands[] = {0xF4000000, 0x0007C07C, 0xF2000000, 0, 0xE4080080, 0,
                            0xE1000000, 0, 0xF1000000, 0x04000400};
     std::memcpy(ram.data(), commands, sizeof commands);
+    if (kind) assert(backgrounds::battle_sky(ram.data(), 3, 0) == (kind == 2));
     backgrounds::rewrite(ram.data(), {0, sizeof commands, 3, 0});
     if (!std::memcmp(ram.data(), commands, sizeof commands)) return {};
     uint32_t id;
@@ -60,12 +65,20 @@ int main(int argc, char** argv) {
     alpha("same.alpha.png", 2);
     alpha("split.alpha.png", 1);
     alpha("explicit.png", 2);
+    std::ofstream(dir / "broken.jpg") << "truncated";
+    std::ofstream(dir / "broken.png") << "truncated";
     std::ofstream(dir / "srw64-backgrounds-hd.json") << R"({
         "schema":"srw64.background-images.v1","size":[320,240],"source_size":[320,240],"images":[
         {"image":1,"palette":6117,"file":"clean.jpg","size":[2,1]},
         {"image":6067,"palette":6117,"file":"sky-6067-6117.jpg","size":[2,1]},
         {"image":2,"palette":6117,"file":"same.jpg","size":[2,1]},
-        {"image":3,"palette":6117,"file":"split.jpg","alpha":"explicit.png","size":[2,1]}
+        {"image":3,"palette":6117,"file":"split.jpg","alpha":"explicit.png","size":[2,1]},
+        {"image":4,"palette":6117,"file":"broken.jpg","size":[2,1]},
+        {"image":5,"palette":6117,"file":"broken.png","size":[2,1]},
+        {"image":6,"palette":6117,"file":"clean.jpg","size":[1,1]},
+        {"image":7,"palette":6117,"file":"split.jpg","alpha":"split.alpha.png","size":[2,1]},
+        {"image":8,"palette":6117,"file":"same.jpg","alpha":"absent.png","size":[2,1]},
+        {"image":9,"palette":6117,"file":"same.jpg","alpha":"broken.png","size":[2,1]}
     ]})";
     backgrounds::configure(dir, dir);
     const auto clean = draw(1);
@@ -77,5 +90,33 @@ int main(int argc, char** argv) {
     // Unindexed callers (MODs) still use the conventional sibling.
     const auto automatic = presentation::load_rgba(dir / "same.jpg");
     assert(automatic.split && automatic.pixels[7] == 127);
-    assert(hd_texture::missing() == 0);
+    assert(hd_texture::missing() == 1 && draw(8).empty()); // declared alpha missing at configure
+
+    // Keep the decoder busy until another preload and a draw request the same file.
+    static std::atomic_int reads{0};
+    static std::latch reading(1), release(1);
+    const presentation::FileSource source{[](const fs::path& file) {
+        if (file.filename() == "broken.jpg" && ++reads == 1) {
+            reading.count_down();
+            release.wait();
+        }
+        return presentation::read_whole(file);
+    }};
+    presentation::file_source() = &source;
+    std::thread first([] { backgrounds::preload(4, 6117); });
+    reading.wait();
+    std::thread next([] { backgrounds::preload(4, 6117); });
+    std::thread render([] { assert(draw(4).empty()); });
+    release.count_down();
+    first.join(); next.join(); render.join();
+    assert(draw(4).empty() && reads == 1 && hd_texture::missing() == 2);
+    presentation::file_source() = nullptr;
+
+    assert(draw(5, 4).empty()); // drifting sky keeps original wrapped strips
+    assert(draw(6).empty());    // manifest size mismatch
+    backgrounds::preload(7, 6117);
+    assert(draw(7, 2).size() == 320 * 240 * 4); // pitched sky uses ROM pixels
+    assert(draw(9).empty());    // unreadable declared alpha
+    assert(hd_texture::missing() == 6);
+    assert(draw(1) == clean && draw(6067) == clean);
 }

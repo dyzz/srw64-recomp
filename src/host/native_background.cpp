@@ -59,6 +59,7 @@ struct Asset {
     std::unique_ptr<gpu::Texture> texture;
     std::unique_ptr<plume::RenderDescriptorSet> textures;
     std::chrono::steady_clock::time_point used{};
+    bool failed = false;                       // a bad HD file, shared by preload and draw
     bool loading = false;                      // a thread is decoding it without the lock
     // The GL renderer's (gl_quads): the picture as it uploads it, compressed or RGBA8.
     std::shared_ptr<const std::vector<uint8_t>> gl_pixels;
@@ -197,7 +198,7 @@ void decode(Asset& asset) {
         // PNG, or the released pack's JPEG with its alpha beside it (compress_hd.py).
         auto picture = presentation::load_rgba(asset.file, asset.alpha);
         if (picture.width != asset.width || picture.height != asset.height)
-            throw std::runtime_error("HD background size differs from the manifest: " + asset.file.string());
+            throw presentation::ImageError("HD background size differs from the manifest: " + asset.file.string());
         w = picture.width; h = picture.height; level = std::move(picture.pixels);
     }
     for (size_t i = 0; i < level.size(); i += 4)
@@ -240,42 +241,54 @@ void gl_prepare(Asset& asset) {
 // Decoded for the running renderer, if it is not. The work is done without the lock (a sky
 // takes a phone some 200 ms, and the renderer looks up other pictures meanwhile); a thread
 // that finds another at it waits.
-void ensure(Asset& asset) {
+bool ensure(Asset& asset) {
     std::unique_lock lock(asset_mutex);
     asset_loaded.wait(lock, [&] { return !asset.loading; });
+    if (asset.failed) return false;
     asset.used = std::chrono::steady_clock::now();
 #ifdef SRW64_GL_RENDERER
     const bool gl = renderer_mode::gl();
-    if (gl ? asset.gl_pixels != nullptr : asset.textures || !asset.levels.empty()) return;
+    if (gl ? asset.gl_pixels != nullptr : asset.textures || !asset.levels.empty()) return true;
 #else
-    if (asset.textures || !asset.levels.empty()) return;
+    if (asset.textures || !asset.levels.empty()) return true;
 #endif
     Asset work;
     work.image = asset.image; work.palette = asset.palette; work.rom = asset.rom; work.opaque = asset.opaque;
     work.file = asset.file; work.alpha = asset.alpha; work.width = asset.width; work.height = asset.height;
     asset.loading = true;
     lock.unlock();
-    std::exception_ptr error;
+    // Publish the result before waking waiters, even for unexpected exceptions.
+    auto finish = [&](bool failed) {
+        asset.loading = false;
+        asset.failed = failed;
+        asset.used = std::chrono::steady_clock::now();
+        lock.unlock();
+        asset_loaded.notify_all();
+    };
     try {
 #ifdef SRW64_GL_RENDERER
         if (gl) gl_prepare(work);
         else
 #endif
         decode(work);
-    } catch (...) { error = std::current_exception(); }
-    lock.lock();
-    asset.loading = false;
-    if (!error) {
-#ifdef SRW64_GL_RENDERER
-        if (gl) { asset.gl_pixels = std::move(work.gl_pixels); asset.gl_format = work.gl_format; asset.gl_levels = work.gl_levels; }
-        else
-#endif
-        { asset.levels = std::move(work.levels); asset.sizes = std::move(work.sizes); }
+    } catch (const presentation::ImageError& error) {
+        lock.lock();
+        finish(true);
+        hd_texture::left_out(error.what());
+        return false;
+    } catch (...) {
+        lock.lock();
+        finish(false);
+        throw;
     }
-    asset.used = std::chrono::steady_clock::now();
-    lock.unlock();
-    asset_loaded.notify_all();
-    if (error) std::rethrow_exception(error);
+    lock.lock();
+#ifdef SRW64_GL_RENDERER
+    if (gl) { asset.gl_pixels = std::move(work.gl_pixels); asset.gl_format = work.gl_format; asset.gl_levels = work.gl_levels; }
+    else
+#endif
+    { asset.levels = std::move(work.levels); asset.sizes = std::move(work.sizes); }
+    finish(false);
+    return true;
 }
 
 #ifdef SRW64_GL_RENDERER
@@ -464,7 +477,12 @@ void configure(const std::filesystem::path& art_directory, const std::filesystem
 bool battle_sky(const uint8_t* rdram, uint32_t slot, uint32_t sub) {
     const bool drift = drift_layer(rdram, slot);
     if (!drift && !pitch_layer(rdram, slot)) return false;
-    if (hd_enabled() && asset_of(rdram, slot, sub) >= 0) return true;
+    // Decide before suppressing the game's wrapped strips. A bad drifting
+    // picture needs the same original draw as a missing one.
+    if (hd_enabled()) {
+        const int index = asset_of(rdram, slot, sub);
+        if (index >= 0 && ensure(assets[size_t(index)])) return true;
+    }
     if (drift && layer_kind(rdram, slot) != 8) return false;
     if (slot >= 300 || sub >= 4) return false;
     const uint32_t record = kSlots + slot * kSlotSize + kSubBase + sub * kSubSize;
@@ -549,6 +567,8 @@ bool rewrite(uint8_t* rdram, const BackgroundDraw& draw) {
     // picture, or the original decoded from the ROM; other pictures only in HD.
     const bool sky = pitch_layer(rdram, draw.slot), first = first_layer(draw.slot);
     int chosen = found != by_ids.end() && hd_enabled() ? found->second : -1;
+    // Choose the fallback before computing UVs or touching the display list.
+    if (chosen >= 0 && !ensure(assets[size_t(chosen)])) chosen = -1;
     // The HD pictures keep entry 0 transparent: a first layer's original goes under them.
     const bool still = draw.slot <= 4 && layer_kind(rdram, draw.slot) == 8;
     const bool plain = chosen >= 0 && assets[size_t(chosen)].extent[0] == 0 && assets[size_t(chosen)].extent[2] == float(source_width);
@@ -686,7 +706,7 @@ bool rewrite(uint8_t* rdram, const BackgroundDraw& draw) {
         record.wide = true;
     }
     for (const int index : {record.asset, record.under})
-        if (index >= 0) ensure(assets[size_t(index)]);
+        if (index >= 0 && assets[size_t(index)].rom) ensure(assets[size_t(index)]);
     {
         std::lock_guard lock(ring_mutex);
         record.id = next_id;

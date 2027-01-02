@@ -50,6 +50,7 @@ struct Asset {
     int size = 0;                            // square; the manifest's, or a MOD picture's own
     std::filesystem::path file;
     std::optional<std::filesystem::path> alpha;
+    bool failed = false;
     std::filesystem::file_time_type stamp{}; // a MOD picture's, to know a replaced file
     std::vector<std::vector<uint8_t>> levels;  // premultiplied RGBA8 mip chain, dropped after upload
     std::unique_ptr<gpu::Texture> texture;
@@ -130,7 +131,7 @@ bool hd_enabled() {
 // scale never pulls colour from transparent texels.
 void decode(Asset& asset) {
     auto image = presentation::load_rgba(asset.file, asset.alpha);
-    if (image.width != asset.size || image.height != asset.size) throw std::runtime_error("HD portrait size differs from the manifest: " + asset.file.string());
+    if (image.width != asset.size || image.height != asset.size) throw presentation::ImageError("HD portrait size differs from the manifest: " + asset.file.string());
     std::vector<uint8_t> level = std::move(image.pixels);
     for (size_t i = 0; i < level.size(); i += 4)
         for (int c = 0; c < 3; ++c) level[i + c] = uint8_t((level[i + c] * level[i + 3] + 127) / 255);
@@ -513,11 +514,19 @@ void rewrite(uint8_t* rdram, const PortraitDraw& draw) {
     Asset& asset = assets[size_t(found.second.first)];
     {
         std::lock_guard lock(asset_mutex);
+        if (asset.failed) return;
+        try {
 #ifdef SRW64_GL_RENDERER
-        if (renderer_mode::gl()) { if (!asset.gl_pixels) gl_prepare(asset); }
-        else
+            if (renderer_mode::gl()) { if (!asset.gl_pixels) gl_prepare(asset); }
+            else
 #endif
-        if (!asset.set && asset.levels.empty()) decode(asset);
+            if (!asset.set && asset.levels.empty()) decode(asset);
+        } catch (const presentation::ImageError& error) {
+            asset.failed = true;
+            if (asset.alpha) hd_texture::left_out(error.what());
+            else std::fprintf(stderr, "SRW64_MOD_PORTRAITS_PROBLEM %s\n", error.what());
+            return;   // leave all original tiles intact
+        }
         asset.used = Clock::now();   // not released before its draw
     }
     Draw record;

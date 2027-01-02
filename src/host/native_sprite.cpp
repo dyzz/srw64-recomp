@@ -461,6 +461,9 @@ void work() {
                     for (int c = 0; c < 3; ++c) pixels[i + c] = uint8_t((pixels[i + c] * pixels[i + 3] + 127) / 255);
                 ok = w && h && pixels.size() == size_t(w) * h * 4;
             }
+        } catch (const presentation::ImageError& error) {
+            if (alpha) hd_texture::left_out(error.what());
+            else fprintf(stderr, "SRW64_SCENE_SPRITE_FAILED %s\n", error.what());
         } catch (const std::exception& error) {
             fprintf(stderr, "SRW64_SCENE_SPRITE_FAILED %s\n", error.what());
         }
